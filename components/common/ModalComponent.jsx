@@ -13,6 +13,7 @@ const toggleComponent = {
 
 const ModalComponent = observer(() => {
   const modalStore = useModalStore();
+
   const { modalIds, modals, closeModalWindow } = modalStore;
 
   const modalsToShow = modals.filter(m => modalIds.includes(m.id));
@@ -21,7 +22,7 @@ const ModalComponent = observer(() => {
     const close = () => closeModalWindow(id);
 
     return (
-      <Modal key={id} isOpen toggle={close} className={className}>
+      <Modal key={id} isOpen toggle={close} className={className} backdrop={"static"}>
         <ModalHeader toggle={close}>{title}</ModalHeader>
         <ModalBody>
           {toggleComponent[id]}
