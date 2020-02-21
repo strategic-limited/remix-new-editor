@@ -4,6 +4,12 @@ import { Button, Modal, ModalHeader, ModalBody, ModalFooter } from 'reactstrap';
 
 import useModalStore from '../hooks/useModalStore';
 import EmailCampaign from "./produce/campaign/EmailCampaign";
+import SocialCampaign from "./produce/campaign/SocialCampaign";
+
+const toggleComponent = {
+  'social-campaign' : <SocialCampaign />,
+  'email-campaign' : <EmailCampaign />
+};
 
 const ModalComponent = observer(() => {
   const modalStore = useModalStore();
@@ -18,7 +24,7 @@ const ModalComponent = observer(() => {
       <Modal key={id} isOpen toggle={close} className={className}>
         <ModalHeader toggle={close}>{title}</ModalHeader>
         <ModalBody>
-         Hello world
+          {toggleComponent[id]}
         </ModalBody>
         <ModalFooter>
           <Button color="secondary" onClick={close}>Cancel</Button>
@@ -28,7 +34,4 @@ const ModalComponent = observer(() => {
   });
 });
 
-// const styles {
-//
-// }
 export default ModalComponent;
