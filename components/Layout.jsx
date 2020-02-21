@@ -6,6 +6,7 @@ import PropTypes from '../lib/PropTypes';
 import 'styles/index.scss';
 
 import { init, initCreateStores } from '../globals/storesCreator';
+import ModalComponent from "./common/ModalComponent";
 
 class Layout extends Component {
   static async getInitialProps({ query, req }, preloader) {
@@ -28,6 +29,7 @@ class Layout extends Component {
           <title>New Video Editor</title>
         </Head>
         <div {...this.props} className="main">
+          <ModalComponent />
           {children}
         </div>
       </Provider>

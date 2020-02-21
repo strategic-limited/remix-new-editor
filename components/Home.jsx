@@ -7,6 +7,7 @@ import { Col, Container, Row } from 'reactstrap';
 import Header from './Header';
 import Toolbar from './common/toolbar/Toolbar';
 import useProjectStore from './hooks/useProjectStore';
+import useModalStore from './hooks/useModalStore';
 import toolbarItems from '../lib/generators/toolbarItemsGenerator';
 
 
@@ -16,6 +17,7 @@ const getOne = async (store, id) => {
 
 const Home = observer(() => {
   const { query: { project } } = useRouter();
+  const { openModalWindow, closeModalWindow } = useModalStore();
   const projectStore = useProjectStore();
   const asyncHero = useAsync(getOne, [projectStore, project]);
 
@@ -34,7 +36,12 @@ const Home = observer(() => {
       <Header />
       <Row className="controls" noGutters>
         <Col xs={4}>
-          <Toolbar items={toolbarItems} />
+          <Toolbar items={toolbarItems({
+            actions: {
+              openModalWindow,
+              closeModalWindow
+            }
+          })} />
         </Col>
         <Col xs={4}>
           Hi!
