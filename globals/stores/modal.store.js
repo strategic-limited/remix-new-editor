@@ -6,7 +6,7 @@ import EmailCampaingModal from '../../components/common/produce/campaign/EmailCa
 export const SOCIAL_CAMPAIGN_MODAL = 'social-campaign';
 export const EMAIL_CAMPAIGN_MODAL = 'email-campaign';
 
-export default (/* { request  } */) => {
+export default () => {
   const modalIds = observable([]);
 
   const modals = [
