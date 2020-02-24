@@ -13,12 +13,19 @@ export default class EmailCampaign extends Component {
     onCampaignFinished: PropTypes.func,
   };
 
-  state = {
-    currentStage: STAGES[0],
-    embedLocation: EMBED_LOCATIONS[0],
-    embedPage: '',
-    emailProvider: null,
-  };
+  constructor(props) {
+    super(props);
+    this.state = {
+      currentStage: STAGES[0],
+      embedLocation: EMBED_LOCATIONS[0],
+      embedPage: '',
+      emailProvider: null,
+    };
+    this.handleChangeSelect = this.handleChangeSelect.bind(this);
+    this.onClickEmailProviders = this.onClickEmailProviders.bind(this);
+    this.onSwitchNextPage = this.onSwitchNextPage.bind(this);
+  }
+
 
   nextStage() {
     const { currentStage, embedLocation } = this.state;
@@ -65,8 +72,28 @@ export default class EmailCampaign extends Component {
     }
   }
 
+  onSwitchNextPage(stage) {
+    if (!this.canBypassStage(stage)) {
+      return;
+    }
+    else {
+      this.nextStage();
+    }
+  }
+
+  handleChangeSelect(e) {
+    const value = e.target.value;
+    this.setState({
+      embedLocation: EMBED_LOCATIONS.find(item => item.key === value),
+    })
+  }
+
+  onClickEmailProviders(item) {
+    this.setState({emailProvider: item});
+  }
+
   render() {
-    const { className, onCampaignFinished } = this.props;
+    const {className} = this.props;
     const {
       currentStage,
       embedLocation,
@@ -95,12 +122,10 @@ export default class EmailCampaign extends Component {
                     name="select"
                     id="embed-location-select"
                     value={embedLocation.key}
-                    onChange={({ target: { value } }) => this.setState({
-                      embedLocation: EMBED_LOCATIONS.find(item => item.key === value),
-                    })}
+                    onChange={this.handleChangeSelect}
                   >
                     {EMBED_LOCATIONS.map(
-                      ({ key, label }, idx) => <option key={idx} value={key}>{label}</option>,
+                      ({key, label}, idx) => <option key={idx} value={key}>{label}</option>,
                     )}
                   </select>
                 </div>
@@ -134,7 +159,7 @@ export default class EmailCampaign extends Component {
             </div>
             <div className={`embed-location ${currentStage.key !== 'embed-location' && 'hidden'}`}>
               <h5 className="embed-title">URL Link to your page with your embedded video</h5>
-              <FormTextField />
+              <FormTextField/>
             </div>
             <div className={`service-provider ${currentStage.key !== 'service-provider' && 'hidden'}`}>
               <ul className="service-provider-inner">
@@ -145,17 +170,17 @@ export default class EmailCampaign extends Component {
                       <li
                         className={`provider-item ${emailProvider && emailProvider.key === item.key && 'selected'}`}
                         key={idx}
-                        onClick={() => this.setState({ emailProvider: item })}
+                        onClick={() => {this.onClickEmailProviders(item)}}
                         data-tip={item.label}
                       >
-                        <img src={item.image} alt={item.label} />
+                        <img src={item.image} alt={item.label}/>
                       </li>
                     ))}
                   </ul>
                 </li>
                 <li className={`service-provider-step ${!emailProvider ? 'hidden' : ''}`}>
                   <span>Copy & Paste this PersonalizedLink™ into your email campaign</span>
-                  <FormTextField />
+                  <FormTextField/>
                 </li>
                 <li className={`service-provider-step ${!emailProvider ? 'hidden' : ''}`}>
                   <span>Send your Personalized email campaign</span>
@@ -172,16 +197,7 @@ export default class EmailCampaign extends Component {
             </button>
             <button
               className={`go-button next ${this.canBypassStage(currentStage) ? '' : 'inactive'}`}
-              onClick={() => {
-                if (!this.canBypassStage(currentStage)) {
-                  return;
-                }
-                if (currentStage.key === STAGES[STAGES.length - 1].key) {
-                  onCampaignFinished();
-                } else {
-                  this.nextStage();
-                }
-              }}
+              onClick={() => {this.onSwitchNextPage(currentStage)}}
             >
               {currentStage.key === STAGES[STAGES.length - 1].key ? 'Done' : 'Next'}
             </button>
