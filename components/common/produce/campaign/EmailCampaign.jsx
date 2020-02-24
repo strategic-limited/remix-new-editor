@@ -1,5 +1,5 @@
 import React, { Component, Fragment } from 'react';
-import { Progress, Input } from 'reactstrap';
+import { Progress } from 'reactstrap';
 import ReactTooltip from 'react-tooltip';
 
 import PropTypes from '../../../../lib/PropTypes';
