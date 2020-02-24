@@ -31,34 +31,34 @@ export default observer(() => {
     <Container>
       <FormTextField
         label="Title"
-        // effect={update('title')}
+        effect={update('title')}
         value={item.title}
       />
       <FormTextField
         label="Description"
         value={item.description}
-        // effect={update('description')}
+        effect={update('description')}
         componentClass="textarea"
       />
       <FormColor
-        // effect={update('background')}
+        effect={update('background')}
         value={item.background}
         label="Background Color"
       />
       <FormList
         label="Tags"
         values={item.tags}
-        // effect={update('tags')}
+        effect={update('tags')}
       />
       <FormCheckboxField
         label="Facebook"
         value={item.allowedSocials && item.allowedSocials.some(s => s === 'facebook')}
-        // effect={updateSocials('facebook')}
+        effect={updateSocials('facebook')}
       />
       <FormCheckboxField
         label="LinkedIn"
         value={item.allowedSocials && item.allowedSocials.some(s => s === 'linkedin')}
-        // effect={updateSocials('linkedin')}
+        effect={updateSocials('linkedin')}
       />
     </Container>
     // todo implement image uploading

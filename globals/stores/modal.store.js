@@ -3,8 +3,8 @@ import { observable, action } from 'mobx';
 import SocialCampaignModal from '../../components/common/produce/campaign/SocialCampaign';
 import EmailCampaingModal from '../../components/common/produce/campaign/EmailCampaign';
 
-export const SOCIAL_CAMPAIGN_MODAL = 'social-campaign';
-export const EMAIL_CAMPAIGN_MODAL = 'email-campaign';
+export const SOCIAL_CAMPAIGN_MODAL = 'socialCampaign';
+export const EMAIL_CAMPAIGN_MODAL = 'emailCampaign';
 
 export default () => {
   const modalIds = observable([]);
@@ -24,22 +24,22 @@ export default () => {
     },
   ];
 
-  const openModal = (modalId) => {
+  const openModal = action ((modalId) => {
     if (!modalId) return;
     if (!modalIds.includes(modalId)) {
       modalIds.push(modalId);
     }
-  };
+  });
 
-  const closeModal = (modalId) => {
+  const closeModal = action ((modalId) => {
     if (!modalId) return;
     modalIds.remove(modalId);
-  };
+  });
 
   return {
     modalIds,
     modals,
-    openModalWindow: action(openModal),
-    closeModalWindow: action(closeModal),
+    openModal,
+    closeModal
   };
 };

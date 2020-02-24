@@ -17,7 +17,7 @@ const getOne = async (store, id) => {
 
 const Home = observer(() => {
   const { query: { project } } = useRouter();
-  const { openModalWindow, closeModalWindow } = useModalStore();
+  const { openModal, closeModal } = useModalStore();
   const projectStore = useProjectStore();
   const asyncHero = useAsync(getOne, [projectStore, project]);
 
@@ -38,8 +38,8 @@ const Home = observer(() => {
         <Col xs={4}>
           <Toolbar items={toolbarItems({
             actions: {
-              openModalWindow,
-              closeModalWindow
+              openModal,
+              closeModal
             }
           })} />
         </Col>

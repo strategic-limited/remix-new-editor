@@ -7,19 +7,19 @@ import EmailCampaign from "./produce/campaign/EmailCampaign";
 import SocialCampaign from "./produce/campaign/SocialCampaign";
 
 const toggleComponent = {
-  'social-campaign' : <SocialCampaign />,
-  'email-campaign' : <EmailCampaign />
+  socialCampaign : <SocialCampaign />,
+  emailCampaign : <EmailCampaign />
 };
 
 const ModalComponent = observer(() => {
   const modalStore = useModalStore();
 
-  const { modalIds, modals, closeModalWindow } = modalStore;
+  const { modalIds, modals, closeModal } = modalStore;
 
-  const modalsToShow = modals.filter(m => modalIds.includes(m.id));
+  const modalsToShow = modals.filter(modalInstance => modalIds.includes(modalInstance.id));
 
   return modalsToShow.map(({ id, className, title }) => {
-    const close = () => closeModalWindow(id);
+    const close = () => closeModal(id);
 
     return (
       <Modal key={id} isOpen toggle={close} className={className} backdrop={"static"}>
