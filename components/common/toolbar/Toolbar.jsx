@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { Container } from 'reactstrap';
 import SVGInline from 'react-svg-inline';
@@ -37,7 +36,7 @@ Toolbar.propTypes = {
     label: PropTypes.string.isRequired,
     icon: PropTypes.string.isRequired,
     items: PropTypes.arrayOf(PropTypes.shape({
-      action: PropTypes.func.isRequired,
+      action: PropTypes.func,
       label: PropTypes.string.isRequired,
       icon: PropTypes.string.isRequired,
     })),
