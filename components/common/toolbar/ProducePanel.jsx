@@ -8,7 +8,7 @@ const ProducePanel = ({ items }) => {
   const [activeTab, setActiveTab] = React.useState(items[0].label);
 
   const activeTabItem = items.find(i => i.label === activeTab);
-  const {renderer: Panel, items: panelItems = [] } = activeTabItem;
+  const { renderer: Panel, items: panelItems = [] } = activeTabItem;
 
   return (
     <Container>
@@ -23,7 +23,7 @@ const ProducePanel = ({ items }) => {
           </button>
         ))}
       </div>
-      <Panel items={panelItems}/>
+      <Panel items={panelItems} />
     </Container>
   );
 };

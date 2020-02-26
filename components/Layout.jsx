@@ -6,7 +6,7 @@ import PropTypes from '../lib/PropTypes';
 import 'styles/index.scss';
 
 import { init, initCreateStores } from '../globals/storesCreator';
-import ModalComponent from "./common/ModalComponent";
+import ModalComponent from './common/ModalComponent';
 
 class Layout extends Component {
   static async getInitialProps({ query, req }, preloader) {
