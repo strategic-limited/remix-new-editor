@@ -17,7 +17,10 @@ module.exports = {
 },
   "rules": {
   "prettier/prettier": ["error", { "singleQuote": true }],
-  "no-undef": 1
+  "no-undef": 1,
+  "@typescript-eslint/no-var-requires":1,
+  "@typescript-eslint/camelcase":1,
+  "@typescript-eslint/no-empty-function":1
 },
   "settings": {
   "react": {
