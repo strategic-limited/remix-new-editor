@@ -6,8 +6,10 @@ import { Col, Container, Row } from 'reactstrap';
 
 import Header from './Header';
 import Toolbar from './common/toolbar/Toolbar';
+
 import useProjectStore from './hooks/useProjectStore';
 import useModalStore from './hooks/useModalStore';
+
 import toolbarItems from '../lib/generators/toolbarItemsGenerator';
 
 
@@ -36,12 +38,14 @@ const Home = observer(() => {
       <Header />
       <Row className="controls" noGutters>
         <Col xs={4}>
-          <Toolbar items={toolbarItems({
-            actions: {
-              openModal,
-              closeModal
-            }
-          })} />
+          <Toolbar
+            items={toolbarItems({
+              actions: {
+                openModal,
+                closeModal,
+              },
+            })}
+          />
         </Col>
         <Col xs={4}>
           Hi!

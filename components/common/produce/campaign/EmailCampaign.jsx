@@ -1,34 +1,33 @@
 import React, { Component, Fragment } from 'react';
 import { Progress } from 'reactstrap';
 import ReactTooltip from 'react-tooltip';
+import { observer } from 'mobx-react';
+import { observable, action } from 'mobx';
 
 import PropTypes from '../../../../lib/PropTypes';
-import FormTextField from "../../../form/FormTextField";
-import FormCheckboxField from "../../../form/FormCheckboxField";
-import { STAGES, EMBED_LOCATIONS, EMAIL_PROVIDERS } from '../../../../lib/consts';
+import FormTextField from '../../../form/FormTextField';
+import FormCheckboxField from '../../../form/FormCheckboxField';
+import { STAGES, EMBED_LOCATIONS, EMAIL_PROVIDERS } from '../../../../lib/consts/email.campaign.consts';
 
+@observer
 export default class EmailCampaign extends Component {
   static propTypes = {
     className: PropTypes.string,
     onCampaignFinished: PropTypes.func,
   };
 
-  constructor(props) {
-    super(props);
-    this.state = {
-      currentStage: STAGES[0],
-      embedLocation: EMBED_LOCATIONS[0],
-      embedPage: '',
-      emailProvider: null,
-    };
-    this.handleChangeSelect = this.handleChangeSelect.bind(this);
-    this.onClickEmailProviders = this.onClickEmailProviders.bind(this);
-    this.onSwitchNextPage = this.onSwitchNextPage.bind(this);
-  }
+  @observable
+  currentStage = STAGES[0];
+  @observable
+  embedLocation = EMBED_LOCATIONS[0];
+  @observable
+  embedPage = '';
+  @observable
+  emailProvider = null;
 
-
-  nextStage() {
-    const { currentStage, embedLocation } = this.state;
+  @action
+  nextStage = () => {
+    const { currentStage, embedLocation } = this;
     let nextStageIdx = Math.min(
       STAGES.findIndex(item => currentStage.key === item.key) + 1,
       STAGES.length - 1,
@@ -36,11 +35,12 @@ export default class EmailCampaign extends Component {
     if (STAGES[nextStageIdx].key === 'embed-location' && embedLocation.key === 'default') {
       nextStageIdx += 1;
     }
-    this.setState({ currentStage: STAGES[nextStageIdx] });
-  }
+    this.currentStage = STAGES[nextStageIdx];
+  };
 
-  prevStage() {
-    const { currentStage, embedLocation } = this.state;
+  @action
+  prevStage = () => {
+    const { currentStage, embedLocation } = this;
     let prevStageIdx = Math.min(
       STAGES.findIndex(item => currentStage.key === item.key) - 1,
       0,
@@ -48,15 +48,16 @@ export default class EmailCampaign extends Component {
     if (STAGES[prevStageIdx].key === 'embed-location' && embedLocation.key === 'default') {
       prevStageIdx -= 1;
     }
-    this.setState({ currentStage: STAGES[prevStageIdx] });
-  }
+    this.currentStage = STAGES[prevStageIdx];
+  };
 
-  canBypassStage(stage) {
+  @action
+  canBypassStage = (stage) => () => {
     const {
       isLoading,
       embedPage,
       emailProvider,
-    } = this.state;
+    } = this;
     if (isLoading) {
       return false;
     }
@@ -70,36 +71,37 @@ export default class EmailCampaign extends Component {
       default:
         return false;
     }
-  }
+  };
 
-  onSwitchNextPage(stage) {
-    if (!this.canBypassStage(stage)) {
-      return;
-    }
-    else {
+  @action
+  onSwitchNextPage = (currentStage) => () =>  {
+    if (!this.canBypassStage(currentStage)) {
+
+    } else {
       this.nextStage();
     }
-  }
+  };
 
-  handleChangeSelect(e) {
-    const value = e.target.value;
-    this.setState({
-      embedLocation: EMBED_LOCATIONS.find(item => item.key === value),
-    })
-  }
+  @action
+  handleChangeSelect = (e) => {
+    const { value } = e.target;
+    this.embedLocation = EMBED_LOCATIONS.find(item => item.key === value)
+  };
 
-  onClickEmailProviders(item) {
-    this.setState({emailProvider: item});
-  }
+  @action
+  onClickEmailProviders = (item) => () => {
+    console.log(item)
+    this.emailProvider = item;
+  };
 
   render() {
-    const {className} = this.props;
+    const { className } = this.props;
     const {
       currentStage,
       embedLocation,
       embedPage,
       emailProvider,
-    } = this.state;
+    } = this;
 
     return (
       <Fragment>
@@ -125,20 +127,14 @@ export default class EmailCampaign extends Component {
                     onChange={this.handleChangeSelect}
                   >
                     {EMBED_LOCATIONS.map(
-                      ({key, label}, idx) => <option key={idx} value={key}>{label}</option>,
+                      ({ key, label }, idx) => <option key={idx} value={key}>{label}</option>,
                     )}
                   </select>
                 </div>
                 <div className="row embed-group">
                   <FormCheckboxField
                     label="Preload"
-                    value={true}
-                  />
-                </div>
-                <div className="row embed-group">
-                  <FormCheckboxField
-                    label="Autoplay"
-                    value={false}
+                    value
                   />
                 </div>
               </div>
@@ -159,7 +155,7 @@ export default class EmailCampaign extends Component {
             </div>
             <div className={`embed-location ${currentStage.key !== 'embed-location' && 'hidden'}`}>
               <h5 className="embed-title">URL Link to your page with your embedded video</h5>
-              <FormTextField/>
+              <FormTextField />
             </div>
             <div className={`service-provider ${currentStage.key !== 'service-provider' && 'hidden'}`}>
               <ul className="service-provider-inner">
@@ -170,17 +166,17 @@ export default class EmailCampaign extends Component {
                       <li
                         className={`provider-item ${emailProvider && emailProvider.key === item.key && 'selected'}`}
                         key={idx}
-                        onClick={() => {this.onClickEmailProviders(item)}}
+                        onClick={this.onClickEmailProviders(item)}
                         data-tip={item.label}
                       >
-                        <img src={item.image} alt={item.label}/>
+                        <img src={item.image} alt={item.label} />
                       </li>
                     ))}
                   </ul>
                 </li>
                 <li className={`service-provider-step ${!emailProvider ? 'hidden' : ''}`}>
                   <span>Copy & Paste this PersonalizedLink™ into your email campaign</span>
-                  <FormTextField/>
+                  <FormTextField />
                 </li>
                 <li className={`service-provider-step ${!emailProvider ? 'hidden' : ''}`}>
                   <span>Send your Personalized email campaign</span>
@@ -191,13 +187,13 @@ export default class EmailCampaign extends Component {
           <div className="controls">
             <button
               className={`go-button back ${currentStage.key === STAGES[0].key ? 'hidden' : ''}`}
-              onClick={() => this.prevStage()}
+              onClick={this.prevStage}
             >
               Back
             </button>
             <button
               className={`go-button next ${this.canBypassStage(currentStage) ? '' : 'inactive'}`}
-              onClick={() => {this.onSwitchNextPage(currentStage)}}
+              onClick={this.onSwitchNextPage(currentStage)}
             >
               {currentStage.key === STAGES[STAGES.length - 1].key ? 'Done' : 'Next'}
             </button>

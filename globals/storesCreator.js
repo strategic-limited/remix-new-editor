@@ -123,7 +123,7 @@ export async function initCreateStores(isServer, source, req, preloader) {
       common: creator.common,
       api: new ApiStore({ request: creator.request }),
       projectStore: new ProjectStore({ request: creator.request }),
-      modalStore: ModalStore({ request: creator.request})
+      modalStore: ModalStore(),
     };
   }
   if (preloader) {

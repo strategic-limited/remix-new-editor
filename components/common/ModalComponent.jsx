@@ -1,14 +1,15 @@
-import * as React from 'react';
+import React from 'react';
 import { observer } from 'mobx-react';
 import { Button, Modal, ModalHeader, ModalBody, ModalFooter } from 'reactstrap';
 
 import useModalStore from '../hooks/useModalStore';
-import EmailCampaign from "./produce/campaign/EmailCampaign";
-import SocialCampaign from "./produce/campaign/SocialCampaign";
+// eslint-disable-next-line import/no-named-as-default,import/no-named-as-default-member
+import EmailCampaign from './produce/campaign/EmailCampaign';
+import SocialCampaign from './produce/campaign/SocialCampaign';
 
 const toggleComponent = {
-  socialCampaign : <SocialCampaign />,
-  emailCampaign : <EmailCampaign />
+  socialCampaign: <SocialCampaign />,
+  emailCampaign: <EmailCampaign />,
 };
 
 const ModalComponent = observer(() => {
@@ -22,7 +23,7 @@ const ModalComponent = observer(() => {
     const close = () => closeModal(id);
 
     return (
-      <Modal key={id} isOpen toggle={close} className={className} backdrop={"static"}>
+      <Modal key={id} isOpen toggle={close} className={className} backdrop="static">
         <ModalHeader toggle={close}>{title}</ModalHeader>
         <ModalBody>
           {toggleComponent[id]}
