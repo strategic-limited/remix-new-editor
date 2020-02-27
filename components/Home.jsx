@@ -6,7 +6,6 @@ import { Col, Container, Row } from 'reactstrap';
 
 import Header from './Header';
 import Toolbar from './common/toolbar/Toolbar';
-
 import useProjectStore from './hooks/useProjectStore';
 import useModalStore from './hooks/useModalStore';
 import toolbarItems from '../lib/generators/toolbarItemsGenerator';

@@ -90,7 +90,6 @@ export default class EmailCampaign extends Component {
 
   @action
   onClickEmailProviders = (item) => () => {
-    console.log(item)
     this.emailProvider = item;
   };
 
