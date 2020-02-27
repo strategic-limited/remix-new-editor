@@ -24,7 +24,9 @@
     "isomorphic-fetch": false
   },
   "dependencies": {
+    "@types/node": "^13.7.6",
     "@zeit/next-sass": "1.0.1",
+    "@zeit/next-typescript": "^1.1.1",
     "autoprefixer": "9.7.4",
     "babel-plugin-module-resolver": "4.0.0",
     "babel-plugin-transform-decorators-legacy": "1.3.5",
@@ -74,6 +76,7 @@
     "sass-loader": "8.0.2",
     "svg-inline-loader": "0.8.0",
     "throng": "4.0.0",
+    "typescript": "^3.8.2",
     "validator": "12.2.0",
     "webmaker-auth": "git://github.com/strategic-limited/webmaker-auth2#ba029fd7b9107044ffac02f114ecfec72147a794",
     "webpack": "4.41.5"
