@@ -9,9 +9,7 @@ import Toolbar from './common/toolbar/Toolbar';
 
 import useProjectStore from './hooks/useProjectStore';
 import useModalStore from './hooks/useModalStore';
-
 import toolbarItems from '../lib/generators/toolbarItemsGenerator';
-
 
 const getOne = async (store, id) => {
   await store.getOne(id);
