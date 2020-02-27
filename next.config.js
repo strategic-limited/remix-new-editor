@@ -2,23 +2,24 @@ const path = require('path');
 const glob = require('glob');
 const withSass = require('@zeit/next-sass');
 
+const withTypescript = require('@zeit/next-typescript');
+module.exports = withTypescript();
+
 module.exports = withSass({
   exportPathMap() {
     return {
       '/': { page: '/' },
-      '/index': { page: '/index' },
+      '/index': { page: '/index' }
     };
   },
-  webpack: (config) => {
-    config.module.rules.push(
-      {
-        test: /\.svg$/,
-        loader: 'svg-inline-loader',
-      },
-    );
+  webpack: config => {
+    config.module.rules.push({
+      test: /\.svg$/,
+      loader: 'svg-inline-loader'
+    });
     config.resolve.alias = {
       ...config.resolve.alias,
-      styles: './styles',
+      styles: './styles'
     };
     return config;
   },
@@ -27,7 +28,7 @@ module.exports = withSass({
       includePaths: ['styles', 'node_modules']
         .map(d => path.join(__dirname, d))
         .map(g => glob.sync(g))
-        .reduce((a, c) => a.concat(c), []),
-    },
-  },
+        .reduce((a, c) => a.concat(c), [])
+    }
+  }
 });

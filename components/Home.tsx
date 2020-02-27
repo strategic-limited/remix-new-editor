@@ -16,12 +16,8 @@ class Home extends Component {
           <Col xs={4}>
             <Toolbar items={toolbarItems} />
           </Col>
-          <Col xs={4}>
-            Hi!
-          </Col>
-          <Col xs={4}>
-            Hi again!
-          </Col>
+          <Col xs={4}>Hi!</Col>
+          <Col xs={4}>Hi again!</Col>
         </Row>
         <Row className="timeline" noGutters />
       </Container>

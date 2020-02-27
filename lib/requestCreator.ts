@@ -32,12 +32,10 @@ function createURL(hostname, path, isServer) {
  * @param refreshFn
  * @returns {Function}
  */
-export default (
-  hostname,
-  authorization,
-  isServer = false,
-  refreshFn,
-) => async (url, requestOptions = {}) => {
+export default (hostname, authorization, isServer = false, refreshFn) => async (
+  url,
+  requestOptions = {}
+) => {
   let currentAuthorization = authorization;
   /**
    * Parse response
@@ -60,12 +58,14 @@ export default (
     const isJSON = contentType && contentType.includes('json');
     const response = resp[isJSON ? 'json' : 'text']();
 
-    return resp.ok ? response : response.then((err) => {
-      if (process.env.DEV) {
-        console.error('requestError:', err);
-      }
-      throw err;
-    });
+    return resp.ok
+      ? response
+      : response.then(err => {
+          if (process.env.DEV) {
+            console.error('requestError:', err);
+          }
+          throw err;
+        });
   }
 
   const requestURL = createURL(hostname, url, isServer);
@@ -79,7 +79,7 @@ export default (
     requestOptions.body = JSON.stringify(requestOptions.body);
     Object.assign(requestOptions.headers, {
       Accept: 'application/json',
-      'Content-Type': 'application/json',
+      'Content-Type': 'application/json'
     });
   }
   if (process.env.DEV) {

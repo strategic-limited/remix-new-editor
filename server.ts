@@ -1,11 +1,10 @@
-
 const dev = process.env.NODE_ENV !== 'production';
 
 const express = require('express');
 const compression = require('compression');
 const next = require('next');
 const mobxReact = require('mobx-react');
-const { port, forceSsl, nakedRun } = require('./config/config');
+const { port, forceSsl, nakedRun } = require('./config/config.ts');
 
 const app = next({ dev });
 const handle = app.getRequestHandler();
@@ -13,7 +12,7 @@ const handle = app.getRequestHandler();
 // const checkAccess = require('./lib/express/check-access');
 // const { processForm, isValidMedia, mediaUpload } = require('./lib/express/media-upload');
 // const { join } = require('./lib/express/video-processing');
-const getContentType = require('./lib/express/get-content-type');
+const getContentType = require('./lib/express/get-content-type.ts');
 
 mobxReact.useStaticRendering(true);
 

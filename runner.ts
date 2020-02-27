@@ -3,8 +3,7 @@
  * Created by Eugene Butusov on 18/09/2017.
  */
 const throng = require('throng');
-const config = require('./config/config');
-
+const config = require('./config/config.ts');
 
 // eslint-disable-next-line no-unused-vars
 let newrelic;
@@ -14,7 +13,7 @@ if (config.newRelic.enabled) {
   newrelic = {
     getBrowserTimingHeader() {
       return '<!-- New Relic RUM disabled -->';
-    },
+    }
   };
 }
 // require('newrelic');
@@ -25,5 +24,5 @@ throng({
   workers: WORKERS,
   lifetime: Infinity,
   master: () => console.log('Loading app...'),
-  start: () => require('./server.js'),
+  start: () => require('./server.ts')
 });

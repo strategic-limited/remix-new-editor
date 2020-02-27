@@ -9,7 +9,7 @@ const s3 = (() => {
     bucket: config.s3.bucket,
     key: config.s3.key,
     secret: config.s3.secret,
-    domain: config.s3.domain,
+    domain: config.s3.domain
   };
   const s3lib = emulated ? mox : knox;
   return s3lib.createClient(options);
@@ -23,7 +23,7 @@ module.exports.mediaClient = (() => {
     bucket: config.s3.mediaBucket,
     key: config.s3.key,
     secret: config.s3.secret,
-    domain: config.s3.domain,
+    domain: config.s3.domain
   };
   const s3lib = emulated ? mox : knox;
   return s3lib.createClient(options);

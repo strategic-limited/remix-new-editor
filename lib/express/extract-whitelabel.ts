@@ -4,7 +4,7 @@
 
 const {
   app: { prefix: PREFIX },
-  prefixes,
+  prefixes
 } = require('../../config/config');
 
 const HEADER_NAME = 'wl-domain';
@@ -45,7 +45,7 @@ module.exports = (req, res, next) => {
       },
       getProjectsUrl() {
         return `${req.protocol}://${prefixes.projects}.${whiteLabelDomain}`;
-      },
+      }
     };
   }
 

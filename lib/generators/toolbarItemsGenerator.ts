@@ -29,127 +29,127 @@ export const elementItems = [
     action: () => {},
     label: 'VR Text',
     icon: svgVRText,
-    disabled: true,
+    disabled: true
   },
   {
     action: () => {},
     label: 'Text Mask',
     icon: svgTextMask,
-    disabled: false,
+    disabled: false
   },
   {
     action: () => {},
     label: 'Pop-up',
     icon: svgPopUp,
-    disabled: false,
+    disabled: false
   },
   {
     action: () => {},
     label: 'Google Map',
     icon: svgMaps,
-    disabled: false,
+    disabled: false
   },
   {
     action: () => {},
     label: 'Image',
     icon: svgImage,
-    disabled: false,
+    disabled: false
   },
   {
     action: () => {},
     label: 'VR Image',
     icon: svgVRImage,
-    disabled: false,
+    disabled: false
   },
   {
     action: () => {},
     label: 'Loop',
     icon: svgLoop,
-    disabled: false,
+    disabled: false
   },
   {
     action: () => {},
     label: 'Skip',
     icon: svgSkip,
-    disabled: false,
+    disabled: false
   },
   {
     action: () => {},
     label: 'Pause',
     icon: svgPause,
-    disabled: false,
+    disabled: false
   },
   {
     action: () => {},
     label: 'Lead Gen',
     icon: svgLeadGen,
-    disabled: false,
+    disabled: false
   },
   {
     action: () => {},
     label: 'Wikipedia',
     icon: svgWiki,
-    disabled: false,
+    disabled: false
   },
   {
     action: () => {},
     label: '3D Model',
     icon: svg3D,
-    disabled: false,
+    disabled: false
   },
   {
     action: () => {},
     label: 'Social',
     icon: svgSocial,
-    disabled: false,
+    disabled: false
   },
   {
     action: () => {},
     label: 'lower third',
     icon: svgLowerThirds,
-    disabled: false,
+    disabled: false
   },
   {
     action: () => {},
     label: 'Sketch',
     icon: svgSketchEditor,
-    disabled: false,
+    disabled: false
   },
   {
     action: () => {},
     label: 'Audio',
     icon: svgAudio,
-    disabled: false,
+    disabled: false
   },
   {
     action: () => {},
     label: 'Animation',
     icon: svgAnimation,
-    disabled: false,
+    disabled: false
   },
   {
     action: () => {},
     label: 'Transitions',
     icon: svgTransitions,
-    disabled: false,
-  },
+    disabled: false
+  }
 ];
 
 export default [
   {
     label: 'Add Media',
     icon: svgAddMedia,
-    renderer: MediaPanel,
+    renderer: MediaPanel
   },
   {
     label: 'Elements',
     icon: svgElements,
     items: elementItems,
-    renderer: ElementsPanel,
+    renderer: ElementsPanel
   },
   {
     label: 'Produce',
     icon: svgProduce,
-    renderer: ProducePanel,
-  },
+    renderer: ProducePanel
+  }
 ];

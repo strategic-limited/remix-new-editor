@@ -37,7 +37,7 @@ class Layout extends Component {
 Layout.propTypes = {
   children: PropTypes.element.isRequired,
   // eslint-disable-next-line react/forbid-prop-types
-  store: PropTypes.any,
+  store: PropTypes.any
 };
 
 export default Layout;

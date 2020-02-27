@@ -9,7 +9,9 @@ const Toolbar = ({ items }) => {
 
   // FIXME: Probably, we should refactor the line below when all the panels are implemented
   //        as not all the panels will have the `items` array to render
-  const { items: tabContent = [], renderer: TabRenderer } = items.find(i => i.label === activeTab);
+  const { items: tabContent = [], renderer: TabRenderer } = items.find(
+    i => i.label === activeTab
+  );
 
   return (
     <Container className="toolbar-container">
@@ -21,7 +23,12 @@ const Toolbar = ({ items }) => {
             onClick={() => setActiveTab(label)}
             type="button"
           >
-            <SVGInline className="toolbar-tab-icon" classSuffix="-inline" svg={icon} cleanup={['title']} />
+            <SVGInline
+              className="toolbar-tab-icon"
+              classSuffix="-inline"
+              svg={icon}
+              cleanup={['title']}
+            />
             <span className="toolbar-tab-title">{label}</span>
           </button>
         ))}
@@ -32,16 +39,20 @@ const Toolbar = ({ items }) => {
 };
 
 Toolbar.propTypes = {
-  items: PropTypes.arrayOf(PropTypes.shape({
-    label: PropTypes.string.isRequired,
-    icon: PropTypes.string.isRequired,
-    items: PropTypes.arrayOf(PropTypes.shape({
-      action: PropTypes.func.isRequired,
+  items: PropTypes.arrayOf(
+    PropTypes.shape({
       label: PropTypes.string.isRequired,
       icon: PropTypes.string.isRequired,
-    })),
-    renderer: PropTypes.func.isRequired,
-  })).isRequired,
+      items: PropTypes.arrayOf(
+        PropTypes.shape({
+          action: PropTypes.func.isRequired,
+          label: PropTypes.string.isRequired,
+          icon: PropTypes.string.isRequired
+        })
+      ),
+      renderer: PropTypes.func.isRequired
+    })
+  ).isRequired
 };
 
 export default Toolbar;

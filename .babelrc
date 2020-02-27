@@ -22,7 +22,7 @@
     ]
   ],
   "presets": [
-    "next/babel"
+    "next/babel","@zeit/next-typescript/babel"
   ],
   "ignore": []
 }

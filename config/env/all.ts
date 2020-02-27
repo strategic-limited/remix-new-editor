@@ -2,12 +2,12 @@ module.exports = {
   port: process.env.PORT || 3001,
   self: process.env.SELF,
   app: {
-    prefix: process.env.APP_PREFIX || 'go',
+    prefix: process.env.APP_PREFIX || 'go'
   },
   backend: {
     url: process.env.BACKEND || 'dev-api.vidcloud.io',
     clientId: process.env.BACKEND_CLIENT_ID || 'service',
-    clientSecret: process.env.BACKEND_CLIENT_SECRET || 'q39Jy70X6ao9dTca',
+    clientSecret: process.env.BACKEND_CLIENT_SECRET || 'q39Jy70X6ao9dTca'
   },
   editor: process.env.EDITOR || 'dev-app.vidcloud.io',
   assetsPath: process.env.ASSETS_PATH || 'dev-cdn.vidcloud.io/resources/go',
@@ -15,7 +15,7 @@ module.exports = {
   nakedRun: process.env.NAKED_RUN || false,
   client: {
     id: process.env.CLIENT_ID || 'service',
-    secret: process.env.CLIENT_SECRET || 'q39Jy70X6ao9dTca',
+    secret: process.env.CLIENT_SECRET || 'q39Jy70X6ao9dTca'
   },
   access: {
     minAuthLevel: process.env.MIN_AUTH_LEVEL || 5,
@@ -24,33 +24,35 @@ module.exports = {
       generator: process.env.GO_TEMPLATE_GENERATOR || 'go:generator',
       cta: process.env.GO_CTA_LIBRARY || 'go:cta',
       leadgen: process.env.GO_LEAD_GENERATOR || 'go:leadgen',
-      retarget: process.env.GO_RETARGET || 'optinCode',
-    },
+      retarget: process.env.GO_RETARGET || 'optinCode'
+    }
   },
   loginServer: {
     url: process.env.LOGIN_SERVER_URL || 'http://localhost:1340',
     authUrl: process.env.AUTH_SERVER_URL || 'http://localhost:8888',
-    urlWithAuth: process.env.LOGIN_SERVER_URL_WITH_AUTH || 'http://testuser:password@localhost:1340',
+    urlWithAuth:
+      process.env.LOGIN_SERVER_URL_WITH_AUTH ||
+      'http://testuser:password@localhost:1340',
     username: process.env.LOGIN_USERNAME || 'testuser',
-    password: process.env.LOGIN_PASSWORD || 'password',
+    password: process.env.LOGIN_PASSWORD || 'password'
   },
   secret: process.env.SECRET || 'dummy secret value',
   appHostname: process.env.APP_HOSTNAME || 'http://localhost:3000',
   cookieDomain: process.env.COOKIE_DOMAIN || '',
   forceSsl: process.env.FORCE_SSL || false,
   pagination: {
-    perPage: process.env.PAGINATION_PER_PAGE || 25,
+    perPage: process.env.PAGINATION_PER_PAGE || 25
   },
   loaderIo: {
-    key: process.env.LOADER_IO_KEY || '',
+    key: process.env.LOADER_IO_KEY || ''
   },
   intercom: {
     appId: process.env.INTERCOM_APP_ID,
-    secret: process.env.INTERCOM_SECRET,
+    secret: process.env.INTERCOM_SECRET
   },
   newRelic: {
     enabled: process.env.NEW_RELIC_ENABLED || false,
-    key: process.env.NEW_RELIC_LICENSE_KEY || '',
+    key: process.env.NEW_RELIC_LICENSE_KEY || ''
   },
   useWhiteLabels: process.env.USE_WHITE_LABELS || false,
   prefixes: {
@@ -60,7 +62,7 @@ module.exports = {
     editor: process.env.EDITOR_PREFIX || 'app',
     cdn: process.env.CDN_PREFIX || 'cdn',
     projects: process.env.PROJECTS_PREFIX || 'projects',
-    play: process.env.PLAY_PREFIX || 'play',
+    play: process.env.PLAY_PREFIX || 'play'
   },
   s3: {
     cdn: process.env.CDN_HOSTNAME || '',
@@ -70,14 +72,18 @@ module.exports = {
     bucket: process.env.S3_BUCKET || 'videoremix',
     mediaBucket: process.env.S3_MEDIA_BUCKET || '',
     secret: process.env.S3_SECRET || 'rVsDp2sM1AyaebUqY3WY9vDefDIE/s6WbqePUVYz',
-    domain: process.env.S3_DOMAIN || 'http://videoremix.s3-website-us-west-1.amazonaws.com',
+    domain:
+      process.env.S3_DOMAIN ||
+      'http://videoremix.s3-website-us-west-1.amazonaws.com',
     emulation: process.env.S3_EMULATION || false,
-    publishLifetime: process.env.S3_PUBLISH_LIFETIME || 3600,
+    publishLifetime: process.env.S3_PUBLISH_LIFETIME || 3600
   },
   video: {
     maxThreads: process.env.MAX_VIDEO_THREADS || 2,
     maxDuration: process.env.MAX_VIDEO_DURATION || 60, // in seconds
-    maxSize: process.env.MAX_VIDEO_SIZE || 100 * 1024 * 1024, // in bytes
+    maxSize: process.env.MAX_VIDEO_SIZE || 100 * 1024 * 1024 // in bytes
   },
-  posterframe: process.env.DEFAULT_POSTERFRAME || 'https://cdn.vidcloud.io/resources/go/posterframe_default.jpg',
+  posterframe:
+    process.env.DEFAULT_POSTERFRAME ||
+    'https://cdn.vidcloud.io/resources/go/posterframe_default.jpg'
 };

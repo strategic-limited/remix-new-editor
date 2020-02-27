@@ -8,12 +8,12 @@
     "npm": "5.5.1"
   },
   "scripts": {
-    "dev": "node runner.js",
+    "dev": "node runner.ts",
     "build": "next build && next export",
-    "eslint": "eslint .",
+    "eslint": "eslint './**/*.{ts,tsx}' --fix",
     "export": "cross-env NODE_ENV=production next export",
     "postinstall": "npm run build",
-    "start": "cross-env NODE_ENV=production node runner.js",
+    "start": "cross-env NODE_ENV=production node runner.ts",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
@@ -80,7 +80,14 @@
   },
   "devDependencies": {
     "@babel/plugin-proposal-decorators": "7.8.3",
+    "@types/react": "^16.9.23",
+    "@typescript-eslint/eslint-plugin": "^2.21.0",
+    "@typescript-eslint/parser": "^2.21.0",
     "babel-eslint": "10.0.3",
+    "eslint-config-prettier": "^6.10.0",
+    "eslint-config-react": "^1.1.7",
+    "eslint-plugin-prettier": "^3.1.2",
+    "prettier": "^1.19.1",
     "raw-loader": "4.0.0"
   }
 }

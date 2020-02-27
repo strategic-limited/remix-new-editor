@@ -10,10 +10,14 @@ import requestCreator from '../lib/requestCreator';
 
 let store = null;
 
-const AUTH_DATA_CONFIG = { accessToken: 'accessToken', refreshToken: 'refreshToken', path: '/' };
+const AUTH_DATA_CONFIG = {
+  accessToken: 'accessToken',
+  refreshToken: 'refreshToken',
+  path: '/'
+};
 const JOB_STATES = {
   DRAFT: 'draft',
-  QUEUED: 'queued',
+  QUEUED: 'queued'
 };
 
 class Store {
@@ -37,7 +41,7 @@ class Store {
     clientSecret: null,
     facebook: null,
     integrations: {},
-    push: {},
+    push: {}
   };
 
   @observable
@@ -65,7 +69,9 @@ class Store {
     Object.assign(this, source);
     const { common } = this;
     this.perPage = common.pagination.perPage;
-    this.clientAuthHeader = `Basic ${btoa(`${common.clientId}:${common.clientSecret}`)}`;
+    this.clientAuthHeader = `Basic ${btoa(
+      `${common.clientId}:${common.clientSecret}`
+    )}`;
     const accessToken = Cookies.get(AUTH_DATA_CONFIG.accessToken);
     this.setupNetworkServices(accessToken, isServer);
   }
@@ -75,9 +81,11 @@ class Store {
   }
 
   isFeatureAvailable(featureName) {
-    return this.currentUser
-      && this.currentUser.features[featureName]
-      && this.currentUser.features[featureName].state === 'enabled';
+    return (
+      this.currentUser &&
+      this.currentUser.features[featureName] &&
+      this.currentUser.features[featureName].state === 'enabled'
+    );
   }
 
   createUser(body) {
@@ -85,15 +93,15 @@ class Store {
       method: 'POST',
       body,
       headers: {
-        Authorization: this.clientAuthHeader,
-      },
+        Authorization: this.clientAuthHeader
+      }
     });
   }
 
   async saveUser(body) {
     const user = await this.request('/api/users/me', {
       method: 'PATCH',
-      body,
+      body
     });
     if (user) {
       runInAction(() => {
@@ -105,7 +113,7 @@ class Store {
 
   fetchUser(id) {
     return this.request(`/api/users/${id}?serialized=true`, {
-      method: 'GET',
+      method: 'GET'
     });
   }
 
@@ -131,17 +139,19 @@ class Store {
   // }
 
   async fetchRenderQuota() {
-    this.renderQuota = await this.request('/api/users/me/rendering/jobs/quota', {
-      method: 'GET',
-    });
+    this.renderQuota = await this.request(
+      '/api/users/me/rendering/jobs/quota',
+      {
+        method: 'GET'
+      }
+    );
     return this.renderQuota;
   }
 
   async fetchAssets() {
-    let response = await this.assetsRequest(
-      'audios/index.json', {
-        method: 'GET',
-      });
+    let response = await this.assetsRequest('audios/index.json', {
+      method: 'GET'
+    });
     response.reverse();
     response = _.uniqBy(response, 'url');
     return response.slice(0, 99);
@@ -152,13 +162,13 @@ class Store {
       method: 'POST',
       body: { grant_type: 'password', ...body },
       headers: {
-        Authorization: this.clientAuthHeader,
-      },
+        Authorization: this.clientAuthHeader
+      }
     });
     const {
       access_token: accessToken,
       refresh_token: refreshToken,
-      expires_in: expiresIn,
+      expires_in: expiresIn
     } = resp;
     this.saveAuthData(accessToken, refreshToken, expiresIn);
     this.setupNetworkServices(accessToken);
@@ -176,48 +186,57 @@ class Store {
   }
 
   subscribeToWebPush(subscription) {
+    return this.request('/api/users/me/push/subscribe', {
+      method: 'POST',
+      body: subscription
+    });
+  }
+
+  fetchFootages({
+    count = 0,
+    query = '',
+    filter = {},
+    orderBy = { updatedAt: -1 }
+  }) {
+    const page = Math.ceil(count / this.perPage);
     return this.request(
-      '/api/users/me/push/subscribe', {
-        method: 'POST',
-        body: subscription,
-      },
+      `/api/rendering/footages/templates?perPage=${this.perPage}&page=${page +
+        1}&q=${query}&filter=${JSON.stringify(filter)}&orderBy=${JSON.stringify(
+        orderBy
+      )}`,
+      {
+        method: 'GET'
+      }
     );
   }
 
-  fetchFootages({ count = 0, query = '', filter = {}, orderBy = { updatedAt: -1 } }) {
+  fetchCourses({
+    count = 0,
+    query = '',
+    filter = {},
+    orderBy = { updatedAt: -1 }
+  }) {
     const page = Math.ceil(count / this.perPage);
     return this.request(
-      `/api/rendering/footages/templates?perPage=${
-        this.perPage
-      }&page=${page + 1}&q=${query}&filter=${
-        JSON.stringify(filter)
-      }&orderBy=${JSON.stringify(orderBy)}`, {
-        method: 'GET',
-      });
-  }
-
-  fetchCourses({ count = 0, query = '', filter = {}, orderBy = { updatedAt: -1 } }) {
-    const page = Math.ceil(count / this.perPage);
-    return this.request(
-      `/api/courses/owned?perPage=${
-        this.perPage
-      }&page=${page + 1}&q=${query}&filter=${
-        JSON.stringify(filter)
-      }&orderBy=${JSON.stringify(orderBy)}`, {
-        method: 'GET',
-      });
+      `/api/courses/owned?perPage=${this.perPage}&page=${page +
+        1}&q=${query}&filter=${JSON.stringify(filter)}&orderBy=${JSON.stringify(
+        orderBy
+      )}`,
+      {
+        method: 'GET'
+      }
+    );
   }
 
   fetchPayments({ count = 0, query = '', filter = {} }) {
     const page = Math.ceil(count / this.perPage);
     return this.request(
-      `/api/users/me/payments?perPage=${
-        this.perPage
-      }&page=${page + 1}&q=${query}&filter=${
-        JSON.stringify(filter)
-      }`, {
-        method: 'GET',
-      });
+      `/api/users/me/payments?perPage=${this.perPage}&page=${page +
+        1}&q=${query}&filter=${JSON.stringify(filter)}`,
+      {
+        method: 'GET'
+      }
+    );
   }
 
   getCourse(id) {
@@ -248,7 +267,7 @@ class Store {
       thumbnails,
       galleryItems,
       filter,
-      moments: slides,
+      moments: slides
     } = project;
     const newAssets = assets.slice(0);
 
@@ -256,10 +275,11 @@ class Store {
       newAssets.push(currentWatermark);
     }
     const result = await this.request(
-      `/api/users/me/rendering/jobs${_id ? `/${_id}` : ''}`, {
+      `/api/users/me/rendering/jobs${_id ? `/${_id}` : ''}`,
+      {
         method: _id ? 'PATCH' : 'POST',
         body: {
-          slides: slides.filter((slide) => !!slide.keyFrame),
+          slides: slides.filter(slide => !!slide.keyFrame),
           source,
           state: { status },
           preset,
@@ -267,77 +287,76 @@ class Store {
           assets: newAssets,
           galleryItems,
           filter,
-          thumbnails,
-        },
-      });
+          thumbnails
+        }
+      }
+    );
     project._id = result._id;
     return project;
   }
 
   getProjectThumbnail(project, at) {
     const DEFAULT_FPS = 30;
-    const {
-      _id,
-      source,
-      assets,
-      filter,
-      currentWatermark,
-    } = project;
+    const { _id, source, assets, filter, currentWatermark } = project;
     const newAssets = assets.slice(0);
     if (currentWatermark) {
       newAssets.push(currentWatermark);
     }
-    return this.clusterRequest(
-      '/api/frame', {
-        method: 'post',
-        body: {
-          job: { _id, source, assets: newAssets, filter },
-          frame: (at + 1) * DEFAULT_FPS,
-        },
-      });
+    return this.clusterRequest('/api/frame', {
+      method: 'post',
+      body: {
+        job: { _id, source, assets: newAssets, filter },
+        frame: (at + 1) * DEFAULT_FPS
+      }
+    });
   }
 
   async renameProject(project, name) {
     const { _id } = project;
-    await this.request(
-      `/api/users/me/rendering/jobs${_id ? `/${_id}` : ''}`, {
-        method: 'PATCH',
-        body: { title: name },
-      });
+    await this.request(`/api/users/me/rendering/jobs${_id ? `/${_id}` : ''}`, {
+      method: 'PATCH',
+      body: { title: name }
+    });
     project.title = name;
     return project;
   }
 
-  async fetchProjects({ count = 0, query = '', filter = {}, orderBy = { updatedAt: -1 } }) {
+  async fetchProjects({
+    count = 0,
+    query = '',
+    filter = {},
+    orderBy = { updatedAt: -1 }
+  }) {
     const page = Math.ceil(count / this.perPage);
     const response = await this.request(
-      `/api/users/me/rendering/jobs?perPage=${
-        this.perPage
-      }&page=${page + 1}&q=${query}&filter=${
-        JSON.stringify(filter)
-      }&orderBy=${JSON.stringify(orderBy)}`, {
-        method: 'GET',
-      });
-    response.forEach((item) => {
-      const rawArtifact = (item.artifacts || [])
-        .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())[0];
+      `/api/users/me/rendering/jobs?perPage=${this.perPage}&page=${page +
+        1}&q=${query}&filter=${JSON.stringify(filter)}&orderBy=${JSON.stringify(
+        orderBy
+      )}`,
+      {
+        method: 'GET'
+      }
+    );
+    response.forEach(item => {
+      const rawArtifact = (item.artifacts || []).sort(
+        (a, b) =>
+          new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+      )[0];
       item.artifact = rawArtifact && rawArtifact.value;
     });
     return response;
   }
 
   fetchSingleProject(id) {
-    return this.request(
-      `/api/users/me/rendering/jobs/${id}`, {
-        method: 'GET',
-      });
+    return this.request(`/api/users/me/rendering/jobs/${id}`, {
+      method: 'GET'
+    });
   }
 
   removeProject(project) {
-    return this.request(
-      `/api/users/me/rendering/jobs/${project._id}`, {
-        method: 'DELETE',
-      });
+    return this.request(`/api/users/me/rendering/jobs/${project._id}`, {
+      method: 'DELETE'
+    });
   }
 
   fetchFootageTags() {
@@ -346,14 +365,17 @@ class Store {
 
   async setPassword(options) {
     if (options.token) {
-      return this.unathorizedRequest(`/api/users/reset/${encodeURIComponent(options.token)}`, {
-        method: 'POST',
-        body: options,
-      });
+      return this.unathorizedRequest(
+        `/api/users/reset/${encodeURIComponent(options.token)}`,
+        {
+          method: 'POST',
+          body: options
+        }
+      );
     }
     return this.request('/api/users/change-password', {
       method: 'POST',
-      body: options,
+      body: options
     });
   }
 
@@ -361,7 +383,7 @@ class Store {
     const baseUrl = `${this.common.self}/forgot-password`;
     return this.unathorizedRequest('/api/users/forgot', {
       method: 'POST',
-      body: { ...options, baseUrl },
+      body: { ...options, baseUrl }
     });
   }
 
@@ -375,20 +397,20 @@ class Store {
     }
     return this.selfRequest('/api/media', {
       method: 'PUT',
-      body: data,
+      body: data
     });
   }
 
   async requestExtraction(url) {
     return this.selfRequest('/api/extract', {
       method: 'POST',
-      body: { url },
+      body: { url }
     });
   }
 
   async checkExtraction(id) {
     return this.selfRequest(`/api/extract/${id}`, {
-      method: 'GET',
+      method: 'GET'
     });
   }
 
@@ -401,18 +423,20 @@ class Store {
       AUTH_DATA_CONFIG.accessToken,
       accessToken,
       // js-cookie takes value expires in days, divide incoming value on 86400
-      { expires: expiresIn / 86400, path: AUTH_DATA_CONFIG.path },
+      { expires: expiresIn / 86400, path: AUTH_DATA_CONFIG.path }
     );
-    this.setCookies(
-      AUTH_DATA_CONFIG.refreshToken,
-      refreshToken,
-      { path: AUTH_DATA_CONFIG.path },
-    );
+    this.setCookies(AUTH_DATA_CONFIG.refreshToken, refreshToken, {
+      path: AUTH_DATA_CONFIG.path
+    });
   }
 
   cleanAuthData() {
-    Cookies.remove(AUTH_DATA_CONFIG.accessToken, { path: AUTH_DATA_CONFIG.path });
-    Cookies.remove(AUTH_DATA_CONFIG.refreshToken, { path: AUTH_DATA_CONFIG.path });
+    Cookies.remove(AUTH_DATA_CONFIG.accessToken, {
+      path: AUTH_DATA_CONFIG.path
+    });
+    Cookies.remove(AUTH_DATA_CONFIG.refreshToken, {
+      path: AUTH_DATA_CONFIG.path
+    });
     this.currentUser = null;
   }
 
@@ -425,17 +449,30 @@ class Store {
     }
     this.basicAuthorization = this.clientAuthHeader;
     this.request = requestCreator(
-      common.backend, this.authorization, isServer, () => this.refreshToken(),
+      common.backend,
+      this.authorization,
+      isServer,
+      () => this.refreshToken()
     );
     this.unathorizedRequest = requestCreator(
-      common.backend, this.basicAuthorization, isServer, () => this.refreshToken(),
+      common.backend,
+      this.basicAuthorization,
+      isServer,
+      () => this.refreshToken()
     );
     this.selfRequest = requestCreator(
-      common.self, this.authorization || this.basicAuthorization,
-      isServer, () => this.refreshToken());
+      common.self,
+      this.authorization || this.basicAuthorization,
+      isServer,
+      () => this.refreshToken()
+    );
 
-    this.assetsRequest = requestCreator(common.assetsPath,
-      this.authorization || this.basicAuthorization, isServer, () => {});
+    this.assetsRequest = requestCreator(
+      common.assetsPath,
+      this.authorization || this.basicAuthorization,
+      isServer,
+      () => {}
+    );
   }
 
   async refreshToken() {
@@ -445,15 +482,18 @@ class Store {
     }
     const resp = await this.request('/oauth', {
       method: 'POST',
-      body: { grant_type: 'refresh_token', refresh_token: existingRefreshToken },
-      headers: {
-        Authorization: this.clientAuthHeader,
+      body: {
+        grant_type: 'refresh_token',
+        refresh_token: existingRefreshToken
       },
+      headers: {
+        Authorization: this.clientAuthHeader
+      }
     });
     const {
       access_token: accessToken,
       refresh_token: refreshToken,
-      expires_in: expiresIn,
+      expires_in: expiresIn
     } = resp;
     this.saveAuthData(accessToken, refreshToken, expiresIn);
     this.setupNetworkServices(accessToken);
@@ -471,9 +511,9 @@ class Store {
 
 export async function initStoreAndPreload(isServer, source, req, preloader) {
   if (isServer) {
-    global.btoa = (string) => Buffer.from(string).toString('base64');
+    global.btoa = string => Buffer.from(string).toString('base64');
     // eslint-disable-next-line global-require
-    const config = require('config/config');
+    const config = require('config/config.ts');
     let backend;
     if (req.whiteLabel) {
       backend = `${config.prefixes.api}.${req.whiteLabel.domain}`;
@@ -490,11 +530,11 @@ export async function initStoreAndPreload(isServer, source, req, preloader) {
       assetsPath: config.assetsPath,
       integrations: config.integrations,
       pagination: {
-        perPage: config.pagination.perPage,
+        perPage: config.pagination.perPage
       },
       facebook: config.facebook,
       intercom: config.intercom,
-      push: config.push,
+      push: config.push
     };
   }
 

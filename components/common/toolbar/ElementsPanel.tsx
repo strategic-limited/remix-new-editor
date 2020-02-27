@@ -31,12 +31,14 @@ const ElementsPanel = ({ items }) => (
 );
 
 ElementsPanel.propTypes = {
-  items: PropTypes.arrayOf(PropTypes.shape({
-    label: PropTypes.string.isRequired,
-    icon: PropTypes.string.isRequired,
-    action: PropTypes.func.isRequired,
-    disabled: PropTypes.boolean,
-  })).isRequired,
+  items: PropTypes.arrayOf(
+    PropTypes.shape({
+      label: PropTypes.string.isRequired,
+      icon: PropTypes.string.isRequired,
+      action: PropTypes.func.isRequired,
+      disabled: PropTypes.bool
+    })
+  ).isRequired
 };
 
 export default ElementsPanel;

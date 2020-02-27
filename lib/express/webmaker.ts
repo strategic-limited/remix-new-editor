@@ -5,22 +5,24 @@ const Webmaker = require('webmaker-auth');
 const describeUser = require('./describe-user');
 
 const {
-  loginServer: {
-    url: loginURL,
-    urlWithAuth: authLoginURL,
-  },
+  loginServer: { url: loginURL, urlWithAuth: authLoginURL },
   useWhiteLabels,
   appHostname: loginHost,
   secret: secretKey,
   forceSsl: forceSSL,
-  cookieDomain: domain,
+  cookieDomain: domain
 } = require('../../config/config');
 
 const webmakerAuth = new Webmaker({
-  loginURL, loginHost, authLoginURL, secretKey, forceSSL, domain,
+  loginURL,
+  loginHost,
+  authLoginURL,
+  secretKey,
+  forceSSL,
+  domain
 });
 
-module.exports = (app) => {
+module.exports = app => {
   if (useWhiteLabels) {
     // app.use(extractWhiteLabel);
     // app.use(describeWhiteLabel);
