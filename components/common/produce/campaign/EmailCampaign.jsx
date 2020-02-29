@@ -7,7 +7,9 @@ import { observable, action } from 'mobx';
 import PropTypes from '../../../../lib/PropTypes';
 import FormTextField from '../../../form/FormTextField';
 import FormCheckboxField from '../../../form/FormCheckboxField';
-import { STAGES, EMBED_LOCATIONS, EMAIL_PROVIDERS } from '../../../../lib/consts/email.campaign.consts';
+import consts from '../../../../lib/consts/email.campaign.consts';
+
+const { STAGES, EMBED_LOCATIONS, EMAIL_PROVIDERS } = consts;
 
 @observer
 export default class EmailCampaign extends Component {
@@ -62,11 +64,11 @@ export default class EmailCampaign extends Component {
       return false;
     }
     switch (stage.key) {
-      case 'embed-engine':
+      case STAGES[0]:
         return true;
-      case 'embed-location':
+      case STAGES[1]:
         return embedPage && embedPage.length > 0;
-      case 'service-provider':
+      case STAGES[2]:
         return emailProvider;
       default:
         return false;
@@ -76,7 +78,6 @@ export default class EmailCampaign extends Component {
   @action
   onSwitchNextPage = (currentStage) => () =>  {
     if (!this.canBypassStage(currentStage)) {
-
     } else {
       this.nextStage();
     }
@@ -104,7 +105,7 @@ export default class EmailCampaign extends Component {
 
     return (
       <Fragment>
-        <div className={`email-campaign ${className}`}>
+        <div className={`email-campaign ${className || ''}`}>
           <ReactTooltip
             effect="solid"
           />

@@ -1,6 +1,6 @@
 import useStores from './useStores';
 
 export default () => {
-  const { modalStore } = useStores();
-  return modalStore;
+  const stores = useStores();
+  return stores.modalStore;
 };
