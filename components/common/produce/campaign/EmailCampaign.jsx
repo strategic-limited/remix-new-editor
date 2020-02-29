@@ -85,7 +85,7 @@ export default class EmailCampaign extends Component {
   };
 
   @action
-  handleChangeSelect = ({properies, value}, name) => {
+  handleChangeSelect = ({ value }, name) => {
     switch (name) {
       case 'embedLocation':
         this[name] = EMBED_LOCATIONS.find(item => item.key === value);
