@@ -7,6 +7,7 @@ import { observable, action } from 'mobx';
 import PropTypes from '../../../../lib/PropTypes';
 import FormTextField from '../../../form/FormTextField';
 import FormCheckboxField from '../../../form/FormCheckboxField';
+import SelectFormGroup from '../../../form/FormInputGroup/SelectFormGroup';
 import consts from '../../../../lib/consts/email.campaign.consts';
 
 const { STAGES, EMBED_LOCATIONS, EMAIL_PROVIDERS } = consts;
@@ -25,7 +26,7 @@ export default class EmailCampaign extends Component {
   @observable
   embedPage = '';
   @observable
-  emailProvider = null;
+  emailProvider = EMAIL_PROVIDERS[0];
 
   @action
   nextStage = () => {
@@ -84,9 +85,17 @@ export default class EmailCampaign extends Component {
   };
 
   @action
-  handleChangeSelect = (e) => {
-    const { value } = e.target;
-    this.embedLocation = EMBED_LOCATIONS.find(item => item.key === value)
+  handleChangeSelect = ({properies, value}, name) => {
+    switch (name) {
+      case 'embedLocation':
+        this[name] = EMBED_LOCATIONS.find(item => item.key === value);
+        break;
+      case 'emailProvider':
+        this[name] = EMAIL_PROVIDERS.find(item => item.key === value);
+        break;
+      default:
+        return;
+    }
   };
 
   @action
@@ -118,18 +127,18 @@ export default class EmailCampaign extends Component {
               <h5 className="embed-title">Where do you want to embed your video?</h5>
               <div className="embed-grid">
                 <div className="row embed-group">
-                  <label className="cell" htmlFor="embed-location-select">Embed Location</label>
-                  <select
-                    className="cell"
-                    name="select"
-                    id="embed-location-select"
-                    value={embedLocation.key}
-                    onChange={this.handleChangeSelect}
-                  >
-                    {EMBED_LOCATIONS.map(
-                      ({ key, label }, idx) => <option key={idx} value={key}>{label}</option>,
-                    )}
-                  </select>
+                  <SelectFormGroup
+                    handler={this.handleChangeSelect}
+                    label='Embed Locations'
+                    list={EMBED_LOCATIONS}
+                    placeholder={embedLocation.value}
+                    name='embedLocation'
+                    valueHolder={{
+                      error: '',
+                      value: '',
+                      type: '',
+                    }}
+                  />
                 </div>
                 <div className="row embed-group">
                   <FormCheckboxField
@@ -155,28 +164,28 @@ export default class EmailCampaign extends Component {
             </div>
             <div className={`embed-location ${currentStage.key !== 'embed-location' && 'hidden'}`}>
               <h5 className="embed-title">URL Link to your page with your embedded video</h5>
-              <FormTextField />
+              <FormTextField/>
             </div>
             <div className={`service-provider ${currentStage.key !== 'service-provider' && 'hidden'}`}>
               <ul className="service-provider-inner">
                 <li className="service-provider-step">
                   <span>Select your Email Service Provider</span>
-                  <ul className="providers-list">
-                    {EMAIL_PROVIDERS.map((item, idx) => (
-                      <li
-                        className={`provider-item ${emailProvider && emailProvider.key === item.key && 'selected'}`}
-                        key={idx}
-                        onClick={this.onClickEmailProviders(item)}
-                        data-tip={item.label}
-                      >
-                        <img src={item.image} alt={item.label} />
-                      </li>
-                    ))}
-                  </ul>
+                  <SelectFormGroup
+                    handler={this.handleChangeSelect}
+                    label='Embed Locations'
+                    list={EMAIL_PROVIDERS}
+                    placeholder={emailProvider.value}
+                    name='emailProvider'
+                    valueHolder={{
+                      error: '',
+                      value: '',
+                      type: '',
+                    }}
+                  />
                 </li>
                 <li className={`service-provider-step ${!emailProvider ? 'hidden' : ''}`}>
                   <span>Copy & Paste this PersonalizedLink™ into your email campaign</span>
-                  <FormTextField />
+                  <FormTextField/>
                 </li>
                 <li className={`service-provider-step ${!emailProvider ? 'hidden' : ''}`}>
                   <span>Send your Personalized email campaign</span>
