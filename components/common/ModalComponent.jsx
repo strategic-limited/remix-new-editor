@@ -11,9 +11,9 @@ import { EMAIL_CAMPAIGN, SOCIAL_CAMPAIGN } from '../../globals/stores/modal.stor
 const toggleComponent = ({ id, ...otherProps }) => {
   switch (id) {
     case SOCIAL_CAMPAIGN:
-      return <SocialCampaign opions={otherProps} />;
+      return <SocialCampaign options={otherProps} />;
     case EMAIL_CAMPAIGN:
-      return <EmailCampaign opions={otherProps} />;
+      return <EmailCampaign options={otherProps} />;
     default:
       return;
   }
