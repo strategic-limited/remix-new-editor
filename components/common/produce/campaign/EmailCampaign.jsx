@@ -8,9 +8,10 @@ import PropTypes from '../../../../lib/PropTypes';
 import FormTextField from '../../../form/FormTextField';
 import FormCheckboxField from '../../../form/FormCheckboxField';
 import SelectFormGroup from '../../../form/FormInputGroup/SelectFormGroup';
+import { EMAIL_CAMPAIGN, SOCIAL_CAMPAIGN } from '../../../../globals/stores/modal.store';
 import consts from '../../../../lib/consts/email.campaign.consts';
 
-const { STAGES, EMBED_LOCATIONS, EMAIL_PROVIDERS } = consts;
+const { STAGES, EMBED_LOCATIONS, EMAIL_PROVIDERS, OPTIONS: { EMBED_LOCATION, EMAIL_PROVIDER }} = consts;
 
 @observer
 export default class EmailCampaign extends Component {
@@ -87,10 +88,10 @@ export default class EmailCampaign extends Component {
   @action
   handleChangeSelect = ({ value }, name) => {
     switch (name) {
-      case 'embedLocation':
+      case EMBED_LOCATION:
         this[name] = EMBED_LOCATIONS.find(item => item.key === value);
         break;
-      case 'emailProvider':
+      case EMAIL_PROVIDER:
         this[name] = EMAIL_PROVIDERS.find(item => item.key === value);
         break;
       default:
@@ -169,10 +170,9 @@ export default class EmailCampaign extends Component {
             <div className={`service-provider ${currentStage.key !== 'service-provider' && 'hidden'}`}>
               <ul className="service-provider-inner">
                 <li className="service-provider-step">
-                  <span>Select your Email Service Provider</span>
                   <SelectFormGroup
                     handler={this.handleChangeSelect}
-                    label='Embed Locations'
+                    label='Select your Email Service Provider'
                     list={EMAIL_PROVIDERS}
                     placeholder={emailProvider.value}
                     name='emailProvider'

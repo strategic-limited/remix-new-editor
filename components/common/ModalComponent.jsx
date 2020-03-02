@@ -3,13 +3,20 @@ import { observer } from 'mobx-react';
 import { Button, Modal, ModalHeader, ModalBody, ModalFooter } from 'reactstrap';
 
 import useModalStore from '../hooks/useModalStore';
-// eslint-disable-next-line import/no-named-as-default,import/no-named-as-default-member
 import EmailCampaign from './produce/campaign/EmailCampaign';
 import SocialCampaign from './produce/campaign/SocialCampaign';
+import { EMAIL_CAMPAIGN, SOCIAL_CAMPAIGN } from '../../globals/stores/modal.store';
 
-const toggleComponent = {
-  socialCampaign: <SocialCampaign />,
-  emailCampaign: <EmailCampaign />,
+// eslint-disable-next-line react/prop-types
+const toggleComponent = ({ id, ...otherProps }) => {
+  switch (id) {
+    case SOCIAL_CAMPAIGN:
+      return <SocialCampaign opions={otherProps} />;
+    case EMAIL_CAMPAIGN:
+      return <EmailCampaign opions={otherProps} />;
+    default:
+      return;
+  }
 };
 
 const ModalComponent = observer(() => {
@@ -26,7 +33,7 @@ const ModalComponent = observer(() => {
       <Modal key={id} isOpen toggle={close} className={className} backdrop="static">
         <ModalHeader toggle={close}>{title}</ModalHeader>
         <ModalBody>
-          {toggleComponent[id]}
+          {toggleComponent({ id, close })}
         </ModalBody>
         <ModalFooter>
           <Button color="secondary" onClick={close}>Cancel</Button>
