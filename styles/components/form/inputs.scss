@@ -1,0 +1,55 @@
+input {
+  &.medium-long {
+    width: 200px;
+  }
+
+  &.medium-small {
+    width: 160px;
+  }
+
+  &.medium {
+    width: 180px;
+  }
+
+  &.colorpick {
+    width: 160px;
+  }
+
+  &.small-params {
+    width: 75px;
+  }
+
+  &.time-params {
+    width: 75px;
+  }
+
+  &.medium-one {
+    width: 260px;
+  }
+
+  &.long {
+    width: 280px;
+  }
+
+  &.long-max {
+    width: 430px;
+  }
+
+  &.text-input {
+    height: 35px;
+    padding-left: 10px;
+    background-color: #272735;
+    outline: none;
+    color: #ffffff;
+    font-family: "Proxima Nova";
+    border: 1px solid #999999;
+    border-radius: 4px;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 14px;
+    line-height: 17px;
+  }
+  &.text-input:focus, &.text-input:hover {
+    border: 1px solid #EB5054;
+  }
+}

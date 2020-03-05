@@ -14,6 +14,8 @@ export default function FormTextField(props) {
     onEnter,
     disabled,
     labelCol,
+    inputClass,
+    labelClass,
     className,
     controlCol,
     placeholder,
@@ -35,53 +37,43 @@ export default function FormTextField(props) {
     onChange(v);
   };
 
-  const renderLabel = () => (<Label key="label-key" className="form-control-label">{label}</Label>);
+  const renderLabel = (classNames) => (<Label key="label-key" className={`form-control-label ${classNames}`}>{label}</Label>);
 
-  const renderInputField = () => (mask
-    ? (
-      <MaskedFormControl
-        mask={mask}
-        key="masked-input-key"
-        id={label}
-        value={value}
-        className="form-control"
-        placeholder={placeholder}
-        onChange={onEdit}
-        type={type}
-        disabled={disabled}
-        {...conditionalProps}
-      />
-    )
-    : (
-      <Input
-        key="input-key"
-        id={label}
-        className="form-control"
-        value={value || ''}
-        placeholder={placeholder}
-        onChange={onEdit}
-        type={type}
-        disabled={disabled}
-        {...conditionalProps}
-      />
-    )
+  const renderInputField = (classNames) => (mask
+      ? (
+        <MaskedFormControl
+          mask={mask}
+          key="masked-input-key"
+          id={label}
+          value={value}
+          className={`${classNames}`}
+          placeholder={placeholder}
+          onChange={onEdit}
+          type={type}
+          disabled={disabled}
+          {...conditionalProps}
+        />
+      )
+      : (
+        <Input
+          key="input-key"
+          id={label}
+          className={`${type ==='input' && 'text-input'} ${inputClass}`}
+          value={value || ''}
+          placeholder={placeholder}
+          onChange={onEdit}
+          type={type}
+          disabled={disabled}
+          {...conditionalProps}
+        />
+      )
   );
 
   return (
     <FormGroup
       className={className}
     >
-      {inline
-        ? [
-          <Col {...labelCol} key="text-field-label">
-            {renderLabel()}
-          </Col>,
-          <Col {...controlCol} key="text-field-input">
-            {renderInputField()}
-          </Col>,
-        ]
-        : [renderLabel(), renderInputField()]
-      }
+      { [renderLabel(labelClass), renderInputField(inputClass)]}
     </FormGroup>
   );
 }
@@ -94,6 +86,8 @@ FormTextField.propTypes = {
   disabled: PropTypes.bool,
   inputType: PropTypes.string,
   className: PropTypes.string,
+  inputClass: PropTypes.string,
+  labelClass: PropTypes.string,
   inline: PropTypes.bool,
   placeholder: PropTypes.string,
   type: PropTypes.oneOf(['input', 'textarea', 'select']),
