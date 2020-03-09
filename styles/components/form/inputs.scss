@@ -36,7 +36,7 @@ input {
   }
 
   &.text-input {
-    height: 35px;
+    height: 33px;
     padding-left: 10px;
     background-color: #272735;
     outline: none;
@@ -52,4 +52,26 @@ input {
   &.text-input:focus, &.text-input:hover {
     border: 1px solid #EB5054;
   }
+}
+
+.label-left, .label-top {
+  font-family: "Proxima Nova";
+  font-size: 14px;
+  vertical-align: middle;
+}
+.label-left {
+  display: inline-block;
+  margin-right: 20px;
+}
+.label-left + .text-input {
+  display: inline-block;
+}
+.label-top {
+  position: relative;
+  display: block;
+  right: 2px;
+  bottom: 10px;
+}
+.label-none {
+  display: none;
 }
