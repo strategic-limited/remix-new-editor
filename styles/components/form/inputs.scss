@@ -85,3 +85,15 @@ input {
   border-radius: 5px;
   border: 1px solid #999999;
 }
+.block-picker {
+  position: absolute !important;
+  z-index: 1;
+}
+.close-color-picker:after {
+  content: "\D7";
+  font-size: 78px;
+  color: #FFF;
+  top: -23px;
+  position: absolute;
+  left: -6px;
+}
