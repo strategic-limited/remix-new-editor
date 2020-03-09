@@ -75,3 +75,13 @@ input {
 .label-none {
   display: none;
 }
+
+.color-element {
+ width: 33px;
+  height: 33px;
+  float: right;
+  top: -33px;
+  position: relative;
+  border-radius: 5px;
+  border: 1px solid #999999;
+}

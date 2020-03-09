@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { HuePicker } from 'react-color';
 import { Col, Label, FormGroup } from 'reactstrap';
 
 import PropTypes from '../../lib/PropTypes';
+import FormTextField from "./FormTextField";
 
 
 export default function FormColor(props) {
@@ -14,16 +14,18 @@ export default function FormColor(props) {
 
 
   const updateColor = (res) => {
-    onChange(res.hex);
+    onChange(res || '#EB5054');
   };
   return (
     <FormGroup>
       <Col><Label key="label-key" className="form-control-label">{label}</Label></Col>
       <Col>
-        <HuePicker
-          color={color}
-          onChangeComplete={updateColor}
+        <FormTextField
+          labelClass='label-left'
+          value={color  || '#EB5054'}
+          onChange={updateColor}
         />
+        <div className='color-element' style={{backgroundColor:color || '#EB5054'}} />
       </Col>
     </FormGroup>
   );
