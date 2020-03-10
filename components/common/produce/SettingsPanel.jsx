@@ -58,11 +58,13 @@ class SettingsPanel extends Component {
           label="Facebook"
           value={item.allowedSocials && item.allowedSocials.some(s => s === 'facebook')}
           onChange={this.updateSocials('facebook')}
+          labelClass='float-left'
         />
         <FormCheckboxField
           label="LinkedIn"
           value={item.allowedSocials && item.allowedSocials.some(s => s === 'linkedin')}
           onChange={this.updateSocials('linkedin')}
+          labelClass='float-left'
         />
       </Container>
       // todo implement image uploading

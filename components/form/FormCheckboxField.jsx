@@ -1,28 +1,34 @@
 import React from 'react';
-import { Input } from 'reactstrap';
+import {Input} from 'reactstrap';
 
 import PropTypes from '../../lib/PropTypes';
 
 const FormCheckboxField = (props) => {
-  const { onChange, value, disabled, label } = props;
+  const { onChange, value, disabled, label, labelClass } = props;
 
   const onClick = () => {
     onChange(!value);
   };
 
   return (
-    <div>
+    <div className='checkbox-element'>
       <Input
         type="checkbox"
         disabled={disabled}
         checked={value}
         onChange={onClick}
       />
-      <div
+      <span
         onClick={onClick}
         role="button"
-        tabIndex="0"
         onKeyDown={onClick}
+        className={`checkmark ${value ? 'checked' : 'unchecked'}`}
+      />
+      <div className={labelClass}
+           onClick={onClick}
+           role="button"
+           tabIndex="0"
+           onKeyDown={onClick}
       >
         {label}
       </div>
@@ -39,7 +45,8 @@ FormCheckboxField.propTypes = {
 
 FormCheckboxField.defaultProps = {
   disabled: false,
-  onChange: () => {},
+  onChange: () => {
+  },
 };
 
 export default FormCheckboxField;

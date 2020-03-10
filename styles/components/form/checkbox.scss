@@ -1,0 +1,73 @@
+.float-left {
+  float: left;
+}
+
+.float-right {
+  float: right;
+}
+
+.checkbox-element {
+  cursor: pointer;
+  input {
+    display: none;
+  }
+  div {
+    font-family: Proxima Nova;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 0.875em;
+    line-height: 1.063em;
+    color: #ffffff;
+    &:focus {
+      outline-width: 0;
+    }
+    &.float-left {
+      margin-right: 10px;
+    }
+    &.float-right {
+      margin-left: 10px;
+    }
+  }
+  .checkmark {
+    width: 1.063em;
+    height: 1.063em;
+    background-color: #272735;
+    display: inline-block;
+    border: 1px solid;
+    border-color: #999999;
+    border-radius: 0.2em;
+
+    &:hover {
+      border-color: #EB5054;
+    }
+    &:after {
+      content: "";
+      width: 0.235em;
+      height: 0.235em;
+      display: block;
+      margin-top: 0.324em;
+      margin-left: 0.324em;
+      border-radius: 50%;
+    }
+    &.unchecked {
+      &:after {
+        background-color: #ffffff;
+      }
+      &:hover {
+        &:after {
+          background-color: #EB5054;
+        }
+      }
+    }
+    &.checked {
+      &:after {
+        background-color: #EB5054;
+      }
+      &:hover {
+        &:after {
+          background-color: #ffffff;
+        }
+      }
+    }
+  }
+}
