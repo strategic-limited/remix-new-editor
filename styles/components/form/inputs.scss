@@ -1,54 +1,55 @@
 input {
   &.medium-long {
-    width: 200px;
+    width: 12.5em;
   }
 
   &.medium-small {
-    width: 160px;
+    width: 10em;
   }
 
   &.medium {
-    width: 180px;
+    width: 11.25em;
   }
 
   &.colorpick {
-    width: 160px;
+    width: 10em;
   }
 
   &.small-params {
-    width: 75px;
+    width: 4.69em;
   }
 
   &.time-params {
-    width: 75px;
+    width: 4.69em;
   }
 
   &.medium-one {
-    width: 260px;
+    width: 16.25em;
   }
 
   &.long {
-    width: 280px;
+    width: 17.5em;
   }
 
   &.long-max {
-    width: 430px;
+    width: 26.875em;
   }
 
   &.text-input {
-    height: 33px;
-    padding-left: 10px;
+    height: 2.36em;
+    padding-left: 0.625em;
     background-color: #272735;
     outline: none;
     color: #ffffff;
     font-family: "Proxima Nova";
     border: 1px solid #999999;
-    border-radius: 4px;
+    border-radius: 0.25em;
     font-style: normal;
     font-weight: normal;
-    font-size: 14px;
-    line-height: 17px;
+    font-size: 0.875em;
+    line-height: 1.063em;
   }
+
   &.text-input:focus, &.text-input:hover {
     border: 1px solid #EB5054;
   }
@@ -56,44 +57,50 @@ input {
 
 .label-left, .label-top {
   font-family: "Proxima Nova";
-  font-size: 14px;
+  font-size: 0.875em;
   vertical-align: middle;
 }
+
 .label-left {
   display: inline-block;
-  margin-right: 20px;
+  margin-right: 1.25em;
 }
+
 .label-left + .text-input {
   display: inline-block;
 }
+
 .label-top {
   position: relative;
   display: block;
   right: 2px;
-  bottom: 10px;
+  bottom: 0.625em;
 }
+
 .label-none {
   display: none;
 }
 
 .color-element {
- width: 33px;
-  height: 33px;
+  width: 2em;
+  height: 2em;
   float: right;
-  top: -33px;
+  top: -2em;
   position: relative;
-  border-radius: 5px;
+  border-radius: 0.2em;
   border: 1px solid #999999;
 }
+
 .block-picker {
   position: absolute !important;
   z-index: 1;
 }
+
 .close-color-picker:after {
   content: "\D7";
-  font-size: 78px;
+  font-size: 4.875em;
   color: #FFF;
-  top: -23px;
+  top: -0.3em;
   position: absolute;
-  left: -6px;
+  left: -0.09em;
 }
