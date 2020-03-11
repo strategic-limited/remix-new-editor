@@ -16,8 +16,8 @@ export default function FormTextField(props) {
     onEnter,
     disabled,
     labelCol,
-    inputClass,
-    labelClass,
+    inputClassName,
+    labelClassName,
     className,
     controlCol,
     placeholder,
@@ -60,7 +60,7 @@ export default function FormTextField(props) {
         <TextField
           key="input-key"
           id={label}
-          className={`${type ==='input' && 'text-input'} ${inputClass}`}
+          className={`${type ==='input' && 'text-input'} ${inputClassName}`}
           value={value || ''}
           placeholder={placeholder}
           onChange={onEdit}
@@ -75,7 +75,7 @@ export default function FormTextField(props) {
     <FormGroup
       className={className}
     >
-      { [renderLabel(labelClass), renderInputField(inputClass)]}
+      { [renderLabel(labelClassName), renderInputField(inputClassName)]}
     </FormGroup>
   );
 }
@@ -88,8 +88,8 @@ FormTextField.propTypes = {
   disabled: PropTypes.bool,
   inputType: PropTypes.string,
   className: PropTypes.string,
-  inputClass: PropTypes.string,
-  labelClass: PropTypes.string,
+  inputClassName: PropTypes.string,
+  labelClassName: PropTypes.string,
   inline: PropTypes.bool,
   placeholder: PropTypes.string,
   type: PropTypes.oneOf(['input', 'textarea', 'select']),

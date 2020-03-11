@@ -37,17 +37,20 @@ class SettingsPanel extends Component {
           label="Title"
           onChange={this.update('title')}
           value={item.title}
+          labelClassName="label-top"
         />
         <FormTextField
           label="Description"
           value={item.description}
           onChange={this.update('description')}
           componentClass="textarea"
+          labelClassName="label-top"
         />
         <FormColor
           onChange={this.update('background')}
           value={item.background}
           label="Background Color"
+          labelClassName="label-top"
         />
         <FormList
           label="Tags"
