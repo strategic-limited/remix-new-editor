@@ -1,9 +1,11 @@
 import React from 'react';
-import { Col, Label, FormGroup, Input } from 'reactstrap';
+import FormGroup from '@material-ui/core/FormGroup';
+import InputLabel from '@material-ui/core/InputLabel';
+import TextField from '@material-ui/core/TextField';
+
 import MaskedFormControl from 'react-bootstrap-maskedinput';
 
 import PropTypes from '../../lib/PropTypes';
-
 
 export default function FormTextField(props) {
   const {
@@ -37,7 +39,7 @@ export default function FormTextField(props) {
     onChange(v);
   };
 
-  const renderLabel = (classNames) => (<Label key="label-key" className={`form-control-label ${classNames}`}>{label}</Label>);
+  const renderLabel = (classNames) => (<InputLabel key="label-key" className={`form-control-label ${classNames}`}>{label}</InputLabel>);
 
   const renderInputField = (classNames) => (mask
       ? (
@@ -55,7 +57,7 @@ export default function FormTextField(props) {
         />
       )
       : (
-        <Input
+        <TextField
           key="input-key"
           id={label}
           className={`${type ==='input' && 'text-input'} ${inputClass}`}

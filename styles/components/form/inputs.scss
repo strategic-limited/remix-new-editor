@@ -1,69 +1,83 @@
-input {
+.MuiInput-root {
+  color: $white !important;
+
+  &:hover {
+    border: none !important;
+  }
+  &:after {
+    border: none !important;
+  }
+  &:before {
+    border: none !important;
+  }
+}
+
+div {
   &.medium-long {
-    width: 12.5em;
+    width: 10.9375rem;
   }
 
   &.medium-small {
-    width: 10em;
+    width: 8.75rem;
   }
 
   &.medium {
-    width: 11.25em;
+    width: 9.843rem;
   }
 
   &.colorpick {
-    width: 10em;
+    width: 8.75rem;
   }
 
   &.small-params {
-    width: 4.69em;
+    width: 4.103rem;
   }
 
   &.time-params {
-    width: 4.69em;
+    width: 4.103rem;
   }
 
   &.medium-one {
-    width: 16.25em;
+    width: 14.218rem;
   }
 
   &.long {
-    width: 17.5em;
+    width: 15.312rem;
   }
 
   &.long-max {
-    width: 26.875em;
+    width: 23.515rem;
   }
 
   &.text-input {
-    height: 2.36em;
-    padding-left: 0.625em;
-    background-color: #272735;
+    height: 2.065rem;
+    padding-left: 0.546rem;
+    background-color: $dark-night;
     outline: none;
-    color: #ffffff;
-    font-family: "Proxima Nova";
-    border: 1px solid #999999;
-    border-radius: 0.25em;
+    color: $white;
+    font-family: $font-primary;
+    border: 0.055rem solid $btn-gray;
+    border-radius: 0.218rem;
     font-style: normal;
     font-weight: normal;
-    font-size: 0.875em;
-    line-height: 1.063em;
+    font-size: 0.765rem;
+    line-height: 0.93rem;
   }
 
   &.text-input:focus, &.text-input:hover {
-    border: 1px solid #EB5054;
+    border: 0.055rem solid $red;
   }
 }
 
 .label-left, .label-top {
-  font-family: "Proxima Nova";
-  font-size: 0.875em;
+  font-family: $font-primary;
+  font-size: 0.765rem;
   vertical-align: middle;
 }
 
 .label-left {
   display: inline-block;
-  margin-right: 1.25em;
+  margin-right: 1.093rem;
 }
 
 .label-left + .text-input {
@@ -73,34 +87,10 @@ input {
 .label-top {
   position: relative;
   display: block;
-  right: 2px;
-  bottom: 0.625em;
+  right: 0.109rem;
+  bottom: 0.546rem;
 }
 
 .label-none {
   display: none;
-}
-
-.color-element {
-  width: 2em;
-  height: 2em;
-  float: right;
-  top: -2em;
-  position: relative;
-  border-radius: 0.2em;
-  border: 1px solid #999999;
-}
-
-.block-picker {
-  position: absolute !important;
-  z-index: 1;
-}
-
-.close-color-picker:after {
-  content: "\D7";
-  font-size: 4.875em;
-  color: #FFF;
-  top: -0.3em;
-  position: absolute;
-  left: -0.09em;
 }
