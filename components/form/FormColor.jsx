@@ -9,33 +9,19 @@ import PropTypes from '../../lib/PropTypes';
 import FormTextField from './FormTextField';
 
 
- class FormColor extends Component {
-
-   constructor(props) {
-     super(props);
-     this.state = {
-       showPicker: false
-     };
-     this.clickShowPicker = this.clickShowPicker.bind(this);
-     this.updateColor = this.updateColor.bind(this);
-   }
-
-   updateColor(res) {
-     this.props.onChange(res.hex || res || '#EB5054');
-   }
-
-   clickShowPicker() {
-    this.setState({showPicker:!this.state.showPicker});
-   }
-
-   render() {
+ export default function FormColor (props){
 
      const {
        label,
+       onChange,
        value: color,
-     } = this.props;
-     const { showPicker } = this.state;
+     } = props;
 
+   const updateColor = (res) => {
+     onChange(res.hex || res || '#EB5054');
+   };
+
+   const [showPicker, togglePicker] = useState(false);
      return (
        <FormGroup>
          <Col><FormLabel key="label-key" className="form-control-label">{label}</FormLabel></Col>
@@ -43,16 +29,14 @@ import FormTextField from './FormTextField';
            <FormTextField
              labelClass='label-left'
              value={color || '#EB5054'}
-             onChange={this.updateColor}
+             onChange={updateColor}
            />
-           <div onClick={this.clickShowPicker} className={`color-element ${showPicker ? 'close-color-picker': ''}`}
+           <div onClick={()=>togglePicker(!showPicker)} className={`color-element ${showPicker ? 'close-color-picker': ''}`}
                 style={{ backgroundColor: color || '#EB5054' }}/>
-           {showPicker && <BlockPicker className="block-picker" onChange={this.updateColor} color={color}/>}
+           {showPicker && <BlockPicker className="block-picker" onChange={updateColor} color={color}/>}
          </Col>
        </FormGroup>
      );
-
-   }
 
  }
 FormColor.propTypes = {
@@ -64,5 +48,3 @@ FormColor.propTypes = {
 FormColor.defaultProps = {
   onChange: () => {},
 };
-
-export default FormColor
