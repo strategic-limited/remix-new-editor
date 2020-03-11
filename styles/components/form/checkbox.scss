@@ -1,71 +1,76 @@
 .float-left {
-  float: left;
+  display: flex;
+  flex-direction: row-reverse;
 }
 
 .float-right {
-  float: right;
+  display: flex;
 }
 
 .checkbox-element {
   cursor: pointer;
+  align-items: center;
+  justify-content: flex-end;
+
+  &.float-left div {
+    margin-right: 1rem;
+  }
+  &.float-right div {
+    margin-left: 1rem;
+  }
+
   input {
     display: none;
   }
   div {
-    font-family: Proxima Nova;
+    font-family: $font-primary;
     font-style: normal;
     font-weight: normal;
-    font-size: 0.875em;
-    line-height: 1.063em;
-    color: #ffffff;
+    font-size: 0.765rem;
+    line-height: 0.93rem;
+    color: $white;
     &:focus {
       outline-width: 0;
     }
-    &.float-left {
-      margin-right: 10px;
-    }
-    &.float-right {
-      margin-left: 10px;
-    }
   }
   .checkmark {
-    width: 1.063em;
-    height: 1.063em;
-    background-color: #272735;
+    width: 1.07rem;
+    height: 1.07rem;
+    background-color: $dark-night;
     display: inline-block;
-    border: 1px solid;
-    border-color: #999999;
-    border-radius: 0.2em;
+    border: 0.055rem solid;
+    border-color: $btn-gray;
+    border-radius: 0.175rem;
 
     &:hover {
-      border-color: #EB5054;
+      border-color: $red;
     }
     &:after {
       content: "";
-      width: 0.235em;
-      height: 0.235em;
+      width: 0.205rem;
+      height: 0.205rem;
       display: block;
-      margin-top: 0.324em;
-      margin-left: 0.324em;
+      margin-top: 0.39rem;
+      margin-left: 0.39rem;
       border-radius: 50%;
     }
     &.unchecked {
       &:after {
-        background-color: #ffffff;
+        background-color: $white;
       }
       &:hover {
         &:after {
-          background-color: #EB5054;
+          background-color: $red;
         }
       }
     }
     &.checked {
       &:after {
-        background-color: #EB5054;
+        background-color: $red;
       }
       &:hover {
         &:after {
-          background-color: #ffffff;
+          background-color: $white;
         }
       }
     }

@@ -1,18 +1,18 @@
 import React from 'react';
-import {Input} from 'reactstrap';
+import TextField from '@material-ui/core/TextField';
 
 import PropTypes from '../../lib/PropTypes';
 
 const FormCheckboxField = (props) => {
-  const { onChange, value, disabled, label, labelClass } = props;
+  const { onChange, value, disabled, label, floatClassName } = props;
 
   const onClick = () => {
     onChange(!value);
   };
 
   return (
-    <div className='checkbox-element'>
-      <Input
+    <div className={`checkbox-element ${floatClassName}`}>
+      <TextField
         type="checkbox"
         disabled={disabled}
         checked={value}
@@ -24,8 +24,7 @@ const FormCheckboxField = (props) => {
         onKeyDown={onClick}
         className={`checkmark ${value ? 'checked' : 'unchecked'}`}
       />
-      <div className={labelClass}
-           onClick={onClick}
+      <div onClick={onClick}
            role="button"
            tabIndex="0"
            onKeyDown={onClick}
@@ -45,8 +44,7 @@ FormCheckboxField.propTypes = {
 
 FormCheckboxField.defaultProps = {
   disabled: false,
-  onChange: () => {
-  },
+  onChange: () => {},
 };
 
 export default FormCheckboxField;
