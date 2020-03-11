@@ -1,5 +1,8 @@
 import React, { useState, useEffect, Component } from 'react';
-import { Col, Label, FormGroup } from 'reactstrap';
+import { Col } from 'reactstrap';
+import FormGroup from '@material-ui/core/FormGroup';
+import FormLabel from '@material-ui/core/FormLabel';
+
 import { BlockPicker } from 'react-color';
 
 import PropTypes from '../../lib/PropTypes';
@@ -35,14 +38,14 @@ import FormTextField from './FormTextField';
 
      return (
        <FormGroup>
-         <Col><Label key="label-key" className="form-control-label">{label}</Label></Col>
+         <Col><FormLabel key="label-key" className="form-control-label">{label}</FormLabel></Col>
          <Col>
            <FormTextField
              labelClass='label-left'
              value={color || '#EB5054'}
              onChange={this.updateColor}
            />
-           <div onClick={this.clickShowPicker} className={`color-element ${showPicker && 'close-color-picker'}`}
+           <div onClick={this.clickShowPicker} className={`color-element ${showPicker ? 'close-color-picker': ''}`}
                 style={{ backgroundColor: color || '#EB5054' }}/>
            {showPicker && <BlockPicker className="block-picker" onChange={this.updateColor} color={color}/>}
          </Col>
