@@ -2,6 +2,7 @@ import React from 'react';
 import InputLabel from '@material-ui/core/InputLabel';
 import Button from '@material-ui/core/Button';
 import Checkbox from '@material-ui/core/Checkbox';
+import classnames from 'classnames';
 
 import PropTypes from '../../lib/PropTypes';
 
@@ -13,7 +14,7 @@ const FormCheckboxField = (props) => {
   };
 
   return (
-    <div className={`checkbox-element ${floatClassName || ''}`}>
+    <div className={classnames('checkbox-element',floatClassName)}>
       <Button disableripple='true' onClick={onClick}>
         <InputLabel>
           {label}
@@ -25,7 +26,7 @@ const FormCheckboxField = (props) => {
         onChange={onClick}
         onClick={onClick}
         disableripple='true'
-        classes={{ root: `checkmark ${value ? 'checked' : 'unchecked'}` }}
+        classes={{ root: classnames('checkmark',value ? 'checked' : 'unchecked')}}
       />
     </div>
   );
