@@ -2,7 +2,7 @@ import React from 'react';
 import FormGroup from '@material-ui/core/FormGroup';
 import InputLabel from '@material-ui/core/InputLabel';
 import TextField from '@material-ui/core/TextField';
-
+import classnames from 'classnames';
 import MaskedFormControl from 'react-bootstrap-maskedinput';
 
 import PropTypes from '../../lib/PropTypes';
@@ -15,13 +15,10 @@ export default function FormTextField(props) {
     onChange,
     onEnter,
     disabled,
-    labelCol,
     inputClassName,
     labelClassName,
     className,
-    controlCol,
     placeholder,
-    inline,
     value,
   } = props;
 
@@ -39,7 +36,8 @@ export default function FormTextField(props) {
     onChange(v);
   };
 
-  const renderLabel = (classNames) => (<InputLabel key="label-key" className={`form-control-label ${classNames}`}>{label}</InputLabel>);
+  const renderLabel = (classNames) => (
+    <InputLabel key="label-key" className={classnames('form-control-label', classNames)}>{label}</InputLabel>);
 
   const renderInputField = (classNames) => (mask
       ? (
@@ -48,7 +46,7 @@ export default function FormTextField(props) {
           key="masked-input-key"
           id={label}
           value={value}
-          className={`${classNames}`}
+          className={classnames(classNames)}
           placeholder={placeholder}
           onChange={onEdit}
           type={type}
@@ -60,7 +58,9 @@ export default function FormTextField(props) {
         <TextField
           key="input-key"
           id={label}
-          className={`${type ==='input' && 'text-input'} ${inputClassName}`}
+          className={classnames(inputClassName,
+            type === 'input' && 'text-input'
+          )}
           value={value || ''}
           placeholder={placeholder}
           onChange={onEdit}
