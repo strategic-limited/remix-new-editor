@@ -17,8 +17,9 @@ import FormTextField from './FormTextField';
        value: color,
      } = props;
 
+   const colorPrimary = '#EB5054';
    const updateColor = (res) => {
-     onChange(res.hex || res || '#EB5054');
+     onChange(res.hex || res || colorPrimary);
    };
 
    const [showPicker, togglePicker] = useState(false);
@@ -28,11 +29,11 @@ import FormTextField from './FormTextField';
          <Col>
            <FormTextField
              labelClass='label-left'
-             value={color || '#EB5054'}
+             value={color || colorPrimary}
              onChange={updateColor}
            />
            <div onClick={()=>togglePicker(!showPicker)} className={`color-element ${showPicker ? 'close-color-picker': ''}`}
-                style={{ backgroundColor: color || '#EB5054' }}/>
+                style={{ backgroundColor: color || colorPrimary }}/>
            {showPicker && <BlockPicker className="block-picker" onChange={updateColor} color={color}/>}
          </Col>
        </FormGroup>
