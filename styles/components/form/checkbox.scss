@@ -1,28 +1,27 @@
 .float-left {
   display: flex;
-  flex-direction: row-reverse;
+  flex-direction: row;
 }
 
 .float-right {
   display: flex;
+  flex-direction: row-reverse;
+}
+
+.MuiCheckbox-colorSecondary {
+
+  .MuiSvgIcon-root {
+    fill: transparent !important;
+  }
 }
 
 .checkbox-element {
   cursor: pointer;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: flex-start;
 
-  &.float-left div {
-    margin-right: 1rem;
-  }
-  &.float-right div {
-    margin-left: 1rem;
-  }
-
-  input {
-    display: none;
-  }
-  div {
+   button {
+    @include reset-button;
     font-family: $font-primary;
     font-style: normal;
     font-weight: normal;
@@ -33,7 +32,30 @@
       outline-width: 0;
     }
   }
-  .checkmark {
+}
+
+.checkmark {
+  &.unchecked .MuiIconButton-label {
+    &:after {
+      background-color: $white ;
+    }
+    &:hover .MuiIconButton-label {
+      &:after {
+        background-color: $red ;
+      }
+    }
+  }
+  &.checked .MuiIconButton-label{
+    &::after {
+      background-color: $red ;
+    }
+    &:hover .MuiIconButton-label {
+      &:after {
+        background-color: $white ;
+      }
+    }
+  }
+  .MuiIconButton-label {
     width: 1.07rem;
     height: 1.07rem;
     background-color: $dark-night;
@@ -44,35 +66,26 @@
 
     &:hover {
       border-color: $red;
+      color: $red;
+      fill: $red;
     }
     &:after {
       content: "";
       width: 0.205rem;
       height: 0.205rem;
-      display: block;
-      margin-top: 0.39rem;
-      margin-left: 0.39rem;
+      display: inline-block;
       border-radius: 50%;
+      background-color: #ffffff ;
+      z-index: 1;
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
     }
-    &.unchecked {
-      &:after {
-        background-color: $white;
-      }
-      &:hover {
-        &:after {
-          background-color: $red;
-        }
-      }
-    }
-    &.checked {
-      &:after {
-        background-color: $red;
-      }
-      &:hover {
-        &:after {
-          background-color: $white;
-        }
-      }
-    }
+
   }
+
+}
+
+.MuiInputLabel-root {
+  color: $white !important;
 }
