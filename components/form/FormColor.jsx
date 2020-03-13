@@ -1,9 +1,9 @@
 import React, { useState, useEffect, Component } from 'react';
-import { Col } from 'reactstrap';
 import FormGroup from '@material-ui/core/FormGroup';
 import FormLabel from '@material-ui/core/FormLabel';
-
+import Box from '@material-ui/core/Box';
 import { BlockPicker } from 'react-color';
+import classnames from 'classnames';
 
 import PropTypes from '../../lib/PropTypes';
 import FormTextField from './FormTextField';
@@ -17,25 +17,30 @@ import FormTextField from './FormTextField';
        value: color,
      } = props;
 
+   const [showPicker, togglePicker] = useState(false);
+
    const colorPrimary = '#EB5054';
+
    const updateColor = (res) => {
      onChange(res.hex || res || colorPrimary);
    };
+   const pickerCLick = () => {
+     togglePicker(!showPicker);
+   };
 
-   const [showPicker, togglePicker] = useState(false);
      return (
        <FormGroup>
-         <Col><FormLabel key="label-key" className="form-control-label">{label}</FormLabel></Col>
-         <Col>
+         <Box><FormLabel key="label-key" className="form-control-label">{label}</FormLabel></Box>
+         <Box>
            <FormTextField
              labelClass='label-left'
              value={color || colorPrimary}
              onChange={updateColor}
            />
-           <div onClick={()=>togglePicker(!showPicker)} className={`color-element ${showPicker ? 'close-color-picker': ''}`}
+           <button onClick={pickerCLick} className={ classnames('color-element',{'close-color-picker':showPicker})}
                 style={{ backgroundColor: color || colorPrimary }}/>
-           {showPicker && <BlockPicker className="block-picker" onChange={updateColor} color={color}/>}
-         </Col>
+           {showPicker && <BlockPicker onChange={updateColor} color={color}/>  }
+         </Box>
        </FormGroup>
      );
 

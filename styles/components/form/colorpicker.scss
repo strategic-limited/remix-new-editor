@@ -7,18 +7,18 @@
   border-radius: 0.175rem;
   border: 0.055rem solid $btn-gray;
   cursor: pointer;
-}
-
-.block-picker {
-  position: absolute !important;
-  z-index: 1;
+  outline: none;
 }
 
 .close-color-picker:after {
   content: "\D7";
   font-size: 4.6rem;
-  color: $white;
-  top: -1.4rem;
+  color: #ffffff;
+  top: -1.7rem;
   position: absolute;
-  left: -0.3rem;
+  left: -0.4rem;
+}
+
+.MuiFormLabel-root {
+  color: $white !important;
 }
