@@ -1,14 +1,14 @@
-.MuiInput-root {
-  color: $white !important;
+.MuiFormGroup-root div.text-input div.MuiInput-root {
+  color: $white ;
 
   &:hover {
-    border: none !important;
+    border: none ;
   }
   &:after {
-    border: none !important;
+    border: none ;
   }
   &:before {
-    border: none !important;
+    border: none;
   }
 }
 
@@ -68,13 +68,14 @@ div {
     border: 0.055rem solid $red;
   }
 }
-
-.label-left, .label-top {
-  font-family: $font-primary;
-  font-size: 0.765rem;
-  vertical-align: middle;
-}
-
+ label {
+   &.label-left, &.label-top {
+     font-family: $font-primary;
+     font-size: 0.765rem;
+     vertical-align: middle;
+     color: $white;
+   }
+ }
 .label-left {
   display: inline-block;
   margin-right: 1.093rem;
