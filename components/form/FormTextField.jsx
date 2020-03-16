@@ -73,7 +73,7 @@ export default function FormTextField(props) {
 
   return (
     <FormGroup
-      className={className}
+      className={classnames(className)}
     >
       { [renderLabel(labelClassName), renderInputField(inputClassName)]}
     </FormGroup>
