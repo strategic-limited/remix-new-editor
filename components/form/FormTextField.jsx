@@ -7,21 +7,19 @@ import MaskedFormControl from 'react-bootstrap-maskedinput';
 
 import PropTypes from '../../lib/PropTypes';
 
-export default function FormTextField(props) {
-  const {
-    type,
-    mask,
-    label,
-    onChange,
-    onEnter,
-    disabled,
-    inputClassName,
-    labelClassName,
-    className,
-    placeholder,
-    value,
-  } = props;
-
+export default function FormTextField({
+                                        type,
+                                        mask,
+                                        label,
+                                        onChange,
+                                        onEnter,
+                                        disabled,
+                                        inputClassName,
+                                        labelClassName,
+                                        className,
+                                        placeholder,
+                                        value,
+                                      }) {
   const conditionalProps = {};
 
   if (onEnter) {
@@ -36,46 +34,45 @@ export default function FormTextField(props) {
     onChange(v);
   };
 
-  const renderLabel = (classNames) => (
-    <InputLabel key="label-key" className={classnames('form-control-label', classNames)}>{label}</InputLabel>);
-
-  const renderInputField = (classNames) => (mask
-      ? (
-        <MaskedFormControl
-          mask={mask}
-          key="masked-input-key"
-          id={label}
-          value={value}
-          className={classnames(classNames)}
-          placeholder={placeholder}
-          onChange={onEdit}
-          type={type}
-          disabled={disabled}
-          {...conditionalProps}
-        />
-      )
-      : (
-        <TextField
-          key="input-key"
-          id={label}
-          className={classnames(inputClassName,
-            type === 'input' && 'text-input'
-          )}
-          value={value || ''}
-          placeholder={placeholder}
-          onChange={onEdit}
-          type={type}
-          disabled={disabled}
-          {...conditionalProps}
-        />
-      )
-  );
-
   return (
     <FormGroup
       className={classnames(className)}
     >
-      { [renderLabel(labelClassName), renderInputField(inputClassName)]}
+      <InputLabel key="label-key" className={classnames('form-control-label', labelClassName)}>
+        {label}
+      </InputLabel>
+      {
+        mask
+          ? (
+            <MaskedFormControl
+              mask={mask}
+              key="masked-input-key"
+              id={label}
+              value={value}
+              className={classnames(inputClassName)}
+              placeholder={placeholder}
+              onChange={onEdit}
+              type={type}
+              disabled={disabled}
+              {...conditionalProps}
+            />
+          )
+          : (
+            <TextField
+              key="input-key"
+              id={label}
+              className={classnames(inputClassName,
+                type === 'input' && 'text-input'
+              )}
+              value={value || ''}
+              placeholder={placeholder}
+              onChange={onEdit}
+              type={type}
+              disabled={disabled}
+              {...conditionalProps}
+            />)
+      }
+
     </FormGroup>
   );
 }
