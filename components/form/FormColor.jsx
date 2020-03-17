@@ -9,13 +9,7 @@ import PropTypes from '../../lib/PropTypes';
 import FormTextField from './FormTextField';
 
 
- export default function FormColor (props){
-
-     const {
-       label,
-       onChange,
-       value: color,
-     } = props;
+ export default function FormColor ({label, onChange,value:color}){
 
    const [showPicker, togglePicker] = useState(false);
 
@@ -24,7 +18,7 @@ import FormTextField from './FormTextField';
    const updateColor = (res) => {
      onChange(res.hex || res || colorPrimary);
    };
-   const pickerCLick = () => {
+   const pickerClick = () => {
      togglePicker(!showPicker);
    };
 
@@ -37,7 +31,7 @@ import FormTextField from './FormTextField';
              value={color || colorPrimary}
              onChange={updateColor}
            />
-           <button onClick={pickerCLick} className={ classnames('color-element',{'close-color-picker':showPicker})}
+           <button onClick={pickerClick} className={ classnames('color-element',{'close-color-picker':showPicker})}
                 style={{ backgroundColor: color || colorPrimary }}/>
            {showPicker && <BlockPicker onChange={updateColor} color={color}/>  }
          </Box>
