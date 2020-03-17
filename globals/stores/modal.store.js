@@ -1,45 +1,55 @@
 import { observable, action } from 'mobx';
 
-import SocialCampaignModal from '../../components/common/produce/campaign/SocialCampaign';
+import SocialPublisherModal from '../../components/modals/SocialPublisherModal';
 import EmailCampaingModal from '../../components/common/produce/campaign/EmailCampaign';
-import consts from '../../lib/consts/consts';
+import { SOCIAL_CAMPAIGN_MODAL, EMAIL_CAMPAIGN } from '../../lib/constants/modals';
 
-export const { PRODUCE: { EMAIL_CAMPAIGN, SOCIAL_CAMPAIGN } } = consts;
+const modalsConfig = [
+  {
+    id: SOCIAL_CAMPAIGN_MODAL,
+    className: `${SOCIAL_CAMPAIGN_MODAL}-modal`,
+    renderer: SocialPublisherModal,
+    title: 'Social Campaigns',
+  },
+  {
+    id: EMAIL_CAMPAIGN,
+    className: `${EMAIL_CAMPAIGN}-modal`,
+    renderer: EmailCampaingModal,
+    title: 'Email Campaigns',
+  },
+];
 
 export default () => {
-  const modalIds = observable([]);
+  const modalIds = observable.set([]);
 
-  const modals = [
-    {
-      id: SOCIAL_CAMPAIGN,
-      className: `${SOCIAL_CAMPAIGN}-modal`,
-      renderer: SocialCampaignModal,
-      title: 'Social Campaigns',
-    },
-    {
-      id: EMAIL_CAMPAIGN,
-      className: `${EMAIL_CAMPAIGN}-modal`,
-      renderer: EmailCampaingModal,
-      title: 'Email Campaigns',
-    },
-  ];
+  const modals = observable(modalsConfig);
 
-  const openModal = action((modalId) => {
-    if (!modalId) return;
-    if (!modalIds.includes(modalId)) {
-      modalIds.push(modalId);
+  const openModal = (modalId) => {
+    if (modalId) {
+      modalIds.add(modalId);
     }
-  });
+  };
 
-  const closeModal = action((modalId) => {
-    if (!modalId) return;
-    modalIds.remove(modalId);
-  });
+  const closeModal = (modalId) => {
+    if (modalId) {
+      modalIds.delete(modalId);
+    }
+  };
+
+  const updateTitle = (modalId, title) => {
+    if (modalId) {
+      const mutatedModalIndex = modals.findIndex(modal => modal.id === modalId);
+      const originalModal = modalsConfig.find(modal => modal.id === modalId);
+
+      modals[mutatedModalIndex].title = title || originalModal.title;
+    }
+  };
 
   return {
     modalIds,
     modals,
-    openModal,
-    closeModal,
+    openModal: action(openModal),
+    closeModal: action(closeModal),
+    updateTitle: action(updateTitle),
   };
 };

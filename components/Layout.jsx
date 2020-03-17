@@ -3,34 +3,37 @@ import Head from 'next/head';
 import { Provider } from 'mobx-react';
 import PropTypes from '../lib/PropTypes';
 
+import PopcornProxy from '../lib/PopcornProxy';
 import 'styles/index.scss';
 
 import { init, initCreateStores } from '../globals/storesCreator';
-import ModalComponent from './common/ModalComponent';
+import ModalContainer from './common/ModalContainer';
 
 class Layout extends Component {
   static async getInitialProps({ query, req }, preloader) {
     const isServer = !!req;
-    const stores = await initCreateStores(isServer, query, req, preloader);
-    return { stores };
+    const data = await initCreateStores(isServer, query, req, preloader);
+    return { ...data };
   }
 
   constructor(props) {
     super(props);
-
-    // eslint-disable-next-line react/prop-types
-    this.stores = init(props.stores);
+    const data = init(props.creator);
+    this.stores = data.stores;
   }
 
   render() {
+    if (process.browser) {
+      PopcornProxy.init(window);
+    }
     const { children } = this.props;
     return (
-      <Provider {...this.stores} api={this.api}>
+      <Provider {...this.stores}>
         <Head>
           <title>New Video Editor</title>
         </Head>
         <div {...this.props} className="main">
-          <ModalComponent />
+          <ModalContainer />
           {children}
         </div>
       </Provider>
