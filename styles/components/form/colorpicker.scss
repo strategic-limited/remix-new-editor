@@ -22,3 +22,8 @@
 .MuiFormLabel-root {
   color: $white !important;
 }
+
+.block-picker {
+  position: absolute !important;
+  z-index: 2;
+}

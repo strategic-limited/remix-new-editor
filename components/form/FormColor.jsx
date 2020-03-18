@@ -9,7 +9,7 @@ import PropTypes from '../../lib/PropTypes';
 import FormTextField from './FormTextField';
 
 
- export default function FormColor ({label, onChange,value:color}){
+const FormColor = ({label, onChange,value:color}) => {
 
    const [showPicker, togglePicker] = useState(false);
 
@@ -48,3 +48,5 @@ FormColor.propTypes = {
 FormColor.defaultProps = {
   onChange: () => {},
 };
+
+export default FormColor
