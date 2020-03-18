@@ -10,7 +10,7 @@
 
 .MuiCheckbox-colorSecondary {
   .MuiSvgIcon-root {
-    fill: transparent ;
+    fill: transparent;
   }
 }
 
@@ -19,7 +19,7 @@
   align-items: center;
   justify-content: flex-start;
 
-   button {
+  button {
     @include reset-button;
     font-family: $font-primary;
     font-style: normal;
@@ -27,9 +27,11 @@
     font-size: 0.765rem;
     line-height: 0.93rem;
     color: $white;
-     span.MuiButton-label  label.MuiInputLabel-root {
-       color: $white ;
-     }
+
+    span.MuiButton-label label.MuiInputLabel-root {
+      color: $white;
+    }
+
     &:focus {
       outline-width: 0;
     }
@@ -39,24 +41,28 @@
 .checkmark {
   &.unchecked .MuiIconButton-label {
     &:after {
-      background-color: $white ;
+      background-color: $white;
     }
+
     &:hover .MuiIconButton-label {
       &:after {
-        background-color: $red ;
+        background-color: $red;
       }
     }
   }
-  &.checked .MuiIconButton-label{
+
+  &.checked .MuiIconButton-label {
     &::after {
-      background-color: $red ;
+      background-color: $red;
     }
+
     &:hover .MuiIconButton-label {
       &:after {
-        background-color: $white ;
+        background-color: $white;
       }
     }
   }
+
   .MuiIconButton-label {
     width: 1.07rem;
     height: 1.07rem;
@@ -71,13 +77,14 @@
       color: $red;
       fill: $red;
     }
+
     &:after {
       content: "";
       width: 0.205rem;
       height: 0.205rem;
       display: inline-block;
       border-radius: 50%;
-      background-color: #ffffff ;
+      background-color: #ffffff;
       z-index: 1;
       position: absolute;
       top: 1rem;
