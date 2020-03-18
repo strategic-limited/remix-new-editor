@@ -1,3 +1,4 @@
+// TODO: should be removed after a new component is created instead this one
 import React from 'react';
 import FormGroup from '@material-ui/core/FormGroup';
 import InputLabel from '@material-ui/core/InputLabel';
