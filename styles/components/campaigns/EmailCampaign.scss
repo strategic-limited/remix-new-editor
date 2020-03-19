@@ -1,3 +1,4 @@
+// TODO: These styles should be fixed as we haven't seen the mockup yet
 .email-campaign-modal {
   .service-provider {
     &-list {
@@ -50,7 +51,7 @@
       border-radius: 1em;
       color: $white;
       background: $red;
-      z-index: 1051;
+      z-index: 1;
     }
   }
 
@@ -58,9 +59,9 @@
     @include input-reset;
 
     color: $white;
-    margin: 15px 0;
+    margin: 1rem 0;
     width: 100%;
-    font-size: 14px;
+    font-size: 1rem;
 
     &::selection {
       background: transparent;
