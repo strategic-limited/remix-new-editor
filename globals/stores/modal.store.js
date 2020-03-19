@@ -1,8 +1,8 @@
 import { observable, action } from 'mobx';
 
 import SocialPublisherModal from '../../components/modals/SocialPublisherModal';
-import EmailCampaingModal from '../../components/common/produce/campaign/EmailCampaign';
-import { SOCIAL_CAMPAIGN_MODAL, EMAIL_CAMPAIGN } from '../../lib/constants/modals';
+import EmailCampaingModal from '../../components/modals/EmailCampaignModal';
+import { SOCIAL_CAMPAIGN_MODAL, EMAIL_CAMPAIGN_MODAL } from '../../lib/constants/modals';
 
 const modalsConfig = [
   {
@@ -12,8 +12,8 @@ const modalsConfig = [
     title: 'Social Campaigns',
   },
   {
-    id: EMAIL_CAMPAIGN,
-    className: `${EMAIL_CAMPAIGN}-modal`,
+    id: EMAIL_CAMPAIGN_MODAL,
+    className: `${EMAIL_CAMPAIGN_MODAL}-modal`,
     renderer: EmailCampaingModal,
     title: 'Email Campaigns',
   },
