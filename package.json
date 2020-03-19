@@ -9,7 +9,7 @@
   },
   "husky": {
     "hooks": {
-      "pre-push": "npm run eslint --ext .js,.jsx ."
+      "pre-push": "npm run eslint"
     }
   },
   "scripts": {
