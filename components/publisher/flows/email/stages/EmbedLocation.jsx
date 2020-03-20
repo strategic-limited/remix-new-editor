@@ -2,7 +2,7 @@ import * as React from 'react';
 import PropTypes from '../../../../../lib/PropTypes';
 
 const EmbedLocation = ({ settings, updateCampaign }) => {
-  const { embedPage } = settings || {};
+  const { embedPage } = settings;
   return (
     <div className="embed-location">
       <h5 className="embed-title">URL Link to your page with your embedded video</h5>

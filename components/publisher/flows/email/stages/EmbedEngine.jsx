@@ -5,7 +5,7 @@ import EmbedDataContainer from '../../../EmbedDataContainer';
 import PropTypes from '../../../../../lib/PropTypes';
 
 const EmbedEngine = ({ settings, updateCampaign, project }) => {
-  const { embedLocation, preload } = settings || {};
+  const { embedLocation, preload } = settings;
   return (
     <div className="embed-engine">
       <h5 className="embed-title">Where do you want to embed your video?</h5>
@@ -73,8 +73,10 @@ EmbedEngine.propTypes = {
   settings: PropTypes.shape({
     embedLocation: PropTypes.shape({
       key: PropTypes.string.isRequired,
+      prompt: PropTypes.string.isRequired,
+      embedGenerator: PropTypes.func.isRequired,
     }),
-    checked: PropTypes.bool,
+    preload: PropTypes.bool,
   }).isRequired,
   updateCampaign: PropTypes.func.isRequired,
   project: PropTypes.shape({

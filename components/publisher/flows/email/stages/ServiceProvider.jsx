@@ -5,7 +5,7 @@ import PropTypes from '../../../../../lib/PropTypes';
 import PROVIDERS from '../../../../../lib/constants/campaigns/email-providers';
 
 const ServiceProvider = ({ settings, updateCampaign, generatePersonalizedLink }) => {
-  const { emailProvider } = settings || {};
+  const { emailProvider } = settings;
   const linkElement = React.useRef(null);
   const [tooltip, showTooltip] = React.useState(false);
 
