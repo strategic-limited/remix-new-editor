@@ -25,7 +25,7 @@ const FormColor = ({ label, onChange, value: color }) => {
   return (
     <FormGroup>
       <Box><FormLabel key="label-key" className="form-control-label">{label}</FormLabel></Box>
-      <Box tabIndex={-1} >
+      <Box tabIndex={-1}>
         <FormTextField
           labelClass="label-left"
           value={color || colorPrimary}
@@ -37,7 +37,7 @@ const FormColor = ({ label, onChange, value: color }) => {
           style={{ backgroundColor: color || colorPrimary }}
         />
         <Modal
-          disableAutoFocus={true}
+          disableAutoFocus
           open={showPicker}
           onClose={pickerClick}
           aria-labelledby="simple-modal-title"
