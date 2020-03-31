@@ -32,6 +32,10 @@
       color: $white;
     }
 
+    .MuiTouchRipple-root {
+      z-index: -1;
+    }
+
     &:focus {
       outline-width: 0;
     }
@@ -52,6 +56,7 @@
   }
 
   &.checked .MuiIconButton-label {
+    border-color: $red;
     &::after {
       background-color: $red;
     }
@@ -71,6 +76,7 @@
     border: 0.055rem solid;
     border-color: $btn-gray;
     border-radius: 0.175rem;
+    margin-bottom: 10px;
 
     &:hover {
       border-color: $red;

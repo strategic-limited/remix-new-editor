@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import FormGroup from '@material-ui/core/FormGroup';
 import FormLabel from '@material-ui/core/FormLabel';
 import Box from '@material-ui/core/Box';
+import Modal from '@material-ui/core/Modal';
 import { BlockPicker } from 'react-color';
 import classnames from 'classnames';
 
@@ -24,7 +25,7 @@ const FormColor = ({ label, onChange, value: color }) => {
   return (
     <FormGroup>
       <Box><FormLabel key="label-key" className="form-control-label">{label}</FormLabel></Box>
-      <Box>
+      <Box tabIndex={-1} >
         <FormTextField
           labelClass="label-left"
           value={color || colorPrimary}
@@ -35,7 +36,15 @@ const FormColor = ({ label, onChange, value: color }) => {
           className={classnames('color-element', { 'close-color-picker': showPicker })}
           style={{ backgroundColor: color || colorPrimary }}
         />
-        {showPicker && <BlockPicker onChange={updateColor} color={color} /> }
+        <Modal
+          disableAutoFocus={true}
+          open={showPicker}
+          onClose={pickerClick}
+          aria-labelledby="simple-modal-title"
+          aria-describedby="simple-modal-description"
+        >
+          {<BlockPicker onChange={updateColor} color={color} />}
+        </Modal>
       </Box>
     </FormGroup>
   );
