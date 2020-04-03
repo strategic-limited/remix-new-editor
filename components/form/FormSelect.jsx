@@ -45,14 +45,14 @@ const FormSelect = props => {
       <FormControl variant="outlined" className={classes.formControl}>
         <InputLabel
           className={classnames(labelClass)}
-          id="demo-simple-select-outlined-label"
+          id="select-outlined-label"
         >
           {label}
         </InputLabel>
         <Select
           className={classnames(selectClass)}
-          labelId="demo-simple-select-outlined-label"
-          id="demo-simple-select-outlined"
+          labelId="select-outlined-label"
+          id="select-outlined"
           value={value}
           onChange={handleChange}
           labelWidth={labelWidth}

@@ -16,9 +16,11 @@ label.MuiFormLabel-root {
   font-size: 0.765rem;
 }
 
-.block-picker {
-  position: unset !important;
+.chrome-picker {
+  position: relative;
   z-index: 2;
   outline: none;
-  margin: 20% 40%;
+  top: 40%;
+  left: 40%;
+  transform: translate(-40%, -40%);
 }

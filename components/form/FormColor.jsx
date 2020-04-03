@@ -3,7 +3,7 @@ import FormGroup from '@material-ui/core/FormGroup';
 import FormLabel from '@material-ui/core/FormLabel';
 import Box from '@material-ui/core/Box';
 import Modal from '@material-ui/core/Modal';
-import { BlockPicker } from 'react-color';
+import { ChromePicker } from 'react-color';
 import classnames from 'classnames';
 
 import PropTypes from '../../lib/PropTypes';
@@ -13,15 +13,31 @@ import FormTextField from './FormTextField';
 const FormColor = ({ label, onChange, value: color }) => {
   const [showPicker, togglePicker] = useState(false);
 
-  const colorPrimary = '#EB5054';
+  const colorPrimary = 'rgb(235, 80, 84, 1)';
 
   const updateColor = (res) => {
-    onChange(res.hex || res || colorPrimary);
+    onChange(res.rgb || res || colorPrimary);
   };
   const pickerClick = () => {
     togglePicker(!showPicker);
   };
-
+  const parseRgba = (rgba) => {
+    const rgbaRegexp = new RegExp('((rgb|hsl)a?\\((\\d{1,3}%?,\\s?){3}(1|0?(\\.\\d+)?)\\))', 'i');
+    if (!rgba) {
+      return { r: 0, g: 0, b: 0, a: 1 };
+    }
+    rgba = rgba.replace(/\s/g, '');
+    if (!rgbaRegexp.test(rgba)) {
+      return rgba;
+    }
+    const components = rgba.split('(')[1].split(')')[0].split(',');
+    return {
+      r: +components[0],
+      g: +components[1],
+      b: +components[2],
+      a: +components[3],
+    };
+  };
   return (
     <FormGroup>
       <Box><FormLabel key="label-key" className="form-control-label">{label}</FormLabel></Box>
@@ -43,7 +59,12 @@ const FormColor = ({ label, onChange, value: color }) => {
           aria-labelledby="simple-modal-title"
           aria-describedby="simple-modal-description"
         >
-          {<BlockPicker onChange={updateColor} color={color} />}
+          <ChromePicker
+            onChangeComplete={newColor => updateColor(
+              `rgb(${newColor.rgb.r}, ${newColor.rgb.g}, ${newColor.rgb.b}, ${newColor.rgb.a})`,
+            )}
+            color={parseRgba(color)}
+          />
         </Modal>
       </Box>
     </FormGroup>

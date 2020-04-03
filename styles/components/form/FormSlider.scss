@@ -6,14 +6,34 @@
   color: $white;
 }
 
-.MuiInput-underline:before {
-  display: none;
-}
-
-.MuiInput-underline:after {
-  border-bottom: 2px solid $red;
+.MuiInput-underline {
+  &:before, &:after {
+    display: none;
+  }
 }
 
 .MuiTypography-gutterBottom {
   margin-bottom: 0;
+}
+
+.slider-modal {
+  .MuiSlider-track, .MuiSlider-rail {
+    color: $slidertrackColor;
+    opacity:1;
+  }
+
+  .MuiSlider-thumb {
+    color: $white;
+    border: 1px solid $red;
+    width: 15px;
+    height: 15px;
+
+    &:after {
+      background-color: $scrollbarColor;
+      top: 2px;
+      left: 2px;
+      width: 9px;
+      height: 9px;
+    }
+  }
 }

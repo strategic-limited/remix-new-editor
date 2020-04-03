@@ -77,7 +77,6 @@ const FormSlider = props => {
               <Input
                 className={classnames(classes.input, inputClass)}
                 value={value}
-                margin="dense"
                 onChange={handleInputChange}
                 onBlur={handleBlur}
                 inputProps={{
