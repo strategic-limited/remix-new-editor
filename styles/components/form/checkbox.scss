@@ -10,7 +10,7 @@
 
 .MuiCheckbox-colorSecondary {
   .MuiSvgIcon-root {
-    fill: transparent;
+    display: none;
   }
 }
 
@@ -33,7 +33,7 @@
     }
 
     .MuiTouchRipple-root {
-      z-index: -1;
+      display: none;
     }
 
     &:focus {
@@ -57,6 +57,7 @@
 
   &.checked .MuiIconButton-label {
     border-color: $red;
+
     &::after {
       background-color: $red;
     }
@@ -96,7 +97,5 @@
       top: 1rem;
       left: 1rem;
     }
-
   }
-
 }

@@ -1,22 +1,4 @@
-.MuiSlider-root {
-  color: $red;
-}
-
-.MuiInputBase-root {
-  color: $white;
-}
-
-.MuiInput-underline {
-  &:before, &:after {
-    display: none;
-  }
-}
-
-.MuiTypography-gutterBottom {
-  margin-bottom: 0;
-}
-
-.slider-modal {
+.slider-element {
   .MuiSlider-track, .MuiSlider-rail {
     color: $slidertrackColor;
     opacity:1;

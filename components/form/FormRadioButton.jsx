@@ -13,28 +13,7 @@ const FormRadioButton = (props) => {
   const handleChange = event => {
     onChange(event.target.value);
   };
-  function RadioIcon(redioProps) {
-    const { icon } = redioProps;
-    return (
-      <SVGInline
-        className="radio-button-icon"
-        svg={icon}
-        cleanup={['title']}
-      />
-    );
-  }
 
-  function StyledRadio(styledRadioProps) {
-    const { icon, position } = styledRadioProps;
-    return (
-      <Radio
-        disableRipple
-        checkedIcon={<RadioIcon icon={icon} />}
-        icon={<RadioIcon icon={icon} />}
-        position={position}
-      />
-    );
-  }
   return (
     <FormControl component="fieldset">
       <RadioGroup
@@ -47,7 +26,14 @@ const FormRadioButton = (props) => {
           <FormControlLabel
             key={item.label}
             value={item.label}
-            control={<StyledRadio icon={item.icon} />}
+            control={(
+              <Radio
+                disableRipple
+                checkedIcon={<SVGInline className="radio-button-icon" svg={item.checkedIcon} cleanup={['title']} />}
+                icon={<SVGInline className="radio-button-icon" svg={item.icon} cleanup={['title']} />}
+                position={item.position}
+              />
+)}
             label={item.label}
             labelPlacement={item.position}
           />

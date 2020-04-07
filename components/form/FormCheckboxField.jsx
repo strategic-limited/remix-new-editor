@@ -17,7 +17,7 @@ const FormCheckboxField = (props) => {
   return (
     <div className={classnames('checkbox-element', floatClassName)}>
       <Button disableripple="true" onClick={onClick}>
-        <InputLabel>
+        <InputLabel className="form-control-label">
           {label}
         </InputLabel>
       </Button>

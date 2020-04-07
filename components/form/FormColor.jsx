@@ -9,7 +9,7 @@ import classnames from 'classnames';
 import PropTypes from '../../lib/PropTypes';
 import FormTextField from './FormTextField';
 
-
+// TODO: wrap ChromePicker with withModal
 const FormColor = ({ label, onChange, value: color }) => {
   const [showPicker, togglePicker] = useState(false);
 
@@ -22,7 +22,7 @@ const FormColor = ({ label, onChange, value: color }) => {
     togglePicker(!showPicker);
   };
   const parseRgba = (rgba) => {
-    const rgbaRegexp = new RegExp('((rgb|hsl)a?\\((\\d{1,3}%?,\\s?){3}(1|0?(\\.\\d+)?)\\))', 'i');
+    const rgbaRegexp = new RegExp(/\((\s*?.*?)*?\)/, 'i');
     if (!rgba) {
       return { r: 0, g: 0, b: 0, a: 1 };
     }
@@ -40,7 +40,9 @@ const FormColor = ({ label, onChange, value: color }) => {
   };
   return (
     <FormGroup>
-      <Box><FormLabel key="label-key" className="form-control-label">{label}</FormLabel></Box>
+      <Box>
+        <FormLabel key="label-key" className="form-control-label">{label}</FormLabel>
+      </Box>
       <Box tabIndex={-1}>
         <FormTextField
           labelClass="label-left"
