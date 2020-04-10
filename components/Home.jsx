@@ -4,7 +4,6 @@ import { useRouter } from 'next/router';
 import { useAsync } from 'react-async-hook';
 import { Col, Container, Row } from 'reactstrap';
 
-import Header from './Header';
 import Canvas from './Canvas';
 import Toolbar from './common/toolbar/Toolbar';
 
@@ -26,12 +25,13 @@ const Home = observer(() => {
   const projectStore = useProjectStore();
   const uiStore = useUIStore();
   const { openModal, closeModal } = useModalStore();
+  const { isLoading } = projectStore;
 
   const { libraryType, setLibraryType } = uiStore;
 
   const asyncHero = useAsync(getOne, [projectStore, project]);
 
-  if (asyncHero.loading) {
+  if (asyncHero.loading || isLoading) {
     // todo implement loading
     return (<div>Loading</div>);
   }
@@ -43,7 +43,6 @@ const Home = observer(() => {
 
   return (
     <Container fluid className="home">
-      <Header />
       <Row className="controls" noGutters>
         <Col xs={7}>
           <Row>
