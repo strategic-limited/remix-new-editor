@@ -3,10 +3,14 @@ import arrayMove from 'array-move';
 
 import BaseStore from './base.store';
 
-import { EMAIL_SKIP_TOKENS } from '../../lib/constants/campaigns/constants';
+import {
+  EMAIL_SKIP_TOKENS,
+} from '../../lib/constants/campaigns/constants';
 import { SANTISECOND, MAX_ZINDEX } from '../../lib/constants/project';
 import { MEDIA_TYPES, SEQUENCER } from '../../lib/constants/popcorn';
+
 import MediaTypeDetector from '../../lib/utils/mediaTypeDetector';
+import { isLayerFulfilled } from '../../lib/utils/project';
 
 const defaultLayer = {
   name: '',
@@ -52,6 +56,8 @@ const mockPersonalizations = ['FIRSTNAME', 'LASTNAME', 'GENDER', 'FIRSTNAME', 'G
 
 const PAUSE_PLUGIN_TIME_MARGIN = 0.5;
 
+const DEFAULT_DURATION = 5;
+
 export default class ProjectStore extends BaseStore {
   @observable activeElementId;
 
@@ -88,58 +94,68 @@ export default class ProjectStore extends BaseStore {
 
   @observable time = 0;
 
+  setElementOptions = async (type, item) => {
+    const options = {};
+    options.start = item.start || (this.time / SANTISECOND);
+    options.end = item || options.start + DEFAULT_DURATION;
+    options.id = `0.${this.generateUid()}`;
+    options.zindex = MAX_ZINDEX;
+
+    switch (type) {
+      case SEQUENCER: {
+        const source = (item.extra && item.extra.source) || [item.url];
+        const videoMeta = await this.mediaTypeDetector.getMetadata(source[0]);
+        options.end = options.start + videoMeta.duration;
+        options.source = source;
+        options.title = videoMeta.title;
+        options.duration = videoMeta.duration;
+        options.from = options.start;
+        options.contentType = videoMeta.contentType;
+        break;
+      }
+      default:
+        break;
+    }
+    return options;
+  };
+
   @action
   addElement = async (type, item) => {
-    const options = {};
+    // const options = {};
     type = MEDIA_TYPES[type] || type;
-
-    const start = item.start || (this.time / SANTISECOND);
-    let { end } = item;
 
     if (this.isPlayed) {
       this.playPause();
     }
 
-    if (type === SEQUENCER) {
-      const source = (item.extra && item.extra.source) || [item.url];
-      const videoMeta = await this.mediaTypeDetector.getMetadata(source[0]);
-      end = start + videoMeta.duration;
-      options.source = source;
-      options.title = videoMeta.title;
-      options.duration = videoMeta.duration;
-      options.from = start;
-      options.contentType = videoMeta.contentType;
-    }
+    const options = await this.setElementOptions(type, item);
 
+    // get first track
     let track = this.layers[0];
     const layerElements = this.elements.filter(element => element.track === track.id);
-
-    const layerIsClosed = layerElements
-      .some(({ popcornOptions: { start: itemStart, end: itemEnd } }) => !(((itemEnd >= end)
-        && (itemStart >= end)) || ((itemStart <= start) && (itemEnd <= start))));
-    if (layerIsClosed) {
+    if (isLayerFulfilled(options, layerElements)) {
       this.addLayer();
       [track] = this.layers;
     }
 
-    const zindex = MAX_ZINDEX - track.order;
-    const id = `0.${this.generateUid()}`;
-
     const element = {
-      id,
+      id: options.id,
       type,
       track: track.id,
-      name: id,
-      popcornOptions: { id, ...item, ...options, start, end, zindex },
+      name: options.id,
+      popcornOptions: { ...item, ...options },
     };
 
-    this.addPopcornElement(element);
+    this.addElementToProject(element);
 
-    if (end > this.duration / SANTISECOND) {
-      this.recompressProject(end);
-      this.popcorn.duration(end);
+    // update duration
+    if (options.end > this.duration / SANTISECOND) {
+      this.recompressProject(options.end);
+      this.popcorn.duration(options.end);
       this.duration = this.popcorn.duration() * SANTISECOND;
     }
+
+    // update timeline
     this.elements = [element, ...this.elements];
   };
 
@@ -551,7 +567,7 @@ export default class ProjectStore extends BaseStore {
   };
 
   @action
-  addPopcornElement = (trackEvent) => {
+  addElementToProject = (trackEvent) => {
     if (!trackEvent.popcornOptions.target) {
       trackEvent.popcornOptions.target = this.popcorn && this.popcorn.target;
     }
