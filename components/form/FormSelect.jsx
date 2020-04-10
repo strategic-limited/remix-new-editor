@@ -53,7 +53,7 @@ FormSelect.propTypes = {
 
 FormSelect.defaultProps = {
   label: 'label',
-  labelClassName: 'label-top',
+  labelClassName: 'select-label-top',
 };
 
 export default FormSelect;

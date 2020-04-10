@@ -2,25 +2,33 @@ import React, { useState } from 'react';
 import FormGroup from '@material-ui/core/FormGroup';
 import FormLabel from '@material-ui/core/FormLabel';
 import Box from '@material-ui/core/Box';
-import Modal from '@material-ui/core/Modal';
+import Popover from '@material-ui/core/Popover';
 import { ChromePicker } from 'react-color';
 import classnames from 'classnames';
 
 import PropTypes from '../../lib/PropTypes';
 import FormTextField from './FormTextField';
 
-// TODO: wrap ChromePicker with withModal
 const FormColor = ({ label, onChange, value: color }) => {
-  const [showPicker, togglePicker] = useState(false);
+  const [anchorEl, setAnchorEl] = useState(null);
+
+  const open = Boolean(anchorEl);
+  const id = open ? 'simple-popover' : undefined;
 
   const colorPrimary = 'rgb(235, 80, 84, 1)';
 
   const updateColor = (res) => {
     onChange(res.rgb || res || colorPrimary);
   };
-  const pickerClick = () => {
-    togglePicker(!showPicker);
+
+  const handleClick = (event) => {
+    setAnchorEl(event.currentTarget);
   };
+
+  const handleClose = () => {
+    setAnchorEl(null);
+  };
+
   const parseRgba = (rgba) => {
     const rgbaRegexp = new RegExp(/\((\s*?.*?)*?\)/, 'i');
     if (!rgba) {
@@ -50,16 +58,23 @@ const FormColor = ({ label, onChange, value: color }) => {
           onChange={updateColor}
         />
         <button
-          onClick={pickerClick}
-          className={classnames('color-element', { 'close-color-picker': showPicker })}
+          onClick={handleClick}
+          className={classnames('color-element')}
           style={{ backgroundColor: color || colorPrimary }}
         />
-        <Modal
-          disableAutoFocus
-          open={showPicker}
-          onClose={pickerClick}
-          aria-labelledby="simple-modal-title"
-          aria-describedby="simple-modal-description"
+        <Popover
+          id={id}
+          open={open}
+          anchorEl={anchorEl}
+          onClose={handleClose}
+          anchorOrigin={{
+            vertical: 'bottom',
+            horizontal: 'center',
+          }}
+          transformOrigin={{
+            vertical: 'top',
+            horizontal: 'right',
+          }}
         >
           <ChromePicker
             onChangeComplete={newColor => updateColor(
@@ -67,7 +82,7 @@ const FormColor = ({ label, onChange, value: color }) => {
             )}
             color={parseRgba(color)}
           />
-        </Modal>
+        </Popover>
       </Box>
     </FormGroup>
   );

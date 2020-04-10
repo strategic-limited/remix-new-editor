@@ -58,22 +58,22 @@
 }
 
 label {
-  &.label-none {
+  &.select-label-none {
     display: none;
   }
 
-  &.label-left {
+  &.select-label-left {
     display: inline-block;
     margin-top: 0.5rem;
     margin-right: 1.093rem;
   }
 }
 
-.label-left + .select-element {
+.select-label-left + .select-element {
   display: inline-block;
   margin-top: 1rem;
 }
 
-.label-none + .select-element {
+.select-label-none + .select-element {
   margin-top: 1rem;
 }
