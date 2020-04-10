@@ -12,12 +12,12 @@ import ProviderList from '../common/library/ProviderList';
 import LibraryContent from '../common/library/LibraryContent';
 import { LibrarySpinner, LoaderCircle } from './Loader';
 
-import useUI from '../hooks/useUIStore';
+import useUIStore from '../hooks/useUIStore';
 import useMediaStore from '../hooks/useMediaStore';
 import useProjectStore from '../hooks/useProjectStore';
 
 const Library = observer(() => {
-  const uiStore = useUI();
+  const uiStore = useUIStore();
   const { libraryType: tab } = uiStore;
 
   // =============== STATE ===============
