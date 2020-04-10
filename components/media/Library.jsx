@@ -2,7 +2,6 @@ import React, { useState, useRef, useEffect, Fragment } from 'react';
 import { useDropzone } from 'react-dropzone';
 import { observer } from 'mobx-react';
 
-import PropTypes from '../../lib/PropTypes';
 import { USER_ITEMS, tabItems, perPage } from '../../lib/constants/library';
 import mediaConstants from '../../lib/constants/media';
 import { showError } from '../../lib/services/alertService';
@@ -257,12 +256,5 @@ const Library = observer(() => {
   );
 });
 
-Library.propTypes = {
-  tab: PropTypes.string,
-};
-
-Library.defaultProps = {
-  tab: Object.keys(tabItems)[0],
-};
 
 export default Library;
