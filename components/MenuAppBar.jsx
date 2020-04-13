@@ -5,6 +5,7 @@ import { Grid, AppBar, Toolbar } from '@material-ui/core';
 
 import Menu from './common/Menu';
 import UserBox from './common/user/UserBox';
+import { SAVE_AS_MODAL } from '../lib/constants/modals';
 
 import outIcon from '../public/static/svgImages/header/out.svg';
 import logoIcon from '../public/static/svgImages/header/logo.svg';
@@ -23,7 +24,8 @@ import closeProjectIcon from '../public/static/svgImages/menu/close-project.svg'
 import saveAsIcon from '../public/static/svgImages/menu/save-as.svg';
 
 import useProjectStore from './hooks/useProjectStore';
-
+import useUserStore from './hooks/useUserStore';
+import useModalStore from './hooks/useModalStore';
 
 const userMenu = [
   { title: 'My Projects', icon: folderIcon },
@@ -38,14 +40,25 @@ const projectMenu = [
   { title: 'Finish project', icon: finishVideoIcon },
   { title: 'Move to trash', icon: trashIcon },
   { title: 'Close project', icon: closeProjectIcon },
-  { title: 'Save as', icon: saveAsIcon, forAdmin: true },
 ];
 
 const MenuAppBar = observer(() => {
   const anchorRef = React.useRef(null);
-  const projectStore = useProjectStore();
+  let menu = [];
 
-  const { save, modified } = projectStore;
+  const { save, modified } = useProjectStore();
+  const { currentUser: { authorityLevel } } = useUserStore();
+  const { openModal } = useModalStore();
+
+  const projectAdminMenu = [
+    { title: 'Save as', icon: saveAsIcon, action: () => openModal(SAVE_AS_MODAL) },
+  ];
+
+  if (authorityLevel === 0) {
+    menu = [...projectMenu, ...projectAdminMenu];
+  } else {
+    menu = projectMenu;
+  }
 
   return (
     <div className="container-header" ref={anchorRef}>
@@ -64,7 +77,7 @@ const MenuAppBar = observer(() => {
                     />
                   )
                 }
-                items={projectMenu}
+                items={menu}
                 className="project-menu"
                 parent={anchorRef}
                 placement="bottom-start"

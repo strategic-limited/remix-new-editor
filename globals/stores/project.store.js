@@ -650,22 +650,26 @@ export default class ProjectStore extends BaseStore {
   @action
   saveAs = async (url, type) => {
     try {
-      const data = await this.request(
-        '/api/presets',
-        {
-          method: 'POST',
-          headers: {
-            'on-behalf': this.currentUser.id,
-          },
-          body: {
-            data: JSON.stringify(this.projectData),
-            url,
-            type,
-          },
-        });
-      return data;
+      if (this.currentUser.authorityLevel === 0) {
+        const data = await this.request(
+          '/api/presets',
+          {
+            method: 'POST',
+            headers: {
+              'on-behalf': this.currentUser.id,
+            },
+            body: {
+              data: JSON.stringify(this.projectData),
+              url,
+              type,
+            },
+          });
+        return data;
+      } else {
+        throw new Error('Access denied');
+      }
     } catch (e) {
-      throw new Error(e);
+      throw new Error(e.message);
     }
   };
 }

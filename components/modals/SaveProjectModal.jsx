@@ -16,7 +16,7 @@ const types = [
   { value: 'textPreset' },
 ];
 
-const SaveAsModal = observer(() => {
+const SaveProjectModal = observer(() => {
   const [url, setUrl] = useState('');
   const [type, setType] = useState(types[0].value);
   const [isUpload, setIsUpload] = useState(false);
@@ -32,7 +32,7 @@ const SaveAsModal = observer(() => {
       showSuccess('Saved!');
     } catch (e) {
       setIsUpload(false);
-      showError('An error occurred while saving');
+      showError(e.message);
     }
   };
   // ToDO Correct Inputs
@@ -63,4 +63,4 @@ const SaveAsModal = observer(() => {
   );
 });
 
-export default SaveAsModal;
+export default SaveProjectModal;

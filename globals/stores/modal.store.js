@@ -2,7 +2,7 @@ import { observable, action } from 'mobx';
 
 import SocialPublisherModal from '../../components/modals/SocialPublisherModal';
 import EmailCampaingModal from '../../components/modals/EmailCampaignModal';
-import SaveAsModal from '../../components/modals/SaveAsModal';
+import SaveProjectModal from '../../components/modals/SaveProjectModal';
 import { SOCIAL_CAMPAIGN_MODAL, EMAIL_CAMPAIGN_MODAL, SAVE_AS_MODAL } from '../../lib/constants/modals';
 
 const modalsConfig = [
@@ -21,7 +21,7 @@ const modalsConfig = [
   {
     id: SAVE_AS_MODAL,
     className: `${SAVE_AS_MODAL}-modal`,
-    renderer: SaveAsModal,
+    renderer: SaveProjectModal,
     title: 'Save as',
   },
 ];

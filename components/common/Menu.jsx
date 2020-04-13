@@ -7,23 +7,14 @@ import togglerIcon from '../../public/static/svgImages/common/toggler.svg';
 
 import PropTypes from '../../lib/PropTypes';
 
-import useUserStore from '../hooks/useUserStore';
-import useModalStore from '../hooks/useModalStore';
-import { SAVE_AS_MODAL } from '../../lib/constants/modals';
-
 const Menu = observer(({ toggleElement, items, className, needEndIcon, parent, placement }) => {
   const anchorRef = React.useRef(null);
   const [open, setOpen] = React.useState(false);
-  const userStore = useUserStore();
 
-  const { currentUser: { authorityLevel } } = userStore;
-  const { openModal } = useModalStore();
-
-  const handleAction = (forAdmin) => {
+  const handleAction = (action) => {
     setOpen(false);
-
-    if (forAdmin) {
-      openModal(SAVE_AS_MODAL);
+    if (action && typeof action === 'function') {
+      action();
     }
   };
 
@@ -66,28 +57,23 @@ const Menu = observer(({ toggleElement, items, className, needEndIcon, parent, p
                   className="menu__list"
                   id="menu-list-grow"
                 >
-                  {items.map((item) => {
-                    if (authorityLevel !== 0 && item.forAdmin) {
-                      return;
-                    }
-                    return (
-                      <button
-                        key={`menu-${item.title}`}
-                        onClick={() => handleAction(item.forAdmin)}
-                        className="menu__item"
-                      >
-                        {item.icon ? (
-                          <SVGInline
-                            className="meu__item-icon"
-                            classSuffix=""
-                            svg={item.icon}
-                            cleanup={['title']}
-                          />
-                        ) : null}
-                        <span className={item.icon ? 'margin-left-5' : ''}>{item.title}</span>
-                      </button>
-                    );
-                  })}
+                  {items.map((item) => (
+                    <button
+                      key={`menu-${item.title}`}
+                      onClick={() => handleAction(item.action)}
+                      className="menu__item"
+                    >
+                      {item.icon ? (
+                        <SVGInline
+                          className="meu__item-icon"
+                          classSuffix=""
+                          svg={item.icon}
+                          cleanup={['title']}
+                        />
+                      ) : null}
+                      <span>{item.title}</span>
+                    </button>
+                  ))}
                 </div>
               </ClickAwayListener>
             </Paper>
