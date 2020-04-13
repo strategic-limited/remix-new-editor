@@ -15,6 +15,13 @@ import folderIcon from '../public/static/svgImages/header/folder.svg';
 import hamburgerIcon from '../public/static/svgImages/header/hamburger.svg';
 import collaborateIcon from '../public/static/svgImages/header/collaborate.svg';
 
+import newProjectIcon from '../public/static/svgImages/menu/new-project.svg';
+import makeCopyIcon from '../public/static/svgImages/menu/make-copy.svg';
+import renameProjectIcon from '../public/static/svgImages/menu/rename-project.svg';
+import finishVideoIcon from '../public/static/svgImages/menu/finish-video.svg';
+import trashIcon from '../public/static/svgImages/trash.svg';
+import closeProjectIcon from '../public/static/svgImages/menu/close-project.svg';
+
 import useProjectStore from './hooks/useProjectStore';
 
 
@@ -25,12 +32,13 @@ const userMenu = [
 ];
 
 const projectMenu = [
-  { title: 'New a project...' },
-  { title: 'Make a copy' },
-  { title: 'Rename project' },
-  { title: 'Finish project' },
-  { title: 'Move to trash' },
-  { title: 'Close project' },
+  { title: 'New a project...', icon: newProjectIcon },
+  { title: 'Make a copy', icon: makeCopyIcon },
+  { title: 'Rename project', icon: renameProjectIcon },
+  { title: 'Finish project', icon: finishVideoIcon },
+  { title: 'Move to trash', icon: trashIcon },
+  { title: 'Close project', icon: closeProjectIcon },
+  { title: 'Save as', isAdmin: true },
 ];
 
 const MenuAppBar = observer(() => {
