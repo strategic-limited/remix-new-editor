@@ -3,7 +3,7 @@ import { observer } from 'mobx-react';
 
 import { SAVE_AS_MODAL } from '../../lib/constants/modals';
 
-import { showError } from '../../lib/services/alertService';
+import { showError, showSuccess } from '../../lib/services/alertService';
 
 import FormTextField from '../form/FormTextField';
 import FormSelect from '../form/FormSelect';
@@ -24,12 +24,16 @@ const SaveAsModal = observer(() => {
   const { saveAs } = useProjectStore();
   const { closeModal } = useModalStore();
 
-  const handleSave = () => {
+  const handleSave = async () => {
     setIsUpload(true);
-    saveAs()
-      .then(() => closeModal(SAVE_AS_MODAL))
-      .catch(() => showError('An error occurred while saving'))
-      .finally(() => setIsUpload(false));
+    try {
+      await saveAs(url, type);
+      await closeModal(SAVE_AS_MODAL);
+      showSuccess('Saved!');
+    } catch (e) {
+      setIsUpload(false);
+      showError('An error occurred while saving');
+    }
   };
 
   return (

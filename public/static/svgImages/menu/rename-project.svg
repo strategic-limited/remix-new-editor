@@ -7,15 +7,17 @@
 	.st1{fill:none;stroke:#999999;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:10;}
 </style>
 <g>
-	<defs>
-		<rect id="SVGID_1_" width="15.8" height="15.3"/>
-	</defs>
-	<clipPath id="SVGID_2_">
-		<use xlink:href="#SVGID_1_"  style="overflow:visible;"/>
-	</clipPath>
-	<g class="st0">
-		<path class="st1" d="M0.5,14.8h14.8"/>
-		<path class="st1" d="M14,7.9l0.3,3.9l-3.9-0.4L3,4l3.6-3.5L14,7.9z"/>
+	<g>
+		<defs>
+			<rect id="SVGID_1_" width="15.8" height="15.3"/>
+		</defs>
+		<clipPath id="SVGID_2_">
+			<use xlink:href="#SVGID_1_"  style="overflow:visible;"/>
+		</clipPath>
+		<g class="st0">
+			<path class="st1" d="M0.5,14.8h14.8"/>
+			<path class="st1" d="M14,7.9l0.3,3.9l-3.9-0.4L3,4l3.6-3.5L14,7.9z"/>
+		</g>
 	</g>
 </g>
 </svg>

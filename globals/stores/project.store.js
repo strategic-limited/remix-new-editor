@@ -651,13 +651,21 @@ export default class ProjectStore extends BaseStore {
   saveAs = async (url, type) => {
     try {
       const data = await this.request(
-        `/api/presets?data=${JSON.stringify(this.projectData)}&url=${url}&type=${type}`,
+        '/api/presets',
         {
           method: 'POST',
+          headers: {
+            'on-behalf': this.currentUser.id,
+          },
+          body: {
+            data: JSON.stringify(this.projectData),
+            url,
+            type,
+          },
         });
       return data;
     } catch (e) {
-      console.error(e);
+      throw new Error(e);
     }
   };
 }
