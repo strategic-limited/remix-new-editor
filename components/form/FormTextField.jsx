@@ -13,6 +13,7 @@ export default function FormTextField({
   type,
   mask,
   label,
+  name,
   onChange,
   onEnter,
   disabled,
@@ -52,12 +53,13 @@ export default function FormTextField({
             <MaskedFormControl
               mask={mask}
               key="masked-input-key"
-              id={label}
+              id={name}
               value={value}
               className={classnames(inputClassName)}
               placeholder={placeholder}
               onChange={onEdit}
               type={type}
+              name={name}
               disabled={disabled}
               {...conditionalProps}
             />
@@ -65,7 +67,7 @@ export default function FormTextField({
           : (
             <TextField
               key="input-key"
-              id={label}
+              id={name}
               className={classnames('text-input', inputClassName)}
               value={value || (value === 0 && type === 'number') ? value : ''}
               placeholder={placeholder}
@@ -79,7 +81,7 @@ export default function FormTextField({
       {type === 'text' && (
         <TextareaAutosize
           key="input-key"
-          id={label}
+          id={name}
           className={classnames('text-input', inputClassName)}
           value={value || ''}
           placeholder={placeholder}
@@ -100,6 +102,7 @@ FormTextField.propTypes = {
   onChange: PropTypes.func,
   mask: PropTypes.string,
   label: PropTypes.string,
+  name: PropTypes.string,
   onEnter: PropTypes.func,
   disabled: PropTypes.bool,
   className: PropTypes.string,
