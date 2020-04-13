@@ -1,31 +1,6 @@
 import { set, observable, action } from 'mobx';
 
-import SocialPublisherModal from '../../components/modals/SocialPublisherModal';
-import EmailCampaingModal from '../../components/modals/EmailCampaignModal';
-import SaveProjectModal from '../../components/modals/SaveProjectModal';
-import { SOCIAL_CAMPAIGN_MODAL, EMAIL_CAMPAIGN_MODAL, SAVE_AS_MODAL } from '../../lib/constants/modals';
 import { MODAL_CONFIG } from '../../lib/constants/modals';
-
-const modalsConfig = [
-  {
-    id: SOCIAL_CAMPAIGN_MODAL,
-    className: `${SOCIAL_CAMPAIGN_MODAL}-modal`,
-    renderer: SocialPublisherModal,
-    title: 'Social Campaigns',
-  },
-  {
-    id: EMAIL_CAMPAIGN_MODAL,
-    className: `${EMAIL_CAMPAIGN_MODAL}-modal`,
-    renderer: EmailCampaingModal,
-    title: 'Email Campaigns',
-  },
-  {
-    id: SAVE_AS_MODAL,
-    className: `${SAVE_AS_MODAL}-modal`,
-    renderer: SaveProjectModal,
-    title: 'Save as',
-  },
-];
 
 export default () => {
   const modalIds = observable.set([]);

@@ -5,7 +5,7 @@ import { Grid, AppBar, Toolbar } from '@material-ui/core';
 
 import Menu from './common/Menu';
 import UserBox from './common/user/UserBox';
-import { SAVE_AS_MODAL } from '../lib/constants/modals';
+import { SAVE_PROJECT_MODAL } from '../lib/constants/modals';
 
 import outIcon from '../public/static/svgImages/header/out.svg';
 import logoIcon from '../public/static/svgImages/header/logo.svg';
@@ -51,7 +51,7 @@ const MenuAppBar = observer(() => {
   const { openModal } = useModalStore();
 
   const projectAdminMenu = [
-    { title: 'Save as', icon: saveAsIcon, action: () => openModal(SAVE_AS_MODAL) },
+    { title: 'Save as', icon: saveAsIcon, action: () => openModal(SAVE_PROJECT_MODAL) },
   ];
 
   if (authorityLevel === 0) {

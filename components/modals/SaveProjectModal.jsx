@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { observer } from 'mobx-react';
 
-import { SAVE_AS_MODAL } from '../../lib/constants/modals';
+// import { SAVE_PROJECT_MODAL } from '../../lib/constants/modals';
 
 import { showError, showSuccess } from '../../lib/services/alertService';
 
@@ -29,7 +29,7 @@ const SaveProjectModal = observer(() => {
     setIsUpload(true);
     try {
       await saveAs(type, url, name);
-      await closeModal(SAVE_AS_MODAL);
+      await closeModal('save-project');
       showSuccess('Saved!');
     } catch (e) {
       setIsUpload(false);
