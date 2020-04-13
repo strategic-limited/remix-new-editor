@@ -648,7 +648,7 @@ export default class ProjectStore extends BaseStore {
   }
 
   @action
-  saveAs = async (url, type) => {
+  saveAs = async (type, url, name) => {
     try {
       if (this.currentUser.authorityLevel === 0) {
         const data = await this.request(
@@ -660,8 +660,9 @@ export default class ProjectStore extends BaseStore {
             },
             body: {
               data: JSON.stringify(this.projectData),
-              url,
               type,
+              url,
+              name,
             },
           });
         return data;

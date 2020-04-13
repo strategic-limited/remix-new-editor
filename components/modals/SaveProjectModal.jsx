@@ -18,6 +18,7 @@ const types = [
 
 const SaveProjectModal = observer(() => {
   const [url, setUrl] = useState('');
+  const [name, setName] = useState('');
   const [type, setType] = useState(types[0].value);
   const [isUpload, setIsUpload] = useState(false);
 
@@ -27,7 +28,7 @@ const SaveProjectModal = observer(() => {
   const handleSave = async () => {
     setIsUpload(true);
     try {
-      await saveAs(url, type);
+      await saveAs(type, url, name);
       await closeModal(SAVE_AS_MODAL);
       showSuccess('Saved!');
     } catch (e) {
@@ -43,6 +44,12 @@ const SaveProjectModal = observer(() => {
         className="save-as__field"
         value={url}
         onChange={setUrl}
+      />
+      <FormTextField
+        placeholder="Name"
+        className="save-as__field"
+        value={name}
+        onChange={setName}
       />
       <FormSelect
         items={types}
