@@ -38,7 +38,7 @@ const projectMenu = [
   { title: 'Finish project', icon: finishVideoIcon },
   { title: 'Move to trash', icon: trashIcon },
   { title: 'Close project', icon: closeProjectIcon },
-  { title: 'Save as', icon: saveAsIcon, isAdmin: true },
+  { title: 'Save as', icon: saveAsIcon, forAdmin: true },
 ];
 
 const MenuAppBar = observer(() => {

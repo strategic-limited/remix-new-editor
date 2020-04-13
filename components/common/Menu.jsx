@@ -19,10 +19,10 @@ const Menu = observer(({ toggleElement, items, className, needEndIcon, parent, p
   const { currentUser: { authorityLevel } } = userStore;
   const { openModal } = useModalStore();
 
-  const handleAction = (isAdmin) => {
+  const handleAction = (forAdmin) => {
     setOpen(false);
 
-    if (isAdmin) {
+    if (forAdmin) {
       openModal(SAVE_AS_MODAL);
     }
   };
@@ -67,13 +67,13 @@ const Menu = observer(({ toggleElement, items, className, needEndIcon, parent, p
                   id="menu-list-grow"
                 >
                   {items.map((item) => {
-                    if (authorityLevel !== 0 && item.isAdmin) {
+                    if (authorityLevel !== 0 && item.forAdmin) {
                       return;
                     }
                     return (
                       <button
                         key={`menu-${item.title}`}
-                        onClick={() => handleAction(item.isAdmin)}
+                        onClick={() => handleAction(item.forAdmin)}
                         className="menu__item"
                       >
                         {item.icon ? (
