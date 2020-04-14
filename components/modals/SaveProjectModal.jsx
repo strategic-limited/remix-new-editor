@@ -10,13 +10,13 @@ import { LibrarySpinner } from '../media/Loader';
 import useProjectStore from '../hooks/useProjectStore';
 
 const types = [
-  { value: 'textPreset' },
+  { value: 'textPreset', label: 'TextPreset' },
 ];
 
 const SaveProjectModal = observer(({ handleClose }) => {
   const [url, setUrl] = useState('');
   const [name, setName] = useState('');
-  const [type, setType] = useState(types[0].value);
+  const [type, setType] = useState(types[0]);
   const [isUpload, setIsUpload] = useState(false);
 
   const { saveAs } = useProjectStore();
@@ -24,7 +24,7 @@ const SaveProjectModal = observer(({ handleClose }) => {
   const handleSave = async () => {
     setIsUpload(true);
     try {
-      await saveAs(type, url, name);
+      await saveAs(type.value, url, name);
       await handleClose();
       showSuccess('Saved!');
     } catch (e) {
@@ -35,6 +35,12 @@ const SaveProjectModal = observer(({ handleClose }) => {
   // ToDO Correct Inputs
   return (
     <div className="save-as-modal">
+      <FormSelect
+        items={types}
+        value={type}
+        onChange={setType}
+        className="save-as__field"
+      />
       <FormTextField
         placeholder="Url"
         className="save-as__field"
@@ -47,17 +53,9 @@ const SaveProjectModal = observer(({ handleClose }) => {
         value={name}
         onChange={setName}
       />
-      <FormSelect
-        items={types}
-        value={type}
-        onChange={setType}
-        componentClasses={{
-          containerClass: 'save-as__field',
-        }}
-      />
       <button
         className="save-as__button"
-        disabled={!type}
+        disabled={!type.value}
         onClick={handleSave}
       >
         {isUpload ? <LibrarySpinner /> : <span>Save</span>}
