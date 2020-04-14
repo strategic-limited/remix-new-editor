@@ -13,7 +13,7 @@ const Menu = observer(({ toggleElement, items, className, needEndIcon, parent, p
 
   const handleAction = (action) => {
     setOpen(false);
-    if (action && typeof action === 'function') {
+    if (action) {
       action();
     }
   };
@@ -65,7 +65,7 @@ const Menu = observer(({ toggleElement, items, className, needEndIcon, parent, p
                     >
                       {item.icon ? (
                         <SVGInline
-                          className="meu__item-icon"
+                          className="menu__item-icon"
                           classSuffix=""
                           svg={item.icon}
                           cleanup={['title']}

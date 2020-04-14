@@ -47,14 +47,14 @@ const MenuAppBar = observer(() => {
   let menu = [];
 
   const { save, modified } = useProjectStore();
-  const { currentUser: { authorityLevel } } = useUserStore();
+  const { isSuperAdmin } = useUserStore();
   const { openModal } = useModalStore();
 
   const projectAdminMenu = [
     { title: 'Save as', icon: saveAsIcon, action: () => openModal(SAVE_PROJECT_MODAL) },
   ];
 
-  if (authorityLevel === 0) {
+  if (isSuperAdmin) {
     menu = [...projectMenu, ...projectAdminMenu];
   } else {
     menu = projectMenu;

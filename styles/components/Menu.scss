@@ -16,13 +16,13 @@ button.menu__open {
   &:hover {
     background: $red;
 
-    .meu__item-icon path {
+    .menu__item-icon path {
       stroke: $white;
     }
   }
 }
 
-.meu__item-icon {
+.menu__item-icon {
   width: 0.93rem;
   height: 0.93rem;
   display: flex;
