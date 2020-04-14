@@ -21,6 +21,10 @@ const SaveProjectModal = observer(({ handleClose }) => {
 
   const { saveAs } = useProjectStore();
 
+  const handleChange = string => {
+    types.filter(item => (item.value === string ? setType(item) : ''));
+  };
+
   const handleSave = async () => {
     setIsUpload(true);
     try {
@@ -38,7 +42,7 @@ const SaveProjectModal = observer(({ handleClose }) => {
       <FormSelect
         items={types}
         value={type}
-        onChange={setType}
+        onChange={handleChange}
         className="save-as__field"
       />
       <FormTextField

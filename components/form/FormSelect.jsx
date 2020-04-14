@@ -18,7 +18,7 @@ const FormSelect = props => {
   } = props;
 
   const handleChange = event => {
-    items.filter(item => (item.value === event.target ? onChange(item) : null));
+    onChange(event.value);
   };
 
   return (
