@@ -36,7 +36,7 @@ const SaveProjectModal = observer(({ handleClose }) => {
       showError(e.message);
     }
   };
-  // ToDO Correct Inputs
+
   return (
     <div className="save-as-modal">
       <FormSelect
