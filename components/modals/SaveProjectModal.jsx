@@ -7,32 +7,32 @@ import FormTextField from '../form/FormTextField';
 import FormSelect from '../form/FormSelect';
 import { LibrarySpinner } from '../media/Loader';
 
-import useProjectStore from '../hooks/useProjectStore';
+import usePresetStore from '../hooks/usePresetStore';
 
 const types = [
-  { value: 'textPreset', label: 'TextPreset' },
+  { value: 'textPreset', label: 'Text Preset' },
 ];
 
 const SaveProjectModal = observer(({ handleClose }) => {
   const [url, setUrl] = useState('');
   const [name, setName] = useState('');
   const [type, setType] = useState(types[0]);
-  const [isUpload, setIsUpload] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
 
-  const { saveAs } = useProjectStore();
+  const { save } = usePresetStore();
 
   const handleChange = string => {
     types.filter(item => (item.value === string ? setType(item) : ''));
   };
 
   const handleSave = async () => {
-    setIsUpload(true);
+    setIsLoading(true);
     try {
-      await saveAs(type.value, url, name);
-      await handleClose();
+      await save(type.value, url, name);
+      handleClose();
       showSuccess('Saved!');
     } catch (e) {
-      setIsUpload(false);
+      setIsLoading(false);
       showError(e.message);
     }
   };
@@ -62,7 +62,7 @@ const SaveProjectModal = observer(({ handleClose }) => {
         disabled={!type.value}
         onClick={handleSave}
       >
-        {isUpload ? <LibrarySpinner /> : <span>Save</span>}
+        {isLoading ? <LibrarySpinner /> : <span>Save</span>}
       </button>
     </div>
   );
