@@ -13,24 +13,17 @@ import { LibrarySpinner, LoaderCircle } from './Loader';
 
 import useUIStore from '../hooks/useUIStore';
 import useMediaStore from '../hooks/useMediaStore';
-
-import { MEDIA_TYPES, POPCORN_ELEMENT_TYPES } from '../../lib/constants/popcorn';
-import { SETTINGS_MODAL } from '../../lib/constants/modals';
-import { TABS as IMAGE_TABS } from '../../lib/constants/settings/image';
-
-import useModalStore from '../hooks/useModalStore';
+import useProjectStore from '../hooks/useProjectStore';
+import { MEDIA_TYPES } from '../../lib/constants/popcorn';
 
 const Library = observer(() => {
   const uiStore = useUIStore();
-  const { libraryType: tab } = uiStore;
-
-  const { openModal } = useModalStore();
+  const { libraryType: activeTab, setLibraryType: setActiveTab } = uiStore;
 
   // =============== STATE ===============
   const [query, setQuery] = useState('');
 
   const [activeBtn, setActiveBtn] = useState(USER_ITEMS);
-  const [activeTab, setActiveTab] = useState(tab);
   const [hasMore, setHasMore] = useState(true);
 
   const [pageNumber, setPageNumber] = useState(1);
@@ -46,6 +39,7 @@ const Library = observer(() => {
   // =============== STATE ===============
 
   const { uploadMedia, storeAsset, getAssets, deleteAsset } = useMediaStore();
+  const projectStore = useProjectStore();
 
   useEffect(() => {
     setQuery('');
@@ -83,7 +77,7 @@ const Library = observer(() => {
 
     try {
       const data = await getAssets(
-        tab, currentPage, queryStr, { _id: { $nin: uploaded } },
+        activeTab, currentPage, queryStr, { _id: { $nin: uploaded } },
       );
 
       if (data.length) {
@@ -111,7 +105,7 @@ const Library = observer(() => {
     const elementsIds = [];
     Promise.all(acceptedFiles.map(async data => {
       const asset = await uploadMedia({ data });
-      const item = await storeAsset(asset, tab);
+      const item = await storeAsset(asset, activeTab);
       const fileExtension = item.url.match(/\.[0-9a-z]{1,5}$/)[0];
       elements.push(item);
       elementsIds.push(item._id);
@@ -159,17 +153,9 @@ const Library = observer(() => {
   };
 
   const onSelect = async (item) => {
-    setIsLoading(true);
-    item.type = MEDIA_TYPES[tab];
-    // await projectStore.addElement(item);
-    openModal(SETTINGS_MODAL, {
-      header: {
-        tabs: IMAGE_TABS,
-      },
-      ...item,
-      src: item.url,
-      type: POPCORN_ELEMENT_TYPES.IMAGE,
-    });
+    item.src = item.url;
+    item.type = MEDIA_TYPES[activeTab];
+    await projectStore.addElement(item);
     setIsLoading(false);
   };
 
@@ -199,7 +185,7 @@ const Library = observer(() => {
 
   return (
     <div className="library">
-      <Tabs setActiveTab={setActiveTab} />
+      <Tabs setActiveTab={setActiveTab} activeTab={activeTab} />
       <div className="library__body">
         <div className="library__row library__row-first">
           <div>
@@ -229,8 +215,8 @@ const Library = observer(() => {
                       className="library__placeholder"
                       onClick={handleSetFocus}
                     >
-                      {activeTab.search.label}
-                      <span>{activeTab.search.subLabel}</span>
+                      {tabItems[activeTab].search.label}
+                      <span>{tabItems[activeTab].search.subLabel}</span>
                     </button>
                   )}
                 </Fragment>
@@ -262,7 +248,7 @@ const Library = observer(() => {
                 isDisabledUpload={isDisabledUpload}
                 onDrop={onDrop}
                 hasMore={hasMore}
-                type={tab}
+                type={activeTab}
               />
             )}
         </div>
