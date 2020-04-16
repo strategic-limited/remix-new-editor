@@ -4,6 +4,9 @@ import { observer } from 'mobx-react';
 
 import { USER_ITEMS, tabItems, perPage } from '../../lib/constants/library';
 import mediaConstants from '../../lib/constants/media';
+import { POPCORN_ELEMENT_TYPES } from '../../lib/constants/popcorn';
+import { SETTINGS_MODAL } from '../../lib/constants/modals';
+import { TABS as IMAGE_TABS } from '../../lib/constants/settings/image';
 import { showError } from '../../lib/services/alertService';
 
 import Tabs from '../common/library/Tabs';
@@ -13,12 +16,13 @@ import { LibrarySpinner, LoaderCircle } from './Loader';
 
 import useUIStore from '../hooks/useUIStore';
 import useMediaStore from '../hooks/useMediaStore';
-import useProjectStore from '../hooks/useProjectStore';
-import { MEDIA_TYPES } from '../../lib/constants/popcorn';
+import useModalStore from '../hooks/useModalStore';
 
 const Library = observer(() => {
   const uiStore = useUIStore();
+  const modalStore = useModalStore();
   const { libraryType: activeTab, setLibraryType: setActiveTab } = uiStore;
+  const { openModal } = modalStore;
 
   // =============== STATE ===============
   const [query, setQuery] = useState('');
@@ -39,7 +43,6 @@ const Library = observer(() => {
   // =============== STATE ===============
 
   const { uploadMedia, storeAsset, getAssets, deleteAsset } = useMediaStore();
-  const projectStore = useProjectStore();
 
   useEffect(() => {
     setQuery('');
@@ -154,8 +157,16 @@ const Library = observer(() => {
 
   const onSelect = async (item) => {
     item.src = item.url;
-    item.type = MEDIA_TYPES[activeTab];
-    await projectStore.addElement(item);
+    item.type = POPCORN_ELEMENT_TYPES[activeTab];
+    // await projectStore.addElement(item);
+    openModal(SETTINGS_MODAL, {
+      header: {
+        tabs: IMAGE_TABS,
+      },
+      ...item,
+      src: item.url,
+      type: POPCORN_ELEMENT_TYPES.IMAGE,
+    });
     setIsLoading(false);
   };
 

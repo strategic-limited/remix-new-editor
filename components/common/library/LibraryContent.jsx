@@ -37,7 +37,7 @@ const LibraryContent = (props) => {
 
   const Element = (item) => {
     switch (type) {
-      case "LIBRARY_TABS.VIDEO": {
+      case LIBRARY_TABS.VIDEO: {
         return <video src={item.url}><track /></video>;
       } default: {
         return <img src={item.url} alt={item.title} />;

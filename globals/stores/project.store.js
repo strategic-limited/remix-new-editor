@@ -7,7 +7,7 @@ import BaseStore from './base.store';
 import {
   EMAIL_SKIP_TOKENS,
 } from '../../lib/constants/campaigns/constants';
-import { SEQUENCER } from '../../lib/constants/popcorn';
+import { SEQUENCER, MEDIA_TYPES } from '../../lib/constants/popcorn';
 import { isLayerFulfilled } from '../../lib/utils/project';
 import { NONE_CLASS } from '../../lib/constants/animations';
 import { SANTISECOND, MAX_ZINDEX } from '../../lib/constants/project';
@@ -115,6 +115,10 @@ export default class ProjectStore extends BaseStore {
         options.duration = videoMeta.duration;
         options.from = options.start;
         options.contentType = videoMeta.contentType;
+        break;
+      }
+      case MEDIA_TYPES.IMAGE: {
+        options.rotation = item.rotation || 0;
         break;
       }
       default:

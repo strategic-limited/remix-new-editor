@@ -1,16 +1,33 @@
 import React, { useState } from 'react';
+import FieldBuilder from "../../../form/FieldBuilder";
 
 // import PropTypes from '../../../../lib/PropTypes';
 // import FieldBuilder from '../../../form/FieldBuilder';
 
-const Basic = () => {
-  const [neddDelete, setNedd] = useState();
-  console.log(neddDelete, setNedd);
-  // const { values, fields, onChange } = props;
-  // const [valueSelect, setValueSelect] = useState(fields.linkTarget.items[0]);
-
+const Basic = ({ values, fields, onChange }) => {
+  console.log(fields);
   return (
-    <div>Image Settings</div>
+    <div>
+      {
+        fields && Object.keys(fields).map(key => {
+          if (key === 'target') {
+            return null;
+          } else {
+            return (
+              <FieldBuilder
+                label={fields[key].label}
+                type={fields[key].type}
+                value={values[key]}
+                key={key}
+                name={key}
+                onChange={onChange}
+              />
+            );
+          }
+
+        })
+      }
+    </div>
   );
 };
 

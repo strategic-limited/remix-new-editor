@@ -9,9 +9,7 @@ const TabMap = {
   [BASIC]: Basic,
 };
 
-const TextElement = observer((props) => {
-  console.log(props);
-  const { tab = BASIC, element, update, fields } = props;
+const ImageSettings = observer(({ tab = BASIC, element, update, fields }) => {
   const Tab = TabMap[tab];
 
   return (
@@ -23,7 +21,7 @@ const TextElement = observer((props) => {
   );
 });
 
-// TextElement.propTypes = {
+// ImageSettings.propTypes = {
 //   element: PropTypes.shape({
 //     id: PropTypes.number.isRequired,
 //     name: PropTypes.string.isRequired,
@@ -36,4 +34,4 @@ const TextElement = observer((props) => {
 //   update: PropTypes.func.isRequired,
 // };
 
-export default TextElement;
+export default ImageSettings;
