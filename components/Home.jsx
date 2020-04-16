@@ -12,8 +12,10 @@ import useModalStore from './hooks/useModalStore';
 import useUIStore from './hooks/useUIStore';
 
 import toolbarItems from '../lib/generators/toolbarItemsGenerator';
+
 import Timeline from './Timeline';
 import Library from './media/Library';
+import AnimationList from './media/AnimationList';
 
 const getOne = async (store, id) => {
   await store.getOne(id);
@@ -24,9 +26,10 @@ const Home = observer(() => {
   const projectStore = useProjectStore();
   const uiStore = useUIStore();
   const { openModal, closeModal } = useModalStore();
-  const { isLoading } = projectStore;
 
-  const { libraryType, setLibraryType } = uiStore;
+  const { libraryType, showAnimation, setLibraryType, wideWindow, setWideWindow } = uiStore;
+
+  const { updateAnimation, isLoading } = projectStore;
 
   const asyncHero = useAsync(getOne, [projectStore, project]);
 
@@ -45,19 +48,24 @@ const Home = observer(() => {
       <Row className="controls" noGutters>
         <Col xs={7}>
           <Row>
-            <Col xs={6}>
+            <Col xs={wideWindow ? 12 : 6}>
               <Toolbar
                 items={toolbarItems({
                   actions: {
                     openModal,
                     closeModal,
                     setLibraryType,
+                    setWideWindow,
                   },
                 })}
               />
             </Col>
-            <Col xs={6}>
+            <Col xs={!wideWindow ? 0 : 6} className="home__center">
               {libraryType && <Library tab={libraryType} />}
+              {
+                showAnimation
+                && <AnimationList onSelect={(item, type) => updateAnimation(type, item)} />
+              }
             </Col>
           </Row>
         </Col>
