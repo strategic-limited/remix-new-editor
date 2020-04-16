@@ -14,11 +14,17 @@ import { LibrarySpinner, LoaderCircle } from './Loader';
 import useUIStore from '../hooks/useUIStore';
 import useMediaStore from '../hooks/useMediaStore';
 import useProjectStore from '../hooks/useProjectStore';
-import { MEDIA_TYPES } from '../../lib/constants/popcorn';
+import {MEDIA_TYPES, POPCORN_ELEMENT_TYPES} from '../../lib/constants/popcorn';
+import {SETTINGS_MODAL} from "../../lib/constants/modals";
+import {TABS as JSON_ANIMATION_TABS} from "../../lib/constants/settings/json-animation";
+
+import useModalStore from '../hooks/useModalStore';
 
 const Library = observer(() => {
   const uiStore = useUIStore();
   const { libraryType: tab } = uiStore;
+
+  const {openModal} = useModalStore();
 
   // =============== STATE ===============
   const [query, setQuery] = useState('');
@@ -156,7 +162,15 @@ const Library = observer(() => {
   const onSelect = async (item) => {
     setIsLoading(true);
     item.type = MEDIA_TYPES[tab];
-    await projectStore.addElement(item);
+    // await projectStore.addElement(item);
+    openModal(SETTINGS_MODAL, {
+      type: 'image',
+      header: {
+        tabs: JSON_ANIMATION_TABS,
+        className: 'json-animation-settings-header',
+      },
+      ...item,
+    })
     setIsLoading(false);
   };
 
