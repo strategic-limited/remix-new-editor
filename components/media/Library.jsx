@@ -13,10 +13,10 @@ import { LibrarySpinner, LoaderCircle } from './Loader';
 
 import useUIStore from '../hooks/useUIStore';
 import useMediaStore from '../hooks/useMediaStore';
-import useProjectStore from '../hooks/useProjectStore';
-import {MEDIA_TYPES, POPCORN_ELEMENT_TYPES} from '../../lib/constants/popcorn';
-import {SETTINGS_MODAL} from "../../lib/constants/modals";
-import {TABS as JSON_ANIMATION_TABS} from "../../lib/constants/settings/json-animation";
+
+import { MEDIA_TYPES, POPCORN_ELEMENT_TYPES } from '../../lib/constants/popcorn';
+import { SETTINGS_MODAL } from '../../lib/constants/modals';
+import { TABS as IMAGE_TABS } from '../../lib/constants/settings/image';
 
 import useModalStore from '../hooks/useModalStore';
 
@@ -24,7 +24,7 @@ const Library = observer(() => {
   const uiStore = useUIStore();
   const { libraryType: tab } = uiStore;
 
-  const {openModal} = useModalStore();
+  const { openModal } = useModalStore();
 
   // =============== STATE ===============
   const [query, setQuery] = useState('');
@@ -46,7 +46,6 @@ const Library = observer(() => {
   // =============== STATE ===============
 
   const { uploadMedia, storeAsset, getAssets, deleteAsset } = useMediaStore();
-  const projectStore = useProjectStore();
 
   useEffect(() => {
     setQuery('');
@@ -164,13 +163,13 @@ const Library = observer(() => {
     item.type = MEDIA_TYPES[tab];
     // await projectStore.addElement(item);
     openModal(SETTINGS_MODAL, {
-      type: 'image',
       header: {
-        tabs: JSON_ANIMATION_TABS,
-        className: 'json-animation-settings-header',
+        tabs: IMAGE_TABS,
       },
       ...item,
-    })
+      src: item.url,
+      type: POPCORN_ELEMENT_TYPES.IMAGE,
+    });
     setIsLoading(false);
   };
 

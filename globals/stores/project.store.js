@@ -125,7 +125,6 @@ export default class ProjectStore extends BaseStore {
 
   @action
   addElement = async (item) => {
-    console.log(item);
     const { type } = item;
 
     if (this.isPlayed) {
