@@ -26,6 +26,7 @@ const defaultItem = {
   background: '',
   description: '',
   allowedSocials: [],
+  optinCode: true,
   project: {
     data: {
       targets: [{
@@ -591,6 +592,12 @@ export default class ProjectStore extends BaseStore {
   };
 
   @action
+  updatePersonalizations = (tokens) => {
+    this.modified = true;
+    this.personalizations = new Set(tokens);
+  };
+
+  @action
   addAsset = (asset) => {
     this.assets.push(asset);
   };
@@ -599,6 +606,7 @@ export default class ProjectStore extends BaseStore {
   serializeProject = () => ({
     data: JSON.stringify(this.projectData),
     allowedSocials: this.item.allowedSocials,
+    optinCode: this.item.optinCode,
     name: this.item.name,
     editor: 'videotastic',
     description: this.item.description,
