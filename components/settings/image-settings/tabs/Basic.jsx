@@ -1,4 +1,4 @@
-import React  from 'react';
+import React from 'react';
 import FieldBuilder from '../../../form/FieldBuilder';
 
 import PropTypes from '../../../../lib/PropTypes';
