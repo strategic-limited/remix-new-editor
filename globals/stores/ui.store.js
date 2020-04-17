@@ -9,7 +9,6 @@ export default class UIStore {
 
   @action
   setLibraryType = (type, isWideWindow = false) => {
-    this.animationType = null;
     this.wideWindow = isWideWindow;
     this.libraryType = type;
   };

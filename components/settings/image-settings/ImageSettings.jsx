@@ -1,7 +1,7 @@
 import React from 'react';
 import { observer } from 'mobx-react';
 
-// import PropTypes from '../../../lib/PropTypes';
+import PropTypes from '../../../lib/PropTypes';
 import { BASIC } from '../../../lib/constants/settings/image';
 import Basic from './tabs/Basic';
 
@@ -21,17 +21,17 @@ const ImageSettings = observer(({ tab = BASIC, element, update, fields }) => {
   );
 });
 
-// ImageSettings.propTypes = {
-//   element: PropTypes.shape({
-//     id: PropTypes.number.isRequired,
-//     name: PropTypes.string.isRequired,
-//     track: PropTypes.number.isRequired,
-//     popcornOptions: PropTypes.shape({
-//       url: PropTypes.string,
-//     }),
-//   }).isRequired,
-//   tab: PropTypes.string,
-//   update: PropTypes.func.isRequired,
-// };
+ImageSettings.propTypes = {
+  element: PropTypes.shape({
+    id: PropTypes.string,
+    name: PropTypes.string,
+    track: PropTypes.string,
+    popcornOptions: PropTypes.shape({
+      url: PropTypes.string,
+    }),
+  }),
+  tab: PropTypes.string,
+  update: PropTypes.func.isRequired,
+};
 
 export default ImageSettings;
