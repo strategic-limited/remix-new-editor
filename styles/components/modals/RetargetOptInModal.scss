@@ -1,4 +1,10 @@
 
-div.opt-in-retarget-modal {
+div.retarget-opt-in-modal {
   min-width: 20rem;
+  nav {
+    li {
+      border: 0.055rem solid $secondary-color;
+      justify-content: center;
+    }
+  }
 }
