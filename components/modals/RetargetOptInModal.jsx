@@ -22,7 +22,8 @@ const SortableList = SortableContainer(({items}) => {
 @inject('projectStore')
 @observer
 class OptInRetargetModal extends Component {
-
+  // 1) Reorder personalized tokens by dragging as they defined at your form:
+  // 2) Copy & Paste this embed code inside the custom HTML element:
   toggleTokens =({oldIndex, newIndex}) =>{
     const { projectStore } = this.props;
     const tokens = [ ...projectStore.personalizations.values() ];
