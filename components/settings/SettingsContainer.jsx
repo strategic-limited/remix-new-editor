@@ -5,7 +5,7 @@ import PropTypes from '../../lib/PropTypes';
 import useProjectStore from '../hooks/useProjectStore';
 import { SETTINGS_COMPONENTS } from '../../lib/constants/settings';
 
-const SettingsContainer = observer(({ tab, type }) => {
+const SettingsContainer = observer(({ tab, type, handleClose }) => {
   const SettingsComponent = useMemo(
     () => SETTINGS_COMPONENTS[type],
     [type],
@@ -48,6 +48,7 @@ const SettingsContainer = observer(({ tab, type }) => {
       fields={fields}
       element={element}
       update={updateElement}
+      handleClose={handleClose}
     />
   );
 });

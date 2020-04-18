@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useEffect} from 'react';
 import { observer } from 'mobx-react';
 
 import PropTypes from '../../../lib/PropTypes';
@@ -9,13 +9,19 @@ const TabMap = {
   [BASIC]: Basic,
 };
 
-const ImageSettings = observer(({ tab = BASIC, element, update, fields }) => {
+const ImageSettings = observer((props) => {
+  const { tab = BASIC, element, update, fields, handleClose } = props;
   const Tab = TabMap[tab];
 
   return (
-    <div className="vrtext-presets-form">
+    <div className="image-presets-form">
       {element && element.popcornOptions && (
-        <Tab values={element.popcornOptions} onChange={(field) => update(field)} fields={fields} />
+        <Tab
+          values={element.popcornOptions}
+          onChange={(field) => update(field)}
+          fields={fields}
+          handleClose={handleClose}
+        />
       )}
     </div>
   );

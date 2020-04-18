@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect, Fragment } from 'react';
 import { useDropzone } from 'react-dropzone';
 import { observer } from 'mobx-react';
 
-import { USER_ITEMS, tabItems, perPage } from '../../lib/constants/library';
+import { USER_ITEMS, tabItems, perPage, LIBRARY_TABS } from '../../lib/constants/library';
 import mediaConstants from '../../lib/constants/media';
 import { POPCORN_ELEMENT_TYPES } from '../../lib/constants/popcorn';
 import { SETTINGS_MODAL } from '../../lib/constants/modals';
@@ -156,18 +156,22 @@ const Library = observer(() => {
   };
 
   const onSelect = async (item) => {
+    let tabs = {};
+    if (activeTab === LIBRARY_TABS.IMAGE) {
+      tabs = IMAGE_TABS;
+    }
     item.src = item.url;
     item.type = POPCORN_ELEMENT_TYPES[activeTab];
-    // await projectStore.addElement(item);
     openModal(SETTINGS_MODAL, {
       header: {
-        tabs: IMAGE_TABS,
+        tabs,
       },
       ...item,
       src: item.url,
-      type: POPCORN_ELEMENT_TYPES.IMAGE,
+      type: POPCORN_ELEMENT_TYPES[activeTab],
     });
     setIsLoading(false);
+    setActiveTab(null);
   };
 
   const onDelete = (id) => {

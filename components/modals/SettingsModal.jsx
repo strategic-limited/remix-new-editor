@@ -6,7 +6,7 @@ import SettingsContainer from '../settings/SettingsContainer';
 import useProjectStore from '../hooks/useProjectStore';
 import { DEFAULT_SETTINGS } from '../../lib/constants/settings';
 
-const SettingsModal = observer(({ options, setHeader, elementId }) => {
+const SettingsModal = observer(({ options, setHeader, elementId, handleClose }) => {
   const [activeTab, setTab] = React.useState(0);
 
   const { addElement, editElement, releaseElement } = useProjectStore();
@@ -27,6 +27,7 @@ const SettingsModal = observer(({ options, setHeader, elementId }) => {
       tab={options.header.tabs[activeTab].label}
       type={options.type}
       options={options}
+      handleClose={handleClose}
     />
   );
 });
