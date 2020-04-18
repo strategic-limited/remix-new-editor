@@ -12,8 +12,7 @@ import DropzoneArea from '../../../media/DropzoneArea';
 import arrowIcon from '../../../../public/static/images/arrow-red.svg';
 
 import useProjectStore from '../../../hooks/useProjectStore';
-import { DEFAULT_SETTINGS } from '../../../../lib/constants/settings';
-import { POPCORN_ELEMENT_TYPES } from '../../../../lib/constants/popcorn';
+import { INITIAL_VALUES } from '../../../../lib/constants/settings/image';
 
 const Basic = ({ values, fields, onChange, handleClose }) => {
   const [isLoading, setIsLoading] = useState(false);
@@ -26,7 +25,7 @@ const Basic = ({ values, fields, onChange, handleClose }) => {
   };
 
   const selectImage = (item) => {
-    addElement({ ...DEFAULT_SETTINGS[POPCORN_ELEMENT_TYPES.IMAGE], ...item, src: item.url });
+    addElement({ ...INITIAL_VALUES, ...item, src: item.url });
   };
 
   return (
@@ -146,7 +145,7 @@ Basic.propTypes = {
     title: PropTypes.string,
     callNotifyAddress: PropTypes.string,
     rotation: PropTypes.number,
-    cornerRadius: PropTypes.number,
+    cornerRadius: PropTypes.bool,
   }),
   onChange: PropTypes.func.isRequired,
   handleClose: PropTypes.func.isRequired,
