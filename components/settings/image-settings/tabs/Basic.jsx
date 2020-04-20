@@ -28,6 +28,9 @@ const Basic = ({ values, fields, onChange, handleClose }) => {
     addElement({ ...INITIAL_VALUES, ...item, src: item.url });
   };
 
+  // ToDo add select field "Select the kind of Image you want to add"
+  // ToDo add handle click on buttons "Personalize" and "Open Library" (Transition)
+  // ToDo add button "Default"
   return (
     <Fragment>
       <div className="image-presets__block">
