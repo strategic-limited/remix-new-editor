@@ -4,6 +4,7 @@ import { SortableContainer, SortableElement } from 'react-sortable-hoc';
 import Box from '@material-ui/core/Box';
 import List from '@material-ui/core/List';
 import ListItem from '@material-ui/core/ListItem';
+import Button from '@material-ui/core/Button';
 
 import { optInTemplate } from '../../lib/generators/iframe';
 import FormTextArea from '../form/FormTextArea';
@@ -24,7 +25,7 @@ const SortableList = SortableContainer(({ items }) => (
 ));
 
 
-const RetargetOptInModal = observer(() => {
+const RetargetOptInModal = observer(({ handleClose }) => {
   const projectStore = useProjectStore();
   const { personalizations } = projectStore;
   const [tokens, toggleTokens] = useState([...personalizations.values()]);
@@ -37,6 +38,9 @@ const RetargetOptInModal = observer(() => {
     toggleTokens(tokens);
     const textarea = textareaRef.current;
     textarea.select();
+  };
+  const clickDone = () => {
+    handleClose();
   };
 
   return (
@@ -52,6 +56,9 @@ const RetargetOptInModal = observer(() => {
         multiline
         onChange={() => {}}
       />
+      <Box>
+        <Button variant="outlined" color="default" className="done-button" onClick={clickDone}>Done</Button>
+      </Box>
     </div>
   );
 });

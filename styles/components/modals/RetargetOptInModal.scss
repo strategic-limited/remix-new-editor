@@ -7,4 +7,15 @@ div.retarget-opt-in-modal {
       justify-content: center;
     }
   }
+  .done-button {
+    position: absolute;
+    right: 1.4rem;
+    bottom: 0.5rem;
+    color: $white;
+    border-color: $white;
+    &:hover {
+      color: $secondary-color;
+      border-color: $secondary-color;
+    }
+  }
 }
