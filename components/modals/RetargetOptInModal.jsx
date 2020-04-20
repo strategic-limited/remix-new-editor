@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { observer } from 'mobx-react';
 import { SortableContainer, SortableElement } from 'react-sortable-hoc';
 import Box from '@material-ui/core/Box';
@@ -10,13 +10,25 @@ import FormTextArea from '../form/FormTextArea';
 import useProjectStore from '../hooks/useProjectStore';
 
 const SortableItem = SortableElement(({ value }) => <ListItem>{value}</ListItem>);
-const SortableList = SortableContainer(({ items }) => <List component="nav" aria-label="secondary">{items.map((value, index) => (<SortableItem key={`item-${value}`} index={index} value={value} />))}</List>);
-const textareaRef = React.createRef();
+const SortableList = SortableContainer(({ items }) => (
+  <List component="nav" aria-label="secondary">
+    {items.map((value, index) => (
+      <SortableItem
+        key={`sortable-item-${value + index}`}
+        index={index}
+        sortIndex={index}
+        value={value}
+      />
+    ))}
+  </List>
+));
+
 
 const RetargetOptInModal = observer(() => {
   const projectStore = useProjectStore();
   const { personalizations } = projectStore;
   const [tokens, toggleTokens] = useState([...personalizations.values()]);
+  const textareaRef = useRef();
 
   const toggle = ({ oldIndex, newIndex }) => {
     const swap = tokens[newIndex];
@@ -36,9 +48,9 @@ const RetargetOptInModal = observer(() => {
         inputClassName="opt-in-textarea"
         rows="10"
         inputRef={textareaRef}
-        disabled
         value={optInTemplate(tokens)}
         multiline
+        onChange={() => {}}
       />
     </div>
   );

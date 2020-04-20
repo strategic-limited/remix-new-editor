@@ -17,12 +17,9 @@ const FormTextArea = (props) => {
     rows,
     variant,
     inputRef,
-    disabled,
   } = props;
   const onEdit = ({ target: { value: v } }) => {
-    if (!disabled) {
-      onChange(v);
-    }
+    onChange(v);
   };
   return (
     <div className={classnames('container-textarea', className)}>
@@ -43,7 +40,7 @@ const FormTextArea = (props) => {
   );
 };
 FormTextArea.propTypes = {
-  onChange: PropTypes.func,
+  onChange: PropTypes.func.isRequired,
   label: PropTypes.string,
   text: PropTypes.bool,
   className: PropTypes.string,
@@ -54,7 +51,6 @@ FormTextArea.propTypes = {
   variant: PropTypes.string,
   value: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
   inputRef: PropTypes.oneOfType([PropTypes.shape({ })]),
-  disabled: PropTypes.bool,
 };
 FormTextArea.defaultProps = {
   label: '',

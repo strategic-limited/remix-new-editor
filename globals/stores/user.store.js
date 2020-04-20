@@ -34,4 +34,13 @@ export default class UserStore {
     return this.currentUser.photoUrl || this.currentUser.avatar
       || 'https://stuff.webmaker.org/avatars/webmaker-avatar-200x200.png';
   }
+
+  isfeatureEnabled(feature) {
+    return this.currentUser.features[feature].state === 'enabled';
+  }
+
+  @computed
+  get optinCodeEnabled() {
+    return this.currentUser.authorityLevel === 0 || this.isfeatureEnabled('optinCode');
+  }
 }
