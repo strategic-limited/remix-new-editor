@@ -39,7 +39,7 @@ const AngleInput = ({ name, onChange, value = 0, label, className }) => {
             style={{ left: `${String(value).length * stylesSizes.charWidth + stylesSizes.paddingLeft}px` }}
           >
           &#176;
-        </span>
+          </span>
         </div>
       </div>
     </div>
