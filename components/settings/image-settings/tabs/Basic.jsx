@@ -100,6 +100,7 @@ const Basic = ({ values, fields, onChange, handleClose }) => {
           value={values.start ? values.start : fields.start.default}
           name="start"
           onChange={onChange}
+          className="image-presets__time"
         />
         <FieldBuilder
           label={fields.end.label}
@@ -107,6 +108,7 @@ const Basic = ({ values, fields, onChange, handleClose }) => {
           value={values.end ? values.end : fields.end.default}
           name="end"
           onChange={onChange}
+          className="image-presets__time"
         />
         <div className="image-presets__btn--block">
           <p>Transition</p>
