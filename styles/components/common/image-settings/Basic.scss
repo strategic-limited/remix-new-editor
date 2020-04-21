@@ -1,8 +1,8 @@
-.image-presets__label--input {
+.image-settings__label--input {
   margin-bottom: 1rem;
 }
 
-.image-presets__rotation {
+.image-settings__rotation {
   display: flex;
   align-items: center;
 
@@ -12,7 +12,7 @@
   }
 }
 
-.image-presets__block {
+.image-settings__block {
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
@@ -23,7 +23,7 @@
     margin-bottom: 0;
   }
 
-  .image-presets__field {
+  .image-settings__field {
     margin-bottom: 1.25rem;
 
     &:last-child {
@@ -32,7 +32,7 @@
   }
 }
 
-.image-presets__cell {
+.image-settings__cell {
   &--first{
     width: 50%;
   }
@@ -45,7 +45,7 @@
   }
 }
 
-.image-presets__back {
+.image-settings__back {
   @include reset-button;
   width: 100%;
   justify-content: flex-end;
@@ -55,7 +55,7 @@
   line-height: 1;
 }
 
-.image-presets__arrow {
+.image-settings__arrow {
   width: 0.5rem;
   height: 0.75rem;
   margin-right: 0.44rem;
@@ -72,7 +72,7 @@
   }
 }
 
-.image-presets__btn--block {
+.image-settings__btn--block {
   display: flex;
   align-items: center;
 
@@ -83,13 +83,13 @@
   }
 }
 
-.image-presets__btn {
+.image-settings__btn {
   @include red-button;
   width: 7.75rem;
   padding: 0;
 }
 
-.image-presets__information {
+.image-settings__information {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -107,7 +107,7 @@
   }
 }
 
-.image-presets__checkbox {
+.image-settings__checkbox {
   display: flex;
 
   .MuiButton-text {
@@ -119,7 +119,7 @@
   }
 }
 
-.image-presets__time {
+.image-settings__time {
   width: 4.56rem;
 
   .time-input {

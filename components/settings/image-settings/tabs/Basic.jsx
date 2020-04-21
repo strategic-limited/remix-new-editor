@@ -5,13 +5,13 @@ import PropTypes from '../../../../lib/PropTypes';
 import { LIBRARY_TABS } from '../../../../lib/constants/library';
 
 import useUIStore from '../../../hooks/useUIStore';
+import useProjectStore from '../../../hooks/useProjectStore';
 
 import FieldBuilder from '../../../form/FieldBuilder';
 import DropzoneArea from '../../../media/DropzoneArea';
 
 import arrowIcon from '../../../../public/static/images/arrow-red.svg';
 
-import useProjectStore from '../../../hooks/useProjectStore';
 import { INITIAL_VALUES } from '../../../../lib/constants/settings/image';
 
 const Basic = ({ values, fields, onChange, handleClose }) => {
@@ -33,16 +33,16 @@ const Basic = ({ values, fields, onChange, handleClose }) => {
   // ToDo add button "Default"
   return (
     <Fragment>
-      <div className="image-presets__block">
-        <div className="image-presets__cell--first">
+      <div className="image-settings__block">
+        <div className="image-settings__cell--first">
           <FieldBuilder
             label={fields.title.label}
             type={fields.title.type}
             value={values.title ? values.title : fields.title.default}
             name="title"
             onChange={onChange}
-            labelClassName="image-presets__label--input"
-            className="image-presets__field"
+            labelClassName="image-settings__label--input"
+            className="image-settings__field"
           />
           <FieldBuilder
             label={fields.callNotifyAddress.label}
@@ -51,14 +51,14 @@ const Basic = ({ values, fields, onChange, handleClose }) => {
               ? values.callNotifyAddress : fields.callNotifyAddress.default}
             name="callNotifyAddress"
             onChange={onChange}
-            labelClassName="image-presets__label--input"
-            className="image-presets__field"
+            labelClassName="image-settings__label--input"
+            className="image-settings__field"
           />
         </div>
-        <div className="image-presets__cell--second">
-          <button className="image-presets__back" onClick={backToLibrary}>
+        <div className="image-settings__cell--second">
+          <button className="image-settings__back" onClick={backToLibrary}>
             <SVGInline
-              className="image-presets__arrow"
+              className="image-settings__arrow"
               svg={arrowIcon}
               cleanup={['arrow']}
             />
@@ -76,34 +76,34 @@ const Basic = ({ values, fields, onChange, handleClose }) => {
         </div>
       </div>
 
-      <div className="image-presets__block">
-        <div className="image-presets__cell--first">
+      <div className="image-settings__block">
+        <div className="image-settings__cell--first">
           <FieldBuilder
             label={fields.linkSrc.label}
             type={fields.linkSrc.type}
             value={values.linkSrc ? values.linkSrc : fields.linkSrc.default}
             name="linkUrl"
             onChange={onChange}
-            labelClassName="image-presets__label--input"
-            className="image-presets__field"
+            labelClassName="image-settings__label--input"
+            className="image-settings__field"
           />
         </div>
-        <div className="image-presets__cell--second">
-          <div className="image-presets__btn--block">
-            <a href="#" className="image-presets__information">i</a>
-            <button className="image-presets__btn">Personalize</button>
+        <div className="image-settings__cell--second">
+          <div className="image-settings__btn--block">
+            <a href="#" className="image-settings__information">i</a>
+            <button className="image-settings__btn">Personalize</button>
           </div>
         </div>
       </div>
 
-      <div className="image-presets__block">
+      <div className="image-settings__block">
         <FieldBuilder
           label={fields.start.label}
           type={fields.start.type}
           value={values.start ? values.start : fields.start.default}
           name="start"
           onChange={onChange}
-          className="image-presets__time"
+          className="image-settings__time"
         />
         <FieldBuilder
           label={fields.end.label}
@@ -111,22 +111,22 @@ const Basic = ({ values, fields, onChange, handleClose }) => {
           value={values.end ? values.end : fields.end.default}
           name="end"
           onChange={onChange}
-          className="image-presets__time"
+          className="image-settings__time"
         />
-        <div className="image-presets__btn--block">
+        <div className="image-settings__btn--block">
           <p>Transition</p>
-          <button className="image-presets__btn">Open Library</button>
+          <button className="image-settings__btn">Open Library</button>
         </div>
       </div>
 
-      <div className="image-presets__block">
+      <div className="image-settings__block">
         <FieldBuilder
           label={fields.rotation.label}
           type={fields.rotation.type}
           value={values.rotation ? values.rotation : fields.rotation.default}
           name="rotation"
           onChange={onChange}
-          className="image-presets__rotation"
+          className="image-settings__rotation"
         />
         <FieldBuilder
           label={fields.cornerRadius.label}
@@ -134,9 +134,8 @@ const Basic = ({ values, fields, onChange, handleClose }) => {
           value={values.cornerRadius ? values.cornerRadius : fields.cornerRadius.default}
           name="cornerRadius"
           onChange={onChange}
-          floatClassName="image-presets__checkbox"
+          floatClassName="image-settings__checkbox"
         />
-        {/* Todo add default FIELD */}
       </div>
     </Fragment>
   );

@@ -14,7 +14,7 @@ const ImageSettings = observer((props) => {
   const Tab = TabMap[tab];
 
   return (
-    <div className="image-presets-form">
+    <div className="image-settings-form">
       {element && element.popcornOptions && (
         <Tab
           values={element.popcornOptions}
@@ -33,8 +33,8 @@ ImageSettings.propTypes = {
     name: PropTypes.string,
     track: PropTypes.string,
     popcornOptions: PropTypes.shape({
-      url: PropTypes.string,
-    }),
+      url: PropTypes.string.isRequired,
+    }).isRequired,
   }),
   tab: PropTypes.string,
   update: PropTypes.func.isRequired,
