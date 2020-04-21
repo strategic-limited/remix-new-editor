@@ -154,13 +154,41 @@ Basic.propTypes = {
   onChange: PropTypes.func.isRequired,
   handleClose: PropTypes.func.isRequired,
   fields: PropTypes.shape({
-    start: PropTypes.object,
-    end: PropTypes.object,
-    linkSrc: PropTypes.object,
-    title: PropTypes.object,
-    callNotifyAddress: PropTypes.object,
-    rotation: PropTypes.object,
-    cornerRadius: PropTypes.object,
+    start: PropTypes.shape({
+      type: PropTypes.string.isRequired,
+      label: PropTypes.string.isRequired,
+      default: PropTypes.number.isRequired,
+    }),
+    end: PropTypes.shape({
+      type: PropTypes.string.isRequired,
+      label: PropTypes.string.isRequired,
+      default: PropTypes.number,
+    }),
+    linkSrc: PropTypes.shape({
+      type: PropTypes.string.isRequired,
+      label: PropTypes.string.isRequired,
+      default: PropTypes.string.isRequired,
+    }),
+    title: PropTypes.shape({
+      type: PropTypes.string.isRequired,
+      label: PropTypes.string.isRequired,
+      default: PropTypes.string.isRequired,
+    }),
+    callNotifyAddress: PropTypes.shape({
+      type: PropTypes.string.isRequired,
+      label: PropTypes.string.isRequired,
+      default: PropTypes.string.isRequired,
+    }),
+    rotation: PropTypes.shape({
+      type: PropTypes.string.isRequired,
+      label: PropTypes.string.isRequired,
+      default: PropTypes.number.isRequired,
+    }),
+    cornerRadius: PropTypes.shape({
+      type: PropTypes.string.isRequired,
+      label: PropTypes.string.isRequired,
+      default: PropTypes.bool.isRequired,
+    }),
   }),
 };
 
