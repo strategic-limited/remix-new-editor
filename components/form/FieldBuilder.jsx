@@ -5,7 +5,6 @@ import { INPUT, INPUT_ELEMENTS } from '../../lib/constants/forms';
 
 const FieldBuilder = ({ onChange, value, ...props }) => {
   const { name, type } = props;
-  console.log(value);
 
   const handleChangeField = val => {
     onChange({ [name]: val });
@@ -30,10 +29,10 @@ FieldBuilder.propTypes = {
   value: PropTypes.oneOfType([
     PropTypes.string,
     PropTypes.number,
-    PropTypes.boolean,
+    PropTypes.bool,
     PropTypes.array,
-    PropTypes.object,
-  ]).isRequired,
+    PropTypes.shape,
+  ]),
 };
 
 export default FieldBuilder;

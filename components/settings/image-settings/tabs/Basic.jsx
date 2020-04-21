@@ -41,7 +41,7 @@ const Basic = ({ values, fields, onChange, handleClose }) => {
             type={fields[popcornConstants.TITLE].type}
             value={values[popcornConstants.TITLE]
               ? values[popcornConstants.TITLE] : fields[popcornConstants.TITLE].default}
-            name="title"
+            name={popcornConstants.TITLE}
             onChange={onChange}
             labelClassName="image-settings__label--input"
             className="image-settings__field"
@@ -52,7 +52,7 @@ const Basic = ({ values, fields, onChange, handleClose }) => {
             value={values[popcornConstants.CALL_NOTIFY_ADDRESS]
               ? values[popcornConstants.CALL_NOTIFY_ADDRESS]
               : fields[popcornConstants.CALL_NOTIFY_ADDRESS].default}
-            name="callNotifyAddress"
+            name={popcornConstants.CALL_NOTIFY_ADDRESS}
             onChange={onChange}
             labelClassName="image-settings__label--input"
             className="image-settings__field"
@@ -86,7 +86,7 @@ const Basic = ({ values, fields, onChange, handleClose }) => {
             type={fields[popcornConstants.LINKSRC].type}
             value={values[popcornConstants.LINKSRC]
               ? values[popcornConstants.LINKSRC] : fields[popcornConstants.LINKSRC].default}
-            name="linkUrl"
+            name={popcornConstants.LINKSRC}
             onChange={onChange}
             labelClassName="image-settings__label--input"
             className="image-settings__field"
@@ -106,7 +106,7 @@ const Basic = ({ values, fields, onChange, handleClose }) => {
           type={fields[popcornConstants.START].type}
           value={values[popcornConstants.START]
             ? values[popcornConstants.START] : fields[popcornConstants.START].default}
-          name="start"
+          name={popcornConstants.START}
           onChange={onChange}
           className="image-settings__time"
         />
@@ -115,7 +115,7 @@ const Basic = ({ values, fields, onChange, handleClose }) => {
           type={fields[popcornConstants.END].type}
           value={values[popcornConstants.END]
             ? values[popcornConstants.END] : fields[popcornConstants.END].default}
-          name="end"
+          name={popcornConstants.END}
           onChange={onChange}
           className="image-settings__time"
         />
@@ -131,7 +131,7 @@ const Basic = ({ values, fields, onChange, handleClose }) => {
           type={fields[popcornConstants.ROTATION].type}
           value={values[popcornConstants.ROTATION]
             ? values[popcornConstants.ROTATION] : fields[popcornConstants.ROTATION].default}
-          name="rotation"
+          name={popcornConstants.ROTATION}
           onChange={onChange}
           className="image-settings__rotation"
         />
@@ -141,7 +141,7 @@ const Basic = ({ values, fields, onChange, handleClose }) => {
           value={values[popcornConstants.CORNER_RADIUS]
             ? values[popcornConstants.CORNER_RADIUS]
             : fields[popcornConstants.CORNER_RADIUS].default}
-          name="cornerRadius"
+          name={popcornConstants.CORNER_RADIUS}
           onChange={onChange}
           floatClassName="image-settings__checkbox"
         />
