@@ -56,6 +56,7 @@ const SettingsContainer = observer(({ tab, type, handleClose }) => {
 SettingsContainer.propTypes = {
   tab: PropTypes.string.isRequired,
   type: PropTypes.string.isRequired,
+  handleClose: PropTypes.func,
 };
 
 export default SettingsContainer;
