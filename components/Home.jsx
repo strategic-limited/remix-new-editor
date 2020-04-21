@@ -33,7 +33,7 @@ const Home = observer(() => {
 
   const { libraryType, showAnimation, setLibraryType, wideWindow, setWideWindow } = uiStore;
 
-  const { updateAnimation, isLoading } = projectStore;
+  const { updateAnimation, isLoading, modified } = projectStore;
 
   const asyncHero = useAsync(getOne, [projectStore, project]);
 
@@ -67,6 +67,7 @@ const Home = observer(() => {
                     setLibraryType,
                     setWideWindow,
                     optinCodeEnabled,
+                    modified,
                   },
                 })}
               />

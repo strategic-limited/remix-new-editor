@@ -50,7 +50,7 @@ FormTextArea.propTypes = {
   rows: PropTypes.string,
   variant: PropTypes.string,
   value: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
-  inputRef: PropTypes.oneOfType([PropTypes.shape({ })]),
+  inputRef: PropTypes.shape({}),
 };
 FormTextArea.defaultProps = {
   label: '',
