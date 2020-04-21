@@ -65,6 +65,7 @@ const Home = observer(() => {
                     openModal,
                     closeModal,
                     setLibraryType,
+                    libraryType,
                     setWideWindow,
                     optinCodeEnabled,
                     modified,
