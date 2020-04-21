@@ -31,7 +31,7 @@ FieldBuilder.propTypes = {
     PropTypes.number,
     PropTypes.bool,
     PropTypes.array,
-    PropTypes.shape,
+    PropTypes.shape(),
   ]),
 };
 
