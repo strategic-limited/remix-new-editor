@@ -5,6 +5,7 @@ import { INPUT, INPUT_ELEMENTS } from '../../lib/constants/forms';
 
 const FieldBuilder = ({ onChange, value, ...props }) => {
   const { name, type } = props;
+  console.log(value);
 
   const handleChangeField = val => {
     onChange({ [name]: val });

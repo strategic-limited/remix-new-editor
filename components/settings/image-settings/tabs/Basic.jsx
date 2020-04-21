@@ -3,6 +3,7 @@ import SVGInline from 'react-svg-inline';
 
 import PropTypes from '../../../../lib/PropTypes';
 import { LIBRARY_TABS } from '../../../../lib/constants/library';
+import * as popcornConstants from '../../../../lib/constants/popcorn';
 
 import useUIStore from '../../../hooks/useUIStore';
 import useProjectStore from '../../../hooks/useProjectStore';
@@ -36,19 +37,21 @@ const Basic = ({ values, fields, onChange, handleClose }) => {
       <div className="image-settings__block">
         <div className="image-settings__cell--first">
           <FieldBuilder
-            label={fields.title.label}
-            type={fields.title.type}
-            value={values.title ? values.title : fields.title.default}
+            label={fields[popcornConstants.TITLE].label}
+            type={fields[popcornConstants.TITLE].type}
+            value={values[popcornConstants.TITLE]
+              ? values[popcornConstants.TITLE] : fields[popcornConstants.TITLE].default}
             name="title"
             onChange={onChange}
             labelClassName="image-settings__label--input"
             className="image-settings__field"
           />
           <FieldBuilder
-            label={fields.callNotifyAddress.label}
-            type={fields.callNotifyAddress.type}
-            value={values.callNotifyAddress
-              ? values.callNotifyAddress : fields.callNotifyAddress.default}
+            label={fields[popcornConstants.CALL_NOTIFY_ADDRESS].label}
+            type={fields[popcornConstants.CALL_NOTIFY_ADDRESS].type}
+            value={values[popcornConstants.CALL_NOTIFY_ADDRESS]
+              ? values[popcornConstants.CALL_NOTIFY_ADDRESS]
+              : fields[popcornConstants.CALL_NOTIFY_ADDRESS].default}
             name="callNotifyAddress"
             onChange={onChange}
             labelClassName="image-settings__label--input"
@@ -79,9 +82,10 @@ const Basic = ({ values, fields, onChange, handleClose }) => {
       <div className="image-settings__block">
         <div className="image-settings__cell--first">
           <FieldBuilder
-            label={fields.linkSrc.label}
-            type={fields.linkSrc.type}
-            value={values.linkSrc ? values.linkSrc : fields.linkSrc.default}
+            label={fields[popcornConstants.LINKSRC].label}
+            type={fields[popcornConstants.LINKSRC].type}
+            value={values[popcornConstants.LINKSRC]
+              ? values[popcornConstants.LINKSRC] : fields[popcornConstants.LINKSRC].default}
             name="linkUrl"
             onChange={onChange}
             labelClassName="image-settings__label--input"
@@ -98,17 +102,19 @@ const Basic = ({ values, fields, onChange, handleClose }) => {
 
       <div className="image-settings__block">
         <FieldBuilder
-          label={fields.start.label}
-          type={fields.start.type}
-          value={values.start ? values.start : fields.start.default}
+          label={fields[popcornConstants.START].label}
+          type={fields[popcornConstants.START].type}
+          value={values[popcornConstants.START]
+            ? values[popcornConstants.START] : fields[popcornConstants.START].default}
           name="start"
           onChange={onChange}
           className="image-settings__time"
         />
         <FieldBuilder
-          label={fields.end.label}
-          type={fields.end.type}
-          value={values.end ? values.end : fields.end.default}
+          label={fields[popcornConstants.END].label}
+          type={fields[popcornConstants.END].type}
+          value={values[popcornConstants.END]
+            ? values[popcornConstants.END] : fields[popcornConstants.END].default}
           name="end"
           onChange={onChange}
           className="image-settings__time"
@@ -121,17 +127,20 @@ const Basic = ({ values, fields, onChange, handleClose }) => {
 
       <div className="image-settings__block">
         <FieldBuilder
-          label={fields.rotation.label}
-          type={fields.rotation.type}
-          value={values.rotation ? values.rotation : fields.rotation.default}
+          label={fields[popcornConstants.ROTATION].label}
+          type={fields[popcornConstants.ROTATION].type}
+          value={values[popcornConstants.ROTATION]
+            ? values[popcornConstants.ROTATION] : fields[popcornConstants.ROTATION].default}
           name="rotation"
           onChange={onChange}
           className="image-settings__rotation"
         />
         <FieldBuilder
-          label={fields.cornerRadius.label}
-          type={fields.cornerRadius.type}
-          value={values.cornerRadius ? values.cornerRadius : fields.cornerRadius.default}
+          label={fields[popcornConstants.CORNER_RADIUS].label}
+          type={fields[popcornConstants.CORNER_RADIUS].type}
+          value={values[popcornConstants.CORNER_RADIUS]
+            ? values[popcornConstants.CORNER_RADIUS]
+            : fields[popcornConstants.CORNER_RADIUS].default}
           name="cornerRadius"
           onChange={onChange}
           floatClassName="image-settings__checkbox"
@@ -143,48 +152,48 @@ const Basic = ({ values, fields, onChange, handleClose }) => {
 
 Basic.propTypes = {
   values: PropTypes.shape({
-    start: PropTypes.number,
-    end: PropTypes.number,
-    linkSrc: PropTypes.string,
-    title: PropTypes.string,
-    callNotifyAddress: PropTypes.string,
-    rotation: PropTypes.number,
-    cornerRadius: PropTypes.bool,
+    [popcornConstants.START]: PropTypes.number,
+    [popcornConstants.END]: PropTypes.number,
+    [popcornConstants.LINKSRC]: PropTypes.string,
+    [popcornConstants.TITLE]: PropTypes.string,
+    [popcornConstants.CALL_NOTIFY_ADDRESS]: PropTypes.string,
+    [popcornConstants.ROTATION]: PropTypes.number,
+    [popcornConstants.CORNER_RADIUS]: PropTypes.bool,
   }),
   onChange: PropTypes.func.isRequired,
   handleClose: PropTypes.func.isRequired,
   fields: PropTypes.shape({
-    start: PropTypes.shape({
+    [popcornConstants.START]: PropTypes.shape({
       type: PropTypes.string.isRequired,
       label: PropTypes.string.isRequired,
       default: PropTypes.number.isRequired,
     }),
-    end: PropTypes.shape({
+    [popcornConstants.END]: PropTypes.shape({
       type: PropTypes.string.isRequired,
       label: PropTypes.string.isRequired,
       default: PropTypes.number,
     }),
-    linkSrc: PropTypes.shape({
+    [popcornConstants.LINKSRC]: PropTypes.shape({
       type: PropTypes.string.isRequired,
       label: PropTypes.string.isRequired,
       default: PropTypes.string.isRequired,
     }),
-    title: PropTypes.shape({
+    [popcornConstants.TITLE]: PropTypes.shape({
       type: PropTypes.string.isRequired,
       label: PropTypes.string.isRequired,
       default: PropTypes.string.isRequired,
     }),
-    callNotifyAddress: PropTypes.shape({
+    [popcornConstants.CALL_NOTIFY_ADDRESS]: PropTypes.shape({
       type: PropTypes.string.isRequired,
       label: PropTypes.string.isRequired,
       default: PropTypes.string.isRequired,
     }),
-    rotation: PropTypes.shape({
+    [popcornConstants.ROTATION]: PropTypes.shape({
       type: PropTypes.string.isRequired,
       label: PropTypes.string.isRequired,
       default: PropTypes.number.isRequired,
     }),
-    cornerRadius: PropTypes.shape({
+    [popcornConstants.CORNER_RADIUS]: PropTypes.shape({
       type: PropTypes.string.isRequired,
       label: PropTypes.string.isRequired,
       default: PropTypes.bool.isRequired,
