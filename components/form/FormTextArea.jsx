@@ -40,7 +40,7 @@ const FormTextArea = (props) => {
   );
 };
 FormTextArea.propTypes = {
-  onChange: PropTypes.func.isRequired,
+  onChange: PropTypes.func,
   label: PropTypes.string,
   text: PropTypes.bool,
   className: PropTypes.string,

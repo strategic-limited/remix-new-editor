@@ -48,7 +48,6 @@ const RetargetOptInModal = observer(({ handleClose }) => {
         inputRef={textareaRef}
         value={optInTemplate(tokens)}
         multiline
-        onChange={() => {}}
       />
       <Box>
         <Button
