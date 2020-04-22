@@ -70,7 +70,7 @@ const Personalization = ({ closeModal }) => {
                     <div className={classnames('personalization__item__container', { 'item-fallback': item === 'fallbackValue' })}>
                       <button
                         type="button"
-                        className={classnames('personalization__item', {'personalization__item-active': tokenState === tokenModes[item]})}
+                        className={classnames('personalization__item', { 'personalization__item-active': tokenState === tokenModes[item] })}
                         key={tokenModes[item]}
                         tabIndex={i}
                         onClick={() => setTokenState(tokenModes[item])}
@@ -100,7 +100,7 @@ const Personalization = ({ closeModal }) => {
   );
 };
 
-Personalization.PropTypes = {
+Personalization.propTypes = {
   closeModal: PropTypes.func.isRequired,
 };
 

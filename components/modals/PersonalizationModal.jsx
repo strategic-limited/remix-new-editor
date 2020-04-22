@@ -5,11 +5,11 @@ import PropTypes from '../../lib/PropTypes';
 import Personalization from '../common/personalization/Personalization';
 
 const PersonalizationModal = observer(({ handleClose }) => (
-    <Fragment>
-      <Personalization
-        closeModal={handleClose}
-      />
-    </Fragment>
+  <Fragment>
+    <Personalization
+      closeModal={handleClose}
+    />
+  </Fragment>
 ));
 
 PersonalizationModal.PropTypes = {
