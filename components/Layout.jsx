@@ -12,6 +12,7 @@ import { init, initCreateStores } from '../globals/storesCreator';
 import PopcornProxy from '../lib/PopcornProxy';
 
 import PropTypes from '../lib/PropTypes';
+import NoRights from './common/user/NoRights';
 
 class Layout extends Component {
   static async getInitialProps({ query, req }, preloader) {
@@ -24,6 +25,9 @@ class Layout extends Component {
     super(props);
     const data = init(props.creator);
     this.stores = data.stores;
+
+    const { userStore: { haveRights } } = this.stores;
+    this.haveRights = haveRights;
   }
 
   render() {
@@ -37,11 +41,16 @@ class Layout extends Component {
           <Head>
             <title>New Video Editor</title>
           </Head>
-          <Header {...this.props} />
-          <div {...this.props} className="main">
-            <ModalContainer />
-            {children}
-          </div>
+          {this.haveRights ? (
+            <div>
+              <Header {...this.props} />
+              <div {...this.props} className="main">
+                <ModalContainer />
+                {children}
+              </div>
+            </div>
+          )
+            : <NoRights />}
         </div>
       </Provider>
     );

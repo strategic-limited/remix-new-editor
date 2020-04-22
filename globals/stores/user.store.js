@@ -34,4 +34,9 @@ export default class UserStore {
     return this.currentUser.photoUrl || this.currentUser.avatar
       || 'https://stuff.webmaker.org/avatars/webmaker-avatar-200x200.png';
   }
+
+  @computed
+  get haveRights() {
+    return this.isSuperAdmin;
+  }
 }
