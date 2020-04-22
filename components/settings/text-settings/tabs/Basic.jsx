@@ -16,7 +16,7 @@ const Basic = observer(({ values, fields, onChange, closeModal }) => {
     end,
     alignment,
     position,
-    text,
+    htmlText,
     linkUrl,
     linkTarget,
     callNotifyAddress,
@@ -69,8 +69,8 @@ const Basic = observer(({ values, fields, onChange, closeModal }) => {
       <FieldBuilder
         className="input-textarea-container"
         inputClassName="input-text-area"
-        value={text || fields.text.default}
-        {...fields.text}
+        value={htmlText || fields.htmlText.default}
+        {...fields.htmlText}
         onChange={onChange}
       />
       <div className="personalize-container">
