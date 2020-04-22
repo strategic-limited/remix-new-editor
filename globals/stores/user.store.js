@@ -1,5 +1,7 @@
 import { observable, computed } from 'mobx';
 
+import { STATE, FEATURES } from '../../lib/constants/features';
+
 export default class UserStore {
   @observable currentUser = null;
 
@@ -35,8 +37,12 @@ export default class UserStore {
       || 'https://stuff.webmaker.org/avatars/webmaker-avatar-200x200.png';
   }
 
+  isfeatureEnabled(feature) {
+    return this.currentUser.features[feature].state === STATE.ENABLED;
+  }
+
   @computed
-  get haveRights() {
-    return this.isSuperAdmin;
+  get optinCodeEnabled() {
+    return this.isSuperAdmin || this.isfeatureEnabled(FEATURES.OPTIN_CODE);
   }
 }
