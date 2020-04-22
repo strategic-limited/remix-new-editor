@@ -104,8 +104,7 @@ const Basic = ({ values, fields, onChange, handleClose }) => {
         <FieldBuilder
           label={fields[popcornConstants.START].label}
           type={fields[popcornConstants.START].type}
-          value={values[popcornConstants.START]
-            ? values[popcornConstants.START] : fields[popcornConstants.START].default}
+          value={values[popcornConstants.START] || fields[popcornConstants.START].default}
           name={popcornConstants.START}
           onChange={onChange}
           className="image-settings__time"
