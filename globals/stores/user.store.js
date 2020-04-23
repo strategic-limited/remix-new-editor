@@ -1,6 +1,6 @@
 import { observable, computed } from 'mobx';
 
-import { STATE } from '../../lib/constants/features';
+import { STATE, FEATURES } from '../../lib/constants/features';
 
 export default class UserStore {
   @observable currentUser = null;
