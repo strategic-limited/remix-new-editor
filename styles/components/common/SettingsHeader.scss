@@ -1,11 +1,35 @@
 .header-tabs {
+  //display: flex;
+  //justify-content: space-evenly;
+  //background-color: $modal-lightdark-bg;
+  //height: 10%;
+  //min-height: 10%;
+  //
+  //& span {
+  //  color: $white;
+  //};
   display: flex;
-  justify-content: space-evenly;
-  background-color: $modal-lightdark-bg;
-  height: 10%;
-  min-height: 10%;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
 
-  & span {
-    color: $white;
-  };
+.header-tabs__item {
+  @include reset-button;
+  cursor: pointer;
+  flex: 1;
+  height: 2.1rem;
+  text-transform: uppercase;
+  background: $modal-lightdark-bg;
+  color: $white;
+  font-size: 0.875rem;
+
+  &--active {
+    background: $scrollbarColor;
+    color: $secondary-color;
+  }
+
+  &:disabled {
+    background: $modal-dark-bg;
+  }
 }

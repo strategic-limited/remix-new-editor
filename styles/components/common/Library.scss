@@ -1,8 +1,12 @@
 .library {
+  position: relative;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
   display: flex;
   flex-direction: column;
   max-width: 31.75rem;
-  height: 24rem;
+  height: $toolbarHeight - 5vh;
   background: $light-twinlight;
   box-sizing: border-box;
   font-family: $font-primary;
