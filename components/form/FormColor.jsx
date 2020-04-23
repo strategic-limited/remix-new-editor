@@ -43,7 +43,7 @@ const FormColor = ({ label, onChange, value, className, disabled }) => {
           value={value || colorPrimary}
           onChange={updateColor}
           disabled={disabled}
-          inputClassName={disabled && 'input-disabled'}
+          inputClassName={classnames({ 'input-disabled': disabled })}
         />
         <button
           onClick={handleClick}
