@@ -1,14 +1,11 @@
 import React, { Fragment } from 'react';
-import SVGInline from 'react-svg-inline';
 import GoogleFontsLoader from '../../../wizard/editor/GoogleFontsLoader';
 
 import PropTypes from '../../../../lib/PropTypes';
+
 import FieldBuilder from '../../../form/FieldBuilder';
 import fonts from '../../../../lib/constants/fonts';
 import { iconAlignmentAdvanced } from '../../../../lib/constants/settings/vrtext-element';
-
-import svgLetterSpacing from '../../../../public/static/svgImages/text/advanced/letter-spacing.svg';
-import svgLineHeight from '../../../../public/static/svgImages/text/advanced/line-height.svg';
 
 const Advanced = ({ values, fields, onChange }) => {
   const { bold, italics, responsive } = values.fontDecorations || fields.fontDecorations.default;
