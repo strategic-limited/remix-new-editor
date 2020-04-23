@@ -33,3 +33,33 @@
     margin-bottom: 1rem;
   }
 }
+
+@media screen and (max-width: 860px) {
+  .image-settings__btn--block {
+    display: block;
+  }
+
+  .image-settings__btn--block p, .image-settings__btn--block a {
+    margin: 0;
+    margin-bottom: 0.5rem;
+  }
+
+  .image-settings__btn {
+    width: 100%;
+  }
+
+  .image-settings__rotation {
+    flex-direction: column;
+    align-items: flex-start;
+
+    .form-angle-label {
+      margin-right: 0;
+      margin-bottom: 0.5rem;
+      font-size: 14px;
+    }
+  }
+
+  .image-settings__checkbox .form-control-label {
+    font-size: 14px;
+  }
+}

@@ -11,6 +11,7 @@
 
   .base-editor-elements {
     @include tiny-scrollbar;
+    overflow-x: hidden;
     flex: 1;
     padding: 1rem;
   }
