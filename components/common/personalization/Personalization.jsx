@@ -3,6 +3,7 @@ import classnames from 'classnames';
 import SVGInline from 'react-svg-inline';
 
 import PropTypes from '../../../lib/PropTypes';
+
 import { tokens, tokenModes, INPUT_PLACEHOLDER } from '../../../lib/constants/tokens';
 
 import svgCogWheel from '../../../public/static/images/cogwheel.svg';
