@@ -38,7 +38,9 @@ export default class UserStore {
   }
 
   isfeatureEnabled(feature) {
-    return this.isSuperAdmin || this.currentUser.features[feature].state === STATE.ENABLED;
+    return this.isSuperAdmin || (
+      this.currentUser.features && this.currentUser.features[feature]
+      && this.currentUser.features[feature].state === STATE.ENABLED);
   }
 
   @computed

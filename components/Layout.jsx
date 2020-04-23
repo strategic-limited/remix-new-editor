@@ -5,6 +5,7 @@ import { Provider } from 'mobx-react';
 import 'styles/index.scss';
 
 import Header from './Header';
+import MissingGrants from './common/MissingGrants';
 
 import ModalContainer from './common/ModalContainer';
 import { init, initCreateStores } from '../globals/storesCreator';
@@ -12,7 +13,6 @@ import { init, initCreateStores } from '../globals/storesCreator';
 import PopcornProxy from '../lib/PopcornProxy';
 
 import PropTypes from '../lib/PropTypes';
-import NoRights from './common/user/NoRights';
 
 class Layout extends Component {
   static async getInitialProps({ query, req }, preloader) {
@@ -50,7 +50,7 @@ class Layout extends Component {
               </div>
             </div>
           )
-            : <NoRights />}
+            : <MissingGrants />}
         </div>
       </Provider>
     );

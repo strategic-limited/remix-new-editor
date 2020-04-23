@@ -1,13 +1,14 @@
 import React from 'react';
 import SVGInline from 'react-svg-inline';
 import { Button } from '@material-ui/core';
-import noRightsIcon from '../../../public/static/svgImages/no-rights.svg';
 
-const NoRights = () => (
-  <div className="no-rights__screen">
+import missingGrantsIcon from '../../public/static/svgImages/missing-grants.svg';
+
+const MissingGrants = () => (
+  <div className="missing-grants__screen">
     <SVGInline
-      svg={noRightsIcon}
-      className="no-rights__icon"
+      svg={missingGrantsIcon}
+      className="missing-grants__icon"
     />
     <p className="text-main">
       Unable to access content
@@ -19,4 +20,4 @@ const NoRights = () => (
   </div>
 );
 
-export default NoRights;
+export default MissingGrants;
