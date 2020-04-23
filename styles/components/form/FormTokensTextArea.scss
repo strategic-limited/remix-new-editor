@@ -1,0 +1,34 @@
+.container-textarea .text-area {
+  width: 95%;
+  margin: auto;
+
+  @include input-placeholder;
+  border: 1px solid $third-color;
+  padding: 0.5rem 0.546rem;
+  border-radius: 3px;
+
+  &:focus {
+    border: 1px solid $secondary-color;
+    outline: none;
+    legend {
+      display: none;
+    }
+  }
+  &+fieldset {
+    legend {
+      display: none;
+    }
+  }
+
+  label {
+    color: $white;
+  }
+
+}
+
+.multiline {
+  @include tiny-scrollbar;
+  height: 7rem;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
