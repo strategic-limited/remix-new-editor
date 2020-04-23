@@ -16,6 +16,7 @@
   line-height: 1;
   color: $white;
   overflow: hidden;
+  padding-bottom: 1rem;
 
   button,
   input {
@@ -70,6 +71,7 @@
   }
 
   &-second {
+    max-height: calc(100% - 6vh);
     flex: 1;
   }
 
@@ -201,18 +203,25 @@
   display: flex;
   flex-wrap: wrap;
   align-content: flex-start;
-  height: 18.65em;
+  //height: 18.65em;
   overflow-x: hidden;
 }
 
 .library__item {
-  width: 5.58em;
-  height: 5.58em;
+  width: calc(33.33% - 0.64em);
+  //width: 5.58em;
+  //height: 5.58em;
   position: relative;
   overflow: hidden;
   background-color: $block-dark;
   margin-right: 0.64em;
   margin-bottom: 0.64em;
+
+  &:before {
+    content:'';
+    display: block;
+    padding-bottom: 100%;
+  }
 
   &-drop {
     background: $scrollbarColor;
@@ -336,12 +345,28 @@
 }
 
 @media screen and (max-width: 1000px) {
+  .library__row-second {
+    max-height: 50rem;
+  }
+
   .library__tab {
     flex: none;
     width: 100%;
   }
 
   .library__btn-item {
+    width: 100%;
+  }
+}
+
+@media screen and (max-width: 950px) {
+  .library__item {
+    width: calc(50% - 0.64em);
+  }
+}
+
+@media screen and (max-width: 700px) {
+  .library__item {
     width: 100%;
   }
 }
