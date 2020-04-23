@@ -5,6 +5,10 @@ import PropTypes from '../../lib/PropTypes';
 
 const SettingsHeader = ({ className, tabs, setTab, activeTab, title }) => {
   const handleChange = (newValue) => {
+    if (newValue === activeTab) {
+      return;
+    }
+
     if (setTab) {
       return setTab(newValue);
     }
@@ -17,7 +21,7 @@ const SettingsHeader = ({ className, tabs, setTab, activeTab, title }) => {
         title && <p className="header-tabs__title">{title}</p>
       }
       {
-        tabs && tabs.map((tab, i) => (
+        tabs && tabs[activeTab] && tabs.map((tab, i) => (
           <button
             key={tab.label}
             type="button"
