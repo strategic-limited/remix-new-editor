@@ -14,5 +14,9 @@
     overflow-x: hidden;
     flex: 1;
     padding: 1rem;
+
+    .text-form {
+      max-width: 95%;
+    }
   }
 }
