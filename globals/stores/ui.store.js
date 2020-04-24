@@ -28,17 +28,6 @@ export default class UIStore {
 
   @observable hasGuidLines = false;
 
-  @observable libraryItemsForDelete = [];
-
-  @action
-  setLibraryItemsForDelete = (id) => {
-    if (id) {
-      this.libraryItemsForDelete.push(id);
-    } else {
-      this.libraryItemsForDelete = [];
-    }
-  }
-
   @action
   setGuideLines = (value = false) => {
     this.hasGuidLines = value;

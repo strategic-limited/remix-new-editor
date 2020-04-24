@@ -19,13 +19,15 @@ import useProjectStore from '../hooks/useProjectStore';
 const Library = observer(() => {
   const uiStore = useUIStore();
   const projectStore = useProjectStore();
+  const { secondaryWindowType: activeTab, setLibraryType: setActiveTab } = uiStore;
   const {
-    secondaryWindowType: activeTab,
-    setLibraryType: setActiveTab,
+    uploadMedia,
+    storeAsset,
+    getAssets,
+    deleteAsset,
     libraryItemsForDelete,
     setLibraryItemsForDelete,
-  } = uiStore;
-  const { uploadMedia, storeAsset, getAssets, deleteAsset } = useMediaStore();
+  } = useMediaStore();
 
   // =============== STATE ===============
   const [query, setQuery] = useState('');
@@ -175,11 +177,8 @@ const Library = observer(() => {
   };
 
   const bulkDeleteItems = (unmount, searchText) => {
-    const promiseArr = libraryItemsForDelete.map(id => deleteAsset(id));
-
-    Promise.all(promiseArr)
+    deleteAsset()
       .then(() => {
-        setLibraryItemsForDelete();
         if (!unmount) {
           setItems([]);
         }
