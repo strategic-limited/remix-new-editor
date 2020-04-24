@@ -203,15 +203,11 @@
   display: flex;
   flex-wrap: wrap;
   align-content: flex-start;
-  //height: 18.65em;
   overflow-x: hidden;
 }
 
-//Todo When the new styles will pass the test (image block sizes) - delete commented styles
 .library__item {
   width: calc(33.33% - 0.64em);
-  //width: 5.58em;
-  //height: 5.58em;
   position: relative;
   overflow: hidden;
   background-color: $block-dark;
