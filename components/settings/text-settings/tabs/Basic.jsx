@@ -82,9 +82,7 @@ const Basic = observer(({ values, fields, onChange, closeModal }) => {
           onChange={onChange}
         />
       </div>
-      <div className="personalize-container">
-        <button className="btn-personalize">Personalize</button>
-      </div>
+      <PersonalizeButton />
       <div>
         <div className="link-url-container">
           <FieldBuilder
