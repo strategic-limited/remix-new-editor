@@ -41,19 +41,19 @@ const Library = observer(() => {
 
   const { uploadMedia, storeAsset, getAssets, deleteAsset } = useMediaStore();
 
-
   // const [actualActiveTub, setActualActiveTub] = useState('');
   // const unmountDelete = useCallback(() => {
   //   if (deletedItems.length) {
   //     bulkDeleteItems(true);
   //   }
   // }, [deletedItems]);
-
-  // useEffect(() => {
-  //   return () => {
-  //     console.log(actualActiveTub);
-  //   };
-  // }, [activeTab]);
+  const asd = useRef(activeTab);
+  useEffect(() => {
+    return () => {
+      console.log(asd);
+      console.log(activeTab);
+    };
+  }, [activeTab]);
 
   useEffect(() => {
     setQuery('');
