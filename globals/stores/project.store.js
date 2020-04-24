@@ -615,6 +615,7 @@ export default class ProjectStore extends BaseStore {
     description: this.item.description,
     thumbnail: this.item.thumbnail,
     source: this.item.source,
+    url: `${window.location.protocol}//${this.common.self}/edit?project=${this.item._id}`,
   });
 
   trailisePauseElements = (projectData) => {
@@ -691,6 +692,7 @@ export default class ProjectStore extends BaseStore {
             project: serializedData,
             thumbnail: serializedData.thumbnail,
             remixedFrom: serializedData.source,
+            url: serializedData.url,
           },
         });
       runInAction(() => {
