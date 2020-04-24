@@ -19,7 +19,8 @@ import useProjectStore from '../hooks/useProjectStore';
 const Library = observer(() => {
   const uiStore = useUIStore();
   const projectStore = useProjectStore();
-  const { secondaryWindowType: activeTab, setLibraryType: setActiveTab } = uiStore;
+  const { secondaryWindowType: activeTab, setLibraryType: setActiveTab, libraryItemsForDelete, setLibraryItemsForDelete } = uiStore;
+  const { uploadMedia, storeAsset, getAssets, deleteAsset } = useMediaStore();
 
   // =============== STATE ===============
   const [query, setQuery] = useState('');
@@ -39,21 +40,15 @@ const Library = observer(() => {
   const inputRef = useRef();
   // =============== STATE ===============
 
-  const { uploadMedia, storeAsset, getAssets, deleteAsset } = useMediaStore();
-
-  // const [actualActiveTub, setActualActiveTub] = useState('');
-  // const unmountDelete = useCallback(() => {
-  //   if (deletedItems.length) {
-  //     bulkDeleteItems(true);
-  //   }
-  // }, [deletedItems]);
-  const asd = useRef(activeTab);
   useEffect(() => {
     return () => {
-      console.log(asd);
-      console.log(activeTab);
+      if (libraryItemsForDelete.length) {
+        const promiseArr = libraryItemsForDelete.map(id => deleteAsset(id));
+        Promise.all(promiseArr);
+        setLibraryItemsForDelete();
+      }
     };
-  }, [activeTab]);
+  }, []);
 
   useEffect(() => {
     setQuery('');
@@ -177,6 +172,7 @@ const Library = observer(() => {
     const newArr = items.filter(item => item._id !== id);
     setDeletedItems([...deletedItems, id]);
     setItems(newArr);
+    setLibraryItemsForDelete(id);
   };
 
   const bulkDeleteItems = (unmount, searchText) => {
