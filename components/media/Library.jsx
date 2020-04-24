@@ -4,6 +4,7 @@ import { observer } from 'mobx-react';
 
 import { USER_ITEMS, tabItems, perPage } from '../../lib/constants/library';
 import mediaConstants from '../../lib/constants/media';
+import { MEDIA_TYPES } from '../../lib/constants/popcorn';
 import { showError } from '../../lib/services/alertService';
 
 import Tabs from '../common/library/Tabs';
@@ -14,11 +15,11 @@ import { LibrarySpinner, LoaderCircle } from './Loader';
 import useUIStore from '../hooks/useUIStore';
 import useMediaStore from '../hooks/useMediaStore';
 import useProjectStore from '../hooks/useProjectStore';
-import { MEDIA_TYPES } from '../../lib/constants/popcorn';
 
 const Library = observer(() => {
   const uiStore = useUIStore();
-  const { libraryType: activeTab, setLibraryType: setActiveTab } = uiStore;
+  const projectStore = useProjectStore();
+  const { secondaryWindowType: activeTab, setLibraryType: setActiveTab } = uiStore;
 
   // =============== STATE ===============
   const [query, setQuery] = useState('');
@@ -39,7 +40,6 @@ const Library = observer(() => {
   // =============== STATE ===============
 
   const { uploadMedia, storeAsset, getAssets, deleteAsset } = useMediaStore();
-  const projectStore = useProjectStore();
 
   useEffect(() => {
     setQuery('');
