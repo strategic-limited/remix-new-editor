@@ -41,6 +41,12 @@ const Library = observer(() => {
 
   const { uploadMedia, storeAsset, getAssets, deleteAsset } = useMediaStore();
 
+  useEffect(() => () => {
+    if (deletedItems.length) {
+      bulkDeleteItems(true);
+    }
+  }, [deletedItems]);
+
   useEffect(() => {
     setQuery('');
     if (deletedItems.length) {
