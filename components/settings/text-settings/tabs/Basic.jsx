@@ -10,6 +10,8 @@ import { iconAlignment, iconPosition } from '../../../../lib/constants/settings/
 
 import svgTextLetterSpacing from '../../../../public/static/svgImages/text/basic_group/letter-spacing.svg';
 
+import PersonalizeButton from '../../../common/personalization/PersonalizeButton';
+
 const Basic = observer(({ values, fields, onChange, closeModal }) => {
   const { openAnimation } = useUIStore();
 
@@ -91,9 +93,7 @@ const Basic = observer(({ values, fields, onChange, closeModal }) => {
             className="input-url-position"
             onChange={onChange}
           />
-          <div>
-            <button className="btn-personalize">Personalize</button>
-          </div>
+          <PersonalizeButton />
         </div>
         <div className="email-link-container">
           <FieldBuilder
