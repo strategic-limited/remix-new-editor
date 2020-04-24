@@ -39,7 +39,6 @@ const Library = observer(() => {
   const [isDisabledUpload, setIsDisabledUpload] = useState(false);
 
   const [items, setItems] = useState([]);
-  // const [deletedItems, setDeletedItems] = useState([]);
   const [uploadedItems, setUploadedItems] = useState([]);
 
   const inputRef = useRef();
