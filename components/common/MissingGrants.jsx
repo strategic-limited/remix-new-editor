@@ -4,6 +4,10 @@ import { Button } from '@material-ui/core';
 
 import missingGrantsIcon from '../../public/static/svgImages/missing-grants.svg';
 
+const paymentUrl = 'https://videoremix.io/pricing';
+
+const goToPayment = () => window.open(paymentUrl);
+
 const MissingGrants = () => (
   <div className="missing-grants__screen">
     <SVGInline
@@ -16,7 +20,14 @@ const MissingGrants = () => (
     <p className="text-message">
       You don&#39;t have enough rights to use this editor.
     </p>
-    <Button className="go-to-payment_button" color="primary">Go to payment</Button>
+    <Button
+      disableRipple
+      onClick={goToPayment}
+      className="go-to-payment_button"
+      color="primary"
+    >
+      Go to payment
+    </Button>
   </div>
 );
 
