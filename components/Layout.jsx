@@ -5,7 +5,7 @@ import { Provider } from 'mobx-react';
 import 'styles/index.scss';
 
 import Header from './Header';
-import MissingGrants from './common/MissingGrants';
+import UnauthorizedView from './common/UnauthorizedView';
 
 import ModalContainer from './common/ModalContainer';
 import { init, initCreateStores } from '../globals/storesCreator';
@@ -26,8 +26,8 @@ class Layout extends Component {
     const data = init(props.creator);
     this.stores = data.stores;
 
-    const { userStore: { haveRights } } = this.stores;
-    this.haveRights = haveRights;
+    const { userStore: { hasPermissions } } = this.stores;
+    this.hasPermissions = hasPermissions;
   }
 
   render() {
@@ -41,7 +41,7 @@ class Layout extends Component {
           <Head>
             <title>New Video Editor</title>
           </Head>
-          {this.haveRights ? (
+          {!this.hasPermissions ? (
             <div>
               <Header {...this.props} />
               <div {...this.props} className="main">
@@ -50,7 +50,7 @@ class Layout extends Component {
               </div>
             </div>
           )
-            : <MissingGrants />}
+            : <UnauthorizedView />}
         </div>
       </Provider>
     );

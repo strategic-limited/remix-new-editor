@@ -49,7 +49,7 @@ export default class UserStore {
   }
 
   @computed
-  get haveRights() {
+  get hasPermissions() {
     return this.isfeatureEnabled(FEATURES.REVOLUTION);
   }
 }

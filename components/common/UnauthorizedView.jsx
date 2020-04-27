@@ -2,17 +2,18 @@ import React from 'react';
 import SVGInline from 'react-svg-inline';
 import { Button } from '@material-ui/core';
 
-import missingGrantsIcon from '../../public/static/svgImages/missing-grants.svg';
+import UnauthorizedViewIcon from '../../public/static/svgImages/unathorized-view.svg';
 
-const paymentUrl = 'https://videoremix.io/pricing';
+import { PAYMENT_URL } from '../../lib/constants/features';
 
-const goToPayment = () => window.open(paymentUrl);
+const goToPayment = () => window.open(PAYMENT_URL);
 
-const MissingGrants = () => (
-  <div className="missing-grants__screen">
+const UnauthorizedView = () => (
+  <div className="unathorized-view__screen">
     <SVGInline
-      svg={missingGrantsIcon}
-      className="missing-grants__icon"
+      svg={UnauthorizedViewIcon}
+      className="unathorized-view__icon"
+      cleanup={['title']}
     />
     <p className="text-main">
       Unable to access content
@@ -31,4 +32,4 @@ const MissingGrants = () => (
   </div>
 );
 
-export default MissingGrants;
+export default UnauthorizedView;
