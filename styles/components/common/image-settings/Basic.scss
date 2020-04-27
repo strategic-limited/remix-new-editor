@@ -39,10 +39,6 @@
   &--second {
     display: flex;
     flex-direction: column;
-<<<<<<< HEAD
-    align-items: flex-end;
-    width: 41%;
-=======
     justify-content: flex-end;
     align-items: flex-end;
     width: 41%;
@@ -50,7 +46,6 @@
     .drag-drop {
       flex: 1;
     }
->>>>>>> origin/develop
   }
 }
 
