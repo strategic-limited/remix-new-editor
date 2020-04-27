@@ -38,11 +38,18 @@ export default class UserStore {
   }
 
   isfeatureEnabled(feature) {
-    return this.currentUser.features[feature].state === STATE.ENABLED;
+    return this.isSuperAdmin || (
+      this.currentUser.features && this.currentUser.features[feature]
+      && this.currentUser.features[feature].state === STATE.ENABLED);
   }
 
   @computed
   get optinCodeEnabled() {
-    return this.isSuperAdmin || this.isfeatureEnabled(FEATURES.OPTIN_CODE);
+    return this.isfeatureEnabled(FEATURES.OPTIN_CODE);
+  }
+
+  @computed
+  get hasPermissions() {
+    return this.isfeatureEnabled(FEATURES.REVOLUTION);
   }
 }
