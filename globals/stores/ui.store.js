@@ -38,7 +38,7 @@ export default class UIStore {
   @action
   setUpdateElementInLibrary = (value = null) => {
     this.updateElementInLibrary = value;
-  }
+  };
 
   @action
   setLibraryType = (type, isWideWindow = false) => {
