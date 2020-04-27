@@ -17,11 +17,12 @@ import { INITIAL_VALUES } from '../../../../lib/constants/settings/image';
 
 const Basic = ({ values, fields, onChange, handleClose }) => {
   const [isLoading, setIsLoading] = useState(false);
-  const { setLibraryType } = useUIStore();
+  const { setLibraryType, setUpdateElementInLibrary } = useUIStore();
   const { findAndUpdate, element } = useProjectStore();
 
   const backToLibrary = () => {
     handleClose();
+    setUpdateElementInLibrary(element.id);
     setLibraryType(LIBRARY_TABS.IMAGE);
   };
 
