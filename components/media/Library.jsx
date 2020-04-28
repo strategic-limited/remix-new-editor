@@ -177,7 +177,7 @@ const Library = observer(() => {
   const onSelect = async (item) => {
     item.src = item.url;
     item.type = MEDIA_TYPES[activeTab];
-    if (updateElementInLibrary && activeTab === 'IMAGE') {
+    if (updateElementInLibrary && activeTab === Object.keys(MEDIA_TYPES)[0]) {
       projectStore.findAndUpdate(updateElementInLibrary, item);
       openImageSettings();
       setUpdateElementInLibrary();
