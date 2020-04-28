@@ -50,6 +50,10 @@
   }
 }
 
+.library__block--title {
+  text-align: left;
+}
+
 .library__tab {
   @include reset-button;
   flex: 1;
@@ -307,6 +311,10 @@
     &>div:last-child,
     .library__add {
       width: 100%;
+    }
+
+    .library__block--title {
+      text-align: center;
     }
   }
 
