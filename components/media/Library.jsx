@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect, Fragment } from 'react';
 import { useDropzone } from 'react-dropzone';
 import { observer } from 'mobx-react';
 
-import { USER_ITEMS, tabItems, perPage } from '../../lib/constants/library';
+import { USER_ITEMS, tabItems, perPage, LIBRARY_TABS } from '../../lib/constants/library';
 import mediaConstants from '../../lib/constants/media';
 import { MEDIA_TYPES } from '../../lib/constants/popcorn';
 import { showError } from '../../lib/services/alertService';
@@ -177,7 +177,7 @@ const Library = observer(() => {
   const onSelect = async (item) => {
     item.src = item.url;
     item.type = MEDIA_TYPES[activeTab];
-    if (updateElementInLibrary && activeTab === Object.keys(MEDIA_TYPES)[0]) {
+    if (updateElementInLibrary && activeTab === LIBRARY_TABS.IMAGE) {
       projectStore.findAndUpdate(updateElementInLibrary, item);
       openImageSettings();
       setUpdateElementInLibrary();
