@@ -20,8 +20,17 @@
 
 .checkbox-element {
   cursor: pointer;
+  display: flex;
   align-items: center;
   justify-content: flex-start;
+
+  button {
+    min-width: 1em;
+  }
+
+  label.form-control-label {
+    margin-bottom: 0;
+  }
 
   .checkmark .MuiIconButton-label {
     margin: 0;
@@ -38,6 +47,7 @@
 
     span.MuiButton-label label.MuiInputLabel-root {
       color: $white;
+      text-transform: none;
     }
 
     .MuiTouchRipple-root {

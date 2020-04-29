@@ -29,7 +29,7 @@ const ProducePanel = observer(({ items, tabs, setActiveTab }) => {
         setActiveTab(tabs[1].label);
       }
     } else if ((modified && alwaysOnDisplay)
-        || ((allowedSocials && allowedSocials.length) || alwaysOnDisplay)) {
+      || ((allowedSocials && allowedSocials.length) || alwaysOnDisplay)) {
       action();
     } else {
       showInfo('Please allow Facebook and LinkedIn in our project to continue');
@@ -70,6 +70,10 @@ ProducePanel.propTypes = {
     action: PropTypes.func.isRequired,
     icon: PropTypes.string.isRequired,
   })).isRequired,
+  tabs: PropTypes.arrayOf(PropTypes.shape({
+    label: PropTypes.string.isRequired,
+  })).isRequired,
+  setActiveTab: PropTypes.func.isRequired,
 };
 
 export default ProducePanel;
