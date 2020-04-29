@@ -9,14 +9,22 @@ import PropTypes from '../../../lib/PropTypes';
 import useProjectStore from '../../hooks/useProjectStore';
 
 import { SANTISECOND } from '../../../lib/constants/project';
-import { MIN_DURATION } from '../../../lib/constants/popcorn';
+import { MIN_DURATION, POPCORN_ELEMENT_TYPES, SEQUENCER } from '../../../lib/constants/popcorn';
 import { NONE_CLASS } from '../../../lib/constants/animations';
+import { DEFAULT_SETTINGS } from '../../../lib/constants/settings';
 
 
 const PopcornElements = observer(({ width }) => {
   const projectStore = useProjectStore();
 
-  const { duration: cols, setLayer, updateStartEnd, elements, layers } = projectStore;
+  const {
+    duration: cols,
+    setLayer,
+    updateStartEnd,
+    elements,
+    layers,
+    addElement,
+  } = projectStore;
 
   const layersCount = React.useMemo(() => layers.length, [layers.length]);
 
@@ -45,6 +53,10 @@ const PopcornElements = observer(({ width }) => {
     return arr.map((value) => <div className="element-row" key={`background-${value}`} />);
   }, [layersCount]);
 
+  const addTransition = async (options) => {
+    await addElement({ ...DEFAULT_SETTINGS[POPCORN_ELEMENT_TYPES.VIDEO_TRANSITION], ...options });
+  };
+
   const layouts = React.useMemo(() => {
     const result = [];
     elements.forEach(element => {
@@ -69,27 +81,56 @@ const PopcornElements = observer(({ width }) => {
     return result;
   }, [cols, elements, getEnd, getExtraDuration, layers]);
 
+  const components = React.useMemo(() => layouts.map((item, index, items) => {
+    let transitionOptions = {};
+    let withTransition = false;
+    const nextEl = items[index + 1];
 
-  const components = React.useMemo(() => layouts.map((item) => (
-    <div
-      key={item.i}
-      data-grid={{
-        h: 1,
-        minH: 1,
-        maxH: 1,
-        i: item.i,
-        x: item.x,
-        y: item.y,
-        w: item.w,
-        minW: item.minW,
-        maxW: cols - item.x,
-      }}
-    >
-      <PopcornElement
-        item={item}
-      />
-    </div>
-  )), [layouts, cols]);
+    if (
+      item.type === SEQUENCER
+      && nextEl
+      && nextEl.type === SEQUENCER
+      && (nextEl.x - (item.x + item.w)) / SANTISECOND < 0.3
+    ) {
+      withTransition = true;
+      transitionOptions = {
+        from: item.i,
+        to: nextEl.i,
+        start: (item.x + item.w) / SANTISECOND - 1,
+        end: nextEl.x / SANTISECOND + 1,
+      };
+    }
+
+    return (
+      <div
+        key={item.i}
+        data-grid={{
+          h: 1,
+          minH: 1,
+          maxH: 1,
+          i: item.i,
+          x: item.x,
+          y: item.y,
+          w: item.w,
+          minW: item.minW,
+          maxW: cols - item.x,
+        }}
+      >
+        <PopcornElement
+          item={item}
+        />
+        {withTransition && (
+          <button
+            title="Animate transition"
+            type="button"
+            onClick={() => addTransition(transitionOptions)}
+          >
+            Animate transition
+          </button>
+        )}
+      </div>
+    );
+  }), [layouts, cols]);
 
   const onDragStop = (element, oldElement, newElement) => {
     if (oldElement.y !== newElement.y) {

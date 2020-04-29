@@ -24,8 +24,13 @@ export default function FormTextField({
   multiline,
   rowsMin,
   rowsMax,
+  readOnly,
 }) {
   const conditionalProps = {};
+
+  const InputProps = {
+    ...(readOnly ? { readOnly } : {}),
+  };
 
   if (onEnter) {
     conditionalProps.onKeyPress = ({ which, target: { value: v } }) => {
@@ -64,6 +69,7 @@ export default function FormTextField({
               type={type}
               name={name}
               disabled={disabled}
+              InputProps={InputProps}
               {...conditionalProps}
             />
           )
@@ -79,6 +85,7 @@ export default function FormTextField({
               disabled={disabled}
               {...conditionalProps}
               multiline={multiline}
+              InputProps={InputProps}
             />
           ))}
       {type === 'text' && (
@@ -94,6 +101,7 @@ export default function FormTextField({
           multiline={multiline}
           rowsMin={rowsMin}
           rowsMax={rowsMax}
+          InputProps={InputProps}
         />
       )}
 
@@ -117,6 +125,7 @@ FormTextField.propTypes = {
   multiline: PropTypes.bool,
   rowsMin: PropTypes.number,
   rowsMax: PropTypes.number,
+  readOnly: PropTypes.bool,
 };
 
 FormTextField.defaultProps = {
@@ -126,4 +135,5 @@ FormTextField.defaultProps = {
   inputClassName: '',
   labelClassName: '',
   className: '',
+  readOnly: false,
 };
