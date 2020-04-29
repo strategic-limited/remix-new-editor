@@ -5,16 +5,24 @@ import PropTypes from '../../lib/PropTypes';
 
 import Personalization from '../common/personalization/Personalization';
 
-const PersonalizationModal = observer(({ handleClose, options: { elementType } }) => (
-  <Personalization
-    closeModal={handleClose}
-    type={elementType}
-  />
-));
+import { TOKENS_TYPES } from '../../lib/constants/popcorn';
+import { tokens, imgTokens } from '../../lib/constants/tokens';
+
+const PersonalizationModal = observer(({ handleClose, options: { elementType } }) => {
+  const tokensArr = elementType && elementType === TOKENS_TYPES.IMAGE
+    ? imgTokens
+    : tokens;
+  return (
+    <Personalization
+      closeModal={handleClose}
+      tokenList={tokensArr}
+    />
+  );
+});
 
 PersonalizationModal.PropTypes = {
   handleClose: PropTypes.func.isRequired,
-  type: PropTypes.func.string,
+  elementType: PropTypes.string,
 };
 
 export default PersonalizationModal;

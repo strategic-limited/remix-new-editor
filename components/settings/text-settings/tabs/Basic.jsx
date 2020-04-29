@@ -25,7 +25,6 @@ const Basic = observer(({ values, fields, onChange, closeModal }) => {
     linkTarget,
     callNotifyAddress,
     rotation,
-    type,
   } = values;
 
   const openLibrary = () => {
@@ -83,7 +82,7 @@ const Basic = observer(({ values, fields, onChange, closeModal }) => {
           onChange={onChange}
         />
       </div>
-      <PersonalizeButton elementType={type} />
+      <PersonalizeButton />
       <div>
         <div className="link-url-container">
           <FieldBuilder
@@ -92,7 +91,7 @@ const Basic = observer(({ values, fields, onChange, closeModal }) => {
             className="input-url-position"
             onChange={onChange}
           />
-          <PersonalizeButton elementType={type} />
+          <PersonalizeButton />
         </div>
         <div className="email-link-container">
           <FieldBuilder
@@ -150,7 +149,6 @@ Basic.propTypes = {
     callNotifyAddress: PropTypes.string,
     linkTarget: PropTypes.string,
     rotation: PropTypes.string,
-    type: PropTypes.string,
   }),
   onChange: PropTypes.func.isRequired,
   fields: PropTypes.shape({
