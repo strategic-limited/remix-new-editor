@@ -4,7 +4,7 @@ import classnames from 'classnames';
 import ContentEditable from 'react-contenteditable';
 
 import PropTypes from '../../lib/PropTypes';
-import {catchCaretCharacterOffsetWithin, wrapTokens} from '../../lib/utils/tokens-helper';
+import { catchCaretCharacterOffsetWithin, wrapTokens } from '../../lib/utils/tokens-helper';
 
 const FormTokensTextArea = (props) => {
   const {
@@ -20,19 +20,16 @@ const FormTokensTextArea = (props) => {
     inputRef,
   } = props;
   const onEdit = (e) => {
-    const a = e;
     let { target: { value: v } } = e;
     v = wrapTokens(v);
-    catchCaretCharacterOffsetWithin(e);
-    onChange(v);
-    e.stopPropagation();
+    const caretOffset = catchCaretCharacterOffsetWithin(e);
+    onChange(v, { caretOffset });
   };
-
 
 
   const onKeyDown = (e) => {
     console.info(e);
-  }
+  };
 
   { /* <TextField */ }
   { /* id={label} */ }
