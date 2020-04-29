@@ -70,7 +70,7 @@ const FormColor = ({ label, onChange, value, className, disabled }) => {
           }}
         >
           <ChromePicker
-            onChange={(r) => { updateColor(colorToRgbaString(r.rgb)); }}
+            onChange={(r) => updateColor(colorToRgbaString(r.rgb))}
             color={color}
           />
         </Popover>
