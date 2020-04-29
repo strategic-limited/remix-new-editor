@@ -1,0 +1,63 @@
+.vrimage-settings__block {
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  margin-bottom: 0.9rem;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.vrimage-settings__time {
+  margin-right: 2.9rem;
+
+  &:last-child {
+    margin-right: 0;
+  }
+
+  label {
+    display: block;
+    width: 100%;
+    text-align: left;
+    line-height: 1;
+    font-size: 0.875rem;
+  }
+
+  input {
+    width: 4.56rem;
+  }
+}
+
+.vrimage-settings__field {
+  label {
+    display: block;
+    width: 100%;
+    text-align: left;
+    line-height: 1;
+    font-size: 0.875rem;
+  }
+}
+
+.image-settings__cell {
+  &--first {
+    width: 60.5%;
+  }
+
+  &--second {
+    width: 35%;
+  }
+}
+
+.image-settings__button {
+  @include reset-button;
+  justify-content: center;
+  width: 100%;
+  height: 2.1875rem;
+  background: $secondary-color;
+  border-radius: 4px;
+  color: $white;
+  font-size: 0.875rem;
+  white-space: nowrap;
+  text-overflow: clip;
+}
