@@ -46,8 +46,8 @@ const ProducePanel = observer(({ items, tabs, setActiveTab }) => {
           className={classnames('produce-panel__button', {
             'produce-panel__button--active':
               (isRetargetModal(alwaysOnDisplay) && retargetOptInEnabled)
-              || (isRetargetModal(alwaysOnDisplay) && modified && !alwaysOnDisplay)
-              || (isRetargetModal(alwaysOnDisplay)
+              || (!isRetargetModal(alwaysOnDisplay) && modified && !alwaysOnDisplay)
+              || (!isRetargetModal(alwaysOnDisplay)
               && allowedSocials && allowedSocials.length === 0 && !alwaysOnDisplay),
           })}
         >
