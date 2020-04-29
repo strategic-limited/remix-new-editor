@@ -51,7 +51,6 @@ div, textarea {
 
   &.text-input {
     @include input-placeholder;
-    @include tiny-scrollbar($thumbColor: $thumbColor, $scrollbarColor: $scrollbarColor);
     min-height: 2.065rem;
     padding: 0 0.546rem;
     background-color: $sidebr-bg;
@@ -68,7 +67,6 @@ div, textarea {
     line-height: 1;
 
     input {
-      @include input-placeholder;
       padding: 0;
       font-size: 0.875rem;
       min-height: 2.065rem;

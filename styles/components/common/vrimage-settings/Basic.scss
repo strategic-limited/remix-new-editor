@@ -2,10 +2,16 @@
   width: 100%;
   display: flex;
   align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
   margin-bottom: 0.9rem;
 
   &:last-child {
     margin-bottom: 0;
+  }
+
+  &--time {
+    justify-content: normal;
   }
 }
 
@@ -39,25 +45,84 @@
   }
 }
 
-.image-settings__cell {
+.vrimage-settings__cell {
   &--first {
     width: 60.5%;
+    margin-right: 4.5%;
   }
 
   &--second {
     width: 35%;
+    display: flex;
+    justify-content: flex-end;
   }
 }
 
-.image-settings__button {
+.vrimage-settings__button {
   @include reset-button;
-  justify-content: center;
+  display: block;
   width: 100%;
-  height: 2.1875rem;
+  height: 2.174rem;
   background: $secondary-color;
   border-radius: 4px;
   color: $white;
   font-size: 0.875rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
   white-space: nowrap;
-  text-overflow: clip;
+  text-align: center;
+  padding: 0 3px;
+
+  &--little {
+    width: 7.75rem;
+  }
+}
+
+.vrimage-settings__rotation {
+  display: flex;
+  align-items: center;
+
+  .form-angle-label {
+    margin-bottom: 0;
+    margin-right: 0.8rem;
+  }
+}
+
+.vrimage-settings__btn--block {
+  display: flex;
+  align-items: center;
+
+  p {
+    margin: 0;
+    margin-right: 0.8rem;
+    line-height: 1;
+    font-size: 0.875rem;
+  }
+}
+.vrimage-settings__checkbox {
+  margin-left: -9px;
+
+  button {
+    order: 1;
+
+    label {
+      font-size: 0.8rem;
+    }
+  }
+}
+
+.vrimage-settings__tags {
+  input {
+    display: none;
+  }
+
+  .react-tagsinput-tag {
+    &:before {
+      content: none;
+    }
+  }
+
+  .react-tagsinput-remove {
+    display: none;
+  }
 }

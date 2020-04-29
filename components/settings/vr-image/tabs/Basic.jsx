@@ -5,10 +5,10 @@ import * as popcornConstants from '../../../../lib/constants/popcorn';
 
 import FieldBuilder from '../../../form/FieldBuilder';
 
-const Basic = ({ values, fields, onChange, handleClose }) => {
+const Basic = ({ values, fields, onChange }) => {
   return (
     <Fragment>
-      <div className="vrimage-settings__block">
+      <div className="vrimage-settings__block vrimage-settings__block--time">
         <FieldBuilder
           label={fields[popcornConstants.START].label}
           type={fields[popcornConstants.START].type}
@@ -28,7 +28,27 @@ const Basic = ({ values, fields, onChange, handleClose }) => {
       </div>
 
       <div className="vrimage-settings__block">
-        <div className="image-settings__cell--first">
+        <div className="vrimage-settings__cell--first">
+          <FieldBuilder
+            label={fields[popcornConstants.SRC].label}
+            type={fields[popcornConstants.SRC].type}
+            value={
+              values[popcornConstants.SRC]
+                ? values[popcornConstants.SRC].split(',')[0]
+                : fields[popcornConstants.SRC].default
+            }
+            name={popcornConstants.SRC}
+            className="vrimage-settings__field vrimage-settings__tags"
+            disabled
+          />
+        </div>
+        <div className="vrimage-settings__cell--second">
+          <button className="vrimage-settings__button">Personalized Image!</button>
+        </div>
+      </div>
+
+      <div className="vrimage-settings__block">
+        <div className="vrimage-settings__cell--first">
           <FieldBuilder
             label={fields[popcornConstants.TITLE].label}
             type={fields[popcornConstants.TITLE].type}
@@ -38,26 +58,68 @@ const Basic = ({ values, fields, onChange, handleClose }) => {
             className="vrimage-settings__field"
           />
         </div>
-        <div className="image-settings__cell--second">
-          <button className="image-settings__button">Personalized Image!</button>
+      </div>
+
+      <div className="vrimage-settings__block">
+        <div className="vrimage-settings__cell--first">
+          <FieldBuilder
+            label={fields[popcornConstants.LINKSRC].label}
+            type={fields[popcornConstants.LINKSRC].type}
+            value={
+              values[popcornConstants.LINKSRC]
+                ? values[popcornConstants.LINKSRC].split(',')[0]
+                : fields[popcornConstants.LINKSRC].default
+            }
+            name={popcornConstants.LINKSRC}
+            className="vrimage-settings__field vrimage-settings__tags"
+            disabled
+          />
         </div>
+        <div className="vrimage-settings__cell--second">
+          <button className="vrimage-settings__button vrimage-settings__button--little">Personalized</button>
+        </div>
+      </div>
+
+      <div className="vrimage-settings__block">
+        <FieldBuilder
+          label={fields[popcornConstants.ROTATION].label}
+          type={fields[popcornConstants.ROTATION].type}
+          value={values[popcornConstants.ROTATION] || fields[popcornConstants.ROTATION].default}
+          name={popcornConstants.ROTATION}
+          onChange={onChange}
+          className="vrimage-settings__rotation"
+        />
+        <div className="vrimage-settings__btn--block">
+          <p>Transition</p>
+          <button className="vrimage-settings__button vrimage-settings__button--little">Open Library</button>
+        </div>
+      </div>
+
+      <div className="vrimage-settings__block">
+        <FieldBuilder
+          label={fields[popcornConstants.SCALE].label}
+          type={fields[popcornConstants.SCALE].type}
+          value={values[popcornConstants.SCALE] || fields[popcornConstants.SCALE].default}
+          name={popcornConstants.SCALE}
+          onChange={onChange}
+          floatClassName="vrimage-settings__checkbox"
+        />
       </div>
     </Fragment>
   );
 };
 
 Basic.propTypes = {
-  // values: PropTypes.shape({
-  //   [popcornConstants.START]: PropTypes.number,
-  //   [popcornConstants.END]: PropTypes.number,
-  //   [popcornConstants.LINKSRC]: PropTypes.string,
-  //   [popcornConstants.TITLE]: PropTypes.string,
-  //   [popcornConstants.CALL_NOTIFY_ADDRESS]: PropTypes.string,
-  //   [popcornConstants.ROTATION]: PropTypes.number,
-  //   [popcornConstants.CORNER_RADIUS]: PropTypes.bool,
-  // }),
-  // onChange: PropTypes.func.isRequired,
-  // handleClose: PropTypes.func.isRequired,
+  values: PropTypes.shape({
+    [popcornConstants.START]: PropTypes.number,
+    [popcornConstants.END]: PropTypes.number,
+    [popcornConstants.LINKSRC]: PropTypes.string,
+    [popcornConstants.TITLE]: PropTypes.string,
+    [popcornConstants.SRC]: PropTypes.string,
+    [popcornConstants.ROTATION]: PropTypes.number,
+    [popcornConstants.SCALE]: PropTypes.bool,
+  }),
+  onChange: PropTypes.func.isRequired,
   fields: PropTypes.shape({
     [popcornConstants.START]: PropTypes.shape({
       type: PropTypes.string.isRequired,
@@ -79,26 +141,20 @@ Basic.propTypes = {
       label: PropTypes.string.isRequired,
       default: PropTypes.string,
     }),
-    // [popcornConstants.LINKSRC]: PropTypes.shape({
-    //   type: PropTypes.string.isRequired,
-    //   label: PropTypes.string.isRequired,
-    //   default: PropTypes.string.isRequired,
-    // }),
-    // [popcornConstants.CALL_NOTIFY_ADDRESS]: PropTypes.shape({
-    //   type: PropTypes.string.isRequired,
-    //   label: PropTypes.string.isRequired,
-    //   default: PropTypes.string.isRequired,
-    // }),
-    // [popcornConstants.ROTATION]: PropTypes.shape({
-    //   type: PropTypes.string.isRequired,
-    //   label: PropTypes.string.isRequired,
-    //   default: PropTypes.number.isRequired,
-    // }),
-    // [popcornConstants.CORNER_RADIUS]: PropTypes.shape({
-    //   type: PropTypes.string.isRequired,
-    //   label: PropTypes.string.isRequired,
-    //   default: PropTypes.bool.isRequired,
-    // }),
+    [popcornConstants.ROTATION]: PropTypes.shape({
+      type: PropTypes.string.isRequired,
+      label: PropTypes.string.isRequired,
+      default: PropTypes.number.isRequired,
+    }),
+    [popcornConstants.SCALE]: PropTypes.shape({
+      type: PropTypes.string.isRequired,
+      label: PropTypes.string.isRequired,
+      default: PropTypes.bool.isRequired,
+    }),
+    [popcornConstants.LINKSRC]: PropTypes.shape({
+      type: PropTypes.string.isRequired,
+      label: PropTypes.string.isRequired,
+    }),
   }),
 };
 
