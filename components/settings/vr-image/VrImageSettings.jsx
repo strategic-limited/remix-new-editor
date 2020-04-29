@@ -31,9 +31,6 @@ VrImageSettings.propTypes = {
     id: PropTypes.string,
     name: PropTypes.string,
     track: PropTypes.string,
-    popcornOptions: PropTypes.shape({
-      url: PropTypes.string.isRequired,
-    }).isRequired,
   }),
   tab: PropTypes.string,
   update: PropTypes.func.isRequired,

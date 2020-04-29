@@ -13,6 +13,10 @@
   &--time {
     justify-content: normal;
   }
+
+  &--rotate {
+    margin: 2rem 0;
+  }
 }
 
 .vrimage-settings__time {
@@ -47,12 +51,12 @@
 
 .vrimage-settings__cell {
   &--first {
-    width: 60.5%;
+    width: 58%;
     margin-right: 4.5%;
   }
 
   &--second {
-    width: 35%;
+    width: 37.5%;
     display: flex;
     justify-content: flex-end;
   }
@@ -124,5 +128,10 @@
 
   .react-tagsinput-remove {
     display: none;
+  }
+
+  .tags-input-title {
+    text-align: left;
+    margin-bottom: 0.5rem;
   }
 }

@@ -80,7 +80,7 @@ const Basic = ({ values, fields, onChange }) => {
         </div>
       </div>
 
-      <div className="vrimage-settings__block">
+      <div className="vrimage-settings__block vrimage-settings__block--rotate">
         <FieldBuilder
           label={fields[popcornConstants.ROTATION].label}
           type={fields[popcornConstants.ROTATION].type}
@@ -124,7 +124,7 @@ Basic.propTypes = {
     [popcornConstants.START]: PropTypes.shape({
       type: PropTypes.string.isRequired,
       label: PropTypes.string.isRequired,
-      default: PropTypes.number.isRequired,
+      default: PropTypes.number,
     }),
     [popcornConstants.END]: PropTypes.shape({
       type: PropTypes.string.isRequired,
@@ -134,7 +134,7 @@ Basic.propTypes = {
     [popcornConstants.SRC]: PropTypes.shape({
       type: PropTypes.string.isRequired,
       label: PropTypes.string.isRequired,
-      default: PropTypes.string,
+      default: PropTypes.arrayOf(PropTypes.string),
     }),
     [popcornConstants.TITLE]: PropTypes.shape({
       type: PropTypes.string.isRequired,

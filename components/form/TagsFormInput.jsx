@@ -4,11 +4,11 @@ import classnames from 'classnames';
 
 import PropTypes from '../../lib/PropTypes';
 
-const TagsFormInput = ({ value = [], onChange, className, placeholder, title, titleClass = '', disabled }) => (
+const TagsFormInput = ({ value = [], onChange, className, placeholder, label, labelClass = '', disabled }) => (
   <div className={classnames('tags-input-block', className)}>
-    {title && (
-    <p className={classnames('tags-input-title', titleClass)}>
-      {title}
+    {label && (
+    <p className={classnames('tags-input-title', labelClass)}>
+      {label}
     </p>
     )}
     <TagsInput
@@ -27,8 +27,8 @@ TagsFormInput.propTypes = {
   onChange: PropTypes.func.isRequired,
   className: PropTypes.string,
   placeholder: PropTypes.string,
-  title: PropTypes.string,
-  titleClass: PropTypes.string,
+  label: PropTypes.string,
+  labelClass: PropTypes.string,
   disabled: PropTypes.bool,
 };
 
