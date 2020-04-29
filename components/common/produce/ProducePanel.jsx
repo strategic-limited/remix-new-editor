@@ -17,11 +17,10 @@ const ProducePanel = observer(({ items, tabs, setActiveTab }) => {
 
   const { optinCodeEnabled } = userStore;
   const retargetOptInEnabled = modified && !allowedSocials.some(s => s === 'facebook') && optinCodeEnabled;
+  const isRetargetModal = modalId => modalId === RETARGET_OPT_IN_MODAL;
 
   const onCLick = (action, alwaysOnDisplay) => {
-    const isRetargetModal = alwaysOnDisplay === RETARGET_OPT_IN_MODAL;
-
-    if (isRetargetModal) {
+    if (isRetargetModal(alwaysOnDisplay)) {
       if (retargetOptInEnabled) {
         action();
       } else {
@@ -46,9 +45,9 @@ const ProducePanel = observer(({ items, tabs, setActiveTab }) => {
           onClick={() => onCLick(action, alwaysOnDisplay)}
           className={classnames('produce-panel__button', {
             'produce-panel__button--active':
-              (alwaysOnDisplay === RETARGET_OPT_IN_MODAL && retargetOptInEnabled)
-              || (alwaysOnDisplay !== RETARGET_OPT_IN_MODAL && modified && !alwaysOnDisplay)
-              || (alwaysOnDisplay !== RETARGET_OPT_IN_MODAL
+              (isRetargetModal(alwaysOnDisplay) && retargetOptInEnabled)
+              || (isRetargetModal(alwaysOnDisplay) && modified && !alwaysOnDisplay)
+              || (isRetargetModal(alwaysOnDisplay)
               && allowedSocials && allowedSocials.length === 0 && !alwaysOnDisplay),
           })}
         >
