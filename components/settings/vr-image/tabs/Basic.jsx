@@ -38,10 +38,10 @@ const Basic = ({ values, fields, onChange }) => {
           <FieldBuilder
             label={fields[popcornConstants.SRC].label}
             type={fields[popcornConstants.SRC].type}
-            value={srcPopcornValue || srcDefaultValue}
+            value={srcPopcornValue.length ? srcPopcornValue : srcDefaultValue}
             name={popcornConstants.SRC}
             className="vrimage-settings__field vrimage-settings__tags"
-            disabled
+            // disabled
           />
         </div>
         <div className="vrimage-settings__cell--second">
@@ -67,7 +67,7 @@ const Basic = ({ values, fields, onChange }) => {
           <FieldBuilder
             label={fields[popcornConstants.LINKSRC].label}
             type={fields[popcornConstants.LINKSRC].type}
-            value={linkSrcPopcornValue || linkSrcDefaultValue}
+            value={linkSrcPopcornValue.length ? linkSrcPopcornValue : linkSrcDefaultValue}
             name={popcornConstants.LINKSRC}
             className="vrimage-settings__field vrimage-settings__tags"
             disabled

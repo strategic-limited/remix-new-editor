@@ -35,14 +35,20 @@
 }
 
 .react-tagsinput-remove {
+  width: 0.62rem;
   cursor: pointer;
   font-weight: bold;
   margin-left: 0.625rem;
-}
+  position: relative;
 
-.react-tagsinput-tag a::before {
-  content: "×";
-  color: $red;
+  &:before {
+    content: "×";
+    color: $secondary-color;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
 }
 
 .react-tagsinput-input {
