@@ -226,18 +226,6 @@ $arrow-position: 0.5rem;
   }
 }
 
-.settings__open-thumbnails {
-  @include reset-button;
-  width: 100%;
-  height: 2.18rem;
-  justify-content: center;
-  align-items: center;
-  background: $secondary-color;
-  color: $white;
-  border-radius: 3px;
-  font-size: $small;
-}
-
 .settings-allow {
   display: flex;
   align-items: center;
