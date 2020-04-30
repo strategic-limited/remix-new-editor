@@ -115,23 +115,23 @@
   }
 }
 
-//.vrimage-settings__tags {
-//  input {
-//    display: none;
-//  }
-//
-//  .react-tagsinput-tag {
-//    &:before {
-//      content: none;
-//    }
-//  }
-//
-//  //.react-tagsinput-remove {
-//  //  display: none;
-//  //}
-//
-//  .tags-input-title {
-//    text-align: left;
-//    margin-bottom: 0.5rem;
-//  }
-//}
+.vrimage-settings__tags {
+  input {
+    display: none;
+  }
+
+  .react-tagsinput-tag {
+    &:before {
+      content: none;
+    }
+  }
+
+  //.react-tagsinput-remove {
+  //  display: none;
+  //}
+
+  .tags-input-title {
+    text-align: left;
+    margin-bottom: 0.5rem;
+  }
+}

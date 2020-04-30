@@ -25,7 +25,6 @@ const PopcornElement = observer(({ item }) => {
   };
 
   useEffect(() => () => removeDeleteListener(gridElementRef.current, item.i), [item.i]);
-
   const getGridItem = (animationType) => {
     switch (item.type) {
       case POPCORN_ELEMENT_TYPES.TEXT: {
@@ -78,7 +77,7 @@ const PopcornElement = observer(({ item }) => {
       tabIndex={-1}
       {...rest}
     >
-      <span className="popcorn-element-name">{item.type}</span>
+      <span className="popcorn-element-name">{item.title && item.type === POPCORN_ELEMENT_TYPES.PERSONALIZED_IMAGE ? item.title : item.type}</span>
       {getGridItem(ANIMATION_TYPES.IN)}
       {getGridItem(ANIMATION_TYPES.IDLE)}
       {getGridItem(ANIMATION_TYPES.OUT)}

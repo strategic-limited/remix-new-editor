@@ -41,7 +41,7 @@ const Basic = ({ values, fields, onChange }) => {
             value={srcPopcornValue.length ? srcPopcornValue : srcDefaultValue}
             name={popcornConstants.SRC}
             className="vrimage-settings__field vrimage-settings__tags"
-            // disabled
+            disabled
           />
         </div>
         <div className="vrimage-settings__cell--second">
@@ -70,7 +70,6 @@ const Basic = ({ values, fields, onChange }) => {
             value={linkSrcPopcornValue.length ? linkSrcPopcornValue : linkSrcDefaultValue}
             name={popcornConstants.LINKSRC}
             className="vrimage-settings__field vrimage-settings__tags"
-            disabled
           />
         </div>
         <div className="vrimage-settings__cell--second">
