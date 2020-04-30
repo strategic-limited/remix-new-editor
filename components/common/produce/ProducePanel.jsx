@@ -16,12 +16,12 @@ const ProducePanel = observer(({ items, tabs, setActiveTab }) => {
   const userStore = useUserStore();
 
   const { optinCodeEnabled } = userStore;
-  const retargetOptInEnabled = modified && !allowedSocials.some(s => s === 'facebook') && optinCodeEnabled;
+  const isFacebookAllowed = (allowedSocials === undefined || (allowedSocials && !allowedSocials.some(s => s === 'facebook')));
   const isRetargetModal = modalId => modalId === RETARGET_OPT_IN_MODAL;
 
   const onCLick = (action, alwaysOnDisplay) => {
     if (isRetargetModal(alwaysOnDisplay)) {
-      if (retargetOptInEnabled) {
+      if (isFacebookAllowed && !modified) {
         action();
       } else {
         showInfo('Please disable Facebook in our project to continue');
@@ -39,25 +39,28 @@ const ProducePanel = observer(({ items, tabs, setActiveTab }) => {
   return (
     <div className="produce-block produce-panel">
       {items.map(({ label, action, icon, alwaysOnDisplay }) => (
-        <button
-          type="button"
-          key={label}
-          onClick={() => onCLick(action, alwaysOnDisplay)}
-          className={classnames('produce-panel__button', {
-            'produce-panel__button--active':
-              (isRetargetModal(alwaysOnDisplay) && retargetOptInEnabled)
+        (((!alwaysOnDisplay || alwaysOnDisplay) && !isRetargetModal(alwaysOnDisplay))
+          || (isRetargetModal(alwaysOnDisplay) && optinCodeEnabled)) && (
+          <button
+            type="button"
+            key={label}
+            onClick={() => onCLick(action, alwaysOnDisplay)}
+            className={classnames('produce-panel__button', {
+              'produce-panel__button--active':
+              (isRetargetModal(alwaysOnDisplay) && isFacebookAllowed && modified)
               || (!isRetargetModal(alwaysOnDisplay) && modified && !alwaysOnDisplay)
               || (!isRetargetModal(alwaysOnDisplay)
-              && allowedSocials && allowedSocials.length === 0 && !alwaysOnDisplay),
-          })}
-        >
-          <SVGInline
-            className="produce-panel__icon"
-            svg={icon}
-            cleanup={['title']}
-          />
-          {label}
-        </button>
+                && allowedSocials && allowedSocials.length === 0 && !alwaysOnDisplay),
+            })}
+          >
+            <SVGInline
+              className="produce-panel__icon"
+              svg={icon}
+              cleanup={['title']}
+            />
+            {label}
+          </button>
+        )
       ))}
     </div>
   );
