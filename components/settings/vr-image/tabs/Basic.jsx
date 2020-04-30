@@ -6,11 +6,11 @@ import * as popcornConstants from '../../../../lib/constants/popcorn';
 import FieldBuilder from '../../../form/FieldBuilder';
 
 const Basic = ({ values, fields, onChange }) => {
-  const srcDefaultValue = fields[popcornConstants.SRC].default.replace(/[{}]/g, '');
-  const srcPopcornValue = values[popcornConstants.SRC] ? values[popcornConstants.SRC].replace(/[{}]/g, '') : null;
+  const srcDefaultValue = fields[popcornConstants.SRC].default.replace(/[{}]/g, '').split(',');
+  const srcPopcornValue = values[popcornConstants.SRC] ? values[popcornConstants.SRC].replace(/[{}]/g, '').split(',') : [];
 
-  const linkSrcDefaultValue = fields[popcornConstants.LINKSRC].default.replace(/[{}]/g, '');
-  const linkSrcPopcornValue = values[popcornConstants.LINKSRC] ? values[popcornConstants.LINKSRC].replace(/[{}]/g, '') : null;
+  const linkSrcDefaultValue = fields[popcornConstants.LINKSRC].default ? fields[popcornConstants.LINKSRC].default.replace(/[{}]/g, '').split(',') : [];
+  const linkSrcPopcornValue = values[popcornConstants.LINKSRC] ? values[popcornConstants.LINKSRC].replace(/[{}]/g, '').split(',') : [];
 
   return (
     <Fragment>
@@ -38,11 +38,7 @@ const Basic = ({ values, fields, onChange }) => {
           <FieldBuilder
             label={fields[popcornConstants.SRC].label}
             type={fields[popcornConstants.SRC].type}
-            value={
-              srcPopcornValue
-                ? srcPopcornValue.split(',')
-                : srcDefaultValue.split(',')
-            }
+            value={srcPopcornValue || srcDefaultValue}
             name={popcornConstants.SRC}
             className="vrimage-settings__field vrimage-settings__tags"
             disabled
@@ -71,11 +67,7 @@ const Basic = ({ values, fields, onChange }) => {
           <FieldBuilder
             label={fields[popcornConstants.LINKSRC].label}
             type={fields[popcornConstants.LINKSRC].type}
-            value={
-              values[popcornConstants.LINKSRC]
-                ? linkSrcDefaultValue.split(',')
-                : linkSrcPopcornValue.default(',')
-            }
+            value={linkSrcPopcornValue || linkSrcDefaultValue}
             name={popcornConstants.LINKSRC}
             className="vrimage-settings__field vrimage-settings__tags"
             disabled
