@@ -5,110 +5,118 @@ import * as popcornConstants from '../../../../lib/constants/popcorn';
 
 import FieldBuilder from '../../../form/FieldBuilder';
 
-const Basic = ({ values, fields, onChange }) => (
-  <Fragment>
-    <div className="vrimage-settings__block vrimage-settings__block--time">
-      <FieldBuilder
-        label={fields[popcornConstants.START].label}
-        type={fields[popcornConstants.START].type}
-        value={values[popcornConstants.START] || fields[popcornConstants.START].default}
-        name={popcornConstants.START}
-        onChange={onChange}
-        className="vrimage-settings__time"
-      />
-      <FieldBuilder
-        label={fields[popcornConstants.END].label}
-        type={fields[popcornConstants.END].type}
-        value={values[popcornConstants.END] || fields[popcornConstants.END].default}
-        name={popcornConstants.END}
-        onChange={onChange}
-        className="vrimage-settings__time"
-      />
-    </div>
+const Basic = ({ values, fields, onChange }) => {
+  const srcDefaultValue = fields[popcornConstants.SRC].default.replace(/[{}]/g, '');
+  const srcPopcornValue = values[popcornConstants.SRC] ? values[popcornConstants.SRC].replace(/[{}]/g, '') : null;
 
-    <div className="vrimage-settings__block">
-      <div className="vrimage-settings__cell--first">
-        <FieldBuilder
-          label={fields[popcornConstants.SRC].label}
-          type={fields[popcornConstants.SRC].type}
-          value={
-              values[popcornConstants.SRC]
-                ? values[popcornConstants.SRC].split(',')[0]
-                : fields[popcornConstants.SRC].default
-            }
-          name={popcornConstants.SRC}
-          className="vrimage-settings__field vrimage-settings__tags"
-          disabled
-        />
-      </div>
-      <div className="vrimage-settings__cell--second">
-        <button className="vrimage-settings__button">Personalized Image!</button>
-      </div>
-    </div>
+  const linkSrcDefaultValue = fields[popcornConstants.LINKSRC].default.replace(/[{}]/g, '');
+  const linkSrcPopcornValue = values[popcornConstants.LINKSRC] ? values[popcornConstants.LINKSRC].replace(/[{}]/g, '') : null;
 
-    <div className="vrimage-settings__block">
-      <div className="vrimage-settings__cell--first">
+  return (
+    <Fragment>
+      <div className="vrimage-settings__block vrimage-settings__block--time">
         <FieldBuilder
-          label={fields[popcornConstants.TITLE].label}
-          type={fields[popcornConstants.TITLE].type}
-          value={values[popcornConstants.TITLE] || fields[popcornConstants.TITLE].default}
-          name={popcornConstants.TITLE}
+          label={fields[popcornConstants.START].label}
+          type={fields[popcornConstants.START].type}
+          value={values[popcornConstants.START] || fields[popcornConstants.START].default}
+          name={popcornConstants.START}
           onChange={onChange}
-          className="vrimage-settings__field"
+          className="vrimage-settings__time"
         />
-      </div>
-    </div>
-
-    <div className="vrimage-settings__block">
-      <div className="vrimage-settings__cell--first">
         <FieldBuilder
-          label={fields[popcornConstants.LINKSRC].label}
-          type={fields[popcornConstants.LINKSRC].type}
-          value={
-              values[popcornConstants.LINKSRC]
-                ? values[popcornConstants.LINKSRC].split(',')[0]
-                : fields[popcornConstants.LINKSRC].default
-            }
-          name={popcornConstants.LINKSRC}
-          className="vrimage-settings__field vrimage-settings__tags"
-          disabled
+          label={fields[popcornConstants.END].label}
+          type={fields[popcornConstants.END].type}
+          value={values[popcornConstants.END] || fields[popcornConstants.END].default}
+          name={popcornConstants.END}
+          onChange={onChange}
+          className="vrimage-settings__time"
         />
       </div>
-      <div className="vrimage-settings__cell--second">
-        <button className="vrimage-settings__button">Personalized</button>
+
+      <div className="vrimage-settings__block">
+        <div className="vrimage-settings__cell--first">
+          <FieldBuilder
+            label={fields[popcornConstants.SRC].label}
+            type={fields[popcornConstants.SRC].type}
+            value={
+              srcPopcornValue
+                ? srcPopcornValue.split(',')
+                : srcDefaultValue.split(',')
+            }
+            name={popcornConstants.SRC}
+            className="vrimage-settings__field vrimage-settings__tags"
+            disabled
+          />
+        </div>
+        <div className="vrimage-settings__cell--second">
+          <button className="vrimage-settings__button">Personalized Image!</button>
+        </div>
       </div>
-    </div>
 
-    <div className="vrimage-settings__block">
-      <div className="vrimage-settings__btn--block">
-        <p>Transition</p>
-        <button className="vrimage-settings__button vrimage-settings__button--little">Open Library</button>
+      <div className="vrimage-settings__block">
+        <div className="vrimage-settings__cell--first">
+          <FieldBuilder
+            label={fields[popcornConstants.TITLE].label}
+            type={fields[popcornConstants.TITLE].type}
+            value={values[popcornConstants.TITLE] || fields[popcornConstants.TITLE].default}
+            name={popcornConstants.TITLE}
+            onChange={onChange}
+            className="vrimage-settings__field"
+          />
+        </div>
       </div>
-    </div>
 
-    <div className="vrimage-settings__block vrimage-settings__block--rotate">
-      <FieldBuilder
-        label={fields[popcornConstants.ROTATION].label}
-        type={fields[popcornConstants.ROTATION].type}
-        value={values[popcornConstants.ROTATION] || fields[popcornConstants.ROTATION].default}
-        name={popcornConstants.ROTATION}
-        onChange={onChange}
-        className="vrimage-settings__rotation"
-      />
-    </div>
+      <div className="vrimage-settings__block">
+        <div className="vrimage-settings__cell--first">
+          <FieldBuilder
+            label={fields[popcornConstants.LINKSRC].label}
+            type={fields[popcornConstants.LINKSRC].type}
+            value={
+              values[popcornConstants.LINKSRC]
+                ? linkSrcDefaultValue.split(',')
+                : linkSrcPopcornValue.default(',')
+            }
+            name={popcornConstants.LINKSRC}
+            className="vrimage-settings__field vrimage-settings__tags"
+            disabled
+          />
+        </div>
+        <div className="vrimage-settings__cell--second">
+          <button className="vrimage-settings__button">Personalized</button>
+        </div>
+      </div>
 
-    <div className="vrimage-settings__block">
-      <FieldBuilder
-        label={fields[popcornConstants.SCALE].label}
-        type={fields[popcornConstants.SCALE].type}
-        value={values[popcornConstants.SCALE] || fields[popcornConstants.SCALE].default}
-        name={popcornConstants.SCALE}
-        onChange={onChange}
-        floatClassName="vrimage-settings__checkbox"
-      />
-    </div>
-  </Fragment>
-);
+      <div className="vrimage-settings__block">
+        <div className="vrimage-settings__btn--block">
+          <p>Transition</p>
+          <button className="vrimage-settings__button vrimage-settings__button--little">Open Library</button>
+        </div>
+      </div>
+
+      <div className="vrimage-settings__block vrimage-settings__block--rotate">
+        <FieldBuilder
+          label={fields[popcornConstants.ROTATION].label}
+          type={fields[popcornConstants.ROTATION].type}
+          value={values[popcornConstants.ROTATION] || fields[popcornConstants.ROTATION].default}
+          name={popcornConstants.ROTATION}
+          onChange={onChange}
+          className="vrimage-settings__rotation"
+        />
+      </div>
+
+      <div className="vrimage-settings__block">
+        <FieldBuilder
+          label={fields[popcornConstants.SCALE].label}
+          type={fields[popcornConstants.SCALE].type}
+          value={values[popcornConstants.SCALE] || fields[popcornConstants.SCALE].default}
+          name={popcornConstants.SCALE}
+          onChange={onChange}
+          floatClassName="vrimage-settings__checkbox"
+        />
+      </div>
+    </Fragment>
+  );
+};
 
 Basic.propTypes = {
   values: PropTypes.shape({
@@ -135,7 +143,7 @@ Basic.propTypes = {
     [popcornConstants.SRC]: PropTypes.shape({
       type: PropTypes.string.isRequired,
       label: PropTypes.string.isRequired,
-      default: PropTypes.arrayOf(PropTypes.string),
+      default: PropTypes.string.isRequired,
     }),
     [popcornConstants.TITLE]: PropTypes.shape({
       type: PropTypes.string.isRequired,
