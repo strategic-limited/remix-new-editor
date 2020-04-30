@@ -35,7 +35,9 @@
 }
 
 .react-tagsinput-remove {
+  display: inline-block;
   width: 0.62rem;
+  height: 0.6875rem;
   cursor: pointer;
   font-weight: bold;
   margin-left: 0.625rem;
