@@ -35,6 +35,13 @@ export default class UIStore {
     this.hasGuidLines = value;
   };
 
+  @observable hasGuidLines = false;
+
+  @action
+  setGuideLines = (value = false) => {
+    this.hasGuidLines = value;
+  };
+
   @action
   setUpdateElementInLibrary = (value = null) => {
     this.updateElementInLibrary = value;
