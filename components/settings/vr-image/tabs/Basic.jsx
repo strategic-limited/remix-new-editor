@@ -75,7 +75,14 @@ const Basic = ({ values, fields, onChange }) => (
         />
       </div>
       <div className="vrimage-settings__cell--second">
-        <button className="vrimage-settings__button vrimage-settings__button--little">Personalized</button>
+        <button className="vrimage-settings__button">Personalized</button>
+      </div>
+    </div>
+
+    <div className="vrimage-settings__block">
+      <div className="vrimage-settings__btn--block">
+        <p>Transition</p>
+        <button className="vrimage-settings__button vrimage-settings__button--little">Open Library</button>
       </div>
     </div>
 
@@ -88,10 +95,6 @@ const Basic = ({ values, fields, onChange }) => (
         onChange={onChange}
         className="vrimage-settings__rotation"
       />
-      <div className="vrimage-settings__btn--block">
-        <p>Transition</p>
-        <button className="vrimage-settings__button vrimage-settings__button--little">Open Library</button>
-      </div>
     </div>
 
     <div className="vrimage-settings__block">
