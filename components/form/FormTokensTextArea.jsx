@@ -1,29 +1,31 @@
 import React from 'react';
-import { observer } from 'mobx-react';
 import classnames from 'classnames';
+import { observer } from 'mobx-react';
 import ContentEditable from 'react-contenteditable';
 
 import PropTypes from '../../lib/PropTypes';
+
 import {
-  catchCaretCharacterOffsetWithin,
-  unwrapTokens,
   wrapTokens,
+  unwrapTokens,
+  catchCaretCharacterOffsetWithin,
 } from '../../lib/utils/tokens-helper';
 import { ENTER_KEY } from '../../lib/constants/keyCodes';
 import { MULTILINE } from '../../lib/constants/forms';
 
+
 const FormTokensTextArea = observer((props) => {
   const {
-    additionalFieldName,
     label,
-    onChange,
-    inputClassName,
-    className,
-    textClassName,
     value,
     variant,
+    onChange,
+    className,
     caretName,
     updateCaret,
+    textClassName,
+    inputClassName,
+    additionalFieldName,
   } = props;
 
   const onEdit = (e) => {

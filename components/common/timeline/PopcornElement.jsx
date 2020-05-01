@@ -11,7 +11,6 @@ import { addDeleteListener, removeDeleteListener } from '../../../lib/mitt/emitt
 
 import { POPCORN_ELEMENT_TYPES } from '../../../lib/constants/popcorn';
 import { NONE_CLASS, ANIMATION_TYPES } from '../../../lib/constants/animations';
-import { WINDOW_TYPES } from '../../../lib/constants/ui';
 
 
 const PopcornElement = observer(({ item }) => {
