@@ -4,6 +4,7 @@ import PropTypes from '../../../../lib/PropTypes';
 import * as popcornConstants from '../../../../lib/constants/popcorn';
 
 import FieldBuilder from '../../../form/FieldBuilder';
+import PersonalizeButton from '../../../common/personalization/PersonalizeButton';
 
 const Basic = ({ values, fields, onChange }) => {
   const srcDefaultValue = fields[popcornConstants.SRC].default.replace(/[{}]/g, '').split(',');
@@ -45,7 +46,12 @@ const Basic = ({ values, fields, onChange }) => {
           />
         </div>
         <div className="vrimage-settings__cell--second">
-          <button className="vrimage-settings__button">Personalized Image!</button>
+          <PersonalizeButton
+            elementType={popcornConstants.POPCORN_ELEMENT_TYPES.IMAGE}
+            text="Personalized Image"
+            classNames="vrimage-settings__button"
+          />
+          {/*<button className="vrimage-settings__button">Personalized Image!</button>*/}
         </div>
       </div>
 
@@ -73,7 +79,10 @@ const Basic = ({ values, fields, onChange }) => {
           />
         </div>
         <div className="vrimage-settings__cell--second">
-          <button className="vrimage-settings__button">Personalized</button>
+          <PersonalizeButton
+            classNames="vrimage-settings__button"
+          />
+          {/*<button className="vrimage-settings__button">Personalize!</button>*/}
         </div>
       </div>
 

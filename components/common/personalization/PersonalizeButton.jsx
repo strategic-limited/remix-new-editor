@@ -1,4 +1,5 @@
 import React from 'react';
+import classnames from 'classnames';
 
 import useModalStore from '../../hooks/useModalStore';
 
@@ -6,7 +7,7 @@ import PropTypes from '../../../lib/PropTypes';
 
 import { PERSONALIZATION_MODAL } from '../../../lib/constants/modals';
 
-const PersonalizeButton = ({ elementType }) => {
+const PersonalizeButton = ({ elementType, text, classNames }) => {
   const { openModal } = useModalStore();
 
   const openPersonalize = () => {
@@ -14,12 +15,12 @@ const PersonalizeButton = ({ elementType }) => {
   };
 
   return (
-    <div className="personalize-container">
+    <div className={classnames('personalize-container', classNames)}>
       <button
         className="btn-personalize"
         onClick={() => openPersonalize()}
       >
-        Personalize
+        {text}
       </button>
     </div>
   );
@@ -27,6 +28,12 @@ const PersonalizeButton = ({ elementType }) => {
 
 PersonalizeButton.propTypes = {
   elementType: PropTypes.string,
+  text: PropTypes.string,
+  classNames: PropTypes.string,
+};
+
+PersonalizeButton.defaultProps = {
+  text: 'Personalize',
 };
 
 export default PersonalizeButton;
