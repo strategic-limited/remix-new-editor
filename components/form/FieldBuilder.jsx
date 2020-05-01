@@ -1,13 +1,14 @@
 import React from 'react';
+import { observer } from 'mobx-react';
 
 import PropTypes from '../../lib/PropTypes';
 import { INPUT, INPUT_ELEMENTS } from '../../lib/constants/forms';
 
-const FieldBuilder = ({ onChange, value, ...props }) => {
+const FieldBuilder = observer(({ onChange, value, ...props }) => {
   const { name, type } = props;
 
-  const handleChangeField = val => {
-    onChange({ [name]: val });
+  const handleChangeField = (val, options) => {
+    onChange({ [name]: val }, options);
   };
 
   const InputComponent = React.useMemo(() => {
@@ -15,12 +16,12 @@ const FieldBuilder = ({ onChange, value, ...props }) => {
       return INPUT_ELEMENTS[type];
     }
     return INPUT_ELEMENTS[INPUT];
-  }, []);
+  }, [type]);
 
   return (
     <InputComponent {...props} value={value} onChange={handleChangeField} />
   );
-};
+});
 
 FieldBuilder.propTypes = {
   type: PropTypes.string,
