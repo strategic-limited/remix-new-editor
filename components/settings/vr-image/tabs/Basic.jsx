@@ -51,7 +51,6 @@ const Basic = ({ values, fields, onChange }) => {
             text="Personalized Image"
             classNames="vrimage-settings__button"
           />
-          {/*<button className="vrimage-settings__button">Personalized Image!</button>*/}
         </div>
       </div>
 
@@ -82,7 +81,6 @@ const Basic = ({ values, fields, onChange }) => {
           <PersonalizeButton
             classNames="vrimage-settings__button"
           />
-          {/*<button className="vrimage-settings__button">Personalize!</button>*/}
         </div>
       </div>
 
