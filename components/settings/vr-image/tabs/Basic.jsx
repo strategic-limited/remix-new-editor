@@ -79,9 +79,7 @@ const Basic = ({ values, fields, onChange }) => {
           />
         </div>
         <div className="vrimage-settings__cell--second">
-          <PersonalizeButton
-            classNames="vrimage-settings__button"
-          />
+          <PersonalizeButton classNames="vrimage-settings__button" />
         </div>
       </div>
 
