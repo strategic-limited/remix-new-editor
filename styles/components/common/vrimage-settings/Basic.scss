@@ -40,12 +40,13 @@
 }
 
 .vrimage-settings__field {
-  label {
+  label, p {
     display: block;
     width: 100%;
     text-align: left;
     line-height: 1;
     font-size: 0.875rem;
+    margin-bottom: 0.5rem;
   }
 }
 

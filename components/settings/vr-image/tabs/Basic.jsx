@@ -13,9 +13,6 @@ const Basic = ({ values, fields, onChange }) => {
   const srcDefaultValue = fields[popcornConstants.SRC].default.replace(/[{}]/g, '').split(',');
   const srcPopcornValue = values[popcornConstants.SRC] ? values[popcornConstants.SRC].replace(/[{}]/g, '').split(',') : [];
 
-  const linkSrcDefaultValue = fields[popcornConstants.LINKSRC].default ? fields[popcornConstants.LINKSRC].default.replace(/[{}]/g, '').split(',') : [];
-  const linkSrcPopcornValue = values[popcornConstants.LINKSRC] ? values[popcornConstants.LINKSRC].replace(/[{}]/g, '').split(',') : [];
-
   const onAddUrlToken = useCallback((token) => {
     const result = addToken(linkSrc, token, urlCaretOffset);
     onChange({ linkSrc: result, htmlUrl: wrapTokens(result) });
@@ -89,14 +86,21 @@ const Basic = ({ values, fields, onChange }) => {
         {/*<div className="vrimage-settings__cell--second">*/}
         {/*  <PersonalizeButton classNames="vrimage-settings__button" />*/}
         {/*</div>*/}
-        <FieldBuilder
-          value={htmlUrl || ''}
-          {...fields.htmlUrl}
-          className="input-url-position"
-          onChange={onChange}
-          updateCaret={(value) => onChange({ urlCaretOffset: value })}
-        />
-        <PersonalizeButton onAdd={onAddUrlToken} />
+        <div className="vrimage-settings__cell--first">
+          <FieldBuilder
+            value={htmlUrl || ''}
+            {...fields[popcornConstants.HTML_LINK_URL]}
+            onChange={onChange}
+            updateCaret={(value) => onChange({ urlCaretOffset: value })}
+            className="vrimage-settings__field vrimage-settings__tags"
+          />
+        </div>
+        <div className="vrimage-settings__cell--second">
+          <PersonalizeButton
+            onAdd={onAddUrlToken}
+            classNames="vrimage-settings__button"
+          />
+        </div>
       </div>
 
       <div className="vrimage-settings__block">
@@ -116,17 +120,6 @@ const Basic = ({ values, fields, onChange }) => {
           className="vrimage-settings__rotation"
         />
       </div>
-
-      <div className="vrimage-settings__block">
-        <FieldBuilder
-          label={fields[popcornConstants.SCALE].label}
-          type={fields[popcornConstants.SCALE].type}
-          value={values[popcornConstants.SCALE] || fields[popcornConstants.SCALE].default}
-          name={popcornConstants.SCALE}
-          onChange={onChange}
-          floatClassName="vrimage-settings__checkbox"
-        />
-      </div>
     </Fragment>
   );
 };
@@ -139,7 +132,6 @@ Basic.propTypes = {
     [popcornConstants.TITLE]: PropTypes.string,
     [popcornConstants.SRC]: PropTypes.string,
     [popcornConstants.ROTATION]: PropTypes.number,
-    [popcornConstants.SCALE]: PropTypes.bool,
   }),
   onChange: PropTypes.func.isRequired,
   fields: PropTypes.shape({
@@ -168,15 +160,11 @@ Basic.propTypes = {
       label: PropTypes.string.isRequired,
       default: PropTypes.number.isRequired,
     }),
-    [popcornConstants.SCALE]: PropTypes.shape({
-      type: PropTypes.string.isRequired,
-      label: PropTypes.string.isRequired,
-      default: PropTypes.bool.isRequired,
-    }),
     [popcornConstants.LINKSRC]: PropTypes.shape({
       type: PropTypes.string.isRequired,
       label: PropTypes.string.isRequired,
     }),
+    [popcornConstants.HTML_LINK_URL]: PropTypes.shape(),
   }),
 };
 
