@@ -13,7 +13,6 @@ const SettingsContainer = observer(({ tab, handleClose }) => {
   );
 
   const updateElement = useCallback((newOptions) => {
-    debugger
     findAndUpdate(activeElementId, newOptions);
   }, [activeElementId, findAndUpdate]);
 

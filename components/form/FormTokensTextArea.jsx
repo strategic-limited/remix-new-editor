@@ -1,77 +1,75 @@
 import React from 'react';
-import TextField from '@material-ui/core/TextField';
+import { observer } from 'mobx-react';
 import classnames from 'classnames';
 import ContentEditable from 'react-contenteditable';
 
 import PropTypes from '../../lib/PropTypes';
-import { catchCaretCharacterOffsetWithin, wrapTokens } from '../../lib/utils/tokens-helper';
+import {
+  catchCaretCharacterOffsetWithin,
+  unwrapTokens,
+  wrapTokens,
+} from '../../lib/utils/tokens-helper';
+import { ENTER_KEY } from '../../lib/constants/keyCodes';
+import { MULTILINE } from '../../lib/constants/forms';
 
-const FormTokensTextArea = (props) => {
+const FormTokensTextArea = observer((props) => {
   const {
+    additionalFieldName,
     label,
-    text,
     onChange,
     inputClassName,
     className,
     textClassName,
     value,
-    rows,
     variant,
-    inputRef,
+    caretName,
+    updateCaret,
   } = props;
+
   const onEdit = (e) => {
     let { target: { value: v } } = e;
+    const text = unwrapTokens(v);
     v = wrapTokens(v);
     const caretOffset = catchCaretCharacterOffsetWithin(e);
-    onChange(v, { caretOffset });
+    onChange(v, { [caretName]: caretOffset, [additionalFieldName]: text });
   };
 
-
-  const onKeyDown = (e) => {
-    console.info(e);
+  const onClick = (e) => {
+    const caretOffset = catchCaretCharacterOffsetWithin(e);
+    updateCaret({ [caretName]: caretOffset });
   };
 
-  { /* <TextField */ }
-  { /* id={label} */ }
-  { /* className={classnames(inputClassName, 'text-area')} */ }
-  { /* value={value || ''} */ }
-  { /* placeholder={placeholder} */ }
-  { /* onChange={onEdit} */ }
-  { /* label={!text && label} */ }
-  { /* multiline */ }
-  { /* rows={rows} */ }
-  { /* variant={variant} */ }
-  { /* inputRef={inputRef} */ }
-  { /* /> */ }
+  const onKeyPress = (e) => {
+    if (variant !== MULTILINE && e.which === ENTER_KEY) {
+      e.preventDefault();
+    }
+  };
+
   return (
-    <div className={classnames('container-textarea', className)}>
+    <div className={classnames('container-tokens-textarea', className)}>
       {label && <p className={classnames('text-area-label', textClassName)}>{label}</p>}
       <ContentEditable
         className={classnames(inputClassName, 'text-area', variant)}
         tagName="pre"
-        html={wrapTokens(value) || ''} // innerHTML of the editable div
-        onChange={onEdit} // handle innerHTML change
-        onKeyDown={onKeyDown}
+        html={wrapTokens(value) || ''}
+        onChange={onEdit}
+        onClick={onClick}
+        onKeyPress={onKeyPress}
       />
     </div>
   );
-};
+});
 FormTokensTextArea.propTypes = {
-  onChange: PropTypes.func,
   label: PropTypes.string,
-  text: PropTypes.bool,
-  className: PropTypes.string,
-  inputClassName: PropTypes.string,
-  textClassName: PropTypes.string,
-  placeholder: PropTypes.string,
-  rows: PropTypes.string,
+  value: PropTypes.string,
   variant: PropTypes.string,
-  value: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
-  inputRef: PropTypes.shape({}),
+  className: PropTypes.string,
+  textClassName: PropTypes.string,
+  inputClassName: PropTypes.string,
+  onChange: PropTypes.func.isRequired,
+  additionalFieldName: PropTypes.string,
+  updateCaret: PropTypes.func.isRequired,
+  caretName: PropTypes.string.isRequired,
 };
-FormTokensTextArea.defaultProps = {
-  label: '',
-  rows: 3,
-  variant: 'outlined',
-};
+
 export default FormTokensTextArea;
