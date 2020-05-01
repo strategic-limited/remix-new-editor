@@ -8,10 +8,16 @@ import FieldBuilder from '../../../form/FieldBuilder';
 import PersonalizeButton from '../../../common/personalization/PersonalizeButton';
 
 const Basic = ({ values, fields, onChange }) => {
-  const { linkSrc, htmlUrl, urlCaretOffset } = values;
+  const { linkSrc, htmlUrl, htmlSrc, urlCaretOffset, src, paramCaretOffset } = values;
+  console.log("src", src);
 
   const srcDefaultValue = fields[popcornConstants.SRC].default.replace(/[{}]/g, '').split(',');
   const srcPopcornValue = values[popcornConstants.SRC] ? values[popcornConstants.SRC].replace(/[{}]/g, '').split(',') : [];
+
+  const onAddParam = useCallback((token) => {
+    const result = addToken(src, token, paramCaretOffset);
+    onChange({ src: result, htmlSrc: wrapTokens(result) });
+  }, [src, paramCaretOffset, onChange]);
 
   const onAddUrlToken = useCallback((token) => {
     const result = addToken(linkSrc, token, urlCaretOffset);
@@ -21,93 +27,94 @@ const Basic = ({ values, fields, onChange }) => {
   // ToDo Add logic for transition button
   return (
     <Fragment>
-      <div className="vrimage-settings__block vrimage-settings__block--time">
-        <FieldBuilder
-          label={fields[popcornConstants.START].label}
-          type={fields[popcornConstants.START].type}
-          value={values[popcornConstants.START] || fields[popcornConstants.START].default}
-          name={popcornConstants.START}
-          onChange={onChange}
-          className="vrimage-settings__time"
-        />
-        <FieldBuilder
-          label={fields[popcornConstants.END].label}
-          type={fields[popcornConstants.END].type}
-          value={values[popcornConstants.END] || fields[popcornConstants.END].default}
-          name={popcornConstants.END}
-          onChange={onChange}
-          className="vrimage-settings__time"
-        />
-      </div>
+      {/*<div className="vrimage-settings__block vrimage-settings__block--time">*/}
+      {/*  <FieldBuilder*/}
+      {/*    label={fields[popcornConstants.START].label}*/}
+      {/*    type={fields[popcornConstants.START].type}*/}
+      {/*    value={values[popcornConstants.START] || fields[popcornConstants.START].default}*/}
+      {/*    name={popcornConstants.START}*/}
+      {/*    onChange={onChange}*/}
+      {/*    className="vrimage-settings__time"*/}
+      {/*  />*/}
+      {/*  <FieldBuilder*/}
+      {/*    label={fields[popcornConstants.END].label}*/}
+      {/*    type={fields[popcornConstants.END].type}*/}
+      {/*    value={values[popcornConstants.END] || fields[popcornConstants.END].default}*/}
+      {/*    name={popcornConstants.END}*/}
+      {/*    onChange={onChange}*/}
+      {/*    className="vrimage-settings__time"*/}
+      {/*  />*/}
+      {/*</div>*/}
 
-      <div className="vrimage-settings__block">
-        <div className="vrimage-settings__cell--first">
-          <FieldBuilder
-            label={fields[popcornConstants.SRC].label}
-            type={fields[popcornConstants.SRC].type}
-            value={srcPopcornValue.length ? srcPopcornValue : srcDefaultValue}
-            name={popcornConstants.SRC}
-            className="vrimage-settings__field vrimage-settings__tags"
-            disabled
-          />
-        </div>
-        <div className="vrimage-settings__cell--second">
-          <PersonalizeButton
-            elementType={popcornConstants.POPCORN_ELEMENT_TYPES.IMAGE}
-            text="Personalized Image"
-            classNames="vrimage-settings__button"
-          />
-        </div>
-      </div>
+      {/*<div className="vrimage-settings__block">*/}
+      {/*  <div className="vrimage-settings__cell--first">*/}
+      {/*    <FieldBuilder*/}
+      {/*      inputClassName="input-text-area"*/}
+      {/*      value={typeof (htmlSrc) !== 'undefined' ? htmlSrc : fields[popcornConstants.HTML_PARAM_NAME].default}*/}
+      {/*      {...fields.htmlSrc}*/}
+      {/*      onChange={onChange}*/}
+      {/*      updateCaret={(value) => onChange({ paramCaretOffset: value })}*/}
+      {/*      className="vrimage-settings__field"*/}
+      {/*    />*/}
+      {/*  </div>*/}
+      {/*  <div className="vrimage-settings__cell--second">*/}
+      {/*    <PersonalizeButton*/}
+      {/*      elementType={popcornConstants.POPCORN_ELEMENT_TYPES.IMAGE}*/}
+      {/*      text="Personalized Image"*/}
+      {/*      classNames="vrimage-settings__button"*/}
+      {/*      onAdd={onAddParam}*/}
+      {/*    />*/}
+      {/*  </div>*/}
+      {/*</div>*/}
 
-      <div className="vrimage-settings__block">
-        <div className="vrimage-settings__cell--first">
-          <FieldBuilder
-            label={fields[popcornConstants.TITLE].label}
-            type={fields[popcornConstants.TITLE].type}
-            value={values[popcornConstants.TITLE] || fields[popcornConstants.TITLE].default}
-            name={popcornConstants.TITLE}
-            onChange={onChange}
-            className="vrimage-settings__field"
-          />
-        </div>
-      </div>
+      {/*<div className="vrimage-settings__block">*/}
+      {/*  <div className="vrimage-settings__cell--first">*/}
+      {/*    <FieldBuilder*/}
+      {/*      label={fields[popcornConstants.TITLE].label}*/}
+      {/*      type={fields[popcornConstants.TITLE].type}*/}
+      {/*      value={values[popcornConstants.TITLE] || fields[popcornConstants.TITLE].default}*/}
+      {/*      name={popcornConstants.TITLE}*/}
+      {/*      onChange={onChange}*/}
+      {/*      className="vrimage-settings__field"*/}
+      {/*    />*/}
+      {/*  </div>*/}
+      {/*</div>*/}
 
-      <div className="vrimage-settings__block">
-        <div className="vrimage-settings__cell--first">
-          <FieldBuilder
-            value={htmlUrl || ''}
-            {...fields[popcornConstants.HTML_LINK_URL]}
-            onChange={onChange}
-            updateCaret={(value) => onChange({ urlCaretOffset: value })}
-            className="vrimage-settings__field"
-          />
-        </div>
-        <div className="vrimage-settings__cell--second">
-          <PersonalizeButton
-            onAdd={onAddUrlToken}
-            classNames="vrimage-settings__button"
-          />
-        </div>
-      </div>
+      {/*<div className="vrimage-settings__block">*/}
+      {/*  <div className="vrimage-settings__cell--first">*/}
+      {/*    <FieldBuilder*/}
+      {/*      value={htmlUrl || ''}*/}
+      {/*      {...fields[popcornConstants.HTML_LINK_URL]}*/}
+      {/*      onChange={onChange}*/}
+      {/*      updateCaret={(value) => onChange({ urlCaretOffset: value })}*/}
+      {/*      className="vrimage-settings__field"*/}
+      {/*    />*/}
+      {/*  </div>*/}
+      {/*  <div className="vrimage-settings__cell--second">*/}
+      {/*    <PersonalizeButton*/}
+      {/*      onAdd={onAddUrlToken}*/}
+      {/*      classNames="vrimage-settings__button"*/}
+      {/*    />*/}
+      {/*  </div>*/}
+      {/*</div>*/}
 
-      <div className="vrimage-settings__block">
-        <div className="vrimage-settings__btn--block">
-          <p>Transition</p>
-          <button className="vrimage-settings__button vrimage-settings__button--little">Open Library</button>
-        </div>
-      </div>
+      {/*<div className="vrimage-settings__block">*/}
+      {/*  <div className="vrimage-settings__btn--block">*/}
+      {/*    <p>Transition</p>*/}
+      {/*    <button className="vrimage-settings__button vrimage-settings__button--little">Open Library</button>*/}
+      {/*  </div>*/}
+      {/*</div>*/}
 
-      <div className="vrimage-settings__block vrimage-settings__block--rotate">
-        <FieldBuilder
-          label={fields[popcornConstants.ROTATION].label}
-          type={fields[popcornConstants.ROTATION].type}
-          value={values[popcornConstants.ROTATION] || fields[popcornConstants.ROTATION].default}
-          name={popcornConstants.ROTATION}
-          onChange={onChange}
-          className="vrimage-settings__rotation"
-        />
-      </div>
+      {/*<div className="vrimage-settings__block vrimage-settings__block--rotate">*/}
+      {/*  <FieldBuilder*/}
+      {/*    label={fields[popcornConstants.ROTATION].label}*/}
+      {/*    type={fields[popcornConstants.ROTATION].type}*/}
+      {/*    value={values[popcornConstants.ROTATION] || fields[popcornConstants.ROTATION].default}*/}
+      {/*    name={popcornConstants.ROTATION}*/}
+      {/*    onChange={onChange}*/}
+      {/*    className="vrimage-settings__rotation"*/}
+      {/*  />*/}
+      {/*</div>*/}
     </Fragment>
   );
 };
