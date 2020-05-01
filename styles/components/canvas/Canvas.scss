@@ -6,6 +6,10 @@
   right: 2rem;
   left: 0;
   height: $toolbarHeight;
+  
+  .video-container {
+    overflow: hidden;
+  }
 
   .embed-wrapper {
     position: relative;
