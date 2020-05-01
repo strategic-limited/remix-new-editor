@@ -1,17 +1,25 @@
-import React, { Fragment } from 'react';
+import React, { Fragment, useCallback } from 'react';
 
 import PropTypes from '../../../../lib/PropTypes';
 import * as popcornConstants from '../../../../lib/constants/popcorn';
+import { addToken, wrapTokens } from '../../../../lib/utils/tokens-helper';
 
 import FieldBuilder from '../../../form/FieldBuilder';
 import PersonalizeButton from '../../../common/personalization/PersonalizeButton';
 
 const Basic = ({ values, fields, onChange }) => {
+  const { linkSrc, htmlUrl, urlCaretOffset } = values;
+
   const srcDefaultValue = fields[popcornConstants.SRC].default.replace(/[{}]/g, '').split(',');
   const srcPopcornValue = values[popcornConstants.SRC] ? values[popcornConstants.SRC].replace(/[{}]/g, '').split(',') : [];
 
   const linkSrcDefaultValue = fields[popcornConstants.LINKSRC].default ? fields[popcornConstants.LINKSRC].default.replace(/[{}]/g, '').split(',') : [];
   const linkSrcPopcornValue = values[popcornConstants.LINKSRC] ? values[popcornConstants.LINKSRC].replace(/[{}]/g, '').split(',') : [];
+
+  const onAddUrlToken = useCallback((token) => {
+    const result = addToken(linkSrc, token, urlCaretOffset);
+    onChange({ linkSrc: result, htmlUrl: wrapTokens(result) });
+  }, [linkSrc, urlCaretOffset, onChange]);
 
   // ToDo Add logic for transition button
   return (
@@ -69,18 +77,26 @@ const Basic = ({ values, fields, onChange }) => {
       </div>
 
       <div className="vrimage-settings__block">
-        <div className="vrimage-settings__cell--first">
-          <FieldBuilder
-            label={fields[popcornConstants.LINKSRC].label}
-            type={fields[popcornConstants.LINKSRC].type}
-            value={linkSrcPopcornValue.length ? linkSrcPopcornValue : linkSrcDefaultValue}
-            name={popcornConstants.LINKSRC}
-            className="vrimage-settings__field vrimage-settings__tags"
-          />
-        </div>
-        <div className="vrimage-settings__cell--second">
-          <PersonalizeButton classNames="vrimage-settings__button" />
-        </div>
+        {/*<div className="vrimage-settings__cell--first">*/}
+        {/*  <FieldBuilder*/}
+        {/*    label={fields[popcornConstants.LINKSRC].label}*/}
+        {/*    type={fields[popcornConstants.LINKSRC].type}*/}
+        {/*    value={linkSrcPopcornValue.length ? linkSrcPopcornValue : linkSrcDefaultValue}*/}
+        {/*    name={popcornConstants.LINKSRC}*/}
+        {/*    className="vrimage-settings__field vrimage-settings__tags"*/}
+        {/*  />*/}
+        {/*</div>*/}
+        {/*<div className="vrimage-settings__cell--second">*/}
+        {/*  <PersonalizeButton classNames="vrimage-settings__button" />*/}
+        {/*</div>*/}
+        <FieldBuilder
+          value={htmlUrl || ''}
+          {...fields.htmlUrl}
+          className="input-url-position"
+          onChange={onChange}
+          updateCaret={(value) => onChange({ urlCaretOffset: value })}
+        />
+        <PersonalizeButton onAdd={onAddUrlToken} />
       </div>
 
       <div className="vrimage-settings__block">
