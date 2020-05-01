@@ -74,25 +74,13 @@ const Basic = ({ values, fields, onChange }) => {
       </div>
 
       <div className="vrimage-settings__block">
-        {/*<div className="vrimage-settings__cell--first">*/}
-        {/*  <FieldBuilder*/}
-        {/*    label={fields[popcornConstants.LINKSRC].label}*/}
-        {/*    type={fields[popcornConstants.LINKSRC].type}*/}
-        {/*    value={linkSrcPopcornValue.length ? linkSrcPopcornValue : linkSrcDefaultValue}*/}
-        {/*    name={popcornConstants.LINKSRC}*/}
-        {/*    className="vrimage-settings__field vrimage-settings__tags"*/}
-        {/*  />*/}
-        {/*</div>*/}
-        {/*<div className="vrimage-settings__cell--second">*/}
-        {/*  <PersonalizeButton classNames="vrimage-settings__button" />*/}
-        {/*</div>*/}
         <div className="vrimage-settings__cell--first">
           <FieldBuilder
             value={htmlUrl || ''}
             {...fields[popcornConstants.HTML_LINK_URL]}
             onChange={onChange}
             updateCaret={(value) => onChange({ urlCaretOffset: value })}
-            className="vrimage-settings__field vrimage-settings__tags"
+            className="vrimage-settings__field"
           />
         </div>
         <div className="vrimage-settings__cell--second">
