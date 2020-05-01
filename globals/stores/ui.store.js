@@ -28,15 +28,35 @@ export default class UIStore {
 
   @observable hasGuidLines = false;
 
+  @observable updateElementInLibrary = null;
+
+  @action
+  setGuideLines = (value = false) => {
+    this.hasGuidLines = value;
+  };
+
+  @observable hasGuidLines = false;
+
   @action
   setGuideLines = (value = false) => {
     this.hasGuidLines = value;
   };
 
   @action
+  setUpdateElementInLibrary = (value = null) => {
+    this.updateElementInLibrary = value;
+  };
+
+  @action
   setLibraryType = (type, isWideWindow = false) => {
+    this.showAnimation = false;
     this.wideWindow = isWideWindow;
     this.secondaryWindowType = type;
+  };
+
+  @action
+  openImageSettings = () => {
+    this.secondaryWindowType = WINDOW_TYPES.SETTING;
   };
 
   @action
