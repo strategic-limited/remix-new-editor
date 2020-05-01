@@ -13,6 +13,7 @@ const Basic = ({ values, fields, onChange }) => {
   const linkSrcDefaultValue = fields[popcornConstants.LINKSRC].default ? fields[popcornConstants.LINKSRC].default.replace(/[{}]/g, '').split(',') : [];
   const linkSrcPopcornValue = values[popcornConstants.LINKSRC] ? values[popcornConstants.LINKSRC].replace(/[{}]/g, '').split(',') : [];
 
+  // ToDo Add logic for transition button
   return (
     <Fragment>
       <div className="vrimage-settings__block vrimage-settings__block--time">

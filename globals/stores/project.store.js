@@ -222,6 +222,8 @@ export default class ProjectStore extends BaseStore {
         }
         if (title) {
           newOptions.title = title;
+        } else {
+          newOptions.title = '';
         }
         if (size(newOptions) > 0) {
           element.popcornOptions = {
