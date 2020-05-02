@@ -8,21 +8,28 @@ import FieldBuilder from '../../../form/FieldBuilder';
 import PersonalizeButton from '../../../common/personalization/PersonalizeButton';
 
 const Basic = ({ values, fields, onChange }) => {
-  const { linkSrc, htmlUrl, htmlSrc, urlCaretOffset, src, paramCaretOffset } = values;
+  const {
+    linkUrl,
+    htmlUrl,
+    src,
+    htmlSrc,
+    urlCaretOffset,
+    srcCaretOffset
+  } = values;
   console.log("values", values);
 
   const srcDefaultValue = fields[popcornConstants.SRC].default.replace(/[{}]/g, '').split(',');
   const srcPopcornValue = values[popcornConstants.SRC] ? values[popcornConstants.SRC].replace(/[{}]/g, '').split(',') : [];
 
   const onAddParam = useCallback((token) => {
-    const result = addToken(src, token, paramCaretOffset);
+    const result = addToken(src, token, srcCaretOffset);
     onChange({ src: result, htmlSrc: wrapTokens(result) });
-  }, [src, paramCaretOffset, onChange]);
+  }, [src, srcCaretOffset, onChange]);
 
   const onAddUrlToken = useCallback((token) => {
-    const result = addToken(linkSrc, token, urlCaretOffset);
-    onChange({ linkSrc: result, htmlUrl: wrapTokens(result) });
-  }, [linkSrc, urlCaretOffset, onChange]);
+    const result = addToken(linkUrl, token, urlCaretOffset);
+    onChange({ linkUrl: result, htmlUrl: wrapTokens(result) });
+  }, [linkUrl, urlCaretOffset, onChange]);
 
   // ToDo Add logic for transition button
   return (
@@ -53,7 +60,7 @@ const Basic = ({ values, fields, onChange }) => {
             value={htmlSrc || fields[popcornConstants.HTML_SRC].default}
             {...fields.htmlSrc}
             onChange={onChange}
-            updateCaret={(value) => onChange({ paramCaretOffset: value })}
+            updateCaret={(value) => onChange({ srcCaretOffset: value })}
             className="vrimage-settings__field"
           />
         </div>
@@ -123,7 +130,7 @@ Basic.propTypes = {
   values: PropTypes.shape({
     [popcornConstants.START]: PropTypes.number,
     [popcornConstants.END]: PropTypes.number,
-    [popcornConstants.LINKSRC]: PropTypes.string,
+    [popcornConstants.LINK_URL]: PropTypes.string,
     [popcornConstants.TITLE]: PropTypes.string,
     [popcornConstants.SRC]: PropTypes.string,
     [popcornConstants.ROTATION]: PropTypes.number,
@@ -155,7 +162,7 @@ Basic.propTypes = {
       label: PropTypes.string.isRequired,
       default: PropTypes.number.isRequired,
     }),
-    [popcornConstants.LINKSRC]: PropTypes.shape({
+    [popcornConstants.LINK_URL]: PropTypes.shape({
       type: PropTypes.string.isRequired,
       label: PropTypes.string.isRequired,
     }),
