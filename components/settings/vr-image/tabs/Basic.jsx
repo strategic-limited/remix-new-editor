@@ -50,7 +50,7 @@ const Basic = ({ values, fields, onChange }) => {
         <div className="vrimage-settings__cell--first">
           <FieldBuilder
             inputClassName="input-text-area"
-            value={htmlSrc || fields[popcornConstants.HTML_PARAM_NAME].default}
+            value={htmlSrc || fields[popcornConstants.HTML_SRC].default}
             {...fields.htmlSrc}
             onChange={onChange}
             updateCaret={(value) => onChange({ paramCaretOffset: value })}
@@ -160,7 +160,7 @@ Basic.propTypes = {
       label: PropTypes.string.isRequired,
     }),
     [popcornConstants.HTML_LINK_URL]: PropTypes.shape(),
-    [popcornConstants.HTML_PARAM_NAME]: PropTypes.shape(),
+    [popcornConstants.HTML_SRC]: PropTypes.shape(),
   }),
 };
 
