@@ -1,4 +1,4 @@
-import React, { Fragment, useCallback } from 'react';
+import React, { Fragment, useCallback, useEffect } from 'react';
 
 import PropTypes from '../../../../lib/PropTypes';
 import * as popcornConstants from '../../../../lib/constants/popcorn';
@@ -19,11 +19,15 @@ const Basic = ({ values, fields, onChange }) => {
     title,
     rotation,
   } = values;
-  console.log("values", values);
+
+  useEffect(() => {
+    if (!src) {
+      onChange({ src: fields.src.default, htmlSrc: wrapTokens(fields.src.default) });
+    }
+  }, [src]);
 
   const onAddParam = useCallback((token) => {
-    const result = addToken(src, token);
-    onChange({ src: result, htmlSrc: wrapTokens(result) });
+    onChange({ src: token, htmlSrc: wrapTokens(token) });
   }, [src, onChange]);
 
   const onAddUrlToken = useCallback((token) => {
@@ -57,11 +61,12 @@ const Basic = ({ values, fields, onChange }) => {
         <div className="vrimage-settings__cell--first">
           <FieldBuilder
             inputClassName="input-text-area"
-            value={htmlSrc || fields.htmlSrc.default}
+            value={htmlSrc || ''}
             {...fields.htmlSrc}
             onChange={onChange}
             updateCaret={(value) => onChange({ srcCaretOffset: value })}
             className="vrimage-settings__field"
+            disabled
           />
         </div>
         <div className="vrimage-settings__cell--second">
