@@ -14,17 +14,17 @@ const Basic = ({ values, fields, onChange }) => {
     src,
     htmlSrc,
     urlCaretOffset,
-    srcCaretOffset
+    start,
+    end,
+    title,
+    rotation,
   } = values;
   console.log("values", values);
 
-  const srcDefaultValue = fields[popcornConstants.SRC].default.replace(/[{}]/g, '').split(',');
-  const srcPopcornValue = values[popcornConstants.SRC] ? values[popcornConstants.SRC].replace(/[{}]/g, '').split(',') : [];
-
   const onAddParam = useCallback((token) => {
-    const result = addToken(src, token, srcCaretOffset);
+    const result = addToken(src, token);
     onChange({ src: result, htmlSrc: wrapTokens(result) });
-  }, [src, srcCaretOffset, onChange]);
+  }, [src, onChange]);
 
   const onAddUrlToken = useCallback((token) => {
     const result = addToken(linkUrl, token, urlCaretOffset);
@@ -36,17 +36,17 @@ const Basic = ({ values, fields, onChange }) => {
     <Fragment>
       <div className="vrimage-settings__block vrimage-settings__block--time">
         <FieldBuilder
-          label={fields[popcornConstants.START].label}
-          type={fields[popcornConstants.START].type}
-          value={values[popcornConstants.START] || fields[popcornConstants.START].default}
+          label={fields.start.label}
+          type={fields.start.type}
+          value={start || fields.start.default}
           name={popcornConstants.START}
           onChange={onChange}
           className="vrimage-settings__time"
         />
         <FieldBuilder
-          label={fields[popcornConstants.END].label}
-          type={fields[popcornConstants.END].type}
-          value={values[popcornConstants.END] || fields[popcornConstants.END].default}
+          label={fields.end.label}
+          type={fields.end.type}
+          value={end || fields.end.default}
           name={popcornConstants.END}
           onChange={onChange}
           className="vrimage-settings__time"
@@ -57,7 +57,7 @@ const Basic = ({ values, fields, onChange }) => {
         <div className="vrimage-settings__cell--first">
           <FieldBuilder
             inputClassName="input-text-area"
-            value={htmlSrc || fields[popcornConstants.HTML_SRC].default}
+            value={htmlSrc || fields.htmlSrc.default}
             {...fields.htmlSrc}
             onChange={onChange}
             updateCaret={(value) => onChange({ srcCaretOffset: value })}
@@ -77,9 +77,9 @@ const Basic = ({ values, fields, onChange }) => {
       <div className="vrimage-settings__block">
         <div className="vrimage-settings__cell--first">
           <FieldBuilder
-            label={fields[popcornConstants.TITLE].label}
-            type={fields[popcornConstants.TITLE].type}
-            value={values[popcornConstants.TITLE] || fields[popcornConstants.TITLE].default}
+            label={fields.title.label}
+            type={fields.title.type}
+            value={title || fields.title.default}
             name={popcornConstants.TITLE}
             onChange={onChange}
             className="vrimage-settings__field"
@@ -91,7 +91,7 @@ const Basic = ({ values, fields, onChange }) => {
         <div className="vrimage-settings__cell--first">
           <FieldBuilder
             value={htmlUrl || ''}
-            {...fields[popcornConstants.HTML_LINK_URL]}
+            {...fields.htmlUrl}
             onChange={onChange}
             updateCaret={(value) => onChange({ urlCaretOffset: value })}
             className="vrimage-settings__field"
@@ -114,9 +114,9 @@ const Basic = ({ values, fields, onChange }) => {
 
       <div className="vrimage-settings__block vrimage-settings__block--rotate">
         <FieldBuilder
-          label={fields[popcornConstants.ROTATION].label}
-          type={fields[popcornConstants.ROTATION].type}
-          value={values[popcornConstants.ROTATION] || fields[popcornConstants.ROTATION].default}
+          label={fields.rotation.label}
+          type={fields.rotation.type}
+          value={rotation || fields.rotation.default}
           name={popcornConstants.ROTATION}
           onChange={onChange}
           className="vrimage-settings__rotation"
@@ -128,47 +128,53 @@ const Basic = ({ values, fields, onChange }) => {
 
 Basic.propTypes = {
   values: PropTypes.shape({
-    [popcornConstants.START]: PropTypes.number,
-    [popcornConstants.END]: PropTypes.number,
-    [popcornConstants.LINK_URL]: PropTypes.string,
-    [popcornConstants.TITLE]: PropTypes.string,
-    [popcornConstants.SRC]: PropTypes.string,
-    [popcornConstants.ROTATION]: PropTypes.number,
+    start: PropTypes.number,
+    end: PropTypes.number,
+    linkUrl: PropTypes.string,
+    title: PropTypes.string,
+    src: PropTypes.string,
+    rotation: PropTypes.number,
+    htmlUrl: PropTypes.string,
+    htmlSrc: PropTypes.string,
+    urlCaretOffset: PropTypes.shape({}),
   }),
   onChange: PropTypes.func.isRequired,
   fields: PropTypes.shape({
-    [popcornConstants.START]: PropTypes.shape({
+    start: PropTypes.shape({
       type: PropTypes.string.isRequired,
       label: PropTypes.string.isRequired,
       default: PropTypes.number,
     }),
-    [popcornConstants.END]: PropTypes.shape({
+    end: PropTypes.shape({
       type: PropTypes.string.isRequired,
       label: PropTypes.string.isRequired,
       default: PropTypes.number,
     }),
-    [popcornConstants.SRC]: PropTypes.shape({
+    src: PropTypes.shape({
       type: PropTypes.string.isRequired,
       label: PropTypes.string.isRequired,
       default: PropTypes.string.isRequired,
     }),
-    [popcornConstants.TITLE]: PropTypes.shape({
+    title: PropTypes.shape({
       type: PropTypes.string.isRequired,
       label: PropTypes.string.isRequired,
       default: PropTypes.string,
     }),
-    [popcornConstants.ROTATION]: PropTypes.shape({
+    rotation: PropTypes.shape({
       type: PropTypes.string.isRequired,
       label: PropTypes.string.isRequired,
       default: PropTypes.number.isRequired,
     }),
-    [popcornConstants.LINK_URL]: PropTypes.shape({
+    linkUrl: PropTypes.shape({
       type: PropTypes.string.isRequired,
       label: PropTypes.string.isRequired,
     }),
-    [popcornConstants.HTML_LINK_URL]: PropTypes.shape(),
-    [popcornConstants.HTML_SRC]: PropTypes.shape(),
+    htmlUrl: PropTypes.shape({}),
+    htmlSrc: PropTypes.shape({
+      default: PropTypes.string,
+    }),
   }),
+  closeModal: PropTypes.func,
 };
 
 export default Basic;
