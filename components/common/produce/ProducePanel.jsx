@@ -17,6 +17,9 @@ const ProducePanel = observer(({ items, tab, setActiveTab }) => {
       || ((allowedSocials && allowedSocials.length) || alwaysOnDisplay)
       || (!modified && displayAfterModify)) {
       action();
+    } else if (modified && displayAfterModify) {
+      showInfo('Please save a project');
+      setActiveTab(tab);
     } else {
       showInfo('Please allow Facebook and LinkedIn in our project to continue');
       setActiveTab(tab);
