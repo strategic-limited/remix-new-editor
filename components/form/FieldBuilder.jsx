@@ -4,7 +4,7 @@ import { observer } from 'mobx-react';
 import PropTypes from '../../lib/PropTypes';
 import { INPUT, INPUT_ELEMENTS } from '../../lib/constants/forms';
 
-const FieldBuilder = observer(({ onChange, value, ...props }) => {
+const FieldBuilder = observer(({ onChange, value, ...props }, ref) => {
   const { name, type } = props;
 
   const handleChangeField = (val, options) => {
@@ -19,7 +19,12 @@ const FieldBuilder = observer(({ onChange, value, ...props }) => {
   }, [type]);
 
   return (
-    <InputComponent {...props} value={value} onChange={handleChangeField} />
+    <InputComponent
+      {...props}
+      value={value}
+      onChange={handleChangeField}
+      ref={ref}
+    />
   );
 });
 
