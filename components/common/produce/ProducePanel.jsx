@@ -11,11 +11,8 @@ const ProducePanel = observer(({ items, tab, setActiveTab }) => {
   const onCLick = (action, isActive, errorMessage) => {
     if (isActive) {
       action();
-    } else if (errorMessage) {
-      showInfo(errorMessage);
-      setActiveTab(tab);
     } else {
-      showInfo('Please allow Facebook and LinkedIn in our project to continue');
+      showInfo(errorMessage);
       setActiveTab(tab);
     }
   };
