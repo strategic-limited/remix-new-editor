@@ -9,30 +9,32 @@ import useProjectStore from '../../hooks/useProjectStore';
 
 import { showInfo } from '../../../lib/services/alertService';
 
-const ProducePanel = observer(({ items, tabs, setActiveTab }) => {
+const ProducePanel = observer(({ items, tab, setActiveTab }) => {
   const { modified, item: { allowedSocials } } = useProjectStore();
 
-  const onCLick = (action, alwaysOnDisplay) => {
-    if ((modified && alwaysOnDisplay)
-      || ((allowedSocials && allowedSocials.length) || alwaysOnDisplay)) {
+  const onCLick = (action, alwaysOnDisplay, displayAfterModify) => {
+    if (alwaysOnDisplay
+      || ((allowedSocials && allowedSocials.length) || alwaysOnDisplay)
+      || (!modified && displayAfterModify)) {
       action();
     } else {
       showInfo('Please allow Facebook and LinkedIn in our project to continue');
-      setActiveTab(tabs[1].label);
+      setActiveTab(tab);
     }
   };
 
   return (
     <div className="produce-block produce-panel">
-      {items.map(({ label, action, icon, alwaysOnDisplay }) => (
+      {items.map(({ label, action, icon, alwaysOnDisplay, displayAfterModify }) => (
         <button
           type="button"
           key={label}
-          onClick={() => onCLick(action, alwaysOnDisplay)}
+          onClick={() => onCLick(action, alwaysOnDisplay, displayAfterModify)}
           className={classnames('produce-panel__button', {
             'produce-panel__button--active':
-              (modified && !alwaysOnDisplay)
-              || (allowedSocials && allowedSocials.length === 0 && !alwaysOnDisplay),
+              alwaysOnDisplay
+              || (allowedSocials && allowedSocials.length > 0)
+              || (!modified && displayAfterModify),
           })}
         >
           <SVGInline
@@ -53,9 +55,7 @@ ProducePanel.propTypes = {
     action: PropTypes.func.isRequired,
     icon: PropTypes.string.isRequired,
   })).isRequired,
-  tabs: PropTypes.arrayOf(PropTypes.shape({
-    label: PropTypes.string.isRequired,
-  })).isRequired,
+  tab: PropTypes.string.isRequired,
   setActiveTab: PropTypes.func.isRequired,
 };
 
