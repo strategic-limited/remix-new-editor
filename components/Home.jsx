@@ -43,7 +43,7 @@ const Home = observer(() => {
   } = uiStore;
 
   const {
-    item: { ratio: { width, height } = DEFAULT_RATIO },
+    item: { ratio: { width, height } = DEFAULT_RATIO, allowedSocials },
     updateItem,
     updateAnimation,
     isLoading,
@@ -84,6 +84,7 @@ const Home = observer(() => {
         addElement,
         optinCodeEnabled,
         modified,
+        allowedSocials,
       },
     });
     return items && items.length ? items : [];

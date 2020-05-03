@@ -5,19 +5,13 @@ import classnames from 'classnames';
 
 import PropTypes from '../../../lib/PropTypes';
 
-import useProjectStore from '../../hooks/useProjectStore';
-
 import { showInfo } from '../../../lib/services/alertService';
 
 const ProducePanel = observer(({ items, tab, setActiveTab }) => {
-  const { modified, item: { allowedSocials } } = useProjectStore();
-
-  const onCLick = (action, alwaysOnDisplay, displayAfterModify) => {
-    if (alwaysOnDisplay
-      || ((allowedSocials && allowedSocials.length) || alwaysOnDisplay)
-      || (!modified && displayAfterModify)) {
+  const onCLick = (action, isActive, errorMessage) => {
+    if (isActive) {
       action();
-    } else if (modified && displayAfterModify) {
+    } else if (errorMessage) {
       showInfo('Please save a project');
       setActiveTab(tab);
     } else {
@@ -28,16 +22,13 @@ const ProducePanel = observer(({ items, tab, setActiveTab }) => {
 
   return (
     <div className="produce-block produce-panel">
-      {items.map(({ label, action, icon, alwaysOnDisplay, displayAfterModify }) => (
+      {items.map(({ label, action, icon, isActive, errorMessage }) => (
         <button
           type="button"
           key={label}
-          onClick={() => onCLick(action, alwaysOnDisplay, displayAfterModify)}
+          onClick={() => onCLick(action, isActive, errorMessage)}
           className={classnames('produce-panel__button', {
-            'produce-panel__button--active':
-              alwaysOnDisplay
-              || (allowedSocials && allowedSocials.length > 0)
-              || (!modified && displayAfterModify),
+            'produce-panel__button--active': isActive,
           })}
         >
           <SVGInline
