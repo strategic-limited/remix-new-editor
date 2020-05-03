@@ -26,7 +26,7 @@ const Basic = ({ values, fields, onChange }) => {
     }
   }, [src]);
 
-  const onAddParam = useCallback((token) => {
+  const onAddSrc = useCallback((token) => {
     onChange({ src: token, htmlSrc: wrapTokens(token) });
   }, [src, onChange]);
 
@@ -73,8 +73,8 @@ const Basic = ({ values, fields, onChange }) => {
           <PersonalizeButton
             elementType={popcornConstants.POPCORN_ELEMENT_TYPES.IMAGE}
             text="Personalized Image"
+            onAdd={onAddSrc}
             classNames="vrimage-settings__button"
-            onAdd={onAddParam}
           />
         </div>
       </div>
