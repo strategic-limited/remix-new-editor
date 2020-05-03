@@ -12,7 +12,7 @@ const ProducePanel = observer(({ items, tab, setActiveTab }) => {
     if (isActive) {
       action();
     } else if (errorMessage) {
-      showInfo('Please save a project');
+      showInfo(errorMessage);
       setActiveTab(tab);
     } else {
       showInfo('Please allow Facebook and LinkedIn in our project to continue');
