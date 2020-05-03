@@ -4,7 +4,7 @@ import { observer } from 'mobx-react';
 import PropTypes from '../../lib/PropTypes';
 import { INPUT, INPUT_ELEMENTS } from '../../lib/constants/forms';
 
-const FieldBuilder = observer(({ onChange, value, ...props }, ref) => {
+const FieldBuilder = React.forwardRef(({ onChange, value, ...props }, ref) => {
   const { name, type } = props;
 
   const handleChangeField = (val, options) => {
@@ -41,4 +41,4 @@ FieldBuilder.propTypes = {
   ]),
 };
 
-export default FieldBuilder;
+export default observer(FieldBuilder);
