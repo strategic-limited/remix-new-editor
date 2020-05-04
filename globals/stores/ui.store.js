@@ -53,6 +53,12 @@ export default class UIStore {
   };
 
   @action
+  openStickers = (type) => {
+    this.wideWindow = false;
+    this.secondaryWindowType = type;
+  };
+
+  @action
   openSettings = () => {
     this.secondaryWindowType = WINDOW_TYPES.SETTING;
   };
