@@ -8,7 +8,7 @@ import Menu from './common/Menu';
 import UserBox from './common/user/UserBox';
 import { SAVE_PROJECT_MODAL } from '../lib/constants/modals';
 import { ROUTES } from '../lib/constants/routing';
-import { USER_MENU_ITEMS, PROJECT_MENU_ITEMS } from '../lib/constants/ui';
+import { PRODUCE_TABS, USER_MENU_ITEMS, PROJECT_MENU_ITEMS } from '../lib/constants/ui';
 
 import logoIcon from '../public/static/svgImages/header/logo.svg';
 import redoIcon from '../public/static/svgImages/header/redo.svg';
@@ -23,7 +23,6 @@ import useModalStore from './hooks/useModalStore';
 
 import { showError } from '../lib/services/alertService';
 import useUIStore from './hooks/useUIStore';
-import { PRODUCE_TABS } from '../lib/constants/ui';
 import { validateBeforeSave } from '../lib/utils/project';
 
 const MenuAppBar = observer(() => {
