@@ -7,7 +7,7 @@ import PropTypes from '../../../lib/PropTypes';
 
 import { PERSONALIZATION_MODAL } from '../../../lib/constants/modals';
 
-const PersonalizeButton = ({ elementType, onAdd, text, classNames }) => {
+const PersonalizeButton = ({ elementType, onAdd, text, className }) => {
   const { openModal } = useModalStore();
 
   const openPersonalize = () => {
@@ -15,7 +15,7 @@ const PersonalizeButton = ({ elementType, onAdd, text, classNames }) => {
   };
 
   return (
-    <div className={classnames('personalize-container', classNames)}>
+    <div className={classnames('personalize-container', className)}>
       <button
         className="btn-personalize"
         onClick={() => openPersonalize()}
@@ -30,7 +30,7 @@ PersonalizeButton.propTypes = {
   elementType: PropTypes.string,
   onAdd: PropTypes.func.isRequired,
   text: PropTypes.string,
-  classNames: PropTypes.string,
+  className: PropTypes.string,
 };
 
 PersonalizeButton.defaultProps = {

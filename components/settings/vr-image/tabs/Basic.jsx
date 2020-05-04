@@ -72,7 +72,7 @@ const Basic = ({ values, fields, onChange }) => {
             elementType={popcornConstants.POPCORN_ELEMENT_TYPES.IMAGE}
             text="Personalized Image"
             onAdd={onAddSrc}
-            classNames="vrimage-settings__button"
+            className="vrimage-settings__button"
           />
         </div>
       </div>
@@ -102,7 +102,7 @@ const Basic = ({ values, fields, onChange }) => {
         <div className="vrimage-settings__cell--second">
           <PersonalizeButton
             onAdd={onAddUrlToken}
-            classNames="vrimage-settings__button"
+            className="vrimage-settings__button"
           />
         </div>
       </div>
