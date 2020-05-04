@@ -2,13 +2,15 @@ import React from 'react';
 
 import useModalStore from '../../hooks/useModalStore';
 
+import PropTypes from '../../../lib/PropTypes';
+
 import { PERSONALIZATION_MODAL } from '../../../lib/constants/modals';
 
-const PersonalizeButton = () => {
+const PersonalizeButton = ({ elementType, onAdd }) => {
   const { openModal } = useModalStore();
 
   const openPersonalize = () => {
-    openModal(PERSONALIZATION_MODAL);
+    openModal(PERSONALIZATION_MODAL, { elementType, onAdd });
   };
 
   return (
@@ -23,5 +25,9 @@ const PersonalizeButton = () => {
   );
 };
 
+PersonalizeButton.propTypes = {
+  elementType: PropTypes.string,
+  onAdd: PropTypes.func.isRequired,
+};
 
 export default PersonalizeButton;

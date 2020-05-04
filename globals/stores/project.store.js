@@ -4,6 +4,7 @@ import size from 'lodash/size';
 
 import BaseStore from './base.store';
 import { emitter, emitterActions } from '../../lib/mitt/emitter';
+import blendModeConstants from '../../lib/constants/blendMode';
 
 import {
   EMAIL_SKIP_TOKENS,
@@ -338,6 +339,7 @@ export default class ProjectStore extends BaseStore {
           defaultName: `Layer ${track.order}`,
           order: track.order,
           id: track.id,
+          blendMode: track.blendMode,
         };
         layers.push(layer);
       });
@@ -481,6 +483,12 @@ export default class ProjectStore extends BaseStore {
       if (item.id === elementId) {
         element = item;
         item.track = layer.id;
+        item.popcornOptions.blendMode = layer.blendMode;
+        if (layer.blendMode) {
+          this.updatePopcorn(item, { blendMode: layer.blendMode });
+        } else {
+          this.updatePopcorn(item, { blendMode: blendModeConstants.normal.value });
+        }
       }
       return item;
     });
@@ -490,8 +498,12 @@ export default class ProjectStore extends BaseStore {
     this.projectData.media.forEach((media) => {
       media.tracks = media.tracks.map(track => {
         if (track.order === newLayerLevel) {
-          track.trackEvents.push({ ...element, track: track.id });
-          this.updatePopcorn(element, { zindex: MAX_ZINDEX - track.order });
+          const zindex = MAX_ZINDEX - track.order;
+          const { blendMode } = element.popcornOptions;
+          element.track = track.id;
+          element.popcornOptions.zindex = zindex;
+          track.trackEvents.push(element);
+          this.updatePopcorn(element, { zindex, blendMode });
         } else {
           track.trackEvents = track.trackEvents.filter(item => item.id !== elementId);
         }
@@ -584,7 +596,7 @@ export default class ProjectStore extends BaseStore {
     this.popcornObject.popcornElements.forEach((element) => {
       if (element.type === 'sequencer' && element.popcornOptions.source[0].split('|').length > 1) {
         element.popcornOptions.source = [this.findMediaSource(
-          element.popcornOptions.source[0].split('|'), ['mp4', 'webm'],
+          element.popcornOptions.source[0].split('|'), ['mp4', 'webm', 'ogv'],
         )];
       }
       this.popcorn[element.type](target
@@ -615,6 +627,7 @@ export default class ProjectStore extends BaseStore {
     description: this.item.description,
     thumbnail: this.item.thumbnail,
     source: this.item.source,
+    tags: this.item.tags,
   });
 
   trailisePauseElements = (projectData) => {
@@ -691,6 +704,7 @@ export default class ProjectStore extends BaseStore {
             project: serializedData,
             thumbnail: serializedData.thumbnail,
             remixedFrom: serializedData.source,
+            tags: serializedData.tags,
           },
         });
       runInAction(() => {
@@ -700,7 +714,7 @@ export default class ProjectStore extends BaseStore {
         this.isLoading = false;
       });
     } catch (e) {
-      this.isLoading = true;
+      this.isLoading = false;
       console.error('Error ', e);
       throw e;
     }
@@ -772,4 +786,35 @@ export default class ProjectStore extends BaseStore {
   get popcornElements() {
     return this.popcornObject.popcornElements;
   }
+
+  @action
+  setBlendMode = (layerId, blendMode) => {
+    this.modified = true;
+    const elements = this.popcornElements.filter(element => element.track === layerId);
+    elements.forEach(element => {
+      this.updatePopcorn(element, { blendMode });
+    });
+
+    this.layers = this.layers.map(layer => {
+      if (layer.id === layerId) {
+        layer.blendMode = blendMode;
+      }
+      return layer;
+    });
+
+    this.projectData.media.forEach((media) => {
+      media.tracks = media.tracks.map((track) => {
+        if (track.id === layerId) {
+          track.blendMode = blendMode;
+        }
+        track.trackEvents.forEach(trackEvent => {
+          if (trackEvent.track === layerId) {
+            trackEvent.popcornOptions.blendMode = blendMode;
+            this.updatePopcorn(trackEvent, { blendMode });
+          }
+        });
+        return track;
+      });
+    });
+  };
 }

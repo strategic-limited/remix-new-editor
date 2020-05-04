@@ -8,7 +8,7 @@ import TextareaAutosize from '@material-ui/core/TextareaAutosize';
 
 import PropTypes from '../../lib/PropTypes';
 
-export default function FormTextField({
+const FormTextField = React.forwardRef(({
   type,
   mask,
   label,
@@ -25,7 +25,7 @@ export default function FormTextField({
   rowsMin,
   rowsMax,
   readOnly,
-}) {
+}, ref) => {
   const conditionalProps = {};
 
   const InputProps = {
@@ -59,6 +59,7 @@ export default function FormTextField({
         mask
           ? (
             <MaskedFormControl
+              ref={ref}
               mask={mask}
               key="masked-input-key"
               id={name}
@@ -75,6 +76,7 @@ export default function FormTextField({
           )
           : (
             <TextField
+              inputRef={ref}
               key="input-key"
               id={name}
               className={classnames('text-input', inputClassName)}
@@ -90,6 +92,7 @@ export default function FormTextField({
           ))}
       {type === 'text' && (
         <TextareaAutosize
+          inputRef={ref}
           key="input-key"
           id={name}
           className={classnames('text-input', inputClassName)}
@@ -107,7 +110,7 @@ export default function FormTextField({
 
     </FormGroup>
   );
-}
+});
 
 FormTextField.propTypes = {
   onChange: PropTypes.func.isRequired,
@@ -137,3 +140,5 @@ FormTextField.defaultProps = {
   className: '',
   readOnly: false,
 };
+
+export default FormTextField;
