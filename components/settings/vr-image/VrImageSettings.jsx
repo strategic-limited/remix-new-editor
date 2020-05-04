@@ -37,7 +37,7 @@ const VrImageSettings = observer((props) => {
 
 VrImageSettings.propTypes = {
   element: PropTypes.shape({
-    id: PropTypes.string,
+    id: PropTypes.string.isRequired,
     name: PropTypes.string,
     track: PropTypes.string,
   }).isRequired,

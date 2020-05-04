@@ -137,7 +137,7 @@ Basic.propTypes = {
     rotation: PropTypes.number,
     htmlUrl: PropTypes.string,
     htmlSrc: PropTypes.string,
-    urlCaretOffset: PropTypes.shape({}),
+    urlCaretOffset: PropTypes.number,
   }),
   onChange: PropTypes.func.isRequired,
   fields: PropTypes.shape({
