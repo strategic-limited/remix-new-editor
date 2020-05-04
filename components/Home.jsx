@@ -83,10 +83,10 @@ const Home = observer(() => {
         setWideWindow,
         addElement,
         optinCodeEnabled,
-        modified,
       },
       project: {
         allowedSocials,
+        modified,
       },
     });
     return items && items.length ? items : [];
