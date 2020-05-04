@@ -1,9 +1,34 @@
 import React from 'react';
 
-const Content = () => {
-  return (
-    <div>
+import useUserStore from '../../hooks/useUserStore';
 
+const Content = () => {
+  const { isSuperAdmin } = useUserStore();
+
+  return (
+    <div className="stickers-content">
+      {isSuperAdmin && <div className="stickers-content__item"></div>}
+      <div className="stickers-content__item"></div>
+      <div className="stickers-content__item"></div>
+      <div className="stickers-content__item"></div>
+      <div className="stickers-content__item"></div>
+      <div className="stickers-content__item"></div>
+      <div className="stickers-content__item"></div>
+      <div className="stickers-content__item"></div>
+      <div className="stickers-content__item"></div>
+      <div className="stickers-content__item"></div>
+      <div className="stickers-content__item"></div>
+      <div className="stickers-content__item"></div>
+      <div className="stickers-content__item"></div>
+      <div className="stickers-content__item"></div>
+      <div className="stickers-content__item"></div>
+      <div className="stickers-content__item"></div>
+      <div className="stickers-content__item"></div>
+      <div className="stickers-content__item"></div>
+      <div className="stickers-content__item"></div>
+      <div className="stickers-content__item"></div>
+      <div className="stickers-content__item"></div>
+      <div className="stickers-content__item"></div>
     </div>
   );
 };

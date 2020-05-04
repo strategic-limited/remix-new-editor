@@ -52,3 +52,23 @@
     background: $secondary-color;
   }
 }
+
+.stickers-content {
+  @include tiny-scrollbar;
+  max-height: 40%;
+  overflow-y: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  overflow-x: hidden;
+
+  &__item {
+    width: calc(33.33% - 0.64em);
+    height: 5rem;
+    position: relative;
+    overflow: hidden;
+    background: $white;
+    margin-right: 0.64em;
+    margin-bottom: 0.64em;
+  }
+}
