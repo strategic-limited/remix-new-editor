@@ -13,13 +13,7 @@ const VrImageSettings = observer((props) => {
   const { tab = BASIC, element, fields, update, handleClose } = props;
   const Tab = TabMap[tab];
 
-  const handleChange = (value, options) => {
-    let newOptions = { ...value };
-    if (options) {
-      newOptions = { ...newOptions, ...options };
-    }
-    update(newOptions);
-  };
+  const handleChange = (value, options = {}) => update({ ...value, ...options });
 
   return (
     <div className="vr-image-settings">
