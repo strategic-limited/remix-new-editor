@@ -84,6 +84,8 @@ const Home = observer(() => {
         addElement,
         optinCodeEnabled,
         modified,
+      },
+      project: {
         allowedSocials,
       },
     });
