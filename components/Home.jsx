@@ -35,7 +35,7 @@ const Home = observer(() => {
   const { openModal, closeModal } = useModalStore();
 
   React.useEffect(() => {
-    if (!project && pathname !== ROUTES.edit) {
+    if (!project && pathname !== ROUTES.edit && pathname !== ROUTES.remix) {
       push({
         pathname: ROUTES.edit,
       },
