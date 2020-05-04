@@ -1,18 +1,20 @@
 import React from 'react';
 
-import { STICKERS_TABS } from '../../lib/constants/stickers';
-
 import useUIStore from '../hooks/useUIStore';
 
 import Tabs from '../common/stickers/Tabs';
+import Content from '../common/stickers/Content';
 
 const Stickers = () => {
-  const { secondaryWindowType: tab } = useUIStore();
+  const { secondaryWindowType: activeTab } = useUIStore();
 
   return (
     <div className="stickers">
       <p className="stickers-title">Add stickers</p>
-      <Tabs onClick={() => console.log("click")} />
+      <div className="stickers__container">
+        <Tabs />
+        <Content />
+      </div>
     </div>
   );
 };

@@ -1,29 +1,26 @@
 import React from 'react';
+import classnames from 'classnames';
 
-import PropTypes from '../../../lib/PropTypes';
+import useUIStore from '../../hooks/useUIStore';
 
 import { STICKERS_TABS } from '../../../lib/constants/stickers';
 
-const Tabs = ({ onClick }) => {
-  console.log(STICKERS_TABS);
+const Tabs = () => {
+  const { secondaryWindowType: activeTab, openStickers } = useUIStore();
+
   return (
     <div className="stickers-tabs">
-      {Object.keys(STICKERS_TABS).forEach(item => {
-        return (
-          <button
-            className="stickers-tab"
-            onClick={onClick}
-          >
-            {STICKERS_TABS[item]}
-          </button>
-        )
-      })}
+      {Object.keys(STICKERS_TABS).map(item => (
+        <button
+          className={classnames('stickers-tab', { 'stickers-tab-active': STICKERS_TABS[item] === activeTab })}
+          onClick={() => openStickers(STICKERS_TABS[item])}
+          key={STICKERS_TABS[item]}
+        >
+          {STICKERS_TABS[item]}
+        </button>
+      ))}
     </div>
   );
-};
-
-Tabs.propTypes = {
-  onClick: PropTypes.func.isRequired,
 };
 
 export default Tabs;
