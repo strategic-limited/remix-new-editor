@@ -40,16 +40,14 @@ const Basic = ({ values, fields, onChange }) => {
     <Fragment>
       <div className="vrimage-settings__block vrimage-settings__block--time">
         <FieldBuilder
-          label={fields.start.label}
-          type={fields.start.type}
+          {...fields.start}
           value={start || fields.start.default}
           name={popcornConstants.START}
           onChange={onChange}
           className="vrimage-settings__time"
         />
         <FieldBuilder
-          label={fields.end.label}
-          type={fields.end.type}
+          {...fields.end}
           value={end || fields.end.default}
           name={popcornConstants.END}
           onChange={onChange}
@@ -82,8 +80,7 @@ const Basic = ({ values, fields, onChange }) => {
       <div className="vrimage-settings__block">
         <div className="vrimage-settings__cell--first">
           <FieldBuilder
-            label={fields.title.label}
-            type={fields.title.type}
+            {...fields.title}
             value={title || fields.title.default}
             name={popcornConstants.TITLE}
             onChange={onChange}
@@ -119,8 +116,7 @@ const Basic = ({ values, fields, onChange }) => {
 
       <div className="vrimage-settings__block vrimage-settings__block--rotate">
         <FieldBuilder
-          label={fields.rotation.label}
-          type={fields.rotation.type}
+          {...fields.rotation}
           value={rotation || fields.rotation.default}
           name={popcornConstants.ROTATION}
           onChange={onChange}
