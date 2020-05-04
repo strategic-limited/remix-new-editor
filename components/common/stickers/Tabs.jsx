@@ -8,14 +8,16 @@ const Tabs = ({ onClick }) => {
   console.log(STICKERS_TABS);
   return (
     <div className="stickers-tabs">
-      {Object.keys(STICKERS_TABS).forEach(item => (
-        <button
-          className="stickers-tab"
-          onClick={onClick}
-        >
-          {STICKERS_TABS.item}
-        </button>
-      ))}
+      {Object.keys(STICKERS_TABS).forEach(item => {
+        return (
+          <button
+            className="stickers-tab"
+            onClick={onClick}
+          >
+            {STICKERS_TABS[item]}
+          </button>
+        )
+      })}
     </div>
   );
 };
