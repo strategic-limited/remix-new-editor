@@ -94,11 +94,11 @@ const Home = observer(() => {
         setLibraryType,
         setWideWindow,
         addElement,
-        optinCodeEnabled,
       },
       project: {
         allowedSocials,
         modified,
+        optinCodeEnabled,
       },
     });
     return items && items.length ? items : [];
