@@ -4,6 +4,7 @@ import { observer } from 'mobx-react';
 import Grid from '@material-ui/core/Grid/Grid';
 
 import useProjectStore from '../../hooks/useProjectStore';
+import useUiStore from '../../hooks/useUIStore';
 
 import PropTypes from '../../../lib/PropTypes';
 import { addDeleteListener, removeDeleteListener } from '../../../lib/mitt/emitter';
@@ -14,6 +15,7 @@ import { NONE_CLASS, ANIMATION_TYPES } from '../../../lib/constants/animations';
 
 const PopcornElement = observer(({ item }) => {
   const projectStore = useProjectStore();
+  const uiStore = useUiStore();
   const gridElementRef = useRef();
 
   const { editElement, updateAnimation, releaseElement } = projectStore;
@@ -25,7 +27,6 @@ const PopcornElement = observer(({ item }) => {
   };
 
   useEffect(() => () => removeDeleteListener(gridElementRef.current, item.i), [item.i]);
-
   const getGridItem = (animationType) => {
     switch (item.type) {
       case POPCORN_ELEMENT_TYPES.TEXT: {
@@ -62,6 +63,7 @@ const PopcornElement = observer(({ item }) => {
       if (Object.values(POPCORN_ELEMENT_TYPES).includes(item.type)) {
         addDeleteListener(gridElementRef.current, item.i);
         editElement(item.i);
+        uiStore.openSettings();
       } else {
         addDeleteListener(gridElementRef.current, item.i);
         releaseElement();
@@ -78,7 +80,9 @@ const PopcornElement = observer(({ item }) => {
       tabIndex={-1}
       {...rest}
     >
-      <span className="popcorn-element-name">{item.type}</span>
+      <span className="popcorn-element-name">
+        {item.title || item.htmlText || item.type}
+      </span>
       {getGridItem(ANIMATION_TYPES.IN)}
       {getGridItem(ANIMATION_TYPES.IDLE)}
       {getGridItem(ANIMATION_TYPES.OUT)}
