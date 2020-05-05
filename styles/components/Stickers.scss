@@ -30,7 +30,7 @@
 .stickers-tabs {
   display: flex;
   justify-content: space-between;
-  margin-bottom: 1.43rem;
+  flex-wrap: wrap;
 }
 
 .stickers-tab {
@@ -43,6 +43,7 @@
   color: #fff;
   font-size: 0.75rem;
   padding: 0.3rem 0.5rem;
+  margin-bottom: 1rem;
 
   &-active {
     background: $secondary-color;
@@ -66,6 +67,45 @@
     background: $white;
     margin-right: 0.64em;
     margin-bottom: 0.64em;
+
+    &:hover .stickers-content__actions,
+    &:hover .animation-preview__add {
+      opacity: 1;
+    }
+  }
+
+  &__actions {
+    opacity: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 0;
+    left: 0;
+    transition: 0.3s all;
+  }
+
+  &__delete {
+    @include reset-button;
+    flex: 1;
+    background-color: rgba(235, 80, 84, 0.8);
+  }
+
+  &__append {
+    @include reset-button;
+    flex: 1;
+    background-color: rgba(62, 62, 81, 0.77);
+
+    &--little {
+      position: absolute;
+      background: rgba(62, 62, 81, 0.77);
+    }
+  }
+
+  &__icon {
+    width: 14px;
+    height: 15px;
   }
 }
 
@@ -90,4 +130,17 @@
 .stickers-item-plus {
   width: 40%;
   transition: 0.3s all;
+}
+
+@media screen and (max-width: 1300px) {
+  .stickers-tab {
+    width: 48%;
+  }
+}
+
+@media screen and (max-width: 1150px) {
+  .stickers-tab {
+    width: 100%;
+    margin-bottom: 0.7rem;
+  }
 }

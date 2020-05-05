@@ -12,6 +12,8 @@ import useMediaStore from '../../hooks/useMediaStore';
 import useModalStore from '../../hooks/useModalStore';
 
 import plusIcon from '../../../public/static/svgImages/plus-circle.svg';
+import trashIcon from '../../../public/static/svgImages/trash.svg';
+import addIcon from '../../../public/static/svgImages/add-white.svg';
 
 const Content = () => {
   const [isDisabledUpload, setIsDisabledUpload] = useState();
@@ -50,6 +52,14 @@ const Content = () => {
     disabled: false,
   });
 
+  const onDelete = (id) => {
+    console.log(id);
+  };
+
+  const onSelect = (item) => {
+    console.log(item);
+  };
+
   return (
     <div className="stickers-content">
       {isSuperAdmin && (
@@ -73,7 +83,28 @@ const Content = () => {
       )}
       {
         items.map(item => (
-          <div className="stickers-content__item" key={item._id} />
+          <div className="stickers-content__item" key={item._id}>
+            {
+              isSuperAdmin ? (
+                <div className="stickers-content__actions">
+                  <button className="stickers-content__delete" onClick={() => onDelete(item._id)}>
+                    <SVGInline
+                      className="stickers-content__icon"
+                      svg={trashIcon}
+                    />
+                  </button>
+                  <button className="stickers-content__append" onClick={() => onSelect(item)}>
+                    <SVGInline
+                      className="stickers-content__icon"
+                      svg={addIcon}
+                    />
+                  </button>
+                </div>
+              ) : (
+                <button type="button" className="animation-preview__add" />
+              )
+            }
+          </div>
         ))
       }
     </div>
