@@ -26,7 +26,8 @@ const Content = () => {
 
     setIsDisabledUpload(true);
     Promise.all(acceptedFiles.map(async data => {
-      const asset = await uploadMedia({ data });
+      const kind = 'json';
+      const asset = await uploadMedia({ data, undefined, kind });
       // открыть окно
       //
       console.log("asset", asset);
