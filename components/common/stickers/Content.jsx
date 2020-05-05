@@ -23,7 +23,8 @@ const Content = () => {
 
   useEffect(() => {
     getJsonAssets()
-      .then(itemsData => setItems(itemsData));
+      .then(itemsData => setItems(itemsData))
+      .catch(e => showError(e.message));
   }, []);
 
   // === Drag and Drop ===
@@ -36,7 +37,8 @@ const Content = () => {
       async function saveSticker(kind) {
         await jsonAsset({ url: asset.url, preview: asset.preview }, kind);
         getJsonAssets()
-          .then(itemsData => setItems(itemsData));
+          .then(itemsData => setItems(itemsData))
+          .catch(e => showError(e.message));
       }
     }))
       .catch(e => showError(e.message));

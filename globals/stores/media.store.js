@@ -35,7 +35,7 @@ export default class Media extends BaseStore {
         });
       return data;
     } catch (e) {
-      console.error(e);
+      throw new Error('An error occurred while loading items.');
     }
   };
 
