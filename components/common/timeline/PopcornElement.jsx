@@ -81,9 +81,7 @@ const PopcornElement = observer(({ item }) => {
       {...rest}
     >
       <span className="popcorn-element-name">
-        {item.title && item.type === POPCORN_ELEMENT_TYPES.PERSONALIZED_IMAGE
-          ? item.title
-          : item.type}
+        {item.title || item.htmlText || item.type}
       </span>
       {getGridItem(ANIMATION_TYPES.IN)}
       {getGridItem(ANIMATION_TYPES.IDLE)}
