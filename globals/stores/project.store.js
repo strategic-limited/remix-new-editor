@@ -77,6 +77,10 @@ export default class ProjectStore extends BaseStore {
 
   @observable isLoading = false;
 
+  @observable isRemix = false;
+
+  @observable remixedFrom = null;
+
   @observable projectData = {};
 
   @observable layers;
@@ -566,6 +570,36 @@ export default class ProjectStore extends BaseStore {
             'on-behalf': this.currentUser.id,
           },
         });
+      this.setProjectData(JSON.parse(this.item.project.data));
+    } catch (e) {
+      this.item = defaultItem;
+      this.setProjectData(this.item.project.data);
+      throw e;
+    }
+    return this.item;
+  };
+
+  @action
+  remix = async (projectId) => {
+    if (!projectId) {
+      this.modified = true;
+      this.item = defaultItem;
+      this.setProjectData(this.item.project.data);
+      return this.item;
+    }
+    const path = `/api/makes/${projectId}/remix`;
+    try {
+      this.item = await this.request(
+        path, {
+          method: 'GET',
+          headers: {
+            'on-behalf': this.currentUser.id,
+          },
+        });
+      this.modified = true;
+      this.isRemix = true;
+      this.item.title = `Remix of ${this.item.title}`;
+      this.remixedFrom = this.item.project._id;
       this.setProjectData(JSON.parse(this.item.project.data));
     } catch (e) {
       this.item = defaultItem;

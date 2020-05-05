@@ -28,6 +28,10 @@ const getOne = async (store, id) => {
   await store.getOne(id);
 };
 
+const remix = async (store, id) => {
+  await store.remix(id);
+};
+
 const Home = observer(() => {
   const { pathname, query: { project }, push } = useRouter();
   const projectStore = useProjectStore();
@@ -45,7 +49,7 @@ const Home = observer(() => {
     }
   }, []);
 
-  const asyncHero = useAsync(getOne, [projectStore, project]);
+  const asyncHero = useAsync(pathname !== ROUTES.remix ? getOne : remix, [projectStore, project]);
 
   const {
     setLibraryType,
