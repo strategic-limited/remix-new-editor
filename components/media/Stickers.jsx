@@ -11,10 +11,8 @@ const Stickers = () => {
   return (
     <div className="stickers">
       <p className="stickers-title">Add stickers</p>
-      <div className="stickers__container">
-        <Tabs />
-        <Content />
-      </div>
+      <Tabs />
+      <Content />
     </div>
   );
 };

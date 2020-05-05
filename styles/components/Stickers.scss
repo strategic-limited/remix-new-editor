@@ -27,10 +27,6 @@
   text-align: left;
 }
 
-.stickers__container {
-  padding-left: 1rem;
-}
-
 .stickers-tabs {
   display: flex;
   justify-content: space-between;
@@ -39,7 +35,7 @@
 
 .stickers-tab {
   @include reset-button;
-  width: 32%;
+  width: 23%;
   min-height: 1.61rem;
   border: 1px solid #EB5054;
   border-radius: 4px;
@@ -55,7 +51,7 @@
 
 .stickers-content {
   @include tiny-scrollbar;
-  max-height: 40%;
+  max-height: 78%;
   overflow-y: auto;
   display: flex;
   flex-wrap: wrap;
@@ -71,4 +67,27 @@
     margin-right: 0.64em;
     margin-bottom: 0.64em;
   }
+}
+
+.stickers-content__add {
+  background: #3E3E51;
+  cursor: pointer;
+  outline: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: 0.3s all;
+
+  &--active .stickers-item-plus {
+    width: 50%;
+  }
+
+  &--disaable {
+    opacity: 0.5;
+  }
+}
+
+.stickers-item-plus {
+  width: 40%;
+  transition: 0.3s all;
 }

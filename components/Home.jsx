@@ -82,6 +82,7 @@ const Home = observer(() => {
       case WINDOW_TYPES.IMAGE: {
         return <Library />;
       }
+      case WINDOW_TYPES.STICKERS:
       case WINDOW_TYPES.ANIMATED_EMOJI:
       case WINDOW_TYPES.STATIC_EMOJI:
       case WINDOW_TYPES.FLAGS:
