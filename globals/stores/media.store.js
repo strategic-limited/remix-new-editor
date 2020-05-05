@@ -23,6 +23,22 @@ export default class Media extends BaseStore {
     }
   };
 
+  getJsonAssets = async (page = 1) => {
+    try {
+      const data = await this.request(
+        `/api/presets?page=${page}`,
+        {
+          method: 'GET',
+          headers: {
+            'on-behalf': this.currentUser.id,
+          },
+        });
+      return data;
+    } catch (e) {
+      console.error(e);
+    }
+  };
+
   mergeMedia = async (videoSrc, audioSrc) => {
     try {
       await this.selfRequest(

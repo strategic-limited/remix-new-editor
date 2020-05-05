@@ -4,21 +4,19 @@ import PropTypes from '../../lib/PropTypes';
 import { STICKERS_TABS } from '../../lib/constants/stickers';
 
 import useUIStore from '../hooks/useUIStore';
-import useMediaStore from '../hooks/useMediaStore';
 
 import FieldBuilder from '../form/FieldBuilder';
 import { LibrarySpinner } from '../media/Loader';
 import { showError, showSuccess } from '../../lib/services/alertService';
 
-const SaveStickerModal = ({ options: { url, preview }, handleClose }) => {
-  const { jsonAsset } = useMediaStore();
+const SaveStickerModal = ({ options: { asset, saveSticker }, handleClose }) => {
   const { secondaryWindowType: activeKind } = useUIStore();
 
   const [kindInput, setKindInput] = useState({
     value: activeKind,
     label: activeKind,
   });
-  const [previewInput, setPreviewInput] = useState(preview);
+  const [previewInput, setPreviewInput] = useState(asset.preview);
   const [nameInput, setNameInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
 
@@ -30,7 +28,7 @@ const SaveStickerModal = ({ options: { url, preview }, handleClose }) => {
   const handleSave = async () => {
     setIsLoading(true);
     try {
-      await jsonAsset({ url, preview }, kindInput.value);
+      saveSticker(kindInput.value);
       handleClose();
       showSuccess('Saved!');
     } catch (e) {
@@ -71,7 +69,7 @@ const SaveStickerModal = ({ options: { url, preview }, handleClose }) => {
       <FieldBuilder
         name="url"
         type="input"
-        value={url}
+        value={asset.url}
         placeholder="Url"
         disabled
         className="save-sticker__field"
@@ -89,8 +87,11 @@ const SaveStickerModal = ({ options: { url, preview }, handleClose }) => {
 
 SaveStickerModal.propTypes = {
   options: PropTypes.shape({
-    url: PropTypes.string.isRequired,
-    preview: PropTypes.string,
+    asset: PropTypes.shape({
+      url: PropTypes.string.isRequired,
+      preview: PropTypes.string,
+    }).isRequired,
+    saveSticker: PropTypes.func.isRequired,
   }).isRequired,
   handleClose: PropTypes.func.isRequired,
 };

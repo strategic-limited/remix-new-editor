@@ -1,11 +1,11 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useDropzone } from 'react-dropzone';
 import classnames from 'classnames';
 import SVGInline from 'react-svg-inline';
 
 import mediaConstants from '../../../lib/constants/media';
 import { SAVE_STICKER_MODAL } from '../../../lib/constants/modals';
-import { showError, showSuccess } from '../../../lib/services/alertService';
+import { showError } from '../../../lib/services/alertService';
 
 import useUserStore from '../../hooks/useUserStore';
 import useMediaStore from '../../hooks/useMediaStore';
@@ -15,28 +15,29 @@ import plusIcon from '../../../public/static/svgImages/plus-circle.svg';
 
 const Content = () => {
   const [isDisabledUpload, setIsDisabledUpload] = useState();
+  const [items, setItems] = useState([]);
+
   const { openModal } = useModalStore();
   const { isSuperAdmin } = useUserStore();
-  const {
-    uploadMedia,
-    storeAsset,
-    jsonAsset,
-  } = useMediaStore();
+  const { uploadMedia, getJsonAssets, jsonAsset } = useMediaStore();
+
+  useEffect(() => {
+    getJsonAssets()
+      .then(itemsData => setItems(itemsData));
+  }, []);
 
   // === Drag and Drop ===
   const onDrop = (acceptedFiles) => {
-    const elements = [];
-    const elementsIds = [];
-
     setIsDisabledUpload(true);
     Promise.all(acceptedFiles.map(async data => {
       const asset = await uploadMedia({ data });
-      openModal(SAVE_STICKER_MODAL, asset);
+      openModal(SAVE_STICKER_MODAL, { asset, saveSticker });
 
-      // const fileExtension = item.url.match(/\.[0-9a-z]{1,5}$/)[0];
-      // elements.push(item);
-      // elementsIds.push(item._id);
-      // return fileExtension;
+      async function saveSticker(kind) {
+        await jsonAsset({ url: asset.url, preview: asset.preview }, kind);
+        getJsonAssets()
+          .then(itemsData => setItems(itemsData));
+      }
     }))
       .catch(e => showError(e.message));
   };
@@ -68,27 +69,11 @@ const Content = () => {
           />
         </div>
       )}
-      <div className="stickers-content__item"></div>
-      <div className="stickers-content__item"></div>
-      <div className="stickers-content__item"></div>
-      <div className="stickers-content__item"></div>
-      <div className="stickers-content__item"></div>
-      <div className="stickers-content__item"></div>
-      <div className="stickers-content__item"></div>
-      <div className="stickers-content__item"></div>
-      <div className="stickers-content__item"></div>
-      <div className="stickers-content__item"></div>
-      <div className="stickers-content__item"></div>
-      <div className="stickers-content__item"></div>
-      <div className="stickers-content__item"></div>
-      <div className="stickers-content__item"></div>
-      <div className="stickers-content__item"></div>
-      <div className="stickers-content__item"></div>
-      <div className="stickers-content__item"></div>
-      <div className="stickers-content__item"></div>
-      <div className="stickers-content__item"></div>
-      <div className="stickers-content__item"></div>
-      <div className="stickers-content__item"></div>
+      {
+        items.map(item => (
+          <div className="stickers-content__item" key={item._id} />
+        ))
+      }
     </div>
   );
 };
