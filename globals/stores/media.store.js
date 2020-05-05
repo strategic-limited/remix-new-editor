@@ -147,7 +147,7 @@ export default class Media extends BaseStore {
         },
       );
     } catch (e) {
-      console.error(e);
+      throw new Error(e.message);
     }
     return asset;
   };

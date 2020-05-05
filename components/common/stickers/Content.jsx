@@ -4,14 +4,18 @@ import classnames from 'classnames';
 import SVGInline from 'react-svg-inline';
 
 import mediaConstants from '../../../lib/constants/media';
+import { SAVE_STICKER_MODAL } from '../../../lib/constants/modals';
+import { showError, showSuccess } from '../../../lib/services/alertService';
 
 import useUserStore from '../../hooks/useUserStore';
 import useMediaStore from '../../hooks/useMediaStore';
+import useModalStore from '../../hooks/useModalStore';
 
 import plusIcon from '../../../public/static/svgImages/plus-circle.svg';
 
 const Content = () => {
   const [isDisabledUpload, setIsDisabledUpload] = useState();
+  const { openModal } = useModalStore();
   const { isSuperAdmin } = useUserStore();
   const {
     uploadMedia,
@@ -26,18 +30,15 @@ const Content = () => {
 
     setIsDisabledUpload(true);
     Promise.all(acceptedFiles.map(async data => {
-      const kind = 'json';
-      const asset = await uploadMedia({ data, undefined, kind });
-      // открыть окно
-      //
-      console.log("asset", asset);
-      const item = await jsonAsset(asset);
-      console.log("item", item);
+      const asset = await uploadMedia({ data });
+      openModal(SAVE_STICKER_MODAL, asset);
+
       // const fileExtension = item.url.match(/\.[0-9a-z]{1,5}$/)[0];
       // elements.push(item);
       // elementsIds.push(item._id);
       // return fileExtension;
     }))
+      .catch(e => showError(e.message));
   };
 
   const { getRootProps, getInputProps, isDragActive } = useDropzone({
@@ -59,7 +60,7 @@ const Content = () => {
             },
           )}
         >
-          <input {...getInputProps()} disabled={isDisabledUpload} />
+          <input {...getInputProps()} disabled={isDisabledUpload} multiple={false} />
           <SVGInline
             className="stickers-item-plus"
             svg={plusIcon}
