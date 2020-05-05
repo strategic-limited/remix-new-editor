@@ -30,7 +30,7 @@ const SaveStickerModal = ({ options: { url, preview }, handleClose }) => {
   const handleSave = async () => {
     setIsLoading(true);
     try {
-      const data = await jsonAsset({ url, preview }, kindInput.value);
+      await jsonAsset({ url, preview }, kindInput.value);
       handleClose();
       showSuccess('Saved!');
     } catch (e) {
