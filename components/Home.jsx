@@ -29,7 +29,7 @@ const getOne = async (store, id) => {
 };
 
 const remixOne = async (store, id) => {
-  await store.remix(id);
+  await store.remixOne(id);
 };
 
 const Home = observer(() => {
@@ -59,7 +59,7 @@ const Home = observer(() => {
   } = uiStore;
 
   const {
-    item: { ratio: { width, height } = DEFAULT_RATIO },
+    item: { ratio: { width, height } = DEFAULT_RATIO, allowedSocials },
     updateItem,
     updateAnimation,
     isLoading,
@@ -99,6 +99,9 @@ const Home = observer(() => {
         setWideWindow,
         addElement,
         optinCodeEnabled,
+      },
+      project: {
+        allowedSocials,
         modified,
       },
     });
