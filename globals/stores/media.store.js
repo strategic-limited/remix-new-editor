@@ -151,4 +151,58 @@ export default class Media extends BaseStore {
     }
     return asset;
   };
+
+  // uploadJson = async ({ data }) => {
+  //   let asset;
+  //   try {
+  //     const headers = {};
+  //     let body;
+  //
+  //     if (typeof data === 'string') {
+  //       body = { [data.indexOf('data:') === 0 ? 'dataUri' : 'srcUrl']: data };
+  //       return new Error();
+  //     } else {
+  //       const fd = new FormData();
+  //       fd.append('media', data);
+  //       body = fd;
+  //     }
+  //
+  //     asset = await this.selfRequest('/api/json',
+  //       {
+  //         method: 'PUT',
+  //         headers,
+  //         body,
+  //       },
+  //     );
+  //   } catch (e) {
+  //     console.error(e);
+  //   }
+  //   return asset;
+  // };
+
+  jsonAsset = async (item) => {
+    const extra = {};
+    const source = [];
+    source.push(item.url);
+    extra.source = [`${source.join('|')}`];
+
+    let asset;
+    try {
+      asset = await this.request('/api/presets',
+        {
+          method: 'POST',
+          headers: {
+            'on-behalf': this.currentUser.id,
+          },
+          body: {
+            type: 'staticEmoji',
+            data: JSON.stringify(extra),
+          },
+        },
+      );
+    } catch (e) {
+      console.error(e);
+    }
+    return asset;
+  }
 }

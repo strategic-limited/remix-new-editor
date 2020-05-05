@@ -16,6 +16,7 @@ const Content = () => {
   const {
     uploadMedia,
     storeAsset,
+    jsonAsset,
   } = useMediaStore();
 
   // === Drag and Drop ===
@@ -26,32 +27,16 @@ const Content = () => {
     setIsDisabledUpload(true);
     Promise.all(acceptedFiles.map(async data => {
       const asset = await uploadMedia({ data });
-      const item = await storeAsset(asset, activeTab);
-      const fileExtension = item.url.match(/\.[0-9a-z]{1,5}$/)[0];
-      elements.push(item);
-      elementsIds.push(item._id);
-      return fileExtension;
-    })).then(fileExtension => {
-      const extension = fileExtension[fileExtension.length - 1];
-
-      Object.keys(tabItems).forEach((item, i) => {
-        tabItems[item].formats.forEach(format => {
-          if (format === extension) {
-            setActiveTab(Object.keys(tabItems)[i]);
-          } else {
-            setItems([
-              ...elements,
-              ...items,
-            ]);
-            setUploadedItems([
-              ...uploadedItems,
-              ...elementsIds,
-            ]);
-          }
-        });
-      });
-    }).catch(err => showError(err.message))
-      .finally(() => setIsDisabledUpload(false));
+      // открыть окно
+      //
+      console.log("asset", asset);
+      const item = await jsonAsset(asset);
+      console.log("item", item);
+      // const fileExtension = item.url.match(/\.[0-9a-z]{1,5}$/)[0];
+      // elements.push(item);
+      // elementsIds.push(item._id);
+      // return fileExtension;
+    }))
   };
 
   const { getRootProps, getInputProps, isDragActive } = useDropzone({
