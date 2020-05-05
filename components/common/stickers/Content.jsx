@@ -15,6 +15,8 @@ import plusIcon from '../../../public/static/svgImages/plus-circle.svg';
 import trashIcon from '../../../public/static/svgImages/trash.svg';
 import addIcon from '../../../public/static/svgImages/add-white.svg';
 
+import LottiePlayer from './LottiePlayer';
+
 const Content = () => {
   const [isDisabledUpload, setIsDisabledUpload] = useState();
   const [items, setItems] = useState([]);
@@ -84,6 +86,7 @@ const Content = () => {
       {
         items.map(item => (
           <div className="stickers-content__item" key={item._id}>
+            <LottiePlayer url={item.data} />
             {
               isSuperAdmin ? (
                 <div className="stickers-content__actions">
