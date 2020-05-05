@@ -12,11 +12,11 @@ const Tabs = () => {
     <div className="stickers-tabs">
       {Object.keys(STICKERS_TABS).map(item => (
         <button
-          className={classnames('stickers-tab', { 'stickers-tab-active': STICKERS_TABS[item] === activeTab })}
-          onClick={() => openStickers(STICKERS_TABS[item])}
-          key={STICKERS_TABS[item]}
+          className={classnames('stickers-tab', { 'stickers-tab-active': STICKERS_TABS[item].value === activeTab })}
+          onClick={() => openStickers(STICKERS_TABS[item].value)}
+          key={STICKERS_TABS[item].value}
         >
-          {STICKERS_TABS[item]}
+          {STICKERS_TABS[item].label}
         </button>
       ))}
     </div>

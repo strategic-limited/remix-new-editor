@@ -24,13 +24,13 @@ const SaveStickerModal = ({ options: { url, preview }, handleClose }) => {
 
   const kindArr = [];
   Object.keys(STICKERS_TABS).forEach(item => {
-    kindArr.push({ value: STICKERS_TABS[item], label: STICKERS_TABS[item] });
+    kindArr.push({ value: STICKERS_TABS[item].value, label: STICKERS_TABS[item].label });
   });
 
   const handleSave = async () => {
     setIsLoading(true);
     try {
-      await jsonAsset({ url, preview });
+      const data = await jsonAsset({ url, preview }, kindInput.value);
       handleClose();
       showSuccess('Saved!');
     } catch (e) {

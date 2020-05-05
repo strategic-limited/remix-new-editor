@@ -152,12 +152,7 @@ export default class Media extends BaseStore {
     return asset;
   };
 
-  jsonAsset = async (item) => {
-    const extra = {};
-    const source = [];
-    source.push(item.url);
-    extra.source = [`${source.join('|')}`];
-
+  jsonAsset = async (item, kind) => {
     let asset;
     try {
       asset = await this.request('/api/presets',
@@ -167,8 +162,8 @@ export default class Media extends BaseStore {
             'on-behalf': this.currentUser.id,
           },
           body: {
-            type: 'staticEmoji',
-            data: JSON.stringify(extra),
+            type: kind,
+            data: item.url,
           },
         },
       );
