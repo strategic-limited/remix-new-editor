@@ -28,18 +28,18 @@ const getOne = async (store, id) => {
   await store.getOne(id);
 };
 
-const remix = async (store, id) => {
+const remixOne = async (store, id) => {
   await store.remix(id);
 };
 
 const Home = observer(() => {
-  const { pathname, query: { project }, push } = useRouter();
+  const { pathname, query: { project, remix }, push } = useRouter();
   const projectStore = useProjectStore();
   const uiStore = useUIStore();
   const { openModal, closeModal } = useModalStore();
 
   React.useEffect(() => {
-    if (!project && pathname !== ROUTES.edit && pathname !== ROUTES.remix) {
+    if (!project && pathname !== ROUTES.edit) {
       push({
         pathname: ROUTES.edit,
       },
@@ -49,7 +49,7 @@ const Home = observer(() => {
     }
   }, []);
 
-  const asyncHero = useAsync(pathname !== ROUTES.remix ? getOne : remix, [projectStore, project]);
+  const asyncHero = useAsync(project ? getOne : remixOne, [projectStore, project || remix]);
 
   const {
     setLibraryType,
