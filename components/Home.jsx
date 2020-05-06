@@ -55,7 +55,7 @@ const Home = observer(() => {
   } = uiStore;
 
   const {
-    item: { ratio: { width, height } = DEFAULT_RATIO },
+    item: { ratio: { width, height } = DEFAULT_RATIO, allowedSocials },
     updateItem,
     updateAnimation,
     isLoading,
@@ -84,7 +84,7 @@ const Home = observer(() => {
         return null;
       }
     }
-  }, [secondaryWindowType]);
+  }, [secondaryWindowType, updateAnimation]);
 
   const toolbarContent = React.useMemo(() => {
     const items = toolbarItems({
@@ -94,8 +94,11 @@ const Home = observer(() => {
         setLibraryType,
         setWideWindow,
         addElement,
-        optinCodeEnabled,
+      },
+      project: {
+        allowedSocials,
         modified,
+        optinCodeEnabled,
       },
     });
     return items && items.length ? items : [];
