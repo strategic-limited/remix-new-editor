@@ -14,6 +14,7 @@ const FacebookLogin = ({ provider, nextStage, setStage }) => (
       className="go-button fb-login"
       onClick={async () => {
         try {
+          console.info('login');
           await provider.logIn(DEFAULT_PERMISSIONS);
           nextStage();
           console.info('login: next stage');
