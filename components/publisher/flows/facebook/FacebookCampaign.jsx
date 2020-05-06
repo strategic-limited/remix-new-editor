@@ -157,6 +157,7 @@ const FacebookCampaign = observer(({
 
     let nextStageIdx = Math.min(currentStageIndex + 1, STAGES.length - 1);
     if (currentStage.key === FACEBOOK_LOGIN) {
+      console.info('login: correcxt key');
       switch (embedLocation.key) {
         case FACEBOOK_PAGE:
           nextStageIdx = STAGES.findIndex(item => item.key === FACEBOOK_PAGE);
