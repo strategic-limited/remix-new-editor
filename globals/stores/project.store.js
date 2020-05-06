@@ -55,6 +55,7 @@ const defaultItem = {
     },
   },
   ratio: DEFAULT_RATIO,
+  remixedFrom: null,
 };
 
 // TODO: remove the fake data when ready
@@ -77,10 +78,6 @@ export default class ProjectStore extends BaseStore {
 
   @observable isLoading = false;
 
-  @observable isRemix = false;
-
-  @observable remixedFrom = null;
-
   @observable projectData = {};
 
   @observable layers;
@@ -94,6 +91,8 @@ export default class ProjectStore extends BaseStore {
   @observable popcorn = {};
 
   @observable modified = false;
+
+  @observable remixedFromUrl = null;
 
   // TODO: remove the fake data when ready
   @observable personalizations = new Set(
@@ -603,9 +602,9 @@ export default class ProjectStore extends BaseStore {
           },
         });
       this.modified = true;
-      this.isRemix = true;
       this.item.title = `Remix of ${this.item.title}`;
-      this.remixedFrom = this.item.project._id;
+      this.item.remixedFrom = this.item.project._id;
+      this.remixedFromUrl = `${window.location.protocol}//${this.common.self}/edit?project=${this.item._id}`;
       this.setProjectData(JSON.parse(this.item.project.data));
     } catch (e) {
       this.item = defaultItem;
