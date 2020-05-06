@@ -202,7 +202,6 @@ export default class ProjectStore extends BaseStore {
     });
     this.updateElement(elementId, options);
     this.updatePopcorn(elementId, options);
-    console.info(this.popcorn);
   };
 
   @action
@@ -294,7 +293,6 @@ export default class ProjectStore extends BaseStore {
     this.popcorn = window.Popcorn.smart(target,
       this.popcornObject.mediaUrlsString, this.popcornObject.mediaPopcornOptions);
     this.attach(target);
-    console.info(this.popcorn);
   };
 
   generatePopcornObject = () => {
