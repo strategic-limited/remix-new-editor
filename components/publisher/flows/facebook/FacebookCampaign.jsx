@@ -150,7 +150,7 @@ const FacebookCampaign = observer(({
     }
   };
 
-  const nextStage = async () => {
+  const nextStage = () => {
     if (currentStage.key === STAGES[STAGES.length - 1].key) {
       return sharePost();
     }

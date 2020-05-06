@@ -17,6 +17,7 @@ const FacebookLogin = ({ provider, nextStage, setStage }) => (
           await provider.logIn(DEFAULT_PERMISSIONS);
           nextStage();
         } catch (e) {
+          console.info(e);
           setStage(FACEBOOK_LOGIN);
         }
       }}
