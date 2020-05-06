@@ -55,9 +55,6 @@ const defaultItem = {
   ratio: DEFAULT_RATIO,
 };
 
-// TODO: remove the fake data when ready
-const mockPersonalizations = ['FIRSTNAME', 'LASTNAME', 'GENDER', 'FIRSTNAME', 'GEOCOUNTRY'];
-
 const PAUSE_PLUGIN_TIME_MARGIN = 0.5;
 
 const DEFAULT_DURATION = 5;
