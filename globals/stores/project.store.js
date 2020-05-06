@@ -590,7 +590,6 @@ export default class ProjectStore extends BaseStore {
     return acceptableSources.includes(extension);
   })[0];
 
-
   @action
   attach = (target) => {
     this.popcornObject.popcornElements.forEach((element) => {

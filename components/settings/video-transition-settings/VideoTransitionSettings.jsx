@@ -2,138 +2,97 @@ import * as React from 'react';
 import { observer } from 'mobx-react';
 import captureVideoFrame from 'capture-video-frame';
 import { Player, ControlBar } from 'video-react';
-import createTexture from 'gl-texture2d';
-import createTransition from 'gl-transition';
-import transitions from 'gl-transitions';
 
 import PropTypes from '../../../lib/PropTypes';
 import FieldBuilder from '../../form/FieldBuilder';
 import { FROM, KIND, TO } from '../../../lib/constants/popcorn';
 import useMediaStore from '../../hooks/useMediaStore';
-
-// TODO: move to helpers
-const loadImage = async src => new Promise((resolve, reject) => {
-  const img = new Image();
-  img.setAttribute('crossOrigin', 'anonymous');
-  img.onload = () => resolve(img);
-  img.onerror = reject;
-  img.onabort = reject;
-  img.src = src;
-});
+import useProjectStore from '../../hooks/useProjectStore';
+import { TRANSITION_TIMELINE_OFFSET } from '../../../lib/constants/settings/video-transition';
+import { loadImage } from '../../../lib/requestCreator';
+import { makeTransition, playTransition } from '../../../lib/utils/transition';
 
 const VideoTransitionSettings = observer(({ element, update, fields, find }) => {
+  const { findAndUpdate } = useProjectStore();
+  const { uploadMedia } = useMediaStore();
+
   const [isCaptured, setIsCaptured] = React.useState(false);
   const [isPlaying, setIsPlaying] = React.useState(false);
-  const [images, setImages] = React.useState({ to: null, from: null });
+  const [transition, setTransition] = React.useState(null);
+
+  const newFromEnd = React.useRef(null);
+  const newToStart = React.useRef(null);
+
+  const imageFrom = React.useRef(null);
+  const imageTo = React.useRef(null);
   const fromPlayer = React.useRef(null);
   const toPlayer = React.useRef(null);
   const canvasEl = React.useRef(null);
-  const { uploadMedia } = useMediaStore();
-
-  async function makeTransition() {
-    const { from: fromFrame, to: toFrame } = images;
-    const { kind } = element.popcornOptions || 'cube';
-    const { current: canvas } = canvasEl;
-
-    const imageFrom = await loadImage(fromFrame.dataUri);
-    const imageTo = await loadImage(toFrame.dataUri);
-
-    try {
-      const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
-      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
-      const buffer = gl.createBuffer();
-      gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-      gl.bufferData(
-        gl.ARRAY_BUFFER,
-        new Float32Array([-1, -1, -1, 4, 4, -1]), // see a-big-triangle
-        gl.STATIC_DRAW,
-      );
-      gl.viewport(0, 0, canvas.width, canvas.height);
-
-      const from = createTexture(gl, imageFrom);
-      from.minFilter = gl.LINEAR;
-      from.magFilter = gl.LINEAR;
-
-      const to = createTexture(gl, imageTo);
-      to.minFilter = gl.LINEAR;
-      to.magFilter = gl.LINEAR;
-
-      const transition = createTransition(gl, transitions.find(t => t.name === kind));
-      // https://github.com/gl-transitions/gl-transitions/blob/master/transitions/cube.glsl
-
-      // animates forever!
-      const loop = (t) => {
-        if (isPlaying) {
-          requestAnimationFrame(loop);
-        }
-        // requestAnimationFrame(loop);
-        transition.draw(
-          (t / 1000) % 1,
-          from,
-          to,
-          canvas.width,
-          canvas.height,
-          { persp: 1.5, unzoom: 0.6 },
-        );
-      };
-      // if (isPlaying) {
-      requestAnimationFrame(loop);
-      // }
-    } catch (e) {
-      console.log(e);
-    }
-  }
-
-  React.useEffect(() => {
-    (async () => {
-      if (element.popcornOptions.kind && images.from && images.to) {
-        await makeTransition();
-      }
-    })();
-  }, [isPlaying]);
-
-  console.log('VideoTransitionSettings element ', element);
 
   const { popcornOptions: values } = element || {};
 
-  React.useEffect(() => {
-    // TODO: handle images loading on first render if the images were already stored in element
-  }, []);
+  const { current: from } = imageFrom;
+  const { current: to } = imageTo;
+
+  const { kind, start, end, fromUrl, toUrl } = values;
+
+  const duration = React.useMemo(() => end - start, [start, end]);
 
   const fromVideo = React.useMemo(() => {
-    const { popcornOptions } = element || {};
-
-    if (popcornOptions) {
-      return find(popcornOptions.from);
+    if (values) {
+      return find(values.from);
     }
     return null;
-  }, [element]);
+  }, [values]);
 
   const toVideo = React.useMemo(() => {
-    const { popcornOptions } = element || {};
-
-    if (popcornOptions) {
-      return find(popcornOptions.to);
+    if (values) {
+      return find(values.to);
     }
     return null;
-  }, [element]);
+  }, [values]);
 
   React.useEffect(() => {
-    const { start, end } = fromVideo.popcornOptions;
-    if (fromPlayer && fromPlayer.current) {
-      // fromPlayer.current.video.video.setAttribute('crossOrigin', 'anonymous');
-      fromPlayer.current.video.seek(end - start - 1);
+    const { current: canvas } = canvasEl;
+    if (from && to && canvas && kind) {
+      setTransition(makeTransition({ canvas, kind, from: from.dataUri, to: to.dataUri }));
     }
-  }, [fromVideo]);
+  }, [from, to, canvasEl, kind]);
+
+  React.useEffect(() => {
+    const { current: canvas } = canvasEl;
+    if (isPlaying && transition && canvas && duration) {
+      playTransition({ canvas, duration, ...transition, callback: () => setIsPlaying(false) });
+    } else {
+      setIsPlaying(false);
+    }
+  }, [duration, isPlaying, transition]);
+
+  React.useEffect(() => {
+    (async () => {
+      if (fromUrl && toUrl) {
+        await Promise.all([
+          imageFrom.current = { dataUri: await loadImage(fromUrl) },
+          imageTo.current = { dataUri: await loadImage(toUrl) },
+        ]);
+        setIsCaptured(true);
+      }
+    })();
+  }, [fromUrl, toUrl]);
+
+  React.useEffect(() => {
+    if (fromPlayer && fromPlayer.current) {
+      fromPlayer.current.video.seek(duration - 0.5);
+    }
+  }, [duration, fromVideo]);
 
   React.useEffect(() => {
     if (toPlayer && toPlayer.current) {
-      // toPlayer.current.video.video.setAttribute('crossOrigin', 'anonymous');
-      toPlayer.current.video.seek(1);
+      toPlayer.current.video.seek(0.5);
     }
   }, [toVideo]);
 
-  const handleCaptureClick = async () => {
+  const handleCaptureClick = React.useCallback(async () => {
     setIsPlaying(false);
     if (isCaptured) {
       return setIsCaptured(false);
@@ -143,31 +102,87 @@ const VideoTransitionSettings = observer(({ element, update, fields, find }) => 
 
     if (fromVideo) {
       fromFrame = captureVideoFrame(fromVideo.id, 'png');
+      const { player } = fromPlayer.current.getState();
+      newFromEnd.current = player.currentTime;
+      imageFrom.current = {
+        ...fromFrame,
+        dataUri: await loadImage(fromFrame.dataUri),
+      };
     }
     if (toVideo) {
       toFrame = captureVideoFrame(toVideo.id, 'png');
+      const { player } = toPlayer.current.getState();
+      newToStart.current = player.currentTime;
+      imageTo.current = {
+        ...toFrame,
+        dataUri: await loadImage(toFrame.dataUri),
+      };
     }
-
-    setImages({ from: fromFrame, to: toFrame });
 
     return setIsCaptured(true);
-  };
+  }, [fromVideo, isCaptured, toVideo]);
 
-  const handleSave = React.useCallback(async () => {
-    const { from, to } = images;
+  const handleSave = React.useCallback(
+    async () => {
+      // 1. upload images
+      if (from && to) {
+        const [fromImageResponse, toImageResponse] = await Promise.all([
+          ...(from.blob ? [uploadMedia({ data: from.blob })] : []),
+          ...(to.blob ? [uploadMedia({ data: to.blob })] : []),
+        ]);
 
-    if (from && to) {
-      const [fromImage, toImage] = await Promise.all([
-        uploadMedia({ data: from.blob }),
-        uploadMedia({ data: to.blob }),
-      ]);
+        const newFromUrl = fromImageResponse ? fromImageResponse.url : fromUrl;
+        const newToUrl = toImageResponse ? toImageResponse.url : toUrl;
 
-      update({
-        fromUrl: fromImage.url,
-        toUrl: toImage.url,
-      });
-    }
-  }, [images]);
+        const {
+          start: fromVideoStart,
+        } = fromVideo.popcornOptions;
+        const { from: toVideoFrom } = toVideo.popcornOptions;
+
+        // 2. Prepare to update the first video
+        const fromVideoNewOptions = {
+          end: fromVideoStart + newFromEnd.current,
+        };
+
+        const transitionStart = fromVideoNewOptions.end + TRANSITION_TIMELINE_OFFSET;
+        const transitionEnd = transitionStart + duration;
+
+        // 3. Prepare to update transition
+        const transitionOptions = {
+          fromUrl: newFromUrl || fromUrl,
+          toUrl: newToUrl || toUrl,
+          start: transitionStart,
+          end: transitionEnd,
+        };
+
+        // 4. Prepare to update the second video
+        const toVideoNewOptions = {
+          from: newToStart.current || toVideoFrom,
+          start: transitionOptions.end + TRANSITION_TIMELINE_OFFSET,
+        };
+
+        // 5. update From video end
+        await findAndUpdate(fromVideo.id, fromVideoNewOptions);
+
+        // 6. update transition element
+        await update(transitionOptions);
+
+        // 7. update To video start
+        await findAndUpdate(toVideo.id, toVideoNewOptions);
+
+        // 8. Clear time refs
+        newFromEnd.current = null;
+        newToStart.current = null;
+      }
+    },
+    [
+      duration,
+      from,
+      fromVideo,
+      to,
+      toVideo,
+    ],
+  );
 
   return (
     <div className="video-transition-form">
@@ -180,43 +195,15 @@ const VideoTransitionSettings = observer(({ element, update, fields, find }) => 
       )}
       {isCaptured ? (
         <React.Fragment>
-          {
-          //   values && values.fromUrl && (
-          //   <div
-          //     className="video-transition-preview"
-          //     style={{
-          //       backgroundImage: `url(${values.fromUrl})`,
-          //       backgroundRepeat: 'no-repeat',
-          //       backgroundSize: 'contain',
-          //       width: 300,
-          //       height: 300 * 0.5625,
-          //     }}
-          //   />
-          // )
-          }
-          {
-          //   values && values.toUrl && (
-          //   <div
-          //     className="video-transition-preview"
-          //     style={{
-          //       backgroundImage: `url(${values.toUrl})`,
-          //       backgroundRepeat: 'no-repeat',
-          //       backgroundSize: 'contain',
-          //       width: 300,
-          //       height: 300 * 0.5625,
-          //     }}
-          //   />
-          // )
-          }
           <canvas ref={canvasEl} width={300} height={300 * 0.5625} />
           <button
-            disabled={!images || !images.from || !images.to}
+            disabled={!(from && to)}
             type="button"
             onClick={() => setIsPlaying(!isPlaying)}
           >
             {isPlaying ? 'stop' : 'play'}
           </button>
-          <button type="button" onClick={handleSave}>
+          <button type="button" onClick={handleSave} disabled={!(from && to)}>
             save
           </button>
         </React.Fragment>
