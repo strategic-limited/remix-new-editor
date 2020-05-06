@@ -42,7 +42,7 @@ const FacebookCampaign = observer(({
   // Campaign initialization on first render
   React.useEffect(() => {
     updateCampaign({ embedLocation: FACEBOOK_EMBED_LOCATIONS[0] });
-  }, []);
+  }, [updateCampaign]);
 
   const {
     embedLocation,
@@ -124,7 +124,7 @@ const FacebookCampaign = observer(({
     return project;
   };
 
-  const canBypassStage = (stage) => {
+  const canBypassStage = useCallback((stage) => {
     if (isLoading) {
       return false;
     }
@@ -151,6 +151,8 @@ const FacebookCampaign = observer(({
   };
 
   const nextStage = () => {
+    console.info('login: next stage 2');
+    console.info(`currentStage ${currentStage.key}`);
     if (currentStage.key === STAGES[STAGES.length - 1].key) {
       return sharePost();
     }
@@ -192,14 +194,14 @@ const FacebookCampaign = observer(({
     setCurrentStageIndex(prevStageIdx);
   };
 
-  const setStage = async (stageKey) => {
+  const setStage = useCallback(async (stageKey) => {
     if (currentStage.key === stageKey) {
       return;
     }
 
     const nextStageIdx = STAGES.findIndex(item => item.key === stageKey);
     setCurrentStageIndex(nextStageIdx);
-  };
+  });
 
   const handleBackButtonClick = async () => {
     if (isLoading || currentStageIndex === 0) {
@@ -240,13 +242,7 @@ const FacebookCampaign = observer(({
       facebookPages,
       createTab,
     };
-  }, [
-    project,
-    embedLocation,
-    facebookPageTab,
-    selectedFbPage,
-    facebookPages,
-  ]);
+  }, [embedLocation, init, isAuthorized, nextStage, setStage, fetchPagesData, updateCampaign, getPageTabs, fetchUserData, project, facebookPageTab, selectedFbPage, facebookPages, createTab]);
 
   const stageProps = React.useMemo(() => ({
     settings,
@@ -265,10 +261,7 @@ const FacebookCampaign = observer(({
     handleBackButtonClick,
     handleNextButtonClick,
     canBypassStage,
-  }), [
-    settings,
-    project,
-  ]);
+  }), [settings, updateCampaign, project, logIn, fetchPagesData, getPageTabs, createTab, fetchUserData, setStage, nextStage, uploadFile, handleBackButtonClick, handleNextButtonClick, canBypassStage]);
 
   // bootstrap new stage
   React.useEffect(() => {
@@ -276,7 +269,7 @@ const FacebookCampaign = observer(({
     if (newStage && newStage.bootstrap) {
       newStage.bootstrap(bootstrapData);
     }
-  }, [currentStageIndex]);
+  }, [bootstrapData, currentStageIndex]);
 
   return (
     <CampaignStage
