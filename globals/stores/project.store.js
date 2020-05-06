@@ -6,15 +6,13 @@ import BaseStore from './base.store';
 import { emitter, emitterActions } from '../../lib/mitt/emitter';
 import blendModeConstants from '../../lib/constants/blendMode';
 
-import {
-  EMAIL_SKIP_TOKENS,
-} from '../../lib/constants/campaigns/constants';
 import { SEQUENCER } from '../../lib/constants/popcorn';
 import { isLayerFulfilled } from '../../lib/utils/project';
 import { NONE_CLASS } from '../../lib/constants/animations';
 import { SANTISECOND, MAX_ZINDEX, DEFAULT_RATIO, DEFAULT_CONTAINER } from '../../lib/constants/project';
 
 import MediaTypeDetector from '../../lib/utils/mediaTypeDetector';
+import { getCustomVarsFromMediaArr } from '../../lib/utils/tokens-helper';
 
 const defaultLayer = {
   name: '',
@@ -91,10 +89,7 @@ export default class ProjectStore extends BaseStore {
 
   @observable modified = false;
 
-  // TODO: remove the fake data when ready
-  @observable personalizations = new Set(
-    mockPersonalizations.filter(token => !EMAIL_SKIP_TOKENS.includes(token)),
-  );
+  getPersonalization = () => getCustomVarsFromMediaArr(this.projectData.media);
 
   generateUid = () => `${Date.now() / Math.random()}`;
 
@@ -718,7 +713,7 @@ export default class ProjectStore extends BaseStore {
             'on-behalf': this.currentUser.id,
           },
           body: {
-            ratio: this.item.ratio,
+            ...this.item,
             title: serializedData.name,
             description: serializedData.description,
             project: serializedData,
@@ -727,8 +722,10 @@ export default class ProjectStore extends BaseStore {
             tags: serializedData.tags,
           },
         });
+      const publishedMake = await this.publish(result._id);
       runInAction(() => {
         this.item = { ...this.item, ...result };
+        this.item.contentUrl = publishedMake.contenturl;
         this.setProjectData(JSON.parse(this.item.project.data));
         this.modified = false;
         this.isLoading = false;
@@ -740,6 +737,16 @@ export default class ProjectStore extends BaseStore {
     }
     return this.item;
   };
+
+  publish(id) {
+    return this.request(
+      `/api/users/me/makes/${id}/publish`, {
+        method: 'POST',
+        headers: {
+          'on-behalf': this.currentUser.id,
+        },
+      });
+  }
 
   @computed
   get element() {

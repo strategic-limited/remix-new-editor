@@ -1,7 +1,7 @@
 import * as React from 'react';
 
 import PropTypes from '../../../../../lib/PropTypes';
-import { FACEBOOK_EMBED_LOCATIONS } from '../../../../../lib/constants/campaigns/constants';
+import {DEFAULT, FACEBOOK_EMBED_LOCATIONS} from '../../../../../lib/constants/campaigns/constants';
 import EmbedDataContainer from '../../../EmbedDataContainer';
 
 const EmbedEngine = ({ settings, project, updateCampaign }) => (
@@ -47,7 +47,7 @@ const EmbedEngine = ({ settings, project, updateCampaign }) => (
     {settings.embedLocation && (
       <div className={settings.embedLocation.embedGenerator ? 'embed-details' : 'hidden'}>
         <span className="embed-line">{settings.embedLocation.prompt}</span>
-        <EmbedDataContainer
+        {settings.embedLocation.key === DEFAULT ? null : (<EmbedDataContainer
           className="embed-item"
           url={[
             project.url, [
@@ -56,7 +56,7 @@ const EmbedEngine = ({ settings, project, updateCampaign }) => (
             .join('?')}
           stringGenerator={settings.embedLocation.embedGenerator}
           resizable
-        />
+        />)}
       </div>
     )}
   </div>

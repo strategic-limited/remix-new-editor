@@ -21,7 +21,7 @@ const EmaiCampaign = ({ isLoading }) => {
     error: null,
   });
 
-  const { item: project, personalizations } = useProjectStore();
+  const { item: project, getPersonalization } = useProjectStore();
 
   const updateCampaign = (newSettings) => {
     setSettings({ ...settings, ...newSettings });
@@ -94,8 +94,8 @@ const EmaiCampaign = ({ isLoading }) => {
     const { preload, embedLocation, emailProvider, embedPage } = settings;
     const { token, lookup, format } = emailProvider;
     const basicPath = embedLocation.key === DEFAULT ? project.url : embedPage;
-
-    const queryParams = Array.from(personalizations).map(param => {
+    const personalization = getPersonalization();
+    const queryParams = personalization.map(param => {
       const { open, close } = token;
       let formattedParam;
 
