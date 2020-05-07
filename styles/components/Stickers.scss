@@ -154,3 +154,15 @@
     margin-bottom: 0.7rem;
   }
 }
+
+@media screen and (max-width: 1180px) {
+  .stickers-content__item {
+    width: calc(50% - 0.64em);
+  }
+}
+
+@media screen and (max-width: 940px) {
+  .stickers-content__item {
+    width: 100%;
+  }
+}

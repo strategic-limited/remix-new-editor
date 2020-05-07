@@ -7,6 +7,8 @@ import { perPage } from '../../lib/constants/library';
 export default class Media extends BaseStore {
   @observable libraryItemsForDelete = [];
 
+  @observable jsonItemsForDelete = [];
+
   getAssets = async (assetType, page = 1, query = '', filter) => {
     try {
       const data = await this.request(
@@ -137,14 +139,30 @@ export default class Media extends BaseStore {
   };
 
   @action
-  deleteJson = async (id) => {
-    this.request(
-      `/api/presets/${id}`, {
-        method: 'DELETE',
-        headers: {
-          'on-behalf': this.currentUser.id,
-        },
-      });
+  setJsonItemsForDelete = (id) => {
+    if (id) {
+      this.jsonItemsForDelete.push(id);
+    } else {
+      this.jsonItemsForDelete = [];
+    }
+  };
+
+  @action
+  deleteJson = async () => {
+    if (this.jsonItemsForDelete.length) {
+      const promiseArr = this.jsonItemsForDelete.map(id => (
+        this.request(
+          `/api/presets/${id}`, {
+            method: 'DELETE',
+            headers: {
+              'on-behalf': this.currentUser.id,
+            },
+          })
+      ));
+      return Promise.all(promiseArr).then(() => { this.jsonItemsForDelete = []; });
+    } else {
+      return Promise.resolve();
+    }
   };
 
   uploadMedia = async ({ data, preview }) => {

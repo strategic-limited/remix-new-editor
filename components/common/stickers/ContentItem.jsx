@@ -22,7 +22,7 @@ const fetchAnimation = async (url) => new Promise((resolve, reject) => {
   }
 }).then(loadUrl);
 
-const ContentItem = ({ item }) => {
+const ContentItem = ({ item, onDelete }) => {
   const [image, setImage] = useState(null);
   const [isPaused, setIsPaused] = useState(true);
   const animationElement = useRef(null);
@@ -31,6 +31,7 @@ const ContentItem = ({ item }) => {
   const { deleteJson } = useMediaStore();
 
   const { result: animation } = useAsync(fetchAnimation, [item.data]);
+
 
   useEffect(() => {
     setImage(animation);
@@ -53,11 +54,9 @@ const ContentItem = ({ item }) => {
   const onMouseLeave = () => {
     setIsPaused(true);
     const { anim } = animationElement.current;
-    anim.goToAndStop(anim.totalFrames / 2, true);
-  };
-
-  const onDelete = () => {
-    deleteJson(item._id);
+    if (anim) {
+      anim.goToAndStop(anim.totalFrames / 2, true);
+    }
   };
 
   const onSelect = () => {
@@ -69,8 +68,8 @@ const ContentItem = ({ item }) => {
       {image && (
         <Lottie
           options={defaultOptions}
-          width="90%"
-          height="90%"
+          width="95%"
+          height="95%"
           className="stickers-content__img"
           style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)' }}
           ref={animationElement}
@@ -81,7 +80,7 @@ const ContentItem = ({ item }) => {
       {
         isSuperAdmin ? (
           <div className="stickers-content__actions">
-            <button className="stickers-content__delete" onClick={() => onDelete()}>
+            <button className="stickers-content__delete" onClick={() => onDelete(item._id)}>
               <SVGInline
                 className="stickers-content__icon"
                 svg={trashIcon}
@@ -107,6 +106,7 @@ ContentItem.propTypes = {
     _id: PropTypes.string.isRequired,
     data: PropTypes.string.isRequired,
   }).isRequired,
+  onDelete: PropTypes.func.isRequired,
 };
 
 export default ContentItem;

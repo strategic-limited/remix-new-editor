@@ -10,6 +10,7 @@ import { showError } from '../../../lib/services/alertService';
 import useUserStore from '../../hooks/useUserStore';
 import useMediaStore from '../../hooks/useMediaStore';
 import useModalStore from '../../hooks/useModalStore';
+import useUIStore from '../../hooks/useUIStore';
 
 import plusIcon from '../../../public/static/svgImages/plus-circle.svg';
 
@@ -19,15 +20,33 @@ const Content = () => {
   const [isDisabledUpload, setIsDisabledUpload] = useState();
   const [items, setItems] = useState([]);
 
+  const { secondaryWindowType: activeTab } = useUIStore();
   const { openModal } = useModalStore();
   const { isSuperAdmin } = useUserStore();
-  const { uploadMedia, getJsonAssets, jsonAsset } = useMediaStore();
+  const { uploadMedia, getJsonAssets, jsonAsset, jsonItemsForDelete, setJsonItemsForDelete, deleteJson } = useMediaStore();
 
   useEffect(() => {
     getJsonAssets()
       .then(itemsData => setItems(itemsData))
       .catch(e => showError(e.message));
+    return () => {
+      if (jsonItemsForDelete.length) {
+        deleteJson();
+      }
+    };
   }, []);
+
+  useEffect(() => {
+    if (jsonItemsForDelete.length) {
+      deleteJson();
+    }
+  }, [activeTab]);
+
+  const onDelete = (id) => {
+    const newArr = items.filter(item => item._id !== id);
+    setJsonItemsForDelete(id);
+    setItems(newArr);
+  };
 
   // === Drag and Drop ===
   const onDrop = (acceptedFiles) => {
@@ -77,7 +96,11 @@ const Content = () => {
       )}
       {
         items.map(item => (
-          <ContentItem item={item} key={item._id} />
+          <ContentItem
+            key={item._id}
+            item={item}
+            onDelete={onDelete}
+          />
         ))
       }
     </div>
