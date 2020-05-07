@@ -24,12 +24,8 @@ import { DEFAULT_RATIO } from '../lib/constants/project';
 import { WINDOW_TYPES } from '../lib/constants/ui';
 import { ROUTES } from '../lib/constants/routing';
 
-const getOne = async (store, id) => {
-  await store.getOne(id);
-};
-
 const Home = observer(() => {
-  const { pathname, query: { project }, push } = useRouter();
+  const { pathname, query: { project, remix }, push } = useRouter();
   const projectStore = useProjectStore();
   const uiStore = useUIStore();
   const { openModal, closeModal } = useModalStore();
@@ -45,7 +41,12 @@ const Home = observer(() => {
     }
   }, []);
 
-  const asyncHero = useAsync(getOne, [projectStore, project]);
+  const asyncHero = useAsync(
+    project
+      ? projectStore.getOne
+      : projectStore.remixOne,
+    [project || remix],
+  );
 
   const {
     setLibraryType,
@@ -59,6 +60,7 @@ const Home = observer(() => {
     updateItem,
     updateAnimation,
     isLoading,
+    isLoaded,
     addElement,
     modified,
   } = projectStore;
@@ -84,7 +86,7 @@ const Home = observer(() => {
         return null;
       }
     }
-  }, [secondaryWindowType]);
+  }, [secondaryWindowType, updateAnimation]);
 
   const toolbarContent = React.useMemo(() => {
     const items = toolbarItems({
@@ -94,11 +96,11 @@ const Home = observer(() => {
         setLibraryType,
         setWideWindow,
         addElement,
-        optinCodeEnabled,
       },
       project: {
         allowedSocials,
         modified,
+        optinCodeEnabled,
       },
     });
     return items && items.length ? items : [];
@@ -120,7 +122,7 @@ const Home = observer(() => {
       {asyncHero.error && ( // todo implement err message
         <div>Error</div>
       )}
-      {!asyncHero.loading && (
+      {(!asyncHero.loading || isLoaded) && (
         <div className="home">
           <Grid container className="controls">
             <Grid item xs={7}>

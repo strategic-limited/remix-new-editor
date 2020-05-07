@@ -16,6 +16,14 @@ export default class UIStore {
         }
       },
     );
+    reaction(
+      () => this.secondaryWindowType,
+      () => {
+        if (this.secondaryWindowType !== WINDOW_TYPES.SETTING) {
+          this.projectStore.releaseElement();
+        }
+      },
+    );
   }
 
   @observable toolbarItem = {
@@ -81,5 +89,11 @@ export default class UIStore {
   showProducePanel = (options) => {
     this.setLibraryType(null, true);
     this.setToolbarItem(TOOLBARS.PRODUCE, options);
+  };
+
+  @action
+  setInitialView = () => {
+    this.setLibraryType(null);
+    this.setToolbarItem(TOOLBARS.ELEMENTS);
   };
 }
