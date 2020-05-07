@@ -136,12 +136,13 @@ const VideoTransitionSettings = observer(({ element, update, fields, find }) => 
 
         const {
           start: fromVideoStart,
+          end: fromVideoEnd,
         } = fromVideo.popcornOptions;
         const { from: toVideoFrom } = toVideo.popcornOptions;
 
         // 2. Prepare to update the first video
         const fromVideoNewOptions = {
-          end: fromVideoStart + newFromEnd.current,
+          end: newFromEnd.current ? (fromVideoStart + newFromEnd.current) : fromVideoEnd,
         };
 
         const transitionStart = fromVideoNewOptions.end + TRANSITION_TIMELINE_OFFSET;
@@ -162,13 +163,13 @@ const VideoTransitionSettings = observer(({ element, update, fields, find }) => 
         };
 
         // 5. update From video end
-        await findAndUpdate(fromVideo.id, fromVideoNewOptions);
+        findAndUpdate(fromVideo.id, fromVideoNewOptions);
 
         // 6. update transition element
-        await update(transitionOptions);
+        update(transitionOptions);
 
         // 7. update To video start
-        await findAndUpdate(toVideo.id, toVideoNewOptions);
+        findAndUpdate(toVideo.id, toVideoNewOptions);
 
         // 8. Clear time refs
         newFromEnd.current = null;

@@ -9,15 +9,11 @@ import PropTypes from '../../../lib/PropTypes';
 import useProjectStore from '../../hooks/useProjectStore';
 
 import { SANTISECOND } from '../../../lib/constants/project';
-import { MIN_DURATION, POPCORN_ELEMENT_TYPES, SEQUENCER } from '../../../lib/constants/popcorn';
+import { MIN_DURATION, POPCORN_ELEMENT_TYPES } from '../../../lib/constants/popcorn';
 import { NONE_CLASS } from '../../../lib/constants/animations';
 import { DEFAULT_SETTINGS } from '../../../lib/constants/settings';
-import {
-  TRANSITION_APPEARING_INTERVAL,
-  TRANSITION_DEFAULT_DURATION,
-  TRANSITION_TIMELINE_OFFSET,
-} from '../../../lib/constants/settings/video-transition';
 
+import { checkTransitionAvailable } from '../../../lib/utils/timeline';
 
 const PopcornElements = observer(({ width }) => {
   const projectStore = useProjectStore();
@@ -49,11 +45,11 @@ const PopcornElements = observer(({ width }) => {
     return end;
   }, [getExtraDuration]);
 
-  const insertTransition = async (transitionOptions, nextElementOptions) => {
-    await updateStartEnd(nextElementOptions.id, nextElementOptions.start, nextElementOptions.end);
+  const insertTransition = async ({ transition, element }) => {
+    await updateStartEnd(element.id, element.start, element.end);
     await addElement({
       ...DEFAULT_SETTINGS[POPCORN_ELEMENT_TYPES.VIDEO_TRANSITION],
-      ...transitionOptions,
+      ...transition,
     });
   };
 
@@ -91,56 +87,7 @@ const PopcornElements = observer(({ width }) => {
   }, [cols, elements, getEnd, getExtraDuration, layers]);
 
   const components = React.useMemo(() => layouts.map((item, index, items) => {
-    let transitionOptions = null;
-    let followingElementOptions = null;
-    let withTransition = false;
-    const nextEl = items[index + 1];
-    const prevEl = items[index - 1];
-
-    if (
-      item.type === SEQUENCER
-      && nextEl
-      && nextEl.type === SEQUENCER
-      && item.y === nextEl.y
-      && item.x < nextEl.x
-      && (nextEl.x - (item.x + item.w)) / SANTISECOND < TRANSITION_APPEARING_INTERVAL
-    ) {
-      withTransition = true;
-      const transitionWithOffset = TRANSITION_TIMELINE_OFFSET + TRANSITION_DEFAULT_DURATION;
-      transitionOptions = {
-        from: item.i,
-        to: nextEl.i,
-        start: (item.x + item.w) / SANTISECOND + TRANSITION_TIMELINE_OFFSET,
-        end: nextEl.x / SANTISECOND + transitionWithOffset,
-      };
-      followingElementOptions = {
-        id: nextEl.i,
-        start: (nextEl.x / SANTISECOND) + transitionWithOffset,
-        end: (nextEl.x + nextEl.w) / SANTISECOND + transitionWithOffset,
-      };
-    } else if (
-      item.type === SEQUENCER
-      && prevEl
-      && prevEl.type === SEQUENCER
-      && item.y === prevEl.y
-      && prevEl.x < item.x
-      && (item.x - (prevEl.x + prevEl.w)) / SANTISECOND < TRANSITION_APPEARING_INTERVAL
-    ) {
-      withTransition = true;
-      const transitionWithOffset = TRANSITION_TIMELINE_OFFSET + TRANSITION_DEFAULT_DURATION;
-      transitionOptions = {
-        from: prevEl.i,
-        to: item.i,
-        start: (prevEl.x + prevEl.w) / SANTISECOND + TRANSITION_TIMELINE_OFFSET,
-        end: item.x / SANTISECOND + transitionWithOffset,
-      };
-      followingElementOptions = {
-        id: item.i,
-        start: (item.x / SANTISECOND) + transitionWithOffset,
-        end: (item.x + item.w) / SANTISECOND + transitionWithOffset,
-      };
-    }
-
+    const transition = checkTransitionAvailable(item, index, items);
     return (
       <div
         key={item.i}
@@ -159,11 +106,11 @@ const PopcornElements = observer(({ width }) => {
         <PopcornElement
           item={item}
         />
-        {withTransition && (
+        {transition && (
           <button
             title="Animate transition"
             type="button"
-            onClick={() => insertTransition(transitionOptions, followingElementOptions)}
+            onClick={() => insertTransition(transition)}
           >
             Animate transition
           </button>
