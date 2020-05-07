@@ -42,14 +42,14 @@ const Content = () => {
       .catch(e => showError(e.message));
     return () => {
       if (jsonItemsForDelete.length) {
-        bulkDeleteItems();
+        bulkDeleteItems(true);
       }
     };
   }, []);
 
   useEffect(() => {
     if (jsonItemsForDelete.length) {
-      deleteJson();
+      bulkDeleteItems();
     } else {
       fetchItems(activeTab);
     }
