@@ -176,7 +176,16 @@ LottieEditor.propTypes = {
   segments: PropTypes.shape({}),
   value: PropTypes.arrayOf(
     PropTypes.shape({
-
+      a: PropTypes.number,
+      asset: PropTypes.number,
+      b: PropTypes.number,
+      color: PropTypes.string,
+      g: PropTypes.number,
+      i: PropTypes.number,
+      j: PropTypes.number,
+      k: PropTypes.number,
+      nm: PropTypes.string,
+      r: PropTypes.number,
     }),
   ),
 };
