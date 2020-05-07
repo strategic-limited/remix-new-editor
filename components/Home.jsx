@@ -11,6 +11,7 @@ import Toolbar from './common/toolbar/Toolbar';
 import SizeSelector from './canvas/SizeSelector';
 import AnimationList from './media/AnimationList';
 import SettingsEditor from './common/SettingsEditor';
+import Recorder from './common/recorder/Recorder';
 
 import useProjectStore from './hooks/useProjectStore';
 import useModalStore from './hooks/useModalStore';
@@ -52,6 +53,7 @@ const Home = observer(() => {
     wideWindow,
     setWideWindow,
     secondaryWindowType,
+    setSecondaryWindowType,
   } = uiStore;
 
   const {
@@ -80,6 +82,9 @@ const Home = observer(() => {
       case WINDOW_TYPES.IMAGE: {
         return <Library />;
       }
+      case WINDOW_TYPES.RECORDER: {
+        return <Recorder />;
+      }
       default: {
         return null;
       }
@@ -94,6 +99,7 @@ const Home = observer(() => {
         setLibraryType,
         setWideWindow,
         addElement,
+        setSecondaryWindowType,
       },
       project: {
         allowedSocials,

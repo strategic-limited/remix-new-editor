@@ -90,4 +90,9 @@ export default class UIStore {
     this.setLibraryType(null, true);
     this.setToolbarItem(TOOLBARS.PRODUCE, options);
   };
+
+  @action
+  setSecondaryWindowType = (type) => {
+    this.secondaryWindowType = type;
+  }
 }
