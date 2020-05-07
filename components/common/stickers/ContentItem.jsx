@@ -58,6 +58,8 @@ const ContentItem = ({ item }) => {
           options={defaultOptions}
           width="90%"
           height="90%"
+          className="stickers-content__img"
+          style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)' }}
         />
       )}
       {
