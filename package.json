@@ -87,7 +87,7 @@
     "postcss-easy-import": "3.0.0",
     "postcss-loader": "3.0.0",
     "prop-types": "15.7.2",
-    "puppeteer-lottie": "0.0.8",
+    "puppeteer-lottie": "1.0.9",
     "qrcode.react": "1.0.0",
     "react": "16.12.0",
     "react-async-hook": "3.6.1",

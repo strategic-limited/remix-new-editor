@@ -162,6 +162,8 @@ const Content = () => {
             key={item._id}
             item={item}
             onDelete={onDelete}
+            fetchItems={fetchItems}
+            hasMore={hasMore}
           />
         ))
       }

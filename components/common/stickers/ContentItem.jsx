@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useAsync } from 'react-async-hook';
 import SVGInline from 'react-svg-inline';
+import { Waypoint } from 'react-waypoint';
 
 import PropTypes from '../../../lib/PropTypes';
 import { isValidJsonUrl } from '../../../lib/popcorn/helpers';
@@ -21,7 +22,7 @@ const fetchAnimation = async (url) => new Promise((resolve, reject) => {
   }
 }).then(loadUrl);
 
-const ContentItem = ({ item, onDelete }) => {
+const ContentItem = ({ item, onDelete, fetchItems, hasMore }) => {
   const [image, setImage] = useState(null);
   const [isPaused, setIsPaused] = useState(true);
   const animationElement = useRef(null);
@@ -61,6 +62,10 @@ const ContentItem = ({ item, onDelete }) => {
     console.log(item);
   };
 
+  const uploadNewItems = () => {
+    fetchItems();
+  };
+
   return (
     <div className="stickers-content__item" onMouseEnter={() => setIsPaused(false)} onMouseLeave={onMouseLeave}>
       {image && (
@@ -95,6 +100,7 @@ const ContentItem = ({ item, onDelete }) => {
           <button type="button" className="animation-preview__add" />
         )
       }
+      { hasMore && <Waypoint bottomOffset="3%" onEnter={uploadNewItems} /> }
     </div>
   );
 };
@@ -105,6 +111,8 @@ ContentItem.propTypes = {
     data: PropTypes.string.isRequired,
   }).isRequired,
   onDelete: PropTypes.func.isRequired,
+  fetchItems: PropTypes.func.isRequired,
+  hasMore: PropTypes.bool.isRequired,
 };
 
 export default ContentItem;
