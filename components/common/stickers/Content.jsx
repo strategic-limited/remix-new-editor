@@ -12,8 +12,6 @@ import useMediaStore from '../../hooks/useMediaStore';
 import useModalStore from '../../hooks/useModalStore';
 
 import plusIcon from '../../../public/static/svgImages/plus-circle.svg';
-import trashIcon from '../../../public/static/svgImages/trash.svg';
-import addIcon from '../../../public/static/svgImages/add-white.svg';
 
 import ContentItem from './ContentItem';
 
@@ -23,7 +21,7 @@ const Content = () => {
 
   const { openModal } = useModalStore();
   const { isSuperAdmin } = useUserStore();
-  const { uploadMedia, getJsonAssets, jsonAsset, deleteJson } = useMediaStore();
+  const { uploadMedia, getJsonAssets, jsonAsset } = useMediaStore();
 
   useEffect(() => {
     getJsonAssets()
@@ -54,14 +52,6 @@ const Content = () => {
     disabled: false,
   });
 
-  const onDelete = (id) => {
-    deleteJson(id);
-  };
-
-  const onSelect = (item) => {
-    console.log(item);
-  };
-
   return (
     <div className="stickers-content">
       {isSuperAdmin && (
@@ -85,29 +75,7 @@ const Content = () => {
       )}
       {
         items.map(item => (
-          <div className="stickers-content__item" key={item._id}>
-            <ContentItem url={item.data} />
-            {
-              isSuperAdmin ? (
-                <div className="stickers-content__actions">
-                  <button className="stickers-content__delete" onClick={() => onDelete(item._id)}>
-                    <SVGInline
-                      className="stickers-content__icon"
-                      svg={trashIcon}
-                    />
-                  </button>
-                  <button className="stickers-content__append" onClick={() => onSelect(item)}>
-                    <SVGInline
-                      className="stickers-content__icon"
-                      svg={addIcon}
-                    />
-                  </button>
-                </div>
-              ) : (
-                <button type="button" className="animation-preview__add" />
-              )
-            }
-          </div>
+          <ContentItem item={item} key={item._id} />
         ))
       }
     </div>
