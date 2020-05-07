@@ -15,7 +15,7 @@ import plusIcon from '../../../public/static/svgImages/plus-circle.svg';
 import trashIcon from '../../../public/static/svgImages/trash.svg';
 import addIcon from '../../../public/static/svgImages/add-white.svg';
 
-import LottiePlayer from './LottiePlayer';
+import ContentItem from './ContentItem';
 
 const Content = () => {
   const [isDisabledUpload, setIsDisabledUpload] = useState();
@@ -23,7 +23,7 @@ const Content = () => {
 
   const { openModal } = useModalStore();
   const { isSuperAdmin } = useUserStore();
-  const { uploadMedia, getJsonAssets, jsonAsset } = useMediaStore();
+  const { uploadMedia, getJsonAssets, jsonAsset, deleteJson } = useMediaStore();
 
   useEffect(() => {
     getJsonAssets()
@@ -55,7 +55,7 @@ const Content = () => {
   });
 
   const onDelete = (id) => {
-    console.log(id);
+    deleteJson(id);
   };
 
   const onSelect = (item) => {
@@ -86,7 +86,7 @@ const Content = () => {
       {
         items.map(item => (
           <div className="stickers-content__item" key={item._id}>
-            <LottiePlayer url={item.data} />
+            <ContentItem url={item.data} />
             {
               isSuperAdmin ? (
                 <div className="stickers-content__actions">

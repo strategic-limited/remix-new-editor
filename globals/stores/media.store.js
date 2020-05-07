@@ -136,6 +136,17 @@ export default class Media extends BaseStore {
     }
   };
 
+  @action
+  deleteJson = async (id) => {
+    this.request(
+      `/api/presets/${id}`, {
+        method: 'DELETE',
+        headers: {
+          'on-behalf': this.currentUser.id,
+        },
+      });
+  };
+
   uploadMedia = async ({ data, preview }) => {
     let asset;
     try {
