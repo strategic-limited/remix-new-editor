@@ -12,7 +12,7 @@ import {
   FACEBOOK_SOURCE_ID,
   LINKEDIN_SOURCE_ID,
   SOCIAL_SOURCES,
-  POSTER_FRAME_RECOMMENDED_RESOLUTION,
+  POSTER_FRAME_RECOMMENDED_RESOLUTION, FACEBOOK_EMBED_LOCATIONS,
 } from '../../../lib/constants/campaigns/constants';
 import { NOT_SUPPORTED_IMAGE_FORMAT } from '../../../lib/constants/media';
 import { isResolutionWrong, modalContent } from '../../../lib/utils/cropHelper';
@@ -27,7 +27,7 @@ const CampaignSelector = (props) => {
   const { facebookAppId, linkedinAppId } = useCommonStore();
 
   const [settings, setSettings] = React.useState({
-    embedLocation: null,
+    embedLocation: FACEBOOK_EMBED_LOCATIONS[0],
     postData: null,
     userData: null,
     selectedFbPage: null,

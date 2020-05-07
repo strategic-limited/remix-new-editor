@@ -6,7 +6,6 @@ import { FACEBOOK_STAGES as STAGES } from '../../../../lib/constants/campaigns/s
 import {
   BACKEND_URL,
   DEFAULT_PERMISSIONS,
-  FACEBOOK_EMBED_LOCATIONS,
   FB_PAGE_PERMISSIONS,
   EMBED_ENGINE,
   EMBED_LOCATION,
@@ -37,12 +36,7 @@ const FacebookCampaign = observer(({
   appId,
 }) => {
   const [currentStageIndex, setCurrentStageIndex] = React.useState(0);
-  const currentStage = STAGES[currentStageIndex];
-
-  // Campaign initialization on first render
-  React.useEffect(() => {
-    updateCampaign({ embedLocation: FACEBOOK_EMBED_LOCATIONS[0] });
-  }, []);
+  const [currentStage, setCurrentStage] = React.useState(STAGES[currentStageIndex]);
 
   const {
     embedLocation,
@@ -129,7 +123,7 @@ const FacebookCampaign = observer(({
     if (isLoading) {
       return false;
     }
-    console.info(`can By Pass ${stage} userData ${userData}`);
+    console.info(`can By Pass ${stage.key} userData ${userData}`);
     switch (stage.key) {
       case EMBED_ENGINE:
         return true;
@@ -152,7 +146,7 @@ const FacebookCampaign = observer(({
     }
   };
 
-  const nextStage = () => {
+  const nextStage = React.useCallback(() => {
     console.info('login: next stage 2');
     console.info(`currentStage ${currentStage.key}`);
     if (currentStage.key === STAGES[STAGES.length - 1].key) {
@@ -179,7 +173,7 @@ const FacebookCampaign = observer(({
       }
     }
     setCurrentStageIndex(nextStageIdx);
-  };
+  }, [currentStage, currentStageIndex, embedLocation.key, sharePost]);
 
   const prevStage = async () => {
     if (STAGES[currentStageIndex].key === FACEBOOK_PAGE) {
@@ -195,7 +189,7 @@ const FacebookCampaign = observer(({
     setCurrentStageIndex(prevStageIdx);
   };
 
-  const setStage = async (stageKey) => {
+  const setStage = (stageKey) => {
     if (currentStage.key === stageKey) {
       return;
     }
@@ -211,17 +205,17 @@ const FacebookCampaign = observer(({
     await prevStage();
   };
 
-  const handleNextButtonClick = async () => {
+  const handleNextButtonClick = React.useCallback(() => {
     console.info(`next ${currentStage}`);
     if (!canBypassStage(currentStage)) {
       return;
     }
     if (currentStage.key === STAGES[STAGES.length - 1].key) {
-      await sharePost();
+      return sharePost();
     } else {
-      await nextStage();
+      return nextStage();
     }
-  };
+  }, [currentStage]);
 
   const bootstrapData = React.useMemo(() => {
     const permissions = embedLocation === FACEBOOK_PAGE
@@ -272,15 +266,33 @@ const FacebookCampaign = observer(({
   }), [
     settings,
     project,
+    canBypassStage,
+    createTab,
+    fetchPagesData,
+    fetchUserData,
+    getPageTabs,
+    handleBackButtonClick,
+    handleNextButtonClick,
+    logIn,
+    nextStage,
+    setStage,
+    updateCampaign,
+    uploadFile,
   ]);
 
   // bootstrap new stage
   React.useEffect(() => {
-    const newStage = STAGES[currentStageIndex];
-    if (newStage && newStage.bootstrap) {
-      newStage.bootstrap(bootstrapData);
-    }
+    setCurrentStage(STAGES[currentStageIndex]);
   }, [currentStageIndex]);
+
+  React.useEffect(() => {
+    async function fetchData() {
+      await currentStage.bootstrap(bootstrapData);
+    }
+    if (currentStage && currentStage.bootstrap) {
+      return fetchData();
+    }
+  }, [currentStage]);
 
   return (
     <CampaignStage
