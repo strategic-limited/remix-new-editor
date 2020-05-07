@@ -115,7 +115,7 @@ const Content = () => {
     setIsDisabledUpload(true);
     Promise.all(acceptedFiles.map(async data => {
       const asset = await uploadMedia({ data });
-      await jsonAsset(asset, 'stickers');
+      await jsonAsset(asset, activeTab);
       getJsonAssets()
         .then(itemsData => setItems(itemsData))
         .catch(e => showError(e.message));
