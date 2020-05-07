@@ -125,9 +125,11 @@ const FacebookCampaign = observer(({
   };
 
   const canBypassStage = (stage) => {
+    console.info(`can By Pass ${stage} loading ${isLoading}`);
     if (isLoading) {
       return false;
     }
+    console.info(`can By Pass ${stage} userData ${userData}`);
     switch (stage.key) {
       case EMBED_ENGINE:
         return true;
@@ -210,6 +212,7 @@ const FacebookCampaign = observer(({
   };
 
   const handleNextButtonClick = async () => {
+    console.info(`next ${currentStage}`);
     if (!canBypassStage(currentStage)) {
       return;
     }
