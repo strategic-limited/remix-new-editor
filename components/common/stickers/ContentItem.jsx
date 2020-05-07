@@ -7,7 +7,6 @@ import { isValidJsonUrl } from '../../../lib/popcorn/helpers';
 import { loadUrl } from '../../../lib/requestCreator';
 
 import useUserStore from '../../hooks/useUserStore';
-import useMediaStore from '../../hooks/useMediaStore';
 
 import Lottie from '../../../lib/lottie/Lottie';
 
@@ -28,7 +27,6 @@ const ContentItem = ({ item, onDelete }) => {
   const animationElement = useRef(null);
 
   const { isSuperAdmin } = useUserStore();
-  const { deleteJson } = useMediaStore();
 
   const { result: animation } = useAsync(fetchAnimation, [item.data]);
 

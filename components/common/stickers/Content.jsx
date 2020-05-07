@@ -6,6 +6,7 @@ import SVGInline from 'react-svg-inline';
 import mediaConstants from '../../../lib/constants/media';
 import { SAVE_STICKER_MODAL } from '../../../lib/constants/modals';
 import { showError } from '../../../lib/services/alertService';
+import { perPage } from '../../../lib/constants/library';
 
 import useUserStore from '../../hooks/useUserStore';
 import useMediaStore from '../../hooks/useMediaStore';
@@ -19,11 +20,21 @@ import ContentItem from './ContentItem';
 const Content = () => {
   const [isDisabledUpload, setIsDisabledUpload] = useState();
   const [items, setItems] = useState([]);
+  const [uploadedItems, setUploadedItems] = useState([]);
+  const [pageNumber, setPageNumber] = useState(1);
+  const [hasMore, setHasMore] = useState(true);
 
   const { secondaryWindowType: activeTab } = useUIStore();
   const { openModal } = useModalStore();
   const { isSuperAdmin } = useUserStore();
-  const { uploadMedia, getJsonAssets, jsonAsset, jsonItemsForDelete, setJsonItemsForDelete, deleteJson } = useMediaStore();
+  const {
+    uploadMedia,
+    getJsonAssets,
+    jsonAsset,
+    jsonItemsForDelete,
+    setJsonItemsForDelete,
+    deleteJson,
+  } = useMediaStore();
 
   useEffect(() => {
     getJsonAssets()
@@ -31,7 +42,7 @@ const Content = () => {
       .catch(e => showError(e.message));
     return () => {
       if (jsonItemsForDelete.length) {
-        deleteJson();
+        bulkDeleteItems();
       }
     };
   }, []);
@@ -39,13 +50,64 @@ const Content = () => {
   useEffect(() => {
     if (jsonItemsForDelete.length) {
       deleteJson();
+    } else {
+      fetchItems(activeTab);
     }
   }, [activeTab]);
+
+  const fetchItems = async (currentTab) => {
+    let currentPage = 0;
+    let uploaded = [];
+
+    if (currentTab) {
+      setPageNumber(1);
+      setUploadedItems([]);
+      currentPage = 1;
+    } else {
+      currentPage = pageNumber + 1;
+      setPageNumber(pageNumber + 1);
+      uploaded = uploadedItems;
+    }
+
+    try {
+      const data = await getJsonAssets(activeTab, currentPage, { _id: { $nin: uploaded } });
+
+      if (data.length) {
+        if (currentTab) {
+          setItems(data);
+          // Loading new items when scrolling
+        } else {
+          setItems([
+            ...items,
+            ...data,
+          ]);
+        }
+      }
+      setHasMore(data && data.length === perPage);
+    } catch (e) {
+      showError('An error occurred while loading items');
+    }
+  };
 
   const onDelete = (id) => {
     const newArr = items.filter(item => item._id !== id);
     setJsonItemsForDelete(id);
     setItems(newArr);
+  };
+
+  const bulkDeleteItems = (unmount) => {
+    deleteJson()
+      .then(() => {
+        if (!unmount) {
+          setItems([]);
+        }
+      })
+      .then(() => {
+        if (!unmount) {
+          fetchItems(activeTab);
+        }
+      })
+      .catch(e => showError(`Error while deleting items, ${e}`));
   };
 
   // === Drag and Drop ===

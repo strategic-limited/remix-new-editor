@@ -25,10 +25,10 @@ export default class Media extends BaseStore {
     }
   };
 
-  getJsonAssets = async (page = 1) => {
+  getJsonAssets = async (assetType, page = 1, filter) => {
     try {
       const data = await this.request(
-        `/api/presets?page=${page}`,
+        `/api/presets?kind=${mediaConsts.ASSET_TYPES[assetType]}&page=${page}${filter ? `&filter=${JSON.stringify(filter)}` : ''}`,
         {
           method: 'GET',
           headers: {
