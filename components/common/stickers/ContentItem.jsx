@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useAsync } from 'react-async-hook';
 import SVGInline from 'react-svg-inline';
 
@@ -24,6 +24,8 @@ const fetchAnimation = async (url) => new Promise((resolve, reject) => {
 
 const ContentItem = ({ item }) => {
   const [image, setImage] = useState(null);
+  const [isPaused, setIsPaused] = useState(true);
+  const animationElement = useRef(null);
 
   const { isSuperAdmin } = useUserStore();
   const { deleteJson } = useMediaStore();
@@ -36,11 +38,22 @@ const ContentItem = ({ item }) => {
 
   const defaultOptions = {
     loop: true,
-    autoplay: true,
+    autoplay: false,
     animationData: image,
     rendererSettings: {
       preserveAspectRatio: 'xMidYMid slice',
     },
+  };
+
+  const load = () => {
+    const { anim } = animationElement.current;
+    anim.goToAndStop(anim.totalFrames / 2, true);
+  };
+
+  const onMouseLeave = () => {
+    setIsPaused(true);
+    const { anim } = animationElement.current;
+    anim.goToAndStop(anim.totalFrames / 2, true);
   };
 
   const onDelete = () => {
@@ -52,7 +65,7 @@ const ContentItem = ({ item }) => {
   };
 
   return (
-    <div className="stickers-content__item">
+    <div className="stickers-content__item" onMouseEnter={() => setIsPaused(false)} onMouseLeave={onMouseLeave}>
       {image && (
         <Lottie
           options={defaultOptions}
@@ -60,6 +73,9 @@ const ContentItem = ({ item }) => {
           height="90%"
           className="stickers-content__img"
           style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)' }}
+          ref={animationElement}
+          eventListeners={[{ eventName: 'DOMLoaded', callback: load }]}
+          isPaused={isPaused}
         />
       )}
       {

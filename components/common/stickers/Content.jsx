@@ -34,16 +34,18 @@ const Content = () => {
     setIsDisabledUpload(true);
     Promise.all(acceptedFiles.map(async data => {
       const asset = await uploadMedia({ data });
-      openModal(SAVE_STICKER_MODAL, { asset, saveSticker });
+      await jsonAsset(asset, 'stickers');
+      getJsonAssets()
+        .then(itemsData => setItems(itemsData))
+        .catch(e => showError(e.message));
+      // openModal(SAVE_STICKER_MODAL, { asset, saveSticker });
 
-      async function saveSticker(kind) {
-        await jsonAsset({ url: asset.url, preview: asset.preview }, kind);
-        getJsonAssets()
-          .then(itemsData => setItems(itemsData))
-          .catch(e => showError(e.message));
-      }
+      // async function saveSticker(kind) {
+      //   await jsonAsset({ url: asset.url, preview: asset.preview }, kind);
+      // }
     }))
-      .catch(e => showError(e.message));
+      .catch(e => showError(e.message))
+      .finally(() => setIsDisabledUpload(false));
   };
 
   const { getRootProps, getInputProps, isDragActive } = useDropzone({
@@ -65,7 +67,7 @@ const Content = () => {
             },
           )}
         >
-          <input {...getInputProps()} disabled={isDisabledUpload} multiple={false} />
+          <input {...getInputProps()} disabled={isDisabledUpload} />
           <SVGInline
             className="stickers-item-plus"
             svg={plusIcon}
