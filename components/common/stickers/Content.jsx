@@ -112,19 +112,32 @@ const Content = () => {
 
   // === Drag and Drop ===
   const onDrop = (acceptedFiles) => {
+    const elements = [];
+    const elementsIds = [];
+
     setIsDisabledUpload(true);
     Promise.all(acceptedFiles.map(async data => {
       const asset = await uploadMedia({ data });
-      await jsonAsset(asset, activeTab);
-      getJsonAssets()
-        .then(itemsData => setItems(itemsData))
-        .catch(e => showError(e.message));
+      const item = await jsonAsset(asset, activeTab);
+      elements.push(item);
+      elementsIds.push(item._id);
+
       // openModal(SAVE_STICKER_MODAL, { asset, saveSticker });
 
       // async function saveSticker(kind) {
       //   await jsonAsset({ url: asset.url, preview: asset.preview }, kind);
       // }
     }))
+      .then(() => {
+        setItems([
+          ...elements,
+          ...items,
+        ]);
+        setUploadedItems([
+          ...uploadedItems,
+          ...elementsIds,
+        ]);
+      })
       .catch(e => showError(e.message))
       .finally(() => setIsDisabledUpload(false));
   };
