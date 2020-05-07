@@ -29,8 +29,12 @@ const getOne = async (store, id) => {
   await store.getOne(id);
 };
 
+const remixOne = async (store, id) => {
+  await store.remixOne(id);
+};
+
 const Home = observer(() => {
-  const { pathname, query: { project }, push } = useRouter();
+  const { pathname, query: { project, remix }, push } = useRouter();
   const projectStore = useProjectStore();
   const uiStore = useUIStore();
   const { openModal, closeModal } = useModalStore();
@@ -46,7 +50,7 @@ const Home = observer(() => {
     }
   }, []);
 
-  const asyncHero = useAsync(getOne, [projectStore, project]);
+  const asyncHero = useAsync(project ? getOne : remixOne, [projectStore, project || remix]);
 
   const {
     setLibraryType,
@@ -91,7 +95,7 @@ const Home = observer(() => {
         return null;
       }
     }
-  }, [secondaryWindowType]);
+  }, [secondaryWindowType, updateAnimation]);
 
   const toolbarContent = React.useMemo(() => {
     const items = toolbarItems({
@@ -102,11 +106,11 @@ const Home = observer(() => {
         openStickers,
         setWideWindow,
         addElement,
-        optinCodeEnabled,
       },
       project: {
         allowedSocials,
         modified,
+        optinCodeEnabled,
       },
     });
     return items && items.length ? items : [];

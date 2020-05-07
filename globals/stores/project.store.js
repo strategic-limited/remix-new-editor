@@ -55,6 +55,7 @@ const defaultItem = {
     },
   },
   ratio: DEFAULT_RATIO,
+  remixedFrom: null,
 };
 
 // TODO: remove the fake data when ready
@@ -91,6 +92,8 @@ export default class ProjectStore extends BaseStore {
 
   @observable modified = false;
 
+  @observable remixedFromUrl = null;
+
   // TODO: remove the fake data when ready
   @observable personalizations = new Set(
     mockPersonalizations.filter(token => !EMAIL_SKIP_TOKENS.includes(token)),
@@ -121,7 +124,7 @@ export default class ProjectStore extends BaseStore {
         options.source = source;
         options.title = videoMeta.title;
         options.duration = videoMeta.duration;
-        options.from = options.start;
+        options.from = 0;
         options.contentType = videoMeta.contentType;
         options.in = options.start;
         options.out = options.end;
@@ -184,24 +187,23 @@ export default class ProjectStore extends BaseStore {
     this.activeElementId = null;
   };
 
-  @computed
-  get form() {
-    if (!this.activeElementId) {
-      return null;
-    }
-    const element = this.popcorn.getTrackEvent(this.activeElementId);
-    // eslint-disable-next-line no-underscore-dangle
-    const { options } = element._natives.manifest;
-    const resultOptions = {};
-    if (options) {
-      Object.keys(options).forEach((fieldName) => {
-        if (!options[fieldName].hidden) {
-          resultOptions[fieldName] = options[fieldName];
-        }
+  @action
+  findAndUpdate = (elementId, options) => {
+    this.modified = true;
+    this.projectData.media.forEach((media) => {
+      media.tracks.forEach((track) => {
+        track.trackEvents = track.trackEvents.map((trackEvent) => {
+          if (trackEvent.id === elementId) {
+            trackEvent.popcornOptions = { ...trackEvent.popcornOptions, ...options };
+          }
+          return trackEvent;
+        });
       });
-    }
-    return resultOptions;
-  }
+    });
+    this.updateElement(elementId, options);
+    this.updatePopcorn(elementId, options);
+    console.info(this.popcorn);
+  };
 
   @action
   updateElement = (elementId, options) => {
@@ -250,20 +252,25 @@ export default class ProjectStore extends BaseStore {
   };
 
   @action
-  findAndUpdate = (elementId, options) => {
-    this.modified = true;
-    this.projectData.media.forEach((media) => {
-      media.tracks.forEach((track) => {
-        track.trackEvents = track.trackEvents.map((trackEvent) => {
-          if (trackEvent.id === elementId) {
-            trackEvent.popcornOptions = { ...trackEvent.popcornOptions, ...options };
-          }
-          return trackEvent;
-        });
-      });
-    });
-    this.updateElement(elementId, options);
-    this.updatePopcorn(elementId, options);
+  updatePopcorn = (element, options) => {
+    const elementId = (element && element.id) || element;
+    element = typeof element === 'string' ? this.getElementById(elementId) : element;
+
+    // need rewrite element, if user update the start or end field
+    if ((options.start !== undefined && (element.popcornOptions.start !== options.start))
+      || (options.end !== undefined && (element.popcornOptions.end !== options.end))) {
+      this.popcorn.removeTrackEvent(elementId);
+      element.popcornOptions = { ...element.popcornOptions, ...options };
+      this.popcorn[element.type](element.popcornOptions);
+    } else {
+      const trackEvent = this.popcorn.getTrackEvent(elementId);
+      // eslint-disable-next-line no-underscore-dangle
+      if (trackEvent && trackEvent._natives._update) {
+        // _natives and _update is popcorn functions
+        // eslint-disable-next-line no-underscore-dangle
+        trackEvent._natives._update(trackEvent, options);
+      }
+    }
   };
 
   updateAnimation = (type, animationName = NONE_CLASS) => {
@@ -280,15 +287,14 @@ export default class ProjectStore extends BaseStore {
   };
 
   @action
-  updatePopcorn = (element, options) => {
-    const elementId = (element && element.id) || element;
-    const trackEvent = this.popcorn.getTrackEvent(elementId);
-    // eslint-disable-next-line no-underscore-dangle
-    if (trackEvent && trackEvent._natives._update) {
-      // _natives and _update is popcorn functions
-      // eslint-disable-next-line no-underscore-dangle
-      trackEvent._natives._update(trackEvent, options);
+  setPopcorn = (target) => {
+    if (!this.popcornObject) {
+      return;
     }
+    this.popcorn = window.Popcorn.smart(target,
+      this.popcornObject.mediaUrlsString, this.popcornObject.mediaPopcornOptions);
+    this.attach(target);
+    console.info(this.popcorn);
   };
 
   generatePopcornObject = () => {
@@ -579,14 +585,57 @@ export default class ProjectStore extends BaseStore {
   };
 
   @action
-  setPopcorn = (target) => {
-    if (!this.popcornObject) {
-      return;
+  remixOne = async (projectId) => {
+    if (!projectId) {
+      this.modified = true;
+      this.item = defaultItem;
+      this.setProjectData(this.item.project.data);
+      return this.item;
     }
-    this.popcorn = window.Popcorn.smart(target,
-      this.popcornObject.mediaUrlsString, this.popcornObject.mediaPopcornOptions);
-    this.attach(target);
+    const path = `/api/makes/${projectId}/remix`;
+    try {
+      this.item = await this.request(
+        path, {
+          method: 'GET',
+          headers: {
+            'on-behalf': this.currentUser.id,
+          },
+        });
+      this.modified = true;
+      this.item.title = `Remix of ${this.item.title}`;
+      this.item.remixedFrom = this.item.project._id;
+      this.remixedFromUrl = `${window.location.protocol}//${this.common.self}/edit?project=${this.item._id}`;
+      this.setProjectData(JSON.parse(this.item.project.data));
+    } catch (e) {
+      this.item = defaultItem;
+      this.setProjectData(this.item.project.data);
+      throw e;
+    }
+    return this.item;
   };
+
+  @computed
+  get form() {
+    if (!this.activeElementId) {
+      return null;
+    }
+    const element = this.popcorn.getTrackEvent(this.activeElementId);
+
+    if (!element) {
+      return null;
+    }
+    // eslint-disable-next-line no-underscore-dangle
+    const { options } = element._natives.manifest;
+    const resultOptions = {};
+    if (options) {
+      Object.keys(options).forEach((fieldName) => {
+        if (!options[fieldName].hidden) {
+          resultOptions[fieldName] = options[fieldName];
+        }
+      });
+    }
+    return resultOptions;
+  }
 
   findMediaSource = (sources, acceptableSources) => sources.filter((source) => {
     const extension = source.split('.').reverse()[0];
@@ -702,6 +751,7 @@ export default class ProjectStore extends BaseStore {
             'on-behalf': this.currentUser.id,
           },
           body: {
+            ratio: this.item.ratio,
             title: serializedData.name,
             description: serializedData.description,
             project: serializedData,
@@ -730,6 +780,10 @@ export default class ProjectStore extends BaseStore {
       return null;
     }
     return this.popcornElements.find(element => element.id === this.activeElementId);
+  }
+
+  getElementById(id) {
+    return this.popcornElements.find(element => element.id === id);
   }
 
   @action
