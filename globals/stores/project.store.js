@@ -9,7 +9,16 @@ import blendModeConstants from '../../lib/constants/blendMode';
 import { SEQUENCER } from '../../lib/constants/popcorn';
 import { isLayerFulfilled } from '../../lib/utils/project';
 import { NONE_CLASS } from '../../lib/constants/animations';
-import { SANTISECOND, MAX_ZINDEX, DEFAULT_RATIO, DEFAULT_CONTAINER } from '../../lib/constants/project';
+import {
+  SANTISECOND,
+  MAX_ZINDEX,
+  DEFAULT_CONTAINER,
+  PERSONALIZATIONS_MOCK,
+  DEFAULT_DURATION,
+  PAUSE_PLUGIN_TIME_MARGIN,
+  DEFAULT_LAYER,
+  DEFAULT_ITEM,
+} from '../../lib/constants/project';
 
 import MediaTypeDetector from '../../lib/utils/mediaTypeDetector';
 import { getCustomVarsFromMediaArr } from '../../lib/utils/tokens-helper';
@@ -191,7 +200,6 @@ export default class ProjectStore extends BaseStore {
     });
     this.updateElement(elementId, options);
     this.updatePopcorn(elementId, options);
-    console.info(this.popcorn);
   };
 
   @action
@@ -283,7 +291,6 @@ export default class ProjectStore extends BaseStore {
     this.popcorn = window.Popcorn.smart(target,
       this.popcornObject.mediaUrlsString, this.popcornObject.mediaPopcornOptions);
     this.attach(target);
-    console.info(this.popcorn);
   };
 
   generatePopcornObject = () => {
@@ -404,7 +411,7 @@ export default class ProjectStore extends BaseStore {
         });
         return track;
       });
-      media.tracks.unshift({ ...defaultLayer, id: `${media.tracks.length}` });
+      media.tracks.unshift({ ...DEFAULT_LAYER, id: `${media.tracks.length}` });
     });
 
     this.layers = this.layers.map(track => {
@@ -412,7 +419,7 @@ export default class ProjectStore extends BaseStore {
       track.defaultName = `Layer ${track.order}`;
       return track;
     });
-    this.layers.unshift({ ...defaultLayer, id: `${this.layers.length}`, defaultName: 'Layer 0' });
+    this.layers.unshift({ ...DEFAULT_LAYER, id: `${this.layers.length}`, defaultName: 'Layer 0' });
   };
 
   @action
@@ -573,6 +580,36 @@ export default class ProjectStore extends BaseStore {
     return this.item;
   };
 
+  @action
+  remixOne = async (projectId) => {
+    if (!projectId) {
+      this.modified = true;
+      this.item = DEFAULT_ITEM;
+      this.setProjectData(this.item.project.data);
+      return this.item;
+    }
+    const path = `/api/makes/${projectId}/remix`;
+    try {
+      this.item = await this.request(
+        path, {
+          method: 'GET',
+          headers: {
+            'on-behalf': this.currentUser.id,
+          },
+        });
+      this.modified = true;
+      this.item.title = `Remix of ${this.item.title}`;
+      this.item.remixedFrom = this.item.project._id;
+      this.remixedFromUrl = `${window.location.protocol}//${this.common.self}/edit?project=${this.item._id}`;
+      this.setProjectData(JSON.parse(this.item.project.data));
+    } catch (e) {
+      this.item = DEFAULT_ITEM;
+      this.setProjectData(this.item.project.data);
+      throw e;
+    }
+    return this.item;
+  };
+
   @computed
   get form() {
     if (!this.activeElementId) {
@@ -600,7 +637,6 @@ export default class ProjectStore extends BaseStore {
     const extension = source.split('.').reverse()[0];
     return acceptableSources.includes(extension);
   })[0];
-
 
   @action
   attach = (target) => {
@@ -682,11 +718,11 @@ export default class ProjectStore extends BaseStore {
 
   @action
   addElementToProject = (trackEvent) => {
-    const { id, popcornOptions } = trackEvent;
+    const { id, popcornOptions, type } = trackEvent;
     if (!popcornOptions.target) {
       popcornOptions.target = DEFAULT_CONTAINER;
     }
-    this.popcorn[trackEvent.type]({ id, ...popcornOptions });
+    this.popcorn[type]({ id, ...popcornOptions });
     this.projectData.media.forEach((media) => {
       media.tracks[0].trackEvents.push(trackEvent);
     });
