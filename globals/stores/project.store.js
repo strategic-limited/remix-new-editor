@@ -123,8 +123,6 @@ export default class ProjectStore extends BaseStore {
       this.duration = options.end * SANTISECOND;
     }
 
-    this.editElement(element.id);
-
     // update timeline
     this.elements = [element, ...this.elements];
 
