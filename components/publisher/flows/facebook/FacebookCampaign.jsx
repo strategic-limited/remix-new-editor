@@ -46,20 +46,16 @@ const FacebookCampaign = observer(({
     embedPage,
     postData,
     userData,
-    autoplay,
     preload,
   } = settings;
 
   const {
     item: project,
-    publish,
-    save,
     invalidateFbCache,
     linkToFbPage,
     updateItem,
   } = useProjectStore();
 
-  // TODO: Refactor share post when project store is ready (save, serialize, etc)
   const sharePost = React.useCallback(async () => {
     setLoading(true);
     const shareOptions = {
@@ -77,7 +73,6 @@ const FacebookCampaign = observer(({
     }
     shareOptions.project = [
       project.project.url, [
-        autoplay ? 'autoplay=1' : null,
         !preload ? 'preload=none' : null,
         'preferred_source=facebook',
       ].filter(item => !!item).join('&'),
@@ -91,8 +86,6 @@ const FacebookCampaign = observer(({
     });
 
     try {
-      await publish(await save(project));
-
       await invalidateFbCache(shareOptions.projectUrl);
 
       expandConductor();
@@ -125,18 +118,13 @@ const FacebookCampaign = observer(({
     linkToFbPage,
     postData,
     preload,
-    publish,
     project,
-    save,
     selectedFbPage,
     setLoading,
     share,
     updateItem]);
 
   const canBypassStage = React.useCallback((stage) => {
-    // if (isLoading) {
-    //   return false;
-    // }
     switch (stage.key) {
       case EMBED_ENGINE:
         return true;
@@ -158,8 +146,6 @@ const FacebookCampaign = observer(({
   }, [embedPage, facebookPageTab, facebookPages, postData, selectedFbPage, userData]);
 
   const nextStage = React.useCallback(() => {
-    console.info('login: next stage 2');
-    console.info(`currentStage ${currentStage.key}`);
     if (currentStage.key === STAGES[STAGES.length - 1].key) {
       return sharePost();
     }
@@ -286,7 +272,6 @@ const FacebookCampaign = observer(({
     isLoading,
   ]);
 
-  // bootstrap new stage
   React.useEffect(() => {
     setCurrentStage(STAGES[currentStageIndex]);
     bootstrap(STAGES[currentStageIndex]);

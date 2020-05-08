@@ -131,7 +131,6 @@ FacebookPost.propTypes = {
     logIn: PropTypes.func.isRequired,
     getPageTabs: PropTypes.func.isRequired,
   }).isRequired,
-  uploadFile: PropTypes.func.isRequired,
 };
 
 export default FacebookPost;

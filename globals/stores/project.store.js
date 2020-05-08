@@ -800,6 +800,18 @@ export default class ProjectStore extends BaseStore {
     });
   };
 
+  @action
+  async invalidateFbCache(url) {
+    return this.request(
+      '/api/makes/update-fb-cache', {
+        method: 'POST',
+        headers: {
+          'on-behalf': this.currentUser.id,
+        },
+        body: { publishUrl: url },
+      });
+  }
+
   constructor(props) {
     super(props);
     this.layers = [];
