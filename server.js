@@ -2,18 +2,11 @@
 
 const dev = process.env.NODE_ENV !== 'production';
 
-const https = require('https');
-const fs = require('fs');
 const express = require('express');
 const compression = require('compression');
 const next = require('next');
 const mobxReact = require('mobx-react');
 const { port, forceSsl, nakedRun } = require('./config/config');
-
-const options = {
-  key: fs.readFileSync('d:\\programs\\Apache24\\conf\\ssl\\localhost.key'),
-  cert: fs.readFileSync('d:\\programs\\Apache24\\conf\\ssl\\localhost.crt'),
-};
 
 const app = next({ dev });
 const handle = app.getRequestHandler();
@@ -30,7 +23,7 @@ app.prepare().then(() => {
   server.use(compression());
   server.use((req, res, callback) => {
     const schema = req.headers['x-forwarded-proto'] || req.protocol;
-    if (schema !== 'https') {
+    if (schema !== 'https' && forceSsl) {
       // Redirect to https.
       res.redirect(`https://${req.headers.host}${req.url}`);
     } else {
@@ -54,8 +47,6 @@ app.prepare().then(() => {
       handle(req, res);
     });
   }
-
-  https.createServer(options, server).listen(port);
-  // server.listen(port);
+  server.listen(port);
   console.log(`> Ready on http://localhost:${port}`);
 });

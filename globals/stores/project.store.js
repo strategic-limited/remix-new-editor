@@ -23,42 +23,6 @@ import {
 import MediaTypeDetector from '../../lib/utils/mediaTypeDetector';
 import { getCustomVarsFromMediaArr } from '../../lib/utils/tokens-helper';
 
-const defaultItem = {
-  tags: [],
-  title: 'tttt',
-  background: '',
-  description: '',
-  allowedSocials: [],
-  thumbnail: '',
-  url: 'http://videoremix.s3.amazonaws.com/v/10s6mhqqib0ajjt2dr4x',
-  project: {
-    data: {
-      targets: [{
-        id: 'Target0',
-        name: DEFAULT_CONTAINER,
-        element: DEFAULT_CONTAINER,
-      }],
-      media: [{
-        id: 'Media0',
-        name: 'Media0',
-        url: '#t=,30',
-        target: 'video',
-        duration: 30,
-        controls: false,
-        tracks: [{
-          name: '',
-          id: '0',
-          order: 0,
-          trackEvents: [],
-        }],
-      }],
-      template: 'basic',
-      tags: [],
-    },
-  },
-  ratio: DEFAULT_RATIO,
-};
-
 export default class ProjectStore extends BaseStore {
   @observable activeElementId;
 
@@ -551,7 +515,7 @@ export default class ProjectStore extends BaseStore {
   getOne = async (projectId) => {
     if (!projectId) {
       this.modified = true;
-      this.item = defaultItem;
+      this.item = DEFAULT_ITEM;
       this.setProjectData(this.item.project.data);
       return this.item;
     }
@@ -566,7 +530,7 @@ export default class ProjectStore extends BaseStore {
         });
       this.setProjectData(JSON.parse(this.item.project.data));
     } catch (e) {
-      this.item = defaultItem;
+      this.item = DEFAULT_ITEM;
       this.setProjectData(this.item.project.data);
       throw e;
     }
@@ -577,7 +541,7 @@ export default class ProjectStore extends BaseStore {
   remixOne = async (projectId) => {
     if (!projectId) {
       this.modified = true;
-      this.item = defaultItem;
+      this.item = DEFAULT_ITEM;
       this.setProjectData(this.item.project.data);
       return this.item;
     }
@@ -596,7 +560,7 @@ export default class ProjectStore extends BaseStore {
       this.remixedFromUrl = `${window.location.protocol}//${this.common.self}/edit?project=${this.item._id}`;
       this.setProjectData(JSON.parse(this.item.project.data));
     } catch (e) {
-      this.item = defaultItem;
+      this.item = DEFAULT_ITEM;
       this.setProjectData(this.item.project.data);
       throw e;
     }
