@@ -26,7 +26,7 @@ const Content = () => {
   const [pageNumber, setPageNumber] = useState(1);
   const [hasMore, setHasMore] = useState(true);
   const [isFirstFetch, setIsFirstFetch] = useState(true);
-  const [newLottieElement, setNewLottieElement] = useState(null);
+  const [newLottieElements, setNewLottieElements] = useState(null);
 
   const [filesToUpload, setFilesToUpload] = useState();
   const [isReadyToDeploy, setIsReadyToDeploy] = useState(false);
@@ -67,15 +67,19 @@ const Content = () => {
           ]);
         })
         .catch(e => showError(e.message))
-        .finally(() => setIsDisabledUpload(false));
+        .finally(() => {
+          setIsDisabledUpload(false);
+          setNewLottieElements(null);
+          setIsReadyToDeploy(false);
+        });
     }
   }, [filesToUpload]);
 
   useEffect(() => () => {
-      if (jsonItemsForDelete.length) {
-        bulkDeleteItems(true);
-      }
-    }, []);
+    if (jsonItemsForDelete.length) {
+      bulkDeleteItems(true);
+    }
+  }, []);
 
   useEffect(() => {
     setIsFirstFetch(true);
@@ -157,12 +161,11 @@ const Content = () => {
 
   const onDrop = files => {
     setIsDisabledUpload(true);
-    setNewLottieElement(files);
+    setNewLottieElements(files);
   };
 
   // === Drag and Drop ===
   const onDropOld = (acceptedFiles) => {
-    setNewLottieElement(acceptedFiles);
     const elements = [];
     const elementsIds = [];
 
@@ -221,7 +224,7 @@ const Content = () => {
         </div>
       )}
 
-      {newLottieElement && newLottieElement.length && <LottieItem items={newLottieElement} setFilesToUpload={setFilesToUpload} isReadyToDeploy={isReadyToDeploy} />}
+      {newLottieElements && newLottieElements.length && <LottieItem items={newLottieElements} setFilesToUpload={setFilesToUpload} isReadyToDeploy={isReadyToDeploy} />}
 
       {
         items.map(item => (
