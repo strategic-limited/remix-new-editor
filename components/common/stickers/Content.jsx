@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useDropzone } from 'react-dropzone';
 import classnames from 'classnames';
 import SVGInline from 'react-svg-inline';
+import { Waypoint } from 'react-waypoint';
 
 import mediaConstants from '../../../lib/constants/media';
 import { SAVE_STICKER_MODAL } from '../../../lib/constants/modals';
@@ -37,9 +38,6 @@ const Content = () => {
   } = useMediaStore();
 
   useEffect(() => {
-    getJsonAssets()
-      .then(itemsData => setItems(itemsData))
-      .catch(e => showError(e.message));
     return () => {
       if (jsonItemsForDelete.length) {
         bulkDeleteItems(true);
@@ -47,13 +45,13 @@ const Content = () => {
     };
   }, []);
 
-  useEffect(() => {
-    if (jsonItemsForDelete.length) {
-      bulkDeleteItems();
-    } else {
-      fetchItems(activeTab);
-    }
-  }, [activeTab]);
+  // useEffect(() => {
+  //   if (jsonItemsForDelete.length) {
+  //     bulkDeleteItems();
+  //   } else {
+  //     fetchItems(activeTab);
+  //   }
+  // }, [activeTab]);
 
   const fetchItems = async (currentTab) => {
     let currentPage = 0;
@@ -67,6 +65,7 @@ const Content = () => {
       currentPage = pageNumber + 1;
       setPageNumber(pageNumber + 1);
       uploaded = uploadedItems;
+      console.log("currentPage", currentPage);
     }
 
     try {
@@ -175,11 +174,10 @@ const Content = () => {
             key={item._id}
             item={item}
             onDelete={onDelete}
-            fetchItems={fetchItems}
-            hasMore={hasMore}
           />
         ))
       }
+      { hasMore && <Waypoint bottomOffset="3%" onEnter={() => fetchItems()} /> }
     </div>
   );
 };

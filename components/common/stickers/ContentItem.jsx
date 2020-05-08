@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useAsync } from 'react-async-hook';
 import SVGInline from 'react-svg-inline';
-import { Waypoint } from 'react-waypoint';
 
 import PropTypes from '../../../lib/PropTypes';
 import { isValidJsonUrl } from '../../../lib/popcorn/helpers';
@@ -22,7 +21,7 @@ const fetchAnimation = async (url) => new Promise((resolve, reject) => {
   }
 }).then(loadUrl);
 
-const ContentItem = ({ item, onDelete, fetchItems, hasMore }) => {
+const ContentItem = ({ item, onDelete }) => {
   const [image, setImage] = useState(null);
   const [isPaused, setIsPaused] = useState(true);
   const animationElement = useRef(null);
@@ -40,6 +39,7 @@ const ContentItem = ({ item, onDelete, fetchItems, hasMore }) => {
     loop: true,
     autoplay: false,
     animationData: image,
+    renderer: 'canvas',
     rendererSettings: {
       preserveAspectRatio: 'xMidYMid slice',
     },
@@ -52,18 +52,13 @@ const ContentItem = ({ item, onDelete, fetchItems, hasMore }) => {
 
   const onMouseLeave = () => {
     setIsPaused(true);
-    const { anim } = animationElement.current;
-    if (anim) {
-      anim.goToAndStop(anim.totalFrames / 2, true);
+    if (animationElement.curren) {
+      animationElement.curren.anim.goToAndStop(animationElement.curren.anim.totalFrames / 2, true);
     }
   };
 
   const onSelect = () => {
     console.log(item);
-  };
-
-  const uploadNewItems = () => {
-    fetchItems();
   };
 
   return (
@@ -100,7 +95,6 @@ const ContentItem = ({ item, onDelete, fetchItems, hasMore }) => {
           <button type="button" className="animation-preview__add" />
         )
       }
-      { hasMore && <Waypoint bottomOffset="3%" onEnter={uploadNewItems} /> }
     </div>
   );
 };
@@ -111,8 +105,6 @@ ContentItem.propTypes = {
     data: PropTypes.string.isRequired,
   }).isRequired,
   onDelete: PropTypes.func.isRequired,
-  fetchItems: PropTypes.func.isRequired,
-  hasMore: PropTypes.bool.isRequired,
 };
 
 export default ContentItem;

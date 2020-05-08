@@ -294,7 +294,6 @@ export default class ProjectStore extends BaseStore {
     this.popcorn = window.Popcorn.smart(target,
       this.popcornObject.mediaUrlsString, this.popcornObject.mediaPopcornOptions);
     this.attach(target);
-    console.info(this.popcorn);
   };
 
   generatePopcornObject = () => {
