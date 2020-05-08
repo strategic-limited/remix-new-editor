@@ -59,7 +59,7 @@
   align-content: flex-start;
   overflow-x: hidden;
 
-  &__item {
+  &__item, &__lottie {
     width: calc(33.33% - 0.64em);
     height: 5rem;
     position: relative;

@@ -17,6 +17,7 @@ import useUIStore from '../../hooks/useUIStore';
 import plusIcon from '../../../public/static/svgImages/plus-circle.svg';
 
 import ContentItem from './ContentItem';
+import LottieItem from './LottieItem';
 
 const Content = () => {
   const [isDisabledUpload, setIsDisabledUpload] = useState();
@@ -25,6 +26,7 @@ const Content = () => {
   const [pageNumber, setPageNumber] = useState(1);
   const [hasMore, setHasMore] = useState(true);
   const [isFirstFetch, setIsFirstFetch] = useState(true);
+  const [newLottieElement, setNewLottieElement] = useState(null);
 
   const { secondaryWindowType: activeTab } = useUIStore();
   const { openModal } = useModalStore();
@@ -124,6 +126,8 @@ const Content = () => {
     setIsDisabledUpload(true);
     Promise.all(acceptedFiles.map(async data => {
 
+      setNewLottieElement(data);
+
       const asset = await uploadMedia({ data });
       const item = await jsonAsset(asset, activeTab);
       elements.push(item);
@@ -176,6 +180,7 @@ const Content = () => {
           />
         </div>
       )}
+      {newLottieElement && <LottieItem item={newLottieElement} />}
       {
         items.map(item => (
           <ContentItem
