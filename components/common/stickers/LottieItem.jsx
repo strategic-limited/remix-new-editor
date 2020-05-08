@@ -2,24 +2,31 @@ import React, { useEffect, useRef, useState } from 'react';
 
 import PropTypes from '../../../lib/PropTypes';
 
+import useMediaStore from '../../hooks/useMediaStore';
+
 import Lottie from '../../../lib/lottie/Lottie';
 
+
 const LottieItem = ({ item }) => {
-  const [file, setFile] = useState();
+  const [image, setImage] = useState();
   const animationElement = useRef(null);
 
+  // const { uploadMedia, jsonAsset } = useMediaStore();
+
   useEffect(() => {
-    const reader = new FileReader();
-    reader.readAsText(item, 'UTF-8');
-    reader.onload = evt => {
-      setFile(JSON.parse(evt.target.result));
-    };
+    if (item) {
+      const reader = new FileReader();
+      reader.readAsText(item, 'UTF-8');
+      reader.onload = evt => {
+        setImage(JSON.parse(evt.target.result));
+      };
+    }
   }, [item]);
 
   const defaultOptions = {
     loop: true,
     autoplay: false,
-    animationData: file,
+    animationData: image,
     renderer: 'canvas',
     rendererSettings: {
       preserveAspectRatio: 'xMidYMid slice',
@@ -30,15 +37,18 @@ const LottieItem = ({ item }) => {
     const { anim } = animationElement.current;
     anim.goToAndStop(anim.totalFrames / 2, true);
 
-    const canvas = document.querySelector('.stickers-content__lottie canvas');
-    const dataURL = canvas.toDataURL();
-    console.log(dataURL);
+    // const canvas = anim.container;
+    // const preview = canvas.toDataURL();
+    // console.log(preview);
+
+    // const asset = await uploadMedia({ item, preview });
+    // await jsonAsset(asset, 'stickers');
+    // anim.destroy();
   };
 
   return (
     <div className="stickers-content__lottie">
-      { item
-        && (
+      {image && (
         <Lottie
           options={defaultOptions}
           width="95%"
@@ -49,7 +59,7 @@ const LottieItem = ({ item }) => {
           eventListeners={[{ eventName: 'DOMLoaded', callback: load }]}
           isStopped
         />
-        )}
+      )}
     </div>
   );
 };

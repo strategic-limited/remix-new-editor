@@ -27,6 +27,7 @@ const Content = () => {
   const [hasMore, setHasMore] = useState(true);
   const [isFirstFetch, setIsFirstFetch] = useState(true);
   const [newLottieElement, setNewLottieElement] = useState(null);
+  // const [acceptedFiles, setAcceptedFiles] = useState();
 
   const { secondaryWindowType: activeTab } = useUIStore();
   const { openModal } = useModalStore();
@@ -118,6 +119,19 @@ const Content = () => {
       .catch(e => showError(`Error while deleting items, ${e}`));
   };
 
+  // ToDo
+  //  1. Получить acceptedFiles (push to state)
+  //  2. Для каждого acceptedFiles достать preview
+  //  3. Сформировать объект для отправки - uploadMedia
+  //  4. Отправить по очереди
+  //  5. jsonAsset
+  //  6. Поправить madia-upload
+
+  // const onDrop = files => {
+  //   setIsDisabledUpload(true);
+  //   setAcceptedFiles(files);
+  // };
+
   // === Drag and Drop ===
   const onDrop = (acceptedFiles) => {
     const elements = [];
@@ -125,7 +139,6 @@ const Content = () => {
 
     setIsDisabledUpload(true);
     Promise.all(acceptedFiles.map(async data => {
-
       setNewLottieElement(data);
 
       const asset = await uploadMedia({ data });
@@ -134,7 +147,7 @@ const Content = () => {
       elementsIds.push(item._id);
 
       // openModal(SAVE_STICKER_MODAL, { asset, saveSticker });
-
+      //
       // async function saveSticker(kind) {
       //   await jsonAsset({ url: asset.url, preview: asset.preview }, kind);
       // }
@@ -180,7 +193,9 @@ const Content = () => {
           />
         </div>
       )}
+
       {newLottieElement && <LottieItem item={newLottieElement} />}
+
       {
         items.map(item => (
           <ContentItem
