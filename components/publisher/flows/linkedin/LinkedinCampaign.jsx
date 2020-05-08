@@ -85,6 +85,7 @@ const LinkedinCampaign = observer(({
   }, [isAuthorized, settings]);
 
   const nextStage = React.useCallback(() => {
+    debugger
     if (currentStage.key === STAGES[STAGES.length - 1].key) {
       return this.sharePost();
     }
@@ -109,6 +110,7 @@ const LinkedinCampaign = observer(({
   };
 
   const setStage = React.useCallback((stageKey) => {
+    debugger
     if (currentStage.key === stageKey) {
       return;
     }
@@ -125,8 +127,8 @@ const LinkedinCampaign = observer(({
     return prevStage();
   };
 
-  const handleNextButtonClick = () => {
-    if (!canBypassStage(currentStage)) {
+  const handleNextButtonClick = async () => {
+    if (!await canBypassStage(currentStage)) {
       return;
     }
     if (currentStage.key === STAGES[STAGES.length - 1].key) {
@@ -202,6 +204,7 @@ const LinkedinCampaign = observer(({
   }, [bootstrap, currentStageIndex]);
 
   const bootstrap = React.useCallback((st) => {
+    debugger
     if (st && st.bootstrap) {
       return st.bootstrap(bootstrapData);
     } else {

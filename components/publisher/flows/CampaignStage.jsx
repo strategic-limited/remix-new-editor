@@ -42,8 +42,8 @@ const CampaignStage = ({
           className={
             `go-button ${`next ${actionButtonClassName || ''}`}`
           }
-          disabled={!canBypassStage(stage)}
-          onClick={handleNextButtonClick}
+          disabled={isLoading}
+          onClick={() => handleNextButtonClick()}
           type="button"
         >
           <i className={actionButtonIconClassName || 'hidden'} />

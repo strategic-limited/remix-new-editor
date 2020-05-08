@@ -9,13 +9,11 @@ import {
 } from '../../../../lib/constants/campaigns/constants';
 
 const LinkedinProvider = ({ postResponsiveMessage, appId, ...props }) => {
-  const init = async () => {
-    await postResponsiveMessage({
-      topic: MESSAGE_TOPICS.init,
-      source: LINKEDIN_SOURCE_ID,
-      arguments: appId,
-    });
-  };
+  const init = () => postResponsiveMessage({
+    topic: MESSAGE_TOPICS.init,
+    source: LINKEDIN_SOURCE_ID,
+    arguments: appId,
+  });
 
   const isAuthorized = async () => {
     const response = await postResponsiveMessage({
@@ -24,6 +22,7 @@ const LinkedinProvider = ({ postResponsiveMessage, appId, ...props }) => {
       arguments: ACCESS_SCOPES,
     });
 
+    debugger
     return response.loggedIn;
   };
 
