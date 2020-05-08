@@ -22,8 +22,9 @@ const Content = () => {
   const [isDisabledUpload, setIsDisabledUpload] = useState();
   const [items, setItems] = useState([]);
   const [uploadedItems, setUploadedItems] = useState([]);
-  const [pageNumber, setPageNumber] = useState(0);
+  const [pageNumber, setPageNumber] = useState(1);
   const [hasMore, setHasMore] = useState(true);
+  const [isFirstFetch, setIsFirstFetch] = useState(true);
 
   const { secondaryWindowType: activeTab } = useUIStore();
   const { openModal } = useModalStore();
@@ -45,15 +46,21 @@ const Content = () => {
     };
   }, []);
 
-  // useEffect(() => {
-  //   if (jsonItemsForDelete.length) {
-  //     bulkDeleteItems();
-  //   } else {
-  //     fetchItems(activeTab);
-  //   }
-  // }, [activeTab]);
+  useEffect(() => {
+    setIsFirstFetch(true);
+    setItems([]);
+    if (jsonItemsForDelete.length) {
+      bulkDeleteItems();
+    } else {
+      fetchItems(activeTab);
+    }
+  }, [activeTab]);
 
   const fetchItems = async (currentTab) => {
+    if (!currentTab && isFirstFetch) {
+      return;
+    }
+
     let currentPage = 0;
     let uploaded = [];
 
@@ -65,7 +72,6 @@ const Content = () => {
       currentPage = pageNumber + 1;
       setPageNumber(pageNumber + 1);
       uploaded = uploadedItems;
-      console.log("currentPage", currentPage);
     }
 
     try {
@@ -74,6 +80,7 @@ const Content = () => {
       if (data.length) {
         if (currentTab) {
           setItems(data);
+          setIsFirstFetch(false);
           // Loading new items when scrolling
         } else {
           setItems([
@@ -116,6 +123,7 @@ const Content = () => {
 
     setIsDisabledUpload(true);
     Promise.all(acceptedFiles.map(async data => {
+
       const asset = await uploadMedia({ data });
       const item = await jsonAsset(asset, activeTab);
       elements.push(item);
