@@ -84,7 +84,6 @@ const Publisher = ({ children, withIframe }) => {
 
   return (
     <div className="social-campaign">
-      {isLoading && <div className="spinner">Loading...</div>}
       {
         isLoaded && children({
           postResponsiveMessage,
@@ -97,7 +96,7 @@ const Publisher = ({ children, withIframe }) => {
       {withIframe && (
         <iframe
           title="Iframe social conductor"
-          src={`${cdnHostname}/social-campaign/social-campaign.html`}
+          src={`https://localhost:8888/social-campaign.html`}
           frameBorder="0"
           className="conductor-iframe"
           id="conductor-iframe"

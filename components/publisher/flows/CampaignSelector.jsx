@@ -25,10 +25,11 @@ const CampaignSelector = (props) => {
   const { uploadMedia } = useMediaStore();
 
   const { facebookAppId, linkedinAppId } = useCommonStore();
+  const { item: { title, description, thumbnail, url } } = useProjectStore();
 
   const [settings, setSettings] = React.useState({
     embedLocation: FACEBOOK_EMBED_LOCATIONS[0],
-    postData: null,
+    postData: { title, description, thumbnail, url },
     userData: null,
     selectedFbPage: null,
     embedPage: null,
@@ -94,7 +95,7 @@ const CampaignSelector = (props) => {
 
   const renderFlowSelector = () => (
     <div className="social-source-list">
-      {project && project.allowedSocials && project.allowedSocials.map(socialId => {
+      {SOCIAL_SOURCES.map(({key: socialId}) => {
         const source = SOCIAL_SOURCES.find(s => s.key === socialId);
         if (!source) {
           return null;

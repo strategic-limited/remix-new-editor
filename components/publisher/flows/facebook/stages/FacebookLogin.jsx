@@ -14,10 +14,9 @@ const FacebookLogin = ({ provider, nextStage, setStage }) => (
       className="go-button fb-login"
       onClick={async () => {
         try {
-          console.info('login');
-          await provider.logIn(DEFAULT_PERMISSIONS);
+          const t = await provider.logIn(DEFAULT_PERMISSIONS);
+          debugger
           nextStage();
-          console.info('login: next stage');
         } catch (e) {
           console.info(e);
           setStage(FACEBOOK_LOGIN);
@@ -52,9 +51,6 @@ FacebookLogin.propTypes = {
       embedGenerator: PropTypes.func,
     }),
     preload: PropTypes.bool,
-  }).isRequired,
-  project: PropTypes.shape({
-    url: PropTypes.string.isRequired,
   }).isRequired,
   provider: PropTypes.shape({
     logIn: PropTypes.func.isRequired,

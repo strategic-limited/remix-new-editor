@@ -13,7 +13,7 @@ import {
   SANTISECOND,
   MAX_ZINDEX,
   DEFAULT_CONTAINER,
-  PERSONALIZATIONS_MOCK,
+  DEFAULT_RATIO,
   DEFAULT_DURATION,
   PAUSE_PLUGIN_TIME_MARGIN,
   DEFAULT_LAYER,
@@ -23,19 +23,14 @@ import {
 import MediaTypeDetector from '../../lib/utils/mediaTypeDetector';
 import { getCustomVarsFromMediaArr } from '../../lib/utils/tokens-helper';
 
-const defaultLayer = {
-  name: '',
-  order: 0,
-  trackEvents: [],
-};
-
 const defaultItem = {
   tags: [],
-  title: '',
+  title: 'tttt',
   background: '',
   description: '',
   allowedSocials: [],
   thumbnail: '',
+  url: 'http://videoremix.s3.amazonaws.com/v/10s6mhqqib0ajjt2dr4x',
   project: {
     data: {
       targets: [{
@@ -63,10 +58,6 @@ const defaultItem = {
   },
   ratio: DEFAULT_RATIO,
 };
-
-const PAUSE_PLUGIN_TIME_MARGIN = 0.5;
-
-const DEFAULT_DURATION = 5;
 
 export default class ProjectStore extends BaseStore {
   @observable activeElementId;
@@ -168,6 +159,8 @@ export default class ProjectStore extends BaseStore {
       this.setPopcorn(this.popcorn.target);
       this.duration = options.end * SANTISECOND;
     }
+
+    this.editElement(element.id);
 
     // update timeline
     this.elements = [element, ...this.elements];
@@ -584,7 +577,7 @@ export default class ProjectStore extends BaseStore {
   remixOne = async (projectId) => {
     if (!projectId) {
       this.modified = true;
-      this.item = DEFAULT_ITEM;
+      this.item = defaultItem;
       this.setProjectData(this.item.project.data);
       return this.item;
     }
@@ -603,7 +596,7 @@ export default class ProjectStore extends BaseStore {
       this.remixedFromUrl = `${window.location.protocol}//${this.common.self}/edit?project=${this.item._id}`;
       this.setProjectData(JSON.parse(this.item.project.data));
     } catch (e) {
-      this.item = DEFAULT_ITEM;
+      this.item = defaultItem;
       this.setProjectData(this.item.project.data);
       throw e;
     }

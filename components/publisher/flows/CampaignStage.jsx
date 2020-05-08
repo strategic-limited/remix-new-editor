@@ -10,6 +10,7 @@ const CampaignStage = ({
   handleBackButtonClick,
   handleNextButtonClick,
   canBypassStage,
+  isLoading,
   ...props
 }) => {
   const {
@@ -23,7 +24,7 @@ const CampaignStage = ({
 
   return (
     <React.Fragment>
-      <Stage {...props} />
+      {isLoading ? <div className="spinner">Loading...</div> : <Stage {...props} />}
       <Progress
         className="embed-progress"
         value={completionPercentage}
@@ -39,9 +40,9 @@ const CampaignStage = ({
         </button>
         <button
           className={
-            `go-button ${`next ${actionButtonClassName || ''}`} ${
-              canBypassStage(stage) ? '' : 'inactive'}`
+            `go-button ${`next ${actionButtonClassName || ''}`}`
           }
+          disabled={!canBypassStage(stage)}
           onClick={handleNextButtonClick}
           type="button"
         >
