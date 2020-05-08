@@ -146,6 +146,7 @@ const LinkedinCampaign = observer(({
     getPageTabs,
     fetchUserData,
     project,
+    setLoading,
   }), [
     fetchPagesData,
     fetchUserData,
@@ -156,6 +157,7 @@ const LinkedinCampaign = observer(({
     project,
     setStage,
     updateCampaign,
+    setLoading,
   ]);
 
   const stageProps = React.useMemo(() => ({
