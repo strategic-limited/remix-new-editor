@@ -22,7 +22,7 @@ const Content = () => {
   const [isDisabledUpload, setIsDisabledUpload] = useState();
   const [items, setItems] = useState([]);
   const [uploadedItems, setUploadedItems] = useState([]);
-  const [pageNumber, setPageNumber] = useState(1);
+  const [pageNumber, setPageNumber] = useState(0);
   const [hasMore, setHasMore] = useState(true);
 
   const { secondaryWindowType: activeTab } = useUIStore();
