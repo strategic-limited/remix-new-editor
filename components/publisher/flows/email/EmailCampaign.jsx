@@ -8,7 +8,9 @@ import useProjectStore from '../../../hooks/useProjectStore';
 import {
   EMAIL_EMBED_LOCATIONS,
   EMBED_LOCATION,
-  DEFAULT, SERVICE_PROVIDER,
+  EMAIL_SKIP_TOKENS,
+  DEFAULT,
+  SERVICE_PROVIDER,
 } from '../../../../lib/constants/campaigns/constants';
 
 const EmaiCampaign = ({ isLoading }) => {
@@ -94,8 +96,9 @@ const EmaiCampaign = ({ isLoading }) => {
     const { preload, embedLocation, emailProvider, embedPage } = settings;
     const { token, lookup, format } = emailProvider;
     const basicPath = embedLocation.key === DEFAULT ? project.url : embedPage;
-    const personalization = getPersonalization();
-    const queryParams = personalization.map(param => {
+    let personalizations = getPersonalization();
+    personalizations = personalizations.filer((personalization => !EMAIL_SKIP_TOKENS.includes(token)));
+    const queryParams = personalizations.map(param => {
       const { open, close } = token;
       let formattedParam;
 

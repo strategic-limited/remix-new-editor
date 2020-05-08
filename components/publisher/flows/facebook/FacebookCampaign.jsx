@@ -236,7 +236,23 @@ const FacebookCampaign = observer(({
       createTab,
       setLoading,
     };
-  }, [embedLocation, init, isAuthorized, nextStage, setStage, fetchPagesData, updateCampaign, getPageTabs, fetchUserData, project, facebookPageTab, selectedFbPage, facebookPages, createTab, setLoading]);
+  }, [
+    embedLocation,
+    init,
+    isAuthorized,
+    nextStage,
+    setStage,
+    fetchPagesData,
+    updateCampaign,
+    getPageTabs,
+    fetchUserData,
+    project,
+    facebookPageTab,
+    selectedFbPage,
+    facebookPages,
+    createTab,
+    setLoading,
+  ]);
 
   const stageProps = React.useMemo(() => ({
     settings,

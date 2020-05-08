@@ -66,13 +66,11 @@ const FacebookProvider = ({ postResponsiveMessage, appId, ...props }) => {
     return tabs;
   };
 
-  const createTab = async (pageId, pageAccessToken, tabName) => {
-    await postResponsiveMessage({
-      topic: MESSAGE_TOPICS.createTab,
-      source: FACEBOOK_SOURCE_ID,
-      arguments: { pageId, pageAccessToken, tabName },
-    });
-  };
+  const createTab = (pageId, pageAccessToken, tabName) => postResponsiveMessage({
+    topic: MESSAGE_TOPICS.createTab,
+    source: FACEBOOK_SOURCE_ID,
+    arguments: { pageId, pageAccessToken, tabName },
+  });
 
   const fetchUserData = async () => {
     const { result } = await postResponsiveMessage({
@@ -85,13 +83,11 @@ const FacebookProvider = ({ postResponsiveMessage, appId, ...props }) => {
     };
   };
 
-  const share = async (options) => {
-    await postResponsiveMessage({
-      topic: MESSAGE_TOPICS.share,
-      source: FACEBOOK_SOURCE_ID,
-      arguments: options,
-    });
-  };
+  const share = (options) => postResponsiveMessage({
+    topic: MESSAGE_TOPICS.share,
+    source: FACEBOOK_SOURCE_ID,
+    arguments: options,
+  });
 
   const campaignProps = {
     init,
