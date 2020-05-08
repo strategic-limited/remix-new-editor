@@ -726,6 +726,7 @@ export default class ProjectStore extends BaseStore {
     }
     return this.item;
   };
+
   @action
   invalidateFbCache = (url) => this.request(
     '/api/makes/update-fb-cache', {
