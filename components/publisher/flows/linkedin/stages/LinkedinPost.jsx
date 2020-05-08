@@ -55,9 +55,13 @@ const LinkedinPost = ({ settings, updateCampaign }) => (
             <label className="cell" htmlFor="linkedin-post-image-input">
               Post Image
             </label>
-            {settings.postData && (
+            {
+              settings.postData
+            && (
               <div>
-                {settings.postData.thumbnail && (
+                {
+                  settings.postData.thumbnail
+                  && (
                   <div className="settings__row-img">
                     <p className="settings__row-text">Thumbnail</p>
                     <div className="settings-img-preview">
@@ -67,7 +71,7 @@ const LinkedinPost = ({ settings, updateCampaign }) => (
                       />
                     </div>
                   </div>
-                )
+                  )
                 }
                 <DropButton
                   onUploaded={({ url: thumbnail }) => updateCampaign({
@@ -81,19 +85,24 @@ const LinkedinPost = ({ settings, updateCampaign }) => (
                   multiple={false}
                   className="settings__add-file"
                 />
-              </div>)}
+              </div>
+            )
+            }
             <p className="text-resolution">
               {`*Recommended image resolution ${POSTER_FRAME_RECOMMENDED_RESOLUTION_PROMPT}`}
             </p>
           </div>
         </div>
-        {settings.postData && settings.userData && (
+        {
+          settings.postData && settings.userData
+          && (
           <LinkedinPostPreview
             className="cell"
             user={settings.userData}
             post={settings.postData}
           />
-        )}
+          )
+        }
       </div>
     </div>
   </div>

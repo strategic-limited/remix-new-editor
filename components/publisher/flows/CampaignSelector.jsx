@@ -96,7 +96,7 @@ const CampaignSelector = (props) => {
 
   const renderFlowSelector = () => (
     <div className="social-source-list">
-      {SOCIAL_SOURCES.map(({key: socialId}) => {
+      {project && project.allowedSocials && project.allowedSocials.map(socialId => {
         const source = SOCIAL_SOURCES.find(s => s.key === socialId);
         if (!source) {
           return null;

@@ -68,6 +68,7 @@ CampaignStage.propTypes = {
   handleBackButtonClick: PropTypes.func.isRequired,
   handleNextButtonClick: PropTypes.func.isRequired,
   canBypassStage: PropTypes.func.isRequired,
+  isLoading: PropTypes.bool,
 };
 
 export default CampaignStage;

@@ -57,19 +57,23 @@ const FacebookPost = ({ settings, updateCampaign }) => (
             <label className="cell" htmlFor="facebook-post-image-input">
                 Post Image
             </label>
-            {settings.postData && (
+            {
+              settings.postData
+              && (
               <div>
-                {settings.postData.thumbnail && (
-                <div className="settings__row-img">
-                  <p className="settings__row-text">Thumbnail</p>
-                  <div className="settings-img-preview">
-                    <img
-                      src={settings.postData.thumbnail}
-                      alt=""
-                    />
+                {
+                  settings.postData.thumbnail
+                  && (
+                  <div className="settings__row-img">
+                    <p className="settings__row-text">Thumbnail</p>
+                    <div className="settings-img-preview">
+                      <img
+                        src={settings.postData.thumbnail}
+                        alt=""
+                      />
+                    </div>
                   </div>
-                </div>
-                )
+                  )
                 }
                 <DropButton
                   onUploaded={({ url: thumbnail }) => updateCampaign({
@@ -83,7 +87,9 @@ const FacebookPost = ({ settings, updateCampaign }) => (
                   multiple={false}
                   className="settings__add-file"
                 />
-              </div>)}
+              </div>
+              )
+            }
             <p className="text-resolution">
               {`*Recommended image resolution ${POSTER_FRAME_RECOMMENDED_RESOLUTION_PROMPT}`}
             </p>
