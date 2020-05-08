@@ -27,7 +27,9 @@ const Content = () => {
   const [hasMore, setHasMore] = useState(true);
   const [isFirstFetch, setIsFirstFetch] = useState(true);
   const [newLottieElement, setNewLottieElement] = useState(null);
-  // const [acceptedFiles, setAcceptedFiles] = useState();
+
+  const [filesToUpload, setFilesToUpload] = useState();
+  const [isReadyToDeploy, setIsReadyToDeploy] = useState(false);
 
   const { secondaryWindowType: activeTab } = useUIStore();
   const { openModal } = useModalStore();
@@ -42,12 +44,38 @@ const Content = () => {
   } = useMediaStore();
 
   useEffect(() => {
-    return () => {
+    if (filesToUpload) {
+      setIsReadyToDeploy(true);
+    }
+    if (!isReadyToDeploy && filesToUpload) {
+      const elements = [];
+      const elementsIds = [];
+      Promise.all(filesToUpload.map(async data => {
+        const asset = await uploadMedia(data);
+        const item = await jsonAsset(asset, activeTab);
+        elements.push(item);
+        elementsIds.push(item._id);
+      }))
+        .then(() => {
+          setItems([
+            ...elements,
+            ...items,
+          ]);
+          setUploadedItems([
+            ...uploadedItems,
+            ...elementsIds,
+          ]);
+        })
+        .catch(e => showError(e.message))
+        .finally(() => setIsDisabledUpload(false));
+    }
+  }, [filesToUpload]);
+
+  useEffect(() => () => {
       if (jsonItemsForDelete.length) {
         bulkDeleteItems(true);
       }
-    };
-  }, []);
+    }, []);
 
   useEffect(() => {
     setIsFirstFetch(true);
@@ -127,20 +155,19 @@ const Content = () => {
   //  5. jsonAsset
   //  6. Поправить madia-upload
 
-  // const onDrop = files => {
-  //   setIsDisabledUpload(true);
-  //   setAcceptedFiles(files);
-  // };
+  const onDrop = files => {
+    setIsDisabledUpload(true);
+    setNewLottieElement(files);
+  };
 
   // === Drag and Drop ===
-  const onDrop = (acceptedFiles) => {
+  const onDropOld = (acceptedFiles) => {
+    setNewLottieElement(acceptedFiles);
     const elements = [];
     const elementsIds = [];
 
     setIsDisabledUpload(true);
     Promise.all(acceptedFiles.map(async data => {
-      setNewLottieElement(data);
-
       const asset = await uploadMedia({ data });
       const item = await jsonAsset(asset, activeTab);
       elements.push(item);
@@ -194,7 +221,7 @@ const Content = () => {
         </div>
       )}
 
-      {newLottieElement && <LottieItem item={newLottieElement} />}
+      {newLottieElement && newLottieElement.length && <LottieItem items={newLottieElement} setFilesToUpload={setFilesToUpload} isReadyToDeploy={isReadyToDeploy} />}
 
       {
         items.map(item => (
