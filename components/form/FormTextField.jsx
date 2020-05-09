@@ -8,7 +8,7 @@ import TextareaAutosize from '@material-ui/core/TextareaAutosize';
 
 import PropTypes from '../../lib/PropTypes';
 
-export default function FormTextField({
+const FormTextField = React.forwardRef(({
   type,
   mask,
   label,
@@ -24,8 +24,13 @@ export default function FormTextField({
   multiline,
   rowsMin,
   rowsMax,
-}) {
+  readOnly,
+}, ref) => {
   const conditionalProps = {};
+
+  const InputProps = {
+    ...(readOnly ? { readOnly } : {}),
+  };
 
   if (onEnter) {
     conditionalProps.onKeyPress = ({ which, target: { value: v } }) => {
@@ -54,6 +59,7 @@ export default function FormTextField({
         mask
           ? (
             <MaskedFormControl
+              ref={ref}
               mask={mask}
               key="masked-input-key"
               id={name}
@@ -64,11 +70,13 @@ export default function FormTextField({
               type={type}
               name={name}
               disabled={disabled}
+              InputProps={InputProps}
               {...conditionalProps}
             />
           )
           : (
             <TextField
+              inputRef={ref}
               key="input-key"
               id={name}
               className={classnames('text-input', inputClassName)}
@@ -79,10 +87,12 @@ export default function FormTextField({
               disabled={disabled}
               {...conditionalProps}
               multiline={multiline}
+              InputProps={InputProps}
             />
           ))}
       {type === 'text' && (
         <TextareaAutosize
+          inputRef={ref}
           key="input-key"
           id={name}
           className={classnames('text-input', inputClassName)}
@@ -94,12 +104,13 @@ export default function FormTextField({
           multiline={multiline}
           rowsMin={rowsMin}
           rowsMax={rowsMax}
+          InputProps={InputProps}
         />
       )}
 
     </FormGroup>
   );
-}
+});
 
 FormTextField.propTypes = {
   onChange: PropTypes.func.isRequired,
@@ -119,6 +130,7 @@ FormTextField.propTypes = {
   rowsMax: PropTypes.number,
   max: PropTypes.number,
   min: PropTypes.number,
+  readOnly: PropTypes.bool,
 };
 
 FormTextField.defaultProps = {
@@ -130,4 +142,7 @@ FormTextField.defaultProps = {
   className: '',
   max: 100,
   min: 0,
+  readOnly: false,
 };
+
+export default FormTextField;

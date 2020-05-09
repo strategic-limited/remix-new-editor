@@ -11,15 +11,16 @@ import FormTextField from './FormTextField';
 import { colorToRgbaString, parseRgbaString } from '../../lib/utils/color';
 
 const FormColor = ({ label, onChange, value, className, disabled }) => {
+  const colorPrimary = 'rgb(235, 80, 84, 1)';
   const [anchorEl, setAnchorEl] = useState(null);
-
+  const [color, setColor] = useState(parseRgbaString(value || ''));
   const open = Boolean(anchorEl);
   const id = open ? 'simple-popover' : undefined;
 
-  const colorPrimary = 'rgb(235, 80, 84, 1)';
-
-  const updateColor = (res) => {
-    onChange(res.rgb || res || colorPrimary);
+  const changeColor = (newColor) => {
+    if (newColor) {
+      onChange(newColor);
+    }
   };
 
   const handleClick = (event) => {
@@ -27,10 +28,14 @@ const FormColor = ({ label, onChange, value, className, disabled }) => {
   };
 
   const handleClose = () => {
+    changeColor(colorToRgbaString(color));
     setAnchorEl(null);
   };
 
-  const color = React.useMemo(() => parseRgbaString(value), [value]);
+  const updateColor = (newColor) => {
+    const parsedColor = parseRgbaString(newColor);
+    setColor(parsedColor || parsedColor.rgb);
+  };
 
   return (
     <FormGroup className={className}>
@@ -40,7 +45,7 @@ const FormColor = ({ label, onChange, value, className, disabled }) => {
       <Box tabIndex={-1}>
         <FormTextField
           labelClass="label-left"
-          value={value || colorPrimary}
+          value={colorToRgbaString(color) || value || colorPrimary}
           onChange={updateColor}
           disabled={disabled}
           inputClassName={classnames({ 'input-disabled': disabled })}
@@ -66,7 +71,7 @@ const FormColor = ({ label, onChange, value, className, disabled }) => {
           }}
         >
           <ChromePicker
-            onChangeComplete={(r) => updateColor(colorToRgbaString(r.rgb))}
+            onChange={(r) => updateColor(colorToRgbaString(r.rgb))}
             color={color}
           />
         </Popover>

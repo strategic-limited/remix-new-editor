@@ -39,6 +39,7 @@ const FormSelect = props => {
           defaultValue={items.filter(item => item.value === value) || value}
           onChange={handleChange}
           options={items}
+          value={items.find(i => i.value === value)}
         />
       </Box>
     </FormGroup>

@@ -22,24 +22,49 @@ import toolbarItems from '../lib/generators/toolbarItemsGenerator';
 import { CANVAS_SIZES } from '../lib/constants/media';
 import { DEFAULT_RATIO } from '../lib/constants/project';
 import { WINDOW_TYPES } from '../lib/constants/ui';
-
-const getOne = async (store, id) => {
-  await store.getOne(id);
-};
+import { ROUTES } from '../lib/constants/routing';
 
 const Home = observer(() => {
-  const { query: { project } } = useRouter();
+  const { pathname, query: { project, remix }, push } = useRouter();
   const projectStore = useProjectStore();
   const uiStore = useUIStore();
   const { openModal, closeModal } = useModalStore();
 
-  const { setLibraryType, wideWindow, setWideWindow, secondaryWindowType } = uiStore;
+  React.useEffect(() => {
+    if (!project && pathname !== ROUTES.edit) {
+      push({
+        pathname: ROUTES.edit,
+      },
+      undefined,
+      { shallow: true },
+      );
+    }
+  }, []);
 
   const { updateAnimation, isLoading, addElement, modified, addRetargetForm } = projectStore;
+  const asyncHero = useAsync(
+    project
+      ? projectStore.getOne
+      : projectStore.remixOne,
+    [project || remix],
+  );
 
-  const asyncHero = useAsync(getOne, [projectStore, project]);
+  const {
+    setLibraryType,
+    wideWindow,
+    setWideWindow,
+    secondaryWindowType,
+  } = uiStore;
 
-  const { item: { ratio: { width, height } = DEFAULT_RATIO }, updateItem } = projectStore;
+  const {
+    item: { ratio: { width, height } = DEFAULT_RATIO, allowedSocials },
+    updateItem,
+    updateAnimation,
+    isLoading,
+    isLoaded,
+    addElement,
+    modified,
+  } = projectStore;
 
   const userStore = useUserStore();
 
@@ -62,53 +87,69 @@ const Home = observer(() => {
         return null;
       }
     }
-  }, [secondaryWindowType]);
+  }, [secondaryWindowType, updateAnimation]);
 
-  if (asyncHero.loading || isLoading) {
-    // todo implement loading
-    return (<div>Loading</div>);
-  }
-
-  if (asyncHero.error) {
-    // todo implement err message
-    return (<div>Error</div>);
-  }
+  const toolbarContent = React.useMemo(() => {
+    const items = toolbarItems({
+      actions: {
+        openModal,
+        closeModal,
+        setLibraryType,
+        setWideWindow,
+        addElement,
+      },
+      project: {
+        allowedSocials,
+        modified,
+        optinCodeEnabled,
+      },
+    });
+    return items && items.length ? items : [];
+  }, [
+    openModal,
+    closeModal,
+    setLibraryType,
+    setWideWindow,
+    addElement,
+    optinCodeEnabled,
+    modified,
+    addRetargetForm,
+  ]);
 
   return (
-    <div className="home">
-      <Grid container className="controls">
-        <Grid item xs={7}>
-          <Grid container>
-            <Grid item xs={wideWindow ? 12 : 6}>
-              <Toolbar
-                items={toolbarItems({
-                  actions: {
-                    openModal,
-                    closeModal,
-                    setLibraryType,
-                    setWideWindow,
-                    addElement,
-                    optinCodeEnabled,
-                    modified,
-                    addRetargetForm,
-                  },
-                })}
-              />
+    <React.Fragment>
+      {(asyncHero.loading || isLoading) && ( // todo implement loading
+        <div>Loading</div>
+      )}
+      {asyncHero.error && ( // todo implement err message
+        <div>Error</div>
+      )}
+      {(!asyncHero.loading || isLoaded) && (
+        <div className="home">
+          <Grid container className="controls">
+            <Grid item xs={7}>
+              <Grid container>
+                <Grid item xs={wideWindow ? 12 : 6}>
+                  <Toolbar
+                    items={toolbarContent}
+                  />
+                </Grid>
+                <Grid item xs={wideWindow ? false : 6} className="home__center">
+                  {SecondaryWindow}
+                </Grid>
+              </Grid>
             </Grid>
-            <Grid item xs={wideWindow ? false : 6} className="home__center">
-              {SecondaryWindow}
+            <Grid item xs={5}>
+              <Canvas />
             </Grid>
           </Grid>
-        </Grid>
-        <Grid item xs={5}>
-          <Canvas />
-        </Grid>
-      </Grid>
-      <SizeSelector sizes={CANVAS_SIZES} onChange={updateItem} active={{ width, height }} />
-      <Grid container className="timeline">
-        <Timeline />
-      </Grid>
-    </div>
+          <SizeSelector sizes={CANVAS_SIZES} onChange={updateItem} active={{ width, height }} />
+          <Grid container className="timeline">
+            <Timeline />
+          </Grid>
+        </div>
+      )}
+    </React.Fragment>
   );
 });
 
