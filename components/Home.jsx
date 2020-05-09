@@ -41,7 +41,7 @@ const Home = observer(() => {
     }
   }, []);
 
-  const { updateAnimation, isLoading, addElement, modified, addRetargetForm } = projectStore;
+  const { addRetargetForm } = projectStore;
   const asyncHero = useAsync(
     project
       ? projectStore.getOne
@@ -97,6 +97,7 @@ const Home = observer(() => {
         setLibraryType,
         setWideWindow,
         addElement,
+        addRetargetForm,
       },
       project: {
         allowedSocials,
@@ -113,7 +114,6 @@ const Home = observer(() => {
     addElement,
     optinCodeEnabled,
     modified,
-    addRetargetForm,
   ]);
 
   return (

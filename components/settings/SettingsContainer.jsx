@@ -5,17 +5,10 @@ import PropTypes from '../../lib/PropTypes';
 import useProjectStore from '../hooks/useProjectStore';
 import { SETTINGS_COMPONENTS } from '../../lib/constants/settings';
 
-const SettingsContainer = observer(({ tab, handleClose, currentElement }) => {
-  const {
-    element,
-    element: { type },
-    activeElementId,
-    findAndUpdate,
-    form,
-    findElement,
-  } = useProjectStore();
+const SettingsContainer = observer(({ tab, handleClose, element }) => {
+  const { activeElementId, findAndUpdate, form, findElement} = useProjectStore();
   const { type } = element;
-  // const { type } = currentElement;
+
   const SettingsComponent = useMemo(
     () => SETTINGS_COMPONENTS[type],
     [type],

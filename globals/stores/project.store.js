@@ -208,19 +208,28 @@ export default class ProjectStore extends BaseStore {
 
   @action
   findAndUpdate = (elementId, options) => {
-    this.modified = true;
-    this.projectData.media.forEach((media) => {
-      media.tracks.forEach((track) => {
-        track.trackEvents = track.trackEvents.map((trackEvent) => {
-          if (trackEvent.id === elementId) {
-            trackEvent.popcornOptions = { ...trackEvent.popcornOptions, ...options };
-          }
-          return trackEvent;
+    if (this.retarget && this.retarget.showedUI && elementId === this.retarget.id) {
+      this.modified = true;
+      this.retarget.options = {
+        ...this.retarget.options,
+        ...options,
+      };
+      this.retarget._update(this.retarget, options);
+    } else {
+      this.modified = true;
+      this.projectData.media.forEach((media) => {
+        media.tracks.forEach((track) => {
+          track.trackEvents = track.trackEvents.map((trackEvent) => {
+            if (trackEvent.id === elementId) {
+              trackEvent.popcornOptions = { ...trackEvent.popcornOptions, ...options };
+            }
+            return trackEvent;
+          });
         });
       });
-    });
-    this.updateElement(elementId, options);
-    this.updatePopcorn(elementId, options);
+      this.updateElement(elementId, options);
+      this.updatePopcorn(elementId, options);
+    }
   };
 
   @action
@@ -639,15 +648,22 @@ export default class ProjectStore extends BaseStore {
     if (!this.activeElementId) {
       return null;
     }
-    const element = this.popcorn.getTrackEvent(this.activeElementId);
-
-    if (!element) {
-      return null;
+    let element;
+    if (this.retarget && this.retarget.showedUI) {
+      element = this.retarget.manifest;
+    } else {
+      element = this.popcorn.getTrackEvent(this.activeElementId);
     }
-    // eslint-disable-next-line no-underscore-dangle
-    const { options } = element._natives.manifest;
     const resultOptions = {};
-    if (options) {
+    if (this.retarget && this.retarget.showedUI) {
+      const { options } = element;
+      Object.keys(options).forEach((fieldName) => {
+        if (!options[fieldName].hidden) {
+          resultOptions[fieldName] = options[fieldName];
+        }
+      });
+    } else {
+      const { options } = element._natives.manifest;
       Object.keys(options).forEach((fieldName) => {
         if (!options[fieldName].hidden) {
           resultOptions[fieldName] = options[fieldName];
