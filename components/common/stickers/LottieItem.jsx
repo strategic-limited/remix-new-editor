@@ -42,8 +42,6 @@ const LottieItem = ({ items, setFilesToUpload, isReadyToDeploy }) => {
 
     const canvas = document.querySelectorAll('.stickers-content__lottie canvas');
 
-    // const canvas = anim.container;
-    // const preview = canvas.toDataURL();
     const prewImg = [];
     canvas.forEach(item => {
       prewImg.push(item.toDataURL());

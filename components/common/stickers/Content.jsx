@@ -5,13 +5,11 @@ import SVGInline from 'react-svg-inline';
 import { Waypoint } from 'react-waypoint';
 
 import mediaConstants from '../../../lib/constants/media';
-import { SAVE_STICKER_MODAL } from '../../../lib/constants/modals';
 import { showError } from '../../../lib/services/alertService';
 import { perPage } from '../../../lib/constants/library';
 
 import useUserStore from '../../hooks/useUserStore';
 import useMediaStore from '../../hooks/useMediaStore';
-import useModalStore from '../../hooks/useModalStore';
 import useUIStore from '../../hooks/useUIStore';
 
 import plusIcon from '../../../public/static/svgImages/plus-circle.svg';
@@ -32,7 +30,7 @@ const Content = () => {
   const [isReadyToDeploy, setIsReadyToDeploy] = useState(false);
 
   const { secondaryWindowType: activeTab } = useUIStore();
-  const { openModal } = useModalStore();
+
   const { isSuperAdmin } = useUserStore();
   const {
     uploadMedia,
