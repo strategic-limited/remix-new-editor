@@ -30,7 +30,7 @@ export default class Media extends BaseStore {
   };
 
   getJsonAssets = async (assetType, page = 1, filter = {}) => {
-    if (!filter.kind) {
+    if (!filter.type) {
       filter.type = assetType;
     }
 
