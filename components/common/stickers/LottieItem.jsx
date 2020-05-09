@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 
 import PropTypes from '../../../lib/PropTypes';
+import { fileReader } from '../../../lib/utils/fileReader';
 
 import Lottie from '../../../lib/lottie/Lottie';
 
@@ -28,18 +29,10 @@ const LottieItem = ({ items, setFilesToUpload, isReadyToDeploy }) => {
         const promise = Promise.resolve();
         const elements = await Promise.all(items.map(file => (
           promise.then(async () => {
-            const data = await pFileReader(file);
+            const data = await fileReader(file);
             return { data: JSON.parse(data) };
           }))));
         setImages(elements);
-
-        function pFileReader(file) {
-          return new Promise((resolve) => {
-            const reader = new FileReader();
-            reader.readAsText(file, 'UTF-8');
-            reader.onload = (event) => resolve(event.target.result);
-          });
-        }
       })();
     }
   }, [items]);

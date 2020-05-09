@@ -9,10 +9,14 @@ export default class Media extends BaseStore {
 
   @observable jsonItemsForDelete = [];
 
-  getAssets = async (assetType, page = 1, query = '', filter) => {
+  getAssets = async (assetType, page = 1, query = '', filter = {}) => {
+    if (!filter.kind) {
+      filter.kind = mediaConsts.ASSET_TYPES[assetType];
+    }
+
     try {
       const data = await this.request(
-        `/api/users/me/media-assets?kind=${mediaConsts.ASSET_TYPES[assetType]}&perPage=${perPage}&page=${page}&q=${query}${filter ? `&filter=${JSON.stringify(filter)}` : ''}`,
+        `/api/users/me/media-assets?perPage=${perPage}&page=${page}&q=${query}${filter ? `&filter=${JSON.stringify(filter)}` : ''}`,
         {
           method: 'GET',
           headers: {
@@ -25,10 +29,10 @@ export default class Media extends BaseStore {
     }
   };
 
-  getJsonAssets = async (assetType, page = 1, filter) => {
+  getJsonAssets = async (assetType, page = 1, filter = {}) => {
     try {
       const data = await this.request(
-        `/api/presets?kind=${mediaConsts.ASSET_TYPES[assetType]}&perPage=${perPage}&page=${page}${filter ? `&filter=${JSON.stringify(filter)}` : ''}`,
+        `/api/presets?kind=${assetType}&perPage=${perPage}&page=${page}${filter ? `&filter=${JSON.stringify(filter)}` : ''}`,
         {
           method: 'GET',
           headers: {
