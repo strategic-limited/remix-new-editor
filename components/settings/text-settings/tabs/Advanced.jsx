@@ -40,7 +40,7 @@ const Advanced = ({ values, fields, onChange }) => {
             onChange={onChange}
             disabled={responsive}
             minValue={1}
-            containerClassName="slider-container"
+            containerClassName={`slider-container ${!responsive && 'slider-element'}`}
           />
         </div>
         <div className="font-decoration-section">

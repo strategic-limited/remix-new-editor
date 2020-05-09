@@ -1,4 +1,4 @@
-import * as React from 'react';
+import React from 'react';
 import { observer } from 'mobx-react';
 
 import SettingsHeader from '../settings/SettingsHeader';
@@ -10,18 +10,31 @@ import useProjectStore from '../hooks/useProjectStore';
 import { DEFAULT_TABS, CUSTOM_TABS } from '../../lib/constants/settings';
 
 const SettingsEditor = observer(() => {
+  let currentElement;
   const [activeTab, setTab] = React.useState(0);
-  const { element } = useProjectStore();
-  const { closeSecondaryWindow } = useUIStore();
 
-  if (!element) {
+  const { element, retarget, activeElementId } = useProjectStore();
+  const { closeSecondaryWindow } = useUIStore();
+  console.log(activeElementId);
+
+  if (!element && !retarget) {
     return null;
   }
 
-  const { type } = element;
+  if (retarget) {
+    if (retarget.id !== activeElementId) {
+      currentElement = element;
+    } else {
+      currentElement = retarget;
+    }
+  } else {
+    currentElement = element;
+  }
+
+  const { type } = currentElement;
 
   let tabs = React.useMemo(
-    () => CUSTOM_TABS[element.type] || DEFAULT_TABS,
+    () => CUSTOM_TABS[currentElement.type] || DEFAULT_TABS,
     [type],
   );
   tabs = tabs.filter(tab => !tab.disabled);
@@ -38,6 +51,7 @@ const SettingsEditor = observer(() => {
           <SettingsContainer
             tab={tabs[activeTab].label}
             handleClose={() => closeSecondaryWindow()}
+            element={currentElement}
           />
         )}
       </div>

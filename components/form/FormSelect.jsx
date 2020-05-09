@@ -36,7 +36,7 @@ const FormSelect = props => {
         <Select
           className={classnames('select-element', selectClassName)}
           classNamePrefix="select"
-          defaultValue={value}
+          defaultValue={items.filter(item => item.value === value) || value}
           onChange={handleChange}
           options={items}
         />

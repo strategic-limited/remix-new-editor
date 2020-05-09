@@ -1,16 +1,33 @@
-import React from 'react';
+import React, { useCallback } from 'react';
 
 import FieldBuilder from '../../../form/FieldBuilder';
 import DropzoneArea from '../../../media/DropzoneArea';
 import DropButton from '../../../media/DropButton';
 import { iconAlignmentAdvanced } from '../../../../lib/constants/settings/vrtext-element';
+import fonts from '../../../../lib/constants/fonts';
+import GoogleFontsLoader from '../../../wizard/editor/GoogleFontsLoader';
+import useProjectStore from '../../../hooks/useProjectStore';
 
-const StylesTab = () => (
+const StylesTab = ({ showed, values, fields, onChange }) => {
+  const { retarget } = useProjectStore();
+
+  const toggleRetarget = () => {
+    if (showed) {
+      retarget.start();
+    } else {
+      retarget.end();
+    }
+    retarget.showed = showed;
+  };
+
+  return (
   <div className="retarget-styles-tab">
     <FieldBuilder
+      value={showed}
       type="checkbox"
-      name="checkbox"
+      name="showed"
       label="List Builder Deactivate"
+      onChange={() => toggleRetarget()}
     />
     <div className="brand-logo-container">
       <div className="upload-container">
@@ -19,8 +36,8 @@ const StylesTab = () => (
           name="input"
           label="Brand Logo URL"
         />
-        <DropzoneArea type="image" />
-        <DropButton type="image" />
+        <DropzoneArea type="image"/>
+        <DropButton type="image"/>
       </div>
       <div className="upload-container">
         <FieldBuilder
@@ -28,135 +45,139 @@ const StylesTab = () => (
           name="input"
           label="Brand Logo URL"
         />
-        <DropzoneArea type="image" />
-        <DropButton type="image" />
+        <DropzoneArea type="image"/>
+        <DropButton type="image"/>
       </div>
     </div>
     <div>
       <div>
         <FieldBuilder
-          type="checkbox"
-          name="checkbox"
-          label="Enable skip button"
+          value={values.enableSkipButton || fields.enableSkipButton.default}
+          name={fields.enableSkipButton.name}
+          {...fields.enableSkipButton}
+          onChange={onChange}
         />
         <div className="select-container">
           <div className="select-container-numbers">
             <FieldBuilder
-              type="number"
-              name="number"
-              label="Width"
+              value={typeof (values.width) !== 'undefined' ? values.width : fields.width.default}
+              name={fields.width.name}
+              {...fields.width}
+              onChange={onChange}
               className="width-container"
             />
             <FieldBuilder
-              type="number"
-              name="number"
-              label="Height"
+              value={values.height || fields.height.default}
+              name={fields.height.name}
+              {...fields.height}
+              onChange={onChange}
               className="height-container"
             />
           </div>
+          <GoogleFontsLoader fonts={fonts}/>
           <FieldBuilder
-            type="select"
-            name="select"
-            label="Font"
+            value={values.fontFamily || fields.fontFamily.default}
+            name={fields.fontFamily.name}
+            {...fields.fontFamily}
+            onChange={onChange}
           />
         </div>
         <div className="caption-container">
           <div className="caption-container-radio">
-            <label className="form-control-label">Caption Alignment</label>
             <FieldBuilder
-              // value={alignment || fields.alignment.default}
-              name="sad"
-              type="radio"
-              // label="Caption alignment"
-              // onChange={onChange}
+              value={values.captionAlignment || fields.captionAlignment.default}
+              {...fields.captionAlignment}
+              onChange={onChange}
               radioContainer="radio-container"
               containerClass="text-radio-container"
               items={iconAlignmentAdvanced}
             />
           </div>
           <FieldBuilder
-            type="slider"
-            name="slider"
-            label="Caption Font Size"
-            containerClassName="caption-container-slider"
+            value={values.captionFontSize || fields.captionFontSize.default}
+            {...fields.captionFontSize}
+            onChange={onChange}
+            minValue={1}
+            containerClassName="caption-container-slider slider-element"
           />
         </div>
       </div>
       <div className="color-container">
         <div className="color-container-font">
           <FieldBuilder
-            type="color"
-            name="fontColor"
-            label="Font COlor"
+            value={values.fontColor || fields.fontColor.default}
+            {...fields.fontColor}
+            onChange={onChange}
           />
           <FieldBuilder
-            type="slider"
-            name="fontSize"
-            label="Font Size"
+            value={values.fontSize || fields.fontSize.default}
+            {...fields.fontSize}
+            onChange={onChange}
+            containerClassName="slider-element"
           />
         </div>
         <div className="color-container-inner">
           <FieldBuilder
-            type="color"
-            name="innerColor"
-            label="innerColor"
+            value={values.innerColor || fields.innerColor.default}
+            {...fields.innerColor}
+            onChange={onChange}
             className="inner-color"
           />
           <div className="number-container">
             <FieldBuilder
-              type="number"
-              name="innerWidth"
-              label="Inner Width"
+              value={values.innerWidth || fields.innerWidth.default}
+              {...fields.innerWidth}
+              onChange={onChange}
             />
             <FieldBuilder
-              type="numer"
-              name="innerHeight"
-              label="Inner Height"
+              value={values.innerHeight || fields.innerHeight.default}
+              {...fields.innerHeight}
+              onChange={onChange}
             />
           </div>
         </div>
         <FieldBuilder
-          name="innerOpacity"
-          type="slider"
-          label="Inner Opacity"
-          containerClassName="inner-slider-container"
+          value={values.innerOpacity || fields.innerOpacity.default}
+          {...fields.innerOpacity}
+          onChange={onChange}
+          containerClassName="inner-slider-container slider-element"
           sliderClassName="inner-slider"
         />
       </div>
       <div className="background-color-container">
         <FieldBuilder
-          name="innerOpacity"
-          type="color"
-          label="Background color"
+          value={values.backgroundColor || fields.backgroundColor.default}
+          {...fields.backgroundColor}
+          onChange={onChange}
         />
         <FieldBuilder
-          name="innerOpacity"
-          type="color"
-          label="Background color"
+          value={values.buttonBackground || fields.buttonBackground.default}
+          {...fields.buttonBackground}
+          onChange={onChange}
         />
         <FieldBuilder
-          name="innerOpacity"
-          type="color"
-          label="Button Font Color"
+          value={values.buttonFontColor || fields.buttonFontColor.default}
+          {...fields.buttonFontColor}
+          onChange={onChange}
         />
         <FieldBuilder
-          name="innerOpacity"
-          type="select"
-          label="Button Border radius"
+          value={values.buttonBorderRadius || fields.buttonBorderRadius.default}
+          {...fields.buttonBorderRadius}
+          onChange={onChange}
         />
         <FieldBuilder
-          name="innerOpacity"
-          type="color"
-          label="Button Background color"
+          value={values.btnBottomBorder || fields.btnBottomBorder.default}
+          {...fields.btnBottomBorder}
+          onChange={onChange}
         />
         <FieldBuilder
-          name="innerOpacity"
-          type="select"
-          label="Transition"
+          value={values.transition || fields.transition.defaultFontSelect}
+          {...fields.transition}
+          onChange={onChange}
         />
       </div>
     </div>
-  </div>
-);
+  </div>)
+};
 
 export default StylesTab;

@@ -12,6 +12,11 @@
       align-items: center;
       justify-content: space-between;
       height: 15em;
+      width: 45%;
+
+      .button-add-file {
+        background: $secondary-color;
+      }
     }
   }
 

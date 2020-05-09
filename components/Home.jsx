@@ -35,7 +35,7 @@ const Home = observer(() => {
 
   const { setLibraryType, wideWindow, setWideWindow, secondaryWindowType } = uiStore;
 
-  const { updateAnimation, isLoading, addElement, modified } = projectStore;
+  const { updateAnimation, isLoading, addElement, modified, addRetargetForm } = projectStore;
 
   const asyncHero = useAsync(getOne, [projectStore, project]);
 
@@ -90,6 +90,7 @@ const Home = observer(() => {
                     addElement,
                     optinCodeEnabled,
                     modified,
+                    addRetargetForm,
                   },
                 })}
               />

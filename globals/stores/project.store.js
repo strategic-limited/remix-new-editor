@@ -15,6 +15,15 @@ import { SANTISECOND, MAX_ZINDEX, DEFAULT_RATIO, DEFAULT_CONTAINER } from '../..
 
 import MediaTypeDetector from '../../lib/utils/mediaTypeDetector';
 
+// const defaultRetarget = {
+//   showed: true,
+//   options: {
+//     start: 0,
+//     end: 0,
+//     target: 'video-container',
+//   },
+// };
+
 const defaultLayer = {
   name: '',
   order: 0,
@@ -90,6 +99,8 @@ export default class ProjectStore extends BaseStore {
 
   @observable modified = false;
 
+  @observable retarget = null;
+
   // TODO: remove the fake data when ready
   @observable personalizations = new Set(
     mockPersonalizations.filter(token => !EMAIL_SKIP_TOKENS.includes(token)),
@@ -133,15 +144,85 @@ export default class ProjectStore extends BaseStore {
   };
 
   @action
+  addRetargetForm = (retargetForm) => {
+    debugger
+    const t = this.retarget;
+    if (this.retarget) {
+      if (!this.retarget.showedUI) {
+        // todo other flag to check if showed
+        const popcornFunctions = Popcorn.compositions.retargetForm();
+        const manifest = Popcorn.manifest.retargetForm;
+        this.retarget.id = `0.${this.generateUid()}`;
+        const retargetOptions = {...this.retarget, manifest, type: 'retargetForm' };
+        popcornFunctions._setup(retargetOptions);
+        this.retarget = { ...retargetOptions, ...popcornFunctions };
+        console.log(this.retarget);
+        this.retarget.end = () => {
+          if (popcornFunctions.end) {
+            popcornFunctions.end(this.retarget);
+          }
+        };
+        this.retarget.start = () => {
+          if (popcornFunctions.start) {
+            popcornFunctions.start(retargetOptions);
+          }
+        };
+        this.retarget.showedUI = true;
+        this.editElement(this.retarget.id);
+        this.retarget.start();
+      } else if (this.retarget.id){
+        this.editElement(this.retarget.id);
+        this.retarget.showedUI = true;
+        this.retarget.start();
+      } else {
+        return;
+      }
+    } else {
+      const { type } = retargetForm;
+
+      const popcornFunctions = Popcorn.compositions.retargetForm();
+      const manifest = Popcorn.manifest.retargetForm;
+      console.log('manifest', manifest);
+
+      // const opt = await this.setElementOptions(retargetForm);
+
+      const element = {
+        id: `0.${this.generateUid()}`,
+        type,
+        manifest: { ...manifest },
+        showed: true,
+        options: {
+          start: 0,
+          end: 0,
+          target: 'video-container',
+        },
+      };
+      popcornFunctions._setup(element);
+      this.editElement(element.id);
+      this.retarget = { ...popcornFunctions, ...element, showedUI: true };
+      const t = this.retarget;
+      this.retarget.end = () => {
+        if (popcornFunctions.end) {
+          popcornFunctions.end(element);
+        }
+      };
+      this.retarget.start = () => {
+        if (popcornFunctions.start) {
+          popcornFunctions.start(element);
+        }
+      };
+      this.retarget.start();
+    }
+  }
+
+  @action
   addElement = async (item) => {
     const { type } = item;
 
     if (this.isPlayed) {
       this.playPause();
     }
-
     const options = await this.setElementOptions(item);
-
     // get first track
     let track = this.layers[0];
     const layerElements = this.elements.filter(element => element.track === track.id);
@@ -175,6 +256,10 @@ export default class ProjectStore extends BaseStore {
 
   @action
   editElement = (elementId) => {
+    if (this.retarget && this.retarget.showedUI && elementId !== this.retarget.id) {
+      this.retarget.showedUI = false;
+      this.retarget.end();
+    }
     this.activeElementId = elementId;
   };
 
@@ -188,9 +273,54 @@ export default class ProjectStore extends BaseStore {
     if (!this.activeElementId) {
       return null;
     }
-    const element = this.popcorn.getTrackEvent(this.activeElementId);
+    let element;
+    if (this.retarget && this.retarget.showedUI) {
+      element = this.retarget.manifest;
+    } else {
+      element = this.popcorn.getTrackEvent(this.activeElementId);
+    }
+    // if (this.retarget) {
+    //   if (this.retarget.id !== this.activeElementId) {
+    //     element = this.popcorn.getTrackEvent(this.activeElementId);
+    //   } else {
+    //     element = this.retarget.manifest;
+    //   }
+    // } else {
+    //   element = this.popcorn.getTrackEvent(this.activeElementId);
+    // }
+    // const element = this.retarget && (this.activeElementId !== this.retarget.id)
+    //   ? this.retarget.manifest
+    //   : this.popcorn.getTrackEvent(this.activeElementId);
     // eslint-disable-next-line no-underscore-dangle
-    const { options } = element._natives.manifest;
+    // const { options } = element._natives.manifest;
+    const resultOptions = {};
+    if (this.retarget && this.retarget.showedUI) {
+      const { options } = element;
+      Object.keys(options).forEach((fieldName) => {
+        if (!options[fieldName].hidden) {
+          resultOptions[fieldName] = options[fieldName];
+        }
+      });
+    } else {
+      const { options } = element._natives.manifest;
+      Object.keys(options).forEach((fieldName) => {
+        if (!options[fieldName].hidden) {
+          resultOptions[fieldName] = options[fieldName];
+        }
+      });
+    }
+    return resultOptions;
+  }
+
+  @computed
+  get retargetForm() {
+    // if (!this.activeElementId || !this.retarget || !this.retarget.id !== this.activeElementId) {
+    //   return null;
+    // }
+
+    const element = this.retarget.manifest;
+    // eslint-disable-next-line no-underscore-dangle
+    const { options } = element;
     const resultOptions = {};
     if (options) {
       Object.keys(options).forEach((fieldName) => {
@@ -247,19 +377,29 @@ export default class ProjectStore extends BaseStore {
 
   @action
   findAndUpdate = (elementId, options) => {
-    this.modified = true;
-    this.projectData.media.forEach((media) => {
-      media.tracks.forEach((track) => {
-        track.trackEvents = track.trackEvents.map((trackEvent) => {
-          if (trackEvent.id === elementId) {
-            trackEvent.popcornOptions = { ...trackEvent.popcornOptions, ...options };
-          }
-          return trackEvent;
+    if (this.retarget && this.retarget.showedUI && elementId === this.retarget.id) {
+      this.modified = true;
+      this.retarget.options = {
+        ...this.retarget.options,
+        ...options,
+      };
+      console.log('retarget-update', this);
+      this.retarget._update(this.retarget, options);
+    } else {
+      this.modified = true;
+      this.projectData.media.forEach((media) => {
+        media.tracks.forEach((track) => {
+          track.trackEvents = track.trackEvents.map((trackEvent) => {
+            if (trackEvent.id === elementId) {
+              trackEvent.popcornOptions = { ...trackEvent.popcornOptions, ...options };
+            }
+            return trackEvent;
+          });
         });
       });
-    });
-    this.updateElement(elementId, options);
-    this.updatePopcorn(elementId, options);
+      this.updateElement(elementId, options);
+      this.updatePopcorn(elementId, options);
+    }
   };
 
   updateAnimation = (type, animationName = NONE_CLASS) => {
@@ -558,6 +698,11 @@ export default class ProjectStore extends BaseStore {
           },
         });
       this.setProjectData(JSON.parse(this.item.project.data));
+      console.log(this.item.project);
+      if (this.item.project.retargetForm) {
+        // this.editElement(this.retarget.id);
+        this.retarget = this.item.project.retargetForm;
+      }
     } catch (e) {
       this.item = defaultItem;
       this.setProjectData(this.item.project.data);
@@ -618,6 +763,10 @@ export default class ProjectStore extends BaseStore {
     description: this.item.description,
     thumbnail: this.item.thumbnail,
     source: this.item.source,
+    retargetForm: {
+      // showed: this.retarget.showed,
+      options: this.retarget.options,
+    },
   });
 
   trailisePauseElements = (projectData) => {
@@ -682,6 +831,7 @@ export default class ProjectStore extends BaseStore {
         ? `/api/users/me/makes/${this.item._id}`
         : '/api/users/me/makes';
       const serializedData = this.serializeProject();
+      console.log('serializedData', serializedData);
       const result = await this.request(
         path, {
           method: this.item._id ? 'PATCH' : 'POST',
@@ -694,6 +844,7 @@ export default class ProjectStore extends BaseStore {
             project: serializedData,
             thumbnail: serializedData.thumbnail,
             remixedFrom: serializedData.source,
+            retarget: serializedData.retarget,
           },
         });
       runInAction(() => {

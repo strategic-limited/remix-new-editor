@@ -1,0 +1,26 @@
+.item-retarget-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 0.2em;
+  background: $scrollbarColor;
+  margin-top: 1em;
+  margin-bottom: 0.5em;
+
+  &-input {
+    height: 100%;
+  }
+}
+
+.addfield-container {
+  display: flex;
+  justify-content: flex-end;
+
+  &-button {
+    background: $secondary-color;
+    border: none;
+    border-radius: 3px;
+    padding: 0.1em 0.3em;
+    color: $white;
+  }
+}

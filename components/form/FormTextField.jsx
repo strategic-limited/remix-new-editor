@@ -24,6 +24,8 @@ export default function FormTextField({
   multiline,
   rowsMin,
   rowsMax,
+  max,
+  min,
 }) {
   const conditionalProps = {};
 
@@ -117,6 +119,8 @@ FormTextField.propTypes = {
   multiline: PropTypes.bool,
   rowsMin: PropTypes.number,
   rowsMax: PropTypes.number,
+  max: PropTypes.number,
+  min: PropTypes.number,
 };
 
 FormTextField.defaultProps = {
@@ -126,4 +130,6 @@ FormTextField.defaultProps = {
   inputClassName: '',
   labelClassName: '',
   className: '',
+  max: 100,
+  min: 0,
 };
