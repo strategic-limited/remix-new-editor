@@ -10,6 +10,10 @@
   &-input {
     height: 100%;
   }
+
+  .retarget-remove {
+    position: relative;
+  }
 }
 
 .addfield-container {
@@ -23,4 +27,8 @@
     padding: 0.1em 0.3em;
     color: $white;
   }
+}
+
+.input-field-conatainer {
+  margin-bottom: 1em;
 }

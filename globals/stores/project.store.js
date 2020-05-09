@@ -15,15 +15,6 @@ import { SANTISECOND, MAX_ZINDEX, DEFAULT_RATIO, DEFAULT_CONTAINER } from '../..
 
 import MediaTypeDetector from '../../lib/utils/mediaTypeDetector';
 
-// const defaultRetarget = {
-//   showed: true,
-//   options: {
-//     start: 0,
-//     end: 0,
-//     target: 'video-container',
-//   },
-// };
-
 const defaultLayer = {
   name: '',
   order: 0,
@@ -144,73 +135,56 @@ export default class ProjectStore extends BaseStore {
   };
 
   @action
+  createRetargetForm = (initialOptions) => {
+    const { type } = initialOptions;
+    const popcornFunctions = Popcorn.compositions.retargetForm();
+    const manifest = Popcorn.manifest.retargetForm;
+    const defaultOptions = {
+      start: 0,
+      end: 0,
+      target: 'video-container',
+    };
+
+    const options = this.retarget ? this.retarget.options : defaultOptions;
+
+    const retargetOptions = {
+      id: `0.${this.generateUid()}`,
+      manifest,
+      type,
+      showed: true,
+      showedUI: true,
+      options,
+    };
+
+    popcornFunctions._setup(retargetOptions);
+    this.editElement(retargetOptions.id);
+    this.retarget = { ...retargetOptions, ...popcornFunctions };
+    this.retarget.end = () => {
+      if (popcornFunctions.end) {
+        popcornFunctions.end(this.retarget);
+      }
+    };
+    this.retarget.start = () => {
+      if (popcornFunctions.start) {
+        popcornFunctions.start(retargetOptions);
+      }
+    };
+  }
+
+  @action
   addRetargetForm = (retargetForm) => {
-    debugger
-    const t = this.retarget;
     if (this.retarget) {
-      if (!this.retarget.showedUI) {
-        // todo other flag to check if showed
-        const popcornFunctions = Popcorn.compositions.retargetForm();
-        const manifest = Popcorn.manifest.retargetForm;
-        this.retarget.id = `0.${this.generateUid()}`;
-        const retargetOptions = {...this.retarget, manifest, type: 'retargetForm' };
-        popcornFunctions._setup(retargetOptions);
-        this.retarget = { ...retargetOptions, ...popcornFunctions };
-        console.log(this.retarget);
-        this.retarget.end = () => {
-          if (popcornFunctions.end) {
-            popcornFunctions.end(this.retarget);
-          }
-        };
-        this.retarget.start = () => {
-          if (popcornFunctions.start) {
-            popcornFunctions.start(retargetOptions);
-          }
-        };
-        this.retarget.showedUI = true;
-        this.editElement(this.retarget.id);
-        this.retarget.start();
-      } else if (this.retarget.id){
-        this.editElement(this.retarget.id);
-        this.retarget.showedUI = true;
+      if (!this.retarget.showedUI && !this.retarget.id) {
+        this.createRetargetForm(retargetForm);
         this.retarget.start();
       } else {
-        return;
+        this.retarget.showedUI = true;
+        this.retarget.showed = true;
+        this.editElement(this.retarget.id);
+        this.retarget.start();
       }
     } else {
-      const { type } = retargetForm;
-
-      const popcornFunctions = Popcorn.compositions.retargetForm();
-      const manifest = Popcorn.manifest.retargetForm;
-      console.log('manifest', manifest);
-
-      // const opt = await this.setElementOptions(retargetForm);
-
-      const element = {
-        id: `0.${this.generateUid()}`,
-        type,
-        manifest: { ...manifest },
-        showed: true,
-        options: {
-          start: 0,
-          end: 0,
-          target: 'video-container',
-        },
-      };
-      popcornFunctions._setup(element);
-      this.editElement(element.id);
-      this.retarget = { ...popcornFunctions, ...element, showedUI: true };
-      const t = this.retarget;
-      this.retarget.end = () => {
-        if (popcornFunctions.end) {
-          popcornFunctions.end(element);
-        }
-      };
-      this.retarget.start = () => {
-        if (popcornFunctions.start) {
-          popcornFunctions.start(element);
-        }
-      };
+      this.createRetargetForm(retargetForm);
       this.retarget.start();
     }
   }
@@ -279,20 +253,6 @@ export default class ProjectStore extends BaseStore {
     } else {
       element = this.popcorn.getTrackEvent(this.activeElementId);
     }
-    // if (this.retarget) {
-    //   if (this.retarget.id !== this.activeElementId) {
-    //     element = this.popcorn.getTrackEvent(this.activeElementId);
-    //   } else {
-    //     element = this.retarget.manifest;
-    //   }
-    // } else {
-    //   element = this.popcorn.getTrackEvent(this.activeElementId);
-    // }
-    // const element = this.retarget && (this.activeElementId !== this.retarget.id)
-    //   ? this.retarget.manifest
-    //   : this.popcorn.getTrackEvent(this.activeElementId);
-    // eslint-disable-next-line no-underscore-dangle
-    // const { options } = element._natives.manifest;
     const resultOptions = {};
     if (this.retarget && this.retarget.showedUI) {
       const { options } = element;
@@ -303,26 +263,6 @@ export default class ProjectStore extends BaseStore {
       });
     } else {
       const { options } = element._natives.manifest;
-      Object.keys(options).forEach((fieldName) => {
-        if (!options[fieldName].hidden) {
-          resultOptions[fieldName] = options[fieldName];
-        }
-      });
-    }
-    return resultOptions;
-  }
-
-  @computed
-  get retargetForm() {
-    // if (!this.activeElementId || !this.retarget || !this.retarget.id !== this.activeElementId) {
-    //   return null;
-    // }
-
-    const element = this.retarget.manifest;
-    // eslint-disable-next-line no-underscore-dangle
-    const { options } = element;
-    const resultOptions = {};
-    if (options) {
       Object.keys(options).forEach((fieldName) => {
         if (!options[fieldName].hidden) {
           resultOptions[fieldName] = options[fieldName];

@@ -1,18 +1,18 @@
-import React, { useState } from 'react';
+import React from 'react';
 import SVGInline from 'react-svg-inline';
 
+import PropTypes from '../../../../lib/PropTypes';
+
 import FieldBuilder from '../../../form/FieldBuilder';
+
 import trashIcon from '../../../../public/static/svgImages/common/trash.svg';
 import burgerIcon from '../../../../public/static/svgImages/common/burger.svg';
-import SortableList from "../../../common/SortableList";
-import Layer from "../../../common/timeline/Layer";
-import useProjectStore from "../../../hooks/useProjectStore";
 
-// const item = [{ label: 'hello', value: 'hello' }, { label: 'man', value: 'man' }];
+
+const INPUT_NAME = 'inputValue';
+
 const FieldsTab = ({ values, fields, onChange }) => {
-  console.log('elements', values.elements);
-  const { moveElements } = useProjectStore();
-  // const [inputsFields, setFieldInput] = useState(values.elements);
+  const inputs = values.elements || fields.elements.default;
 
   const addField = () => {
     if (values.elements.length > 4) {
@@ -24,17 +24,26 @@ const FieldsTab = ({ values, fields, onChange }) => {
         label: 'Untitled',
         token: 'UNTITLED',
         id: values.elements.length++,
+        name: INPUT_NAME,
       };
       newArr.push(newElement);
       onChange({ elements: newArr });
     }
   };
 
-  const onSortEnd = ({ oldIndex, newIndex }) => {
-    if (oldIndex === newIndex) {
-      return;
-    }
-    moveElements(oldIndex, newIndex);
+  const handleChangeInput = (v) => (id) => {
+    const newArr = values.elements.map(element => {
+      if (element.id === id) {
+        if (v && !v.hasOwnProperty(INPUT_NAME)) {
+          element.type = v.elements;
+        } else {
+          element.label = v[INPUT_NAME];
+          element.token = v[INPUT_NAME].toUpperCase();
+        }
+      }
+      return element;
+    });
+    onChange({ elements: newArr });
   };
 
   const onRemove = (id) => {
@@ -44,40 +53,6 @@ const FieldsTab = ({ values, fields, onChange }) => {
     }
   };
 
-  const ItemForm = () => (
-    <div className="item-retarget-container">
-      <SVGInline
-        className="icon"
-        classSuffix=""
-        svg={burgerIcon}
-        cleanup={['title']}
-        alt="humburger"
-      />
-      <FieldBuilder
-        type="email"
-        inputClassName="item-retarget-container-input"
-        onChange={onChange}
-      />
-      <FieldBuilder
-        value={values.elements || fields.elements.default}
-        {...fields.elements}
-        onChange={onChange}
-      />
-      <div className="flex-center">
-        <SVGInline
-          className="icon"
-          classSuffix=""
-          svg={trashIcon}
-          cleanup={['title']}
-          alt="Remove item"
-          data-tip="Remove item"
-        />
-        {/*<button onClick={() => onRemove(item.id)} className="icon icon-button svg-fix" type="button"/>*/}
-        <button className="icon icon-button svg-fix" type="button"/>
-      </div>
-    </div>
-  );
-
   return (
     <div className="retarget-fields-tab">
       <FieldBuilder
@@ -85,14 +60,40 @@ const FieldsTab = ({ values, fields, onChange }) => {
         onChange={onChange}
         {...fields.caption}
       />
-      <SortableList
-        className="layers-settings"
-        items={values.elements}
-        onSortEnd={onSortEnd}
-        component={ItemForm}
-        idField="order"
-        onRemove={(item) => onRemove(item.id)}
-      />
+      {inputs && inputs.map(item => (
+        <div className="item-retarget-container" key={item.id}>
+          <SVGInline
+            className="icon"
+            classSuffix=""
+            svg={burgerIcon}
+            cleanup={['title']}
+            alt="humburger"
+          />
+          <FieldBuilder
+            type={item.type}
+            value={item.label}
+            name={item.name}
+            inputClassName="item-retarget-container-input"
+            onChange={(v) => handleChangeInput(v)(item.id)}
+          />
+          <FieldBuilder
+            value={values.elements || fields.elements.default}
+            {...fields.elements}
+            onChange={(v) => handleChangeInput(v)(item.id)}
+          />
+          <div className="flex-center retarget-remove">
+            <SVGInline
+              className="icon"
+              classSuffix=""
+              svg={trashIcon}
+              cleanup={['title']}
+              alt="Remove item"
+              data-tip="Remove item"
+            />
+            <button onClick={() => onRemove(item.id)} className="icon icon-button svg-fix" type="button" />
+          </div>
+        </div>
+      ))}
       <div className="addfield-container">
         <button className="addfield-container-button" onClick={() => addField()}>+ Add Field</button>
       </div>
@@ -100,23 +101,47 @@ const FieldsTab = ({ values, fields, onChange }) => {
         value={values.privacyDisclaimer || fields.privacyDisclaimer.default}
         onChange={onChange}
         {...fields.privacyDisclaimer}
+        className="input-field-conatainer"
       />
       <FieldBuilder
         value={values.privacyPolicyCaption || fields.privacyPolicyCaption.default}
         onChange={onChange}
         {...fields.privacyPolicyCaption}
+        className="input-field-conatainer"
       />
       <FieldBuilder
         value={values.privacyPolicyLink || fields.privacyPolicyLink.default}
         onChange={onChange}
         {...fields.privacyPolicyLink}
+        className="input-field-conatainer"
       />
       <FieldBuilder
         value={values.btnText || fields.btnText.default}
         onChange={onChange}
         {...fields.btnText}
+        className="input-field-conatainer"
       />
     </div>
   );
+};
+
+FieldsTab.propTypes = {
+  values: PropTypes.shape({
+    elements: PropTypes.arr,
+    caption: PropTypes.string,
+    privacyDisclaimer: PropTypes.string,
+    privacyPolicyCaption: PropTypes.string,
+    privacyPolicyLink: PropTypes.string,
+    btnText: PropTypes.string,
+  }),
+  onChange: PropTypes.func.isRequired,
+  fields: PropTypes.shape({
+    elements: PropTypes.arr,
+    caption: PropTypes.string,
+    privacyDisclaimer: PropTypes.string,
+    privacyPolicyCaption: PropTypes.string,
+    privacyPolicyLink: PropTypes.string,
+    btnText: PropTypes.string,
+  }),
 };
 export default FieldsTab;

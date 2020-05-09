@@ -15,7 +15,6 @@ const SettingsEditor = observer(() => {
 
   const { element, retarget, activeElementId } = useProjectStore();
   const { closeSecondaryWindow } = useUIStore();
-  console.log(activeElementId);
 
   if (!element && !retarget) {
     return null;

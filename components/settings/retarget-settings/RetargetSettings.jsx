@@ -8,6 +8,8 @@ import { STYLES, FIELDS, INTEGRATIONS } from '../../../lib/constants/popcorn';
 import StylesTab from './tabs/StylesTab';
 import FieldsTab from './tabs/FieldsTab';
 import IntegrationsTab from './tabs/IntegrationsTab';
+import useUIStore from '../../hooks/useUIStore';
+import useProjectStore from '../../hooks/useProjectStore';
 
 const TabMap = {
   [STYLES]: StylesTab,
@@ -15,17 +17,28 @@ const TabMap = {
   [INTEGRATIONS]: IntegrationsTab,
 };
 
-const RetargetSettings = observer(({ tab = STYLES, element, update, fields, handleClose }) => {
+const RetargetSettings = observer(({ tab = STYLES, element, update, fields }) => {
   const Tab = TabMap[tab];
+  const { showedUI, options } = element;
+  const { closeSecondaryWindow } = useUIStore();
+  const { retarget } = useProjectStore();
+
+  const closeRetarget = () => {
+    retarget.showed = false;
+    retarget.showedUI = false;
+    retarget.end();
+    closeSecondaryWindow();
+  };
 
   return (
     <div className="retarget-form">
-      {element && element.popcornOptions && (
+      {element && (
         <Tab
-          values={element.popcornOptions}
+          showedUI={showedUI}
+          values={options}
           onChange={(field) => update(field)}
           fields={fields}
-          closeModal={handleClose}
+          closeRetarget={closeRetarget}
         />
       )}
     </div>

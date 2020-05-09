@@ -1,5 +1,8 @@
 .retarget-form {
-
+  .form-control-label {
+    display: flex;
+    font-size: 0.7em;
+  }
   .brand-logo-container {
     display: flex;
     justify-content: space-around;

@@ -21,7 +21,7 @@ export default class UIStore {
       },
     );
     reaction(
-      () => this.projectStore.retarget,
+      () => this.projectStore.retarget.showed,
       () => {
         if (this.projectStore.retarget.showedUI) {
           this.secondaryWindowType = WINDOW_TYPES.SETTING;
