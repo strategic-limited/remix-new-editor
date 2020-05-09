@@ -716,7 +716,6 @@ export default class ProjectStore extends BaseStore {
     source: this.item.source,
     tags: this.item.tags,
     retargetForm: {
-      // showed: this.retarget.showed,
       options: this.retarget.options,
     },
   });
