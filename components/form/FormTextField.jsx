@@ -24,8 +24,6 @@ export default function FormTextField({
   multiline,
   rowsMin,
   rowsMax,
-  max,
-  min,
 }) {
   const conditionalProps = {};
 

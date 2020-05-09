@@ -15,9 +15,7 @@ const FieldsTab = ({ values, fields, onChange }) => {
   const inputs = values.elements || fields.elements.default;
 
   const addField = () => {
-    if (values.elements.length > 4) {
-      return;
-    } else {
+    if (values.elements.length < 5) {
       const newArr = values.elements.slice();
       const newElement = {
         type: 'singleline',
