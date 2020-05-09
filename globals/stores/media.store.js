@@ -176,6 +176,9 @@ export default class Media extends BaseStore {
       } else {
         const fd = new FormData();
         fd.append('media', data);
+        if (preview) {
+          fd.append('preview', preview);
+        }
         body = fd;
       }
 
@@ -198,6 +201,7 @@ export default class Media extends BaseStore {
   };
 
   jsonAsset = async (item, kind) => {
+    console.log("item", item);
     let asset;
     try {
       asset = await this.request('/api/presets',
@@ -208,7 +212,8 @@ export default class Media extends BaseStore {
           },
           body: {
             type: kind,
-            data: item.url,
+            data: item.data,
+            preview: item.preview,
           },
         },
       );

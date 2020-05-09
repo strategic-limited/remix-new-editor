@@ -30,7 +30,7 @@ const Content = () => {
 
   const [filesToUpload, setFilesToUpload] = useState();
   const [isReadyToDeploy, setIsReadyToDeploy] = useState(false);
-
+  console.log("items", items);
   const { secondaryWindowType: activeTab } = useUIStore();
   const { openModal } = useModalStore();
   const { isSuperAdmin } = useUserStore();
@@ -51,8 +51,15 @@ const Content = () => {
       const elements = [];
       const elementsIds = [];
       Promise.all(filesToUpload.map(async data => {
-        const asset = await uploadMedia(data);
-        const item = await jsonAsset(asset, activeTab);
+        const assetJson = await uploadMedia({ data: data.data });
+
+        const previewFile = await fetch(data.preview)
+          .then(res => res.blob())
+          .then(blob => new File([blob], data.data.name, { type: 'image/png' }))
+
+        const assetPreview = await uploadMedia({ data: previewFile });
+
+        const item = await jsonAsset({ data: assetJson.url, preview: assetPreview.url }, activeTab);
         elements.push(item);
         elementsIds.push(item._id);
       }))
