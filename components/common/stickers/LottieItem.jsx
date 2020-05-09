@@ -2,8 +2,6 @@ import React, { useEffect, useRef, useState } from 'react';
 
 import PropTypes from '../../../lib/PropTypes';
 
-import useMediaStore from '../../hooks/useMediaStore';
-
 import Lottie from '../../../lib/lottie/Lottie';
 
 
@@ -23,18 +21,6 @@ const LottieItem = ({ items, setFilesToUpload, isReadyToDeploy }) => {
       }
     }
   }, [previews]);
-
-  // const { uploadMedia, jsonAsset } = useMediaStore();
-
-  // useEffect(() => {
-  //   if (items) {
-  //     const reader = new FileReader();
-  //     reader.readAsText(items, 'UTF-8');
-  //     reader.onload = evt => {
-  //       setImages(JSON.parse(evt.target.result));
-  //     };
-  //   }
-  // }, [items]);
 
   useEffect(() => {
     if (items && items.length) {
@@ -66,10 +52,6 @@ const LottieItem = ({ items, setFilesToUpload, isReadyToDeploy }) => {
     if (!previews) {
       setPreviews(prewImg);
     }
-
-
-    // const asset = await uploadMedia({ item, preview });
-    // await jsonAsset(asset, 'stickers');
   };
 
   return (
@@ -88,7 +70,7 @@ const LottieItem = ({ items, setFilesToUpload, isReadyToDeploy }) => {
 
           return (
             <Lottie
-              key={i}
+              key={items[i].name}
               options={defaultOptions}
               width="95%"
               height="95%"
@@ -98,7 +80,7 @@ const LottieItem = ({ items, setFilesToUpload, isReadyToDeploy }) => {
               eventListeners={[{ eventName: 'DOMLoaded', callback: load }]}
               isStopped
             />
-          )
+          );
         })
       }
     </div>
@@ -107,6 +89,8 @@ const LottieItem = ({ items, setFilesToUpload, isReadyToDeploy }) => {
 
 LottieItem.propTypes = {
   items: PropTypes.arrayOrObservableArray,
+  setFilesToUpload: PropTypes.func.isRequired,
+  isReadyToDeploy: PropTypes.bool.isRequired,
 };
 
 export default LottieItem;
