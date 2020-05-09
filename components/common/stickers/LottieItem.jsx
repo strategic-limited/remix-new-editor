@@ -24,15 +24,23 @@ const LottieItem = ({ items, setFilesToUpload, isReadyToDeploy }) => {
 
   useEffect(() => {
     if (items && items.length) {
-      const elemenst = [];
-      items.forEach(item => {
-        const reader = new FileReader();
-        reader.readAsText(item, 'UTF-8');
-        reader.onload = evt => {
-          elemenst.push({ data: JSON.parse(evt.target.result) });
-        };
-      });
-      setImages(elemenst);
+      (async () => {
+        const promise = Promise.resolve();
+        const elements = await Promise.all(items.map(file => (
+          promise.then(async () => {
+            const data = await pFileReader(file);
+            return { data: JSON.parse(data) };
+          }))));
+        setImages(elements);
+
+        function pFileReader(file) {
+          return new Promise((resolve) => {
+            const reader = new FileReader();
+            reader.readAsText(file, 'UTF-8');
+            reader.onload = (event) => resolve(event.target.result);
+          });
+        }
+      })();
     }
   }, [items]);
 
@@ -51,6 +59,10 @@ const LottieItem = ({ items, setFilesToUpload, isReadyToDeploy }) => {
       setPreviews(prewImg);
     }
   };
+
+  if (!items || !items.length) {
+    return null;
+  }
 
   return (
     <div className="stickers-content__lottie">
