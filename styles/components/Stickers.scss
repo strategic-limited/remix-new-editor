@@ -59,7 +59,7 @@
   align-content: flex-start;
   overflow-x: hidden;
 
-  &__item {
+  &__item, &__lottie {
     width: calc(33.33% - 0.64em);
     height: 5rem;
     position: relative;
@@ -71,6 +71,23 @@
     &:hover .stickers-content__actions,
     &:hover .animation-preview__add {
       opacity: 1;
+    }
+  }
+
+  &__lottie {
+    opacity: 0;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    svg {
+      height: auto !important;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) !important;
     }
   }
 
