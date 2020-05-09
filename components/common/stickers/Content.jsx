@@ -30,7 +30,7 @@ const Content = () => {
 
   const [filesToUpload, setFilesToUpload] = useState();
   const [isReadyToDeploy, setIsReadyToDeploy] = useState(false);
-  console.log("items", items);
+
   const { secondaryWindowType: activeTab } = useUIStore();
   const { openModal } = useModalStore();
   const { isSuperAdmin } = useUserStore();
@@ -231,7 +231,13 @@ const Content = () => {
         </div>
       )}
 
-      {newLottieElements && newLottieElements.length && <LottieItem items={newLottieElements} setFilesToUpload={setFilesToUpload} isReadyToDeploy={isReadyToDeploy} />}
+      {newLottieElements && newLottieElements.length && (
+        <LottieItem
+          items={newLottieElements}
+          setFilesToUpload={setFilesToUpload}
+          isReadyToDeploy={isReadyToDeploy}
+        />
+      )}
 
       {
         items.map(item => (

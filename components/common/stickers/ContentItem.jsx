@@ -13,67 +13,19 @@ import Lottie from '../../../lib/lottie/Lottie';
 import trashIcon from '../../../public/static/svgImages/trash.svg';
 import addIcon from '../../../public/static/svgImages/add-white.svg';
 
-const fetchAnimation = async (url) => new Promise((resolve, reject) => {
-  if (isValidJsonUrl(url)) {
-    resolve(url);
-  } else {
-    reject(new Error('Not correct URL'));
-  }
-}).then(loadUrl);
-
 const ContentItem = ({ item, onDelete }) => {
-  const [image, setImage] = useState(null);
-  const [isPaused, setIsPaused] = useState(true);
-  const animationElement = useRef(null);
-
   const { isSuperAdmin } = useUserStore();
-
-  const { result: animation } = useAsync(fetchAnimation, [item.data]);
-
-
-  useEffect(() => {
-    setImage(animation);
-  }, [animation]);
-
-  const defaultOptions = {
-    loop: true,
-    autoplay: false,
-    animationData: image,
-    renderer: 'canvas',
-    rendererSettings: {
-      preserveAspectRatio: 'xMidYMid slice',
-    },
-  };
-
-  const load = () => {
-    const { anim } = animationElement.current;
-    anim.goToAndStop(anim.totalFrames / 2, true);
-  };
-
-  const onMouseLeave = () => {
-    setIsPaused(true);
-    if (animationElement.curren) {
-      animationElement.curren.anim.goToAndStop(animationElement.curren.anim.totalFrames / 2, true);
-    }
-  };
 
   const onSelect = () => {
     console.log(item);
   };
 
   return (
-    <div className="stickers-content__item" onMouseEnter={() => setIsPaused(false)} onMouseLeave={onMouseLeave}>
-      {image && (
-        <Lottie
-          options={defaultOptions}
-          width="95%"
-          height="95%"
-          className="stickers-content__img"
-          style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)' }}
-          ref={animationElement}
-          eventListeners={[{ eventName: 'DOMLoaded', callback: load }]}
-          isPaused={isPaused}
-        />
+    <div className="stickers-content__item">
+      {item.preview && (
+        <div className="stickers-content__img">
+          <img src={item.preview} alt="" />
+        </div>
       )}
       {
         isSuperAdmin ? (
@@ -102,7 +54,7 @@ const ContentItem = ({ item, onDelete }) => {
 ContentItem.propTypes = {
   item: PropTypes.shape({
     _id: PropTypes.string.isRequired,
-    data: PropTypes.string.isRequired,
+    preview: PropTypes.string.isRequired,
   }).isRequired,
   onDelete: PropTypes.func.isRequired,
 };
