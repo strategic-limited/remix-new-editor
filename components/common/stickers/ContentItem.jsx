@@ -1,14 +1,9 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { useAsync } from 'react-async-hook';
+import React from 'react';
 import SVGInline from 'react-svg-inline';
 
 import PropTypes from '../../../lib/PropTypes';
-import { isValidJsonUrl } from '../../../lib/popcorn/helpers';
-import { loadUrl } from '../../../lib/requestCreator';
 
 import useUserStore from '../../hooks/useUserStore';
-
-import Lottie from '../../../lib/lottie/Lottie';
 
 import trashIcon from '../../../public/static/svgImages/trash.svg';
 import addIcon from '../../../public/static/svgImages/add-white.svg';
