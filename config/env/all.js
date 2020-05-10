@@ -89,5 +89,11 @@ module.exports = {
       imagesApiPath: 'v1',
       videosApiPath: 'videos',
     },
+    PIXABAY: {
+      apiUrl: process.env.PIXABAY_API_URL || 'https://pixabay.com',
+      apiKey: process.env.PIXABAY_API_KEY || '13298235-276e448db1c79d704ffc96bc3',
+      imagesApiPath: 'api',
+      videosApiPath: 'api/videos',
+    },
   },
 };
