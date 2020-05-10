@@ -78,7 +78,6 @@ const LottieItem = ({ items, setFilesToUpload, isReadyToDeploy }) => {
               width="95%"
               height="95%"
               className="stickers-content__img"
-              style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)' }}
               ref={animationElement}
               eventListeners={[{ eventName: 'DOMLoaded', callback: load }]}
               isStopped
