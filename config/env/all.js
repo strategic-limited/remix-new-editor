@@ -95,5 +95,10 @@ module.exports = {
       imagesApiPath: 'api',
       videosApiPath: 'api/videos',
     },
+    UNSPLASH: {
+      apiUrl: process.env.UNSPLASH_API_URL || 'https://api.unsplash.com',
+      apiKey: process.env.UNSPLASH_API_KEY || '089197d4e5af98ac2ae777e512eb6f22bf89d18c48e86ae1093f781dd876dfd9',
+      imagesApiPath: 'photos',
+    },
   },
 };
