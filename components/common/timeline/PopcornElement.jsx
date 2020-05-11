@@ -7,7 +7,7 @@ import useProjectStore from '../../hooks/useProjectStore';
 import useUiStore from '../../hooks/useUIStore';
 
 import PropTypes from '../../../lib/PropTypes';
-import { addDeleteListener, removeDeleteListener } from '../../../lib/mitt/emitter';
+import { addDeleteListener, removeDeleteListener, addSelectListener, removeSelectListener } from '../../../lib/mitt/emitter';
 
 import { POPCORN_ELEMENT_TYPES } from '../../../lib/constants/popcorn';
 import { NONE_CLASS, ANIMATION_TYPES } from '../../../lib/constants/animations';
@@ -24,9 +24,11 @@ const PopcornElement = observer(({ item }) => {
 
   const selectItem = () => {
     addDeleteListener(gridElementRef.current, item.i);
+    // addSelectListener(gridElementRef.current, item.i);
   };
 
   useEffect(() => () => removeDeleteListener(gridElementRef.current, item.i), [item.i]);
+  useEffect(() => () => removeSelectListener(gridElementRef.current, item.i), [item.i]);
   const getGridItem = (animationType) => {
     switch (item.type) {
       case POPCORN_ELEMENT_TYPES.TEXT: {
@@ -58,10 +60,12 @@ const PopcornElement = observer(({ item }) => {
     onClick: () => {
       if (Object.values(POPCORN_ELEMENT_TYPES).includes(item.type)) {
         addDeleteListener(gridElementRef.current, item.i);
-        editElement(item.i);
+        addSelectListener(gridElementRef.current, item.i, { once: true });
+        // editElement(item.i);
         uiStore.openSettings();
       } else {
         addDeleteListener(gridElementRef.current, item.i);
+        // addSelectListener(gridElementRef.current, item.i, { once: true });
         releaseElement();
       }
     },

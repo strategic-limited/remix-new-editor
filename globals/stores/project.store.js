@@ -69,6 +69,11 @@ export default class ProjectStore extends BaseStore {
     this.removeElement(id);
   });
 
+  selectItem = emitter.on(emitterActions.SELECT, id => {
+    console.log(id, 78);
+    this.selectElement(id);
+  });
+
   setElementOptions = async (item) => {
     const options = {};
     options.start = item.start || (this.time / SANTISECOND);
@@ -166,9 +171,10 @@ export default class ProjectStore extends BaseStore {
 
   @action
   updateElement = (elementId, options) => {
+    console.log(1212, options);
     // we need to update the elements, if the user updates the start,
     // end or animation, this is necessary to rerender the elements
-    const { start, end, animation, title } = options;
+    const { start, end, animation, title, elementSelected } = options;
     this.elements = this.elements.map(element => {
       if (element.id === elementId) {
         const newOptions = {};
@@ -183,6 +189,10 @@ export default class ProjectStore extends BaseStore {
         }
         if (title) {
           newOptions.title = title;
+        }
+        if (elementSelected) {
+          console.log(elementSelected, 98);
+          newOptions.elementSelected = elementSelected;
         }
         if (size(newOptions) > 0) {
           element.popcornOptions = {
@@ -397,6 +407,25 @@ export default class ProjectStore extends BaseStore {
       });
 
       this.elements = this.elements.filter(element => element.id !== id);
+    }
+  };
+
+  @action
+  selectElement = (elementId) => {
+    this.editElement(elementId);
+    this.modified = true;
+    this.editElement(elementId);
+    if (this.projectData.media) {
+      this.projectData.media.forEach((media) => {
+        media.tracks.forEach(() => {
+
+          this.findAndUpdate(elementId, { elementSelected: elementId });
+
+          // this.popcorn.removeTrackEvent(id);
+        });
+      });
+
+      // this.elements = this.elements.filter(element => element.id !== id);
     }
   };
 
