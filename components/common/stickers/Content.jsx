@@ -171,9 +171,9 @@ const Content = () => {
   };
 
   const onDelete = (id) => {
-    const newArr = items.filter(item => item._id !== id);
+    const newItems = items.filter(item => item._id !== id);
     setPresetsForDelete(id);
-    setItems(newArr);
+    setItems(newItems);
   };
 
   return (
