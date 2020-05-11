@@ -164,10 +164,10 @@ const Content = () => {
     disabled: false,
   });
 
-  const onSelect = async (item) => {
+  const onSelect = item => {
     item.src = item.data;
     item.type = MEDIA_TYPES.LOTTIE_JSON;
-    await addElement(item);
+    return addElement(item);
   };
 
   const onDelete = (id) => {
