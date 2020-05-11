@@ -208,7 +208,7 @@ export default class Media extends BaseStore {
     return asset;
   };
 
-  jsonAsset = async (item, kind) => {
+  addPreset = async (item, kind) => {
     let asset;
     try {
       asset = await this.request('/api/presets',

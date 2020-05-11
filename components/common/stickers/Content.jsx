@@ -35,7 +35,7 @@ const Content = () => {
   const {
     uploadMedia,
     getPresets,
-    jsonAsset,
+    addPreset,
     presetsItemsForDelete,
     setPresetsForDelete,
     deletePreset,
@@ -57,7 +57,7 @@ const Content = () => {
 
         const assetPreview = await uploadMedia({ data: previewFile });
 
-        const item = await jsonAsset({ data: assetJson.url, preview: assetPreview.url }, activeTab);
+        const item = await addPreset({ data: assetJson.url, preview: assetPreview.url }, activeTab);
         elements.push(item);
         elementsIds.push(item._id);
       }))
