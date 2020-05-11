@@ -12,7 +12,7 @@ const LottieItem = ({ items, setFilesToUpload, isReady }) => {
   const animationElement = useRef(null);
 
   useEffect(() => {
-    if (isReady && previews) {
+    if (!isReady && previews) {
       const newArr = [];
       items.forEach((item, i) => {
         newArr.push({ data: item, preview: previews[i] });

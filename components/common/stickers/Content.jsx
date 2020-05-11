@@ -47,7 +47,7 @@ const Content = () => {
   ), [filesToUpload]);
 
   useEffect(() => {
-    if (!isReady && filesToUpload) {
+    if (isReady && filesToUpload) {
       const elements = [];
       const elementsIds = [];
       Promise.all(filesToUpload.map(async data => {
