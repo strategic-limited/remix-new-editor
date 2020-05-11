@@ -1,9 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
 
-import PropTypes from '../../../lib/PropTypes';
-import { fileReader } from '../../../lib/utils/fileReader';
+import PropTypes from '../PropTypes';
+import { fileReader } from '../utils/fileReader';
 
-import Lottie from '../../../lib/lottie/Lottie';
+import Lottie from './Lottie';
 
 
 const LottieItem = ({ items, setFilesToUpload, isReady }) => {

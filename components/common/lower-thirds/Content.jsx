@@ -18,7 +18,7 @@ import useProjectStore from '../../hooks/useProjectStore';
 import plusIcon from '../../../public/static/svgImages/plus-circle.svg';
 
 import ContentItem from './ContentItem';
-import LottieItem from './LottieItem';
+import LottieItem from '../../../lib/lottie/LottieItem';
 import FormTextField from '../../form/FormTextField';
 
 const Content = () => {
@@ -157,7 +157,7 @@ const Content = () => {
           fetchItems(LOWER_THIRDS_TYPE);
         }
       })
-      .catch(e => showError(`Error while deleting items, ${e}`));
+      .catch(e => showError(`Error while deleting items, ${e.message}`));
   };
 
   // === Drag and Drop ===
