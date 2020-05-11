@@ -6,20 +6,18 @@ import { fileReader } from '../../../lib/utils/fileReader';
 import Lottie from '../../../lib/lottie/Lottie';
 
 
-const LottieItem = ({ items, setFilesToUpload, isReadyToDeploy }) => {
+const LottieItem = ({ items, setFilesToUpload, isReady }) => {
   const [images, setImages] = useState();
   const [previews, setPreviews] = useState();
   const animationElement = useRef(null);
 
   useEffect(() => {
-    if (!isReadyToDeploy) {
-      if (previews) {
-        const newArr = [];
-        items.forEach((item, i) => {
-          newArr.push({ data: item, preview: previews[i] });
-        });
-        setFilesToUpload(newArr);
-      }
+    if (!isReady && previews) {
+      const newArr = [];
+      items.forEach((item, i) => {
+        newArr.push({ data: item, preview: previews[i] });
+      });
+      setFilesToUpload(newArr);
     }
   }, [previews]);
 
@@ -92,7 +90,7 @@ const LottieItem = ({ items, setFilesToUpload, isReadyToDeploy }) => {
 LottieItem.propTypes = {
   items: PropTypes.arrayOrObservableArray,
   setFilesToUpload: PropTypes.func.isRequired,
-  isReadyToDeploy: PropTypes.bool.isRequired,
+  isReady: PropTypes.bool.isRequired,
 };
 
 export default LottieItem;
