@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { observer } from 'mobx-react';
 import { useRouter } from 'next/router';
 import { useAsync } from 'react-async-hook';
@@ -23,12 +23,14 @@ import { CANVAS_SIZES } from '../lib/constants/media';
 import { DEFAULT_RATIO } from '../lib/constants/project';
 import { WINDOW_TYPES } from '../lib/constants/ui';
 import { ROUTES } from '../lib/constants/routing';
+import { TEMPLATE_GENERATOR_MODAL } from '../lib/constants/modals';
 
 const Home = observer(() => {
   const { pathname, query: { project, remix }, push } = useRouter();
   const projectStore = useProjectStore();
   const uiStore = useUIStore();
   const { openModal, closeModal } = useModalStore();
+  const [shouldShowTGModal, setShouldShowTGModal] = useState(true);
 
   React.useEffect(() => {
     if (!project && pathname !== ROUTES.edit) {
@@ -37,7 +39,18 @@ const Home = observer(() => {
       },
       undefined,
       { shallow: true },
-      );
+      )
+        .finally(() => {
+          if (shouldShowTGModal) {
+            openModal(TEMPLATE_GENERATOR_MODAL);
+          }
+          setShouldShowTGModal(false);
+        });
+    } else {
+      if (shouldShowTGModal) {
+        openModal(TEMPLATE_GENERATOR_MODAL);
+      }
+      setShouldShowTGModal(false);
     }
   }, []);
 
@@ -138,12 +151,12 @@ const Home = observer(() => {
               </Grid>
             </Grid>
             <Grid item xs={5}>
-              <Canvas />
+              <Canvas/>
             </Grid>
           </Grid>
-          <SizeSelector sizes={CANVAS_SIZES} onChange={updateItem} active={{ width, height }} />
+          <SizeSelector sizes={CANVAS_SIZES} onChange={updateItem} active={{ width, height }}/>
           <Grid container className="timeline">
-            <Timeline />
+            <Timeline/>
           </Grid>
         </div>
       )}
