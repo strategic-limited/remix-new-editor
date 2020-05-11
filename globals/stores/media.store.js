@@ -147,7 +147,7 @@ export default class Media extends BaseStore {
   };
 
   @action
-  setJsonItemsForDelete = (id) => {
+  setPresetsForDelete = (id) => {
     if (id) {
       this.jsonItemsForDelete.push(id);
     } else {
@@ -156,7 +156,7 @@ export default class Media extends BaseStore {
   };
 
   @action
-  deleteJson = async () => {
+  deletePreset = async () => {
     if (this.jsonItemsForDelete.length) {
       const promiseArr = this.jsonItemsForDelete.map(id => (
         this.request(

@@ -37,8 +37,8 @@ const Content = () => {
     getPresets,
     jsonAsset,
     jsonItemsForDelete,
-    setJsonItemsForDelete,
-    deleteJson,
+    setPresetsForDelete,
+    deletePreset,
   } = useMediaStore();
 
   useEffect(() => {
@@ -137,12 +137,12 @@ const Content = () => {
 
   const onDelete = (id) => {
     const newArr = items.filter(item => item._id !== id);
-    setJsonItemsForDelete(id);
+    setPresetsForDelete(id);
     setItems(newArr);
   };
 
   const bulkDeleteItems = (unmount) => {
-    deleteJson()
+    deletePreset()
       .then(() => {
         if (!unmount) {
           setItems([]);
