@@ -20,7 +20,7 @@ import ContentItem from './ContentItem';
 import LottieItem from './LottieItem';
 
 const Content = () => {
-  const [isDisabledUpload, setIsDisabledUpload] = useState();
+  const [isLoading, setIsLoading] = useState();
   const [items, setItems] = useState([]);
   const [uploadedItems, setUploadedItems] = useState([]);
   const [pageNumber, setPageNumber] = useState(1);
@@ -29,25 +29,25 @@ const Content = () => {
   const [newLottieElements, setNewLottieElements] = useState(null);
 
   const [filesToUpload, setFilesToUpload] = useState();
-  const [isReadyToDeploy, setIsReadyToDeploy] = useState(false);
+  const [isReady, setIsReady] = useState(false);
 
   const { secondaryWindowType: activeTab } = useUIStore();
   const { addElement } = useProjectStore();
   const { isSuperAdmin } = useUserStore();
   const {
     uploadMedia,
-    getJsonAssets,
-    jsonAsset,
-    jsonItemsForDelete,
-    setJsonItemsForDelete,
-    deleteJson,
+    getPresets,
+    addPreset,
+    presetsItemsForDelete,
+    setPresetsForDelete,
+    deletePreset,
   } = useMediaStore();
 
   useEffect(() => {
     if (filesToUpload) {
-      setIsReadyToDeploy(true);
+      setIsReady(true);
     }
-    if (!isReadyToDeploy && filesToUpload) {
+    if (!isReady && filesToUpload) {
       const elements = [];
       const elementsIds = [];
       Promise.all(filesToUpload.map(async data => {
@@ -59,7 +59,7 @@ const Content = () => {
 
         const assetPreview = await uploadMedia({ data: previewFile });
 
-        const item = await jsonAsset({ data: assetJson.url, preview: assetPreview.url }, activeTab);
+        const item = await addPreset({ data: assetJson.url, preview: assetPreview.url }, activeTab);
         elements.push(item);
         elementsIds.push(item._id);
       }))
@@ -75,15 +75,15 @@ const Content = () => {
         })
         .catch(e => showError(e.message))
         .finally(() => {
-          setIsDisabledUpload(false);
+          setIsLoading(false);
           setNewLottieElements(null);
-          setIsReadyToDeploy(false);
+          setIsReady(false);
         });
     }
   }, [filesToUpload]);
 
   useEffect(() => () => {
-    if (jsonItemsForDelete.length) {
+    if (presetsItemsForDelete.length) {
       bulkDeleteItems(true);
     }
   }, []);
@@ -91,7 +91,7 @@ const Content = () => {
   useEffect(() => {
     setIsFirstFetch(true);
     setItems([]);
-    if (jsonItemsForDelete.length) {
+    if (presetsItemsForDelete.length) {
       bulkDeleteItems();
     } else {
       fetchItems(activeTab);
@@ -117,7 +117,7 @@ const Content = () => {
     }
 
     try {
-      const data = await getJsonAssets(activeTab, currentPage, { _id: { $nin: uploaded } });
+      const data = await getPresets(activeTab, currentPage, { _id: { $nin: uploaded } });
 
       if (data.length) {
         if (currentTab) {
@@ -138,7 +138,7 @@ const Content = () => {
   };
 
   const bulkDeleteItems = (unmount) => {
-    deleteJson()
+    deletePreset()
       .then(() => {
         if (!unmount) {
           setItems([]);
@@ -154,7 +154,7 @@ const Content = () => {
 
   // === Drag and Drop ===
   const onDrop = files => {
-    setIsDisabledUpload(true);
+    setIsLoading(true);
     setNewLottieElements(files);
   };
 
@@ -185,11 +185,11 @@ const Content = () => {
             'stickers-content__item stickers-content__add',
             {
               'stickers-content__add--active': isDragActive,
-              'stickers-content__add--disabled': isDisabledUpload,
+              'stickers-content__add--disabled': isLoading,
             },
           )}
         >
-          <input {...getInputProps()} disabled={isDisabledUpload} />
+          <input {...getInputProps()} disabled={isLoading} />
           <SVGInline
             className="stickers-item-plus"
             svg={plusIcon}
@@ -199,7 +199,7 @@ const Content = () => {
             <LottieItem
               items={newLottieElements}
               setFilesToUpload={setFilesToUpload}
-              isReadyToDeploy={isReadyToDeploy}
+              isReady={isReady}
             />
           )}
         </div>
