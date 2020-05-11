@@ -67,34 +67,30 @@ const PopcornElements = observer(({ width }) => {
     return arr.map((value) => <div className="element-row" key={`background-${value}`} />);
   }, [layersCount]);
 
-  const layouts = React.useMemo(() => {
-    const result = [];
-    elements.forEach(element => {
-      const {
-        popcornOptions: { id: i, start, end, animation, title, outDuration },
-        type,
-      } = element;
-      const layer = layers.find(item => item.id === element.track);
-      const x = start * SANTISECOND;
-      const w = (getEnd(end, animation, outDuration) - start) * SANTISECOND;
-      result.push({
-        i,
-        x,
-        w,
-        h: 1,
-        type,
-        minH: 1,
-        maxH: 1,
-        animation,
-        title,
-        y: layer.order,
-        maxW: cols - x,
-        minW: (MIN_DURATION + getExtraDuration(animation, outDuration)) * SANTISECOND,
-        layer,
-      });
-    });
-    return result;
-  }, [cols, elements, getEnd, getExtraDuration, layers]);
+  const layouts = React.useMemo(() => elements.map(element => {
+    const {
+      popcornOptions: { id: i, start, end, animation, title, outDuration },
+      type,
+    } = element;
+    const layer = layers.find(item => item.id === element.track);
+    const x = start * SANTISECOND;
+    const w = (getEnd(end, animation, outDuration) - start) * SANTISECOND;
+    return {
+      i,
+      x,
+      w,
+      h: 1,
+      type,
+      minH: 1,
+      maxH: 1,
+      animation,
+      title,
+      y: layer.order,
+      maxW: cols - x,
+      minW: (MIN_DURATION + getExtraDuration(animation, outDuration)) * SANTISECOND,
+      layer,
+    };
+  }), [cols, elements, layers]);
 
   const components = React.useMemo(() => layouts.map((item, index, items) => {
     const transitionButtons = getTransitionButtons(item, index, items);

@@ -1,6 +1,7 @@
 import * as React from 'react';
 import classnames from 'classnames';
 import SVGInline from 'react-svg-inline';
+import { animated, useTransition } from 'react-spring';
 
 import { emitter, emitterActions } from '../../../lib/mitt/emitter';
 import PropTypes from '../../../lib/PropTypes';
@@ -14,6 +15,12 @@ const TransitionButton = ({ type, onClick, className, from, to }) => {
 
   const isFrom = React.useMemo(() => type === FROM, [type]);
   const isTo = React.useMemo(() => type === TO, [type]);
+
+  const transitions = useTransition(true, null, {
+    from: { transform: `translate(${isFrom ? '-100%' : '100%'}, -50%) scale(0)`, opacity: 0 },
+    enter: { transform: 'translate(0, -50%) scale(1)', opacity: 1 },
+    leave: { transform: `translate(${isFrom ? '-100%' : '100%'}, -50%) scale(0)`, opacity: 0 },
+  });
 
   const handlePairHovered = ({ event, type: buttonType, from: fromId, to: toId }) => {
     if (buttonType !== type && (
@@ -52,8 +59,10 @@ const TransitionButton = ({ type, onClick, className, from, to }) => {
     emitter.emit(emitterActions.HOVER, { event: OFF, type, from, to });
   };
 
-  return (
-    <button
+  return transitions.map(({ item, key, props }) => item && (
+    <animated.button
+      key={key}
+      style={props}
       ref={buttonElement}
       onMouseOver={handleMouseOver}
       onMouseLeave={handleMouseLeave}
@@ -71,8 +80,8 @@ const TransitionButton = ({ type, onClick, className, from, to }) => {
           cleanup={['title']}
         />
       )}
-    </button>
-  );
+    </animated.button>
+  ));
 };
 
 TransitionButton.propTypes = {
