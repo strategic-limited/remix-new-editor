@@ -8,6 +8,7 @@ import Canvas from './Canvas';
 import Timeline from './Timeline';
 import Library from './media/Library';
 import Stickers from './media/Stickers';
+import Stickers from './media/Stickers';
 import LowerThirds from './media/LowerThirds';
 import Toolbar from './common/toolbar/Toolbar';
 import SizeSelector from './canvas/SizeSelector';
