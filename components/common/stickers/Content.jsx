@@ -27,7 +27,6 @@ const Content = () => {
   const [newLottieElements, setNewLottieElements] = useState(null);
 
   const [filesToUpload, setFilesToUpload] = useState();
-  const [isReady, setIsReady] = useState(false);
 
   const { secondaryWindowType: activeTab } = useUIStore();
 
@@ -41,11 +40,12 @@ const Content = () => {
     deletePreset,
   } = useMediaStore();
 
+  const isReady = React.useMemo(() => (
+    Boolean(filesToUpload && filesToUpload.length)
+  ), [filesToUpload]);
+
   useEffect(() => {
-    if (filesToUpload) {
-      setIsReady(true);
-    }
-    if (!isReady && filesToUpload) {
+    if (isReady && filesToUpload) {
       const elements = [];
       const elementsIds = [];
       Promise.all(filesToUpload.map(async data => {
@@ -75,10 +75,11 @@ const Content = () => {
         .finally(() => {
           setIsLoading(false);
           setNewLottieElements(null);
-          setIsReady(false);
+          setFilesToUpload(null);
+          // setIsReady(false);
         });
     }
-  }, [filesToUpload]);
+  }, [filesToUpload, isReady]);
 
   useEffect(() => () => {
     if (presetsItemsForDelete.length) {
