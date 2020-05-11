@@ -253,6 +253,7 @@ export default class ProjectStore extends BaseStore {
     this.popcorn = window.Popcorn.smart(target,
       this.popcornObject.mediaUrlsString, this.popcornObject.mediaPopcornOptions);
     this.attach(target);
+    this.checkBlendMode();
   };
 
   generatePopcornObject = () => {
@@ -816,6 +817,8 @@ export default class ProjectStore extends BaseStore {
       return layer;
     });
 
+    this.checkBlendMode();
+
     this.projectData.media.forEach((media) => {
       media.tracks = media.tracks.map((track) => {
         if (track.id === layerId) {
@@ -829,6 +832,24 @@ export default class ProjectStore extends BaseStore {
         });
         return track;
       });
+    });
+  };
+
+  checkBlendMode = () => {
+    for (let i = 0; i < this.layers.length; i++) {
+      if (blendModeConstants[this.layers[i].blendMode]
+        && this.layers[i].blendMode !== blendModeConstants.normal.value) {
+        this.popcorn.target.querySelector('#video').classList.add('video-with-blendmode');
+        return;
+      }
+    }
+
+    this.layers.every(layer => {
+      if (!blendModeConstants[layer.blendMode]
+        || layer.blendMode === blendModeConstants.normal.value) {
+        this.popcorn.target.querySelector('#video').classList.remove('video-with-blendmode');
+      }
+      return null;
     });
   };
 }

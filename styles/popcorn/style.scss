@@ -99,6 +99,10 @@ body.editor-minimized .stage-wrapper {
   .butter-header-spacing & {
     box-shadow: inset 0 0 0 1px #DDD;
   }
+
+  &.video-with-blendmode {
+    background: rgb(240, 240, 240);
+  }
 }
 
 .video > video,
