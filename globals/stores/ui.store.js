@@ -61,6 +61,11 @@ export default class UIStore {
   };
 
   @action
+  openLowerThird = (tab = WINDOW_TYPES.LOWER_THIRDS) => {
+    this.secondaryWindowType = tab;
+  }
+
+  @action
   openSettings = () => {
     this.secondaryWindowType = WINDOW_TYPES.SETTING;
   };

@@ -7,6 +7,7 @@ import Grid from '@material-ui/core/Grid';
 import Canvas from './Canvas';
 import Timeline from './Timeline';
 import Library from './media/Library';
+import LowerThirds from './media/LowerThirds';
 import Toolbar from './common/toolbar/Toolbar';
 import SizeSelector from './canvas/SizeSelector';
 import AnimationList from './media/AnimationList';
@@ -50,6 +51,7 @@ const Home = observer(() => {
 
   const {
     setLibraryType,
+    openLowerThird,
     wideWindow,
     setWideWindow,
     secondaryWindowType,
@@ -82,6 +84,10 @@ const Home = observer(() => {
       case WINDOW_TYPES.IMAGE: {
         return <Library />;
       }
+      case WINDOW_TYPES.LOWER_THIRDS:
+      case WINDOW_TYPES.PRESETS: {
+        return <LowerThirds />;
+      }
       default: {
         return null;
       }
@@ -94,6 +100,7 @@ const Home = observer(() => {
         openModal,
         closeModal,
         setLibraryType,
+        openLowerThird,
         setWideWindow,
         addElement,
       },
