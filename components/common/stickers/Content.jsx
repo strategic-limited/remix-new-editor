@@ -206,7 +206,7 @@ const Content = () => {
           />
         ))
       }
-      { hasMore && <Waypoint bottomOffset="3%" onEnter={() => fetchItems()} /> }
+      {hasMore && <Waypoint bottomOffset="3%" onEnter={() => fetchItems()} />}
     </div>
   );
 };
