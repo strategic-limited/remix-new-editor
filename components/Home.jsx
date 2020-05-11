@@ -91,8 +91,8 @@ const Home = observer(() => {
       case WINDOW_TYPES.STATIC_EMOJI.value:
       case WINDOW_TYPES.FLAGS.value:
         return <Stickers />;
-      case WINDOW_TYPES.LOWER_THIRDS:
-      case WINDOW_TYPES.PRESETS: {
+      case WINDOW_TYPES.LOWER_THIRDS.value:
+      case WINDOW_TYPES.PRESETS.value: {
         return <LowerThirds />;
       }
       default: {

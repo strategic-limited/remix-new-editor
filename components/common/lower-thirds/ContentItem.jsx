@@ -8,38 +8,34 @@ import useUserStore from '../../hooks/useUserStore';
 import trashIcon from '../../../public/static/svgImages/trash.svg';
 import addIcon from '../../../public/static/svgImages/add-white.svg';
 
-const ContentItem = ({ item, onDelete }) => {
+const ContentItem = ({ item, onDelete, onSelect }) => {
   const { isSuperAdmin } = useUserStore();
 
-  const onSelect = () => {
-    console.log(item);
-  };
-
   return (
-    <div className="stickers-content__item">
+    <div className="lower-thirds-content__item">
       {item.preview && (
-        <div className="stickers-content__img">
+        <div className="lower-thirds-content__img">
           <img src={item.preview} alt="" />
         </div>
       )}
       {
         isSuperAdmin ? (
-          <div className="stickers-content__actions">
+          <div className="lower-thirds-content__actions">
             <button className="stickers-content__delete" onClick={() => onDelete(item._id)}>
               <SVGInline
-                className="stickers-content__icon"
+                className="lower-thirds-content__icon"
                 svg={trashIcon}
               />
             </button>
-            <button className="stickers-content__append" onClick={() => onSelect()}>
+            <button className="lower-thirds-content__append" onClick={() => onSelect(item)}>
               <SVGInline
-                className="stickers-content__icon"
+                className="lower-thirds-content__icon"
                 svg={addIcon}
               />
             </button>
           </div>
         ) : (
-          <button type="button" className="animation-preview__add" />
+          <button type="button" className="animation-preview__add" onClick={() => onSelect(item)} />
         )
       }
     </div>
@@ -52,6 +48,7 @@ ContentItem.propTypes = {
     preview: PropTypes.string.isRequired,
   }).isRequired,
   onDelete: PropTypes.func.isRequired,
+  onSelect: PropTypes.func.isRequired,
 };
 
 export default ContentItem;

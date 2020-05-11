@@ -7,15 +7,19 @@ import { Waypoint } from 'react-waypoint';
 import mediaConstants from '../../../lib/constants/media';
 import { showError } from '../../../lib/services/alertService';
 import { perPage } from '../../../lib/constants/library';
+import { MEDIA_TYPES } from '../../../lib/constants/popcorn';
+import { LOWER_THIRDS_TYPE } from '../../../lib/constants/lowerThirds';
 
 import useUserStore from '../../hooks/useUserStore';
 import useMediaStore from '../../hooks/useMediaStore';
 import useUIStore from '../../hooks/useUIStore';
+import useProjectStore from '../../hooks/useProjectStore';
 
 import plusIcon from '../../../public/static/svgImages/plus-circle.svg';
 
 import ContentItem from './ContentItem';
 import LottieItem from './LottieItem';
+import FormTextField from '../../form/FormTextField';
 
 const Content = () => {
   const [isLoading, setIsLoading] = useState();
@@ -28,9 +32,10 @@ const Content = () => {
 
   const [filesToUpload, setFilesToUpload] = useState();
   const [isReady, setIsReady] = useState(false);
+  const [inputUrl, setInputUrl] = useState('');
 
   const { secondaryWindowType: activeTab } = useUIStore();
-
+  const { addElement } = useProjectStore();
   const { isSuperAdmin } = useUserStore();
   const {
     uploadMedia,
@@ -57,7 +62,10 @@ const Content = () => {
 
         const assetPreview = await uploadMedia({ data: previewFile });
 
-        const item = await addPreset({ data: assetJson.url, preview: assetPreview.url }, activeTab);
+        const item = await addPreset(
+          { data: assetJson.url, preview: assetPreview.url },
+          LOWER_THIRDS_TYPE,
+        );
         elements.push(item);
         elementsIds.push(item._id);
       }))
@@ -87,12 +95,14 @@ const Content = () => {
   }, []);
 
   useEffect(() => {
-    setIsFirstFetch(true);
-    setItems([]);
-    if (presetsItemsForDelete.length) {
-      bulkDeleteItems();
-    } else {
-      fetchItems(activeTab);
+    if (activeTab === LOWER_THIRDS_TYPE) {
+      setIsFirstFetch(true);
+      setItems([]);
+      if (presetsItemsForDelete.length) {
+        bulkDeleteItems();
+      } else {
+        fetchItems(LOWER_THIRDS_TYPE);
+      }
     }
   }, [activeTab]);
 
@@ -115,7 +125,7 @@ const Content = () => {
     }
 
     try {
-      const data = await getPresets(activeTab, currentPage, { _id: { $nin: uploaded } });
+      const data = await getPresets(LOWER_THIRDS_TYPE, currentPage, { _id: { $nin: uploaded } });
 
       if (data.length) {
         if (currentTab) {
@@ -135,12 +145,6 @@ const Content = () => {
     }
   };
 
-  const onDelete = (id) => {
-    const newArr = items.filter(item => item._id !== id);
-    setPresetsForDelete(id);
-    setItems(newArr);
-  };
-
   const bulkDeleteItems = (unmount) => {
     deletePreset()
       .then(() => {
@@ -150,7 +154,7 @@ const Content = () => {
       })
       .then(() => {
         if (!unmount) {
-          fetchItems(activeTab);
+          fetchItems(LOWER_THIRDS_TYPE);
         }
       })
       .catch(e => showError(`Error while deleting items, ${e}`));
@@ -168,46 +172,68 @@ const Content = () => {
     disabled: false,
   });
 
-  return (
-    <div className="stickers-content">
-      {isSuperAdmin && (
-        <div
-          {...getRootProps()}
-          className={classnames(
-            'stickers-content__item stickers-content__add',
-            {
-              'stickers-content__add--active': isDragActive,
-              'stickers-content__add--disabled': isLoading,
-            },
-          )}
-        >
-          <input {...getInputProps()} disabled={isLoading} />
-          <SVGInline
-            className="stickers-item-plus"
-            svg={plusIcon}
-            cleanup={['plus']}
-          />
-          {newLottieElements && newLottieElements.length > 0 && (
-            <LottieItem
-              items={newLottieElements}
-              setFilesToUpload={setFilesToUpload}
-              isReady={isReady}
-            />
-          )}
-        </div>
-      )}
+  const onSelect = item => {
+    item.src = item.data;
+    item.url = item.data;
+    item.type = MEDIA_TYPES.LOTTIE_JSON;
+    return addElement(item);
+  };
 
-      {
-        items.map(item => (
-          <ContentItem
-            key={item._id}
-            item={item}
-            onDelete={onDelete}
-          />
-        ))
-      }
-      { hasMore && <Waypoint bottomOffset="3%" onEnter={() => fetchItems()} /> }
-    </div>
+  const onDelete = (id) => {
+    const newItems = items.filter(item => item._id !== id);
+    setPresetsForDelete(id);
+    setItems(newItems);
+  };
+
+  const onChangeInput = value => {
+    setInputUrl(value);
+  };
+
+  return (
+    <>
+      {isSuperAdmin && (<FormTextField placeholder="Url" value={inputUrl} onChange={onChangeInput} />)}
+
+      <div className="lower-thirds-content">
+        {isSuperAdmin && (
+          <div
+            {...getRootProps()}
+            className={classnames(
+              'lower-thirds-content__item lower-thirds-content__add',
+              {
+                'lower-thirds-content__add--active': isDragActive,
+                'lower-thirds-content__add--disabled': isLoading,
+              },
+            )}
+          >
+            <input {...getInputProps()} disabled={isLoading} />
+            <SVGInline
+              className="stickers-item-plus"
+              svg={plusIcon}
+              cleanup={['plus']}
+            />
+            {newLottieElements && newLottieElements.length > 0 && (
+              <LottieItem
+                items={newLottieElements}
+                setFilesToUpload={setFilesToUpload}
+                isReady={isReady}
+              />
+            )}
+          </div>
+        )}
+
+        {
+          items.map(item => (
+            <ContentItem
+              key={item._id}
+              item={item}
+              onDelete={onDelete}
+              onSelect={onSelect}
+            />
+          ))
+        }
+        { hasMore && <Waypoint bottomOffset="3%" onEnter={() => fetchItems()} /> }
+      </div>
+    </>
   );
 };
 

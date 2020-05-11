@@ -19,7 +19,7 @@ const LottieItem = ({ items, setFilesToUpload, isReady }) => {
       });
       setFilesToUpload(newArr);
     }
-  }, [isReady, items, previews, setFilesToUpload]);
+  }, [previews]);
 
   useEffect(() => {
     if (items && items.length) {
@@ -56,7 +56,7 @@ const LottieItem = ({ items, setFilesToUpload, isReady }) => {
   }
 
   return (
-    <div className="stickers-content__lottie">
+    <div className="lower-thirds-content__lottie">
       {
         images && images.length && images.map((image, i) => {
           const defaultOptions = {
@@ -75,7 +75,7 @@ const LottieItem = ({ items, setFilesToUpload, isReady }) => {
               options={defaultOptions}
               width="95%"
               height="95%"
-              className="stickers-content__img"
+              className="lower-thirds-content__img"
               ref={animationElement}
               eventListeners={[{ eventName: 'DOMLoaded', callback: load }]}
               isStopped
