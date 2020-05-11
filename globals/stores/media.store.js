@@ -3,6 +3,7 @@ import { action, observable } from 'mobx';
 import BaseStore from './base.store';
 import mediaConsts from '../../lib/constants/media';
 import { providers } from '../../lib/utils/media';
+import { perPage } from '../../lib/constants/library';
 
 const { ASSET_TYPES } = mediaConsts;
 
@@ -28,7 +29,7 @@ export default class Media extends BaseStore {
         page,
         query,
         filter,
-        perPage: 20,
+        perPage,
         headers: {
           'on-behalf': this.currentUser.id,
         },
