@@ -2,27 +2,37 @@ import { action, observable } from 'mobx';
 
 import BaseStore from './base.store';
 import mediaConsts from '../../lib/constants/media';
-import { perPage } from '../../lib/constants/library';
+import { providers } from '../../lib/utils/media';
+
+const { ASSET_TYPES } = mediaConsts;
 
 export default class Media extends BaseStore {
   @observable libraryItemsForDelete = [];
 
   @observable presetsItemsForDelete = [];
 
-  getAssets = async (assetType, page = 1, query = '', filter = {}) => {
-    if (!filter.kind) {
-      filter.kind = mediaConsts.ASSET_TYPES[assetType];
+  getProvider = (providerName, assetType) => {
+    try {
+      return providers[providerName][assetType];
+    } catch (e) {
+      throw new Error(`Unknown provider ${providerName} with asset type ${assetType}`);
     }
+  }
+
+  getAssets = async ({ providerName, assetType, page = 1, query = '', filter }) => {
+    const provider = this.getProvider(providerName, ASSET_TYPES[assetType]);
+    provider.setRequest(this.request.bind(this));
 
     try {
-      const data = await this.request(
-        `/api/users/me/media-assets?perPage=${perPage}&page=${page}&q=${query}${filter ? `&filter=${JSON.stringify(filter)}` : ''}`,
-        {
-          method: 'GET',
-          headers: {
-            'on-behalf': this.currentUser.id,
-          },
-        });
+      const data = await provider.getAssets({
+        page,
+        query,
+        filter,
+        perPage: 20,
+        headers: {
+          'on-behalf': this.currentUser.id,
+        },
+      });
       return data;
     } catch (e) {
       console.error(e);
@@ -184,9 +194,6 @@ export default class Media extends BaseStore {
       } else {
         const fd = new FormData();
         fd.append('media', data);
-        if (preview) {
-          fd.append('preview', preview);
-        }
         body = fd;
       }
 
