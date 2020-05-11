@@ -224,7 +224,6 @@ export default class ProjectStore extends BaseStore {
     }
   };
 
-  @action
   updateAnimation = (type, animationName = NONE_CLASS) => {
     const oldAnimation = this.element && this.element.popcornOptions.animation;
     const animation = {

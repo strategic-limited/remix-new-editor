@@ -5,15 +5,19 @@ import { Player, ControlBar } from 'video-react';
 import SVGInline from 'react-svg-inline';
 
 import PropTypes from '../../../lib/PropTypes';
+
 import FieldBuilder from '../../form/FieldBuilder';
-import { KIND } from '../../../lib/constants/popcorn';
+import svgPlayIcon from '../../../public/static/svgImages/common/play.svg';
+
 import useMediaStore from '../../hooks/useMediaStore';
 import useProjectStore from '../../hooks/useProjectStore';
+
+import { KIND } from '../../../lib/constants/popcorn';
 import { TRANSITION_TIMELINE_OFFSET } from '../../../lib/constants/settings/video-transition';
+import { RATIO_9_TO_16 } from '../../../lib/constants/ui';
+
 import { loadImage } from '../../../lib/requestCreator';
 import { makeTransition, playTransition } from '../../../lib/utils/transition';
-
-import svgPlayIcon from '../../../public/static/svgImages/common/play.svg';
 
 const VideoTransitionSettings = observer(({ element, update, fields, find }) => {
   const { findAndUpdate, setPopcorn } = useProjectStore();
@@ -32,6 +36,7 @@ const VideoTransitionSettings = observer(({ element, update, fields, find }) => 
   const fromPlayer = React.useRef(null);
   const toPlayer = React.useRef(null);
   const canvasEl = React.useRef(null);
+  const canvasContainerRef = React.useRef(null);
 
   const { popcornOptions: values } = element || {};
 
@@ -126,73 +131,70 @@ const VideoTransitionSettings = observer(({ element, update, fields, find }) => 
     return setIsCaptured(true);
   }, [fromVideo, isCaptured, toVideo]);
 
-  const handleSave = React.useCallback(
-    async () => {
-      // 1. upload images
-      if (from && to) {
-        const [fromImageResponse, toImageResponse] = await Promise.all([
-          ...(from.blob ? [uploadMedia({ data: from.blob })] : []),
-          ...(to.blob ? [uploadMedia({ data: to.blob })] : []),
-        ]);
+  const handleSave = React.useCallback(async () => {
+    // 1. upload images
+    if (from && to) {
+      const [fromImageResponse, toImageResponse] = await Promise.all([
+        ...(from.blob ? [uploadMedia({ data: from.blob })] : []),
+        ...(to.blob ? [uploadMedia({ data: to.blob })] : []),
+      ]);
 
-        const newFromUrl = fromImageResponse ? fromImageResponse.url : fromUrl;
-        const newToUrl = toImageResponse ? toImageResponse.url : toUrl;
+      const newFromUrl = fromImageResponse ? fromImageResponse.url : fromUrl;
+      const newToUrl = toImageResponse ? toImageResponse.url : toUrl;
 
-        const {
-          start: fromVideoStart,
-          end: fromVideoEnd,
-        } = fromVideo.popcornOptions;
-        const { from: toVideoFrom } = toVideo.popcornOptions;
+      const {
+        start: fromVideoStart,
+        end: fromVideoEnd,
+      } = fromVideo.popcornOptions;
+      const { from: toVideoFrom } = toVideo.popcornOptions;
 
-        // 2. Prepare to update the first video
-        const fromVideoNewOptions = {
-          end: newFromEnd.current
-            ? (fromVideoStart + newFromEnd.current - TRANSITION_TIMELINE_OFFSET)
-            : fromVideoEnd,
-        };
+      // 2. Prepare to update the first video
+      const fromVideoNewOptions = {
+        end: newFromEnd.current
+          ? (fromVideoStart + newFromEnd.current - TRANSITION_TIMELINE_OFFSET)
+          : fromVideoEnd,
+      };
 
-        const transitionStart = fromVideoNewOptions.end + TRANSITION_TIMELINE_OFFSET;
-        const transitionEnd = transitionStart + duration;
+      const transitionStart = fromVideoNewOptions.end + TRANSITION_TIMELINE_OFFSET;
+      const transitionEnd = transitionStart + duration;
 
-        // 3. Prepare to update transition
-        const transitionOptions = {
-          fromUrl: newFromUrl || fromUrl,
-          toUrl: newToUrl || toUrl,
-          start: transitionStart,
-          end: transitionEnd,
-        };
+      // 3. Prepare to update transition
+      const transitionOptions = {
+        fromUrl: newFromUrl || fromUrl,
+        toUrl: newToUrl || toUrl,
+        start: transitionStart,
+        end: transitionEnd,
+      };
 
-        // 4. Prepare to update the second video
-        const toVideoNewOptions = {
-          from: newToStart.current ? newToStart.current + TRANSITION_TIMELINE_OFFSET : toVideoFrom,
-          start: transitionOptions.end + TRANSITION_TIMELINE_OFFSET,
-        };
+      // 4. Prepare to update the second video
+      const toVideoNewOptions = {
+        from: newToStart.current ? newToStart.current + TRANSITION_TIMELINE_OFFSET : toVideoFrom,
+        start: transitionOptions.end + TRANSITION_TIMELINE_OFFSET,
+      };
 
-        // 5. update From video end
-        findAndUpdate(fromVideo.id, fromVideoNewOptions);
+      // 5. update From video end
+      findAndUpdate(fromVideo.id, fromVideoNewOptions);
 
-        // 6. update transition element
-        update(transitionOptions);
+      // 6. update transition element
+      update(transitionOptions);
 
-        // 7. update To video start
-        findAndUpdate(toVideo.id, toVideoNewOptions);
+      // 7. update To video start
+      findAndUpdate(toVideo.id, toVideoNewOptions);
 
-        // 8. Set popcorn
-        setPopcorn();
+      // 8. Set popcorn
+      setPopcorn();
 
-        // 9. Clear time refs
-        newFromEnd.current = null;
-        newToStart.current = null;
-      }
-    },
-    [
-      duration,
-      from,
-      fromVideo,
-      to,
-      toVideo,
-    ],
-  );
+      // 9. Clear time refs
+      newFromEnd.current = null;
+      newToStart.current = null;
+    }
+  }, [
+    duration,
+    from,
+    fromVideo,
+    to,
+    toVideo,
+  ]);
 
   const handlePlay = () => {
     const { current: canvas } = canvasEl;
@@ -222,8 +224,8 @@ const VideoTransitionSettings = observer(({ element, update, fields, find }) => 
       {isCaptured ? (
         <div className="video-transition-selected">
           <div className="title">Choose and Preview the Effect</div>
-          <div className="canvas-player">
-            <canvas className="canvas" ref={canvasEl} width={300} height={300 * 0.5625} />
+          <div className="canvas-player" ref={canvasContainerRef}>
+            <canvas className="canvas" ref={canvasEl} width={300} height={300 * RATIO_9_TO_16} />
             {!isPlaying && (
               <button
                 className="video-transition-btn play"
