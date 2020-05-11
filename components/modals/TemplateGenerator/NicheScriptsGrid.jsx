@@ -7,7 +7,7 @@ import { LibrarySpinner } from '../../media/Loader';
 
 const Row = ({ title, onSelect }) => {
   return (
-    <Grid container xs={12} direction="row">
+    <Grid container direction="row">
       <Grid item xs={9}><span>{title}</span></Grid>
       <Grid item xs={3}>
         {/* TODO: fix styles */}
@@ -38,12 +38,10 @@ const NicheScriptsGrid = (props) => {
       loader={<LibrarySpinner />}
       sizes={sizes}
     >
-      <Grid container direction="row">
-        {
-          items
-            .map(item => <Row key={item._id} title={item.title} onSelect={() => onSelect(item)} />)
-        }
-      </Grid>
+      {
+        items
+          .map(item => <Row key={item._id} title={item.title} onSelect={() => onSelect(item)} />)
+      }
     </Gallery>
   );
 };

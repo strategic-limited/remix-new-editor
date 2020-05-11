@@ -30,8 +30,8 @@ const VideoGallery = (props) => {
     >
       {
         items.map(item => (
-          <Grid container>
-            <Grid item xs={3} key={item._id}>
+          <Grid container key={item._id}>
+            <Grid item xs={3}>
               <VideoTile
                 url={item.url}
                 title={item.title}
