@@ -36,7 +36,7 @@ const Content = () => {
     uploadMedia,
     getPresets,
     jsonAsset,
-    jsonItemsForDelete,
+    presetsItemsForDelete,
     setPresetsForDelete,
     deletePreset,
   } = useMediaStore();
@@ -81,7 +81,7 @@ const Content = () => {
   }, [filesToUpload]);
 
   useEffect(() => () => {
-    if (jsonItemsForDelete.length) {
+    if (presetsItemsForDelete.length) {
       bulkDeleteItems(true);
     }
   }, []);
@@ -89,7 +89,7 @@ const Content = () => {
   useEffect(() => {
     setIsFirstFetch(true);
     setItems([]);
-    if (jsonItemsForDelete.length) {
+    if (presetsItemsForDelete.length) {
       bulkDeleteItems();
     } else {
       fetchItems(activeTab);
