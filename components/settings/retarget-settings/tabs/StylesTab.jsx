@@ -12,7 +12,7 @@ import { iconAlignmentAdvanced } from '../../../../lib/constants/settings/vrtext
 import fonts from '../../../../lib/constants/fonts';
 import { tabItems } from '../../../../lib/constants/library';
 
-const StylesTab = ({ showedUI, values, fields, onChange, closeRetarget }) => {
+const StylesTab = ({ showedForm, values, fields, onChange, onClose }) => {
   const { updateItem } = useProjectStore();
   const [isDisabledUpload, setIsDisabledUpload] = useState(false);
 
@@ -30,11 +30,11 @@ const StylesTab = ({ showedUI, values, fields, onChange, closeRetarget }) => {
   return (
     <div className="retarget-styles-tab">
       <FieldBuilder
-        value={showedUI}
+        value={showedForm}
         type="checkbox"
         name="showedUI"
         label="List Builder Deactivate"
-        onChange={closeRetarget}
+        onChange={onClose}
       />
       <div className="brand-logo-container">
         <div className="upload-container">
@@ -123,8 +123,8 @@ const StylesTab = ({ showedUI, values, fields, onChange, closeRetarget }) => {
                 value={values.captionAlignment || fields.captionAlignment.default}
                 {...fields.captionAlignment}
                 onChange={onChange}
-                radioContainer="radio-container"
-                containerClass="text-radio-container"
+                radioClassName="radio-container"
+                containerClassName="text-radio-container"
                 items={iconAlignmentAdvanced}
               />
             </div>
@@ -217,7 +217,7 @@ const StylesTab = ({ showedUI, values, fields, onChange, closeRetarget }) => {
 };
 
 StylesTab.propTypes = {
-  showedUI: PropTypes.bool,
+  showedForm: PropTypes.bool,
   values: PropTypes.shape({
     brandLogoSrc: PropTypes.string,
     backgroundImage: PropTypes.string,
@@ -240,7 +240,7 @@ StylesTab.propTypes = {
     btnBottomBorder: PropTypes.string,
     transition: PropTypes.string,
   }),
-  closeRetarget: PropTypes.func.isRequired,
+  onClose: PropTypes.func.isRequired,
   onChange: PropTypes.func.isRequired,
   fields: PropTypes.shape({
     brandLogoSrc: PropTypes.string,

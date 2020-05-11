@@ -19,7 +19,7 @@ const DropButton = (
     isDisabled,
     multiple,
     className,
-    name,
+    name: optionName,
   }) => {
   const { uploadMedia, storeAsset } = useMediaStore();
 
@@ -39,9 +39,9 @@ const DropButton = (
       .then(fileExtension => {
         const extension = fileExtension[fileExtension.length - 1];
         if (!multiple) {
-          onUploaded(elements[0], extension, name);
+          onUploaded(elements[0], extension, optionName);
         } else {
-          onUploaded(elements, extension, name);
+          onUploaded(elements, extension, optionName);
         }
       })
       .catch(() => showError('An error occurred while loading the items.'))

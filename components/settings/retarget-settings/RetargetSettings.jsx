@@ -19,13 +19,13 @@ const TabMap = {
 
 const RetargetSettings = observer(({ tab = STYLES, element, update, fields }) => {
   const Tab = TabMap[tab];
-  const { showedUI, options } = element;
+  const { showedForm, options } = element;
   const { closeSecondaryWindow } = useUIStore();
   const { retarget } = useProjectStore();
 
-  const closeRetarget = () => {
+  const deactivateRetarget = () => {
     retarget.showed = false;
-    retarget.showedUI = false;
+    retarget.showedForm = false;
     retarget.end();
     closeSecondaryWindow();
   };
@@ -34,11 +34,11 @@ const RetargetSettings = observer(({ tab = STYLES, element, update, fields }) =>
     <div className="retarget-form">
       {element && (
         <Tab
-          showedUI={showedUI}
+          showedForm={showedForm}
           values={options}
           onChange={(field) => update(field)}
           fields={fields}
-          closeRetarget={closeRetarget}
+          onClose={deactivateRetarget}
         />
       )}
     </div>

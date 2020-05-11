@@ -29,14 +29,14 @@ const FieldsTab = ({ values, fields, onChange }) => {
     }
   };
 
-  const handleChangeInput = (v) => (id) => {
+  const handleChangeInput = (option, id) => {
     const newArr = values.elements.map(element => {
       if (element.id === id) {
-        if (v && !v.hasOwnProperty(INPUT_NAME)) {
-          element.type = v.elements;
+        if (option && !option.hasOwnProperty(INPUT_NAME)) {
+          element.type = option.elements;
         } else {
-          element.label = v[INPUT_NAME];
-          element.token = v[INPUT_NAME].toUpperCase();
+          element.label = option[INPUT_NAME];
+          element.token = option[INPUT_NAME].toUpperCase();
         }
       }
       return element;
@@ -72,12 +72,12 @@ const FieldsTab = ({ values, fields, onChange }) => {
             value={item.label}
             name={item.name}
             inputClassName="item-retarget-container-input"
-            onChange={(v) => handleChangeInput(v)(item.id)}
+            onChange={(v) => handleChangeInput(v, item.id)}
           />
           <FieldBuilder
             value={values.elements || fields.elements.default}
             {...fields.elements}
-            onChange={(v) => handleChangeInput(v)(item.id)}
+            onChange={(v) => handleChangeInput(v, item.id)}
           />
           <div className="flex-center retarget-remove">
             <SVGInline
@@ -125,7 +125,7 @@ const FieldsTab = ({ values, fields, onChange }) => {
 
 FieldsTab.propTypes = {
   values: PropTypes.shape({
-    elements: PropTypes.arr,
+    elements: PropTypes.arrayOrObservableArray,
     caption: PropTypes.string,
     privacyDisclaimer: PropTypes.string,
     privacyPolicyCaption: PropTypes.string,

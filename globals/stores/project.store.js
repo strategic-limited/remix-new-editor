@@ -12,6 +12,8 @@ import {
 import { SEQUENCER } from '../../lib/constants/popcorn';
 import { isLayerFulfilled } from '../../lib/utils/project';
 import { NONE_CLASS } from '../../lib/constants/animations';
+import { DEFAULT_OPTIONS } from '../../lib/constants/settings/retarget-settings';
+
 import {
   SANTISECOND,
   MAX_ZINDEX,
@@ -22,7 +24,6 @@ import {
   DEFAULT_LAYER,
   DEFAULT_ITEM,
 } from '../../lib/constants/project';
-
 import MediaTypeDetector from '../../lib/utils/mediaTypeDetector';
 
 export default class ProjectStore extends BaseStore {
@@ -55,6 +56,8 @@ export default class ProjectStore extends BaseStore {
   @observable remixedFromUrl = null;
 
   @observable retarget = null;
+
+  @observable showedForm = false;
 
   // TODO: remove the fake data when ready
   @observable personalizations = new Set(
@@ -101,22 +104,17 @@ export default class ProjectStore extends BaseStore {
   @action
   createRetargetForm = (initialOptions) => {
     const { type } = initialOptions;
-    const popcornFunctions = Popcorn.compositions.retargetForm();
-    const manifest = Popcorn.manifest.retargetForm;
-    const defaultOptions = {
-      start: 0,
-      end: 0,
-      target: 'video-container',
-    };
+    const popcornFunctions = window.Popcorn.compositions.retargetForm();
+    const manifest = window.Popcorn.manifest.retargetForm;
 
-    const options = this.retarget ? this.retarget.options : defaultOptions;
+    const options = this.retarget ? this.retarget.options : DEFAULT_OPTIONS;
 
     const retargetOptions = {
       id: `0.${this.generateUid()}`,
       manifest,
       type,
       showed: true,
-      showedUI: true,
+      showedForm: true,
       options,
     };
 
@@ -138,12 +136,11 @@ export default class ProjectStore extends BaseStore {
   @action
   addRetargetForm = (retargetForm) => {
     if (this.retarget) {
-      if (!this.retarget.showedUI && !this.retarget.id) {
+      if (!this.retarget.showedForm && !this.retarget.id) {
         this.createRetargetForm(retargetForm);
         this.retarget.start();
       } else {
-        this.retarget.showedUI = true;
-        this.retarget.showed = true;
+        this.retarget.showedForm = true;
         this.editElement(this.retarget.id);
         this.retarget.start();
       }
@@ -194,8 +191,8 @@ export default class ProjectStore extends BaseStore {
 
   @action
   editElement = (elementId) => {
-    if (this.retarget && this.retarget.showedUI && elementId !== this.retarget.id) {
-      this.retarget.showedUI = false;
+    if (this.retarget && this.retarget.showedForm && elementId !== this.retarget.id) {
+      this.retarget.showedForm = false;
       this.retarget.end();
     }
     this.activeElementId = elementId;
@@ -208,7 +205,7 @@ export default class ProjectStore extends BaseStore {
 
   @action
   findAndUpdate = (elementId, options) => {
-    if (this.retarget && this.retarget.showedUI && elementId === this.retarget.id) {
+    if (this.retarget && this.retarget.showedForm && elementId === this.retarget.id) {
       this.modified = true;
       this.retarget.options = {
         ...this.retarget.options,
@@ -649,13 +646,9 @@ export default class ProjectStore extends BaseStore {
       return null;
     }
     let element;
-    if (this.retarget && this.retarget.showedUI) {
-      element = this.retarget.manifest;
-    } else {
-      element = this.popcorn.getTrackEvent(this.activeElementId);
-    }
     const resultOptions = {};
-    if (this.retarget && this.retarget.showedUI) {
+    if (this.retarget && this.retarget.showedForm) {
+      element = this.retarget.manifest;
       const { options } = element;
       Object.keys(options).forEach((fieldName) => {
         if (!options[fieldName].hidden) {
@@ -663,6 +656,7 @@ export default class ProjectStore extends BaseStore {
         }
       });
     } else {
+      element = this.popcorn.getTrackEvent(this.activeElementId);
       const { options } = element._natives.manifest;
       Object.keys(options).forEach((fieldName) => {
         if (!options[fieldName].hidden) {

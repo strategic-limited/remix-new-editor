@@ -8,7 +8,7 @@ import SVGInline from 'react-svg-inline';
 import PropTypes from '../../lib/PropTypes';
 
 const FormRadioButton = (props) => {
-  const { items, groupName, onChange, value, containerClassName, label, radioContainer } = props;
+  const { items, groupName, onChange, value, containerClassName, label, radioClassName } = props;
 
   const handleChange = event => {
     const { value: val } = event.target;
@@ -23,7 +23,7 @@ const FormRadioButton = (props) => {
         value={value}
         onChange={handleChange}
         row
-        className={radioContainer}
+        className={radioClassName}
       >
         {items.map((item) => (
           <FormControlLabel
@@ -58,7 +58,7 @@ FormRadioButton.propTypes = {
   value: PropTypes.string,
   containerClassName: PropTypes.string,
   label: PropTypes.string,
-  radioContainer: PropTypes.string,
+  radioClassName: PropTypes.string,
 };
 
 FormRadioButton.defaultProps = {

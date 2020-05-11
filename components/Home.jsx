@@ -41,7 +41,6 @@ const Home = observer(() => {
     }
   }, []);
 
-  const { addRetargetForm } = projectStore;
   const asyncHero = useAsync(
     project
       ? projectStore.getOne
@@ -64,6 +63,7 @@ const Home = observer(() => {
     isLoaded,
     addElement,
     modified,
+    addRetargetForm,
   } = projectStore;
 
   const userStore = useUserStore();

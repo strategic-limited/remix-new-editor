@@ -128,8 +128,6 @@ FormTextField.propTypes = {
   multiline: PropTypes.bool,
   rowsMin: PropTypes.number,
   rowsMax: PropTypes.number,
-  max: PropTypes.number,
-  min: PropTypes.number,
   readOnly: PropTypes.bool,
 };
 
@@ -140,8 +138,6 @@ FormTextField.defaultProps = {
   inputClassName: '',
   labelClassName: '',
   className: '',
-  max: 100,
-  min: 0,
   readOnly: false,
 };
 
