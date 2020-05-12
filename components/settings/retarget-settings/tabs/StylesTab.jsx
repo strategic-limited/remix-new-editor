@@ -46,7 +46,7 @@ const StylesTab = ({ showedForm, values, fields, onChange, onClose }) => {
           <DropzoneArea
             onUploaded={onUploadedImage}
             type={mediaConstants.ASSET_TYPES.IMAGE}
-            name={fields.brandLogoSrc.name}
+            optionName={fields.brandLogoSrc.name}
             isDisabled={isDisabledUpload}
             value={values.brandLogoSrc}
             startUpload={() => setIsDisabledUpload(true)}
@@ -56,7 +56,7 @@ const StylesTab = ({ showedForm, values, fields, onChange, onClose }) => {
           <DropButton
             onUploaded={onUploadedImage}
             type={mediaConstants.ASSET_TYPES.IMAGE}
-            name={fields.brandLogoSrc.name}
+            optionName={fields.brandLogoSrc.name}
             isDisabled={isDisabledUpload}
             startUpload={() => setIsDisabledUpload(true)}
             endUpload={() => setIsDisabledUpload(false)}
@@ -72,7 +72,7 @@ const StylesTab = ({ showedForm, values, fields, onChange, onClose }) => {
           <DropzoneArea
             onUploaded={onUploadedImage}
             type={mediaConstants.ASSET_TYPES.IMAGE}
-            name={fields.backgroundImage.name}
+            optionName={fields.backgroundImage.name}
             startUpload={() => setIsDisabledUpload(true)}
             endUpload={() => setIsDisabledUpload(false)}
             multiple={false}
@@ -80,7 +80,7 @@ const StylesTab = ({ showedForm, values, fields, onChange, onClose }) => {
           <DropButton
             onUploaded={onUploadedImage}
             type={mediaConstants.ASSET_TYPES.IMAGE}
-            name={fields.backgroundImage.name}
+            optionName={fields.backgroundImage.name}
             isDisabled={isDisabledUpload}
             startUpload={() => setIsDisabledUpload(true)}
             endUpload={() => setIsDisabledUpload(false)}

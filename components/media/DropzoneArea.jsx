@@ -26,7 +26,7 @@ const DropzoneArea = (
     value,
     className,
     isArrows,
-    name,
+    optionName,
   }) => {
   const [image, setImage] = useState();
   const { uploadMedia, storeAsset } = useMediaStore();
@@ -47,10 +47,10 @@ const DropzoneArea = (
       .then(fileExtension => {
         const extension = fileExtension[fileExtension.length - 1];
         if (!multiple) {
-          onUploaded(elements[0], extension, name);
+          onUploaded(elements[0], extension, optionName);
           setImage(elements[0].url);
         } else {
-          onUploaded(elements, extension, name);
+          onUploaded(elements, extension, optionName);
         }
       })
       .catch(() => showError('An error occurred while loading the items.'))
@@ -143,7 +143,7 @@ DropzoneArea.propTypes = {
   value: PropTypes.string,
   className: PropTypes.string,
   isArrows: PropTypes.bool,
-  name: PropTypes.string,
+  optionName: PropTypes.string,
 };
 
 DropzoneArea.defaultProps = {

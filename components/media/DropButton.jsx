@@ -19,7 +19,7 @@ const DropButton = (
     isDisabled,
     multiple,
     className,
-    name: optionName,
+    optionName,
   }) => {
   const { uploadMedia, storeAsset } = useMediaStore();
 
@@ -78,7 +78,7 @@ DropButton.propTypes = {
   isDisabled: PropTypes.bool,
   multiple: PropTypes.bool,
   className: PropTypes.string,
-  name: PropTypes.string,
+  optionName: PropTypes.string,
 };
 
 DropButton.defaultProps = {
