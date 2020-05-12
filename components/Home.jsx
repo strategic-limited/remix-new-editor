@@ -66,6 +66,7 @@ const Home = observer(() => {
     addElement,
     modified,
     watchTheVideo,
+    addRetargetForm,
   } = projectStore;
 
   const userStore = useUserStore();
@@ -106,6 +107,7 @@ const Home = observer(() => {
         setWideWindow,
         addElement,
         watchTheVideo,
+        addRetargetForm,
       },
       project: {
         allowedSocials,
