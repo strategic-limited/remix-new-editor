@@ -1,24 +1,14 @@
 import React, { useState } from 'react';
-import { useAsync } from 'react-async-hook';
 import SVGInline from 'react-svg-inline';
 
 import PropTypes from '../../../lib/PropTypes';
-import { isValidJsonUrl } from '../../../lib/popcorn/helpers';
-import { loadUrl } from '../../../lib/requestCreator';
 
 import useUserStore from '../../hooks/useUserStore';
 
+import ItemPreview from './ItemPreview';
+
 import trashIcon from '../../../public/static/svgImages/trash.svg';
 import addIcon from '../../../public/static/svgImages/add-white.svg';
-import Lottie from '../../../lib/lottie/Lottie';
-
-const fetchAnimation = async (url) => new Promise((resolve, reject) => {
-  if (isValidJsonUrl(url)) {
-    resolve(url);
-  } else {
-    reject(new Error('Not correct URL'));
-  }
-}).then(loadUrl);
 
 const ContentItem = ({ item, onDelete, onSelect }) => {
   const { isSuperAdmin } = useUserStore();
@@ -32,18 +22,6 @@ const ContentItem = ({ item, onDelete, onSelect }) => {
     setIsPlaying(false);
   };
 
-  const { result: animation } = useAsync(fetchAnimation, [item.data]);
-
-  const options = React.useMemo(() => ({
-    loop: true,
-    autoplay: true,
-    animationData: animation,
-    rendererSettings: {
-      viewBoxOnly: false,
-      preserveAspectRatio: 'xMidYMid slice',
-    },
-  }), [animation]);
-
   return (
     <div className="lower-thirds-content__item" onMouseEnter={onMouseEnter} onMouseLeave={onMouseLeave}>
       {item.preview && !isPlaying && (
@@ -52,14 +30,7 @@ const ContentItem = ({ item, onDelete, onSelect }) => {
         </div>
       )}
 
-      {isPlaying && (
-        <Lottie
-          options={options}
-          speed={1}
-          looped={false}
-          className="lower-thirds-content__preview"
-        />
-      )}
+      {isPlaying && <ItemPreview item={item} />}
 
       {
         isSuperAdmin ? (
