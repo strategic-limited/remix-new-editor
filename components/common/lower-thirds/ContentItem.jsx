@@ -30,7 +30,7 @@ const ContentItem = ({ item, onDelete, onSelect }) => {
         </div>
       )}
 
-      { isPlaying && <ItemPreview item={item} /> }
+      {isPlaying && <ItemPreview item={item} />}
 
       {
         isSuperAdmin ? (
