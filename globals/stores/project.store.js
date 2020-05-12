@@ -706,7 +706,7 @@ export default class ProjectStore extends BaseStore {
     source: this.item.source,
     tags: this.item.tags,
     retargetForm: {
-      options: this.retarget.options,
+      options: this.retarget ? this.retarget.options : DEFAULT_OPTIONS,
     },
   });
 
@@ -772,6 +772,7 @@ export default class ProjectStore extends BaseStore {
         ? `/api/users/me/makes/${this.item._id}`
         : '/api/users/me/makes';
       const serializedData = this.serializeProject();
+      console.log(serializedData);
       const result = await this.request(
         path, {
           method: this.item._id ? 'PATCH' : 'POST',
