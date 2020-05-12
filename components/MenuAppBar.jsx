@@ -1,46 +1,53 @@
-import React from 'react';
+import * as React from 'react';
 import { observer } from 'mobx-react';
 import Router from 'next/router';
 import SVGInline from 'react-svg-inline';
 import { Grid, AppBar, Toolbar } from '@material-ui/core';
 
-import Menu from './common/Menu';
+// import Menu from './common/Menu';
 import UserBox from './common/user/UserBox';
-import { SAVE_PROJECT_MODAL } from '../lib/constants/modals';
+// import { SAVE_PROJECT_MODAL } from '../lib/constants/modals';
 import { ROUTES } from '../lib/constants/routing';
-import { PRODUCE_TABS, USER_MENU_ITEMS, PROJECT_MENU_ITEMS } from '../lib/constants/ui';
+import { PRODUCE_TABS } from '../lib/constants/ui';
+// import { PRODUCE_TABS, USER_MENU_ITEMS, PROJECT_MENU_ITEMS } from '../lib/constants/ui';
 
 import logoIcon from '../public/static/svgImages/header/logo.svg';
-import redoIcon from '../public/static/svgImages/header/redo.svg';
-import undoIcon from '../public/static/svgImages/header/undo.svg';
+// import redoIcon from '../public/static/svgImages/header/redo.svg';
+// import undoIcon from '../public/static/svgImages/header/undo.svg';
 import saveIcon from '../public/static/svgImages/header/save.svg';
-import hamburgerIcon from '../public/static/svgImages/header/hamburger.svg';
-import saveAsIcon from '../public/static/svgImages/menu/save-as.svg';
+// import hamburgerIcon from '../public/static/svgImages/header/hamburger.svg';
+// import saveAsIcon from '../public/static/svgImages/menu/save-as.svg';
 
 import useProjectStore from './hooks/useProjectStore';
-import useUserStore from './hooks/useUserStore';
-import useModalStore from './hooks/useModalStore';
+// import useUserStore from './hooks/useUserStore';
+// import useModalStore from './hooks/useModalStore';
 
 import { showError } from '../lib/services/alertService';
 import useUIStore from './hooks/useUIStore';
 import { validateBeforeSave } from '../lib/utils/project';
 
+
 const MenuAppBar = observer(() => {
   const anchorRef = React.useRef(null);
-  let menu = [];
 
   const {
     save,
     modified,
     item,
   } = useProjectStore();
-  const { isSuperAdmin } = useUserStore();
-  const { openModal } = useModalStore();
-  const { showProducePanel } = useUIStore();
+  // const { openModal } = useModalStore();
+  const { showProducePanel, setInitialView } = useUIStore();
 
-  const projectAdminMenu = [
-    { title: 'Save as', icon: saveAsIcon, action: () => openModal(SAVE_PROJECT_MODAL) },
-  ];
+  // const menu = React.useMemo(() => {
+  //   const projectAdminMenu = [
+  //     { title: 'Save as', icon: saveAsIcon, action: () => openModal(SAVE_PROJECT_MODAL) },
+  //   ];
+  //
+  //   return [
+  //     ...PROJECT_MENU_ITEMS,
+  //     ...(isSuperAdmin ? projectAdminMenu : []),
+  //   ];
+  // }, [isSuperAdmin, openModal]);
 
   const saveProject = React.useCallback(async () => {
     try {
@@ -69,18 +76,13 @@ const MenuAppBar = observer(() => {
               shallow: true,
             },
           );
+          setInitialView();
         }
       }
     } catch (e) {
       showError(e.message);
     }
-  }, [item]);
-
-  if (isSuperAdmin) {
-    menu = [...PROJECT_MENU_ITEMS, ...projectAdminMenu];
-  } else {
-    menu = PROJECT_MENU_ITEMS;
-  }
+  }, [item, save, setInitialView, showProducePanel]);
 
   return (
     <div className="container-header" ref={anchorRef}>
@@ -88,22 +90,22 @@ const MenuAppBar = observer(() => {
         <Toolbar className="container-menu">
           <Grid container>
             <Grid item xs={1} className="flex-vertical-center">
-              <Menu
-                toggleElement={
-                  (
-                    <SVGInline
-                      className="icon icon-button"
-                      classSuffix=""
-                      svg={hamburgerIcon}
-                      cleanup={['title']}
-                    />
-                  )
-                }
-                items={menu}
-                className="project-menu"
-                parent={anchorRef}
-                placement="bottom-start"
-              />
+              {/* <Menu */}
+              {/* toggleElement={ */}
+              {/* ( */}
+              {/* <SVGInline */}
+              {/* className="icon icon-button" */}
+              {/* classSuffix="" */}
+              {/* svg={hamburgerIcon} */}
+              {/* cleanup={['title']} */}
+              {/* /> */}
+              {/* ) */}
+              {/* } */}
+              {/* items={menu} */}
+              {/* className="project-menu" */}
+              {/* parent={anchorRef} */}
+              {/* placement="bottom-start" */}
+              {/* /> */}
             </Grid>
             <Grid item xs={2} className="flex-vertical-center">
               <SVGInline
@@ -115,24 +117,24 @@ const MenuAppBar = observer(() => {
             </Grid>
             <Grid item xs={1} className="flex-vertical-center">
               <div className="auto-margin">
-                <SVGInline
-                  className="auto-margin icon icon-button"
-                  classSuffix=""
-                  svg={undoIcon}
-                  cleanup={['title']}
-                  component="button"
-                />
-                <button className="icon-button">undo</button>
+                {/* <SVGInline */}
+                {/* className="auto-margin icon icon-button" */}
+                {/* classSuffix="" */}
+                {/* svg={undoIcon} */}
+                {/* cleanup={['title']} */}
+                {/* component="button" */}
+                {/* /> */}
+                {/* <button className="icon-button">undo</button> */}
               </div>
               <div className="auto-margin">
-                <SVGInline
-                  className="auto-margin icon icon-button"
-                  classSuffix=""
-                  svg={redoIcon}
-                  cleanup={['title']}
-                  component="button"
-                />
-                <button className="icon-button">redo</button>
+                {/* <SVGInline */}
+                {/* className="auto-margin icon icon-button" */}
+                {/* classSuffix="" */}
+                {/* svg={redoIcon} */}
+                {/* cleanup={['title']} */}
+                {/* component="button" */}
+                {/* /> */}
+                {/* <button className="icon-button">redo</button> */}
               </div>
               <div className="auto-margin">
                 <SVGInline
@@ -154,13 +156,14 @@ const MenuAppBar = observer(() => {
               </div>
             </Grid>
             <Grid item xs={6} />
-            <Grid item xs={2}>
-              <Menu
-                toggleElement={<UserBox />}
-                items={USER_MENU_ITEMS}
-                className="user-menu flex-center"
-                needEndIcon
-              />
+            <Grid className="user-menu" item xs={2}>
+              <UserBox />
+              {/* <Menu */}
+              {/* toggleElement={<UserBox />} */}
+              {/* items={USER_MENU_ITEMS} */}
+              {/* className="user-menu flex-center" */}
+              {/* needEndIcon */}
+              {/* /> */}
             </Grid>
           </Grid>
         </Toolbar>

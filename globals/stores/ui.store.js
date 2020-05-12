@@ -8,8 +8,12 @@ export default class UIStore {
     reaction(
       () => this.projectStore.activeElementId,
       () => {
-        if (this.projectStore.activeElementId
+        if (this.projectStore.activeElementId && this.projectStore.element
           && Object.values(POPCORN_ELEMENT_TYPES).includes(this.projectStore.element.type)) {
+          this.secondaryWindowType = WINDOW_TYPES.SETTING;
+        } else if (this.projectStore.activeElementId
+          && this.projectStore.retarget
+          && this.projectStore.retarget.showedForm) {
           this.secondaryWindowType = WINDOW_TYPES.SETTING;
         } else {
           this.secondaryWindowType = null;
@@ -17,10 +21,12 @@ export default class UIStore {
       },
     );
     reaction(
-      () => this.secondaryWindowType,
+      () => this.projectStore.retarget,
       () => {
-        if (this.secondaryWindowType !== WINDOW_TYPES.SETTING) {
-          this.projectStore.releaseElement();
+        if (this.projectStore.retarget.showedForm) {
+          this.secondaryWindowType = WINDOW_TYPES.SETTING;
+        } else {
+          this.secondaryWindowType = null;
         }
       },
     );
@@ -54,9 +60,12 @@ export default class UIStore {
   };
 
   @action
-  setLibraryType = (type, isWideWindow = false) => {
-    this.showAnimation = false;
-    this.wideWindow = isWideWindow;
+  setLibraryType = (type) => {
+    this.secondaryWindowType = type;
+  };
+
+  @action
+  openStickers = (type) => {
     this.secondaryWindowType = type;
   };
 
@@ -89,5 +98,11 @@ export default class UIStore {
   showProducePanel = (options) => {
     this.setLibraryType(null, true);
     this.setToolbarItem(TOOLBARS.PRODUCE, options);
+  };
+
+  @action
+  setInitialView = () => {
+    this.setLibraryType(null);
+    this.setToolbarItem(TOOLBARS.ELEMENTS);
   };
 }

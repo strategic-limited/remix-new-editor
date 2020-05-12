@@ -26,8 +26,8 @@ const SortableList = SortableContainer(({ items }) => (
 
 const RetargetOptInModal = observer(({ handleClose }) => {
   const projectStore = useProjectStore();
-  const { personalizations } = projectStore;
-  const [tokens, toggleTokens] = useState([...personalizations.values()]);
+  const { getPersonalization } = projectStore;
+  const [tokens, toggleTokens] = useState(getPersonalization());
   const textareaRef = useRef();
 
   const toggle = ({ oldIndex, newIndex }) => {
@@ -44,7 +44,7 @@ const RetargetOptInModal = observer(({ handleClose }) => {
       <Box> 2) Copy & Paste this embed code inside the custom HTML element:</Box>
       <FormTextArea
         inputClassName="opt-in-textarea"
-        rows="10"
+        rows={10}
         inputRef={textareaRef}
         value={optInTemplate(tokens)}
         multiline

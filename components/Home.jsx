@@ -7,6 +7,7 @@ import Grid from '@material-ui/core/Grid';
 import Canvas from './Canvas';
 import Timeline from './Timeline';
 import Library from './media/Library';
+import Stickers from './media/Stickers';
 import Toolbar from './common/toolbar/Toolbar';
 import SizeSelector from './canvas/SizeSelector';
 import AnimationList from './media/AnimationList';
@@ -24,12 +25,8 @@ import { DEFAULT_RATIO } from '../lib/constants/project';
 import { WINDOW_TYPES } from '../lib/constants/ui';
 import { ROUTES } from '../lib/constants/routing';
 
-const getOne = async (store, id) => {
-  await store.getOne(id);
-};
-
 const Home = observer(() => {
-  const { pathname, query: { project }, push } = useRouter();
+  const { pathname, query: { project, remix }, push } = useRouter();
   const projectStore = useProjectStore();
   const uiStore = useUIStore();
   const { openModal, closeModal } = useModalStore();
@@ -45,13 +42,19 @@ const Home = observer(() => {
     }
   }, []);
 
-  const asyncHero = useAsync(getOne, [projectStore, project]);
+  const asyncHero = useAsync(
+    project
+      ? projectStore.getOne
+      : projectStore.remixOne,
+    [project || remix],
+  );
 
   const {
     setLibraryType,
     wideWindow,
     setWideWindow,
     secondaryWindowType,
+    openStickers,
   } = uiStore;
 
   const {
@@ -59,8 +62,10 @@ const Home = observer(() => {
     updateItem,
     updateAnimation,
     isLoading,
+    isLoaded,
     addElement,
     modified,
+    addRetargetForm,
   } = projectStore;
 
   const userStore = useUserStore();
@@ -80,11 +85,16 @@ const Home = observer(() => {
       case WINDOW_TYPES.IMAGE: {
         return <Library />;
       }
+      case WINDOW_TYPES.STICKERS.value:
+      case WINDOW_TYPES.ANIMATED_EMOJI.value:
+      case WINDOW_TYPES.STATIC_EMOJI.value:
+      case WINDOW_TYPES.FLAGS.value:
+        return <Stickers />;
       default: {
         return null;
       }
     }
-  }, [secondaryWindowType]);
+  }, [secondaryWindowType, updateAnimation]);
 
   const toolbarContent = React.useMemo(() => {
     const items = toolbarItems({
@@ -92,13 +102,15 @@ const Home = observer(() => {
         openModal,
         closeModal,
         setLibraryType,
+        openStickers,
         setWideWindow,
         addElement,
-        optinCodeEnabled,
+        addRetargetForm,
       },
       project: {
         allowedSocials,
         modified,
+        optinCodeEnabled,
       },
     });
     return items && items.length ? items : [];
@@ -120,7 +132,7 @@ const Home = observer(() => {
       {asyncHero.error && ( // todo implement err message
         <div>Error</div>
       )}
-      {!asyncHero.loading && (
+      {(!asyncHero.loading || isLoaded) && (
         <div className="home">
           <Grid container className="controls">
             <Grid item xs={7}>
