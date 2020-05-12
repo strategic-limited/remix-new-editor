@@ -2,7 +2,6 @@ import { observable, action, computed, reaction, runInAction } from 'mobx';
 import arrayMove from 'array-move';
 import size from 'lodash/size';
 
-import config from 'config/config';
 import BaseStore from './base.store';
 import { emitter, emitterActions } from '../../lib/mitt/emitter';
 import blendModeConstants from '../../lib/constants/blendMode';
