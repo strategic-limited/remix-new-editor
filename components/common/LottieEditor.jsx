@@ -126,7 +126,7 @@ const LottieEditor = ({ showControls, file, setColor, segments = {}, value = [],
     },
   }), [preparedAnimation]);
 
-  const stoppedPlay = () => {
+  const handleStop = () => {
     setIsStopped(!isStopped);
     setIsPaused(false);
   };
@@ -152,7 +152,10 @@ const LottieEditor = ({ showControls, file, setColor, segments = {}, value = [],
           options={options}
           isStopped={isStopped}
           isPaused={isPaused}
-          eventListeners={[{ eventName: 'DOMLoaded', callback: load }, { eventName: 'complete', callback: completeAnimation }]}
+          eventListeners={[
+            { eventName: 'DOMLoaded', callback: load },
+            { eventName: 'complete', callback: completeAnimation },
+          ]}
           speed={1}
           looped={false}
           className={className}
@@ -161,7 +164,7 @@ const LottieEditor = ({ showControls, file, setColor, segments = {}, value = [],
       {showControls && (
         <div className="lottie-controls">
           <SVGInline
-            onClick={stoppedPlay}
+            onClick={handleStop}
             component="button"
             className="icon-button timeline-play"
             classSuffix=""
