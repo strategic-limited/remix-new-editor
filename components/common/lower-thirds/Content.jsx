@@ -104,7 +104,6 @@ const Content = () => {
 
   useEffect(() => {
     if (activeTab === LOWER_THIRDS_TYPE) {
-      setIsFirstFetch(true);
       setItems([]);
       if (presetsItemsForDelete.length) {
         bulkDeleteItems();
@@ -118,7 +117,6 @@ const Content = () => {
     if (!currentTab && isFirstFetch) {
       return;
     }
-
     let currentPage = 0;
     let uploaded = [];
 
@@ -253,7 +251,7 @@ const Content = () => {
             />
           ))
         }
-        {hasMore && <Waypoint bottomOffset="3%" onEnter={() => fetchItems()} />}
+        {hasMore && <Waypoint topOffset="3%" onEnter={() => fetchItems()} />}
       </div>
     </>
   );

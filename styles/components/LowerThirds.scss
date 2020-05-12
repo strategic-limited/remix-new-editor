@@ -158,8 +158,13 @@
   transition: 0.3s all;
 }
 
-@media screen and (max-width: 940px) {
-  .stickers-content__item {
+.lower-third-waypoint {
+  width: 100%;
+  height: 3px;
+}
+
+@media screen and (max-width: 1200px) {
+  .lower-thirds-content__item {
     width: 100%;
   }
 }
