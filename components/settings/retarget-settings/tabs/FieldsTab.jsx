@@ -134,12 +134,24 @@ FieldsTab.propTypes = {
   }),
   onChange: PropTypes.func.isRequired,
   fields: PropTypes.shape({
-    elements: PropTypes.shape({}),
-    caption: PropTypes.shape({}),
-    privacyDisclaimer: PropTypes.shape({}),
-    privacyPolicyCaption: PropTypes.shape({}),
-    privacyPolicyLink: PropTypes.shape({}),
-    btnText: PropTypes.shape({}),
+    elements: PropTypes.shape({
+      default: PropTypes.arrayOf(PropTypes.shape({})),
+    }),
+    caption: PropTypes.shape({
+      default: PropTypes.string,
+    }),
+    privacyDisclaimer: PropTypes.shape({
+      default: PropTypes.string,
+    }),
+    privacyPolicyCaption: PropTypes.shape({
+      default: PropTypes.string,
+    }),
+    privacyPolicyLink: PropTypes.shape({
+      default: PropTypes.string,
+    }),
+    btnText: PropTypes.shape({
+      default: PropTypes.string,
+    }),
   }),
 };
 export default FieldsTab;

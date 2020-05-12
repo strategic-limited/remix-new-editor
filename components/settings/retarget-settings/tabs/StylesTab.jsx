@@ -206,7 +206,7 @@ const StylesTab = ({ showedForm, values, fields, onChange, onClose }) => {
             onChange={onChange}
           />
           <FieldBuilder
-            value={values.transition || fields.transition.defaultFontSelect}
+            value={values.transition || fields.transition.default}
             {...fields.transition}
             onChange={onChange}
           />
@@ -219,9 +219,9 @@ const StylesTab = ({ showedForm, values, fields, onChange, onClose }) => {
 StylesTab.propTypes = {
   showedForm: PropTypes.bool,
   values: PropTypes.shape({
-    brandLogoSrc: PropTypes.shape({}),
-    backgroundImage: PropTypes.shape({}),
-    enableSkipButton: PropTypes.shape({}),
+    brandLogoSrc: PropTypes.string,
+    backgroundImage: PropTypes.string,
+    enableSkipButton: PropTypes.bool,
     width: PropTypes.number,
     height: PropTypes.number,
     fontFamily: PropTypes.string,
@@ -243,26 +243,66 @@ StylesTab.propTypes = {
   onClose: PropTypes.func.isRequired,
   onChange: PropTypes.func.isRequired,
   fields: PropTypes.shape({
-    brandLogoSrc: PropTypes.shape({}),
-    backgroundImage: PropTypes.shape({}),
-    enableSkipButton: PropTypes.shape({}),
-    width: PropTypes.shape({}),
-    height: PropTypes.shape({}),
-    fontFamily: PropTypes.shape({}),
-    captionAlignment: PropTypes.shape({}),
-    captionFontSize: PropTypes.shape({}),
-    fontColor: PropTypes.shape({}),
-    innerColor: PropTypes.shape({}),
-    fontSize: PropTypes.shape({}),
-    innerWidth: PropTypes.shape({}),
-    innerHeight: PropTypes.shape({}),
-    innerOpacity: PropTypes.shape({}),
-    backgroundColor: PropTypes.shape({}),
-    buttonBackground: PropTypes.shape({}),
-    buttonFontColor: PropTypes.shape({}),
-    buttonBorderRadius: PropTypes.shape({}),
-    btnBottomBorder: PropTypes.shape({}),
-    transition: PropTypes.shape({}),
+    brandLogoSrc: PropTypes.shape({
+      name: PropTypes.string,
+    }),
+    backgroundImage: PropTypes.shape({
+      name: PropTypes.string,
+    }),
+    enableSkipButton: PropTypes.shape({
+      default: PropTypes.bool,
+    }),
+    width: PropTypes.shape({
+      default: PropTypes.number,
+    }),
+    height: PropTypes.shape({
+      default: PropTypes.number,
+    }),
+    fontFamily: PropTypes.shape({
+      default: PropTypes.string,
+    }),
+    captionAlignment: PropTypes.shape({
+      default: PropTypes.string,
+    }),
+    captionFontSize: PropTypes.shape({
+      default: PropTypes.number,
+    }),
+    fontColor: PropTypes.shape({
+      default: PropTypes.string,
+    }),
+    innerColor: PropTypes.shape({
+      default: PropTypes.string,
+    }),
+    fontSize: PropTypes.shape({
+      default: PropTypes.number,
+    }),
+    innerWidth: PropTypes.shape({
+      default: PropTypes.number,
+    }),
+    innerHeight: PropTypes.shape({
+      default: PropTypes.number,
+    }),
+    innerOpacity: PropTypes.shape({
+      default: PropTypes.number,
+    }),
+    backgroundColor: PropTypes.shape({
+      default: PropTypes.string,
+    }),
+    buttonBackground: PropTypes.shape({
+      default: PropTypes.string,
+    }),
+    buttonFontColor: PropTypes.shape({
+      default: PropTypes.string,
+    }),
+    buttonBorderRadius: PropTypes.shape({
+      default: PropTypes.string,
+    }),
+    btnBottomBorder: PropTypes.shape({
+      default: PropTypes.string,
+    }),
+    transition: PropTypes.shape({
+      default: PropTypes.string,
+    }),
   }),
 };
 
