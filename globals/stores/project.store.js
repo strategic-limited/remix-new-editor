@@ -766,7 +766,7 @@ export default class ProjectStore extends BaseStore {
 
   @action
   watchTheVideo =() => {
-    window.open(this.item.contentUrl);
+    window.open(this.item.url);
   }
 
   publish(id) {
