@@ -57,8 +57,6 @@ export default class ProjectStore extends BaseStore {
 
   @observable retarget = null;
 
-  @observable showedForm = false;
-
   // TODO: remove the fake data when ready
   @observable personalizations = new Set(
     PERSONALIZATIONS_MOCK.filter(token => !EMAIL_SKIP_TOKENS.includes(token)),
