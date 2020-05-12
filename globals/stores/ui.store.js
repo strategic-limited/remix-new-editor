@@ -84,8 +84,8 @@ export default class UIStore {
   };
 
   @action
-  setWideWindow = () => {
-    this.wideWindow = false;
+  setWideWindow = (value = false) => {
+    this.wideWindow = value;
   };
 
   @action
