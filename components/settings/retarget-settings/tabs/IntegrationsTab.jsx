@@ -63,13 +63,13 @@ IntegrationsTab.propTypes = {
   }),
   onChange: PropTypes.func.isRequired,
   fields: PropTypes.shape({
-    webhookEnabled: PropTypes.bool,
-    webhook: PropTypes.string,
-    dialEnabled: PropTypes.bool,
-    phone: PropTypes.string,
-    callNotifyAddress: PropTypes.string,
-    emailEnabled: PropTypes.bool,
-    emailAddress: PropTypes.bool,
+    webhookEnabled: PropTypes.shape({}),
+    webhook: PropTypes.shape({}),
+    dialEnabled: PropTypes.shape({}),
+    phone: PropTypes.shape({}),
+    callNotifyAddress: PropTypes.shape({}),
+    emailEnabled: PropTypes.shape({}),
+    emailAddress: PropTypes.shape({}),
   }),
 };
 
