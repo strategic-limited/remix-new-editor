@@ -31,6 +31,8 @@ const Content = () => {
   const [newLottieElements, setNewLottieElements] = useState(null);
 
   const [filesToUpload, setFilesToUpload] = useState();
+  const [urlToUpload, setUrlToUpload] = useState();
+
   const [inputUrl, setInputUrl] = useState('');
 
   const { secondaryWindowType: activeTab } = useUIStore();
@@ -54,7 +56,11 @@ const Content = () => {
       const elements = [];
       const elementsIds = [];
       Promise.all(filesToUpload.map(async data => {
-        const assetJson = await uploadMedia({ data: data.data });
+        let assetJson;
+        const regExp = /cdn.videoremix/gmi;
+        if (!urlToUpload || !regExp.test(urlToUpload)) {
+          assetJson = await uploadMedia({ data: data.data });
+        }
 
         const previewFile = await fetch(data.preview)
           .then(res => res.blob())
@@ -62,8 +68,9 @@ const Content = () => {
 
         const assetPreview = await uploadMedia({ data: previewFile });
 
+        const itemDataUrl = assetJson ? assetJson.url : urlToUpload;
         const item = await addPreset(
-          { data: assetJson.url, preview: assetPreview.url },
+          { data: itemDataUrl, preview: assetPreview.url },
           LOWER_THIRDS_TYPE,
         );
         elements.push(item);
@@ -84,6 +91,7 @@ const Content = () => {
           setIsLoading(false);
           setNewLottieElements(null);
           setFilesToUpload(null);
+          setUrlToUpload(null);
         });
     }
   }, [filesToUpload, isReady]);
@@ -189,9 +197,21 @@ const Content = () => {
     setInputUrl(value);
   };
 
+  const onEnter = () => {
+    setIsLoading(true);
+    setUrlToUpload(inputUrl);
+  };
+
   return (
     <>
-      {isSuperAdmin && (<FormTextField placeholder="Url" value={inputUrl} onChange={onChangeInput} />)}
+      {isSuperAdmin && (
+        <FormTextField
+          placeholder="Url"
+          value={inputUrl}
+          onChange={onChangeInput}
+          onEnter={onEnter}
+        />
+      )}
 
       <div className="lower-thirds-content">
         {isSuperAdmin && (
@@ -211,11 +231,12 @@ const Content = () => {
               svg={plusIcon}
               cleanup={['plus']}
             />
-            {newLottieElements && newLottieElements.length > 0 && (
+            {((newLottieElements && newLottieElements.length > 0) || urlToUpload) && (
               <LottieItem
                 items={newLottieElements}
                 setFilesToUpload={setFilesToUpload}
                 isReady={isReady}
+                url={urlToUpload}
               />
             )}
           </div>
@@ -231,7 +252,7 @@ const Content = () => {
             />
           ))
         }
-        { hasMore && <Waypoint bottomOffset="3%" onEnter={() => fetchItems()} /> }
+        {hasMore && <Waypoint bottomOffset="3%" onEnter={() => fetchItems()} />}
       </div>
     </>
   );
