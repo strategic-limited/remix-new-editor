@@ -5,8 +5,14 @@ import { STATE, FEATURES } from '../../lib/constants/features';
 export default class UserStore {
   @observable currentUser = null;
 
-  constructor(currentUser = {}) {
+  @observable common = null;
+
+  @observable whiteLabelManager = null;
+
+  constructor({ currentUser = {}, common = {}, whiteLabelManager = {} }) {
     this.currentUser = currentUser;
+    this.common = common;
+    this.whiteLabelManager = whiteLabelManager;
   }
 
   @computed
@@ -43,6 +49,11 @@ export default class UserStore {
   @computed
   get optinCodeEnabled() {
     return this.isfeatureEnabled(FEATURES.OPTIN_CODE);
+  }
+
+  @computed
+  get userProjectsUrl() {
+    return `//${this.common.prefixes.projects}.${this.whiteLabelManager.domain}/me`;
   }
 
   @computed

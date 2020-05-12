@@ -170,7 +170,11 @@ export async function initCreateStores(isServer, source, req, preloader) {
       projectStore,
       modalStore: ModalStore(),
       uiStore: new UIStore({ projectStore }),
-      userStore: new UserStore(creator.currentUser),
+      userStore: new UserStore({
+        currentUser: creator.currentUser,
+        common: creator.common,
+        whiteLabelManager: creator.whiteLabelManager,
+      }),
       presetStore: new PresetStore({
         request: creator.request,
         common: creator.common,
@@ -210,7 +214,11 @@ export function init(source) {
       }),
       projectStore,
       uiStore: new UIStore({ projectStore }),
-      userStore: new UserStore(creator.currentUser),
+      userStore: new UserStore({
+        currentUser: creator.currentUser,
+        common: creator.common,
+        whiteLabelManager: creator.whiteLabelManager,
+      }),
       presetStore: new PresetStore({
         request: creator.request,
         common: creator.common,
