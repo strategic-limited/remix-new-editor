@@ -34,14 +34,12 @@ const LottieItem = ({ items, setFilesToUpload, isReady, url }) => {
       }
 
       if (url) {
-        fetch(images[0].data)
-          .then(res => res.blob())
-          .then(blob => {
-            setFilesToUpload([{
-              data: new File([blob], Date.now(), { type: 'application/json' }),
-              preview: previews[0],
-            }]);
-          });
+        const json = JSON.stringify(images[0].data);
+        const blob = new Blob([json], { type: 'application/json' });
+        setFilesToUpload([{
+          data: new File([blob], Date.now(), { type: 'application/json' }),
+          preview: previews[0],
+        }]);
       }
     }
   }, [previews]);

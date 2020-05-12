@@ -7,7 +7,7 @@ import { Waypoint } from 'react-waypoint';
 import mediaConstants from '../../../lib/constants/media';
 import { showError } from '../../../lib/services/alertService';
 import { perPage } from '../../../lib/constants/library';
-import { MEDIA_TYPES } from '../../../lib/constants/popcorn';
+import { POPCORN_ELEMENT_TYPES } from '../../../lib/constants/popcorn';
 import { LOWER_THIRDS_TYPE } from '../../../lib/constants/lowerThirds';
 
 import useUserStore from '../../hooks/useUserStore';
@@ -183,7 +183,7 @@ const Content = () => {
   const onSelect = item => {
     item.src = item.data;
     item.url = item.data;
-    item.type = MEDIA_TYPES.LOTTIE_JSON;
+    item.type = POPCORN_ELEMENT_TYPES.JSON_ANIMATION;
     return addElement(item);
   };
 
