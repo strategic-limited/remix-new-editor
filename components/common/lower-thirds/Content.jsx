@@ -42,8 +42,8 @@ const Content = () => {
     uploadMedia,
     getPresets,
     addPreset,
-    presetsItemsForDelete,
-    setPresetsForDelete,
+    presetsTLItemsForDelete,
+    setPresetsTLForDelete,
     deletePreset,
   } = useMediaStore();
 
@@ -97,7 +97,7 @@ const Content = () => {
   }, [filesToUpload, isReady]);
 
   useEffect(() => () => {
-    if (presetsItemsForDelete.length) {
+    if (presetsTLItemsForDelete.length) {
       bulkDeleteItems(true);
     }
   }, []);
@@ -105,7 +105,7 @@ const Content = () => {
   useEffect(() => {
     if (activeTab === LOWER_THIRDS_TYPE) {
       setItems([]);
-      if (presetsItemsForDelete.length) {
+      if (presetsTLItemsForDelete.length) {
         bulkDeleteItems();
       } else {
         fetchItems(LOWER_THIRDS_TYPE);
@@ -187,7 +187,7 @@ const Content = () => {
 
   const onDelete = (id) => {
     const newItems = items.filter(item => item._id !== id);
-    setPresetsForDelete(id);
+    setPresetsTLForDelete(id);
     setItems(newItems);
   };
 
