@@ -6,9 +6,6 @@ import BaseStore from './base.store';
 import { emitter, emitterActions } from '../../lib/mitt/emitter';
 import blendModeConstants from '../../lib/constants/blendMode';
 
-import {
-  EMAIL_SKIP_TOKENS,
-} from '../../lib/constants/campaigns/constants';
 import { SEQUENCER } from '../../lib/constants/popcorn';
 import { isLayerFulfilled } from '../../lib/utils/project';
 import { NONE_CLASS } from '../../lib/constants/animations';
@@ -18,13 +15,14 @@ import {
   SANTISECOND,
   MAX_ZINDEX,
   DEFAULT_CONTAINER,
-  PERSONALIZATIONS_MOCK,
   DEFAULT_DURATION,
   PAUSE_PLUGIN_TIME_MARGIN,
   DEFAULT_LAYER,
   DEFAULT_ITEM,
 } from '../../lib/constants/project';
+
 import MediaTypeDetector from '../../lib/utils/mediaTypeDetector';
+import { getCustomVarsFromMediaArr } from '../../lib/utils/tokens-helper';
 
 export default class ProjectStore extends BaseStore {
   @observable activeElementId;
@@ -53,14 +51,9 @@ export default class ProjectStore extends BaseStore {
 
   @observable modified = false;
 
-  @observable remixedFromUrl = null;
-
   @observable retarget = null;
 
-  // TODO: remove the fake data when ready
-  @observable personalizations = new Set(
-    PERSONALIZATIONS_MOCK.filter(token => !EMAIL_SKIP_TOKENS.includes(token)),
-  );
+  getPersonalization = () => getCustomVarsFromMediaArr(this.projectData.media);
 
   generateUid = () => `${Date.now() / Math.random()}`;
 
@@ -155,9 +148,11 @@ export default class ProjectStore extends BaseStore {
     if (this.isPlayed) {
       this.playPause();
     }
+
     const options = await this.setElementOptions(item);
+
     // get first track
-    let track = this.layers[0];
+    let track = item.track || this.layers[0];
     const layerElements = this.elements.filter(element => element.track === track.id);
     if (isLayerFulfilled(options, layerElements)) {
       this.addLayer();
@@ -312,6 +307,9 @@ export default class ProjectStore extends BaseStore {
   setPopcorn = (target) => {
     if (!this.popcornObject) {
       return;
+    }
+    if (!target) {
+      target = this.popcorn.target;
     }
     this.popcorn = window.Popcorn.smart(target,
       this.popcornObject.mediaUrlsString, this.popcornObject.mediaPopcornOptions);
@@ -781,7 +779,7 @@ export default class ProjectStore extends BaseStore {
             'on-behalf': this.currentUser.id,
           },
           body: {
-            ratio: this.item.ratio,
+            ...this.item,
             title: serializedData.name,
             description: serializedData.description,
             project: serializedData,
@@ -791,8 +789,10 @@ export default class ProjectStore extends BaseStore {
             retarget: serializedData.retarget,
           },
         });
+      const publishedMake = await this.publish(result._id);
       runInAction(() => {
         this.item = { ...this.item, ...result };
+        this.item.contentUrl = publishedMake.contenturl;
         this.setProjectData(JSON.parse(this.item.project.data));
         this.modified = false;
         this.isLoading = false;
@@ -804,6 +804,16 @@ export default class ProjectStore extends BaseStore {
     }
     return this.item;
   };
+
+  @action
+  invalidateFbCache = (url) => this.request(
+    '/api/makes/update-fb-cache', {
+      method: 'POST',
+      headers: {
+        'on-behalf': this.currentUser.id,
+      },
+      body: { publishUrl: url },
+    });
 
   @computed
   get element() {
@@ -830,6 +840,16 @@ export default class ProjectStore extends BaseStore {
       }
     });
   };
+
+  publish(id) {
+    return this.request(
+      `/api/users/me/makes/${id}/publish`, {
+        method: 'POST',
+        headers: {
+          'on-behalf': this.currentUser.id,
+        },
+      });
+  }
 
   constructor(props) {
     super(props);
