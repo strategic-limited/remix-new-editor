@@ -210,6 +210,7 @@ const Content = () => {
           value={inputUrl}
           onChange={onChangeInput}
           onEnter={onEnter}
+          disabled={isLoading}
         />
       )}
 
