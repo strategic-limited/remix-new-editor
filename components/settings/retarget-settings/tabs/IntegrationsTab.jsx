@@ -7,41 +7,44 @@ import FieldBuilder from '../../../form/FieldBuilder';
 const IntegrationsTab = ({ values, fields, onChange }) => (
   <div>
     <FieldBuilder
-      values={values.webhookEnabled || fields.webhookEnabled.default}
+      value={values.webhookEnabled || fields.webhookEnabled.default}
       onChange={onChange}
       {...fields.webhookEnabled}
     />
     <FieldBuilder
-      values={values.webhook || fields.webhook.default}
+      value={values.webhook || fields.webhook.default}
       disabled={!values.webhookEnabled}
       onChange={onChange}
       {...fields.webhook}
       className="input-field-conatainer"
     />
     <FieldBuilder
-      values={values.dialEnabled || fields.dialEnabled.default}
+      value={values.dialEnabled || fields.dialEnabled.default}
       onChange={onChange}
       {...fields.dialEnabled}
     />
     <FieldBuilder
-      values={values.phone || fields.phone.default}
+      value={values.phone || fields.phone.default}
       onChange={onChange}
+      disabled={!values.dialEnabled}
       {...fields.phone}
       className="input-field-conatainer"
     />
     <FieldBuilder
-      values={values.callNotifyAddress || fields.callNotifyAddress.default}
+      value={values.callNotifyAddress || fields.callNotifyAddress.default}
       onChange={onChange}
+      disabled={!values.dialEnabled}
       {...fields.callNotifyAddress}
       className="input-field-conatainer"
     />
     <FieldBuilder
-      values={values.emailEnabled || fields.emailEnabled.default}
+      value={values.emailEnabled || fields.emailEnabled.default}
       onChange={onChange}
       {...fields.emailEnabled}
     />
     <FieldBuilder
-      values={values.emailAddress || fields.emailAddress.default}
+      value={values.emailAddress || fields.emailAddress.default}
+      disabled={!values.emailEnabled}
       onChange={onChange}
       {...fields.emailAddress}
     />
