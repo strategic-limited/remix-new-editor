@@ -14,7 +14,7 @@ const PopcornElement = observer(({ item }) => {
   const gridElementRef = useRef();
 
 
-  const { updateAnimation, releaseElement } = projectStore;
+  const { releaseElement } = projectStore;
 
   let rest = {};
 

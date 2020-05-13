@@ -20,7 +20,7 @@ module.exports = {
     'no-param-reassign': 0,
     'arrow-parens': 0,
     'no-use-before-define': 0,
-    'no-underscore-dangle': ['error', { 'allow': ['_id', '__STATE'] }],
+    'no-underscore-dangle': 0,
     'object-curly-newline': ['error',
       {
         multiline: true,
@@ -42,6 +42,7 @@ module.exports = {
     "react/jsx-props-no-spreading": 0,
     "react/jsx-fragments": 0,
     semi: ['error', 'always'],
+    "no-prototype-builtins": 0,
   },
   plugins: [
   "react-hooks"
