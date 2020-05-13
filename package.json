@@ -103,6 +103,7 @@
     "react-popupbox": "2.0.8",
     "react-select": "3.0.8",
     "react-sortable-hoc": "1.11.0",
+    "react-spinners": "0.8.3",
     "react-svg-inline": "2.1.1",
     "react-tagsinput": "3.19.0",
     "react-tooltip": "4.0.3",
@@ -119,13 +120,13 @@
     "universal-cookie": "4.0.3",
     "url": "0.11.0",
     "validator": "12.2.0",
-    "video.js": "^7.7.5",
-    "videojs-record-dealiased": "^3.11.0",
-    "videojs-wavesurfer-dealiased": "^3.0.0",
-    "wavesurfer.js": "^3.3.3",
+    "video.js": "7.7.5",
+    "videojs-record-dealiased": "3.11.0",
+    "videojs-wavesurfer-dealiased": "3.0.0",
+    "wavesurfer.js": "3.3.3",
     "webmaker-auth": "git://github.com/strategic-limited/webmaker-auth2#ba029fd7b9107044ffac02f114ecfec72147a794",
     "webpack": "4.41.5",
-    "webrtc-adapter": "^7.5.1"
+    "webrtc-adapter": "7.5.1"
   },
   "devDependencies": {
     "@babel/plugin-proposal-class-properties": "7.8.3",
