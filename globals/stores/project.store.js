@@ -70,7 +70,7 @@ export default class ProjectStore extends BaseStore {
   });
 
   selectItem = emitter.on(emitterActions.SELECT, id => {
-    this.selectElement(id);
+    this.editElement(id);
   });
 
   setElementOptions = async (item) => {
@@ -404,19 +404,6 @@ export default class ProjectStore extends BaseStore {
       });
 
       this.elements = this.elements.filter(element => element.id !== id);
-    }
-  };
-
-  @action
-  selectElement = (elementId) => {
-    this.editElement(elementId);
-
-    if (this.projectData.media) {
-      this.projectData.media.forEach((media) => {
-        media.tracks.forEach((track) => {
-          this.findAndUpdate(track.trackEvents[0].id, { elementSelected: elementId });
-        });
-      });
     }
   };
 
@@ -795,9 +782,6 @@ export default class ProjectStore extends BaseStore {
         this.popcorn.on('elementUpdated', (data) => {
           const { element, options } = data;
           this.findAndUpdate(element.id, options);
-        });
-        this.popcorn.on('elementSelected', ({ element }) => {
-          this.editElement(element.id);
         });
         this.popcorn.on('timeupdate', () => {
           this.time = this.popcorn.currentTime() * SANTISECOND;
