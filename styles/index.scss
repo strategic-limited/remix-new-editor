@@ -6,6 +6,7 @@
 
 @import "variables";
 @import "mixins/index";
+@import "animations";
 
 @import "popcorn";
 
@@ -24,9 +25,13 @@
 @import "components/Menu";
 @import "components/DropButton";
 @import "components/Stickers";
+@import "components/LowerThirds";
+
 
 @import "components/modals/index";
 @import "components/modals/SocialCampaignModal";
+
+@import "components/settings/index";
 
 @import "components/common/SettingsEditor";
 @import "components/common/SettingsHeader";
@@ -43,6 +48,7 @@
 @import "components/common/Guidelines";
 @import "components/common/GuidelinesActivation";
 @import "components/common/image-settings";
+@import "components/common/retarget-settings";
 @import "components/common/ThumbnailEditor";
 @import "components/common/thumbnails";
 @import "components/common/produce";

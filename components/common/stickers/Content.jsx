@@ -17,7 +17,7 @@ import useProjectStore from '../../hooks/useProjectStore';
 import plusIcon from '../../../public/static/svgImages/plus-circle.svg';
 
 import ContentItem from './ContentItem';
-import LottieItem from './LottieItem';
+import LottieItem from '../../../lib/lottie/LottieItem';
 
 const Content = () => {
   const [isLoading, setIsLoading] = useState();
@@ -149,7 +149,7 @@ const Content = () => {
           fetchItems(activeTab);
         }
       })
-      .catch(e => showError(`Error while deleting items, ${e}`));
+      .catch(e => showError(`Error while deleting items, ${e.message}`));
   };
 
   // === Drag and Drop ===
