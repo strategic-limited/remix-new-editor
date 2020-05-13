@@ -139,6 +139,7 @@ export default class ProjectStore extends BaseStore {
       this.createRetargetForm(retargetForm);
       this.retarget.start();
     }
+    this.modified = true;
   }
 
   @action
@@ -708,9 +709,6 @@ export default class ProjectStore extends BaseStore {
     thumbnail: this.item.thumbnail,
     source: this.item.source,
     tags: this.item.tags,
-    retargetForm: {
-      options: this.retarget ? this.retarget.options : DEFAULT_OPTIONS,
-    },
   });
 
   trailisePauseElements = (projectData) => {
@@ -774,7 +772,16 @@ export default class ProjectStore extends BaseStore {
       const path = this.item._id
         ? `/api/users/me/makes/${this.item._id}`
         : '/api/users/me/makes';
-      const serializedData = this.serializeProject();
+      let serializedData = this.serializeProject();
+      if (this.retarget && this.retarget.options) {
+        const retarget = {
+          retargetForm: {
+            showed: this.retarget.showed,
+            options: this.retarget.options,
+          },
+        };
+        serializedData = { ...serializedData, ...retarget };
+      }
       const result = await this.request(
         path, {
           method: this.item._id ? 'PATCH' : 'POST',
