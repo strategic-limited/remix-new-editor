@@ -853,7 +853,7 @@ export default class ProjectStore extends BaseStore {
       const {
         token: { open, close },
         lookup, format,
-      } = emailProvider.find(email => email.key === param);
+      } = emailProvider.find(email => email.key === param) || emailProvider.find(email => email.key === 'custom');
 
       let formattedParam;
 
