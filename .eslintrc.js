@@ -20,7 +20,8 @@ module.exports = {
     'no-param-reassign': 0,
     'arrow-parens': 0,
     'no-use-before-define': 0,
-    'no-underscore-dangle': 0,
+    'no-underscore-dangle': ['error', { 'allow': ['_id', '__STATE', '_setup', '_update', '_natives', '_container',
+        '_transitionContainer', '_fontSheet','_submitted', '_compiled', '_outer', '_popcorn','_formData', '_target'] }],
     'object-curly-newline': ['error',
       {
         multiline: true,
