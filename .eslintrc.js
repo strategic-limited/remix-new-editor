@@ -20,6 +20,7 @@ module.exports = {
     'no-param-reassign': 0,
     'arrow-parens': 0,
     'no-use-before-define': 0,
+    'no-prototype-builtins': 0,
     'no-underscore-dangle': ['error', { 'allow': ['_id', '__STATE'] }],
     'object-curly-newline': ['error',
       {
