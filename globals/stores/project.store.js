@@ -2,6 +2,7 @@ import { observable, action, computed, reaction, runInAction } from 'mobx';
 import arrayMove from 'array-move';
 import size from 'lodash/size';
 
+import * as React from 'react';
 import BaseStore from './base.store';
 import { emitter, emitterActions } from '../../lib/mitt/emitter';
 import blendModeConstants from '../../lib/constants/blendMode';
@@ -10,6 +11,7 @@ import { SEQUENCER } from '../../lib/constants/popcorn';
 import { isLayerFulfilled } from '../../lib/utils/project';
 import { NONE_CLASS } from '../../lib/constants/animations';
 import { DEFAULT_OPTIONS } from '../../lib/constants/settings/retarget-settings';
+import * as emailProvider from '../../lib/constants/campaigns/email-providers';
 
 import {
   SANTISECOND,
@@ -23,6 +25,7 @@ import {
 
 import MediaTypeDetector from '../../lib/utils/mediaTypeDetector';
 import { getCustomVarsFromMediaArr } from '../../lib/utils/tokens-helper';
+import { DEFAULT, EMAIL_EMBED_LOCATIONS, EMAIL_SKIP_TOKENS } from '../../lib/constants/campaigns/constants';
 
 export default class ProjectStore extends BaseStore {
   @observable activeElementId;
@@ -843,7 +846,28 @@ export default class ProjectStore extends BaseStore {
 
   @action
   watchTheVideo =() => {
-    window.open(this.item.url);
+    const basicPath = this.item.project.url;
+    const personalizations = this.getPersonalization()
+      .filter((personalization => !EMAIL_SKIP_TOKENS.includes(personalization)));
+    const queryParams = personalizations.map(param => {
+      const {
+        token: { open, close },
+        lookup, format,
+      } = emailProvider.find(email => email.key === param);
+
+      let formattedParam;
+
+      if (lookup && param in lookup) {
+        formattedParam = lookup[param];
+      } else if (format) {
+        formattedParam = format(param);
+      } else {
+        formattedParam = param;
+      }
+      return `${param}=${open}${formattedParam}${close}`;
+    });
+
+    window.open(`${basicPath}${queryParams.length ? `?${queryParams.join('&')}` : ''}`);
   }
 
   publish(id) {
