@@ -196,8 +196,10 @@ const Content = () => {
   };
 
   const onEnter = () => {
-    setIsLoading(true);
-    setUrlToUpload(inputUrl);
+    if (inputUrl) {
+      setIsLoading(true);
+      setUrlToUpload(inputUrl);
+    }
   };
 
   return (
