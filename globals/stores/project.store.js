@@ -68,6 +68,10 @@ export default class ProjectStore extends BaseStore {
     this.removeElement(id);
   });
 
+  selectItem = emitter.on(emitterActions.SELECT, id => {
+    this.editElement(id);
+  });
+
   setElementOptions = async (item) => {
     const options = {};
     options.start = item.start || (this.time / SANTISECOND);
@@ -112,6 +116,7 @@ export default class ProjectStore extends BaseStore {
       options,
     };
 
+    // eslint-disable-next-line no-underscore-dangle
     popcornFunctions._setup(retargetOptions);
     this.editElement(retargetOptions.id);
     this.retarget = { ...retargetOptions, ...popcornFunctions };
@@ -207,6 +212,7 @@ export default class ProjectStore extends BaseStore {
         ...this.retarget.options,
         ...options,
       };
+      // eslint-disable-next-line no-underscore-dangle
       this.retarget._update(this.retarget, options);
     } else {
       this.modified = true;
@@ -276,20 +282,17 @@ export default class ProjectStore extends BaseStore {
     const elementId = (element && element.id) || element;
     element = typeof element === 'string' ? this.getElementById(elementId) : element;
 
-    // need rewrite element, if user update the start or end field
-    if ((options.start !== undefined && (element.popcornOptions.start !== options.start))
-      || (options.end !== undefined && (element.popcornOptions.end !== options.end))) {
+    if (options.start !== undefined || options.end !== undefined) {
       this.popcorn.removeTrackEvent(elementId);
       element.popcornOptions = { ...element.popcornOptions, ...options };
       this.popcorn[element.type](element.popcornOptions);
-    } else {
-      const trackEvent = this.popcorn.getTrackEvent(elementId);
+    }
+    const trackEvent = this.popcorn.getTrackEvent(elementId);
+    // eslint-disable-next-line no-underscore-dangle
+    if (trackEvent && trackEvent._natives._update) {
+      // _natives and _update is popcorn functions
       // eslint-disable-next-line no-underscore-dangle
-      if (trackEvent && trackEvent._natives._update) {
-        // _natives and _update is popcorn functions
-        // eslint-disable-next-line no-underscore-dangle
-        trackEvent._natives._update(trackEvent, options);
-      }
+      trackEvent._natives._update(trackEvent, options);
     }
   };
 
@@ -312,7 +315,7 @@ export default class ProjectStore extends BaseStore {
       return;
     }
     if (!target) {
-      target = this.popcorn.target;
+      target = this.popcorn && this.popcorn.target;
     }
     this.popcorn = window.Popcorn.smart(target,
       this.popcornObject.mediaUrlsString, this.popcornObject.mediaPopcornOptions);
@@ -475,6 +478,9 @@ export default class ProjectStore extends BaseStore {
       if (removedTrack && removedTrack.trackEvents.length) {
         removedTrack.trackEvents.forEach((trackEvent) => {
           this.popcorn.removeTrackEvent(trackEvent.id);
+          if (trackEvent.id === this.activeElementId) {
+            this.releaseElement();
+          }
         });
         this.elements = this.elements.filter(element => element.track !== id);
       }
@@ -656,6 +662,7 @@ export default class ProjectStore extends BaseStore {
       });
     } else {
       element = this.popcorn.getTrackEvent(this.activeElementId);
+      // eslint-disable-next-line no-underscore-dangle
       const { options } = element._natives.manifest;
       Object.keys(options).forEach((fieldName) => {
         if (!options[fieldName].hidden) {
@@ -873,9 +880,6 @@ export default class ProjectStore extends BaseStore {
           const { element, options } = data;
           this.findAndUpdate(element.id, options);
         });
-        this.popcorn.on('elementSelected', ({ element }) => {
-          this.editElement(element.id);
-        });
         this.popcorn.on('timeupdate', () => {
           this.time = this.popcorn.currentTime() * SANTISECOND;
         });
@@ -888,6 +892,12 @@ export default class ProjectStore extends BaseStore {
         });
         this.popcorn.on('play', () => {
           this.isPlayed = true;
+        });
+        emitter.on(emitterActions.SEQUENCES_LOADING, () => {
+          this.isLoading = true;
+        });
+        emitter.on(emitterActions.SEQUENCES_READY, () => {
+          this.isLoading = false;
         });
       },
     );
