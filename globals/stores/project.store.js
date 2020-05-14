@@ -65,6 +65,10 @@ export default class ProjectStore extends BaseStore {
     this.removeElement(id);
   });
 
+  selectItem = emitter.on(emitterActions.SELECT, id => {
+    this.editElement(id);
+  });
+
   setElementOptions = async (item) => {
     const options = {};
     options.start = item.start || (this.time / SANTISECOND);
@@ -311,7 +315,7 @@ export default class ProjectStore extends BaseStore {
       return;
     }
     if (!target) {
-      target = this.popcorn.target;
+      target = this.popcorn && this.popcorn.target;
     }
     this.popcorn = window.Popcorn.smart(target,
       this.popcornObject.mediaUrlsString, this.popcornObject.mediaPopcornOptions);
@@ -876,9 +880,6 @@ export default class ProjectStore extends BaseStore {
           const { element, options } = data;
           this.findAndUpdate(element.id, options);
         });
-        this.popcorn.on('elementSelected', ({ element }) => {
-          this.editElement(element.id);
-        });
         this.popcorn.on('timeupdate', () => {
           this.time = this.popcorn.currentTime() * SANTISECOND;
         });
@@ -891,6 +892,12 @@ export default class ProjectStore extends BaseStore {
         });
         this.popcorn.on('play', () => {
           this.isPlayed = true;
+        });
+        emitter.on(emitterActions.SEQUENCES_LOADING, () => {
+          this.isLoading = true;
+        });
+        emitter.on(emitterActions.SEQUENCES_READY, () => {
+          this.isLoading = false;
         });
       },
     );
