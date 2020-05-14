@@ -9,12 +9,12 @@ import { showInfo } from '../../../lib/services/alertService';
 
 const ProducePanel = observer(({ items, tab, setActiveTab }) => {
   const onCLick = (action, isActive, errorMessage, url) => {
-    if(url && !isActive){
+    if (url && !isActive) {
       showInfo(errorMessage);
       setActiveTab(tab);
     }
-    if ( isActive) {
-      if(!url) {
+    if (isActive) {
+      if (!url) {
         action();
       }
     } else {
@@ -45,7 +45,7 @@ const ProducePanel = observer(({ items, tab, setActiveTab }) => {
     <div className="produce-block produce-panel">
       {items.map(({ label, action, icon, isActive, errorMessage, url }) => (
         url ? (
-            // eslint-disable-next-line react/jsx-no-target-blank
+        // eslint-disable-next-line react/jsx-no-target-blank
           <a key={`${label}-href`} href={url()} target="_blank">
             {svgButton(label, action, isActive, errorMessage, icon, url)}
           </a>
