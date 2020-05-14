@@ -311,7 +311,7 @@ export default class ProjectStore extends BaseStore {
       return;
     }
     if (!target) {
-      target = this.popcorn.target;
+      target = this.popcorn && this.popcorn.target;
     }
     this.popcorn = window.Popcorn.smart(target,
       this.popcornObject.mediaUrlsString, this.popcornObject.mediaPopcornOptions);
@@ -716,11 +716,6 @@ export default class ProjectStore extends BaseStore {
     },
   });
 
-  @action
-  displayLoading = () => {
-    this.isLoading = true;
-  };
-
   trailisePauseElements = (projectData) => {
     projectData.media.forEach((media) => {
       media.tracks.forEach((track) => {
@@ -766,7 +761,6 @@ export default class ProjectStore extends BaseStore {
     if (!popcornOptions.target) {
       popcornOptions.target = DEFAULT_CONTAINER;
     }
-    popcornOptions.displayLoading = this.displayLoading;
     this.popcorn[type]({ id, ...popcornOptions });
     this.projectData.media.forEach((media) => {
       media.tracks[0].trackEvents.push(trackEvent);
