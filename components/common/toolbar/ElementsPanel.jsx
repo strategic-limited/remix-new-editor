@@ -8,7 +8,6 @@ import useUserStore from '../../hooks/useUserStore';
 
 const ElementsPanel = ({ items }) => {
   const { isSuperAdmin, currentUser } = useUserStore();
-  console.log('currentUser', currentUser);
 
   return (
     <Container className="elements-panel-container">
@@ -17,7 +16,8 @@ const ElementsPanel = ({ items }) => {
           if (label === 'JSON' && !isSuperAdmin) {
             return;
           }
-          if (label === 'List Builder' && !isSuperAdmin && currentUser.features.listBuilder.state !== 'enabled') {
+          if (label === 'List Builder' && !isSuperAdmin
+            && currentUser.features.listBuilder.state !== 'enabled') {
             return;
           }
 
