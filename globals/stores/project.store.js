@@ -98,7 +98,12 @@ export default class ProjectStore extends BaseStore {
     const popcornFunctions = window.Popcorn.compositions.retargetForm();
     const manifest = window.Popcorn.manifest.retargetForm;
 
-    const options = this.retarget ? this.retarget.options : DEFAULT_OPTIONS;
+    let options;
+    if (this.retarget && this.retarget.options) {
+      options = { ...this.retarget.options };
+    } else {
+      options = { ...DEFAULT_OPTIONS };
+    }
 
     const retargetOptions = {
       id: `0.${this.generateUid()}`,
