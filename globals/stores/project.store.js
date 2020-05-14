@@ -182,7 +182,10 @@ export default class ProjectStore extends BaseStore {
 
   @action
   editElement = (elementId) => {
-    if (this.activeElementId && this.retarget && this.retarget.id !== elementId) {
+    if (this.activeElementId
+      && this.retarget
+      && this.retarget.id
+      && this.retarget.id !== elementId) {
       this.retarget.end();
     }
     this.activeElementId = elementId;
