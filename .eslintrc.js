@@ -42,7 +42,6 @@ module.exports = {
     "react/jsx-props-no-spreading": 0,
     "react/jsx-fragments": 0,
     semi: ['error', 'always'],
-    "no-prototype-builtins": 0,
   },
   plugins: [
   "react-hooks"
