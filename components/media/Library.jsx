@@ -68,7 +68,7 @@ const Library = observer(() => {
     if (libraryItemsForDelete.length) {
       bulkDeleteItems();
     } else {
-      fetchItems(activeTab);
+      fetchItems({ source: activeBtn });
     }
   }, [activeTab]);
 
@@ -77,15 +77,15 @@ const Library = observer(() => {
     if (libraryItemsForDelete.length) {
       bulkDeleteItems();
     } else {
-      fetchItems(activeTab);
+      fetchItems({ source: element });
     }
   };
 
-  const fetchItems = async (currentTab, queryStr = '') => {
+  const fetchItems = async ({ source = activeBtn, queryStr = '', isScrolling = false }) => {
     let currentPage = 0;
     let uploaded = [];
 
-    if (currentTab) {
+    if (!isScrolling) {
       setIsLoading(true);
       setPageNumber(1);
       setUploadedItems([]);
@@ -98,12 +98,16 @@ const Library = observer(() => {
     }
 
     try {
-      const data = await getAssets(
-        activeTab, currentPage, queryStr, { _id: { $nin: uploaded } },
-      );
+      const data = await getAssets({
+        providerName: source,
+        assetType: activeTab,
+        page: currentPage,
+        query: queryStr,
+        filter: { _id: { $nin: uploaded } },
+      });
 
       if (data.length) {
-        if (currentTab) {
+        if (!isScrolling) {
           setItems(data);
           // Loading new items when scrolling
         } else {
@@ -231,7 +235,7 @@ const Library = observer(() => {
       })
       .then(() => {
         if (!unmount) {
-          fetchItems(activeTab, searchText);
+          fetchItems({ source: activeBtn, queryStr: searchText });
         }
       })
       .catch(e => showError(`Error while deleting items, ${e}`));
