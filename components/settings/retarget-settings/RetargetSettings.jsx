@@ -25,7 +25,6 @@ const RetargetSettings = observer(({ tab = STYLES, element, update, fields }) =>
   const { retarget, releaseElement } = useProjectStore();
 
   const deactivateRetarget = () => {
-    retarget.showed = false;
     retarget.end();
     releaseElement();
     setShowedForm(!showedForm);

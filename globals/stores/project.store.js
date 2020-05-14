@@ -104,7 +104,6 @@ export default class ProjectStore extends BaseStore {
       id: `0.${this.generateUid()}`,
       manifest,
       type,
-      showed: true,
       options,
     };
 
@@ -769,18 +768,24 @@ export default class ProjectStore extends BaseStore {
       return;
     }
     this.isLoading = true;
+    const retarget = {
+      retargetForm: {
+        showed: false,
+      },
+    };
     try {
       const path = this.item._id
         ? `/api/users/me/makes/${this.item._id}`
         : '/api/users/me/makes';
       let serializedData = this.serializeProject();
-      if (this.retarget && this.retarget.options) {
-        const retarget = {
-          retargetForm: {
-            showed: this.retarget.showed,
-            options: this.retarget.options,
-          },
+      if (this.retarget && this.activeElementId === this.retarget.id) {
+        retarget.retargetForm.showed = true;
+        retarget.retargetForm = {
+          ...retarget.retargetForm,
+          options: { ...this.retarget.options },
         };
+        serializedData = { ...serializedData, ...retarget };
+      } else {
         serializedData = { ...serializedData, ...retarget };
       }
       const result = await this.request(
@@ -797,7 +802,7 @@ export default class ProjectStore extends BaseStore {
             thumbnail: serializedData.thumbnail,
             remixedFrom: serializedData.source,
             tags: serializedData.tags,
-            retarget: serializedData.retarget,
+            retarget,
           },
         });
       const publishedMake = await this.publish(result._id);

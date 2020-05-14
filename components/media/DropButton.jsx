@@ -59,8 +59,8 @@ const DropButton = (
 
   return (
     <div className={classnames('button-add-file', className)}>
-      <input id="settings-file" {...getInputProps()} disabled={isDisabled} multiple={multiple} />
-      <label htmlFor="settings-file" className="button-add-file__label">
+      <label className="button-add-file__label">
+        <input {...getInputProps()} disabled={isDisabled} multiple={multiple} />
         {
           isDisabled ? <LibrarySpinner /> : <span>Upload</span>
         }
