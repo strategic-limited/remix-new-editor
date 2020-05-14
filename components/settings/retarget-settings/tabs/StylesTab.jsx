@@ -15,7 +15,7 @@ const StylesTab = ({ showedForm, values, fields, onChange, onClose }) => {
   const [isDisabledUploadLogo, setIsDisabledUploadLogo] = useState(false);
   const [isDisabledUploadImage, setIsDisabledUploadImage] = useState(false);
 
-  const onUploadedImage = (image, extension, option) => {
+  const onUploadedImage = async (image, extension, option) => {
     Object.keys(tabItems).forEach(tab => {
       tabItems[tab].formats.forEach(format => {
         if (format === extension) {
