@@ -105,6 +105,7 @@ const Home = observer(() => {
         allowedSocials,
         modified,
         optinCodeEnabled,
+        userStore,
       },
     });
     return items && items.length ? items : [];
@@ -116,6 +117,7 @@ const Home = observer(() => {
     addElement,
     optinCodeEnabled,
     modified,
+    userStore,
   ]);
 
   return (
