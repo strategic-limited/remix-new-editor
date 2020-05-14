@@ -11,8 +11,10 @@ import {
   LIBRARY_KEYS,
   DEFAULT_PROVIDERS,
 } from '../../lib/constants/library';
+import { LOADING_COLOR } from '../../lib/constants/ui';
 import mediaConstants from '../../lib/constants/media';
 import { MEDIA_TYPES } from '../../lib/constants/popcorn';
+
 import { showError } from '../../lib/services/alertService';
 
 import Tabs from '../common/library/Tabs';
@@ -327,6 +329,7 @@ const Library = observer(() => {
                   size={100}
                   css={{ margin: 'auto' }}
                   loading
+                  color={LOADING_COLOR}
                 />
               </div>
             )

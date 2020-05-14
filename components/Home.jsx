@@ -25,7 +25,7 @@ import toolbarItems from '../lib/generators/toolbarItemsGenerator';
 
 import { CANVAS_SIZES } from '../lib/constants/media';
 import { DEFAULT_RATIO } from '../lib/constants/project';
-import { WINDOW_TYPES } from '../lib/constants/ui';
+import { LOADING_COLOR, WINDOW_TYPES } from '../lib/constants/ui';
 import { ROUTES } from '../lib/constants/routing';
 
 const Home = observer(() => {
@@ -148,7 +148,7 @@ const Home = observer(() => {
             right: '0',
           }}
           loading
-          color="#888898"
+          color={LOADING_COLOR}
         />
       )}
       {asyncHero.error && ( // todo implement err message
@@ -169,7 +169,7 @@ const Home = observer(() => {
               right: '0',
             }}
             loading={isLoading}
-            color="#888898"
+            color={LOADING_COLOR}
           />
           <Grid container className="controls">
             <Grid item xs={7}>
