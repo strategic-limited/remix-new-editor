@@ -12,7 +12,6 @@ import fonts from '../../../../lib/constants/fonts';
 import { tabItems } from '../../../../lib/constants/library';
 
 const StylesTab = ({ showedForm, values, fields, onChange, onClose }) => {
-  console.log(values);
   const [isDisabledUploadLogo, setIsDisabledUploadLogo] = useState(false);
   const [isDisabledUploadImage, setIsDisabledUploadImage] = useState(false);
 

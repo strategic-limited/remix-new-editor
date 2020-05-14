@@ -68,6 +68,7 @@ const Home = observer(() => {
     addElement,
     modified,
     addRetargetForm,
+    releaseElement,
   } = projectStore;
 
   const userStore = useUserStore();
@@ -118,6 +119,7 @@ const Home = observer(() => {
         allowedSocials,
         modified,
         optinCodeEnabled,
+        releaseElement,
       },
     });
     return items && items.length ? items : [];

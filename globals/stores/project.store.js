@@ -105,7 +105,6 @@ export default class ProjectStore extends BaseStore {
       manifest,
       type,
       showed: true,
-      showedForm: true,
       options,
     };
 
@@ -127,17 +126,14 @@ export default class ProjectStore extends BaseStore {
 
   @action
   addRetargetForm = (retargetForm) => {
-    if (this.retarget) {
-      if (!this.retarget.showedForm && !this.retarget.id) {
-        this.createRetargetForm(retargetForm);
-        this.retarget.start();
-      } else {
-        this.retarget.showedForm = true;
-        this.editElement(this.retarget.id);
-        this.retarget.start();
-      }
-    } else {
+    if (!this.retarget) {
       this.createRetargetForm(retargetForm);
+      this.retarget.start();
+    } else if (this.retarget && !this.retarget.id) {
+      this.createRetargetForm(retargetForm);
+      this.retarget.start();
+    } else {
+      this.editElement(this.retarget.id);
       this.retarget.start();
     }
     this.modified = true;
@@ -186,8 +182,7 @@ export default class ProjectStore extends BaseStore {
 
   @action
   editElement = (elementId) => {
-    if (this.retarget && this.retarget.showedForm && elementId !== this.retarget.id) {
-      this.retarget.showedForm = false;
+    if (this.activeElementId && this.retarget && this.retarget.id !== elementId) {
       this.retarget.end();
     }
     this.activeElementId = elementId;
@@ -200,7 +195,7 @@ export default class ProjectStore extends BaseStore {
 
   @action
   findAndUpdate = (elementId, options) => {
-    if (this.retarget && this.retarget.showedForm && elementId === this.retarget.id) {
+    if (this.retarget && elementId === this.retarget.id) {
       this.modified = true;
       this.retarget.options = {
         ...this.retarget.options,
@@ -649,7 +644,7 @@ export default class ProjectStore extends BaseStore {
     }
     let element;
     const resultOptions = {};
-    if (this.retarget && this.retarget.showedForm) {
+    if (this.retarget && this.activeElementId === this.retarget.id) {
       element = this.retarget.manifest;
       const { options } = element;
       Object.keys(options).forEach((fieldName) => {
