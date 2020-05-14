@@ -71,7 +71,7 @@ const FacebookCampaign = observer(({
     } else {
       shareOptions.redirectUrl = embedPage;
     }
-    shareOptions.project = [
+    shareOptions.projectUrl = [
       project.project.url, [
         !preload ? 'preload=none' : null,
         'preferred_source=facebook',
