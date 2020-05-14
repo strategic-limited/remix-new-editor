@@ -138,9 +138,17 @@ const Home = observer(() => {
       {(asyncHero.loading) && ( // todo implement loading
         <CircleLoader
           size={100}
-          css={{ margin: 'auto', position: 'absolute', top: 0, left: 0, height: 0 }}
+          class="loading"
+          css={{
+            margin: 'auto',
+            position: 'absolute',
+            top: 0,
+            bottom: '0',
+            left: '0',
+            right: '0',
+          }}
           loading
-          color="#123abc"
+          color="#888898"
         />
       )}
       {asyncHero.error && ( // todo implement err message
