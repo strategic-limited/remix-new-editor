@@ -279,7 +279,6 @@ export default class ProjectStore extends BaseStore {
     const elementId = (element && element.id) || element;
     element = typeof element === 'string' ? this.getElementById(elementId) : element;
 
-    // need rewrite element, if user update the start or end field
     if (options.start !== undefined || options.end !== undefined) {
       this.popcorn.removeTrackEvent(elementId);
       element.popcornOptions = { ...element.popcornOptions, ...options };
