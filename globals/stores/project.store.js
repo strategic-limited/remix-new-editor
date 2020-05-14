@@ -11,7 +11,6 @@ import { SEQUENCER } from '../../lib/constants/popcorn';
 import { isLayerFulfilled } from '../../lib/utils/project';
 import { NONE_CLASS } from '../../lib/constants/animations';
 import { DEFAULT_OPTIONS } from '../../lib/constants/settings/retarget-settings';
-import * as emailProvider from '../../lib/constants/campaigns/email-providers';
 
 import {
   SANTISECOND,
@@ -24,8 +23,7 @@ import {
 } from '../../lib/constants/project';
 
 import MediaTypeDetector from '../../lib/utils/mediaTypeDetector';
-import { getCustomVarsFromMediaArr } from '../../lib/utils/tokens-helper';
-import { DEFAULT, EMAIL_EMBED_LOCATIONS, EMAIL_SKIP_TOKENS } from '../../lib/constants/campaigns/constants';
+import { getCustomVarsFromMediaArr, openVideoUrl } from '../../lib/utils/tokens-helper';
 
 export default class ProjectStore extends BaseStore {
   @observable activeElementId;
@@ -63,6 +61,8 @@ export default class ProjectStore extends BaseStore {
   @observable duration = 30 * SANTISECOND;
 
   @observable time = 0;
+
+  @observable videoUrl = () => openVideoUrl(this.item.url, this.getPersonalization());
 
   deleteItem = emitter.on(emitterActions.DELETE, id => {
     this.removeElement(id);
@@ -843,32 +843,6 @@ export default class ProjectStore extends BaseStore {
       }
     });
   };
-
-  @action
-  watchTheVideo =() => {
-    const basicPath = this.item.project.url;
-    const personalizations = this.getPersonalization()
-      .filter((personalization => !EMAIL_SKIP_TOKENS.includes(personalization)));
-    const queryParams = personalizations.map(param => {
-      const {
-        token: { open, close },
-        lookup, format,
-      } = emailProvider.find(email => email.key === param) || emailProvider.find(email => email.key === 'custom');
-
-      let formattedParam;
-
-      if (lookup && param in lookup) {
-        formattedParam = lookup[param];
-      } else if (format) {
-        formattedParam = format(param);
-      } else {
-        formattedParam = param;
-      }
-      return `${param}=${open}${formattedParam}${close}`;
-    });
-
-    window.open(`${basicPath}${queryParams.length ? `?${queryParams.join('&')}` : ''}`);
-  }
 
   publish(id) {
     return this.request(

@@ -65,8 +65,8 @@ const Home = observer(() => {
     isLoaded,
     addElement,
     modified,
-    watchTheVideo,
     addRetargetForm,
+    videoUrl,
   } = projectStore;
 
   const userStore = useUserStore();
@@ -106,13 +106,13 @@ const Home = observer(() => {
         openStickers,
         setWideWindow,
         addElement,
-        watchTheVideo,
         addRetargetForm,
       },
       project: {
         allowedSocials,
         modified,
         optinCodeEnabled,
+        videoUrl,
       },
     });
     return items && items.length ? items : [];
