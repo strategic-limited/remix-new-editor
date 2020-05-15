@@ -6,6 +6,7 @@ import { Grid, AppBar, Toolbar } from '@material-ui/core';
 
 // import Menu from './common/Menu';
 import UserBox from './common/user/UserBox';
+import ExpandButton from './common/ExpandButton';
 // import { SAVE_PROJECT_MODAL } from '../lib/constants/modals';
 import { ROUTES } from '../lib/constants/routing';
 import { PRODUCE_TABS } from '../lib/constants/ui';
@@ -155,7 +156,9 @@ const MenuAppBar = observer(() => {
                 </button>
               </div>
             </Grid>
-            <Grid item xs={6} />
+            <Grid item xs={6} style={{ display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
+              <ExpandButton />
+            </Grid>
             <Grid className="user-menu" item xs={2}>
               <UserBox />
               {/* <Menu */}
