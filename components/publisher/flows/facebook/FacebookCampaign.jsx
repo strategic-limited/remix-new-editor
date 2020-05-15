@@ -17,7 +17,7 @@ import {
 import useProjectStore from '../../../hooks/useProjectStore';
 import CampaignStage from '../CampaignStage';
 import { isEnoughFans } from '../../../../lib/utils/social-campaigns';
-import { showError } from '../../../../../remix-go/services/alertService';
+import { showError } from '../../../../lib/services/alertService';
 
 const FacebookCampaign = observer(({
   collapseConductor,
