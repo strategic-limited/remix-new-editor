@@ -181,8 +181,6 @@ export default class ProjectStore extends BaseStore {
       this.duration = options.end * SANTISECOND;
     }
 
-    this.editElement(element.id);
-
     // update timeline
     this.elements = [element, ...this.elements];
 
@@ -823,6 +821,14 @@ export default class ProjectStore extends BaseStore {
       },
       body: { publishUrl: url },
     });
+
+  publish = (id) => this.request(
+    `/api/users/me/makes/${id}/publish`, {
+      method: 'POST',
+      headers: {
+        'on-behalf': this.currentUser.id,
+      },
+    })
 
   @computed
   get element() {
