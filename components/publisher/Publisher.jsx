@@ -86,7 +86,7 @@ const Publisher = ({ children, withIframe }) => {
     <div className="social-campaign">
       {isLoading && <div className="spinner">Loading...</div>}
       {
-        isLoaded && children({
+        !isLoading && isLoaded && children({
           postResponsiveMessage,
           collapseConductor,
           expandConductor,
