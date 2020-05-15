@@ -1,12 +1,16 @@
 import React from 'react';
 import { observer } from 'mobx-react';
 import { useRouter } from 'next/router';
-import { useAsync } from 'react-async-hook';
 import Grid from '@material-ui/core/Grid';
+import { useAsync } from 'react-async-hook';
+import { CircleLoader } from 'react-spinners';
 
+import classnames from 'classnames';
 import Canvas from './Canvas';
 import Timeline from './Timeline';
 import Library from './media/Library';
+import Stickers from './media/Stickers';
+import LowerThirds from './media/LowerThirds';
 import Toolbar from './common/toolbar/Toolbar';
 import SizeSelector from './canvas/SizeSelector';
 import AnimationList from './media/AnimationList';
@@ -22,15 +26,11 @@ import toolbarItems from '../lib/generators/toolbarItemsGenerator';
 
 import { CANVAS_SIZES } from '../lib/constants/media';
 import { DEFAULT_RATIO } from '../lib/constants/project';
-import { WINDOW_TYPES } from '../lib/constants/ui';
+import { LOADING_COLOR, WINDOW_TYPES } from '../lib/constants/ui';
 import { ROUTES } from '../lib/constants/routing';
 
-const getOne = async (store, id) => {
-  await store.getOne(id);
-};
-
 const Home = observer(() => {
-  const { pathname, query: { project }, push } = useRouter();
+  const { pathname, query: { project, remix }, push } = useRouter();
   const projectStore = useProjectStore();
   const uiStore = useUIStore();
   const { openModal, closeModal } = useModalStore();
@@ -44,15 +44,22 @@ const Home = observer(() => {
       { shallow: true },
       );
     }
-  }, []);
+  }, [pathname, project, push]);
 
-  const asyncHero = useAsync(getOne, [projectStore, project]);
+  const asyncHero = useAsync(
+    project
+      ? projectStore.getOne
+      : projectStore.remixOne,
+    [project || remix],
+  );
 
   const {
     setLibraryType,
+    openLowerThird,
     wideWindow,
     setWideWindow,
     secondaryWindowType,
+    openStickers,
     setSecondaryWindowType,
   } = uiStore;
 
@@ -61,8 +68,11 @@ const Home = observer(() => {
     updateItem,
     updateAnimation,
     isLoading,
+    isLoaded,
     addElement,
     modified,
+    addRetargetForm,
+    videoUrl,
   } = projectStore;
 
   const userStore = useUserStore();
@@ -82,6 +92,15 @@ const Home = observer(() => {
       case WINDOW_TYPES.IMAGE: {
         return <Library />;
       }
+      case WINDOW_TYPES.STICKERS.value:
+      case WINDOW_TYPES.ANIMATED_EMOJI.value:
+      case WINDOW_TYPES.STATIC_EMOJI.value:
+      case WINDOW_TYPES.FLAGS.value:
+        return <Stickers />;
+      case WINDOW_TYPES.LOWER_THIRDS.value:
+      case WINDOW_TYPES.PRESETS.value: {
+        return <LowerThirds />;
+      }
       case WINDOW_TYPES.RECORDER: {
         return <Recorder />;
       }
@@ -97,14 +116,18 @@ const Home = observer(() => {
         openModal,
         closeModal,
         setLibraryType,
+        openStickers,
+        openLowerThird,
         setWideWindow,
         addElement,
+        addRetargetForm,
         setSecondaryWindowType,
       },
       project: {
         allowedSocials,
         modified,
         optinCodeEnabled,
+        videoUrl,
         userStore,
       },
     });
@@ -117,19 +140,48 @@ const Home = observer(() => {
     addElement,
     optinCodeEnabled,
     modified,
+    videoUrl,
     userStore,
   ]);
 
   return (
     <React.Fragment>
-      {(asyncHero.loading || isLoading) && ( // todo implement loading
-        <div>Loading</div>
+      {(asyncHero.loading) && ( // todo implement loading
+        <CircleLoader
+          size={100}
+          class="loading"
+          css={{
+            margin: 'auto',
+            position: 'absolute',
+            top: 0,
+            bottom: '0',
+            left: '0',
+            right: '0',
+          }}
+          loading
+          color={LOADING_COLOR}
+        />
       )}
       {asyncHero.error && ( // todo implement err message
         <div>Error</div>
       )}
-      {!asyncHero.loading && (
-        <div className="home">
+      {(!asyncHero.loading || isLoaded) && (
+        <div className={classnames('home', { disabled: isLoading })}>
+          { isLoading ? <div className="hover-loading" /> : null }
+          <CircleLoader
+            size={100}
+            class="loading"
+            css={{
+              margin: 'auto',
+              position: 'absolute',
+              top: 0,
+              bottom: '0',
+              left: '0',
+              right: '0',
+            }}
+            loading={isLoading}
+            color={LOADING_COLOR}
+          />
           <Grid container className="controls">
             <Grid item xs={7}>
               <Grid container>

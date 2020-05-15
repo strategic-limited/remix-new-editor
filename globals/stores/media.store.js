@@ -2,15 +2,54 @@ import { action, observable } from 'mobx';
 
 import BaseStore from './base.store';
 import mediaConsts from '../../lib/constants/media';
+import { providers } from '../../lib/utils/media';
 import { perPage } from '../../lib/constants/library';
+
+const { ASSET_TYPES } = mediaConsts;
 
 export default class Media extends BaseStore {
   @observable libraryItemsForDelete = [];
 
-  getAssets = async (assetType, page = 1, query = '', filter) => {
+  @observable presetsItemsForDelete = [];
+
+  @observable presetsTLItemsForDelete = [];
+
+  getProvider = (providerName, assetType) => {
+    try {
+      return providers[providerName][assetType];
+    } catch (e) {
+      throw new Error(`Unknown provider ${providerName} with asset type ${assetType}`);
+    }
+  }
+
+  getAssets = async ({ providerName, assetType, page = 1, query = '', filter }) => {
+    const provider = this.getProvider(providerName, ASSET_TYPES[assetType]);
+    provider.setRequest(this.request.bind(this));
+
+    try {
+      const data = await provider.getAssets({
+        page,
+        query,
+        filter,
+        perPage,
+        headers: {
+          'on-behalf': this.currentUser.id,
+        },
+      });
+      return data;
+    } catch (e) {
+      console.error(e);
+    }
+  };
+
+  getPresets = async (assetType, page = 1, filter = {}) => {
+    if (!filter.type) {
+      filter.type = assetType;
+    }
+
     try {
       const data = await this.request(
-        `/api/users/me/media-assets?kind=${mediaConsts.ASSET_TYPES[assetType]}&perPage=${perPage}&page=${page}&q=${query}${filter ? `&filter=${JSON.stringify(filter)}` : ''}`,
+        `/api/presets?perPage=${perPage}&page=${page}${filter ? `&filter=${JSON.stringify(filter)}` : ''}`,
         {
           method: 'GET',
           headers: {
@@ -19,7 +58,7 @@ export default class Media extends BaseStore {
         });
       return data;
     } catch (e) {
-      console.error(e);
+      throw new Error('An error occurred while loading items.');
     }
   };
 
@@ -119,6 +158,60 @@ export default class Media extends BaseStore {
     }
   };
 
+  @action
+  setPresetsForDelete = (id) => {
+    if (id) {
+      this.presetsItemsForDelete.push(id);
+    } else {
+      this.presetsItemsForDelete = [];
+    }
+  };
+
+  @action
+  setPresetsTLForDelete = (id) => {
+    if (id) {
+      this.presetsTLItemsForDelete.push(id);
+    } else {
+      this.presetsTLItemsForDelete = [];
+    }
+  };
+
+  @action
+  deletePreset = async () => {
+    if (this.presetsItemsForDelete.length) {
+      const promiseArr = this.presetsItemsForDelete.map(id => (
+        this.request(
+          `/api/presets/${id}`, {
+            method: 'DELETE',
+            headers: {
+              'on-behalf': this.currentUser.id,
+            },
+          })
+      ));
+      return Promise.all(promiseArr).then(() => { this.presetsItemsForDelete = []; });
+    } else {
+      return Promise.resolve();
+    }
+  };
+
+  @action
+  deleteTLPreset = async () => {
+    if (this.presetsTLItemsForDelete.length) {
+      const promiseArr = this.presetsTKItemsForDelete.map(id => (
+        this.request(
+          `/api/presets/${id}`, {
+            method: 'DELETE',
+            headers: {
+              'on-behalf': this.currentUser.id,
+            },
+          })
+      ));
+      return Promise.all(promiseArr).then(() => { this.presetsTLItemsForDelete = []; });
+    } else {
+      return Promise.resolve();
+    }
+  };
+
   uploadMedia = async ({ data, preview }) => {
     let asset;
     try {
@@ -126,7 +219,7 @@ export default class Media extends BaseStore {
       let body;
 
       if (typeof data === 'string') {
-        body = { [data.indexOf('data:') === 0 ? 'dataUri' : 'srcUrl']: data };
+        body = { [data.includes('data:') ? 'dataUri' : 'srcUrl']: data };
       } else {
         const fd = new FormData();
         fd.append('media', data);
@@ -146,8 +239,30 @@ export default class Media extends BaseStore {
         },
       );
     } catch (e) {
-      console.error(e);
+      throw new Error(e.message);
     }
     return asset;
   };
+
+  addPreset = async (item, kind) => {
+    let asset;
+    try {
+      asset = await this.request('/api/presets',
+        {
+          method: 'POST',
+          headers: {
+            'on-behalf': this.currentUser.id,
+          },
+          body: {
+            type: kind,
+            data: item.data,
+            preview: item.preview,
+          },
+        },
+      );
+    } catch (e) {
+      console.error(e);
+    }
+    return asset;
+  }
 }

@@ -54,6 +54,10 @@
   }
 }
 
+.lower-thirds-content__item:hover .animation-preview__add {
+  opacity: 1;
+}
+
 .in {
   background-color: $inColor;
 }
