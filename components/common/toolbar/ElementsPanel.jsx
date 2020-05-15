@@ -18,10 +18,8 @@ const ElementsPanel = ({ items }) => {
           }
 
           return (
-            <Col
-              xs={4}
+            <button
               key={label}
-              tag="button"
               className="elements-panel-button"
               disabled={disabled}
               onClick={action}
@@ -34,7 +32,7 @@ const ElementsPanel = ({ items }) => {
                 cleanup={['title']}
               />
               <span className="elements-panel-label">{label}</span>
-            </Col>
+            </button>
           );
         })}
       </Row>

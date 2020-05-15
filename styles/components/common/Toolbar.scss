@@ -1,20 +1,19 @@
 .toolbar {
   &-container {
+    height: 58vh;
     display: flex;
     background: $dark-night;
-    height: $toolbarHeight;
-    justify-content: center;
     padding: 58px 15px 58px 0;
   }
 
   &-tabs {
-    margin-right: auto;
+    margin-right: 0;
   }
 
   &-tab {
     @include reset-button;
-    @include make-fluid("min-width", 75px, 90px, $xl + 1, $mock, 90px, px);
-    @include make-fluid("min-height", 70px, 85px, $xl + 1, $mock, 67px, px);
+    @include make-fluid("width", 90px, 90px, $xl + 1, $mock, 90px, px);
+    @include make-fluid("height", 85px, 85px, $xl + 1, $mock, 67px, px);
 
     display: flex;
     flex-flow: column;
@@ -27,7 +26,7 @@
     cursor: pointer;
 
     &:not(:last-of-type) {
-      margin-bottom: 5px;
+      margin-bottom: 23px;
     }
 
     &-icon {
