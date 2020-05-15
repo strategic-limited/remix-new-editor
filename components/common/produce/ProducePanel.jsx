@@ -46,7 +46,7 @@ const ProducePanel = observer(({ items, tab, setActiveTab }) => {
       {items.map(({ label, action, icon, isActive, errorMessage, url }) => (
         url ? (
         // eslint-disable-next-line react/jsx-no-target-blank
-          <a key={`${label}-href`} href={url()} target="_blank">
+          <a key={`${label}-href`} href={url} target="_blank">
             {svgButton(label, action, isActive, errorMessage, icon, url)}
           </a>
         )
@@ -61,7 +61,7 @@ ProducePanel.propTypes = {
     label: PropTypes.string.isRequired,
     action: PropTypes.func.isRequired,
     icon: PropTypes.string.isRequired,
-    url: PropTypes.func,
+    url: PropTypes.string,
   })).isRequired,
   tab: PropTypes.string.isRequired,
   setActiveTab: PropTypes.func.isRequired,

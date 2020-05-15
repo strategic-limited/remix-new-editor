@@ -133,6 +133,7 @@ const Home = observer(() => {
     addElement,
     optinCodeEnabled,
     modified,
+    videoUrl,
   ]);
 
   return (

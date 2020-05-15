@@ -61,8 +61,6 @@ export default class ProjectStore extends BaseStore {
 
   @observable time = 0;
 
-  @observable videoUrl = () => openVideoUrl(this.item.url, this.getPersonalization());
-
   deleteItem = emitter.on(emitterActions.DELETE, id => {
     this.removeElement(id);
   });
@@ -905,6 +903,11 @@ export default class ProjectStore extends BaseStore {
   @computed
   get popcornElements() {
     return this.popcornObject.popcornElements;
+  }
+
+  @computed
+  get videoUrl() {
+    return openVideoUrl(this.item.url, this.getPersonalization());
   }
 
   @action
