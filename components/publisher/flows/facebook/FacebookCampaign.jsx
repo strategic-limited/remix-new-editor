@@ -17,6 +17,7 @@ import {
 import useProjectStore from '../../../hooks/useProjectStore';
 import CampaignStage from '../CampaignStage';
 import { isEnoughFans } from '../../../../lib/utils/social-campaigns';
+import { showError } from '../../../../../remix-go/services/alertService';
 
 const FacebookCampaign = observer(({
   collapseConductor,
@@ -94,7 +95,7 @@ const FacebookCampaign = observer(({
       collapseConductor();
 
       if (result.error_code) {
-        throw new Error(result.error_message);
+        showError(result.error_message);
       }
 
       if (embedLocation.key === FACEBOOK_PAGE) {
@@ -105,9 +106,10 @@ const FacebookCampaign = observer(({
         await linkToFbPage(project, selectedFbPage, queryString);
       }
     } catch (e) {
-      console.error(e);
+      showError(e.message);
+    } finally {
+      setLoading(false);
     }
-    setLoading(false);
     return project;
   }, [appId,
     collapseConductor,
@@ -212,7 +214,7 @@ const FacebookCampaign = observer(({
     } else {
       return nextStage();
     }
-  }, [canBypassStage, currentStage, nextStage, sharePost]);
+  }, [canBypassStage, currentStage, nextStage, setLoading, sharePost]);
 
   const bootstrapData = React.useMemo(() => {
     const permissions = embedLocation === FACEBOOK_PAGE

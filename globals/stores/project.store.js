@@ -604,6 +604,9 @@ export default class ProjectStore extends BaseStore {
       if (this.item.project.retargetForm) {
         this.retarget = this.item.project.retargetForm;
       }
+      if (this.item.project && this.item.project.allowedSocials) {
+        this.item.allowedSocials = this.item.project.allowedSocials;
+      }
     } catch (e) {
       this.item = DEFAULT_ITEM;
       this.setProjectData(this.item.project.data);
