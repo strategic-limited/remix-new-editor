@@ -131,6 +131,7 @@ const Home = observer(() => {
     addElement,
     optinCodeEnabled,
     modified,
+    allowedSocials,
   ]);
 
   return (

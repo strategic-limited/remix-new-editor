@@ -35,6 +35,8 @@ const DropButton = (
       if (needSaveAsset) {
         const element = await storeAsset(asset, type.toUpperCase());
         elements.push(element);
+      } else {
+        elements.push(asset);
       }
       return asset.url.match(/\.[0-9a-z]{1,5}$/)[0];
     }))

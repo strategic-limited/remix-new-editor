@@ -813,6 +813,9 @@ export default class ProjectStore extends BaseStore {
       const publishedMake = await this.publish(result._id);
       runInAction(() => {
         this.item = { ...this.item, ...result };
+        if (this.item.project.allowedSocials) {
+          this.item.allowedSocials = this.item.project.allowedSocials;
+        }
         this.item.contentUrl = publishedMake.contenturl;
         this.setProjectData(JSON.parse(this.item.project.data));
         this.modified = false;
