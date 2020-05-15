@@ -7,6 +7,8 @@ export default class UserStore {
 
   constructor(currentUser = {}) {
     this.currentUser = currentUser;
+
+    this.isfeatureEnabled = this.isfeatureEnabled.bind(this);
   }
 
   @computed
@@ -35,7 +37,7 @@ export default class UserStore {
   }
 
   isfeatureEnabled(feature) {
-    return this.isSuperAdmin || (
+    return (
       this.currentUser.features && this.currentUser.features[feature]
       && this.currentUser.features[feature].state === STATE.ENABLED);
   }

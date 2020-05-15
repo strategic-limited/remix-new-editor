@@ -6,18 +6,20 @@ import PropTypes from '../../../lib/PropTypes';
 
 import useUserStore from '../../hooks/useUserStore';
 
+import { FEATURES, LABEL_FEATURES as labelFeature } from '../../../lib/constants/features';
+
 const ElementsPanel = ({ items }) => {
-  const { isSuperAdmin, currentUser } = useUserStore();
+  const { isSuperAdmin, isfeatureEnabled } = useUserStore();
 
   return (
     <Container className="elements-panel-container">
       <Row className="elements-panel-inner-row">
         {items.map(({ label, icon, action, disabled }) => {
-          if (label === 'JSON' && !isSuperAdmin) {
+          if (label === labelFeature.JSON && !isSuperAdmin) {
             return;
           }
-          if (label === 'List Builder' && !isSuperAdmin
-            && currentUser.features.listBuilder.state !== 'enabled') {
+          if (label === labelFeature.List_Builder
+            && !isfeatureEnabled(FEATURES.LISTBUILDER)) {
             return;
           }
 
