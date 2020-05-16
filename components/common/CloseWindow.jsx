@@ -7,7 +7,7 @@ const CloseWindow = ({ children, isOpen, onClose, style, isArrow = true }) => {
   const transitions = useTransition(isOpen, null, {
     from: { transform: 'translateX(-100%)', opacity: '0' },
     enter: { transform: 'translateX(0%)', opacity: '1' },
-    leave: { transform: 'translateX(-100%)', opacity: '0' },
+    leave: { display: 'none' },
   });
 
   return transitions.map(({ item, key, props }) => (
