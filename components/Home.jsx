@@ -56,11 +56,15 @@ const Home = observer(() => {
   const {
     setLibraryType,
     openLowerThird,
-    wideWindow,
-    setWideWindow,
+    changeRadioButton,
     secondaryWindowType,
     openStickers,
     setSecondaryWindowType,
+    checkboxRight,
+    checkboxLeft,
+    radioButtonBottom,
+    openMediaButton,
+    isExpand,
   } = uiStore;
 
   const {
@@ -118,10 +122,11 @@ const Home = observer(() => {
         setLibraryType,
         openStickers,
         openLowerThird,
-        setWideWindow,
+        changeRadioButton,
         addElement,
         addRetargetForm,
         setSecondaryWindowType,
+        openMediaButton,
       },
       project: {
         allowedSocials,
@@ -136,13 +141,45 @@ const Home = observer(() => {
     openModal,
     closeModal,
     setLibraryType,
-    setWideWindow,
+    changeRadioButton,
     addElement,
     optinCodeEnabled,
     modified,
     videoUrl,
     userStore,
   ]);
+
+  const canvasWidth = () => {
+    if (checkboxRight && !checkboxLeft) {
+      return 6;
+    }
+
+    if (isExpand) {
+      return 11;
+    } else if (!checkboxRight && checkboxLeft) {
+      return 9;
+    } else if (checkboxRight && checkboxLeft) {
+      return 5;
+    } else {
+      return 5;
+    }
+  };
+
+  const toolsWidth = () => {
+    if (checkboxRight && !checkboxLeft) {
+      return 6;
+    }
+
+    if (isExpand) {
+      return 1;
+    } else if (!checkboxRight && checkboxLeft) {
+      return 3;
+    } else if (checkboxRight && checkboxLeft) {
+      return 7;
+    } else {
+      return 7;
+    }
+  };
 
   return (
     <React.Fragment>
@@ -183,19 +220,25 @@ const Home = observer(() => {
             color={LOADING_COLOR}
           />
           <Grid container className="controls">
-            <Grid item xs={7}>
+            <Grid item xs={toolsWidth()} style={{ minWidth: '105px' }}>
               <Grid container>
-                <Grid item xs={wideWindow ? 12 : 6}>
+
+                <Grid item xs={radioButtonBottom ? 12 : 6} style={{ maxWidth: radioButtonBottom ? '100%' : '23.3em', flexBasis: !radioButtonBottom && 'auto' }}>
                   <Toolbar
                     items={toolbarContent}
                   />
                 </Grid>
-                <Grid item xs={wideWindow ? false : 6} className="home__center">
-                  {SecondaryWindow}
-                </Grid>
+
+                {checkboxRight && (
+                  <Grid item xs={radioButtonBottom ? false : 6} className="home__center" style={{ flex: 1, maxWidth: 'none' }}>
+                    {SecondaryWindow}
+                  </Grid>
+                )}
+
               </Grid>
             </Grid>
-            <Grid item xs={5}>
+
+            <Grid item xs={canvasWidth()}>
               <Canvas />
             </Grid>
           </Grid>

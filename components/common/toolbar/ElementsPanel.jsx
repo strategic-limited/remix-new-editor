@@ -1,13 +1,25 @@
 import * as React from 'react';
-import { Col, Container, Row } from 'reactstrap';
+import { observer } from 'mobx-react';
+import { Container, Row } from 'reactstrap';
 import SVGInline from 'react-svg-inline';
 
 import PropTypes from '../../../lib/PropTypes';
 
 import useUserStore from '../../hooks/useUserStore';
+import useUIStore from '../../hooks/useUIStore';
 
-const ElementsPanel = ({ items }) => {
+const ElementsPanel = observer(({ items }) => {
   const { isSuperAdmin } = useUserStore();
+  const { checkboxLeft, openRightBlock } = useUIStore();
+
+  if (!checkboxLeft) {
+    return null;
+  }
+
+  const onClick = (action) => {
+    openRightBlock();
+    action();
+  };
 
   return (
     <Container className="elements-panel-container">
@@ -22,7 +34,7 @@ const ElementsPanel = ({ items }) => {
               key={label}
               className="elements-panel-button"
               disabled={disabled}
-              onClick={action}
+              onClick={() => onClick(action)}
               type="button"
             >
               <SVGInline
@@ -38,7 +50,7 @@ const ElementsPanel = ({ items }) => {
       </Row>
     </Container>
   );
-};
+});
 
 ElementsPanel.propTypes = {
   items: PropTypes.arrayOf(PropTypes.shape({

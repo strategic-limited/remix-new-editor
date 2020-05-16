@@ -1,14 +1,23 @@
 import React from 'react';
+import { observer } from 'mobx-react';
 import classnames from 'classnames';
 
 import PropTypes from '../../../lib/PropTypes';
 
-const Produce = ({ items, options: { tab, ...options } = {} }) => {
+import useUIStore from '../../hooks/useUIStore';
+
+const Produce = observer(({ items, options: { tab, ...options } = {} }) => {
   const defaultTab = tab || items[0].id;
   const [activeTab, setActiveTab] = React.useState(defaultTab);
 
+  const { radioButtonBottom } = useUIStore();
+
   const activeTabItem = items.find(i => i.id === activeTab);
   const { renderer: Panel, items: panelItems = [] } = activeTabItem;
+
+  if (!radioButtonBottom) {
+    return null;
+  }
 
   return (
     <div className="produce">
@@ -35,7 +44,7 @@ const Produce = ({ items, options: { tab, ...options } = {} }) => {
       />
     </div>
   );
-};
+});
 
 Produce.propTypes = {
   items: PropTypes.arrayOf(PropTypes.shape({

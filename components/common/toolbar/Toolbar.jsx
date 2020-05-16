@@ -17,25 +17,22 @@ const Toolbar = observer(({ items }) => {
   const {
     items: tabContent = [],
     renderer: TabRenderer,
-    func,
   } = items.find(i => i.id === id) || {};
-  const onClick = (label) => {
+
+  const onClick = (label, func) => {
+    func();
     setToolbarItem(label);
   };
-  React.useEffect(() => {
-    if (func) {
-      func();
-    }
-  }, [id]);
+
 
   return (
     <div className="toolbar-container">
       <div className="toolbar-tabs">
-        {items.map(({ label, icon, id: tabId }) => (
+        {items.map(({ label, icon, id: tabId, func }) => (
           <button
             className="toolbar-tab"
             key={label}
-            onClick={() => onClick(tabId)}
+            onClick={() => onClick(tabId, func)}
             type="button"
           >
             <SVGInline className="toolbar-tab-icon" classSuffix="-inline" svg={icon} cleanup={['title']} />

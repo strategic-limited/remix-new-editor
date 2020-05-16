@@ -41,13 +41,17 @@ export default class UIStore {
 
   @observable checkboxRight = false;
 
+  @observable isExpand = true;
+
   @action
   closeAllWindows = () => {
     this.radioButtonTop = false;
     this.radioButtonBottom = false;
     this.checkboxLeft = false;
     this.checkboxRight = false;
+    this.isExpand = true;
   };
+
   // window switching logic
 
   @observable toolbarItem = {
@@ -78,8 +82,8 @@ export default class UIStore {
   };
 
   @action
-  setLibraryType = (type, isWideWindow = false) => {
-    this.wideWindow = isWideWindow;
+  setLibraryType = (type) => {
+    this.openRightBlock();
     this.secondaryWindowType = type;
   };
 
@@ -109,8 +113,32 @@ export default class UIStore {
   };
 
   @action
-  setWideWindow = (value = false) => {
-    this.wideWindow = value;
+  openRightBlock = () => {
+    this.checkboxRight = true;
+  };
+
+  @action
+  changeRadioButton = (value) => {
+    this.isExpand = false;
+
+    if (value === 'top') {
+      this.radioButtonTop = true;
+      this.radioButtonBottom = false;
+      this.checkboxLeft = true;
+    } else {
+      this.radioButtonTop = false;
+      this.radioButtonBottom = true;
+      this.checkboxLeft = false;
+      this.setLibraryType(null);
+      this.checkboxRight = false;
+    }
+  };
+
+  @action
+  openMediaButton = (type) => {
+    this.radioButtonTop = true;
+    this.radioButtonBottom = false;
+    this.setLibraryType(type);
   };
 
   @action
