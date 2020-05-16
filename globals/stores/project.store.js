@@ -814,6 +814,7 @@ export default class ProjectStore extends BaseStore {
         this.setProjectData(JSON.parse(this.item.project.data));
         this.modified = false;
         this.isLoading = false;
+        this.releaseElement();
       });
     } catch (e) {
       this.isLoading = false;
