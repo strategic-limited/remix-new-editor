@@ -12,9 +12,20 @@ import CloseWindow from '../CloseWindow';
 
 const ElementsPanel = observer(({ items }) => {
   const { isSuperAdmin } = useUserStore();
-  const { checkboxLeft, toggleRightBlock, toggleLeftBlock } = useUIStore();
+  const {
+    checkboxLeft,
+    toggleRightBlock,
+    toggleLeftBlock,
+    prevStateProduce,
+    setPrevStateProduce,
+  } = useUIStore();
 
   if (!checkboxLeft) {
+    return null;
+  }
+
+  if (prevStateProduce) {
+    setPrevStateProduce(false);
     return null;
   }
 

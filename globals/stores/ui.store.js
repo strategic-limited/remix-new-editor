@@ -43,6 +43,8 @@ export default class UIStore {
 
   @observable isExpand = true;
 
+  @observable prevStateProduce = false;
+
   @action
   closeAllWindows = () => {
     this.radioButtonTop = false;
@@ -50,6 +52,11 @@ export default class UIStore {
     this.checkboxLeft = false;
     this.checkboxRight = false;
     this.toggleIsExpand(true);
+  };
+
+  @action
+  setPrevStateProduce = (value) => {
+    this.prevStateProduce = value;
   };
 
   // window switching logic
@@ -135,17 +142,20 @@ export default class UIStore {
       this.radioButtonTop = true;
       this.radioButtonBottom = false;
       this.checkboxLeft = true;
+      this.setPrevStateProduce(false);
     } else {
       this.checkboxLeft = true;
       this.checkboxRight = false;
       this.radioButtonBottom = true;
       this.radioButtonTop = false;
       this.secondaryWindowType = null;
+      this.prevStateProduce = true;
     }
   };
 
   @action
   openMediaButton = (type) => {
+    this.isExpand = false;
     this.radioButtonTop = true;
     this.radioButtonBottom = false;
     this.setLibraryType(type);
@@ -158,6 +168,7 @@ export default class UIStore {
 
   @action
   showProducePanel = (options) => {
+    this.setLibraryType(null, true);
     this.setToolbarItem(TOOLBARS.PRODUCE, options);
   };
 
