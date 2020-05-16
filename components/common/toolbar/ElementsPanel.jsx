@@ -8,47 +8,51 @@ import PropTypes from '../../../lib/PropTypes';
 import useUserStore from '../../hooks/useUserStore';
 import useUIStore from '../../hooks/useUIStore';
 
+import CloseWindow from '../CloseWindow';
+
 const ElementsPanel = observer(({ items }) => {
   const { isSuperAdmin } = useUserStore();
-  const { checkboxLeft, openRightBlock } = useUIStore();
+  const { checkboxLeft, toggleRightBlock, toggleLeftBlock } = useUIStore();
 
   if (!checkboxLeft) {
     return null;
   }
 
   const onClick = (action) => {
-    openRightBlock();
+    toggleRightBlock();
     action();
   };
 
   return (
-    <Container className="elements-panel-container">
-      <Row className="elements-panel-inner-row">
-        {items.map(({ label, icon, action, disabled }) => {
-          if (label === 'JSON' && !isSuperAdmin) {
-            return;
-          }
+    <CloseWindow onClose={() => toggleLeftBlock(false)} isOpen={checkboxLeft}>
+      <Container className="elements-panel-container">
+        <Row className="elements-panel-inner-row">
+          {items.map(({ label, icon, action, disabled }) => {
+            if (label === 'JSON' && !isSuperAdmin) {
+              return;
+            }
 
-          return (
-            <button
-              key={label}
-              className="elements-panel-button"
-              disabled={disabled}
-              onClick={() => onClick(action)}
-              type="button"
-            >
-              <SVGInline
-                className="elements-panel-icon"
-                classSuffix="-inline"
-                svg={icon}
-                cleanup={['title']}
-              />
-              <span className="elements-panel-label">{label}</span>
-            </button>
-          );
-        })}
-      </Row>
-    </Container>
+            return (
+              <button
+                key={label}
+                className="elements-panel-button"
+                disabled={disabled}
+                onClick={() => onClick(action)}
+                type="button"
+              >
+                <SVGInline
+                  className="elements-panel-icon"
+                  classSuffix="-inline"
+                  svg={icon}
+                  cleanup={['title']}
+                />
+                <span className="elements-panel-label">{label}</span>
+              </button>
+            );
+          })}
+        </Row>
+      </Container>
+    </CloseWindow>
   );
 });
 

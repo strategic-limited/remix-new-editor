@@ -18,7 +18,7 @@ const Canvas = observer(() => {
   const projectStore = useProjectStore();
   const uiStore = useUIStore();
   const { item: { ratio: { width, height } = DEFAULT_RATIO }, runTextfill } = projectStore;
-  const { hasGuidLines, checkboxLeft, checkboxRight, isExpand } = uiStore;
+  const { hasGuidLines, checkboxLeft, checkboxRight, isExpand, radioButtonBottom } = uiStore;
   const [style, setStyle] = React.useState({});
   const [fontSize, setFontSize] = React.useState(DEFAULT_FONT_SIZE);
   const [windowWidth, windowHeight] = useWindowSize();
@@ -38,7 +38,15 @@ const Canvas = observer(() => {
       setStyle(sideIndent > 0 ? { margin: `${marginTop}px ${sideIndent + marginLeft}px` }
         : { margin: `${((maxHeight - (maxWidth / aspectRatio))) / 2 + marginTop}px ${marginLeft}px` });
     }
-  }, [aspectRatio, windowWidth, windowHeight, checkboxLeft, checkboxRight, isExpand]);
+  }, [
+    aspectRatio,
+    windowWidth,
+    windowHeight,
+    checkboxLeft,
+    checkboxRight,
+    isExpand,
+    radioButtonBottom,
+  ]);
 
   useEffect(() => {
     if (wrapper.current) {

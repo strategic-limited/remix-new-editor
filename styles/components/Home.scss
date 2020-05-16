@@ -4,6 +4,8 @@
   }
 }
 .home {
+  display: flex;
+  flex-direction: column;
   background: $dark-twinlight;
   min-height: 100vh;
   padding-left: 0;

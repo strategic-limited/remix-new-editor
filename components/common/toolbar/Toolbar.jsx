@@ -5,8 +5,10 @@ import SVGInline from 'react-svg-inline';
 import PropTypes from '../../../lib/PropTypes';
 import useUIStore from '../../hooks/useUIStore';
 
+import arrowIcon from '../../../public/static/svgImages/common/arrow-back.svg';
+
 const Toolbar = observer(({ items }) => {
-  const { toolbarItem: { id, options }, setToolbarItem } = useUIStore();
+  const { toolbarItem: { id, options }, setToolbarItem, isExpand } = useUIStore();
 
   React.useEffect(() => {
     if (items && items.length && !id) {
@@ -37,6 +39,7 @@ const Toolbar = observer(({ items }) => {
           >
             <SVGInline className="toolbar-tab-icon" classSuffix="-inline" svg={icon} cleanup={['title']} />
             <span className="toolbar-tab-title">{label}</span>
+            {isExpand && <SVGInline className="toolbar-arrow-icon" svg={arrowIcon} cleanup={['title']} />}
           </button>
         ))}
       </div>

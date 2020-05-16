@@ -49,7 +49,7 @@ export default class UIStore {
     this.radioButtonBottom = false;
     this.checkboxLeft = false;
     this.checkboxRight = false;
-    this.isExpand = true;
+    this.toggleIsExpand(true);
   };
 
   // window switching logic
@@ -83,7 +83,7 @@ export default class UIStore {
 
   @action
   setLibraryType = (type) => {
-    this.openRightBlock();
+    this.toggleRightBlock();
     this.secondaryWindowType = type;
   };
 
@@ -113,22 +113,32 @@ export default class UIStore {
   };
 
   @action
-  openRightBlock = () => {
-    this.checkboxRight = true;
+  toggleLeftBlock = (isOpen = true) => {
+    this.checkboxLeft = isOpen;
+  };
+
+  @action
+  toggleRightBlock = (isOpen = true) => {
+    this.checkboxRight = isOpen;
+  };
+
+  @action
+  toggleIsExpand = (value = true) => {
+    this.isExpand = value;
   };
 
   @action
   changeRadioButton = (value) => {
-    this.isExpand = false;
+    this.toggleIsExpand(false);
 
     if (value === 'top') {
       this.radioButtonTop = true;
       this.radioButtonBottom = false;
       this.checkboxLeft = true;
     } else {
-      this.radioButtonTop = false;
       this.radioButtonBottom = true;
-      this.checkboxLeft = false;
+      this.checkboxLeft = true;
+      this.radioButtonTop = false;
       this.setLibraryType(null);
       this.checkboxRight = false;
     }

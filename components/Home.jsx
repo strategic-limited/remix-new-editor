@@ -28,6 +28,7 @@ import { CANVAS_SIZES } from '../lib/constants/media';
 import { DEFAULT_RATIO } from '../lib/constants/project';
 import { LOADING_COLOR, WINDOW_TYPES } from '../lib/constants/ui';
 import { ROUTES } from '../lib/constants/routing';
+import CloseWindow from './common/CloseWindow';
 
 const Home = observer(() => {
   const { pathname, query: { project, remix }, push } = useRouter();
@@ -65,6 +66,7 @@ const Home = observer(() => {
     radioButtonBottom,
     openMediaButton,
     isExpand,
+    toggleRightBlock,
   } = uiStore;
 
   const {
@@ -156,9 +158,9 @@ const Home = observer(() => {
 
     if (isExpand) {
       return 11;
-    } else if (!checkboxRight && checkboxLeft) {
+    } else if (!checkboxRight && checkboxLeft && !radioButtonBottom) {
       return 9;
-    } else if (checkboxRight && checkboxLeft) {
+    } else if ((checkboxRight && checkboxLeft) || radioButtonBottom) {
       return 5;
     } else {
       return 5;
@@ -172,9 +174,9 @@ const Home = observer(() => {
 
     if (isExpand) {
       return 1;
-    } else if (!checkboxRight && checkboxLeft) {
+    } else if (!checkboxRight && checkboxLeft && !radioButtonBottom) {
       return 3;
-    } else if (checkboxRight && checkboxLeft) {
+    } else if ((checkboxRight && checkboxLeft) || radioButtonBottom) {
       return 7;
     } else {
       return 7;
@@ -231,7 +233,9 @@ const Home = observer(() => {
 
                 {checkboxRight && (
                   <Grid item xs={radioButtonBottom ? false : 6} className="home__center" style={{ flex: 1, maxWidth: 'none' }}>
-                    {SecondaryWindow}
+                    <CloseWindow onClose={() => toggleRightBlock(false)} isOpen={checkboxRight}>
+                      {SecondaryWindow}
+                    </CloseWindow>
                   </Grid>
                 )}
 

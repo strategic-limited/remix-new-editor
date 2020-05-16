@@ -3,7 +3,6 @@
     //max-width: 23.3em;
     height: $toolbarHeight;
     display: flex;
-    background: $dark-night;
     padding: 58px 15px 58px 0;
   }
 
@@ -15,7 +14,7 @@
     @include reset-button;
     @include make-fluid("width", 90px, 90px, $xl + 1, $mock, 90px, px);
     @include make-fluid("height", 85px, 85px, $xl + 1, $mock, 67px, px);
-
+    position: relative;
     display: flex;
     flex-flow: column;
     align-items: center;
@@ -36,6 +35,14 @@
       max-height: 3.08em;
       margin-bottom: 0.42em;
     }
+  }
+
+  &-arrow-icon {
+    width: 15px;
+    position: absolute;
+    top: 50%;
+    right: -25px;
+    transform: translateY(-50%) rotate(180deg);
   }
 }
 

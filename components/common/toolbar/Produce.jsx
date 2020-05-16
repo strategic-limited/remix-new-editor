@@ -6,11 +6,13 @@ import PropTypes from '../../../lib/PropTypes';
 
 import useUIStore from '../../hooks/useUIStore';
 
+import CloseWindow from '../CloseWindow';
+
 const Produce = observer(({ items, options: { tab, ...options } = {} }) => {
   const defaultTab = tab || items[0].id;
   const [activeTab, setActiveTab] = React.useState(defaultTab);
 
-  const { radioButtonBottom } = useUIStore();
+  const { radioButtonBottom, checkboxLeft, toggleLeftBlock, toggleIsExpand } = useUIStore();
 
   const activeTabItem = items.find(i => i.id === activeTab);
   const { renderer: Panel, items: panelItems = [] } = activeTabItem;
@@ -19,30 +21,37 @@ const Produce = observer(({ items, options: { tab, ...options } = {} }) => {
     return null;
   }
 
+  const onClose = () => {
+    toggleLeftBlock(false);
+    toggleIsExpand();
+  };
+
   return (
-    <div className="produce">
-      <div className="produce__tabs">
-        {items.map(({ label, id }) => (
-          <button
-            key={label}
-            onClick={() => setActiveTab(id)}
-            type="button"
-            className={classnames(
-              'produce__tab',
-              { 'produce__tab-active': activeTabItem && activeTabItem.id === id },
-            )}
-          >
-            <span className="toolbar__tab-title">{label}</span>
-          </button>
-        ))}
+    <CloseWindow onClose={onClose} isOpen={checkboxLeft}>
+      <div className="produce">
+        <div className="produce__tabs">
+          {items.map(({ label, id }) => (
+            <button
+              key={label}
+              onClick={() => setActiveTab(id)}
+              type="button"
+              className={classnames(
+                'produce__tab',
+                { 'produce__tab-active': activeTabItem && activeTabItem.id === id },
+              )}
+            >
+              <span className="toolbar__tab-title">{label}</span>
+            </button>
+          ))}
+        </div>
+        <Panel
+          items={panelItems}
+          setActiveTab={setActiveTab}
+          tab={items[1].id}
+          options={options}
+        />
       </div>
-      <Panel
-        items={panelItems}
-        setActiveTab={setActiveTab}
-        tab={items[1].id}
-        options={options}
-      />
-    </div>
+    </CloseWindow>
   );
 });
 
