@@ -4,6 +4,7 @@ import classnames from 'classnames';
 import SVGInline from 'react-svg-inline';
 
 import useUIStore from '../hooks/useUIStore';
+import useProjectStore from '../hooks/useProjectStore';
 
 import expandIcon from '../../public/static/svgImages/header/expand.svg';
 
@@ -18,6 +19,8 @@ const ExpandButton = observer(() => {
     closeAllWindows,
   } = useUIStore();
 
+  const { releaseElement } = useProjectStore();
+
   useEffect(() => {
     if (!radioButtonTop && !radioButtonBottom && !checkboxLeft && !checkboxRight) {
       setIsActive(true);
@@ -26,10 +29,15 @@ const ExpandButton = observer(() => {
     }
   }, [radioButtonTop, radioButtonBottom, checkboxLeft, checkboxRight]);
 
+  const onCLick = () => {
+    closeAllWindows();
+    releaseElement();
+  };
+
   return (
     <button
       className={classnames('expandButton', { 'expandButton-active': isActive })}
-      onClick={closeAllWindows}
+      onClick={onCLick}
     >
       <SVGInline
         className="expandButton-icon"

@@ -10,6 +10,7 @@ export default class UIStore {
       () => {
         if (this.projectStore.activeElementId && this.projectStore.element
           && Object.values(POPCORN_ELEMENT_TYPES).includes(this.projectStore.element.type)) {
+          this.toggleRightBlock();
           this.secondaryWindowType = WINDOW_TYPES.SETTING;
         } else if (this.projectStore.activeElementId
           && this.projectStore.retarget
