@@ -8,7 +8,7 @@ const ElementsPanel = ({ items }) => (
   <Container className="elements-panel-container">
     <Row className="elements-panel-inner-row">
       {items.map(({ label, icon, action, disabled, hidden }) => {
-        if (hidden) return;
+        if (hidden) return <div />;
 
         return (
           <Col
