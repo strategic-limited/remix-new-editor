@@ -14,5 +14,6 @@
   .embed-wrapper {
     position: relative;
     flex-grow: 1;
+    transition: all 0.25s linear;
   }
 }
