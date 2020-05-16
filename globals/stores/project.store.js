@@ -94,7 +94,6 @@ export default class ProjectStore extends BaseStore {
 
   @action
   createRetargetForm = (initialOptions) => {
-    console.log(this);
     const { type } = initialOptions;
     const popcornFunctions = window.Popcorn.compositions.retargetForm();
     const manifest = window.Popcorn.manifest.retargetForm;
@@ -131,7 +130,6 @@ export default class ProjectStore extends BaseStore {
 
   @action
   addRetargetForm = (retargetForm) => {
-    console.log(this);
     if (!this.retarget) {
       this.createRetargetForm(retargetForm);
       this.retarget.start();
@@ -605,7 +603,6 @@ export default class ProjectStore extends BaseStore {
           },
         });
       this.setProjectData(JSON.parse(this.item.project.data));
-      console.log(this);
       if (this.item.project.retargetForm) {
         this.retarget = this.item.project.retargetForm;
       }
