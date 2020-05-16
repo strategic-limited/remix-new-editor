@@ -1,7 +1,7 @@
 .toolbar {
   &-container {
     max-width: 23.3em;
-    height: 58vh;
+    height: $toolbarHeight;
     display: flex;
     background: $dark-night;
     padding: 58px 15px 58px 0;

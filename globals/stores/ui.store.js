@@ -32,6 +32,24 @@ export default class UIStore {
     );
   }
 
+  // window switching logic
+  @observable radioButtonTop = false;
+
+  @observable radioButtonBottom = false;
+
+  @observable checkboxLeft = false;
+
+  @observable checkboxRight = false;
+
+  @action
+  closeAllWindows = () => {
+    this.radioButtonTop = false;
+    this.radioButtonBottom = false;
+    this.checkboxLeft = false;
+    this.checkboxRight = false;
+  };
+  // window switching logic
+
   @observable toolbarItem = {
     id: null,
     options: {},

@@ -1,0 +1,14 @@
+.action-block {
+  width: 96vw;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  &__elemenst {
+    width: 58%;
+  }
+
+  &__canvas {
+    flex: 1;
+  }
+}
