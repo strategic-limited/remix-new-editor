@@ -136,11 +136,11 @@ export default class UIStore {
       this.radioButtonBottom = false;
       this.checkboxLeft = true;
     } else {
-      this.radioButtonBottom = true;
       this.checkboxLeft = true;
-      this.radioButtonTop = false;
-      this.setLibraryType(null);
       this.checkboxRight = false;
+      this.radioButtonBottom = true;
+      this.radioButtonTop = false;
+      this.secondaryWindowType = null;
     }
   };
 
@@ -158,7 +158,6 @@ export default class UIStore {
 
   @action
   showProducePanel = (options) => {
-    this.setLibraryType(null, true);
     this.setToolbarItem(TOOLBARS.PRODUCE, options);
   };
 

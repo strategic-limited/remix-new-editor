@@ -231,7 +231,7 @@ const Home = observer(() => {
                   />
                 </Grid>
 
-                {checkboxRight && (
+                {checkboxRight && !radioButtonBottom && (
                   <Grid item xs={radioButtonBottom ? false : 6} className="home__center" style={{ flex: 1, maxWidth: 'none' }}>
                     <CloseWindow onClose={() => toggleRightBlock(false)} isOpen={checkboxRight}>
                       {SecondaryWindow}

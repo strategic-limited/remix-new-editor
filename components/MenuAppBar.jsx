@@ -37,7 +37,7 @@ const MenuAppBar = observer(() => {
     item,
   } = useProjectStore();
   // const { openModal } = useModalStore();
-  const { showProducePanel, setInitialView } = useUIStore();
+  const { showProducePanel, setInitialView, changeRadioButton } = useUIStore();
 
   // const menu = React.useMemo(() => {
   //   const projectAdminMenu = [
@@ -56,7 +56,8 @@ const MenuAppBar = observer(() => {
       if (errors) {
         switch (true) {
           case errors.title: {
-            return showProducePanel({ tab: PRODUCE_TABS.SETTINGS, focusTitle: true });
+            changeRadioButton('bottom');
+            return showProducePanel({ tab: PRODUCE_TABS.SETTINGS });
           }
           default: {
             return showError('The project is not valid.');
