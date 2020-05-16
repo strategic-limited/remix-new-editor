@@ -8,12 +8,13 @@ import useUIStore from '../hooks/useUIStore';
 import useProjectStore from '../hooks/useProjectStore';
 
 import { DEFAULT_TABS, CUSTOM_TABS } from '../../lib/constants/settings';
+import CloseButton from './CloseButton';
 
 const SettingsEditor = observer(() => {
   const [activeTab, setTab] = useState(0);
 
   const { element, retarget, activeElementId } = useProjectStore();
-  const { closeSecondaryWindow } = useUIStore();
+  const { closeSecondaryWindow, toggleRightBlock } = useUIStore();
 
   const currentElement = useMemo(() => {
     if (retarget) {
@@ -54,6 +55,8 @@ const SettingsEditor = observer(() => {
           />
         )}
       </div>
+
+      <CloseButton onClick={() => toggleRightBlock(false)} />
     </div>
   );
 });

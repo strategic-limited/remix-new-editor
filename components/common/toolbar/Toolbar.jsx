@@ -45,7 +45,6 @@ const Toolbar = observer(({ items }) => {
               <AnimatedWindow
                 isOpen={isExpand}
                 style={{ position: 'absolute' }}
-                isArrow={false}
               >
                 <SVGInline className="toolbar-arrow-icon" svg={arrowIcon} cleanup={['title']} />
               </AnimatedWindow>

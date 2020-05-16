@@ -36,7 +36,7 @@ const ElementsPanel = observer(({ items }) => {
   };
 
   return (
-    <AnimatedWindow isOpen={checkboxLeft} isArrow={false}>
+    <AnimatedWindow isOpen={checkboxLeft}>
       <Container className="elements-panel-container">
         <Row className="elements-panel-inner-row">
           {items.map(({ label, icon, action, disabled }) => {

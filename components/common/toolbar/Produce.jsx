@@ -7,12 +7,18 @@ import PropTypes from '../../../lib/PropTypes';
 import useUIStore from '../../hooks/useUIStore';
 
 import AnimatedWindow from '../AnimatedWindow';
+import CloseButton from '../CloseButton';
 
 const Produce = observer(({ items, options: { tab, ...options } = {} }) => {
   const defaultTab = tab || items[0].id;
   const [activeTab, setActiveTab] = React.useState(defaultTab);
 
-  const { radioButtonBottom, checkboxLeft, toggleLeftBlock, toggleIsExpand } = useUIStore();
+  const {
+    radioButtonBottom,
+    checkboxLeft,
+    toggleLeftBlock,
+    toggleIsExpand,
+  } = useUIStore();
 
   const activeTabItem = items.find(i => i.id === activeTab);
   const { renderer: Panel, items: panelItems = [] } = activeTabItem;
@@ -27,7 +33,7 @@ const Produce = observer(({ items, options: { tab, ...options } = {} }) => {
   };
 
   return (
-    <AnimatedWindow onClose={onClose} isOpen={checkboxLeft}>
+    <AnimatedWindow isOpen={checkboxLeft}>
       <div className="produce">
         <div className="produce__tabs">
           {items.map(({ label, id }) => (
@@ -50,6 +56,8 @@ const Produce = observer(({ items, options: { tab, ...options } = {} }) => {
           tab={items[1].id}
           options={options}
         />
+
+        <CloseButton onClick={onClose} />
       </div>
     </AnimatedWindow>
   );

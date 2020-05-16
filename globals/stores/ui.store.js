@@ -17,6 +17,7 @@ export default class UIStore {
           && this.projectStore.retarget.showedForm) {
           this.secondaryWindowType = WINDOW_TYPES.SETTING;
         } else {
+          this.toggleRightBlock(false);
           this.secondaryWindowType = null;
         }
       },

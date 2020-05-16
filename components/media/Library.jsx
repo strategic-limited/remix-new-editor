@@ -21,6 +21,7 @@ import Tabs from '../common/library/Tabs';
 import ProviderList from '../common/library/ProviderList';
 import LibraryContent from '../common/library/LibraryContent';
 import { LibrarySpinner } from './Loader';
+import CloseButton from '../common/CloseButton';
 
 import useUIStore from '../hooks/useUIStore';
 import useUserStore from '../hooks/useUserStore';
@@ -38,6 +39,7 @@ const Library = observer(() => {
     updateElementInLibrary,
     setUpdateElementInLibrary,
     openSettings,
+    toggleRightBlock,
   } = uiStore;
 
   const {
@@ -347,6 +349,8 @@ const Library = observer(() => {
             )}
         </div>
       </div>
+
+      <CloseButton onClick={() => toggleRightBlock(false)} />
     </div>
   );
 });
