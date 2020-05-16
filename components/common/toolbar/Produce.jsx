@@ -6,7 +6,7 @@ import PropTypes from '../../../lib/PropTypes';
 
 import useUIStore from '../../hooks/useUIStore';
 
-import CloseWindow from '../CloseWindow';
+import AnimatedWindow from '../AnimatedWindow';
 
 const Produce = observer(({ items, options: { tab, ...options } = {} }) => {
   const defaultTab = tab || items[0].id;
@@ -27,7 +27,7 @@ const Produce = observer(({ items, options: { tab, ...options } = {} }) => {
   };
 
   return (
-    <CloseWindow onClose={onClose} isOpen={checkboxLeft}>
+    <AnimatedWindow onClose={onClose} isOpen={checkboxLeft}>
       <div className="produce">
         <div className="produce__tabs">
           {items.map(({ label, id }) => (
@@ -51,7 +51,7 @@ const Produce = observer(({ items, options: { tab, ...options } = {} }) => {
           options={options}
         />
       </div>
-    </CloseWindow>
+    </AnimatedWindow>
   );
 });
 

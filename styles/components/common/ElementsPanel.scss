@@ -8,6 +8,10 @@
     overflow-x: hidden;
     padding-left: 0;
     margin: 0;
+
+    .close-button {
+      top: calc(50% - 10.5px);
+    }
   }
 
   &-inner-row {

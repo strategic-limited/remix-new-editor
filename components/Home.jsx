@@ -28,7 +28,7 @@ import { CANVAS_SIZES } from '../lib/constants/media';
 import { DEFAULT_RATIO } from '../lib/constants/project';
 import { LOADING_COLOR, WINDOW_TYPES } from '../lib/constants/ui';
 import { ROUTES } from '../lib/constants/routing';
-import CloseWindow from './common/CloseWindow';
+import AnimatedWindow from './common/AnimatedWindow';
 
 const Home = observer(() => {
   const { pathname, query: { project, remix }, push } = useRouter();
@@ -233,9 +233,9 @@ const Home = observer(() => {
 
                 {checkboxRight && !radioButtonBottom && (
                   <Grid item xs={radioButtonBottom ? false : 6} className="home__center" style={{ flex: 1, maxWidth: 'none' }}>
-                    <CloseWindow onClose={() => toggleRightBlock(false)} isOpen={checkboxRight}>
+                    <AnimatedWindow onClose={() => toggleRightBlock(false)} isOpen={checkboxRight}>
                       {SecondaryWindow}
-                    </CloseWindow>
+                    </AnimatedWindow>
                   </Grid>
                 )}
 

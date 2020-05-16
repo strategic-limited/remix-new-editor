@@ -8,7 +8,8 @@ import PropTypes from '../../../lib/PropTypes';
 import useUserStore from '../../hooks/useUserStore';
 import useUIStore from '../../hooks/useUIStore';
 
-import CloseWindow from '../CloseWindow';
+import AnimatedWindow from '../AnimatedWindow';
+import CloseButton from '../CloseButton';
 
 const ElementsPanel = observer(({ items }) => {
   const { isSuperAdmin } = useUserStore();
@@ -35,7 +36,7 @@ const ElementsPanel = observer(({ items }) => {
   };
 
   return (
-    <CloseWindow onClose={() => toggleLeftBlock(false)} isOpen={checkboxLeft}>
+    <AnimatedWindow isOpen={checkboxLeft} isArrow={false}>
       <Container className="elements-panel-container">
         <Row className="elements-panel-inner-row">
           {items.map(({ label, icon, action, disabled }) => {
@@ -62,8 +63,9 @@ const ElementsPanel = observer(({ items }) => {
             );
           })}
         </Row>
+        <CloseButton onClick={() => toggleLeftBlock(false)} />
       </Container>
-    </CloseWindow>
+    </AnimatedWindow>
   );
 });
 
