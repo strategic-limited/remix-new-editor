@@ -45,7 +45,7 @@ const Content = () => {
     addPreset,
     presetsTLItemsForDelete,
     setPresetsTLForDelete,
-    deletePreset,
+    deleteTLPreset,
   } = useMediaStore();
 
   const isReady = React.useMemo(() => (
@@ -153,7 +153,7 @@ const Content = () => {
   };
 
   const bulkDeleteItems = (unmount) => {
-    deletePreset()
+    deleteTLPreset()
       .then(() => {
         if (!unmount) {
           setItems([]);
