@@ -7,8 +7,6 @@ export default class UserStore {
 
   constructor(currentUser = {}) {
     this.currentUser = currentUser;
-
-    this.isfeatureEnabled = this.isfeatureEnabled.bind(this);
   }
 
   @computed
@@ -36,11 +34,9 @@ export default class UserStore {
       || 'https://stuff.webmaker.org/avatars/webmaker-avatar-200x200.png';
   }
 
-  isfeatureEnabled(feature) {
-    return (
-      this.currentUser.features && this.currentUser.features[feature]
-      && this.currentUser.features[feature].state === STATE.ENABLED);
-  }
+  isfeatureEnabled = (feature) => this.isSuperAdmin || (
+    this.currentUser.features && this.currentUser.features[feature]
+    && this.currentUser.features[feature].state === STATE.ENABLED)
 
   @computed
   get optinCodeEnabled() {

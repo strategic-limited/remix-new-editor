@@ -55,12 +55,12 @@ const FieldsTab = ({ values, fields, onChange }) => {
     }
   };
 
-  const isUndefined = (itemValue) => typeof (itemValue) !== 'undefined';
+  const isValuePresent = (itemValue) => typeof (itemValue) !== 'undefined';
 
   return (
     <div className="retarget-fields-tab">
       <FieldBuilder
-        value={isUndefined(values.caption) ? values.caption : fields.caption.default}
+        value={isValuePresent(values.caption) ? values.caption : fields.caption.default}
         onChange={onChange}
         {...fields.caption}
       />
@@ -81,7 +81,7 @@ const FieldsTab = ({ values, fields, onChange }) => {
             onChange={(v) => handleChangeInput(v, item.id)}
           />
           <FieldBuilder
-            value={isUndefined(values.elements) ? values.elements : fields.elements.default}
+            value={isValuePresent(values.elements) ? values.elements : fields.elements.default}
             {...fields.elements}
             onChange={(v) => handleChangeInput(v, item.id)}
           />
@@ -102,7 +102,7 @@ const FieldsTab = ({ values, fields, onChange }) => {
         <button className="addfield-container-button" onClick={() => addField()}>+ Add Field</button>
       </div>
       <FieldBuilder
-        value={isUndefined(values.privacyDisclaimer)
+        value={isValuePresent(values.privacyDisclaimer)
           ? values.privacyDisclaimer
           : fields.privacyDisclaimer.default}
         onChange={onChange}
@@ -122,7 +122,7 @@ const FieldsTab = ({ values, fields, onChange }) => {
         className="input-field-conatainer"
       />
       <FieldBuilder
-        value={isUndefined(values.btnText) ? values.btnText : fields.btnText.default}
+        value={isValuePresent(values.btnText) ? values.btnText : fields.btnText.default}
         onChange={onChange}
         {...fields.btnText}
         className="input-field-conatainer"

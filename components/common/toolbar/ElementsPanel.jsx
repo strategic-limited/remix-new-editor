@@ -18,7 +18,7 @@ const ElementsPanel = ({ items }) => {
           if (label === labelFeature.JSON && !isSuperAdmin) {
             return;
           }
-          if (label === labelFeature.List_Builder
+          if (label === labelFeature.LIST_BUILDER
             && !isfeatureEnabled(FEATURES.LISTBUILDER)) {
             return;
           }

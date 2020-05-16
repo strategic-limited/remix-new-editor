@@ -94,6 +94,7 @@ export default class ProjectStore extends BaseStore {
 
   @action
   createRetargetForm = (initialOptions) => {
+    console.log(this);
     const { type } = initialOptions;
     const popcornFunctions = window.Popcorn.compositions.retargetForm();
     const manifest = window.Popcorn.manifest.retargetForm;
@@ -130,6 +131,7 @@ export default class ProjectStore extends BaseStore {
 
   @action
   addRetargetForm = (retargetForm) => {
+    console.log(this);
     if (!this.retarget) {
       this.createRetargetForm(retargetForm);
       this.retarget.start();
@@ -603,6 +605,7 @@ export default class ProjectStore extends BaseStore {
           },
         });
       this.setProjectData(JSON.parse(this.item.project.data));
+      console.log(this);
       if (this.item.project.retargetForm) {
         this.retarget = this.item.project.retargetForm;
       }
@@ -773,10 +776,8 @@ export default class ProjectStore extends BaseStore {
       return;
     }
     this.isLoading = true;
-    const retarget = {
-      retargetForm: {
-        showed: false,
-      },
+    const retargetForm = {
+      showed: false,
     };
     try {
       const path = this.item._id
@@ -784,15 +785,10 @@ export default class ProjectStore extends BaseStore {
         : '/api/users/me/makes';
       let serializedData = this.serializeProject();
       if (this.retarget && this.activeElementId === this.retarget.id) {
-        retarget.retargetForm.showed = true;
-        retarget.retargetForm = {
-          ...retarget.retargetForm,
-          options: { ...this.retarget.options },
-        };
-        serializedData = { ...serializedData, ...retarget };
-      } else {
-        serializedData = { ...serializedData, ...retarget };
+        retargetForm.showed = true;
+        retargetForm.options = { ...this.retarget.options };
       }
+      serializedData = { retargetForm, ...serializedData };
       const result = await this.request(
         path, {
           method: this.item._id ? 'PATCH' : 'POST',
@@ -807,7 +803,6 @@ export default class ProjectStore extends BaseStore {
             thumbnail: serializedData.thumbnail,
             remixedFrom: serializedData.source,
             tags: serializedData.tags,
-            retarget,
           },
         });
       const publishedMake = await this.publish(result._id);
