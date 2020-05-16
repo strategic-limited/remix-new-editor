@@ -7,6 +7,8 @@ import useUIStore from '../../hooks/useUIStore';
 
 import arrowIcon from '../../../public/static/svgImages/common/arrow-back.svg';
 
+import CloseWindow from '../CloseWindow';
+
 const Toolbar = observer(({ items }) => {
   const { toolbarItem: { id, options }, setToolbarItem, isExpand } = useUIStore();
 
@@ -39,7 +41,15 @@ const Toolbar = observer(({ items }) => {
           >
             <SVGInline className="toolbar-tab-icon" classSuffix="-inline" svg={icon} cleanup={['title']} />
             <span className="toolbar-tab-title">{label}</span>
-            {isExpand && <SVGInline className="toolbar-arrow-icon" svg={arrowIcon} cleanup={['title']} />}
+            {isExpand && (
+              <CloseWindow
+                isOpen={isExpand}
+                style={{ position: 'absolute' }}
+                isArrow={false}
+              >
+                <SVGInline className="toolbar-arrow-icon" svg={arrowIcon} cleanup={['title']} />
+              </CloseWindow>
+            )}
           </button>
         ))}
       </div>

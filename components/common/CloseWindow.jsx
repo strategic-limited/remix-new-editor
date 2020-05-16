@@ -3,7 +3,7 @@ import { animated, useTransition } from 'react-spring';
 
 import CloseButton from './CloseButton';
 
-const CloseWindow = ({ children, isOpen, onClose }) => {
+const CloseWindow = ({ children, isOpen, onClose, style, isArrow = true }) => {
   const transitions = useTransition(isOpen, null, {
     from: { transform: 'translateX(-100%)', opacity: '0' },
     enter: { transform: 'translateX(0%)', opacity: '1' },
@@ -14,10 +14,10 @@ const CloseWindow = ({ children, isOpen, onClose }) => {
     item && (
     <animated.div
       key={key}
-      style={{ ...props, position: 'relative', width: '100%', height: '100%' }}
+      style={{ ...props, position: 'relative', width: '100%', height: '100%', ...style }}
     >
       {children}
-      <CloseButton onClick={onClose} />
+      {isArrow && <CloseButton onClick={onClose} />}
     </animated.div>
     )
   ));
