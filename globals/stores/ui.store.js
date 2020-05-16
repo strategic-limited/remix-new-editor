@@ -131,6 +131,9 @@ export default class UIStore {
 
   @action
   toggleRightBlock = (isOpen = true) => {
+    if (!this.checkboxLeft) {
+      this.isExpand = true;
+    }
     this.closeSecondaryWindow();
     this.checkboxRight = isOpen;
   };
