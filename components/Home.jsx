@@ -66,7 +66,6 @@ const Home = observer(() => {
     radioButtonBottom,
     openMediaButton,
     isExpand,
-    toggleRightBlock,
   } = uiStore;
 
   const {
