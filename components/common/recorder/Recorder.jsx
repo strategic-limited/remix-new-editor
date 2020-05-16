@@ -3,10 +3,14 @@ import { observer } from 'mobx-react';
 import SVGInline from 'react-svg-inline';
 
 import useModalStore from '../../hooks/useModalStore';
+import useUIStore from '../../hooks/useUIStore';
+
 import recorderItemsGenerator from '../../../lib/generators/recorderItemsGenerator';
+import CloseButton from '../CloseButton';
 
 export default observer(() => {
   const { openModal, closeModal } = useModalStore();
+  const { toggleRightBlock } = useUIStore();
 
   const recorderItems = React.useMemo(() => {
     const items = recorderItemsGenerator({
@@ -43,6 +47,8 @@ export default observer(() => {
           </button>
         ))}
       </div>
+
+      <CloseButton onClick={() => toggleRightBlock(false)} />
     </div>
   );
 });

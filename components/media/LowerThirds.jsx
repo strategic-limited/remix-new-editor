@@ -1,13 +1,22 @@
 import React from 'react';
 
-import Content from '../common/lower-thirds/Content';
+import useUIStore from '../hooks/useUIStore';
 
-const LowerThirds = () => (
-  <div className="lower-thirds">
-    <div className="lower-thirds__body">
-      <Content />
+import Content from '../common/lower-thirds/Content';
+import CloseButton from '../common/CloseButton';
+
+const LowerThirds = () => {
+  const { toggleRightBlock } = useUIStore();
+
+  return (
+    <div className="lower-thirds">
+      <div className="lower-thirds__body">
+        <Content />
+      </div>
+
+      <CloseButton onClick={() => toggleRightBlock(false)} />
     </div>
-  </div>
-);
+  );
+};
 
 export default LowerThirds;
