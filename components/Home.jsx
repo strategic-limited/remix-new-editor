@@ -154,7 +154,7 @@ const Home = observer(() => {
 
   const canvasWidth = () => {
     if (checkboxRight && !checkboxLeft) {
-      return 6;
+      return 7;
     }
     if (isExpand) {
       return 11;
@@ -169,7 +169,7 @@ const Home = observer(() => {
 
   const toolsWidth = () => {
     if (checkboxRight && !checkboxLeft) {
-      return 6;
+      return 5;
     }
 
     if (isExpand) {

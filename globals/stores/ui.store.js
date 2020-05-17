@@ -18,6 +18,7 @@ export default class UIStore {
             this.radioButtonBottom = false;
             this.radioButtonTop = true;
           }
+          this.isExpand = false;
         } else if (this.projectStore.activeElementId
           && this.projectStore.retarget
           && this.projectStore.retarget.showedForm) {
