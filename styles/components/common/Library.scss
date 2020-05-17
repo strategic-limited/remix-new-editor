@@ -340,12 +340,22 @@ button.library__tab {
   }
 
   .library__items {
-    max-height: 16rem;
+    max-height: 27rem;
+  }
+
+  .library__item {
+    width: calc(25% - 0.64em);
   }
 
   .library__btn-container {
     max-width: 100%;
     margin-bottom: 1rem;
+  }
+}
+
+@media screen and (max-width: 1450px) {
+  .library__item {
+    width: calc(33.33% - 0.64em);
   }
 }
 
