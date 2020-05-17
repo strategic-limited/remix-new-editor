@@ -22,7 +22,7 @@ import {
 } from '../../lib/constants/project';
 
 import MediaTypeDetector from '../../lib/utils/mediaTypeDetector';
-import { getCustomVarsFromMediaArr } from '../../lib/utils/tokens-helper';
+import { getCustomVarsFromMediaArr, openVideoUrl } from '../../lib/utils/tokens-helper';
 
 export default class ProjectStore extends BaseStore {
   @observable activeElementId;
@@ -63,6 +63,10 @@ export default class ProjectStore extends BaseStore {
 
   deleteItem = emitter.on(emitterActions.DELETE, id => {
     this.removeElement(id);
+  });
+
+  selectItem = emitter.on(emitterActions.SELECT, id => {
+    this.editElement(id);
   });
 
   setElementOptions = async (item) => {
@@ -109,6 +113,7 @@ export default class ProjectStore extends BaseStore {
       options,
     };
 
+    // eslint-disable-next-line no-underscore-dangle
     popcornFunctions._setup(retargetOptions);
     this.editElement(retargetOptions.id);
     this.retarget = { ...retargetOptions, ...popcornFunctions };
@@ -153,6 +158,13 @@ export default class ProjectStore extends BaseStore {
 
     // get first track
     let track = item.track || this.layers[0];
+
+    if (track.blendMode) {
+      options.blendMode = track.blendMode;
+    } else {
+      options.blendMode = blendModeConstants.normal.value;
+    }
+
     const layerElements = this.elements.filter(element => element.track === track.id);
     if (isLayerFulfilled(options, layerElements)) {
       this.addLayer();
@@ -204,6 +216,7 @@ export default class ProjectStore extends BaseStore {
         ...this.retarget.options,
         ...options,
       };
+      // eslint-disable-next-line no-underscore-dangle
       this.retarget._update(this.retarget, options);
     } else {
       this.modified = true;
@@ -273,20 +286,17 @@ export default class ProjectStore extends BaseStore {
     const elementId = (element && element.id) || element;
     element = typeof element === 'string' ? this.getElementById(elementId) : element;
 
-    // need rewrite element, if user update the start or end field
-    if ((options.start !== undefined && (element.popcornOptions.start !== options.start))
-      || (options.end !== undefined && (element.popcornOptions.end !== options.end))) {
+    if (options.start !== undefined || options.end !== undefined) {
       this.popcorn.removeTrackEvent(elementId);
       element.popcornOptions = { ...element.popcornOptions, ...options };
       this.popcorn[element.type](element.popcornOptions);
-    } else {
-      const trackEvent = this.popcorn.getTrackEvent(elementId);
+    }
+    const trackEvent = this.popcorn.getTrackEvent(elementId);
+    // eslint-disable-next-line no-underscore-dangle
+    if (trackEvent && trackEvent._natives._update) {
+      // _natives and _update is popcorn functions
       // eslint-disable-next-line no-underscore-dangle
-      if (trackEvent && trackEvent._natives._update) {
-        // _natives and _update is popcorn functions
-        // eslint-disable-next-line no-underscore-dangle
-        trackEvent._natives._update(trackEvent, options);
-      }
+      trackEvent._natives._update(trackEvent, options);
     }
   };
 
@@ -309,7 +319,7 @@ export default class ProjectStore extends BaseStore {
       return;
     }
     if (!target) {
-      target = this.popcorn.target;
+      target = this.popcorn && this.popcorn.target;
     }
     this.popcorn = window.Popcorn.smart(target,
       this.popcornObject.mediaUrlsString, this.popcornObject.mediaPopcornOptions);
@@ -472,6 +482,9 @@ export default class ProjectStore extends BaseStore {
       if (removedTrack && removedTrack.trackEvents.length) {
         removedTrack.trackEvents.forEach((trackEvent) => {
           this.popcorn.removeTrackEvent(trackEvent.id);
+          if (trackEvent.id === this.activeElementId) {
+            this.releaseElement();
+          }
         });
         this.elements = this.elements.filter(element => element.track !== id);
       }
@@ -504,34 +517,38 @@ export default class ProjectStore extends BaseStore {
 
   @action
   setLayer = (elementId, newLayerLevel) => {
-    let element;
+    const element = this.getElementById(elementId);
+    let newElement;
     this.modified = true;
     const layer = this.layers.find(item => item.order === newLayerLevel);
     this.elements = this.elements.map(item => {
       if (item.id === elementId) {
-        element = item;
         item.track = layer.id;
         item.popcornOptions.blendMode = layer.blendMode;
+        newElement = item;
         if (layer.blendMode) {
-          this.updatePopcorn(item, { blendMode: layer.blendMode });
+          newElement.popcornOptions.blendMode = layer.blendMode;
         } else {
-          this.updatePopcorn(item, { blendMode: blendModeConstants.normal.value });
+          newElement.popcornOptions.blendMode = blendModeConstants.normal.value;
         }
       }
       return item;
     });
-    if (!element) {
-      return;
-    }
+
     this.projectData.media.forEach((media) => {
       media.tracks = media.tracks.map(track => {
         if (track.order === newLayerLevel) {
           const zindex = MAX_ZINDEX - track.order;
-          const { blendMode } = element.popcornOptions;
+          const { blendMode } = newElement.popcornOptions;
           element.track = track.id;
           element.popcornOptions.zindex = zindex;
+          if (layer.blendMode) {
+            element.popcornOptions.blendMode = layer.blendMode;
+          } else {
+            element.popcornOptions.blendMode = blendModeConstants.normal.value;
+          }
           track.trackEvents.push(element);
-          this.updatePopcorn(element, { zindex, blendMode });
+          this.updatePopcorn(element.id, { zindex, blendMode });
         } else {
           track.trackEvents = track.trackEvents.filter(item => item.id !== elementId);
         }
@@ -597,6 +614,9 @@ export default class ProjectStore extends BaseStore {
       this.setProjectData(JSON.parse(this.item.project.data));
       if (this.item.project.retargetForm) {
         this.retarget = this.item.project.retargetForm;
+      }
+      if (this.item.project && this.item.project.allowedSocials) {
+        this.item.allowedSocials = this.item.project.allowedSocials;
       }
     } catch (e) {
       this.item = DEFAULT_ITEM;
@@ -793,6 +813,9 @@ export default class ProjectStore extends BaseStore {
       const publishedMake = await this.publish(result._id);
       runInAction(() => {
         this.item = { ...this.item, ...result };
+        if (this.item.project.allowedSocials) {
+          this.item.allowedSocials = this.item.project.allowedSocials;
+        }
         this.item.contentUrl = publishedMake.contenturl;
         this.setProjectData(JSON.parse(this.item.project.data));
         this.modified = false;
@@ -815,6 +838,14 @@ export default class ProjectStore extends BaseStore {
       },
       body: { publishUrl: url },
     });
+
+  publish = (id) => this.request(
+    `/api/users/me/makes/${id}/publish`, {
+      method: 'POST',
+      headers: {
+        'on-behalf': this.currentUser.id,
+      },
+    })
 
   @computed
   get element() {
@@ -842,16 +873,6 @@ export default class ProjectStore extends BaseStore {
     });
   };
 
-  publish(id) {
-    return this.request(
-      `/api/users/me/makes/${id}/publish`, {
-        method: 'POST',
-        headers: {
-          'on-behalf': this.currentUser.id,
-        },
-      });
-  }
-
   constructor(props) {
     super(props);
     this.layers = [];
@@ -871,9 +892,6 @@ export default class ProjectStore extends BaseStore {
           const { element, options } = data;
           this.findAndUpdate(element.id, options);
         });
-        this.popcorn.on('elementSelected', ({ element }) => {
-          this.editElement(element.id);
-        });
         this.popcorn.on('timeupdate', () => {
           this.time = this.popcorn.currentTime() * SANTISECOND;
         });
@@ -887,6 +905,12 @@ export default class ProjectStore extends BaseStore {
         this.popcorn.on('play', () => {
           this.isPlayed = true;
         });
+        emitter.on(emitterActions.SEQUENCES_LOADING, () => {
+          this.isLoading = true;
+        });
+        emitter.on(emitterActions.SEQUENCES_READY, () => {
+          this.isLoading = false;
+        });
       },
     );
   }
@@ -894,6 +918,11 @@ export default class ProjectStore extends BaseStore {
   @computed
   get popcornElements() {
     return this.popcornObject.popcornElements;
+  }
+
+  @computed
+  get videoUrl() {
+    return openVideoUrl(this.item.url, this.getPersonalization());
   }
 
   @action
