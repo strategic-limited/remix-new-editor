@@ -33,7 +33,7 @@ const Timeline = observer(() => {
     moveElements,
   } = projectStore;
 
-  const { isTimelineOpen, toggleTimeLine, isExpand } = uiStore;
+  const { isTimelineOpen, toggleTimeLine } = uiStore;
 
   const onSortEnd = ({ oldIndex, newIndex }) => {
     if (oldIndex === newIndex) {
@@ -51,7 +51,7 @@ const Timeline = observer(() => {
   return (
     <div className="timeline">
       <button
-        className={classnames('timeline-arrow', { 'timeline-arrow-open': isTimelineOpen }, { 'timeline-arrow-absolute': isExpand })}
+        className={classnames('timeline-arrow', { 'timeline-arrow-open': isTimelineOpen })}
         onClick={() => toggleTimeLine(!isTimelineOpen)}
       />
 

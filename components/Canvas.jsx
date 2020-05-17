@@ -77,7 +77,7 @@ const Canvas = observer(() => {
   }, [fontSize, runTextfill]);
 
   return (
-    <div ref={ref} className={classnames('stager-wrapper', { 'stager-wrapper-big': !isTimelineOpen && isExpand })}>
+    <div ref={ref} className={classnames('stager-wrapper', { 'stager-wrapper-big': !isTimelineOpen })}>
       <GuidelinesActivation marginLeft={style.margin && style.margin.split(' ')[1]} />
       <div style={{ ...style, fontSize }} className="embed-wrapper">
         {hasGuidLines && <Guidelines />}
