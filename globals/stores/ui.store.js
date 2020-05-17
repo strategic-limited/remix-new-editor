@@ -188,7 +188,6 @@ export default class UIStore {
 
   @action
   setInitialView = () => {
-    this.setLibraryType(null);
     this.setToolbarItem(TOOLBARS.ELEMENTS);
   };
 }
