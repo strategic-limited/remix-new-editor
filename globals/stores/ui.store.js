@@ -12,6 +12,12 @@ export default class UIStore {
           && Object.values(POPCORN_ELEMENT_TYPES).includes(this.projectStore.element.type)) {
           this.toggleRightBlock();
           this.secondaryWindowType = WINDOW_TYPES.SETTING;
+          if (this.prevStateProduce) {
+            this.toggleLeftBlock(false);
+            this.setPrevStateProduce(false);
+            this.radioButtonBottom = false;
+            this.radioButtonTop = true;
+          }
         } else if (this.projectStore.activeElementId
           && this.projectStore.retarget
           && this.projectStore.retarget.showedForm) {
