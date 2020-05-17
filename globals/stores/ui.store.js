@@ -2,6 +2,8 @@ import { observable, action, reaction } from 'mobx';
 import { WINDOW_TYPES, TOOLBARS } from '../../lib/constants/ui';
 import { POPCORN_ELEMENT_TYPES } from '../../lib/constants/popcorn';
 
+import { radioButton } from '../../lib/constants/windowsLogics';
+
 export default class UIStore {
   constructor(props) {
     this.projectStore = props.projectStore;
@@ -163,7 +165,7 @@ export default class UIStore {
   changeRadioButton = (value) => {
     this.toggleIsExpand(false);
 
-    if (value === 'top') {
+    if (value === radioButton.TOP) {
       this.radioButtonTop = true;
       this.radioButtonBottom = false;
       this.checkboxLeft = true;

@@ -4,6 +4,8 @@ import Router from 'next/router';
 import SVGInline from 'react-svg-inline';
 import { Grid, AppBar, Toolbar } from '@material-ui/core';
 
+import { radioButton } from '../lib/constants/windowsLogics';
+
 // import Menu from './common/Menu';
 import UserBox from './common/user/UserBox';
 import ExpandButton from './common/ExpandButton';
@@ -57,7 +59,7 @@ const MenuAppBar = observer(() => {
       if (errors) {
         switch (true) {
           case errors.title: {
-            changeRadioButton('bottom');
+            changeRadioButton(radioButton.BOTTOM);
             return showProducePanel({ tab: PRODUCE_TABS.SETTINGS });
           }
           default: {
