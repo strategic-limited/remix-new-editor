@@ -54,14 +54,23 @@ export default class UIStore {
     this.checkboxLeft = false;
     this.checkboxRight = false;
     this.toggleIsExpand(true);
+    this.toggleTimeLine();
   };
 
   @action
   setPrevStateProduce = (value) => {
     this.prevStateProduce = value;
   };
-
   // window switching logic
+
+  // timeline
+  @observable isTimelineOpen = false;
+
+  @action
+  toggleTimeLine = (value = false) => {
+    this.isTimelineOpen = value;
+  };
+  // timeline
 
   @observable toolbarItem = {
     id: null,
@@ -123,16 +132,16 @@ export default class UIStore {
 
   @action
   toggleLeftBlock = (isOpen = true) => {
-    if (!this.checkboxRight) {
-      this.isExpand = true;
+    if (!this.checkboxRight && !isOpen) {
+      this.toggleIsExpand();
     }
     this.checkboxLeft = isOpen;
   };
 
   @action
   toggleRightBlock = (isOpen = true) => {
-    if (!this.checkboxLeft) {
-      this.isExpand = true;
+    if (!this.checkboxLeft && !isOpen) {
+      this.toggleIsExpand();
     }
     this.closeSecondaryWindow();
     this.checkboxRight = isOpen;

@@ -66,6 +66,7 @@ const Home = observer(() => {
     radioButtonBottom,
     openMediaButton,
     isExpand,
+    isTimelineOpen,
   } = uiStore;
 
   const {
@@ -246,7 +247,7 @@ const Home = observer(() => {
             </Grid>
           </Grid>
           <SizeSelector sizes={CANVAS_SIZES} onChange={updateItem} active={{ width, height }} />
-          <Grid container className="timeline">
+          <Grid container className={classnames('timeline', { 'timeline-open': isTimelineOpen })}>
             <Timeline />
           </Grid>
         </div>

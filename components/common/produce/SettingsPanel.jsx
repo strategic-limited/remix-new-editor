@@ -16,12 +16,6 @@ const SettingPanel = observer(() => {
 
   const titleRef = React.useRef(null);
 
-  React.useEffect(() => {
-    if (options && options.focusTitle && titleRef && titleRef.current) {
-      titleRef.current.focus();
-    }
-  }, [titleRef]);
-
   const { item, updateItem } = useProjectStore();
   let { item: { allowedSocials = [] } } = useProjectStore();
 
