@@ -22,21 +22,10 @@ export default class UIStore {
           }
           this.isExpand = false;
         } else if (this.projectStore.activeElementId
-          && this.projectStore.retarget
-          && this.projectStore.retarget.showedForm) {
+          && this.projectStore.retarget) {
           this.secondaryWindowType = WINDOW_TYPES.SETTING;
         } else {
           this.toggleRightBlock(false);
-          this.secondaryWindowType = null;
-        }
-      },
-    );
-    reaction(
-      () => this.projectStore.retarget,
-      () => {
-        if (this.projectStore.retarget.showedForm) {
-          this.secondaryWindowType = WINDOW_TYPES.SETTING;
-        } else {
           this.secondaryWindowType = null;
         }
       },
@@ -239,6 +228,7 @@ export default class UIStore {
 
   @action
   setInitialView = () => {
+    this.projectStore.releaseElement();
     this.setToolbarItem(TOOLBARS.ELEMENTS);
   };
 }

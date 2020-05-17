@@ -1,12 +1,14 @@
 import * as React from 'react';
 import { observer } from 'mobx-react';
-import { Container, Row } from 'reactstrap';
+import { Container, Row, Col } from 'reactstrap';
 import SVGInline from 'react-svg-inline';
 
 import PropTypes from '../../../lib/PropTypes';
 
 import useUserStore from '../../hooks/useUserStore';
 import useUIStore from '../../hooks/useUIStore';
+
+import { LABEL_FEATURES as labelFeature } from '../../../lib/constants/features';
 
 import AnimatedWindow from '../AnimatedWindow';
 import CloseButton from '../CloseButton';
@@ -40,7 +42,7 @@ const ElementsPanel = observer(({ items }) => {
       <Container className="elements-panel-container">
         <Row className="elements-panel-inner-row">
           {items.map(({ label, icon, action, disabled }) => {
-            if (label === 'JSON' && !isSuperAdmin) {
+            if (label === labelFeature.JSON && !isSuperAdmin) {
               return;
             }
 
