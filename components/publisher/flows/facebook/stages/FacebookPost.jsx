@@ -47,7 +47,7 @@ const FacebookPost = ({ settings, updateCampaign }) => (
                   description,
                 },
               })}
-              value={settings.postData.title}
+              value={settings.postData.description}
               className="settings-input"
               labelClassName="settings-panel-text"
               placeholder="Post Description"
