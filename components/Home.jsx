@@ -62,11 +62,11 @@ const Home = observer(() => {
     openStickers,
     setSecondaryWindowType,
     checkboxRight,
-    checkboxLeft,
     radioButtonBottom,
     openMediaButton,
-    isExpand,
     isTimelineOpen,
+    canvasWidth,
+    toolsWidth,
   } = uiStore;
 
   const {
@@ -152,37 +152,6 @@ const Home = observer(() => {
     allowedSocials,
   ]);
 
-  const canvasWidth = () => {
-    if (checkboxRight && !checkboxLeft) {
-      return 7;
-    }
-    if (isExpand) {
-      return 11;
-    } else if (!checkboxRight && checkboxLeft && !radioButtonBottom) {
-      return 9;
-    } else if ((checkboxRight && checkboxLeft) || radioButtonBottom) {
-      return 5;
-    } else {
-      return 5;
-    }
-  };
-
-  const toolsWidth = () => {
-    if (checkboxRight && !checkboxLeft) {
-      return 5;
-    }
-
-    if (isExpand) {
-      return 1;
-    } else if (!checkboxRight && checkboxLeft && !radioButtonBottom) {
-      return 3;
-    } else if ((checkboxRight && checkboxLeft) || radioButtonBottom) {
-      return 7;
-    } else {
-      return 7;
-    }
-  };
-
   return (
     <React.Fragment>
       {(asyncHero.loading) && ( // todo implement loading
@@ -222,7 +191,7 @@ const Home = observer(() => {
             color={LOADING_COLOR}
           />
           <Grid container className="controls">
-            <Grid item xs={toolsWidth()} style={{ minWidth: '105px' }}>
+            <Grid item xs={toolsWidth} style={{ minWidth: '105px' }}>
               <Grid container>
 
                 <Grid item xs={radioButtonBottom ? 12 : 6} style={{ maxWidth: radioButtonBottom ? '100%' : '23.3em', flexBasis: !radioButtonBottom && 'auto' }}>
@@ -242,7 +211,7 @@ const Home = observer(() => {
               </Grid>
             </Grid>
 
-            <Grid item xs={canvasWidth()}>
+            <Grid item xs={canvasWidth}>
               <Canvas />
             </Grid>
           </Grid>
