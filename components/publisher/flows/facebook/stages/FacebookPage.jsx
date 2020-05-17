@@ -2,8 +2,7 @@ import * as React from 'react';
 
 import PropTypes from '../../../../../lib/PropTypes';
 import { isEnoughFans } from '../../../../../lib/utils/social-campaigns';
-import FormSelect from "../../../../form/FormSelect";
-import {EMAIL_EMBED_LOCATIONS} from "../../../../../lib/constants/campaigns/constants";
+
 
 const FacebookPage = ({ settings, updateCampaign, provider }) => (
   <div className="facebook-page">
@@ -33,24 +32,6 @@ const FacebookPage = ({ settings, updateCampaign, provider }) => (
               ({ id, name }) => <option key={id} value={id}>{name}</option>,
             )}
           </select>
-
-          {/*<FormSelect*/}
-          {/*  className=""*/}
-          {/*  labelClassName=""*/}
-          {/*  selectClassName=""*/}
-          {/*  onChange={async ({ target: { value } }) => {*/}
-          {/*    const fbPage = settings.facebookPages.find(page => page.id === value);*/}
-          {/*    const selectedFbPage = value;*/}
-          {/*    const facebookPageTab = await provider*/}
-          {/*      .getPageTabs(fbPage.id, fbPage.token);*/}
-          {/*    updateCampaign({ selectedFbPage, facebookPageTab });*/}
-          {/*  }}*/}
-          {/*  items={*/}
-          {/*    settings.facebookPages && settings.facebookPages.map(*/}
-          {/*      ({ key, label }) => ({ value: key, label }),*/}
-          {/*    )*/}
-          {/*  }*/}
-          {/*/>*/}
         </div>
 
       </div>

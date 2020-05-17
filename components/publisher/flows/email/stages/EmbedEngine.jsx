@@ -7,8 +7,7 @@ import {
 } from '../../../../../lib/constants/campaigns/constants';
 import EmbedDataContainer from '../../../EmbedDataContainer';
 import PropTypes from '../../../../../lib/PropTypes';
-import FormSelect from "../../../../form/FormSelect";
-import FieldBuilder from "../../../../form/FieldBuilder";
+import FormSelect from '../../../../form/FormSelect';
 
 
 const EmbedEngine = ({ settings, updateCampaign, project }) => {
