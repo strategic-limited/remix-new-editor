@@ -148,6 +148,7 @@ const Home = observer(() => {
     modified,
     videoUrl,
     userStore,
+    allowedSocials,
   ]);
 
   const canvasWidth = () => {
