@@ -1,9 +1,11 @@
 import React from 'react';
 import { observer } from 'mobx-react';
 import { useRouter } from 'next/router';
-import { useAsync } from 'react-async-hook';
 import Grid from '@material-ui/core/Grid';
+import { useAsync } from 'react-async-hook';
+import { CircleLoader } from 'react-spinners';
 
+import classnames from 'classnames';
 import Canvas from './Canvas';
 import Timeline from './Timeline';
 import Library from './media/Library';
@@ -13,6 +15,7 @@ import Toolbar from './common/toolbar/Toolbar';
 import SizeSelector from './canvas/SizeSelector';
 import AnimationList from './media/AnimationList';
 import SettingsEditor from './common/SettingsEditor';
+import Recorder from './common/recorder/Recorder';
 
 import useProjectStore from './hooks/useProjectStore';
 import useModalStore from './hooks/useModalStore';
@@ -23,7 +26,7 @@ import toolbarItems from '../lib/generators/toolbarItemsGenerator';
 
 import { CANVAS_SIZES } from '../lib/constants/media';
 import { DEFAULT_RATIO } from '../lib/constants/project';
-import { WINDOW_TYPES } from '../lib/constants/ui';
+import { LOADING_COLOR, WINDOW_TYPES } from '../lib/constants/ui';
 import { ROUTES } from '../lib/constants/routing';
 
 const Home = observer(() => {
@@ -41,7 +44,7 @@ const Home = observer(() => {
       { shallow: true },
       );
     }
-  }, []);
+  }, [pathname, project, push]);
 
   const asyncHero = useAsync(
     project
@@ -57,6 +60,7 @@ const Home = observer(() => {
     setWideWindow,
     secondaryWindowType,
     openStickers,
+    setSecondaryWindowType,
   } = uiStore;
 
   const {
@@ -69,6 +73,7 @@ const Home = observer(() => {
     modified,
     addRetargetForm,
     releaseElement,
+    videoUrl,
   } = projectStore;
 
   const userStore = useUserStore();
@@ -97,6 +102,9 @@ const Home = observer(() => {
       case WINDOW_TYPES.PRESETS.value: {
         return <LowerThirds />;
       }
+      case WINDOW_TYPES.RECORDER: {
+        return <Recorder />;
+      }
       default: {
         return null;
       }
@@ -114,11 +122,14 @@ const Home = observer(() => {
         setWideWindow,
         addElement,
         addRetargetForm,
+        setSecondaryWindowType,
       },
       project: {
         allowedSocials,
         modified,
         optinCodeEnabled,
+        videoUrl,
+        userStore,
         releaseElement,
         isSuperAdmin,
         isfeatureEnabled,
@@ -133,18 +144,49 @@ const Home = observer(() => {
     addElement,
     optinCodeEnabled,
     modified,
+    videoUrl,
+    userStore,
+    allowedSocials,
   ]);
 
   return (
     <React.Fragment>
-      {(asyncHero.loading || isLoading) && ( // todo implement loading
-        <div>Loading</div>
+      {(asyncHero.loading) && ( // todo implement loading
+        <CircleLoader
+          size={100}
+          class="loading"
+          css={{
+            margin: 'auto',
+            position: 'absolute',
+            top: 0,
+            bottom: '0',
+            left: '0',
+            right: '0',
+          }}
+          loading
+          color={LOADING_COLOR}
+        />
       )}
       {asyncHero.error && ( // todo implement err message
         <div>Error</div>
       )}
       {(!asyncHero.loading || isLoaded) && (
-        <div className="home">
+        <div className={classnames('home', { disabled: isLoading })}>
+          { isLoading ? <div className="hover-loading" /> : null }
+          <CircleLoader
+            size={100}
+            class="loading"
+            css={{
+              margin: 'auto',
+              position: 'absolute',
+              top: 0,
+              bottom: '0',
+              left: '0',
+              right: '0',
+            }}
+            loading={isLoading}
+            color={LOADING_COLOR}
+          />
           <Grid container className="controls">
             <Grid item xs={7}>
               <Grid container>

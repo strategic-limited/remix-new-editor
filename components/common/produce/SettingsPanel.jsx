@@ -20,7 +20,7 @@ const SettingPanel = observer(({ options = {} }) => {
     if (options && options.focusTitle && titleRef && titleRef.current) {
       titleRef.current.focus();
     }
-  }, [titleRef]);
+  }, [options, titleRef]);
 
   const { item, updateItem } = useProjectStore();
   let { item: { allowedSocials = [] } } = useProjectStore();
