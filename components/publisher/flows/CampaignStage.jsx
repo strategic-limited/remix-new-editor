@@ -5,14 +5,14 @@ import PropTypes from '../../../lib/PropTypes';
 import { FACEBOOK_STAGES as STAGES } from '../../../lib/constants/campaigns/stages';
 
 const CampaignStage = ({
-                         index,
-                         stage,
-                         handleBackButtonClick,
-                         handleNextButtonClick,
-                         canBypassStage,
-                         isLoading,
-                         ...props
-                       }) => {
+  index,
+  stage,
+  handleBackButtonClick,
+  handleNextButtonClick,
+  canBypassStage,
+  isLoading,
+  ...props
+}) => {
   const {
     key,
     completionPercentage,
@@ -40,12 +40,12 @@ const CampaignStage = ({
                   onClick={handleBackButtonClick}
                   type="button"
                 >
-                  Back
+        Back
                 </button>
                 <button
                   className={
-                    `go-button ${`next ${actionButtonClassName || ''}`}`
-                  }
+        `go-button ${`next ${actionButtonClassName || ''}`}`
+      }
                   disabled={!canBypassStage(stage)}
                   onClick={handleNextButtonClick}
                   type="button"

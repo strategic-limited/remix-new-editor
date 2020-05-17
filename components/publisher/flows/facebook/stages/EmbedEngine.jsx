@@ -3,10 +3,10 @@ import * as React from 'react';
 import PropTypes from '../../../../../lib/PropTypes';
 import {
   DEFAULT,
-  FACEBOOK_EMBED_LOCATIONS
+  FACEBOOK_EMBED_LOCATIONS,
 } from '../../../../../lib/constants/campaigns/constants';
 import EmbedDataContainer from '../../../EmbedDataContainer';
-import FormSelect from "../../../../form/FormSelect";
+import FormSelect from '../../../../form/FormSelect';
 
 const EmbedEngine = ({ settings, project, updateCampaign }) => (
   <div className="embed-engine">

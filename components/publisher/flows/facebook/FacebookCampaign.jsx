@@ -127,25 +127,24 @@ const FacebookCampaign = observer(({
     updateItem]);
 
   const canBypassStage = React.useCallback((stage) => {
-    return true;
-    // switch (stage.key) {
-    //   case EMBED_ENGINE:
-    //     return true;
-    //   case EMBED_LOCATION:
-    //     return embedPage && embedPage.length > 0;
-    //   case FACEBOOK_LOGIN:
-    //     return userData;
-    //   case FACEBOOK_PAGE:
-    //     return selectedFbPage
-    //       && isEnoughFans(facebookPages.find(
-    //         page => page.id === selectedFbPage,
-    //       ))
-    //       && facebookPageTab && facebookPageTab.name.length > 0;
-    //   case FACEBOOK_POST:
-    //     return userData && postData && postData.title && postData.title.length > 0;
-    //   default:
-    //     return false;
-    // }
+    switch (stage.key) {
+      case EMBED_ENGINE:
+        return true;
+      case EMBED_LOCATION:
+        return embedPage && embedPage.length > 0;
+      case FACEBOOK_LOGIN:
+        return userData;
+      case FACEBOOK_PAGE:
+        return selectedFbPage
+          && isEnoughFans(facebookPages.find(
+            page => page.id === selectedFbPage,
+          ))
+          && facebookPageTab && facebookPageTab.name.length > 0;
+      case FACEBOOK_POST:
+        return userData && postData && postData.title && postData.title.length > 0;
+      default:
+        return false;
+    }
   }, [embedPage, facebookPageTab, facebookPages, postData, selectedFbPage, userData]);
 
   const nextStage = React.useCallback(() => {
