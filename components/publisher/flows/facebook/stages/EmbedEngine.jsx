@@ -21,6 +21,7 @@ const EmbedEngine = ({ settings, project, updateCampaign }) => (
               className=""
               labelClassName=""
               selectClassName=""
+              value={settings.embedLocation.key}
               onChange={
                 (value) => updateCampaign({
                   embedLocation: FACEBOOK_EMBED_LOCATIONS.find(item => item.key === value),

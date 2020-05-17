@@ -25,6 +25,7 @@ const EmbedEngine = ({ settings, updateCampaign, project }) => {
                   className=""
                   labelClassName=""
                   selectClassName=""
+                  value={embedLocation.key}
                   onChange={
                     (value) => updateCampaign({
                       embedLocation: EMAIL_EMBED_LOCATIONS.find(item => item.key === value),

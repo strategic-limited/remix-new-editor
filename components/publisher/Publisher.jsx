@@ -96,7 +96,7 @@ const Publisher = ({ children, withIframe }) => {
       {withIframe && (
         <iframe
           title="Iframe social conductor"
-          src={`http://local-app.videoremix.io/social-campaign.html`}
+          src={`${cdnHostname}/social-campaign/social-campaign.html`}
           frameBorder="0"
           className="conductor-iframe"
           id="conductor-iframe"
