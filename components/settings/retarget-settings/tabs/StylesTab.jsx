@@ -31,7 +31,7 @@ const StylesTab = ({ showedForm, values, fields, onChange, onClose }) => {
         value={showedForm}
         type="checkbox"
         name="showedUI"
-        label="List Builder Deactivate"
+        label="Advanced Optin Deactivate"
         onChange={onClose}
       />
       <div className="brand-logo-container">

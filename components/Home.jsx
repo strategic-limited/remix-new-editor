@@ -78,7 +78,7 @@ const Home = observer(() => {
 
   const userStore = useUserStore();
 
-  const { optinCodeEnabled, isSuperAdmin, isfeatureEnabled } = userStore;
+  const { optinCodeEnabled, isSuperAdmin, isfeatureEnabled, recorderEnabled } = userStore;
 
   const SecondaryWindow = React.useMemo(() => {
     switch (secondaryWindowType) {
@@ -133,6 +133,7 @@ const Home = observer(() => {
         releaseElement,
         isSuperAdmin,
         isfeatureEnabled,
+        recorderEnabled,
       },
     });
     return items && items.length ? items : [];
