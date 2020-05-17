@@ -154,7 +154,6 @@ const Home = observer(() => {
     if (checkboxRight && !checkboxLeft) {
       return 6;
     }
-
     if (isExpand) {
       return 11;
     } else if (!checkboxRight && checkboxLeft && !radioButtonBottom) {
@@ -164,7 +163,6 @@ const Home = observer(() => {
     } else {
       return 5;
     }
-
   };
 
   const toolsWidth = () => {
