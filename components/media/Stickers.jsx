@@ -1,4 +1,5 @@
 import React from 'react';
+import { observer } from 'mobx-react';
 import classnames from 'classnames';
 
 import Tabs from '../common/stickers/Tabs';
@@ -7,7 +8,7 @@ import CloseButton from '../common/CloseButton';
 
 import useUIStore from '../hooks/useUIStore';
 
-const Stickers = () => {
+const Stickers = observer(() => {
   const { toggleRightBlock, isTimelineOpen } = useUIStore();
 
   return (
@@ -19,6 +20,6 @@ const Stickers = () => {
       <CloseButton onClick={() => toggleRightBlock(false)} />
     </div>
   );
-};
+});
 
 export default Stickers;

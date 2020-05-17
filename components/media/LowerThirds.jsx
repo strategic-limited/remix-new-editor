@@ -1,14 +1,16 @@
 import React from 'react';
 import classnames from 'classnames';
+import { observer } from 'mobx-react';
 
 import useUIStore from '../hooks/useUIStore';
 
 import Content from '../common/lower-thirds/Content';
 import CloseButton from '../common/CloseButton';
 
-const LowerThirds = () => {
+const LowerThirds = observer(() => {
   const { toggleRightBlock, isTimelineOpen } = useUIStore();
 
+  console.log(isTimelineOpen);
   return (
     <div className={classnames('lower-thirds', { 'big-window': !isTimelineOpen })}>
       <div className="lower-thirds__body">
@@ -18,6 +20,6 @@ const LowerThirds = () => {
       <CloseButton onClick={() => toggleRightBlock(false)} />
     </div>
   );
-};
+});
 
 export default LowerThirds;
