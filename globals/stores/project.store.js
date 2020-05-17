@@ -653,6 +653,7 @@ export default class ProjectStore extends BaseStore {
       });
     } else {
       element = this.popcorn.getTrackEvent(this.activeElementId);
+      // eslint-disable-next-line no-underscore-dangle
       const { options } = element._natives.manifest;
       Object.keys(options).forEach((fieldName) => {
         if (!options[fieldName].hidden) {
