@@ -172,7 +172,7 @@ Advanced.propTypes = {
   fields: PropTypes.shape({
     fontFamily: PropTypes.shape({
       name: PropTypes.string,
-      default: PropTypes.shape(),
+      default: PropTypes.string,
     }),
     fontSize: PropTypes.shape({
       name: PropTypes.string,
