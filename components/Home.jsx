@@ -164,6 +164,7 @@ const Home = observer(() => {
     } else {
       return 5;
     }
+
   };
 
   const toolsWidth = () => {
