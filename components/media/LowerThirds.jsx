@@ -10,7 +10,6 @@ import CloseButton from '../common/CloseButton';
 const LowerThirds = observer(() => {
   const { toggleRightBlock, isTimelineOpen } = useUIStore();
 
-  console.log(isTimelineOpen);
   return (
     <div className={classnames('lower-thirds', { 'big-window': !isTimelineOpen })}>
       <div className="lower-thirds__body">

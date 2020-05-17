@@ -35,9 +35,10 @@ const MenuAppBar = observer(() => {
     save,
     modified,
     item,
+    releaseElement,
   } = useProjectStore();
   // const { openModal } = useModalStore();
-  const { showProducePanel, setInitialView, changeRadioButton } = useUIStore();
+  const { showProducePanel, setInitialView, changeRadioButton, closeAllWindows } = useUIStore();
 
   // const menu = React.useMemo(() => {
   //   const projectAdminMenu = [
@@ -64,6 +65,8 @@ const MenuAppBar = observer(() => {
           }
         }
       } else {
+        closeAllWindows();
+        releaseElement();
         const project = await save();
         if (project && project._id) {
           Router.push(
