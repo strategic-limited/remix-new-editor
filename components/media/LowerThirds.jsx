@@ -1,4 +1,5 @@
 import React from 'react';
+import classnames from 'classnames';
 
 import useUIStore from '../hooks/useUIStore';
 
@@ -6,10 +7,10 @@ import Content from '../common/lower-thirds/Content';
 import CloseButton from '../common/CloseButton';
 
 const LowerThirds = () => {
-  const { toggleRightBlock } = useUIStore();
+  const { toggleRightBlock, isTimelineOpen } = useUIStore();
 
   return (
-    <div className="lower-thirds">
+    <div className={classnames('lower-thirds', { 'big-window': !isTimelineOpen })}>
       <div className="lower-thirds__body">
         <Content />
       </div>

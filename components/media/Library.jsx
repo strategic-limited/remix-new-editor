@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect, Fragment } from 'react';
 import { useDropzone } from 'react-dropzone';
 import { observer } from 'mobx-react';
+import classnames from 'classnames';
 
 import { CircleLoader } from 'react-spinners';
 import {
@@ -40,6 +41,7 @@ const Library = observer(() => {
     setUpdateElementInLibrary,
     openSettings,
     toggleRightBlock,
+    isTimelineOpen,
   } = uiStore;
 
   const {
@@ -274,7 +276,7 @@ const Library = observer(() => {
   };
 
   return (
-    <div className="library">
+    <div className={classnames('library', { 'big-window': !isTimelineOpen })}>
       <Tabs setActiveTab={setActiveTab} activeTab={activeTab} />
       <div className="library__body">
         <div className="library__row library__row-first">

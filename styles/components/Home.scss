@@ -37,4 +37,9 @@
 .home__center {
   position: relative;
   padding: 0.5rem;
+  padding-top: 1.3rem;
+}
+
+div.big-window {
+  height: $toolbarHeight-big;
 }
