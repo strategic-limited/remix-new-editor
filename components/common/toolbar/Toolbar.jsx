@@ -1,6 +1,7 @@
 import React from 'react';
 import { observer } from 'mobx-react';
 import SVGInline from 'react-svg-inline';
+import classnames from 'classnames';
 
 import PropTypes from '../../../lib/PropTypes';
 import useUIStore from '../../hooks/useUIStore';
@@ -10,7 +11,7 @@ import arrowIcon from '../../../public/static/svgImages/common/arrow-back.svg';
 import AnimatedWindow from '../AnimatedWindow';
 
 const Toolbar = observer(({ items }) => {
-  const { toolbarItem: { id, options }, setToolbarItem, isExpand } = useUIStore();
+  const { toolbarItem: { id, options }, setToolbarItem, isExpand, isTimelineOpen } = useUIStore();
 
   React.useEffect(() => {
     if (items && items.length && !id) {
@@ -30,7 +31,7 @@ const Toolbar = observer(({ items }) => {
 
 
   return (
-    <div className="toolbar-container">
+    <div className={classnames('toolbar-container', { 'big-window': !isTimelineOpen })}>
       <div className="toolbar-tabs">
         {items.map(({ label, icon, id: tabId, func }) => (
           <button
