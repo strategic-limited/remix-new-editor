@@ -327,7 +327,7 @@ export default class ProjectStore extends BaseStore {
       target = this.popcorn && this.popcorn.target;
     }
 
-    if (this.popcorn.target) {
+    if (this.popcorn && this.popcorn.target) {
       window.Popcorn.destroy(this.popcorn);
     }
     this.popcorn = window.Popcorn.smart(target,
