@@ -1,17 +1,21 @@
 import React, { useState } from 'react';
 import { observer } from 'mobx-react';
 import { useRouter } from 'next/router';
-import { useAsync } from 'react-async-hook';
 import Grid from '@material-ui/core/Grid';
+import { useAsync } from 'react-async-hook';
+import { CircleLoader } from 'react-spinners';
 
+import classnames from 'classnames';
 import Canvas from './Canvas';
 import Timeline from './Timeline';
 import Library from './media/Library';
 import Stickers from './media/Stickers';
+import LowerThirds from './media/LowerThirds';
 import Toolbar from './common/toolbar/Toolbar';
 import SizeSelector from './canvas/SizeSelector';
 import AnimationList from './media/AnimationList';
 import SettingsEditor from './common/SettingsEditor';
+import Recorder from './common/recorder/Recorder';
 
 import useProjectStore from './hooks/useProjectStore';
 import useModalStore from './hooks/useModalStore';
@@ -22,8 +26,9 @@ import toolbarItems from '../lib/generators/toolbarItemsGenerator';
 
 import { CANVAS_SIZES } from '../lib/constants/media';
 import { DEFAULT_RATIO } from '../lib/constants/project';
-import { WINDOW_TYPES } from '../lib/constants/ui';
+import { LOADING_COLOR, WINDOW_TYPES } from '../lib/constants/ui';
 import { ROUTES } from '../lib/constants/routing';
+import AnimatedWindow from './common/AnimatedWindow';
 import { TEMPLATE_GENERATOR_MODAL } from '../lib/constants/modals';
 
 const Home = observer(() => {
@@ -53,7 +58,7 @@ const Home = observer(() => {
       }
       setShouldShowTGModal(false);
     }
-  }, []);
+  }, [pathname, project, push]);
 
   const asyncHero = useAsync(
     project
@@ -64,10 +69,17 @@ const Home = observer(() => {
 
   const {
     setLibraryType,
-    wideWindow,
-    setWideWindow,
+    openLowerThird,
+    changeRadioButton,
     secondaryWindowType,
     openStickers,
+    setSecondaryWindowType,
+    checkboxRight,
+    radioButtonBottom,
+    openMediaButton,
+    isTimelineOpen,
+    canvasWidth,
+    toolsWidth,
   } = uiStore;
 
   const {
@@ -78,11 +90,14 @@ const Home = observer(() => {
     isLoaded,
     addElement,
     modified,
+    addRetargetForm,
+    releaseElement,
+    videoUrl,
   } = projectStore;
 
   const userStore = useUserStore();
 
-  const { optinCodeEnabled } = userStore;
+  const { optinCodeEnabled, isSuperAdmin, isfeatureEnabled, recorderEnabled } = userStore;
 
   const SecondaryWindow = React.useMemo(() => {
     switch (secondaryWindowType) {
@@ -102,6 +117,13 @@ const Home = observer(() => {
       case WINDOW_TYPES.STATIC_EMOJI.value:
       case WINDOW_TYPES.FLAGS.value:
         return <Stickers />;
+      case WINDOW_TYPES.LOWER_THIRDS.value:
+      case WINDOW_TYPES.PRESETS.value: {
+        return <LowerThirds />;
+      }
+      case WINDOW_TYPES.RECORDER: {
+        return <Recorder />;
+      }
       default: {
         return null;
       }
@@ -115,13 +137,23 @@ const Home = observer(() => {
         closeModal,
         setLibraryType,
         openStickers,
-        setWideWindow,
+        openLowerThird,
+        changeRadioButton,
         addElement,
+        addRetargetForm,
+        setSecondaryWindowType,
+        openMediaButton,
       },
       project: {
         allowedSocials,
         modified,
         optinCodeEnabled,
+        videoUrl,
+        userStore,
+        releaseElement,
+        isSuperAdmin,
+        isfeatureEnabled,
+        recorderEnabled,
       },
     });
     return items && items.length ? items : [];
@@ -129,42 +161,82 @@ const Home = observer(() => {
     openModal,
     closeModal,
     setLibraryType,
-    setWideWindow,
+    changeRadioButton,
     addElement,
     optinCodeEnabled,
     modified,
+    videoUrl,
+    userStore,
+    allowedSocials,
   ]);
 
   return (
     <React.Fragment>
-      {(asyncHero.loading || isLoading) && ( // todo implement loading
-        <div>Loading</div>
+      {(asyncHero.loading) && ( // todo implement loading
+        <CircleLoader
+          size={100}
+          class="loading"
+          css={{
+            margin: 'auto',
+            position: 'absolute',
+            top: 0,
+            bottom: '0',
+            left: '0',
+            right: '0',
+            zIndex: 10000,
+          }}
+          loading
+          color={LOADING_COLOR}
+        />
       )}
       {asyncHero.error && ( // todo implement err message
         <div>Error</div>
       )}
       {(!asyncHero.loading || isLoaded) && (
-        <div className="home">
+        <div className={classnames('home', { disabled: isLoading })}>
+          { isLoading ? <div className="hover-loading" /> : null }
+          <CircleLoader
+            size={100}
+            class="loading"
+            css={{
+              margin: 'auto',
+              position: 'absolute',
+              top: 0,
+              bottom: '0',
+              left: '0',
+              right: '0',
+              zIndex: 10000,
+            }}
+            loading={isLoading}
+            color={LOADING_COLOR}
+          />
           <Grid container className="controls">
-            <Grid item xs={7}>
+            <Grid item xs={toolsWidth} style={{ minWidth: '105px' }}>
               <Grid container>
-                <Grid item xs={wideWindow ? 12 : 6}>
+
+                <Grid item xs={radioButtonBottom ? 12 : 6} style={{ maxWidth: radioButtonBottom ? '100%' : '23.3em', flexBasis: !radioButtonBottom && 'auto' }}>
                   <Toolbar
                     items={toolbarContent}
                   />
                 </Grid>
-                <Grid item xs={wideWindow ? false : 6} className="home__center">
-                  {SecondaryWindow}
-                </Grid>
+
+                {checkboxRight && !radioButtonBottom && (
+                  <Grid item xs={radioButtonBottom ? false : 6} className="home__center" style={{ flex: 1, maxWidth: 'none' }}>
+                    <AnimatedWindow isOpen={checkboxRight}>
+                      {SecondaryWindow}
+                    </AnimatedWindow>
+                  </Grid>
+                )}
+
               </Grid>
             </Grid>
-            <Grid item xs={5}>
-              <Canvas/>
+            <Grid item xs={canvasWidth}>
+              <Canvas />
             </Grid>
           </Grid>
-          <SizeSelector sizes={CANVAS_SIZES} onChange={updateItem} active={{ width, height }}/>
-          <Grid container className="timeline">
-            <Timeline/>
+          <SizeSelector sizes={CANVAS_SIZES} onChange={updateItem} active={{ width, height }} />
+          <Grid container className={classnames('timeline', { 'timeline-open': isTimelineOpen })}>
+            <Timeline />
           </Grid>
         </div>
       )}

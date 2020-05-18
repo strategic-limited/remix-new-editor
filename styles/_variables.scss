@@ -23,7 +23,7 @@ $btn-bg-img: #404349;
 
 $thumbColor: #EB5054;
 $scrollbarColor: #3E3E51;
-$slidertrackColor: #565670;
+$slidertrackColor: #E5E5E5;
 $layer-color: #464666;
 $secondary-color: #EB5054;
 $third-color: #999999;
@@ -59,9 +59,12 @@ $main: 1em;
 
 //timeline
 $layer-height: 35px;
+$timeline-height: 215px;
+$timeline-height-closed: 41px;
 
 //toolbar
-$toolbarHeight: 59vh;
+$toolbarHeight: 58vh;
+$toolbarHeight-big: 81vh;
 
 //placeholder
 $placeholderOpacity: 0.3;

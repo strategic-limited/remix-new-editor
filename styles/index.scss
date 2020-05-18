@@ -1,11 +1,15 @@
 @import "reset";
 @import "~bootstrap/scss/bootstrap";
 @import "~animate.css/animate.min.css";
+@import "~videojs-wavesurfer-dealiased/dist/css/videojs.wavesurfer.css";
+@import "~video.js/dist/video-js.css";
+@import "~videojs-record-dealiased/dist/css/videojs.record.css";
 @import url('https://maxcdn.bootstrapcdn.com/font-awesome/4.5.0/css/font-awesome.min.css');
 @import '~video-react/styles/scss/video-react';
 
 @import "variables";
 @import "mixins/index";
+@import "animations";
 
 @import "popcorn";
 
@@ -24,9 +28,13 @@
 @import "components/Menu";
 @import "components/DropButton";
 @import "components/Stickers";
+@import "components/LowerThirds";
+
 
 @import "components/modals/index";
 @import "components/modals/SocialCampaignModal";
+
+@import "components/settings/index";
 
 @import "components/common/SettingsEditor";
 @import "components/common/SettingsHeader";
@@ -43,10 +51,13 @@
 @import "components/common/Guidelines";
 @import "components/common/GuidelinesActivation";
 @import "components/common/image-settings";
+@import "components/common/retarget-settings";
 @import "components/common/ThumbnailEditor";
 @import "components/common/thumbnails";
 @import "components/common/produce";
 @import "components/common/vrimage-settings";
+@import "components/common/Recorder";
+@import "components/common/ExpandButton";
 
 @import "components/campaigns/index";
 

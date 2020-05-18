@@ -1,5 +1,6 @@
-import * as React from 'react';
+import React, { useState, useMemo } from 'react';
 import { observer } from 'mobx-react';
+import classnames from 'classnames';
 
 import SettingsHeader from '../settings/SettingsHeader';
 import SettingsContainer from '../settings/SettingsContainer';
@@ -8,20 +9,33 @@ import useUIStore from '../hooks/useUIStore';
 import useProjectStore from '../hooks/useProjectStore';
 
 import { DEFAULT_TABS, CUSTOM_TABS } from '../../lib/constants/settings';
+import CloseButton from './CloseButton';
 
 const SettingsEditor = observer(() => {
-  const [activeTab, setTab] = React.useState(0);
-  const { element } = useProjectStore();
-  const { closeSecondaryWindow } = useUIStore();
+  const [activeTab, setTab] = useState(0);
 
-  if (!element) {
+  const { element, retarget, activeElementId } = useProjectStore();
+  const { closeSecondaryWindow, toggleRightBlock, isTimelineOpen } = useUIStore();
+
+  const currentElement = useMemo(() => {
+    if (retarget) {
+      if (retarget.id !== activeElementId) {
+        return element;
+      } else {
+        return retarget;
+      }
+    }
+    return element;
+  }, [element, retarget, activeElementId]);
+
+  if (!currentElement) {
     return null;
   }
 
-  const { type } = element;
+  const { type } = currentElement;
 
   let tabs = React.useMemo(
-    () => CUSTOM_TABS[element.type] || DEFAULT_TABS,
+    () => CUSTOM_TABS[type] || DEFAULT_TABS,
     [type],
   );
   tabs = tabs.filter(tab => !tab.disabled);
@@ -31,16 +45,19 @@ const SettingsEditor = observer(() => {
   }, [type]);
 
   return (
-    <div className="base-editor">
+    <div className={classnames('base-editor', { 'big-window': !isTimelineOpen })}>
       <SettingsHeader tabs={tabs} setTab={setTab} activeTab={activeTab} />
       <div className="base-editor-elements">
         {tabs[activeTab] && (
           <SettingsContainer
             tab={tabs[activeTab].label}
             handleClose={() => closeSecondaryWindow()}
+            element={currentElement}
           />
         )}
       </div>
+
+      <CloseButton onClick={() => toggleRightBlock(false)} />
     </div>
   );
 });

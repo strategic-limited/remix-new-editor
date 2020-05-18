@@ -142,6 +142,7 @@ DropzoneArea.propTypes = {
   value: PropTypes.string,
   className: PropTypes.string,
   isArrows: PropTypes.bool,
+  optionName: PropTypes.string,
 };
 
 DropzoneArea.defaultProps = {

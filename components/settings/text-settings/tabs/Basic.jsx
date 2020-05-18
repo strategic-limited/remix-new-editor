@@ -1,5 +1,4 @@
 import React, { Fragment, useCallback } from 'react';
-import SVGInline from 'react-svg-inline';
 import { observer } from 'mobx-react';
 
 import PropTypes from '../../../../lib/PropTypes';
@@ -7,8 +6,6 @@ import PropTypes from '../../../../lib/PropTypes';
 import FieldBuilder from '../../../form/FieldBuilder';
 import useUIStore from '../../../hooks/useUIStore';
 import { iconAlignment, iconPosition } from '../../../../lib/constants/settings/vrtext-element';
-
-import svgTextLetterSpacing from '../../../../public/static/svgImages/text/basic_group/letter-spacing.svg';
 
 import PersonalizeButton from '../../../common/personalization/PersonalizeButton';
 import { addToken, wrapTokens } from '../../../../lib/utils/tokens-helper';
@@ -82,11 +79,6 @@ const Basic = observer(({ values, fields, onChange, closeModal }) => {
               onChange={onChange}
               items={iconPosition}
             />
-            <SVGInline
-              className="radio-button-icon"
-              svg={svgTextLetterSpacing}
-              cleanup={['title']}
-            />
           </div>
         </div>
         <FieldBuilder
@@ -142,12 +134,12 @@ const Basic = observer(({ values, fields, onChange, closeModal }) => {
             <span className="text-settings-label">Animations</span>
             <button className="btn-library" onClick={() => openLibrary()}>Open Library</button>
           </div>
-          <div className="text-transform-container-font">
-            <div>
-              <span className="text-settings-label">Font Combination</span>
-              <button className="btn-library">Open Library</button>
-            </div>
-          </div>
+          {/* <div className="text-transform-container-font"> */}
+          {/* <div> */}
+          {/* <span className="text-settings-label">Font Combination</span> */}
+          {/* <button className="btn-library">Open Library</button> */}
+          {/* </div> */}
+          {/* </div> */}
         </div>
 
       </div>

@@ -3,6 +3,7 @@ import { useDropzone } from 'react-dropzone';
 import classnames from 'classnames';
 import SVGInline from 'react-svg-inline';
 import { Waypoint } from 'react-waypoint';
+import { observer } from 'mobx-react';
 
 import mediaConstants from '../../../lib/constants/media';
 import { showError } from '../../../lib/services/alertService';
@@ -17,9 +18,9 @@ import useProjectStore from '../../hooks/useProjectStore';
 import plusIcon from '../../../public/static/svgImages/plus-circle.svg';
 
 import ContentItem from './ContentItem';
-import LottieItem from './LottieItem';
+import LottieItem from '../../../lib/lottie/LottieItem';
 
-const Content = () => {
+const Content = observer(() => {
   const [isLoading, setIsLoading] = useState();
   const [items, setItems] = useState([]);
   const [uploadedItems, setUploadedItems] = useState([]);
@@ -149,7 +150,7 @@ const Content = () => {
           fetchItems(activeTab);
         }
       })
-      .catch(e => showError(`Error while deleting items, ${e}`));
+      .catch(e => showError(`Error while deleting items, ${e.message}`));
   };
 
   // === Drag and Drop ===
@@ -218,6 +219,6 @@ const Content = () => {
       {hasMore && <Waypoint bottomOffset="3%" onEnter={() => fetchItems()} />}
     </div>
   );
-};
+});
 
 export default Content;
