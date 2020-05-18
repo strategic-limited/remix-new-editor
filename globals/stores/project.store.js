@@ -116,7 +116,6 @@ export default class ProjectStore extends BaseStore {
       manifest,
       type,
       options,
-      showed: true,
     };
 
     // eslint-disable-next-line no-underscore-dangle
@@ -147,6 +146,7 @@ export default class ProjectStore extends BaseStore {
       this.editElement(this.retarget.id);
       this.retarget.start();
     }
+    this.retarget.showed = true;
     this.modified = true;
   }
 
