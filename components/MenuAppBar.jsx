@@ -41,7 +41,6 @@ const MenuAppBar = observer(() => {
   // const { openModal } = useModalStore();
   const { whiteLabelManager } = useUserStore();
   const common = useCommonStore();
-  console.log(common, 33);
   const { showProducePanel, setInitialView, changeRadioButton, closeAllWindows } = useUIStore();
 
   // const menu = React.useMemo(() => {
@@ -90,7 +89,7 @@ const MenuAppBar = observer(() => {
     } catch (e) {
       showError(e.message);
     }
-  }, [changeRadioButton, closeAllWindows, item, save, setInitialView, showProducePanel]);
+  }, [item, save, setInitialView, showProducePanel]);
 
   return (
     <div className="container-header" ref={anchorRef}>
