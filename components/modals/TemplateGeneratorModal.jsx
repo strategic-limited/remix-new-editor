@@ -10,7 +10,7 @@ const modalContents = {
   NICHE_SCRIPTS: 'NICHE_SCRIPTS',
 };
 
-const TemplateGeneratorModal = observer(({ handleClose }) => {
+const TemplateGeneratorModal = observer(({ handleClose, setHeader }) => {
   const [content, setContent] = useState(modalContents.INITIAL);
   const [chosenVideo, setChosenVideo] = useState({});
   const [nicheScript, setNicheScript] = useState({});
@@ -37,6 +37,7 @@ const TemplateGeneratorModal = observer(({ handleClose }) => {
               setContent(modalContents.NICHE_SCRIPTS);
               setChosenVideo(video);
             }}
+            setHeader={setHeader}
           />
         );
       case modalContents.NICHE_SCRIPTS:

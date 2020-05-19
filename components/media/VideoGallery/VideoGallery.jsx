@@ -11,10 +11,10 @@ const VideoGallery = (props) => {
   const { openModal } = useModalStore();
   const sizes = inWindow
     ? [
-      { columns: 1, gutter: 20 },
+      { columns: 2, gutter: 20 },
     ]
     : [
-      { columns: 1, gutter: 30 },
+      { columns: 2, gutter: 30 },
     ];
 
   return (
@@ -25,10 +25,11 @@ const VideoGallery = (props) => {
       loadMore={loadMore}
       useWindow={inWindow}
       loader={<LibrarySpinner />}
+      sizes={sizes}
     >
       {
         items.map(item => (
-          <div className="generator-item">
+          <div className="generator-item" key={item._id}>
             <VideoTile
               url={item.url}
               title={item.title}
@@ -50,7 +51,7 @@ VideoGallery.propTypes = {
     _id: PropTypes.string.isRequired,
     url: PropTypes.string.isRequired,
     title: PropTypes.string.isRequired,
-    preview: PropTypes.string.isRequired,
+    preview: PropTypes.string,
   })),
   loadMore: PropTypes.func.isRequired,
   onSelect: PropTypes.func.isRequired,

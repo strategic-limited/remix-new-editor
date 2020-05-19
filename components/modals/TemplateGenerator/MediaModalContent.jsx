@@ -2,13 +2,15 @@ import React, { useEffect, useState } from 'react';
 import PropTypes from 'prop-types';
 import { observer } from 'mobx-react';
 
+import { generatorTabs } from '../../../lib/constants/templateGenerator';
+
 import useMediaStore from '../../hooks/useMediaStore';
 import { PROVIDERS, perPage } from '../../../lib/constants/library';
 import { ASSET_TYPES } from '../../../lib/constants/media';
 import { showError } from '../../../lib/services/alertService';
 import VideoGallery from '../../media/VideoGallery/VideoGallery';
 
-const MediaModalContent = observer(({ inWindow, useVideo }) => {
+const MediaModalContent = observer(({ inWindow, useVideo, setHeader }) => {
   const mediaStore = useMediaStore();
   const provider = PROVIDERS.USER;
   const assetType = ASSET_TYPES.VIDEO;
@@ -16,6 +18,11 @@ const MediaModalContent = observer(({ inWindow, useVideo }) => {
   const [query, setQuery] = useState('');
   const [hasMore, setHasMore] = useState(true);
   const [videos, setVideos] = useState([]);
+  const [activeTab, setTab] = useState(0);
+
+  useEffect(() => {
+    setHeader({ activeTab, setTab, tabs: generatorTabs });
+  }, [activeTab]);
 
   const resetParams = () => {
     setPage(1);
@@ -30,13 +37,18 @@ const MediaModalContent = observer(({ inWindow, useVideo }) => {
 
     if (hasMore) {
       try {
-        const results = await mediaStore.getAssets({
-          assetType,
-          page,
-          perPage,
-          query,
-          providerName: provider,
-        });
+        let results = '';
+        if (activeTab === 0) {
+          results = await mediaStore.getAssets({
+            assetType,
+            page,
+            perPage,
+            query,
+            providerName: provider,
+          });
+        } else {
+          // download items for library
+        }
         const hasNextPage = results.length === perPage;
         setVideos(videos.concat(results));
         setHasMore(hasNextPage);
@@ -54,7 +66,11 @@ const MediaModalContent = observer(({ inWindow, useVideo }) => {
     if (hasMore) {
       getAssets();
     }
-  }, [page, query]);
+  }, [page, query, hasMore]);
+
+  useEffect(() => {
+    resetParams();
+  }, [activeTab]);
 
   return (
     <div className="generator-body">
@@ -82,6 +98,7 @@ const MediaModalContent = observer(({ inWindow, useVideo }) => {
 MediaModalContent.propTypes = {
   inWindow: PropTypes.bool,
   useVideo: PropTypes.func.isRequired,
+  setHeader: PropTypes.func.isRequired,
 };
 
 MediaModalContent.defaultProps = {

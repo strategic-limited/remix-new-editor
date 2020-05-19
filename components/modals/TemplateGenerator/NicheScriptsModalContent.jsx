@@ -50,13 +50,15 @@ export default function NicheScriptsModalContent({ onSelect }) {
   }, [page, query]);
 
   return (
-    <div className="tg-niche-scripts-container">
+    <>
+      <p className="template-generator-offer__text">Select a niche script</p>
       <input
-        className="tg-media__search"
+        className="generator-search"
         type="text"
         value={query}
         onChange={e => setQuery(e.target.value)}
         onKeyDown={() => getScripts(true)}
+        placeholder="Search through your content..."
       />
       <NicheScriptsGrid
         onSelect={(item) => onSelect(item)}
@@ -64,7 +66,7 @@ export default function NicheScriptsModalContent({ onSelect }) {
         hasMore={hasMore}
         items={scripts}
       />
-    </div>
+    </>
   );
 }
 

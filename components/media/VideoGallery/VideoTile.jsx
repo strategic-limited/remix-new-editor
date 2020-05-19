@@ -17,7 +17,7 @@ const VideoTile = (props) => {
   return (
     <div
       className="video-tile"
-      style={{ backgroundImage: `url(${preview})`, position: 'relative'  }}
+      style={{ backgroundImage: `url(${preview})`, position: 'relative' }}
     >
       { preview && (
         <video
@@ -60,7 +60,7 @@ const VideoTile = (props) => {
 VideoTile.propTypes = {
   url: PropTypes.string.isRequired,
   title: PropTypes.string.isRequired,
-  preview: PropTypes.string.isRequired,
+  preview: PropTypes.string,
   onSelect: PropTypes.func.isRequired,
   onPreview: PropTypes.func.isRequired,
 };
