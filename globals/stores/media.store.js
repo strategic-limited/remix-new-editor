@@ -23,7 +23,7 @@ export default class Media extends BaseStore {
   }
 
   getAssets = async ({ providerName, assetType, page = 1, query = '', filter }) => {
-    const provider = this.getProvider(providerName, ASSET_TYPES[assetType]);
+    const provider = this.getProvider(providerName, ASSET_TYPES[assetType] || assetType);
     provider.setRequest(this.request.bind(this));
 
     try {
