@@ -37,6 +37,7 @@ class Creator {
   @observable
   currentUser = null;
 
+  @observable
   whiteLabelManager = null;
 
   constructor(isServer, source, req) {
@@ -147,6 +148,7 @@ export async function initCreateStores(isServer, source, req, preloader) {
       cdnHostname: config.s3.cdn,
       facebookAppId: config.facebookAppId,
       linkedinAppId: config.linkedinAppId,
+      whiteLabel: config.whiteLabel,
     };
   }
 
@@ -170,7 +172,7 @@ export async function initCreateStores(isServer, source, req, preloader) {
       projectStore,
       modalStore: ModalStore(),
       uiStore: new UIStore({ projectStore }),
-      userStore: new UserStore(creator.currentUser),
+      userStore: new UserStore(creator.currentUser, creator.whiteLabelManager),
       presetStore: new PresetStore({
         request: creator.request,
         common: creator.common,

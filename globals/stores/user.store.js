@@ -6,8 +6,11 @@ import { DEFAULT_PROVIDERS, LIBRARY_KEYS, libraryProviders } from '../../lib/con
 export default class UserStore {
   @observable currentUser = null;
 
-  constructor(currentUser = {}) {
+  @observable whiteLabelManager = null;
+
+  constructor(currentUser = {}, whiteLabelManager = {}) {
     this.currentUser = currentUser;
+    this.whiteLabelManager = whiteLabelManager;
   }
 
   @computed
