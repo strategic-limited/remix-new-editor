@@ -17,11 +17,13 @@ import { TRANSITION_TIMELINE_OFFSET } from '../../../lib/constants/settings/vide
 
 import { loadImage } from '../../../lib/requestCreator';
 import { makeTransition, playTransition } from '../../../lib/utils/transition';
+import Loader from '../../common/Loader';
 
 const VideoTransitionSettings = observer(({ element, update, fields, find }) => {
   const { findAndUpdate, setPopcorn } = useProjectStore();
   const { uploadMedia } = useMediaStore();
 
+  const [isLoading, setIsLoading] = React.useState(false);
   const [isCaptured, setIsCaptured] = React.useState(false);
   const [isPlaying, setIsPlaying] = React.useState(false);
   const [transition, setTransition] = React.useState(null);
@@ -87,11 +89,13 @@ const VideoTransitionSettings = observer(({ element, update, fields, find }) => 
   React.useEffect(() => {
     (async () => {
       if (fromUrl && toUrl) {
+        setIsLoading(true);
         await Promise.all([
           imageFrom.current = { dataUri: await loadImage(fromUrl) },
           imageTo.current = { dataUri: await loadImage(toUrl) },
         ]);
         setIsCaptured(true);
+        setIsLoading(false);
       }
     })();
   }, [fromUrl, toUrl]);
@@ -113,6 +117,7 @@ const VideoTransitionSettings = observer(({ element, update, fields, find }) => 
     if (isCaptured) {
       return setIsCaptured(false);
     }
+    setIsLoading(true);
     let fromFrame;
     let toFrame;
 
@@ -135,12 +140,14 @@ const VideoTransitionSettings = observer(({ element, update, fields, find }) => 
       };
     }
 
+    setIsLoading(false);
     return setIsCaptured(true);
   }, [fromVideo, isCaptured, toVideo]);
 
   const handleSave = React.useCallback(async () => {
     // 1. upload images
     if (from && to) {
+      setIsLoading(true);
       const [fromImageResponse, toImageResponse] = await Promise.all([
         ...(from.blob ? [uploadMedia({ data: from.blob })] : []),
         ...(to.blob ? [uploadMedia({ data: to.blob })] : []),
@@ -196,6 +203,7 @@ const VideoTransitionSettings = observer(({ element, update, fields, find }) => 
       // 9. Clear time refs
       newFromEnd.current = null;
       newToStart.current = null;
+      setIsLoading(false);
     }
   }, [
     duration,
@@ -221,6 +229,7 @@ const VideoTransitionSettings = observer(({ element, update, fields, find }) => 
 
   return (
     <div className="video-transition-settings">
+      <Loader isLoading={isLoading} />
       {values && (
         <div className="video-transition-form">
           <FieldBuilder
