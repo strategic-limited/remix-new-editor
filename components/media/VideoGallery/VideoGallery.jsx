@@ -1,7 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import Gallery from 'react-masonry-infinite';
-import { Grid } from '@material-ui/core';
 import { LibrarySpinner } from '../Loader';
 import VideoTile from './VideoTile';
 import useModalStore from '../../hooks/useModalStore';
@@ -22,27 +21,24 @@ const VideoGallery = (props) => {
     <Gallery
       initialLoad={initialLoad}
       hasMore={hasMore}
-      className="tg-media-items media-gallery"
+      className="generator-gallery"
       loadMore={loadMore}
       useWindow={inWindow}
       loader={<LibrarySpinner />}
-      sizes={sizes}
     >
       {
         items.map(item => (
-          <Grid container key={item._id}>
-            <Grid item xs={3}>
-              <VideoTile
-                url={item.url}
-                title={item.title}
-                preview={item.preview}
-                onPreview={
-                  () => openModal(VIDEO_PLAYER_MODAL, { url: item.url, title: item.title })
-                }
-                onSelect={() => onSelect(item)}
-              />
-            </Grid>
-          </Grid>
+          <div className="generator-item">
+            <VideoTile
+              url={item.url}
+              title={item.title}
+              preview={item.preview}
+              onPreview={
+                () => openModal(VIDEO_PLAYER_MODAL, { url: item.url, title: item.title })
+              }
+              onSelect={() => onSelect(item)}
+            />
+          </div>
         ))
       }
     </Gallery>

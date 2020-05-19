@@ -1,10 +1,11 @@
-.template-generator-offer {
+.template-generator-modal {
   width: 552px;
   height: 400px;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
+  overflow: hidden;
 
   &__text {
     font-size: 1.125rem;
@@ -17,7 +18,7 @@
 .generator-img {
   width: 133px;
   height: 86px;
-  margin-bottom: 4rem;
+  margin-bottom: 2.5rem;
 }
 
 .generator-offer {
@@ -48,9 +49,89 @@
   }
 }
 
-@media screen and (max-width: 800px) {
-  .template-generator-offer {
+.generator-body {
+  width: 100%;
+  height: 100%;
+  padding: 1em;
+}
+
+.generator-search {
+  display: block;
+  background: none;
+  outline: none;
+  border: none;
+  border-bottom: 1px solid $third-color;
+  width: 100%;
+  max-width: 23rem;
+  margin: 0 auto 2rem;
+  color: $third-color;
+  font-size: 0.875rem;
+}
+
+.generator-gallery {
+  @include tiny-scrollbar();
+  display: flex;
+  flex-wrap: wrap;
+  width: 100% !important;
+  height: 280px !important;
+}
+
+.generator-item {
+  width: 200px;
+  height: 200px;
+  background-color: $dark-night;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+
+  div {
     width: 100%;
-    height: auto;
+    height: 100% !important;
+  }
+
+  .buttons-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+
+  .title {
+    margin: 1rem 0;
+  }
+
+  .button {
+    @include reset-button;
+    width: 4.4rem;
+    height: 1.53rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background: $secondary-color;
+    border-radius: 15px;
+    font-size: 0.75rem;
+    color: $white;
+  }
+}
+
+.btn-preview {
+  @include reset-button;
+  width: 40px;
+  height: 40px;
+  overflow: hidden;
+
+  &__icon {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+@media screen and (max-width: 800px) {
+  .template-generator-modal {
+    width: 100%;
   }
 }

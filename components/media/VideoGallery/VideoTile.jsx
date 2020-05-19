@@ -1,5 +1,8 @@
 import React, { useRef } from 'react';
 import PropTypes from 'prop-types';
+import SVGInline from 'react-svg-inline';
+
+import playIcon from '../../../public/static/images/circle-play.svg';
 
 const VideoTile = (props) => {
   const { onPreview, onSelect, url, preview, title } = props;
@@ -30,9 +33,6 @@ const VideoTile = (props) => {
         </video>
       )}
       <div
-        className="overlay"
-        // TODO: fix styles
-        style={{ position: 'absolute', maxWidth: '100%', top: 0 }}
         onMouseOver={() => togglePreview(true)}
         onFocus={() => togglePreview(true)}
         onBlur={() => togglePreview(false)}
@@ -42,11 +42,15 @@ const VideoTile = (props) => {
           onMouseOver={() => togglePreview(true)}
           onFocus={() => togglePreview(true)}
         >
-          <button className="button btn-preview" onClick={() => { onPreview(title, url); }}>
-            <i className="fa fa-play" />
+          <button className="btn-preview" onClick={() => { onPreview(title, url); }}>
+            <SVGInline
+              className="btn-preview__icon"
+              svg={playIcon}
+              cleanup={['title']}
+            />
           </button>
           <p className="title">{title}</p>
-          <button className="button button-primary" onClick={() => onSelect(url)}>use</button>
+          <button className="button" onClick={() => onSelect(url)}>use</button>
         </div>
       </div>
     </div>

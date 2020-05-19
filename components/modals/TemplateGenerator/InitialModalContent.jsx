@@ -6,7 +6,7 @@ import generatorImg from '../../../public/static/images/generator.svg';
 
 export default function InitialModalContent({ accept, decline }) {
   return (
-    <div className="template-generator-offer">
+    <>
       <p className="template-generator-offer__text">Do you want to use the template Generator?</p>
       <SVGInline
         className="generator-img"
@@ -27,7 +27,7 @@ export default function InitialModalContent({ accept, decline }) {
           No, thanks
         </button>
       </div>
-    </div>
+    </>
   );
 }
 

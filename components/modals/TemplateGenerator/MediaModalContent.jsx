@@ -57,13 +57,14 @@ const MediaModalContent = observer(({ inWindow, useVideo }) => {
   }, [page, query]);
 
   return (
-    <div className="tg-media-container">
+    <div className="generator-body">
       <input
-        className="tg-media__search"
+        className="generator-search"
         type="text"
         value={query}
         onChange={e => setQuery(e.target.value)}
         onKeyDown={() => getAssets(true)}
+        placeholder="Search through your content..."
       />
       <VideoGallery
         hasMore={hasMore}
