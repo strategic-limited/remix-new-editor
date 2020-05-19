@@ -1,0 +1,56 @@
+.template-generator-offer {
+  width: 552px;
+  height: 400px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  &__text {
+    font-size: 1.125rem;
+    font-weight: bold;
+    margin-bottom: 2.5em;
+    text-align: center;
+  }
+}
+
+.generator-img {
+  width: 133px;
+  height: 86px;
+  margin-bottom: 4rem;
+}
+
+.generator-offer {
+  &__btns {
+    display: flex;
+    align-items: center;
+  }
+
+  &__btn {
+    @include reset-button;
+    width: 7.8rem;
+    height: 2.18rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 1rem;
+    font-size: 0.875rem;
+    color: $white;
+    border-radius: 4px;
+  }
+
+  &__yes {
+    background: $secondary-color;
+  }
+
+  &__no {
+    border: 1px solid $third-color;
+  }
+}
+
+@media screen and (max-width: 800px) {
+  .template-generator-offer {
+    width: 100%;
+    height: auto;
+  }
+}

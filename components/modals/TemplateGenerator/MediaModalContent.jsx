@@ -7,7 +7,6 @@ import { PROVIDERS, perPage } from '../../../lib/constants/library';
 import { ASSET_TYPES } from '../../../lib/constants/media';
 import { showError } from '../../../lib/services/alertService';
 import VideoGallery from '../../media/VideoGallery/VideoGallery';
-import List from '../../library/List';
 
 const MediaModalContent = observer(({ inWindow, useVideo }) => {
   const mediaStore = useMediaStore();
@@ -24,7 +23,7 @@ const MediaModalContent = observer(({ inWindow, useVideo }) => {
     setVideos([]);
   };
 
-  const getAssets = useCallback(async (reset = false) => {
+  const getAssets = async (reset = false) => {
     if (reset) {
       resetParams();
     }
@@ -49,13 +48,13 @@ const MediaModalContent = observer(({ inWindow, useVideo }) => {
         showError(e.message);
       }
     }
-  });
+  };
 
   useEffect(() => {
     if (hasMore) {
       getAssets();
     }
-  }, [getAssets, hasMore, page, query]);
+  }, [page, query]);
 
   return (
     <div className="tg-media-container">
@@ -66,7 +65,15 @@ const MediaModalContent = observer(({ inWindow, useVideo }) => {
         onChange={e => setQuery(e.target.value)}
         onKeyDown={() => getAssets(true)}
       />
-      <List />
+      <VideoGallery
+        hasMore={hasMore}
+        initialLoad={false}
+        className="tg-media-items media-gallery"
+        loadMore={getAssets}
+        useWindow={inWindow}
+        items={Array.from(videos)}
+        onSelect={useVideo}
+      />
     </div>
   );
 });

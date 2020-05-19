@@ -1,37 +1,27 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import SVGInline from 'react-svg-inline';
+
+import generatorImg from '../../../public/static/images/generator.svg';
 
 export default function InitialModalContent({ accept, decline }) {
-  // TODO: fix styles
-  const styles = {
-    container: {
-      padding: '50px',
-    },
-    message: {
-      textAlign: 'center',
-      marginBottom: '20px',
-    },
-    buttons: {
-      display: 'flex',
-      alignItems: 'flex-start',
-      justifyContent: 'stretch',
-    },
-  };
-
   return (
-    <div className="tg-initial-container" style={styles.container}>
-      <div className="tg-initial-message" style={styles.message}>
-        Do you want to use the template Generator?
-      </div>
-      <div className="tg-initial-buttons" style={styles.buttons}>
+    <div className="template-generator-offer">
+      <p className="template-generator-offer__text">Do you want to use the template Generator?</p>
+      <SVGInline
+        className="generator-img"
+        svg={generatorImg}
+        cleanup={['title']}
+      />
+      <div className="generator-offer__btns">
         <button
-          className="use-tg__button"
+          className="generator-offer__btn generator-offer__yes"
           onClick={accept}
         >
           Yes
         </button>
         <button
-          className="no-tg__button"
+          className="generator-offer__btn generator-offer__no"
           onClick={decline}
         >
           No, thanks
