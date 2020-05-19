@@ -181,22 +181,6 @@ const Home = observer(() => {
       )}
       {(!asyncHero.loading || isLoaded) && (
         <div className={classnames('home', { disabled: isLoading })}>
-          { isLoading ? <div className="hover-loading" /> : null }
-          <CircleLoader
-            size={100}
-            class="loading"
-            css={{
-              margin: 'auto',
-              position: 'absolute',
-              top: 0,
-              bottom: '0',
-              left: '0',
-              right: '0',
-              zIndex: 10000,
-            }}
-            loading={isLoading}
-            color={LOADING_COLOR}
-          />
           <Grid container className="controls">
             <Grid item xs={toolsWidth} style={{ minWidth: '105px' }}>
               <Grid container>
