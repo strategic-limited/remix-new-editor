@@ -801,20 +801,34 @@ export default class ProjectStore extends BaseStore {
     }
     this.isLoading = true;
 
-    const { byEnd } = this.popcorn.data.trackEvents;
-    const lastEvent = byEnd[byEnd.length - 2];
-    let eventEnd = 0;
-    if (lastEvent.type === POPCORN_ELEMENT_TYPES.TEXT
-      && lastEvent.animation.out && lastEvent.animation.out.duration) {
-      eventEnd = lastEvent.end + lastEvent.animation.out.duration;
-    } else if (lastEvent.type === POPCORN_ELEMENT_TYPES.JSON_ANIMATION && lastEvent.outDuration) {
-      eventEnd = lastEvent.end + lastEvent.outDuration;
-    } else {
-      eventEnd = lastEvent.end;
-    }
+    const { byEnd } = this.popcorn && this.popcorn.data.trackEvents;
 
-    if (lastEvent.end !== this.popcorn.duration()) {
-      this.projectData.media[0].url = `#t=,${eventEnd}`;
+    if (byEnd && byEnd.length) {
+      const lastEvent = byEnd.length > 1 ? byEnd[byEnd.length - 2] : byEnd[0];
+      let eventEnd = 0;
+
+      switch (lastEvent.type) {
+        case POPCORN_ELEMENT_TYPES.TEXT:
+          if (lastEvent.animation.out && lastEvent.animation.out.duration) {
+            eventEnd = lastEvent.end + lastEvent.animation.out.duration;
+          } else {
+            eventEnd = lastEvent.end;
+          }
+          break;
+        case POPCORN_ELEMENT_TYPES.JSON_ANIMATION:
+          if (lastEvent.outDuration) {
+            eventEnd = lastEvent.end + lastEvent.outDuration;
+          } else {
+            eventEnd = lastEvent.end;
+          }
+          break;
+        default:
+          eventEnd = lastEvent.end;
+      }
+
+      if (lastEvent.end !== this.popcorn.duration()) {
+        this.projectData.media[0].url = `#t=,${eventEnd}`;
+      }
     }
 
     try {
