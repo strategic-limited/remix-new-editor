@@ -6,7 +6,7 @@ import BaseStore from './base.store';
 import { emitter, emitterActions } from '../../lib/mitt/emitter';
 import blendModeConstants from '../../lib/constants/blendMode';
 
-import { SEQUENCER } from '../../lib/constants/popcorn';
+import { SEQUENCER, POPCORN_ELEMENT_TYPES } from '../../lib/constants/popcorn';
 import { isLayerFulfilled } from '../../lib/utils/project';
 import { NONE_CLASS } from '../../lib/constants/animations';
 import { DEFAULT_OPTIONS } from '../../lib/constants/settings/retarget-settings';
@@ -804,9 +804,10 @@ export default class ProjectStore extends BaseStore {
     const { byEnd } = this.popcorn.data.trackEvents;
     const lastEvent = byEnd[byEnd.length - 2];
     let eventEnd = 0;
-    if (lastEvent.type === 'text' && lastEvent.animation.out && lastEvent.animation.out.duration) {
+    if (lastEvent.type === POPCORN_ELEMENT_TYPES.TEXT
+      && lastEvent.animation.out && lastEvent.animation.out.duration) {
       eventEnd = lastEvent.end + lastEvent.animation.out.duration;
-    } else if (lastEvent.type === 'json-animation' && lastEvent.outDuration) {
+    } else if (lastEvent.type === POPCORN_ELEMENT_TYPES.JSON_ANIMATION && lastEvent.outDuration) {
       eventEnd = lastEvent.end + lastEvent.outDuration;
     } else {
       eventEnd = lastEvent.end;
