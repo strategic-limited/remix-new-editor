@@ -139,6 +139,7 @@ const PopcornElements = observer(({ width }) => {
       updateStartEnd(oldElement.i, start, end);
     }
   };
+
   const onResizeStop = (element, oldElement, newElement) => {
     if (oldElement.x !== newElement.x || oldElement.w !== newElement.w) {
       const start = newElement.x / SANTISECOND;

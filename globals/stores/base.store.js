@@ -10,10 +10,12 @@ export default class BaseStore {
     common,
     isServer,
     currentUser = {},
+    whiteLabelManager = {},
   } = {}) {
     this.common = common;
     this.request = request;
     this.selfRequest = requestCreator(common.hostname, null, isServer, () => {});
     this.currentUser = currentUser;
+    this.whiteLabelManager = whiteLabelManager;
   }
 }
