@@ -33,7 +33,6 @@ class Layout extends Component {
   }
 
   render() {
-    console.log("store", this.stores);
     if (process.browser) {
       PopcornProxy.init(window);
     }
