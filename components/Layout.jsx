@@ -49,7 +49,7 @@ class Layout extends Component {
               <div {...this.props} className="main">
                 <ModalContainer />
                 {children}
-                {this.stores.userStore.currentUser && this.stores.projectStore.whiteLabelManager.domain === 'videoremix.io'
+                {this.stores.userStore.currentUser && this.stores.common.whiteLabelManager && this.stores.common.whiteLabelManager.domain === 'videoremix.io'
                   ? (
                     <Intercom
                       appID={this.stores.common.intercom.appId}

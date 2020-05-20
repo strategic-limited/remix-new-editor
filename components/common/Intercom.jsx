@@ -23,7 +23,6 @@ export default class Intercom extends Component {
 
   constructor(props) {
     super(props);
-
     const { appID, user, domain } = props;
 
     if (!appID || !canUseDOM) {
