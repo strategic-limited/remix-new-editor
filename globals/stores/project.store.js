@@ -800,6 +800,22 @@ export default class ProjectStore extends BaseStore {
       return;
     }
     this.isLoading = true;
+
+    const { byEnd } = this.popcorn.data.trackEvents;
+    const lastEvent = byEnd[byEnd.length - 2];
+    let eventEnd = 0;
+    if (lastEvent.type === 'text' && lastEvent.animation.out && lastEvent.animation.out.duration) {
+      eventEnd = lastEvent.end + lastEvent.animation.out.duration;
+    } else if (lastEvent.type === 'json-animation' && lastEvent.outDuration) {
+      eventEnd = lastEvent.end + lastEvent.outDuration;
+    } else {
+      eventEnd = lastEvent.end;
+    }
+
+    if (lastEvent.end !== this.popcorn.duration()) {
+      this.projectData.media[0].url = `#t=,${eventEnd}`;
+    }
+
     try {
       const path = this.item._id
         ? `/api/users/me/makes/${this.item._id}`
