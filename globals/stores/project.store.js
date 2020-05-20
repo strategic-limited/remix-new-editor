@@ -803,8 +803,8 @@ export default class ProjectStore extends BaseStore {
 
     const { byEnd } = this.popcorn && this.popcorn.data.trackEvents;
 
-    if (byEnd && byEnd.length) {
-      const lastEvent = byEnd.length > 1 ? byEnd[byEnd.length - 2] : byEnd[0];
+    if (byEnd && byEnd.length && byEnd.length > 1) {
+      const lastEvent = byEnd[byEnd.length - 2];
       let eventEnd = 0;
 
       switch (lastEvent.type) {
