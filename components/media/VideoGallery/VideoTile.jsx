@@ -50,7 +50,7 @@ const VideoTile = (props) => {
             />
           </button>
           <p className="title">{title}</p>
-          <button className="button" onClick={() => onSelect(url)}>use</button>
+          <button className="button generator-use" onClick={() => onSelect(url)}>use</button>
         </div>
       </div>
     </div>

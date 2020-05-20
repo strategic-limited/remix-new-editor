@@ -5,17 +5,14 @@ import { Grid, Button } from '@material-ui/core';
 
 import { LibrarySpinner } from '../../media/Loader';
 
-const Row = ({ title, onSelect }) => {
-  return (
-    <Grid container direction="row">
-      <Grid item xs={9}><span>{title}</span></Grid>
-      <Grid item xs={3}>
-        {/* TODO: fix styles */}
-        <Button onClick={onSelect} style={{ color: 'white' }}>use</Button>
-      </Grid>
+const Row = ({ title, onSelect }) => (
+  <Grid container direction="row">
+    <Grid item xs={9}><span>{title}</span></Grid>
+    <Grid item xs={3}>
+      <Button onClick={onSelect} className="generator-use">use</Button>
     </Grid>
-  );
-};
+  </Grid>
+);
 
 Row.propTypes = {
   title: PropTypes.string.isRequired,
@@ -32,7 +29,7 @@ const NicheScriptsGrid = (props) => {
     <Gallery
       initialLoad={initialLoad}
       hasMore={hasMore}
-      className="tg-niche-scripts-items scripts-gallery"
+      className="generator-scripts"
       loadMore={loadMore}
       useWindow={inWindow}
       loader={<LibrarySpinner />}

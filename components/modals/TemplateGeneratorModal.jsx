@@ -41,7 +41,12 @@ const TemplateGeneratorModal = observer(({ handleClose, setHeader }) => {
           />
         );
       case modalContents.NICHE_SCRIPTS:
-        return <NicheScriptsModalContent onSelect={(script) => finish(script)} />;
+        return (
+          <NicheScriptsModalContent
+            onSelect={(script) => finish(script)}
+            setHeader={setHeader}
+          />
+        );
       default:
         throw new Error(`Unsupported modal content type ${content}`);
     }

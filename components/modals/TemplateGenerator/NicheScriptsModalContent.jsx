@@ -5,12 +5,16 @@ import useMakeStore from '../../hooks/useMakeStore';
 import { showError } from '../../../lib/services/alertService';
 import NicheScriptsGrid from './NicheScriptsGrid';
 
-export default function NicheScriptsModalContent({ onSelect }) {
+export default function NicheScriptsModalContent({ onSelect, setHeader }) {
   const makeStore = useMakeStore();
   const [scripts, setScripts] = useState([]);
   const [page, setPage] = useState(1);
   const [query, setQuery] = useState('');
   const [hasMore, setHasMore] = useState(true);
+
+  useEffect(() => {
+    setHeader({});
+  }, []);
 
   const resetParams = () => {
     setPage(1);
@@ -72,4 +76,5 @@ export default function NicheScriptsModalContent({ onSelect }) {
 
 NicheScriptsModalContent.propTypes = {
   onSelect: PropTypes.func.isRequired,
+  setHeader: PropTypes.func.isRequired,
 };

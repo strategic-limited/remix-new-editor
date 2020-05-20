@@ -102,20 +102,21 @@
   .title {
     margin: 1rem 0;
   }
+}
 
-  .button {
-    @include reset-button;
-    width: 4.4rem;
-    height: 1.53rem;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    overflow: hidden;
-    background: $secondary-color;
-    border-radius: 15px;
-    font-size: 0.75rem;
-    color: $white;
-  }
+button.generator-use {
+  @include reset-button;
+  width: 4.4rem;
+  height: 1.53rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  background: $secondary-color;
+  border-radius: 15px;
+  font-size: 0.75rem;
+  color: $white;
+  padding: 0;
 }
 
 .btn-preview {
@@ -130,8 +131,13 @@
   }
 }
 
-//@media screen and (max-width: 800px) {
-//  .template-generator-modal {
-//    width: 100%;
-//  }
-//}
+div.generator-scripts {
+  width: 500px;
+  display: flex;
+  margin-bottom: 0.5rem;
+
+  .MuiGrid-grid-xs-3 {
+    display: flex;
+    justify-content: flex-end;
+  }
+}
