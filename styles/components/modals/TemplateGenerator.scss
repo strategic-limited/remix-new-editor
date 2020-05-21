@@ -7,6 +7,19 @@
   align-items: center;
   overflow: hidden;
 
+  &.max-size {
+    width: 80vW;
+    height: 85vH;
+  }
+}
+
+.template-generator-modal-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+
   &__text {
     font-size: 1.125rem;
     font-weight: bold;
@@ -50,6 +63,7 @@
 }
 
 .generator-body {
+  @include tiny-scrollbar();
   width: 100%;
   height: 100%;
   padding: 1em;
@@ -69,11 +83,55 @@
 }
 
 .generator-gallery {
-  @include tiny-scrollbar();
   display: flex;
   flex-wrap: wrap;
-  width: 100% !important;
-  height: 280px !important;
+  margin: auto;
+
+  .video-tile {
+    position: relative;
+    width: 10rem;
+    height: 10rem;
+
+    video {
+      object-fit: cover;
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    .overlay {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      right: 0;
+      left: 0;
+      opacity: 0;
+      background: rgba(0, 0, 0, 0.6);
+      width: 100%;
+      height: 100%;
+
+      &:hover {
+        opacity: 1;
+        -webkit-transition: opacity 0.3s;
+        transition: opacity 0.3s;
+      }
+    }
+
+    .buttons-container {
+      height: 100%;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      position: relative;
+      margin: auto;
+      align-items: center;
+      flex-direction: column;
+
+      .title {
+        text-align: center;
+      }
+    }
+  }
 }
 
 .generator-item {
@@ -121,8 +179,8 @@ button.generator-use {
 
 .btn-preview {
   @include reset-button;
-  width: 40px;
-  height: 40px;
+  width: 30px;
+  height: 30px;
   overflow: hidden;
 
   &__icon {

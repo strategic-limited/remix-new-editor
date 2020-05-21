@@ -8,21 +8,21 @@ import { perPage } from '../../lib/constants/library';
 const { ASSET_TYPES } = mediaConsts;
 
 export default class Media extends BaseStore {
+  @observable assetsRequest = null;
+
   @observable libraryItemsForDelete = [];
 
   @observable presetsItemsForDelete = [];
 
   @observable presetsTLItemsForDelete = [];
-
   getProvider = (providerName, assetType) => {
     try {
       return providers[providerName][assetType];
     } catch (e) {
       throw new Error(`Unknown provider ${providerName} with asset type ${assetType}`);
     }
-  }
-
-  getAssets = async ({ providerName, assetType, page = 1, query = '', filter }) => {
+  };
+  getAssets = async ({ providerName, assetType, perPage: customPerPage, page = 1, query = '', filter }) => {
     const provider = this.getProvider(providerName, ASSET_TYPES[assetType] || assetType);
     provider.setRequest(this.request.bind(this));
 
@@ -31,7 +31,7 @@ export default class Media extends BaseStore {
         page,
         query,
         filter,
-        perPage,
+        perPage: customPerPage || perPage,
         headers: {
           'on-behalf': this.currentUser.id,
         },
@@ -41,6 +41,27 @@ export default class Media extends BaseStore {
       console.error(e);
     }
   };
+  getRemoteMedia = async (options) => {
+    const { assetType, query, count } = options;
+    let response = await this.assetsRequest(
+      `/${assetType}/index.json`, {
+        method: 'GET',
+        mode: 'no-cors',
+        // headers: {
+        //   'Access-Control-Allow-Origin': '*',
+        // },
+      },
+      );
+    debugger
+    response.reverse();
+    if (query.length > 0) {
+      const lookup = new RegExp(`.*${query}.*`, 'i');
+      response = response.filter(
+        item => lookup.test(item.title) || (item.keywords && lookup.test(item.keywords)),
+      );
+    }
+    return response.slice(count, count + this.perPage);
+  }
 
   getPresets = async (assetType, page = 1, filter = {}) => {
     if (!filter.type) {
@@ -264,5 +285,10 @@ export default class Media extends BaseStore {
       console.error(e);
     }
     return asset;
+  }
+
+  constructor(props) {
+    super(props);
+    this.assetsRequest = props.assetsRequest;
   }
 }

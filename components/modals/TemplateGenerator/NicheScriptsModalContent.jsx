@@ -5,7 +5,7 @@ import useMakeStore from '../../hooks/useMakeStore';
 import { showError } from '../../../lib/services/alertService';
 import NicheScriptsGrid from './NicheScriptsGrid';
 
-export default function NicheScriptsModalContent({ onSelect, setHeader }) {
+export default function NicheScriptsModalContent({ options: { onSelect }, setHeader }) {
   const makeStore = useMakeStore();
   const [scripts, setScripts] = useState([]);
   const [page, setPage] = useState(1);
@@ -75,6 +75,6 @@ export default function NicheScriptsModalContent({ onSelect, setHeader }) {
 }
 
 NicheScriptsModalContent.propTypes = {
-  onSelect: PropTypes.func.isRequired,
+  options: PropTypes.shape({ onSelect: PropTypes.func.isRequired }).isRequired,
   setHeader: PropTypes.func.isRequired,
 };

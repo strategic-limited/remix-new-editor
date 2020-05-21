@@ -17,15 +17,13 @@ const VideoTile = (props) => {
   return (
     <div
       className="video-tile"
-      style={{ backgroundImage: `url(${preview})`, position: 'relative' }}
+      style={{ backgroundImage: `url(${preview})` }}
     >
       { preview && (
         <video
           className="video"
           preload="true"
           ref={previewContainer}
-          // TODO: fix styles
-          style={{ display: 'block', maxWidth: '100%' }}
           loop
           muted
         >
@@ -33,6 +31,7 @@ const VideoTile = (props) => {
         </video>
       )}
       <div
+        className="overlay"
         onMouseOver={() => togglePreview(true)}
         onFocus={() => togglePreview(true)}
         onBlur={() => togglePreview(false)}

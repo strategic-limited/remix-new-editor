@@ -7,39 +7,41 @@ import useModalStore from '../../hooks/useModalStore';
 import { VIDEO_PLAYER_MODAL } from '../../../lib/constants/modals';
 
 const VideoGallery = (props) => {
-  const { items, loadMore, hasMore, inWindow, onSelect, initialLoad } = props;
+  const { items, loadMore, hasMore, inWindow, onSelect } = props;
   const { openModal } = useModalStore();
   const sizes = inWindow
     ? [
       { columns: 2, gutter: 20 },
     ]
     : [
-      { columns: 2, gutter: 30 },
+      { mq: '512px', columns: 2, gutter: 20 },
+      { mq: '768px', columns: 4, gutter: 20 },
+      { mq: '1024px', columns: 5, gutter: 15 },
+      { mq: '1536px', columns: 5, gutter: 30 },
     ];
 
   return (
     <Gallery
-      initialLoad={initialLoad}
+      initialLoad
       hasMore={hasMore}
       className="generator-gallery"
-      loadMore={loadMore}
-      useWindow={inWindow}
-      loader={<LibrarySpinner />}
+      loadMore={() => loadMore()}
+      useWindow={false}
+      loader={<LibrarySpinner key={0} />}
       sizes={sizes}
     >
       {
         items.map(item => (
-          <div className="generator-item" key={item._id}>
-            <VideoTile
-              url={item.url}
-              title={item.title}
-              preview={item.preview}
-              onPreview={
+          <VideoTile
+            url={item.url}
+            title={item.title}
+            preview={item.url}
+            key={`tile${item._id}`}
+            onPreview={
                 () => openModal(VIDEO_PLAYER_MODAL, { url: item.url, title: item.title })
               }
-              onSelect={() => onSelect(item)}
-            />
-          </div>
+            onSelect={() => { onSelect(item); }}
+          />
         ))
       }
     </Gallery>
@@ -56,13 +58,11 @@ VideoGallery.propTypes = {
   loadMore: PropTypes.func.isRequired,
   onSelect: PropTypes.func.isRequired,
   hasMore: PropTypes.bool.isRequired,
-  initialLoad: PropTypes.bool,
   inWindow: PropTypes.bool,
 };
 
 VideoGallery.defaultProps = {
   inWindow: false,
-  initialLoad: false,
 };
 
 export default VideoGallery;

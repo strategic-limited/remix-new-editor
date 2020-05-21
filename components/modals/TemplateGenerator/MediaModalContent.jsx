@@ -5,10 +5,12 @@ import { observer } from 'mobx-react';
 import { generatorTabs } from '../../../lib/constants/templateGenerator';
 
 import useMediaStore from '../../hooks/useMediaStore';
-import { PROVIDERS, perPage } from '../../../lib/constants/library';
-import { ASSET_TYPES } from '../../../lib/constants/media';
+import { PROVIDERS } from '../../../lib/constants/library';
+import { ASSET_TYPES, REMOTE_ASSET_TYPES } from '../../../lib/constants/media';
 import { showError } from '../../../lib/services/alertService';
 import VideoGallery from '../../media/VideoGallery/VideoGallery';
+
+const perPage = 10;
 
 const MediaModalContent = observer(({ inWindow, useVideo, setHeader }) => {
   const mediaStore = useMediaStore();
@@ -19,10 +21,14 @@ const MediaModalContent = observer(({ inWindow, useVideo, setHeader }) => {
   const [hasMore, setHasMore] = useState(true);
   const [videos, setVideos] = useState([]);
   const [activeTab, setTab] = useState(0);
+  const [isLoading, setIsLoading] = useState(false);
 
   useEffect(() => {
+    if (isLoading) {
+      return;
+    }
     setHeader({ activeTab, setTab, tabs: generatorTabs });
-  }, [activeTab]);
+  }, [isLoading, activeTab]);
 
   const resetParams = () => {
     setPage(1);
@@ -30,7 +36,11 @@ const MediaModalContent = observer(({ inWindow, useVideo, setHeader }) => {
     setVideos([]);
   };
 
-  const getAssets = async (reset = false) => {
+  const getAssets = React.useCallback(async (reset = false) => {
+    if (isLoading) {
+      return;
+    }
+    setIsLoading(true);
     if (reset) {
       resetParams();
     }
@@ -47,7 +57,12 @@ const MediaModalContent = observer(({ inWindow, useVideo, setHeader }) => {
             providerName: provider,
           });
         } else {
-          // download items for library
+          results = await mediaStore.getRemoteMedia({
+            assetType: REMOTE_ASSET_TYPES.VIDEOS,
+            count: videos.length,
+            perPage,
+            query,
+          });
         }
         const hasNextPage = results.length === perPage;
         setVideos(videos.concat(results));
@@ -58,15 +73,12 @@ const MediaModalContent = observer(({ inWindow, useVideo, setHeader }) => {
       } catch (e) {
         console.error(e);
         showError(e.message);
+      } finally {
+        setIsLoading(false);
       }
     }
-  };
+  }, [isLoading, activeTab, assetType, hasMore, mediaStore, page, provider, query, videos]);
 
-  useEffect(() => {
-    if (hasMore) {
-      getAssets();
-    }
-  }, [page, query, hasMore]);
 
   useEffect(() => {
     resetParams();
@@ -84,7 +96,6 @@ const MediaModalContent = observer(({ inWindow, useVideo, setHeader }) => {
       />
       <VideoGallery
         hasMore={hasMore}
-        initialLoad={false}
         className="tg-media-items media-gallery"
         loadMore={getAssets}
         useWindow={inWindow}

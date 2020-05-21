@@ -1,24 +1,19 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { Card, CardContent, CardHeader, Divider, Icon, IconButton } from '@material-ui/core';
+import { CardContent, Divider, Icon, IconButton } from '@material-ui/core';
 
 import VideoPlayer from '../media/VideoGallery/VideoPlayer';
 
 const VideoPlayerModal = ({ handleClose, options }) => (
-  <Card>
-    <CardHeader
-      title={options.title}
-      action={(
-        <IconButton aria-label="close" onClick={handleClose}>
-          <Icon className="fa fa-times" />
-        </IconButton>
-      )}
-    />
+  <div>
+    <IconButton aria-label="close" onClick={handleClose} className="close-icon">
+      <Icon className="fa fa-times" />
+    </IconButton>
     <Divider />
     <CardContent>
       <VideoPlayer url={options.url} />
     </CardContent>
-  </Card>
+  </div>
 );
 
 VideoPlayerModal.propTypes = {
