@@ -34,9 +34,20 @@ import { TEMPLATE_GENERATOR_MODAL } from '../lib/constants/modals';
 const Home = observer(() => {
   const { pathname, query: { project, remix }, push } = useRouter();
   const projectStore = useProjectStore();
+  const userStore = useUserStore();
+
+  const {
+    optinCodeEnabled,
+    isSuperAdmin,
+    isfeatureEnabled,
+    recorderEnabled,
+    stickersEnabled,
+    lowerThirdsEnabled,
+    templateGeneratorEnabled,
+  } = userStore;
   const uiStore = useUIStore();
   const { openModal, closeModal } = useModalStore();
-  const [shouldShowTGModal, setShouldShowTGModal] = useState(true);
+  const [shouldShowTGModal, setShouldShowTGModal] = useState(templateGeneratorEnabled);
 
   React.useEffect(() => {
     if (!project && pathname !== ROUTES.edit) {
@@ -53,12 +64,12 @@ const Home = observer(() => {
           setShouldShowTGModal(false);
         });
     } else {
-      if (shouldShowTGModal) {
+      if (shouldShowTGModal && !project && !remix) {
         openModal(TEMPLATE_GENERATOR_MODAL);
       }
       setShouldShowTGModal(false);
     }
-  }, [pathname, project, push]);
+  }, [shouldShowTGModal, pathname, project, remix, push]);
 
   const asyncHero = useAsync(
     project
@@ -94,17 +105,6 @@ const Home = observer(() => {
     releaseElement,
     videoUrl,
   } = projectStore;
-
-  const userStore = useUserStore();
-
-  const {
-    optinCodeEnabled,
-    isSuperAdmin,
-    isfeatureEnabled,
-    recorderEnabled,
-    stickersEnabled,
-    lowerThirdsEnabled,
-  } = userStore;
 
   const SecondaryWindow = React.useMemo(() => {
     switch (secondaryWindowType) {
