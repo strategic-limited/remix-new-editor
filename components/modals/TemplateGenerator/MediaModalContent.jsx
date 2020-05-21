@@ -20,7 +20,7 @@ const MediaModalContent = observer(({ inWindow, useVideo }) => {
   const [query] = useState('');
   const [hasMore, setHasMore] = useState(true);
   const [videos, setVideos] = useState([]);
-  const [activeTab] = useState(1);
+  const [activeTab] = useState(0);
   const [isLoading, setIsLoading] = useState(false);
 
   // useEffect(() => {
