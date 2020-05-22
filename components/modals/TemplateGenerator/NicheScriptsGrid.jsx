@@ -22,7 +22,7 @@ Row.propTypes = {
 const NicheScriptsGrid = (props) => {
   const { items, loadMore, hasMore, inWindow, onSelect, initialLoad } = props;
   const sizes = [
-    { columns: 1, gutter: 20 },
+    { columns: 2, gutter: 20 },
   ];
 
   return (
