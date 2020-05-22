@@ -22,6 +22,13 @@ const FormSelect = React.forwardRef((props, ref) => {
     onChange(data.value);
   };
 
+  const fontFamily = {
+    option: (styles, { data }) => ({
+      ...styles,
+      fontFamily: data.value,
+    }),
+  };
+
   return (
     <FormGroup className={className}>
       <Box>
@@ -42,6 +49,7 @@ const FormSelect = React.forwardRef((props, ref) => {
           onChange={handleChange}
           options={items}
           value={items.find(i => i.value === value)}
+          styles={rest.name === 'fontFamily' && fontFamily}
           {...rest}
         />
       </Box>

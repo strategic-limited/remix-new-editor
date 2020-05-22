@@ -46,6 +46,7 @@ const Advanced = ({ values, fields, onChange }) => {
             name={fields.fontFamily.name}
             {...fields.fontFamily}
             onChange={onChange}
+            className="font-section__input"
           />
           <FieldBuilder
             value={fontSize || fields.fontSize.default}
@@ -55,6 +56,7 @@ const Advanced = ({ values, fields, onChange }) => {
             disabled={fontDecorations.responsive}
             minValue={1}
             containerClassName={classnames('slider-container', { 'slider-element': !fontDecorations.responsive })}
+            // containerClassName="font-section__slider"
           />
         </div>
         <div className="font-decoration-section">
