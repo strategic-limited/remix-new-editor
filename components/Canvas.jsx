@@ -77,7 +77,7 @@ const Canvas = observer(() => {
       setFontSize(`${DEFAULT_FONT_SIZE * (wrapper.current.offsetWidth / DEFAULT_VIDEO_WIDTH)}px`);
       runTextfill();
     }
-  }, [runTextfill, style]);
+  }, [style]);
 
   useEffect(() => {
     runTextfill();
