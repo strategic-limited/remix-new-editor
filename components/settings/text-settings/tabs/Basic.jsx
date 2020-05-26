@@ -20,7 +20,6 @@ const Basic = observer(({ values, fields, onChange, closeModal }) => {
   const {
     start,
     end,
-    position,
     text,
     caretOffset,
     urlCaretOffset,
