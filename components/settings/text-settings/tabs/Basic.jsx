@@ -1,4 +1,4 @@
-import React, { Fragment, useCallback, useState } from 'react';
+import React, { Fragment, useCallback, useEffect, useState } from 'react';
 import { observer } from 'mobx-react';
 
 import PropTypes from '../../../../lib/PropTypes';
@@ -48,6 +48,18 @@ const Basic = observer(({ values, fields, onChange, closeModal }) => {
     onChange({ linkUrl: result, htmlUrl: wrapTokens(result) });
   }, [linkUrl, urlCaretOffset, onChange]);
 
+  useEffect(() => {
+    if (width) {
+      setPositionHorizontal(null);
+    }
+  }, [width]);
+
+  useEffect(() => {
+    if (width) {
+      setPositionVertical(null);
+    }
+  }, [height]);
+
   const changePositionHorizontal = field => {
     const posH = field.alignment;
     const elementWidth = width || fields.width.default;
@@ -59,7 +71,7 @@ const Basic = observer(({ values, fields, onChange, closeModal }) => {
         onChange({ left: padding });
         break;
       case 'center':
-        onChange({ left: (100 - (elementWidth + (padding * 2))) / 2 });
+        onChange({ left: (100 - elementWidth) / 2 });
         break;
       case 'right':
         onChange({ left: 100 - (elementWidth + padding) });
@@ -81,7 +93,7 @@ const Basic = observer(({ values, fields, onChange, closeModal }) => {
         onChange({ top: padding });
         break;
       case 'middle':
-        onChange({ top: (100 - (elementHeight + (padding * 2))) / 2.0 });
+        onChange({ top: (100 - (elementHeight + (padding * 2))) / 2 });
         break;
       case 'bottom':
         onChange({ top: (100 - (elementHeight + padding)) });
