@@ -12,13 +12,14 @@ import { addToken, wrapTokens } from '../../../../lib/utils/tokens-helper';
 
 const Basic = observer(({ values, fields, onChange, closeModal }) => {
   const [positionHorizontal, setPositionHorizontal] = useState();
+  const [positionVertical, setPositionVertical] = useState();
 
+  const padding = 3;
   const { openAnimation } = useUIStore();
 
   const {
     start,
     end,
-    alignment,
     position,
     text,
     caretOffset,
@@ -29,6 +30,8 @@ const Basic = observer(({ values, fields, onChange, closeModal }) => {
     linkTarget,
     callNotifyAddress,
     rotation,
+    width,
+    height,
   } = values;
 
   const openLibrary = () => {
@@ -46,9 +49,48 @@ const Basic = observer(({ values, fields, onChange, closeModal }) => {
     onChange({ linkUrl: result, htmlUrl: wrapTokens(result) });
   }, [linkUrl, urlCaretOffset, onChange]);
 
-  const changePosition = field => {
-    setPositionHorizontal(field.alignment);
-    console.log(field);
+  const changePositionHorizontal = field => {
+    const posH = field.alignment;
+    const elementWidth = width || fields.width.default;
+
+    setPositionHorizontal(posH);
+
+    switch (posH) {
+      case 'left':
+        onChange({ left: padding });
+        break;
+      case 'center':
+        onChange({ left: (100 - (elementWidth + (padding * 2))) / 2 });
+        break;
+      case 'right':
+        onChange({ left: 100 - (elementWidth + padding) });
+        break;
+      default:
+        onChange({ left: 0 });
+        break;
+    }
+  };
+
+  const changePositionVertical = (field) => {
+    const posV = field.position;
+    const elementHeight = height || fields.height.default;
+
+    setPositionVertical(posV);
+
+    switch (posV) {
+      case 'top':
+        onChange({ top: padding });
+        break;
+      case 'middle':
+        onChange({ top: (100 - (elementHeight + (padding * 2))) / 2.0 });
+        break;
+      case 'bottom':
+        onChange({ top: (100 - (elementHeight + padding)) });
+        break;
+      default:
+        onChange({ top: 0 });
+        break;
+    }
   };
 
   return (
@@ -77,13 +119,13 @@ const Basic = observer(({ values, fields, onChange, closeModal }) => {
             <FieldBuilder
               value={positionHorizontal || null}
               {...fields.alignment}
-              onChange={changePosition}
+              onChange={changePositionHorizontal}
               items={iconAlignmentHorizontal}
             />
             <FieldBuilder
-              value={position || fields.position.default}
+              value={positionVertical || null}
               {...fields.position}
-              onChange={onChange}
+              onChange={changePositionVertical}
               items={iconPositionVertical}
             />
           </div>
