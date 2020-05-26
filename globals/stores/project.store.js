@@ -6,7 +6,7 @@ import BaseStore from './base.store';
 import { emitter, emitterActions } from '../../lib/mitt/emitter';
 import blendModeConstants from '../../lib/constants/blendMode';
 
-import { SEQUENCER } from '../../lib/constants/popcorn';
+import { POPCORN_ELEMENT_TYPES, SEQUENCER } from '../../lib/constants/popcorn';
 import { isLayerFulfilled } from '../../lib/utils/project';
 import { NONE_CLASS } from '../../lib/constants/animations';
 import { DEFAULT_OPTIONS } from '../../lib/constants/settings/retarget-settings';
@@ -189,7 +189,9 @@ export default class ProjectStore extends BaseStore {
     // update timeline
     this.elements = [element, ...this.elements];
 
-    this.editElement(element.id);
+    if (element.type !== POPCORN_ELEMENT_TYPES.LOTTIE_JSON) {
+      this.editElement(element.id);
+    }
   };
 
   @action
@@ -1039,12 +1041,16 @@ export default class ProjectStore extends BaseStore {
           this.isPlayed = true;
         });
         emitter.on(emitterActions.SELECT, id => {
-          if (id) {
+          const element = this.getElementById(id);
+
+          if (id && element && element.type !== POPCORN_ELEMENT_TYPES.LOTTIE_JSON) {
             this.editElement(id);
           }
-          const element = this.getElementById(id);
-          if (element && element.popcornOptions) {
-            this.updateTime(element.popcornOptions.start * SANTISECOND);
+          const popcornOptions = element && element.popcornOptions;
+          const currentTime = this.time / SANTISECOND;
+          if (popcornOptions
+            && (currentTime < popcornOptions.start || currentTime > popcornOptions.end)) {
+            this.updateTime(popcornOptions.start * SANTISECOND);
           }
         });
         emitter.on(emitterActions.DELETE, id => {
