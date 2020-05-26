@@ -1,16 +1,18 @@
-import React, { Fragment, useCallback } from 'react';
+import React, { Fragment, useCallback, useState } from 'react';
 import { observer } from 'mobx-react';
 
 import PropTypes from '../../../../lib/PropTypes';
 
 import FieldBuilder from '../../../form/FieldBuilder';
 import useUIStore from '../../../hooks/useUIStore';
-import { iconAlignment, iconPosition } from '../../../../lib/constants/settings/vrtext-element';
+import { iconAlignmentHorizontal, iconPositionVertical } from '../../../../lib/constants/settings/vrtext-element';
 
 import PersonalizeButton from '../../../common/personalization/PersonalizeButton';
 import { addToken, wrapTokens } from '../../../../lib/utils/tokens-helper';
 
 const Basic = observer(({ values, fields, onChange, closeModal }) => {
+  const [positionHorizontal, setPositionHorizontal] = useState();
+
   const { openAnimation } = useUIStore();
 
   const {
@@ -44,6 +46,11 @@ const Basic = observer(({ values, fields, onChange, closeModal }) => {
     onChange({ linkUrl: result, htmlUrl: wrapTokens(result) });
   }, [linkUrl, urlCaretOffset, onChange]);
 
+  const changePosition = field => {
+    setPositionHorizontal(field.alignment);
+    console.log(field);
+  };
+
   return (
     <Fragment>
       <div className="text-container">
@@ -68,16 +75,16 @@ const Basic = observer(({ values, fields, onChange, closeModal }) => {
           <span className="text-position-container-label text-settings-label">Text</span>
           <div className="text-position-container-icons">
             <FieldBuilder
-              value={alignment || fields.alignment.default}
+              value={positionHorizontal || null}
               {...fields.alignment}
-              onChange={onChange}
-              items={iconAlignment}
+              onChange={changePosition}
+              items={iconAlignmentHorizontal}
             />
             <FieldBuilder
               value={position || fields.position.default}
               {...fields.position}
               onChange={onChange}
-              items={iconPosition}
+              items={iconPositionVertical}
             />
           </div>
         </div>
