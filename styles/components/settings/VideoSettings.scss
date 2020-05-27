@@ -1,16 +1,91 @@
+.video-settings-container {
+  label, label.form-control-label {
+    width: 100%;
+    text-align: left;
+    font-size: 0.875rem;
+    line-height: 1;
+    margin-bottom: 0.93em;
+  }
+}
+
+.video-settings__block {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 2em;
+}
+
+.video-settings-slider-block {
+  width: 54.5%;
+
+  div.MuiGrid-root {
+    padding-top: 0;
+    padding-bottom: 0;
+
+    .MuiGrid-item:last-child {
+      padding-left: 2rem;
+    }
+  }
+}
+
+.video-settings__block-checkboxes {
+  width: 32.5%;
+}
+
+span.video-settings-slider {
+  color: $backgroundSlider;
+  //width: 63.4%;
+  height: 5.4px;
+  padding: 6px 0;
+
+  .MuiSlider-rail, .MuiSlider-track {
+    height: 5.4px;
+    border-radius: 15px;
+  }
+
+  .MuiSlider-thumb {
+    width: 15px;
+    height: 15px;
+    border: 1px solid $secondary-color;
+    background: $white;
+
+    &:before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: $modal-header-bg;
+      border-radius: 50%;
+    }
+  }
+}
+
+.video-settings-slider-input {
+  width: 3.3rem;
+  height: 2rem;
+  border: 1px solid $third-color;
+  border-radius: 3px;
+  padding: 0 3px;
+}
+
 .video-settings__timer {
   display: flex;
+  flex-wrap: wrap;
+  margin-top: 2rem;
 }
 
 .video-settings__time {
   width: 4.56rem;
 
-  .time-input {
-    width: 100%;
+  &:first-child {
+    margin-right: 2.18rem;
   }
 
-  label {
+  .time-input {
     width: 100%;
-    text-align: left;
   }
 }
