@@ -23,7 +23,7 @@ const ClipEditor = observer(({ values, fields, onChange }) => {
     <div className="video-settings-container">
       <div className="video-settings__timer">
         <FieldBuilder
-          label={fields[popcornConstants.START].label}k
+          label={fields[popcornConstants.START].label}
           type={fields[popcornConstants.START].type}
           value={values[popcornConstants.START] || fields[popcornConstants.START].default}
           name={popcornConstants.START}
