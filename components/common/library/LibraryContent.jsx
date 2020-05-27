@@ -7,7 +7,7 @@ import { useDropzone } from 'react-dropzone';
 
 import AudioPreview from './AudioPreview';
 import PropTypes from '../../../lib/PropTypes';
-import { USER_ITEMS, LIBRARY_TABS } from '../../../lib/constants/library';
+import { LIBRARY_KEYS, LIBRARY_TABS } from '../../../lib/constants/library';
 import mediaConstants from '../../../lib/constants/media';
 
 import trashIcon from '../../../public/static/svgImages/trash.svg';
@@ -48,7 +48,7 @@ const LibraryContent = observer((props) => {
       case LIBRARY_TABS.VIDEO: {
         return <video src={item.url}><track /></video>;
       }
-      case LIBRARY_TABS.AUDIO: {
+      case LIBRARY_TABS.AUDIOS: {
         return (
           <AudioPreview
             item={item}
@@ -99,7 +99,7 @@ const LibraryContent = observer((props) => {
       default: return (
         <React.Fragment>
           {
-            activeBtn === USER_ITEMS && !isDisabledUpload && !isDragActive && (
+            activeBtn === LIBRARY_KEYS.USER && !isDisabledUpload && !isDragActive && (
               <button className="library__item-delete" onClick={() => onDelete(item._id)}>
                 <SVGInline
                   className="library__item-icon"
@@ -122,7 +122,7 @@ const LibraryContent = observer((props) => {
   return (
     <div className={classnames('library__items', `library__items--${activeTab.toLowerCase()}`)}>
       {
-        activeBtn === USER_ITEMS && (
+        activeBtn === LIBRARY_KEYS.USER && (
           <div
             {...getRootProps()}
             className={classnames(

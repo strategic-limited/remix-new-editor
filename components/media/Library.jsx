@@ -5,12 +5,10 @@ import classnames from 'classnames';
 
 import { CircleLoader } from 'react-spinners';
 import {
-  USER_ITEMS,
   tabItems,
   perPage,
   LIBRARY_TABS,
   LIBRARY_KEYS,
-  DEFAULT_PROVIDERS,
 } from '../../lib/constants/library';
 import { LOADING_COLOR } from '../../lib/constants/ui';
 import mediaConstants from '../../lib/constants/media';
@@ -52,12 +50,16 @@ const Library = observer(() => {
     deleteAsset,
     libraryItemsForDelete,
     setLibraryItemsForDelete,
+    videoProvidersInfo,
+    imageProvidersInfo,
+    audioProvidersInfo,
+    defaultProvidersInfo,
   } = useMediaStore();
 
   // =============== STATE ===============
   const [query, setQuery] = useState('');
 
-  const [activeBtn, setActiveBtn] = useState(USER_ITEMS);
+  const [activeBtn, setActiveBtn] = useState(LIBRARY_KEYS.USER);
   const [hasMore, setHasMore] = useState(true);
 
   const [pageNumber, setPageNumber] = useState(1);
@@ -98,13 +100,16 @@ const Library = observer(() => {
   const listProviders = React.useMemo(() => {
     switch (activeTab) {
       case LIBRARY_TABS.IMAGE: {
-        return userStore.imageProviders;
+        return imageProvidersInfo;
       }
       case LIBRARY_TABS.VIDEO: {
-        return userStore.videoProviders;
+        return videoProvidersInfo;
+      }
+      case LIBRARY_TABS.AUDIO: {
+        return audioProvidersInfo;
       }
       default: {
-        return DEFAULT_PROVIDERS;
+        return defaultProvidersInfo;
       }
     }
   }, [activeTab, userStore]);
@@ -134,7 +139,7 @@ const Library = observer(() => {
       uploaded = uploadedItems;
     }
     if (!listProviders[source]) {
-      source = USER_ITEMS;
+      source = LIBRARY_KEYS.USER;
       setActiveBtn(source);
     }
 
@@ -302,11 +307,20 @@ const Library = observer(() => {
   const renderSidebar = React.useCallback(() => {
     switch (activeTab) {
       case LIBRARY_TABS.AUDIO: return (
-        <AudioControls
-          selected={activeItem}
-          volume={volume}
-          setVolume={setVolume}
-        />
+        <React.Fragment>
+          <ProviderList
+            activeItem={activeBtn}
+            title={Object.keys(tabItems).length ? tabItems[activeTab].find : ''}
+            userContentTitle={tabItems[activeTab].label}
+            handleButtonClick={handleButtonClick}
+            list={listProviders}
+          />
+          <AudioControls
+            selected={activeItem}
+            volume={volume}
+            setVolume={setVolume}
+          />
+        </React.Fragment>
       );
       default: return (
         <ProviderList
@@ -318,7 +332,7 @@ const Library = observer(() => {
         />
       );
     }
-  }, [activeTab, volume, activeItem]);
+  }, [activeTab, volume, activeItem, listProviders]);
 
   return (
     <div className={classnames('library', `library-${activeTab.toLowerCase()}`, { 'big-window': !isTimelineOpen })}>
