@@ -191,6 +191,8 @@ export default class ProjectStore extends BaseStore {
 
     if (element.type !== POPCORN_ELEMENT_TYPES.LOTTIE_JSON) {
       this.editElement(element.id);
+    } else {
+      this.releaseElement();
     }
   };
 
@@ -1041,16 +1043,17 @@ export default class ProjectStore extends BaseStore {
           this.isPlayed = true;
         });
         emitter.on(emitterActions.SELECT, id => {
-          const element = this.getElementById(id);
+          if (id) {
+            const element = this.getElementById(id);
 
-          if (id && element && element.type !== POPCORN_ELEMENT_TYPES.LOTTIE_JSON) {
-            this.editElement(id);
-          }
-          const popcornOptions = element && element.popcornOptions;
-          const currentTime = this.time / SANTISECOND;
-          if (popcornOptions
-            && (currentTime < popcornOptions.start || currentTime > popcornOptions.end)) {
-            this.updateTime(popcornOptions.start * SANTISECOND);
+            if (element.type !== POPCORN_ELEMENT_TYPES.LOTTIE_JSON) {
+              this.editElement(id);
+            }
+            const popcornOptions = element && element.popcornOptions;
+            const currentTime = this.time / SANTISECOND;
+            if (currentTime < popcornOptions.start || currentTime > popcornOptions.end) {
+              this.updateTime(popcornOptions.start * SANTISECOND);
+            }
           }
         });
         emitter.on(emitterActions.DELETE, id => {
