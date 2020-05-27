@@ -5,7 +5,7 @@ import PropTypes from '../../../../lib/PropTypes';
 
 import FieldBuilder from '../../../form/FieldBuilder';
 import useUIStore from '../../../hooks/useUIStore';
-import { iconAlignmentHorizontal, iconPositionVertical, padding } from '../../../../lib/constants/settings/vrtext-element';
+import { iconAlignmentHorizontal, iconPositionVertical, padding, TEXT_POSITION } from '../../../../lib/constants/settings/vrtext-element';
 
 import PersonalizeButton from '../../../common/personalization/PersonalizeButton';
 import { addToken, wrapTokens } from '../../../../lib/utils/tokens-helper';
@@ -66,13 +66,13 @@ const Basic = observer(({ values, fields, onChange, closeModal }) => {
     setPositionHorizontal(position);
 
     switch (position) {
-      case 'left':
+      case TEXT_POSITION.LEFT:
         onChange({ left: padding });
         break;
-      case 'center':
+      case TEXT_POSITION.CENTER:
         onChange({ left: (100 - elementWidth) / 2 });
         break;
-      case 'right':
+      case TEXT_POSITION.RIGHT:
         onChange({ left: 100 - (elementWidth + padding) });
         break;
       default:
@@ -88,13 +88,13 @@ const Basic = observer(({ values, fields, onChange, closeModal }) => {
     setPositionVertical(position);
 
     switch (position) {
-      case 'top':
+      case TEXT_POSITION.TOP:
         onChange({ top: padding });
         break;
-      case 'middle':
+      case TEXT_POSITION.MIDDLE:
         onChange({ top: (100 - (elementHeight + (padding * 2))) / 2 });
         break;
-      case 'bottom':
+      case TEXT_POSITION.BOTTOM:
         onChange({ top: (100 - (elementHeight + padding)) });
         break;
       default:
