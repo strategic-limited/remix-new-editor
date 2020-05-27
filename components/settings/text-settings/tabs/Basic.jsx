@@ -5,7 +5,7 @@ import PropTypes from '../../../../lib/PropTypes';
 
 import FieldBuilder from '../../../form/FieldBuilder';
 import useUIStore from '../../../hooks/useUIStore';
-import { iconAlignmentHorizontal, iconPositionVertical } from '../../../../lib/constants/settings/vrtext-element';
+import { iconAlignmentHorizontal, iconPositionVertical, padding } from '../../../../lib/constants/settings/vrtext-element';
 
 import PersonalizeButton from '../../../common/personalization/PersonalizeButton';
 import { addToken, wrapTokens } from '../../../../lib/utils/tokens-helper';
@@ -14,7 +14,6 @@ const Basic = observer(({ values, fields, onChange, closeModal }) => {
   const [positionHorizontal, setPositionHorizontal] = useState();
   const [positionVertical, setPositionVertical] = useState();
 
-  const padding = 3;
   const { openAnimation } = useUIStore();
 
   const {
@@ -55,18 +54,18 @@ const Basic = observer(({ values, fields, onChange, closeModal }) => {
   }, [width]);
 
   useEffect(() => {
-    if (width) {
+    if (height) {
       setPositionVertical(null);
     }
   }, [height]);
 
   const changePositionHorizontal = field => {
-    const posH = field.alignment;
+    const position = field.alignment;
     const elementWidth = width || fields.width.default;
 
-    setPositionHorizontal(posH);
+    setPositionHorizontal(position);
 
-    switch (posH) {
+    switch (position) {
       case 'left':
         onChange({ left: padding });
         break;
@@ -77,18 +76,18 @@ const Basic = observer(({ values, fields, onChange, closeModal }) => {
         onChange({ left: 100 - (elementWidth + padding) });
         break;
       default:
-        onChange({ left: 0 });
+        onChange({ left: padding });
         break;
     }
   };
 
   const changePositionVertical = (field) => {
-    const posV = field.position;
+    const { position } = field;
     const elementHeight = height || fields.height.default;
 
-    setPositionVertical(posV);
+    setPositionVertical(position);
 
-    switch (posV) {
+    switch (position) {
       case 'top':
         onChange({ top: padding });
         break;
@@ -99,7 +98,7 @@ const Basic = observer(({ values, fields, onChange, closeModal }) => {
         onChange({ top: (100 - (elementHeight + padding)) });
         break;
       default:
-        onChange({ top: 0 });
+        onChange({ top: padding });
         break;
     }
   };
