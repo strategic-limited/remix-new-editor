@@ -59,49 +59,53 @@ const Basic = observer(({ values, fields, onChange, closeModal }) => {
     }
   }, [height]);
 
-  const changePositionHorizontal = field => {
-    const position = field.alignment;
-    const elementWidth = width || fields.width.default;
+  const changePositionHorizontal = useCallback(
+    (field) => {
+      const position = field.alignment;
+      const elementWidth = width || fields.width.default;
 
-    setPositionHorizontal(position);
+      setPositionHorizontal(position);
 
-    switch (position) {
-      case TEXT_POSITION.LEFT:
-        onChange({ left: padding });
-        break;
-      case TEXT_POSITION.CENTER:
-        onChange({ left: (100 - elementWidth) / 2 });
-        break;
-      case TEXT_POSITION.RIGHT:
-        onChange({ left: 100 - (elementWidth + padding) });
-        break;
-      default:
-        onChange({ left: padding });
-        break;
-    }
-  };
+      switch (position) {
+        case TEXT_POSITION.LEFT:
+          onChange({ left: padding });
+          break;
+        case TEXT_POSITION.CENTER:
+          onChange({ left: (100 - elementWidth) / 2 });
+          break;
+        case TEXT_POSITION.RIGHT:
+          onChange({ left: 100 - (elementWidth + padding) });
+          break;
+        default:
+          onChange({ left: padding });
+          break;
+      }
+    }, [width],
+  );
 
-  const changePositionVertical = (field) => {
-    const { position } = field;
-    const elementHeight = height || fields.height.default;
+  const changePositionVertical = useCallback(
+    (field) => {
+      const { position } = field;
+      const elementHeight = height || fields.height.default;
 
-    setPositionVertical(position);
+      setPositionVertical(position);
 
-    switch (position) {
-      case TEXT_POSITION.TOP:
-        onChange({ top: padding });
-        break;
-      case TEXT_POSITION.MIDDLE:
-        onChange({ top: (100 - (elementHeight + (padding * 2))) / 2 });
-        break;
-      case TEXT_POSITION.BOTTOM:
-        onChange({ top: (100 - (elementHeight + padding)) });
-        break;
-      default:
-        onChange({ top: padding });
-        break;
-    }
-  };
+      switch (position) {
+        case TEXT_POSITION.TOP:
+          onChange({ top: padding });
+          break;
+        case TEXT_POSITION.MIDDLE:
+          onChange({ top: (100 - (elementHeight + (padding * 2))) / 2 });
+          break;
+        case TEXT_POSITION.BOTTOM:
+          onChange({ top: (100 - (elementHeight + padding)) });
+          break;
+        default:
+          onChange({ top: padding });
+          break;
+      }
+    }, [height],
+  );
 
   return (
     <Fragment>
