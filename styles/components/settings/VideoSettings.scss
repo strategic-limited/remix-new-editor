@@ -1,0 +1,16 @@
+.video-settings__timer {
+  display: flex;
+}
+
+.video-settings__time {
+  width: 4.56rem;
+
+  .time-input {
+    width: 100%;
+  }
+
+  label {
+    width: 100%;
+    text-align: left;
+  }
+}
