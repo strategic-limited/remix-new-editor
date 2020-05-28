@@ -1,5 +1,6 @@
-import React, { useCallback } from 'react';
+import React, { useCallback, useEffect } from 'react';
 import { observer } from 'mobx-react';
+import SVGInline from 'react-svg-inline';
 
 import PropTypes from '../../../../lib/PropTypes';
 
@@ -7,15 +8,26 @@ import * as popcornConstants from '../../../../lib/constants/popcorn';
 
 import FieldBuilder from '../../../form/FieldBuilder';
 
+import videoIcon from '../../../../public/static/images/media/icon-video.svg';
+import audioIcon from '../../../../public/static/images/media/icon-audio-2.svg';
+
 const ClipEditor = observer(({ values, fields, onChange }) => {
   const {
+    from,
     mute,
     hidden,
     volume,
     title,
     start,
     end,
+    duration,
   } = values;
+
+  useEffect(() => {
+    if (mute) {
+      onChange({ volume: 0 });
+    }
+  }, []);
 
   const changeHidden = useCallback((field) => {
     onChange({ hidden: !field.hidden });
@@ -45,24 +57,56 @@ const ClipEditor = observer(({ values, fields, onChange }) => {
 
   return (
     <div className="video-settings-container">
+      <div className="video-settings__inputs">
+        <FieldBuilder
+          label={fields[popcornConstants.FROM].label}
+          type={fields[popcornConstants.FROM].type}
+          value={from || fields[popcornConstants.FROM].default}
+          name={popcornConstants.FROM}
+          onChange={onChange}
+          className="video-settings-input"
+        />
+        <FieldBuilder
+          label={fields[popcornConstants.DURATION].label}
+          type={fields[popcornConstants.DURATION].type}
+          value={duration || fields[popcornConstants.DURATION].default}
+          name={popcornConstants.DURATION}
+          // onChange={onChange}
+          className="video-settings-input"
+        />
+      </div>
       <div className="video-settings__block">
         <div className="video-settings__block-checkboxes">
-          <FieldBuilder
-            label={fields[popcornConstants.HIDDEN].label}
-            type={fields[popcornConstants.HIDDEN].type}
-            value={hidden !== undefined
-              ? !hidden : !fields[popcornConstants.HIDDEN].default}
-            name={popcornConstants.HIDDEN}
-            onChange={changeHidden}
-          />
-          <FieldBuilder
-            label={fields[popcornConstants.MUTE].label}
-            type={fields[popcornConstants.MUTE].type}
-            value={mute !== undefined
-              ? !mute : !fields[popcornConstants.MUTE].default}
-            name={popcornConstants.MUTE}
-            onChange={changeMute}
-          />
+          <div className="video-settings__block-element">
+            <SVGInline
+              className="video-settings__icon"
+              svg={videoIcon}
+              cleanup={['title']}
+            />
+            <FieldBuilder
+              label={fields[popcornConstants.HIDDEN].label}
+              type={fields[popcornConstants.HIDDEN].type}
+              value={hidden !== undefined
+                ? !hidden : !fields[popcornConstants.HIDDEN].default}
+              name={popcornConstants.HIDDEN}
+              onChange={changeHidden}
+            />
+          </div>
+          <div className="video-settings__block-element">
+            <SVGInline
+              className="video-settings__icon"
+              svg={audioIcon}
+              cleanup={['title']}
+            />
+            <FieldBuilder
+              label={fields[popcornConstants.MUTE].label}
+              type={fields[popcornConstants.MUTE].type}
+              value={mute !== undefined
+                ? !mute : !fields[popcornConstants.MUTE].default}
+              name={popcornConstants.MUTE}
+              onChange={changeMute}
+            />
+          </div>
         </div>
 
         <FieldBuilder
