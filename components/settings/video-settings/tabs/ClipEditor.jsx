@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { observer } from 'mobx-react';
 import SVGInline from 'react-svg-inline';
 
@@ -23,10 +23,13 @@ const ClipEditor = observer(({ values, fields, onChange }) => {
     duration,
   } = values;
 
+  const [videoOut, setVideoOut] = useState();
+
   useEffect(() => {
     if (mute) {
       onChange({ volume: 0 });
     }
+    setVideoOut(duration);
   }, []);
 
   const changeHidden = useCallback((field) => {
@@ -55,6 +58,15 @@ const ClipEditor = observer(({ values, fields, onChange }) => {
     }
   }, [volume, mute]);
 
+  const changeOut = (field) => {
+    const value = field.duration;
+    if (value < duration) {
+      onChange({ end: value });
+    } else {
+      onChange({ end });
+    }
+  };
+
   return (
     <div className="video-settings-container">
       <div className="video-settings__inputs">
@@ -69,9 +81,9 @@ const ClipEditor = observer(({ values, fields, onChange }) => {
         <FieldBuilder
           label={fields[popcornConstants.DURATION].label}
           type={fields[popcornConstants.DURATION].type}
-          value={duration || fields[popcornConstants.DURATION].default}
+          value={videoOut}
           name={popcornConstants.DURATION}
-          // onChange={onChange}
+          onChange={changeOut}
           className="video-settings-input"
         />
       </div>
