@@ -10,11 +10,16 @@ import FieldBuilder from '../../../form/FieldBuilder';
 const ClipEditor = observer(({ values, fields, onChange }) => {
   const {
     mute,
+    hidden,
     volume,
     title,
     start,
     end,
   } = values;
+
+  const changeHidden = useCallback((field) => {
+    onChange({ hidden: !field.hidden });
+  }, [hidden]);
 
   const changeMute = useCallback((field) => {
     if (volume === 0 && field.mute) {
@@ -43,9 +48,17 @@ const ClipEditor = observer(({ values, fields, onChange }) => {
       <div className="video-settings__block">
         <div className="video-settings__block-checkboxes">
           <FieldBuilder
+            label={fields[popcornConstants.HIDDEN].label}
+            type={fields[popcornConstants.HIDDEN].type}
+            value={hidden !== undefined
+              ? !hidden : !fields[popcornConstants.HIDDEN].default}
+            name={popcornConstants.HIDDEN}
+            onChange={changeHidden}
+          />
+          <FieldBuilder
             label={fields[popcornConstants.MUTE].label}
             type={fields[popcornConstants.MUTE].type}
-            value={values[popcornConstants.MUTE] !== undefined
+            value={mute !== undefined
               ? !mute : !fields[popcornConstants.MUTE].default}
             name={popcornConstants.MUTE}
             onChange={changeMute}
