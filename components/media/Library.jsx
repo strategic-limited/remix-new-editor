@@ -307,7 +307,7 @@ const Library = observer(() => {
   const renderSidebar = React.useCallback(() => {
     switch (activeTab) {
       case LIBRARY_TABS.AUDIO: return (
-        <React.Fragment>
+        <div className="library__audio-toolbar">
           <ProviderList
             activeItem={activeBtn}
             title={Object.keys(tabItems).length ? tabItems[activeTab].find : ''}
@@ -320,7 +320,7 @@ const Library = observer(() => {
             volume={volume}
             setVolume={setVolume}
           />
-        </React.Fragment>
+        </div>
       );
       default: return (
         <ProviderList
