@@ -65,7 +65,7 @@ export default class ProjectStore extends BaseStore {
             if (element.type !== POPCORN_ELEMENT_TYPES.LOTTIE_JSON) {
               this.editElement(id);
             }
-            const popcornOptions = element && element.popcornOptions;
+            const { popcornOptions } = element;
             const currentTime = this.time / SANTISECOND;
             if (currentTime < popcornOptions.start || currentTime > popcornOptions.end) {
               this.updateTime(popcornOptions.start * SANTISECOND);
