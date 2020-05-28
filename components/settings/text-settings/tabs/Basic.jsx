@@ -1,4 +1,4 @@
-import React, {Fragment, useCallback, useEffect, useMemo, useState} from 'react';
+import React, { Fragment, useCallback, useEffect, useMemo, useState } from 'react';
 import { observer } from 'mobx-react';
 
 import PropTypes from '../../../../lib/PropTypes';
