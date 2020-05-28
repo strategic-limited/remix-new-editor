@@ -60,10 +60,10 @@ const ClipEditor = observer(({ values, fields, onChange }) => {
 
   const changeOut = (field) => {
     const value = field.duration;
-    if (value < duration) {
-      onChange({ end: value });
+    if (value < videoOut && videoOut) {
+      setVideoOut(value);
     } else {
-      onChange({ end });
+      setVideoOut(videoOut);
     }
   };
 
