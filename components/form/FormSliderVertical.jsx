@@ -38,7 +38,7 @@ const FormSliderVertical = ({
   };
 
   return (
-    <div className={classnames('vertical-slider', containerClassName)}>
+    <div className={classnames('slider-element', 'vertical-slider', containerClassName)}>
       <InputLabel className={classnames(labelClassName, 'vertical-input-label')}>
         {label}
       </InputLabel>

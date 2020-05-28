@@ -332,7 +332,7 @@ const Library = observer(() => {
         />
       );
     }
-  }, [activeTab, volume, activeItem, listProviders]);
+  }, [activeTab, activeBtn, volume, activeItem, listProviders]);
 
   return (
     <div className={classnames('library', `library-${activeTab.toLowerCase()}`, { 'big-window': !isTimelineOpen })}>
