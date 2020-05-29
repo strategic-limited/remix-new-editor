@@ -348,6 +348,7 @@ export default class Media extends BaseStore {
 
   constructor(props) {
     super(props);
+    this.assetsRequest = props.assetsRequest;
 
     const { common } = this;
     this.userStore = props.userStore;

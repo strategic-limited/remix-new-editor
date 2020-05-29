@@ -147,7 +147,7 @@ const LibraryContent = observer((props) => {
         items.length
           ? items.map(item => (
             <div
-              key={item._id}
+              key={item._id || item.url}
               className="library__item"
             >
               {Element(item)}
@@ -167,7 +167,7 @@ LibraryContent.propTypes = {
     _id: PropTypes.oneOfType([
       PropTypes.string,
       PropTypes.number,
-    ]).isRequired,
+    ]),
     url: PropTypes.string.isRequired,
     title: PropTypes.string,
   })),
