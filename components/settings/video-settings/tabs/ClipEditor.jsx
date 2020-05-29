@@ -8,6 +8,7 @@ import * as popcornConstants from '../../../../lib/constants/popcorn';
 
 import FieldBuilder from '../../../form/FieldBuilder';
 import TimeField from '../../../form/TimeField';
+import LineDuration from '../../../media/LineDuration';
 
 import videoIcon from '../../../../public/static/images/media/icon-video.svg';
 import audioIcon from '../../../../public/static/images/media/icon-audio-2.svg';
@@ -88,6 +89,7 @@ const ClipEditor = observer(({ values, fields, onChange }) => {
 
   return (
     <div className="video-settings-container">
+      <LineDuration />
       {/*<TimeField*/}
       {/*  value={videoOut}*/}
       {/*  onChange={changeOut}*/}
