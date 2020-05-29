@@ -48,12 +48,12 @@ const LibraryContent = observer((props) => {
       case LIBRARY_TABS.VIDEO: {
         return <video src={item.url}><track /></video>;
       }
-      case LIBRARY_TABS.AUDIOS: {
+      case LIBRARY_TABS.AUDIO: {
         return (
           <AudioPreview
             item={item}
             volume={volume}
-            isActive={activeItem && activeItem._id === item._id}
+            isActive={activeItem && activeItem.url === item.url}
           />
         );
       }
@@ -66,7 +66,7 @@ const LibraryContent = observer((props) => {
   const renderActions = React.useCallback((item) => {
     switch (activeTab) {
       case LIBRARY_TABS.AUDIO: {
-        const isActive = activeItem && activeItem._id === item._id;
+        const isActive = activeItem && activeItem.url === item.url;
         return (
           <React.Fragment>
             <button className="library__item-delete" onClick={() => onDelete(item._id)}>

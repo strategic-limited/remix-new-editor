@@ -112,16 +112,19 @@ const Library = observer(() => {
         return defaultProvidersInfo;
       }
     }
-  }, [activeTab, userStore]);
+  }, [activeTab, activeBtn, userStore]);
 
   const handleButtonClick = element => {
     setActiveBtn(element);
+  };
+
+  React.useEffect(() => {
     if (libraryItemsForDelete.length) {
       bulkDeleteItems();
     } else {
-      fetchItems({ source: element });
+      fetchItems({ source: activeBtn });
     }
-  };
+  }, [activeBtn, activeTab]);
 
   const fetchItems = async ({ source = activeBtn, queryStr = query || '', isScrolling = false }) => {
     let currentPage = 0;
@@ -178,11 +181,13 @@ const Library = observer(() => {
     const files = [];
 
     acceptedFiles.forEach(file => {
-      const validFormat = Object.keys(tabItems).some(item => (
-        tabItems[item].formats.some(format => format === file.name.match(/\.[0-9a-z]{1,5}$/)[0])
-      ));
-      const isImage = tabItems.IMAGE.formats.some(format => format === file.name.match(/\.[0-9a-z]{1,5}$/)[0]);
-      const isVideo = tabItems.VIDEO.formats.some(format => format === file.name.match(/\.[0-9a-z]{1,5}$/)[0]);
+      const validFormat = Object.keys(tabItems).some(item => tabItems[item]
+        .formats
+        .some(format => format === file.name.match(/\.[0-9a-z]{1,5}$/)[0]));
+
+      const isImage = tabItems[LIBRARY_TABS.IMAGE].formats.some(format => format === file.name.match(/\.[0-9a-z]{1,5}$/)[0]);
+      const isVideo = tabItems[LIBRARY_TABS.VIDEO].formats.some(format => format === file.name.match(/\.[0-9a-z]{1,5}$/)[0]);
+      const isAudio = tabItems[LIBRARY_TABS.AUDIO].formats.some(format => format === file.name.match(/\.[0-9a-z]{1,5}$/)[0]);
 
       if (!validFormat) {
         wrongFormat.push(file);
@@ -198,6 +203,8 @@ const Library = observer(() => {
         } else {
           files.push(file);
         }
+      } else if (isAudio) {
+        files.push(file);
       }
     });
     const errorFilesText = (errorFiles, text) => `
@@ -206,9 +213,9 @@ const Library = observer(() => {
 
     const invalidFormatMessage = `${errorFilesText(wrongFormat, 'format')}
       Supported Formats:
-      Video: ${tabItems.VIDEO.formats.map(format => (` ${format}`))}.
-      Image: ${tabItems.IMAGE.formats.map(format => (` ${format}`))}.
-      Audio: ${tabItems.AUDIO.formats.map(format => (` ${format}`))}.
+      Video: ${tabItems[LIBRARY_TABS.VIDEO].formats.map(format => (` ${format}`))}.
+      Image: ${tabItems[LIBRARY_TABS.IMAGE].formats.map(format => (` ${format}`))}.
+      Audio: ${tabItems[LIBRARY_TABS.AUDIO].formats.map(format => (` ${format}`))}.
     `;
 
     const invalidSizeMessage = `${errorFilesText(wrongSize, 'size')}
