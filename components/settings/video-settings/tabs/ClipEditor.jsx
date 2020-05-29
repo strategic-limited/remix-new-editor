@@ -90,6 +90,8 @@ const ClipEditor = observer(({ values, fields, onChange }) => {
     <div className="video-settings-container">
       <LineDuration
         duration={duration}
+        from={from}
+        to={end - start}
       />
       <div className="video-settings__inputs">
         <FieldBuilder
