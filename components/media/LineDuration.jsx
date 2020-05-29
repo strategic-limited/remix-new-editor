@@ -30,6 +30,8 @@ const LineDuration = ({ duration }) => {
   };
 
   slider
+    .on('resizeend', () => console.log('resizeend'))
+    .on('dragend', () => console.log('dragend'))
     .resizable({
       edges: {
         left: true,
