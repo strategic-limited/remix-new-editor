@@ -7,6 +7,7 @@ import PropTypes from '../../../../lib/PropTypes';
 import * as popcornConstants from '../../../../lib/constants/popcorn';
 
 import FieldBuilder from '../../../form/FieldBuilder';
+import TimeField from '../../../form/TimeField';
 
 import videoIcon from '../../../../public/static/images/media/icon-video.svg';
 import audioIcon from '../../../../public/static/images/media/icon-audio-2.svg';
@@ -23,13 +24,16 @@ const ClipEditor = observer(({ values, fields, onChange }) => {
     duration,
   } = values;
 
-  // const [videoOut, setVideoOut] = useState();
+  const [videoOut, setVideoOut] = useState();
 
   useEffect(() => {
     if (mute) {
       onChange({ volume: 0 });
     }
-    // setVideoOut(duration);
+  }, []);
+
+  useEffect(() => {
+    setVideoOut(end - start);
   }, []);
 
   const changeHidden = useCallback((field) => {
@@ -58,35 +62,52 @@ const ClipEditor = observer(({ values, fields, onChange }) => {
     }
   }, [volume, mute]);
 
+  const changeFrom = useCallback((field) => {
+    const value = field.from;
+    if (value < (end - start)) {
+      onChange(field);
+      onChange({ end: end - value + from });
+      setVideoOut(end - value - start + from);
+    } else {
+      console.log("else");
+      onChange({ from });
+      onChange({ end });
+      setVideoOut(end - start);
+    }
+  }, [start, end, from]);
+
   const changeOut = useCallback((field) => {
     const value = field.out;
-    console.log("value", value);
     if (value < duration) {
-      console.log("In first", value < duration);
-      onChange({ end: value });
+      onChange({ end: start + value });
+      setVideoOut(value);
     } else {
-      console.log("In");
+      setVideoOut(end - start);
       onChange({ end });
     }
-  }, [end, duration]);
-
-  const out = useMemo(() => end - start, [start, end]);
+  }, [start, end, duration]);
 
   return (
     <div className="video-settings-container">
+      {/*<TimeField*/}
+      {/*  value={videoOut}*/}
+      {/*  onChange={changeOut}*/}
+      {/*  label="Out"*/}
+      {/*  name="out"*/}
+      {/*/>*/}
       <div className="video-settings__inputs">
         <FieldBuilder
           label={fields[popcornConstants.FROM].label}
           type={fields[popcornConstants.FROM].type}
           value={from || fields[popcornConstants.FROM].default}
           name={popcornConstants.FROM}
-          onChange={onChange}
+          onChange={changeFrom}
           className="video-settings-input"
         />
         <FieldBuilder
           label="Out"
           type={fields[popcornConstants.END].type}
-          value={out}
+          value={videoOut}
           name="out"
           onChange={changeOut}
           className="video-settings-input"

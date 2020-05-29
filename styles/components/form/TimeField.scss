@@ -1,0 +1,28 @@
+.time-field {
+  flex: 1;
+
+  label {
+    line-height: 1;
+    text-align: left;
+    font-size: 0.875rem;
+    margin-bottom: 0.93em;
+  }
+
+  input {
+    display: block;
+    min-width: 72px;
+    height: 2.06rem;
+    border: 0.055rem solid $third-color;
+    border-radius: 5px;
+    text-align: left;
+    padding: 0 0.68rem;
+    color: $third-color;
+    background: $modal-lightdark-bg;
+    font-size: 0.8em;
+    color: $third-color;
+
+    &:focus {
+      outline: none;
+    }
+  }
+}

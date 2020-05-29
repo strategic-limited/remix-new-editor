@@ -108,6 +108,7 @@
     "react-number-format": "4.4.1",
     "react-popupbox": "2.0.8",
     "react-select": "3.0.8",
+    "react-simple-timefield": "^3.0.0",
     "react-sortable-hoc": "1.11.0",
     "react-spinners": "0.8.3",
     "react-spring": "8.0.27",
