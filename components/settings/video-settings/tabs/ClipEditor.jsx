@@ -1,4 +1,4 @@
-import React, {useCallback, useEffect, useMemo, useState} from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { observer } from 'mobx-react';
 import SVGInline from 'react-svg-inline';
 
@@ -7,7 +7,6 @@ import PropTypes from '../../../../lib/PropTypes';
 import * as popcornConstants from '../../../../lib/constants/popcorn';
 
 import FieldBuilder from '../../../form/FieldBuilder';
-import TimeField from '../../../form/TimeField';
 import LineDuration from '../../../media/LineDuration';
 
 import videoIcon from '../../../../public/static/images/media/icon-video.svg';
@@ -90,12 +89,6 @@ const ClipEditor = observer(({ values, fields, onChange }) => {
   return (
     <div className="video-settings-container">
       <LineDuration />
-      {/*<TimeField*/}
-      {/*  value={videoOut}*/}
-      {/*  onChange={changeOut}*/}
-      {/*  label="Out"*/}
-      {/*  name="out"*/}
-      {/*/>*/}
       <div className="video-settings__inputs">
         <FieldBuilder
           label={fields[popcornConstants.FROM].label}
