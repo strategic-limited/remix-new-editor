@@ -70,9 +70,7 @@ const ClipEditor = observer(({ values, fields, onChange }) => {
     }
   }, [end, duration]);
 
-  const out = useMemo(() => {
-    return end - start;
-  }, [start, end]);
+  const out = useMemo(() => end - start, [start, end]);
 
   return (
     <div className="video-settings-container">
