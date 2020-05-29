@@ -17,27 +17,28 @@ const LineDuration = ({ duration, from, to }) => {
   }, []);
 
   const dragMoveListener = event => {
-    const parentWidth = refSlider.current.parentNode.offsetWidth;
     const { target } = event;
-    const x = (parseFloat(target.getAttribute('data-x')) || 0) + event.dx;
+    const parentWidth = refSlider.current.parentNode.offsetWidth;
+    const currentLeft = target.style.left.replace(/%/g, '');
+
+    const x = (((parentWidth * currentLeft) / 100) || 0) + event.dx;
     const relativeLeft = (x / parentWidth) * 100;
 
-    // eslint-disable-next-line no-multi-assign
     target.style.left = `${relativeLeft}%`;
-    target.setAttribute('data-x', x);
   };
 
   const resizeListener = event => {
     const parentWidth = refSlider.current.parentNode.offsetWidth;
     const { target } = event;
-    let x = (parseFloat(target.getAttribute('data-x')) || 0);
+    const currentLeft = target.style.left.replace(/%/g, '');
+
+    let x = ((parentWidth * currentLeft) / 100) || 0;
     target.style.width = `${(event.rect.width / parentWidth) * 100}%`;
     x += event.deltaRect.left;
-    console.log(x);
+
     const relativeLeft = (x / parentWidth) * 100;
-    // eslint-disable-next-line no-multi-assign
+
     target.style.left = `${relativeLeft}%`;
-    target.setAttribute('data-x', x);
   };
 
   if (slider) {
