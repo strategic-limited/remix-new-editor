@@ -11,27 +11,32 @@ const DEFAULT_TIME_VALUE = '0:00:00';
 const LineDuration = ({ duration, from, to }) => {
   const refSlider = useRef();
   const [slider, setSlider] = useState();
-  // const initialLeft =
 
   useEffect(() => {
     setSlider(interact(refSlider.current));
   }, []);
 
   const dragMoveListener = event => {
+    const parentWidth = refSlider.current.parentNode.offsetWidth;
     const { target } = event;
     const x = (parseFloat(target.getAttribute('data-x')) || 0) + event.dx;
+    const relativeLeft = (x / parentWidth) * 100;
+
     // eslint-disable-next-line no-multi-assign
-    target.style.webkitTransform = target.style.transform = `translate(${x}px)`;
+    target.style.left = `${relativeLeft}%`;
     target.setAttribute('data-x', x);
   };
 
   const resizeListener = event => {
+    const parentWidth = refSlider.current.parentNode.offsetWidth;
     const { target } = event;
     let x = (parseFloat(target.getAttribute('data-x')) || 0);
-    target.style.width = `${event.rect.width}px`;
+    target.style.width = `${(event.rect.width / parentWidth) * 100}%`;
     x += event.deltaRect.left;
+    console.log(x);
+    const relativeLeft = (x / parentWidth) * 100;
     // eslint-disable-next-line no-multi-assign
-    target.style.webkitTransform = target.style.transform = `translate(${x}px)`;
+    target.style.left = `${relativeLeft}%`;
     target.setAttribute('data-x', x);
   };
 
