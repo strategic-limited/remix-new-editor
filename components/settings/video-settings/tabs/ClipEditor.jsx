@@ -88,7 +88,9 @@ const ClipEditor = observer(({ values, fields, onChange }) => {
 
   return (
     <div className="video-settings-container">
-      <LineDuration />
+      <LineDuration
+        duration={duration}
+      />
       <div className="video-settings__inputs">
         <FieldBuilder
           label={fields[popcornConstants.FROM].label}

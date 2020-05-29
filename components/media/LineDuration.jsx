@@ -1,7 +1,14 @@
 import React from 'react';
 import interact from 'interactjs';
+import moment from 'moment';
 
-const LineDuration = () => {
+import PropTypes from '../../lib/PropTypes';
+
+import { TIME_DISPLAY_FORMAT } from '../../lib/constants/formats';
+
+const DEFAULT_TIME_VALUE = '0:00:00';
+
+const LineDuration = ({ duration }) => {
   const slider = interact('.line-duration-slider');
 
   const dragMoveListener = event => {
@@ -60,14 +67,33 @@ const LineDuration = () => {
       ],
     });
 
+  const formattedValue = seconds => {
+    if (!seconds) {
+      return DEFAULT_TIME_VALUE;
+    }
+
+    const time = moment.duration({ seconds });
+    return moment({ minutes: 0, seconds: 0 }).add(time).format(TIME_DISPLAY_FORMAT);
+  };
+
   return (
-    <div className="line-duration">
-      <div className="line-duration-slider">
-        <div className="line-duration__toggle line-duration__toggle--left" />
-        <div className="line-duration__toggle line-duration__toggle--right" />
+    <div>
+      <div className="line-duration-block">
+        <p className="line-duration-time">0:00</p>
+        <p className="line-duration-time">{formattedValue(duration)}</p>
+      </div>
+      <div className="line-duration">
+        <div className="line-duration-slider">
+          <div className="line-duration__toggle line-duration__toggle--left" />
+          <div className="line-duration__toggle line-duration__toggle--right" />
+        </div>
       </div>
     </div>
   );
+};
+
+LineDuration.propTypes = {
+  duration: PropTypes.string,
 };
 
 export default LineDuration;
