@@ -92,6 +92,8 @@ const ClipEditor = observer(({ values, fields, onChange }) => {
         duration={duration}
         from={from}
         to={end - start}
+        changeFrom={changeFrom}
+        changeOut={changeOut}
       />
       <div className="video-settings__inputs">
         <FieldBuilder

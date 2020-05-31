@@ -8,13 +8,65 @@ import { TIME_DISPLAY_FORMAT } from '../../lib/constants/formats';
 
 const DEFAULT_TIME_VALUE = '0:00:00';
 
-const LineDuration = ({ duration, from, to }) => {
+const LineDuration = ({ duration, from, to, changeFrom, changeOut }) => {
   const refSlider = useRef();
+
   const [slider, setSlider] = useState();
+  const [initialStart, setInitialStart] = useState(0);
+  const [initialWidth, setInitialWidth] = useState(0);
+
+  const [newFrom, setNewFrom] = useState();
+  const [newTo, setNewTo] = useState();
 
   useEffect(() => {
     setSlider(interact(refSlider.current));
   }, []);
+
+  useEffect(() => {
+    const parentWidth = refSlider.current.parentNode.offsetWidth;
+    setInitialStart((((parentWidth / duration) * from) / parentWidth) * 100);
+    setInitialWidth((((parentWidth / duration) * to) / parentWidth) * 100);
+  }, [from, to]);
+
+  const changeeFrom = (event) => {
+    console.log("left", event.deltaRect.left);
+    console.log("right", event.deltaRect.right);
+    const parentWidth = refSlider.current.parentNode.offsetWidth;
+    const { target } = event;
+
+    const leftButton = target.style.left.replace(/%/g, '');
+    const rightButton = (parseFloat(target.style.left.replace(/%/g, '')) + (parseFloat(target.offsetWidth) / parentWidth) * 100);
+
+    let xLeft = ((parentWidth * leftButton) / 100) || 0;
+    xLeft += event.deltaRect.left;
+    let xRight = ((parentWidth * rightButton) / 100) || 0;
+    xRight += event.deltaRect.left;
+
+    let relativeLeft = (xLeft / parentWidth) * 100;
+    let relativeRight = (xRight / parentWidth) * 100;
+    if (relativeLeft < 0) {
+      relativeLeft = 0;
+    }
+
+    if (relativeRight > 100) {
+      relativeRight = 100;
+    }
+
+    const secondsFrom = relativeLeft / (((parentWidth / duration) / parentWidth) * 100);
+    const secondsTo = relativeRight / (((parentWidth / duration) / parentWidth) * 100);
+
+    if (secondsFrom !== newFrom) {
+      // console.log("left");
+      changeFrom(secondsFrom);
+      setNewFrom(secondsFrom);
+    }
+
+    if (secondsTo !== newTo) {
+      // console.log("right");
+      changeOut(secondsTo);
+      setNewTo(secondsTo);
+    }
+  };
 
   const dragMoveListener = event => {
     const { target } = event;
@@ -53,7 +105,7 @@ const LineDuration = ({ duration, from, to }) => {
 
         listeners: {
           move: resizeListener,
-          end: () => console.log('resizeend'),
+          end: changeeFrom,
         },
         modifiers: [
           interact.modifiers.restrictEdges({
@@ -99,7 +151,7 @@ const LineDuration = ({ duration, from, to }) => {
         <p className="line-duration-time">{formattedValue(duration)}</p>
       </div>
       <div className="line-duration">
-        <div className="line-duration-slider" ref={refSlider}>
+        <div className="line-duration-slider" ref={refSlider} style={{left: `${initialStart}%`, width: `${initialWidth}%`}}>
           <div className="line-duration__toggle line-duration__toggle--left" />
           <div className="line-duration__toggle line-duration__toggle--right" />
         </div>
@@ -109,9 +161,11 @@ const LineDuration = ({ duration, from, to }) => {
 };
 
 LineDuration.propTypes = {
-  duration: PropTypes.string,
-  from: PropTypes.number,
-  to: PropTypes.number,
+  duration: PropTypes.number.isRequired,
+  from: PropTypes.number.isRequired,
+  to: PropTypes.number.isRequired,
+  changeFrom: PropTypes.func.isRequired,
+  changeOut: PropTypes.func.isRequired,
 };
 
 export default LineDuration;
