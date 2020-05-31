@@ -8,15 +8,12 @@ import { TIME_DISPLAY_FORMAT } from '../../lib/constants/formats';
 
 const DEFAULT_TIME_VALUE = '0:00:00';
 
-const LineDuration = ({ duration, from, to, changeFrom, changeOut }) => {
+const LineDuration = ({ duration, from, to, changeFrom, changeOut, onChange, setVideoOut }) => {
   const refSlider = useRef();
 
   const [slider, setSlider] = useState();
   const [initialStart, setInitialStart] = useState(0);
   const [initialWidth, setInitialWidth] = useState(0);
-
-  const [newFrom, setNewFrom] = useState();
-  const [newTo, setNewTo] = useState();
 
   useEffect(() => {
     setSlider(interact(refSlider.current));
@@ -28,20 +25,20 @@ const LineDuration = ({ duration, from, to, changeFrom, changeOut }) => {
     setInitialWidth((((parentWidth / duration) * to) / parentWidth) * 100);
   }, [from, to]);
 
-  const changeeFrom = (event) => {
+  const changePosition = (event) => {
     const parentWidth = refSlider.current.parentNode.offsetWidth;
     const { target } = event;
 
-    const leftButton = target.style.left.replace(/%/g, '');
-    const rightButton = (parseFloat(target.style.left.replace(/%/g, '')) + (parseFloat(target.offsetWidth) / parentWidth) * 100);
+    const leftButton = target.style.left.replace(/%/g, ''); // position in %
+    const rightButton = (parseFloat(target.style.left.replace(/%/g, '')) + (parseFloat(target.offsetWidth) / parentWidth) * 100); // position in %
 
     let xLeft = ((parentWidth * leftButton) / 100) || 0;
     xLeft += event.deltaRect.left;
     let xRight = ((parentWidth * rightButton) / 100) || 0;
     xRight += event.deltaRect.left;
 
-    let relativeLeft = (xLeft / parentWidth) * 100;
-    let relativeRight = (xRight / parentWidth) * 100;
+    let relativeLeft = (xLeft / parentWidth) * 100; // new position left btn in %
+    let relativeRight = (xRight / parentWidth) * 100; // new position right btn in %
     if (relativeLeft < 0) {
       relativeLeft = 0;
     }
@@ -50,19 +47,19 @@ const LineDuration = ({ duration, from, to, changeFrom, changeOut }) => {
       relativeRight = 100;
     }
 
-    const secondsFrom = relativeLeft / (((parentWidth / duration) / parentWidth) * 100);
-    const secondsTo = relativeRight / (((parentWidth / duration) / parentWidth) * 100);
+    const secondsFrom = relativeLeft
+      / (((parentWidth / duration) / parentWidth) * 100); // new position left btn in seconds
+    const secondsTo = relativeRight
+      / (((parentWidth / duration) / parentWidth) * 100); // new position right btn in seconds
 
-    if (secondsFrom !== newFrom) {
-      // console.log("left");
-      changeFrom(secondsFrom);
-      setNewFrom(secondsFrom);
+    if (event.deltaRect.left !== 0) {
+      changeFrom({ from: secondsFrom });
+      // setNewFrom(secondsFrom);
     }
 
-    if (secondsTo !== newTo) {
-      // console.log("right");
-      changeOut(secondsTo);
-      setNewTo(secondsTo);
+    if (event.deltaRect.right !== 0) {
+      changeOut({ out: secondsTo });
+      // setNewTo(secondsTo);
     }
   };
 
@@ -87,8 +84,8 @@ const LineDuration = ({ duration, from, to, changeFrom, changeOut }) => {
     x += event.deltaRect.left;
 
     const relativeLeft = (x / parentWidth) * 100;
-
-    target.style.left = `${relativeLeft}%`;
+    setVideoOut(relativeLeft);
+    // target.style.left = `${relativeLeft}%`;
   };
 
   if (slider) {
@@ -103,7 +100,7 @@ const LineDuration = ({ duration, from, to, changeFrom, changeOut }) => {
 
         listeners: {
           move: resizeListener,
-          end: changeeFrom,
+          end: changePosition,
         },
         modifiers: [
           interact.modifiers.restrictEdges({
@@ -121,7 +118,7 @@ const LineDuration = ({ duration, from, to, changeFrom, changeOut }) => {
       .draggable({
         listeners: {
           move: dragMoveListener,
-          end: () => console.log('dragend'),
+          end: (event) => console.log(event),
         },
         inertia: true,
         modifiers: [
@@ -164,6 +161,8 @@ LineDuration.propTypes = {
   to: PropTypes.number.isRequired,
   changeFrom: PropTypes.func.isRequired,
   changeOut: PropTypes.func.isRequired,
+  onChange: PropTypes.func.isRequired,
+  setVideoOut: PropTypes.func.isRequired,
 };
 
 export default LineDuration;

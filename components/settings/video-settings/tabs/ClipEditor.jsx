@@ -24,16 +24,13 @@ const ClipEditor = observer(({ values, fields, onChange }) => {
     duration,
   } = values;
 
-  const [videoOut, setVideoOut] = useState();
+  const [videoFrom, setVideoFrom] = useState(from);
+  const [videoOut, setVideoOut] = useState(end - start);
 
   useEffect(() => {
     if (mute) {
       onChange({ volume: 0 });
     }
-  }, []);
-
-  useEffect(() => {
-    setVideoOut(end - start);
   }, []);
 
   const changeHidden = useCallback((field) => {
@@ -91,9 +88,11 @@ const ClipEditor = observer(({ values, fields, onChange }) => {
       <LineDuration
         duration={duration}
         from={from}
-        to={end - start}
+        to={videoOut}
         changeFrom={changeFrom}
         changeOut={changeOut}
+        onChange={onChange}
+        setVideoOut={setVideoOut}
       />
       <div className="video-settings__inputs">
         <FieldBuilder
