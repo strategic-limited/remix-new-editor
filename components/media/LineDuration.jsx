@@ -29,8 +29,6 @@ const LineDuration = ({ duration, from, to, changeFrom, changeOut }) => {
   }, [from, to]);
 
   const changeeFrom = (event) => {
-    console.log("left", event.deltaRect.left);
-    console.log("right", event.deltaRect.right);
     const parentWidth = refSlider.current.parentNode.offsetWidth;
     const { target } = event;
 
@@ -151,7 +149,7 @@ const LineDuration = ({ duration, from, to, changeFrom, changeOut }) => {
         <p className="line-duration-time">{formattedValue(duration)}</p>
       </div>
       <div className="line-duration">
-        <div className="line-duration-slider" ref={refSlider} style={{left: `${initialStart}%`, width: `${initialWidth}%`}}>
+        <div className="line-duration-slider" ref={refSlider} style={{ left: `${initialStart}%`, width: `${initialWidth}%` }}>
           <div className="line-duration__toggle line-duration__toggle--left" />
           <div className="line-duration__toggle line-duration__toggle--right" />
         </div>
