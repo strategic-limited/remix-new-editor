@@ -6,6 +6,7 @@ import { INPUT, INPUT_ELEMENTS } from '../../lib/constants/forms';
 
 const FieldBuilder = React.forwardRef(({ onChange, value, ...props }, ref) => {
   const { name, type } = props;
+
   const handleChangeField = (val, options) => {
     onChange({ [name]: val }, options);
   };
