@@ -30,17 +30,19 @@ const LineDuration = ({ duration, from, to, changeFrom, changeOut, onChange, set
 
   useEffect(() => {
     const parentWidth = refSlider.current.parentNode.offsetWidth;
+    const parentFrom = +from.toFixed(2);
+    const parentTo = +to.toFixed(2);
 
-    if (+from.toFixed(2) !== secondsFrom) {
+    if (parentFrom !== secondsFrom) {
       console.log('In from');
-      setInitialStart((((parentWidth / duration) * from.toFixed(2)) / parentWidth) * 100);
-      setSecondsFrom(+from.toFixed(2));
+      setInitialStart((((parentWidth / duration) * parentFrom) / parentWidth) * 100);
+      setSecondsFrom(parentFrom);
     }
 
-    if (+to.toFixed(2) !== secondsTo) {
+    if (parentTo !== secondsTo) {
       console.log('In to');
-      setInitialWidth((((parentWidth / duration) * (to.toFixed(2) - from.toFixed(2))) / parentWidth) * 100);
-      setSecondsTo(+to.toFixed(2));
+      setInitialWidth((((parentWidth / duration) * (parentTo - parentFrom)) / parentWidth) * 100);
+      setSecondsTo(parentTo);
     }
   }, [from, to]);
 
@@ -71,14 +73,14 @@ const LineDuration = ({ duration, from, to, changeFrom, changeOut, onChange, set
     const newSecondsTo = +(relativeRight
       / (((parentWidth / duration) / parentWidth) * 100)).toFixed(2); // new position right btn in seconds
 
-    if (event.deltaRect.right === 0) {
+    if (from !== newSecondsFrom) {
       console.log("left");
       setSecondsFrom(newSecondsFrom);
       changeFrom({ from: newSecondsFrom });
       return;
     }
 
-    if (event.deltaRect.left === 0) {
+    if (to !== newSecondsTo) {
       console.log("right");
       setSecondsTo(newSecondsTo);
       changeOut({ out: newSecondsTo });
