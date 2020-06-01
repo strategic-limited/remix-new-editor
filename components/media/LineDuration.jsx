@@ -28,13 +28,11 @@ const LineDuration = ({ duration, from, to, changeFrom, changeOut, changeFromOut
     const parentTo = +to.toFixed(2);
 
     if (parentFrom !== secondsFrom) {
-      console.log('In from');
       setInitialStart((((parentWidth / duration) * parentFrom) / parentWidth) * 100);
       setSecondsFrom(parentFrom);
     }
 
     if (parentTo !== secondsTo) {
-      console.log('In to');
       setInitialWidth((((parentWidth / duration) * (parentTo - parentFrom)) / parentWidth) * 100);
       setSecondsTo(parentTo);
     }

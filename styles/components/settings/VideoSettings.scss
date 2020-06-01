@@ -141,3 +141,26 @@ span.video-settings-slider {
     width: 100%;
   }
 }
+
+@media screen and (max-width: 1300px) {
+  .video-settings__block {
+    flex-direction: column;
+  }
+
+  .video-settings__block-checkboxes {
+    margin-bottom: 1rem;
+
+    .checkbox-element {
+      flex: none;
+
+      button {
+        margin-right: 1.37rem;
+      }
+    }
+  }
+
+  .video-settings__block-checkboxes,
+  .video-settings-slider-block {
+    width: 100%;
+  }
+}
