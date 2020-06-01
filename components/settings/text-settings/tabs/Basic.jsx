@@ -5,10 +5,17 @@ import PropTypes from '../../../../lib/PropTypes';
 
 import FieldBuilder from '../../../form/FieldBuilder';
 import useUIStore from '../../../hooks/useUIStore';
-import { iconAlignmentHorizontal, iconPositionVertical, padding, TEXT_POSITION } from '../../../../lib/constants/settings/vrtext-element';
+import {
+  iconAlignmentHorizontal,
+  iconPositionVertical,
+  padding,
+  TEXT_POSITION,
+  WRONG_LINK_URL,
+} from '../../../../lib/constants/settings/vrtext-element';
 
 import PersonalizeButton from '../../../common/personalization/PersonalizeButton';
 import { addToken, wrapTokens } from '../../../../lib/utils/tokens-helper';
+import { showError } from '../../../../lib/services/alertService';
 
 const Basic = observer(({ values, fields, onChange, closeModal }) => {
   const [positionHorizontal, setPositionHorizontal] = useState();
@@ -35,6 +42,18 @@ const Basic = observer(({ values, fields, onChange, closeModal }) => {
   const openLibrary = () => {
     closeModal();
     openAnimation();
+  };
+
+  const handleChangeLink = (value) => {
+    let linkUrlVal;
+    const re = /^(?:http(s)?:\/\/)?[\w.-]+(?:\.[\w\.-]+)+[\w\-\._~:/?#[\]@!\$&'\(\)\*\+,;=.]+$/;
+    if (re.test(value) || value === '') {
+      linkUrlVal = value;
+    } else {
+      showError(WRONG_LINK_URL);
+      linkUrlVal = '';
+    }
+    return linkUrlVal;
   };
 
   const onAddTextToken = useCallback((token) => {
@@ -171,6 +190,7 @@ const Basic = observer(({ values, fields, onChange, closeModal }) => {
             {...fields.htmlUrl}
             className="input-url-position"
             onChange={onChange}
+            onBlurCheckingLink={(v) => handleChangeLink(v)}
             updateCaret={(value) => onChange({ urlCaretOffset: value })}
           />
           <PersonalizeButton onAdd={onAddUrlToken} />

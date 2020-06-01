@@ -27,14 +27,20 @@ const FormTokensTextArea = observer((props) => {
     inputClassName,
     additionalFieldName,
     disabled,
+    onBlur,
   } = props;
 
   const onEdit = (e) => {
-    let { target: { value: v } } = e;
+    let { currentTarget: { textContent: v } } = e;
     const text = unwrapTokens(v);
     v = wrapTokens(v);
     const caretOffset = catchCaretCharacterOffsetWithin(e);
     onChange(v, { [caretName]: caretOffset, [additionalFieldName]: text });
+  };
+
+  const handleBlur = (e) => {
+    const checkedStr = onBlur(e.currentTarget.textContent);
+    onChange(checkedStr);
   };
 
   const onClick = (e) => {
@@ -57,6 +63,7 @@ const FormTokensTextArea = observer((props) => {
         html={wrapTokens(value) || ''}
         onChange={onEdit}
         onClick={onClick}
+        onBlur={handleBlur}
         onKeyPress={onKeyPress}
         disabled={disabled}
       />
@@ -73,6 +80,7 @@ FormTokensTextArea.propTypes = {
   onChange: PropTypes.func.isRequired,
   additionalFieldName: PropTypes.string,
   updateCaret: PropTypes.func.isRequired,
+  onBlurCheckingLink: PropTypes.func,
   caretName: PropTypes.string,
   disabled: PropTypes.bool,
 };
