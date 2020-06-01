@@ -73,7 +73,6 @@ FormTokensTextArea.propTypes = {
   onChange: PropTypes.func.isRequired,
   additionalFieldName: PropTypes.string,
   updateCaret: PropTypes.func.isRequired,
-  onBlurCheckingLink: PropTypes.func,
   caretName: PropTypes.string,
   disabled: PropTypes.bool,
 };

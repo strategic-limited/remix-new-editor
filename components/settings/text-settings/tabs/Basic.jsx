@@ -5,12 +5,7 @@ import PropTypes from '../../../../lib/PropTypes';
 
 import FieldBuilder from '../../../form/FieldBuilder';
 import useUIStore from '../../../hooks/useUIStore';
-import {
-  iconAlignmentHorizontal,
-  iconPositionVertical,
-  padding,
-  TEXT_POSITION,
-} from '../../../../lib/constants/settings/vrtext-element';
+import { iconAlignmentHorizontal, iconPositionVertical, padding, TEXT_POSITION } from '../../../../lib/constants/settings/vrtext-element';
 
 import PersonalizeButton from '../../../common/personalization/PersonalizeButton';
 import { addToken, wrapTokens } from '../../../../lib/utils/tokens-helper';
