@@ -12,8 +12,11 @@ const LineDuration = ({ duration, from, to, changeFrom, changeOut, onChange, set
   const refSlider = useRef();
 
   const [slider, setSlider] = useState();
-  const [initialStart, setInitialStart] = useState(0);
-  const [initialWidth, setInitialWidth] = useState(0);
+  const [initialStart, setInitialStart] = useState(0); // in %
+  const [initialWidth, setInitialWidth] = useState(0); // in %
+
+  const [secondsFrom, setSecondsFrom] = useState();
+  const [secondsTo, setSecondsTo] = useState();
 
   useEffect(() => {
     setSlider(interact(refSlider.current));
@@ -22,7 +25,7 @@ const LineDuration = ({ duration, from, to, changeFrom, changeOut, onChange, set
   useEffect(() => {
     const parentWidth = refSlider.current.parentNode.offsetWidth;
     setInitialStart((((parentWidth / duration) * from) / parentWidth) * 100);
-    setInitialWidth((((parentWidth / duration) * to) / parentWidth) * 100);
+    setInitialWidth((((parentWidth / duration) * (to - from)) / parentWidth) * 100);
   }, [from, to]);
 
   const changePosition = (event) => {
@@ -47,19 +50,21 @@ const LineDuration = ({ duration, from, to, changeFrom, changeOut, onChange, set
       relativeRight = 100;
     }
 
-    const secondsFrom = relativeLeft
+    const newSecondsFrom = relativeLeft
       / (((parentWidth / duration) / parentWidth) * 100); // new position left btn in seconds
-    const secondsTo = relativeRight
+    const newSecondsTo = relativeRight
       / (((parentWidth / duration) / parentWidth) * 100); // new position right btn in seconds
 
-    if (event.deltaRect.left !== 0) {
-      changeFrom({ from: secondsFrom });
-      // setNewFrom(secondsFrom);
+    if (newSecondsFrom !== secondsFrom) {
+      console.log("left");
+      changeFrom({ from: newSecondsFrom });
+      setSecondsFrom(newSecondsFrom);
     }
 
-    if (event.deltaRect.right !== 0) {
-      changeOut({ out: secondsTo });
-      // setNewTo(secondsTo);
+    if (newSecondsTo !== secondsTo) {
+      console.log("right");
+      changeOut({ out: newSecondsTo });
+      setSecondsTo(newSecondsTo);
     }
   };
 
@@ -84,8 +89,7 @@ const LineDuration = ({ duration, from, to, changeFrom, changeOut, onChange, set
     x += event.deltaRect.left;
 
     const relativeLeft = (x / parentWidth) * 100;
-    setVideoOut(relativeLeft);
-    // target.style.left = `${relativeLeft}%`;
+    target.style.left = `${relativeLeft}%`;
   };
 
   if (slider) {
