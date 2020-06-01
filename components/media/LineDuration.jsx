@@ -18,20 +18,34 @@ const LineDuration = ({ duration, from, to, changeFrom, changeOut, onChange, set
   // const [secondsFrom, setSecondsFrom] = useState();
   // const [secondsTo, setSecondsTo] = useState();
 
+  // const [leftToggle, setLeftToggle] = useState();
+  // const [rightToggle, setRightToggle] = useState();
+
+  const [secondsFrom, setSecondsFrom] = useState();
+  const [secondsTo, setSecondsTo] = useState();
+
   useEffect(() => {
     setSlider(interact(refSlider.current));
   }, []);
 
   useEffect(() => {
     const parentWidth = refSlider.current.parentNode.offsetWidth;
-    setInitialStart((((parentWidth / duration) * from) / parentWidth) * 100);
-    setInitialWidth((((parentWidth / duration) * (to - from)) / parentWidth) * 100);
+
+    if (+from.toFixed(2) !== secondsFrom) {
+      console.log('In from');
+      setInitialStart((((parentWidth / duration) * from.toFixed(2)) / parentWidth) * 100);
+      setSecondsFrom(+from.toFixed(2));
+    }
+
+    if (+to.toFixed(2) !== secondsTo) {
+      console.log('In to');
+      setInitialWidth((((parentWidth / duration) * (to.toFixed(2) - from.toFixed(2))) / parentWidth) * 100);
+      setSecondsTo(+to.toFixed(2));
+    }
   }, [from, to]);
 
-  console.log(from, to);
-
   const changePosition = (event) => {
-    const parentWidth = refSlider.current.parentNode.offsetWidth;
+    const parentWidth = refSlider.current.parentNode.offsetWidth; // in %
     const { target } = event;
 
     const leftButton = target.style.left.replace(/%/g, ''); // position in %
@@ -52,22 +66,38 @@ const LineDuration = ({ duration, from, to, changeFrom, changeOut, onChange, set
       relativeRight = 100;
     }
 
-    const newSecondsFrom = relativeLeft
-      / (((parentWidth / duration) / parentWidth) * 100); // new position left btn in seconds
-    const newSecondsTo = relativeRight
-      / (((parentWidth / duration) / parentWidth) * 100); // new position right btn in seconds
+    const newSecondsFrom = +(relativeLeft
+      / (((parentWidth / duration) / parentWidth) * 100)).toFixed(2); // new position left btn in seconds
+    const newSecondsTo = +(relativeRight
+      / (((parentWidth / duration) / parentWidth) * 100)).toFixed(2); // new position right btn in seconds
 
-    if (event.deltaRect.left !== 0) {
+    if (event.deltaRect.right === 0) {
       console.log("left");
+      setSecondsFrom(newSecondsFrom);
       changeFrom({ from: newSecondsFrom });
-      // setSecondsFrom(newSecondsFrom);
+      return;
     }
 
-    if (event.deltaRect.right !== 0) {
+    if (event.deltaRect.left === 0) {
       console.log("right");
+      setSecondsTo(newSecondsTo);
       changeOut({ out: newSecondsTo });
-      // setSecondsTo(newSecondsTo);
     }
+
+    // const newLeftToggle = target.style.left.replace(/%/g, ''); // position in %
+    // const newRightToggle = (parseFloat(target.style.left.replace(/%/g, '')) + (parseFloat(target.offsetWidth) / parentWidth) * 100); // position in %
+    // console.log("right", target.style.left.replace(/%/g, ''));
+    // // console.log('newLeftToggle', newLeftToggle);
+    // // console.log('newRightToggle', newRightToggle);
+    // if (newLeftToggle !== leftToggle) {
+    //   console.log('left');
+    //   setLeftToggle(newLeftToggle);
+    // }
+    //
+    // if (newRightToggle !== rightToggle) {
+    //   console.log('right');
+    //   setRightToggle(newRightToggle);
+    // }
   };
 
   const dragMoveListener = event => {
