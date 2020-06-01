@@ -34,8 +34,8 @@ const ClipEditor = observer(({ values, fields, onChange }) => {
   }, []);
 
   useEffect(() => {
-    setVideoOut(end - start);
-  }, [end]);
+    setVideoOut(end - start + from);
+  }, [end, from]);
 
   const changeHidden = useCallback((field) => {
     onChange({ hidden: !field.hidden });
@@ -68,11 +68,9 @@ const ClipEditor = observer(({ values, fields, onChange }) => {
     if (value < (end - start + from)) {
       onChange(field);
       onChange({ end: end - value + from });
-      setVideoOut(end - start + from);
     } else {
       onChange({ from });
       onChange({ end });
-      setVideoOut(end - start + from);
     }
   }, [start, end, from]);
 
@@ -80,10 +78,8 @@ const ClipEditor = observer(({ values, fields, onChange }) => {
     const value = field.out;
     if (value < duration && value > from) {
       onChange({ end: start + value - from });
-      setVideoOut(value);
     } else {
       onChange({ end });
-      setVideoOut(end - start);
     }
   }, [start, end, duration]);
 
