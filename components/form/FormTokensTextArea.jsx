@@ -38,12 +38,12 @@ const FormTokensTextArea = observer((props) => {
     onChange(v, { [caretName]: caretOffset, [additionalFieldName]: text });
   };
 
-  const handleBlur = (e) => {
-    const checkedRegexStr = onBlur(e.currentTarget.textContent);
-    const caretOffset = catchCaretCharacterOffsetWithin(e);
-    const text = unwrapTokens(checkedRegexStr);
-    onChange(checkedRegexStr, { [caretName]: caretOffset, [additionalFieldName]: text });
-  };
+  // const handleBlur = (e) => {
+  //   const checkedRegexStr = onBlur(e.currentTarget.textContent);
+  //   const caretOffset = catchCaretCharacterOffsetWithin(e);
+  //   const text = unwrapTokens(checkedRegexStr);
+  //   onChange(checkedRegexStr, { [caretName]: caretOffset, [additionalFieldName]: text });
+  // };
 
   const onClick = (e) => {
     const caretOffset = catchCaretCharacterOffsetWithin(e);
@@ -65,7 +65,7 @@ const FormTokensTextArea = observer((props) => {
         html={wrapTokens(value) || ''}
         onChange={onEdit}
         onClick={onClick}
-        onBlur={handleBlur}
+        // onBlur={handleBlur}
         onKeyPress={onKeyPress}
         disabled={disabled}
       />
