@@ -319,7 +319,7 @@ export default class ProjectStore extends BaseStore {
   updateElement = (elementId, options) => {
     // we need to update the elements, if the user updates the start,
     // end or animation, this is necessary to rerender the elements
-    const { start, end, animation, title } = options;
+    const { start, end, animation, title, duration } = options;
     this.elements = this.elements.map(element => {
       if (element.id === elementId) {
         const newOptions = {};
@@ -328,6 +328,9 @@ export default class ProjectStore extends BaseStore {
         }
         if (end !== undefined && end !== element.popcornOptions.end) {
           newOptions.end = end;
+        }
+        if (duration !== undefined && duration !== element.popcornOptions.duration) {
+          newOptions.duration = duration;
         }
         if (animation) {
           newOptions.animation = animation;
