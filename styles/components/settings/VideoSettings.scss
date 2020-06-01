@@ -11,6 +11,7 @@
 .video-settings__inputs {
   display: flex;
   justify-content: space-between;
+  flex-wrap: wrap;
   margin-bottom: 2.3rem;
 }
 
@@ -162,5 +163,34 @@ span.video-settings-slider {
   .video-settings__block-checkboxes,
   .video-settings-slider-block {
     width: 100%;
+  }
+}
+
+@media screen and (max-width: 980px) {
+  .video-settings__inputs,
+  .video-settings__block {
+    margin-bottom: 1rem;
+  }
+
+  .video-settings-input {
+    width: 100%;
+    margin-bottom: 1rem;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  .video-settings__timer {
+    margin-top: 1rem;
+  }
+
+  .video-settings__time {
+    width: 100%;
+
+    &:first-child {
+      margin-right: 0;
+      margin-bottom: 1rem;
+    }
   }
 }
