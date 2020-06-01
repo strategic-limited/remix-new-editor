@@ -14,7 +14,6 @@ import {
 
 import PersonalizeButton from '../../../common/personalization/PersonalizeButton';
 import { addToken, wrapTokens } from '../../../../lib/utils/tokens-helper';
-// import { showError } from '../../../../lib/services/alertService';
 
 const Basic = observer(({ values, fields, onChange, closeModal }) => {
   const [positionHorizontal, setPositionHorizontal] = useState();
@@ -42,19 +41,6 @@ const Basic = observer(({ values, fields, onChange, closeModal }) => {
     closeModal();
     openAnimation();
   };
-
-  // const isValidUrl = (value) => {
-  //   let linkUrlVal;
-  //   // eslint-disable-next-line no-useless-escape
-  //   const re = /^(?:http(s)?:\/\/)?[\w.-]+(?:\.[\w\.-]+)+[\w\-\._~:/?#[\]@!\$&'\(\)\*\+,;=.]+$/;
-  //   if (re.test(value) || value === '') {
-  //     linkUrlVal = value;
-  //   } else {
-  //     showError(WRONG_LINK_URL);
-  //     linkUrlVal = '';
-  //   }
-  //   return linkUrlVal;
-  // };
 
   const onAddTextToken = useCallback((token) => {
     const result = addToken(text, token, caretOffset);
@@ -190,7 +176,6 @@ const Basic = observer(({ values, fields, onChange, closeModal }) => {
             {...fields.htmlUrl}
             className="input-url-position"
             onChange={onChange}
-            // onBlur={(v) => isValidUrl(v)}
             updateCaret={(value) => onChange({ urlCaretOffset: value })}
           />
           <PersonalizeButton onAdd={onAddUrlToken} />
