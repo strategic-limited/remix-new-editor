@@ -8,18 +8,12 @@ import { TIME_DISPLAY_FORMAT } from '../../lib/constants/formats';
 
 const DEFAULT_TIME_VALUE = '0:00:00';
 
-const LineDuration = ({ duration, from, to, changeFrom, changeOut, onChange, setVideoOut }) => {
+const LineDuration = ({ duration, from, to, changeFrom, changeOut }) => {
   const refSlider = useRef();
 
   const [slider, setSlider] = useState();
   const [initialStart, setInitialStart] = useState(0); // in %
   const [initialWidth, setInitialWidth] = useState(0); // in %
-
-  // const [secondsFrom, setSecondsFrom] = useState();
-  // const [secondsTo, setSecondsTo] = useState();
-
-  // const [leftToggle, setLeftToggle] = useState();
-  // const [rightToggle, setRightToggle] = useState();
 
   const [secondsFrom, setSecondsFrom] = useState();
   const [secondsTo, setSecondsTo] = useState();
@@ -69,37 +63,22 @@ const LineDuration = ({ duration, from, to, changeFrom, changeOut, onChange, set
     }
 
     const newSecondsFrom = +(relativeLeft
-      / (((parentWidth / duration) / parentWidth) * 100)).toFixed(2); // new position left btn in seconds
+      / (((parentWidth / duration) / parentWidth) * 100))
+      .toFixed(2); // new position left btn in seconds
     const newSecondsTo = +(relativeRight
-      / (((parentWidth / duration) / parentWidth) * 100)).toFixed(2); // new position right btn in seconds
+      / (((parentWidth / duration) / parentWidth) * 100))
+      .toFixed(2); // new position right btn in seconds
 
     if (from !== newSecondsFrom) {
-      console.log("left");
       setSecondsFrom(newSecondsFrom);
       changeFrom({ from: newSecondsFrom });
       return;
     }
 
     if (to !== newSecondsTo) {
-      console.log("right");
       setSecondsTo(newSecondsTo);
       changeOut({ out: newSecondsTo });
     }
-
-    // const newLeftToggle = target.style.left.replace(/%/g, ''); // position in %
-    // const newRightToggle = (parseFloat(target.style.left.replace(/%/g, '')) + (parseFloat(target.offsetWidth) / parentWidth) * 100); // position in %
-    // console.log("right", target.style.left.replace(/%/g, ''));
-    // // console.log('newLeftToggle', newLeftToggle);
-    // // console.log('newRightToggle', newRightToggle);
-    // if (newLeftToggle !== leftToggle) {
-    //   console.log('left');
-    //   setLeftToggle(newLeftToggle);
-    // }
-    //
-    // if (newRightToggle !== rightToggle) {
-    //   console.log('right');
-    //   setRightToggle(newRightToggle);
-    // }
   };
 
   const dragMoveListener = event => {
@@ -199,8 +178,6 @@ LineDuration.propTypes = {
   to: PropTypes.number.isRequired,
   changeFrom: PropTypes.func.isRequired,
   changeOut: PropTypes.func.isRequired,
-  onChange: PropTypes.func.isRequired,
-  setVideoOut: PropTypes.func.isRequired,
 };
 
 export default LineDuration;
