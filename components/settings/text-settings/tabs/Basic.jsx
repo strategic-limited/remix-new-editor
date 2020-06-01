@@ -44,8 +44,9 @@ const Basic = observer(({ values, fields, onChange, closeModal }) => {
     openAnimation();
   };
 
-  const handleChangeLink = (value) => {
+  const isValidUrl = (value) => {
     let linkUrlVal;
+    // eslint-disable-next-line no-useless-escape
     const re = /^(?:http(s)?:\/\/)?[\w.-]+(?:\.[\w\.-]+)+[\w\-\._~:/?#[\]@!\$&'\(\)\*\+,;=.]+$/;
     if (re.test(value) || value === '') {
       linkUrlVal = value;
@@ -190,7 +191,7 @@ const Basic = observer(({ values, fields, onChange, closeModal }) => {
             {...fields.htmlUrl}
             className="input-url-position"
             onChange={onChange}
-            onBlurCheckingLink={(v) => handleChangeLink(v)}
+            onBlur={(v) => isValidUrl(v)}
             updateCaret={(value) => onChange({ urlCaretOffset: value })}
           />
           <PersonalizeButton onAdd={onAddUrlToken} />

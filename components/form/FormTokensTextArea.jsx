@@ -39,8 +39,10 @@ const FormTokensTextArea = observer((props) => {
   };
 
   const handleBlur = (e) => {
-    const checkedStr = onBlur(e.currentTarget.textContent);
-    onChange(checkedStr);
+    const checkedRegexStr = onBlur(e.currentTarget.textContent);
+    const caretOffset = catchCaretCharacterOffsetWithin(e);
+    const text = unwrapTokens(checkedRegexStr);
+    onChange(checkedRegexStr, { [caretName]: caretOffset, [additionalFieldName]: text });
   };
 
   const onClick = (e) => {
