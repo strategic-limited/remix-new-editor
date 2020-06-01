@@ -27,7 +27,6 @@ const FormTokensTextArea = observer((props) => {
     inputClassName,
     additionalFieldName,
     disabled,
-    onBlur,
   } = props;
 
   const onEdit = (e) => {
