@@ -88,7 +88,7 @@ const ClipEditor = observer(({ values, fields, onChange }) => {
   const changeFromOut = useCallback((field) => {
     onChange(field);
     onChange({ end });
-  }, [start, end, duration, from]);
+  }, [end, from]);
 
   return (
     <div className="video-settings-container">
