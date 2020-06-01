@@ -74,8 +74,8 @@ const ClipEditor = observer(({ values, fields, onChange }) => {
 
   const changeOut = useCallback((field) => {
     const value = field.out;
-    if (value < duration) {
-      onChange({ end: start + value });
+    if (value < duration && value > from) {
+      onChange({ end: start + value - from });
       setVideoOut(value);
     } else {
       setVideoOut(end - start);
