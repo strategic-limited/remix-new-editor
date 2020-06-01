@@ -110,7 +110,7 @@ const LineDuration = ({ duration, from, to, changeFrom, changeOut, changeFromOut
 
     setSecondsFrom(newSecondsFrom);
     setSecondsTo(newSecondsTo);
-    changeFromOut({ from: newSecondsFrom, out: newSecondsTo });
+    changeFromOut({ from: newSecondsFrom });
   };
 
   const dragMoveListener = event => {

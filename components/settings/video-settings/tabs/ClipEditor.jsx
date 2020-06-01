@@ -82,16 +82,8 @@ const ClipEditor = observer(({ values, fields, onChange }) => {
     }
   }, [start, end, duration]);
 
-  const changeFromOut = useCallback((fields) => {
-    const valueFrom = fields.from;
-    const valueOut = fields.out;
-    console.log("from", from);
-    console.log("valueFrom", valueFrom);
-    console.log("valueOut", valueOut);
-    console.log("end", end);
-    // console.log("end after", end + valueFrom - from);
-
-    onChange({ from: valueFrom });
+  const changeFromOut = useCallback((field) => {
+    onChange(field);
     onChange({ end });
   }, [start, end, duration, from]);
 
