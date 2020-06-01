@@ -54,6 +54,7 @@ const Timeline = observer(() => {
         className={classnames('timeline-arrow', { 'timeline-arrow-open': isTimelineOpen })}
         onClick={() => toggleTimeLine(!isTimelineOpen)}
       />
+
       <Grid container>
         <Grid xs={2} item>
           <Grid container alignItems="center" className="timeline__btns">
