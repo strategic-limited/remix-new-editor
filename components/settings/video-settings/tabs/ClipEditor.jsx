@@ -5,6 +5,8 @@ import SVGInline from 'react-svg-inline';
 import PropTypes from '../../../../lib/PropTypes';
 
 import * as popcornConstants from '../../../../lib/constants/popcorn';
+import { ASSET_TYPES } from '../../../../lib/constants/media';
+
 
 import FieldBuilder from '../../../form/FieldBuilder';
 import LineDuration from '../../../media/LineDuration';
@@ -22,6 +24,7 @@ const ClipEditor = observer(({ values, fields, onChange }) => {
     start,
     end,
     duration,
+    kind,
   } = values;
 
   const [videoOut, setVideoOut] = useState(end - start + from);
@@ -117,21 +120,23 @@ const ClipEditor = observer(({ values, fields, onChange }) => {
       </div>
       <div className="video-settings__block">
         <div className="video-settings__block-checkboxes">
-          <div className="video-settings__block-element">
-            <SVGInline
-              className="video-settings__icon"
-              svg={videoIcon}
-              cleanup={['title']}
-            />
-            <FieldBuilder
-              label={fields[popcornConstants.HIDDEN].label}
-              type={fields[popcornConstants.HIDDEN].type}
-              value={hidden !== undefined
-                ? !hidden : !fields[popcornConstants.HIDDEN].default}
-              name={popcornConstants.HIDDEN}
-              onChange={changeHidden}
-            />
-          </div>
+          {kind !== ASSET_TYPES.AUDIO && (
+            <div className="video-settings__block-element">
+              <SVGInline
+                className="video-settings__icon"
+                svg={videoIcon}
+                cleanup={['title']}
+              />
+              <FieldBuilder
+                label={fields[popcornConstants.HIDDEN].label}
+                type={fields[popcornConstants.HIDDEN].type}
+                value={hidden !== undefined
+                  ? !hidden : !fields[popcornConstants.HIDDEN].default}
+                name={popcornConstants.HIDDEN}
+                onChange={changeHidden}
+              />
+            </div>
+          )}
           <div className="video-settings__block-element">
             <SVGInline
               className="video-settings__icon"
