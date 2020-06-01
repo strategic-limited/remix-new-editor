@@ -8,7 +8,7 @@ import { TIME_DISPLAY_FORMAT } from '../../lib/constants/formats';
 
 const DEFAULT_TIME_VALUE = '0:00:00';
 
-const LineDuration = ({ duration, from, to, changeFrom, changeOut }) => {
+const LineDuration = ({ duration, from, to, changeFrom, changeOut, changeFromOut }) => {
   const refSlider = useRef();
 
   const [slider, setSlider] = useState();
@@ -81,6 +81,38 @@ const LineDuration = ({ duration, from, to, changeFrom, changeOut }) => {
     }
   };
 
+  const dragPosition = event => {
+    const { target } = event;
+    const parentWidth = refSlider.current.parentNode.offsetWidth;
+    const leftButton = target.style.left.replace(/%/g, '');
+    const rightButton = (parseFloat(target.style.left.replace(/%/g, '')) + (parseFloat(target.offsetWidth) / parentWidth) * 100); // position in %
+
+    const xLeft = ((parentWidth * leftButton) / 100) || 0 + event.dx;
+    const xRight = ((parentWidth * rightButton) / 100) || 0 + event.dx;
+
+    let relativeLeft = (xLeft / parentWidth) * 100;
+    let relativeRight = (xRight / parentWidth) * 100; // new position right btn in %
+
+    if (relativeLeft < 0) {
+      relativeLeft = 0;
+    }
+
+    if (relativeRight > 100) {
+      relativeRight = 100;
+    }
+
+    const newSecondsFrom = +(relativeLeft
+      / (((parentWidth / duration) / parentWidth) * 100))
+      .toFixed(2); // new position left btn in seconds
+    const newSecondsTo = +(relativeRight
+      / (((parentWidth / duration) / parentWidth) * 100))
+      .toFixed(2); // new position right btn in seconds
+
+    setSecondsFrom(newSecondsFrom);
+    setSecondsTo(newSecondsTo);
+    changeFromOut({ from: newSecondsFrom, out: newSecondsTo });
+  };
+
   const dragMoveListener = event => {
     const { target } = event;
     const parentWidth = refSlider.current.parentNode.offsetWidth;
@@ -135,7 +167,7 @@ const LineDuration = ({ duration, from, to, changeFrom, changeOut }) => {
       .draggable({
         listeners: {
           move: dragMoveListener,
-          end: (event) => console.log(event),
+          end: dragPosition,
         },
         inertia: true,
         modifiers: [
@@ -178,6 +210,7 @@ LineDuration.propTypes = {
   to: PropTypes.number.isRequired,
   changeFrom: PropTypes.func.isRequired,
   changeOut: PropTypes.func.isRequired,
+  changeFromOut: PropTypes.func.isRequired,
 };
 
 export default LineDuration;
