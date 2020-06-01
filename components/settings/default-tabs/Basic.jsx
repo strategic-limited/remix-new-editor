@@ -6,9 +6,10 @@ import FieldBuilder from '../../form/FieldBuilder';
 const Basic = ({ options, fields, ...props }) => (
   <div>
     {fields && Object.keys(fields).map(key => {
-      const { label, type } = fields[key];
+      const { label, type, ...fieldProps } = fields[key];
       return (
         <FieldBuilder
+          {...fieldProps}
           {...props}
           label={label}
           type={type}
