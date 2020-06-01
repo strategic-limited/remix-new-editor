@@ -16,7 +16,6 @@ import {
   MAX_ZINDEX,
   DEFAULT_CONTAINER,
   DEFAULT_DURATION,
-  PAUSE_PLUGIN_TIME_MARGIN,
   DEFAULT_LAYER,
   DEFAULT_ITEM,
   SOCIALS,
@@ -261,7 +260,7 @@ export default class ProjectStore extends BaseStore {
 
     // update duration
     if (options.end > this.duration / SANTISECOND) {
-      this.recompressProject(options.end);
+      this.recompressProject(options.end, false);
       this.setPopcorn(this.popcorn.target);
       this.duration = options.end * SANTISECOND;
     }
@@ -270,6 +269,8 @@ export default class ProjectStore extends BaseStore {
     this.elements = [element, ...this.elements];
 
     this.editElement(element.id);
+
+    console.info(this.popcorn.data.trackEvents);
   };
 
   @action
@@ -451,10 +452,6 @@ export default class ProjectStore extends BaseStore {
     projectData.media.forEach((media) => {
       media.tracks.forEach((track) => {
         track.trackEvents.forEach((trackEvent) => {
-          if (trackEvent.type === 'pausePlugin') {
-            trackEvent.popcornOptions.start = media.duration - PAUSE_PLUGIN_TIME_MARGIN;
-            trackEvent.popcornOptions.end = media.duration;
-          }
           elements.push({
             ...trackEvent,
           });
@@ -822,23 +819,10 @@ export default class ProjectStore extends BaseStore {
     tags: this.item.tags,
   });
 
-  trailisePauseElements = (projectData) => {
-    projectData.media.forEach((media) => {
-      media.tracks.forEach((track) => {
-        track.trackEvents.forEach((trackEvent) => {
-          if (trackEvent.type === 'pausePlugin') {
-            trackEvent.popcornOptions.start = media.duration - PAUSE_PLUGIN_TIME_MARGIN;
-            trackEvent.popcornOptions.end = media.duration;
-          }
-        });
-      });
-    });
-    return projectData;
-  };
-
   // todo implement
   @action
-  recompressProject = (newDuration) => {
+  recompressProject = (newDuration, updateElements = true) => {
+    const elements = [];
     this.projectData.media.forEach((media) => {
       const initialDuration = media.duration;
       if (initialDuration >= newDuration) {
@@ -846,19 +830,23 @@ export default class ProjectStore extends BaseStore {
       }
       media.duration = newDuration;
       media.url = `#t=,${newDuration}`;
-      const recompressRatio = newDuration / initialDuration;
-      media.tracks.forEach((track) => {
-        track.trackEvents.forEach((trackEvent) => {
-          if (trackEvent.type !== 'sequencer') {
-            trackEvent.popcornOptions.start = Math
-              .round(trackEvent.popcornOptions.start * recompressRatio * 100) / 100;
-            trackEvent.popcornOptions.end = Math
-              .round(trackEvent.popcornOptions.end * recompressRatio * 100) / 100;
-          }
+      if (updateElements) {
+        const recompressRatio = newDuration / initialDuration;
+        media.tracks.forEach((track) => {
+          track.trackEvents.forEach((trackEvent) => {
+            if (trackEvent.type !== 'sequencer') {
+              trackEvent.popcornOptions.start = Math
+                .round(trackEvent.popcornOptions.start * recompressRatio * 100) / 100;
+              trackEvent.popcornOptions.end = Math
+                .round(trackEvent.popcornOptions.end * recompressRatio * 100) / 100;
+            }
+            elements.push({
+              ...trackEvent,
+            });
+          });
         });
-      });
+      }
     });
-    this.projectData = this.trailisePauseElements(this.projectData);
   };
 
   @action

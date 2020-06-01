@@ -26,7 +26,8 @@ const IconElement = React.forwardRef(({ item, onSelect, ...rest }, ref) => (
         cleanup={['title']}
       />
     </div>
-    { item.duration === 0
+    {
+      item.duration === 0
       && (
       <div className={classnames('inner-wrapper', 'popcorn-pause-end')}>
         <SVGInline
@@ -46,6 +47,7 @@ IconElement.propTypes = {
     type: PropTypes.string.isRequired,
     title: PropTypes.string,
     htmlText: PropTypes.string,
+    duration: PropTypes.number,
   }).isRequired,
   onSelect: PropTypes.func.isRequired,
 };
