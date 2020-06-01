@@ -24,7 +24,6 @@ const ClipEditor = observer(({ values, fields, onChange }) => {
     duration,
   } = values;
 
-  const [videoFrom, setVideoFrom] = useState(from);
   const [videoOut, setVideoOut] = useState(end - start + from);
 
   useEffect(() => {
