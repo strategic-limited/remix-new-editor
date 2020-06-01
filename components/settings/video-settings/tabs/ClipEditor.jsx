@@ -25,13 +25,17 @@ const ClipEditor = observer(({ values, fields, onChange }) => {
   } = values;
 
   const [videoFrom, setVideoFrom] = useState(from);
-  const [videoOut, setVideoOut] = useState(end - start);
+  const [videoOut, setVideoOut] = useState();
 
   useEffect(() => {
     if (mute) {
       onChange({ volume: 0 });
     }
   }, []);
+
+  useEffect(() => {
+    setVideoOut(end - start);
+  }, [end]);
 
   const changeHidden = useCallback((field) => {
     onChange({ hidden: !field.hidden });
@@ -78,8 +82,8 @@ const ClipEditor = observer(({ values, fields, onChange }) => {
       onChange({ end: start + value - from });
       setVideoOut(value);
     } else {
-      setVideoOut(end - start);
       onChange({ end });
+      setVideoOut(end - start);
     }
   }, [start, end, duration]);
 
