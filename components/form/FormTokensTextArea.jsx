@@ -30,10 +30,20 @@ const FormTokensTextArea = observer((props) => {
   } = props;
 
   const onEdit = (e) => {
-    let { currentTarget: { textContent: v } } = e;
+    let v;
+    const caretOffset = catchCaretCharacterOffsetWithin(e);
+    if (e.type === 'paste') {
+      e.preventDefault();
+      const pastedText = e.clipboardData.getData('text/plain');
+      const currentArray = e.target.innerText.split('');
+      // eslint-disable-next-line no-unused-vars
+      const newArrayToChangeCurrent = currentArray.splice(caretOffset,0, pastedText);
+      v = currentArray.join('');
+    } else {
+      v = e.target.value;
+    }
     const text = unwrapTokens(v);
     v = wrapTokens(v);
-    const caretOffset = catchCaretCharacterOffsetWithin(e);
     onChange(v, { [caretName]: caretOffset, [additionalFieldName]: text });
   };
 
@@ -57,6 +67,7 @@ const FormTokensTextArea = observer((props) => {
         html={wrapTokens(value) || ''}
         onChange={onEdit}
         onClick={onClick}
+        onPaste={onEdit}
         onKeyPress={onKeyPress}
         disabled={disabled}
       />
