@@ -9,7 +9,7 @@ import { ASSET_TYPES } from '../../../../lib/constants/media';
 
 
 import FieldBuilder from '../../../form/FieldBuilder';
-import LineDuration from '../../../media/LineDuration';
+// import LineDuration from '../../../media/LineDuration';
 
 import videoIcon from '../../../../public/static/images/media/icon-video.svg';
 import audioIcon from '../../../../public/static/images/media/icon-audio-2.svg';
@@ -69,7 +69,7 @@ const ClipEditor = observer(({ values, fields, onChange }) => {
     const value = field.from;
     if (value < (end - start + from)) {
       onChange(field);
-      onChange({ end: end - value + from });
+      onChange({ end: +(end - value + from).toFixed(2) });
     } else {
       onChange({ from });
       onChange({ end });
@@ -79,27 +79,29 @@ const ClipEditor = observer(({ values, fields, onChange }) => {
   const changeOut = useCallback((field) => {
     const value = field.out;
     if (value < duration && value > from) {
-      onChange({ end: start + value - from });
+      onChange({ end: +(start + value - from).toFixed(2) });
     } else {
       onChange({ end });
     }
   }, [start, end, duration]);
 
-  const changeFromOut = useCallback((field) => {
-    onChange(field);
-    onChange({ end });
-  }, [end, from]);
+  // ToDo implement in next PR
+  // const changeFromOut = useCallback((field) => {
+  //   onChange(field);
+  //   onChange({ end });
+  // }, [end, from]);
 
   return (
     <div className="video-settings-container">
-      <LineDuration
-        duration={duration}
-        from={from}
-        to={videoOut}
-        changeFrom={changeFrom}
-        changeOut={changeOut}
-        changeFromOut={changeFromOut}
-      />
+      {/* ToDo implement in next PR */}
+      {/* <LineDuration */}
+      {/*  duration={duration} */}
+      {/*  from={from} */}
+      {/*  to={videoOut} */}
+      {/*  changeFrom={changeFrom} */}
+      {/*  changeOut={changeOut} */}
+      {/*  changeFromOut={changeFromOut} */}
+      {/* /> */}
       <div className="video-settings__inputs">
         <FieldBuilder
           label={fields[popcornConstants.FROM].label}
