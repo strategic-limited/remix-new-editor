@@ -10,14 +10,12 @@ const ProviderList = observer((props) => {
   const {
     list,
     activeItem,
-    title,
     userContentTitle,
     handleButtonClick,
   } = props;
 
   return (
     <div className="library__block">
-      <p className="library__block--title">{title}</p>
       <div className="library__btn-container">
         {
           list && Object.keys(list).map(element => (
@@ -56,7 +54,6 @@ const ProviderList = observer((props) => {
 ProviderList.propTypes = {
   list: PropTypes.shape({}).isRequired,
   activeItem: PropTypes.string.isRequired,
-  title: PropTypes.string.isRequired,
   userContentTitle: PropTypes.string.isRequired,
   handleButtonClick: PropTypes.func.isRequired,
 };

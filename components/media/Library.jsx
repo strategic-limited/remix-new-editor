@@ -86,7 +86,7 @@ const Library = observer(() => {
     }
   }, []);
 
-  const updateActiveTub = React.useCallback((tab) => {
+  const updateActiveTab = React.useCallback((tab) => {
     if (!isLoading) {
       setActiveTab(tab);
     }
@@ -367,7 +367,6 @@ const Library = observer(() => {
         <div className="library__audio-toolbar">
           <ProviderList
             activeItem={activeBtn}
-            title={Object.keys(tabItems).length ? tabItems[activeTab].find : ''}
             userContentTitle={tabItems[activeTab].label}
             handleButtonClick={handleButtonClick}
             list={listProviders}
@@ -382,7 +381,6 @@ const Library = observer(() => {
       default: return (
         <ProviderList
           activeItem={activeBtn}
-          title={Object.keys(tabItems).length ? tabItems[activeTab].find : ''}
           userContentTitle={tabItems[activeTab].label}
           handleButtonClick={handleButtonClick}
           list={listProviders}
@@ -393,7 +391,7 @@ const Library = observer(() => {
 
   return (
     <div className={classnames('library', `library-${activeTab.toLowerCase()}`, { 'big-window': !isTimelineOpen })}>
-      <Tabs setActiveTab={updateActiveTub} activeTab={activeTab} />
+      <Tabs setActiveTab={updateActiveTab} activeTab={activeTab} />
       <div className="library__body">
         <div className="library__row library__row-first">
           <div>
