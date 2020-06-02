@@ -269,8 +269,6 @@ export default class ProjectStore extends BaseStore {
     this.elements = [element, ...this.elements];
 
     this.editElement(element.id);
-
-    console.info(this.popcorn.data.trackEvents);
   };
 
   @action
