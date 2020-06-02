@@ -1,97 +1,93 @@
-import React, { Component, Fragment } from 'react';
-import { inject, observer } from 'mobx-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { observer } from 'mobx-react';
 import ImageEditor from 'react-avatar-editor';
-import { action } from 'mobx';
 
+import { Box, Button } from '@material-ui/core';
 import PropTypes from '../../lib/PropTypes';
 import { showError } from '../../lib/services/alertService';
 import MediaTypeDetector from '../../lib/utils/mediaTypeDetector';
-import InfiniteLoading from './InfiniteLoading';
+import Loader from './Loader';
+import useMediaStore from '../hooks/useMediaStore';
 
+const ImageCropper = observer(({
+  resolution,
+  className,
+  imageData,
+  onImageCropped,
+  handleClose,
+}) => {
+  const refEditor = useRef();
+  const [isLoading, setLoading] = useState(false);
+  const [editor, setEditor] = useState();
+  const { uploadMedia } = useMediaStore();
+  const { width, height } = resolution;
 
-@inject('mediaStore')
-@observer
-class ImageCropper extends Component {
-  constructor(props) {
-    super(props);
-    const {
-      resolution,
-    } = props;
-
-    this.state = {
-      isLoading: false,
-      width: resolution.width,
-      height: resolution.height,
-    };
-  }
-
-  @action
-  onLoadSuccess = async () => {
-    if (this.editor) {
-      await this.uploadFile(this.editor.getImageScaledToCanvas().toDataURL('image/png'));
-    }
+  const onLoadSuccess = async () => {
+    setLoading(true);
+    await uploadFile(editor.getImage().toDataURL('image/png'));
+    setLoading(false);
   };
 
-  setEditorRef = editor => {
-    this.editor = editor;
-  };
-
-  uploadFile = async (imageData) => {
-    const { mediaStore, onImageCropped } = this.props;
+  const uploadFile = async (imageMeta) => {
     try {
-      this.setState({ isLoading: true });
-      const newUrl = (await mediaStore.uploadMedia({ data: imageData })).url;
-      const metadata = await new MediaTypeDetector()
-        .getMetadata(newUrl);
-      if (!metadata.contentType.includes('image')) {
-        return showError('Image not found');
+      if (imageMeta) {
+        const newUrl = (await uploadMedia({ data: imageMeta, isCrop: true })).url;
+        const metadata = await new MediaTypeDetector()
+          .getMetadata(newUrl);
+        if (!metadata.contentType.includes('image')) {
+          return showError('Image not found');
+        }
+        onImageCropped(metadata);
       }
-      onImageCropped(metadata);
     } catch (err) {
       return showError(err.message || 'This image format is not supported.');
     } finally {
-      this.setState({ isLoading: false });
+      setLoading(false);
     }
   };
+  useEffect(() => {
+    setEditor(refEditor.current);
+  }, []);
 
-  render() {
-    const {
-      props: { className, imageData },
-      state: { isLoading, width, height },
-    } = this;
-    return (
-      <div className="image-crop-content">
-        {isLoading ? <InfiniteLoading className="auto-margin" />
-          : (
-            <Fragment>
-              <h5 className="crop-title">
-                It seems your image is not fitting required resolution.
-                {' '}
-                <br />
-                Please select desired area and image will be adjusted to required size.
-              </h5>
-              <div className="canvas-container">
-                <ImageEditor
-                  className={className}
-                  ref={this.setEditorRef}
-                  crossOrigin="anonymous"
-                  image={imageData.source}
-                  width={width}
-                  height={height}
-                  border={50}
-                  scale={1}
-                  rotate={0}
-                />
-              </div>
-              <button className="go-button submit-button save-button" onClick={this.onLoadSuccess} type="button">
-                Save
-              </button>
-            </Fragment>
-          )}
-      </div>
-    );
-  }
-}
+  return (
+    <div className="image-crop-content">
+      <Box>
+        <div className="canvas-container">
+          { isLoading ? <Loader className="image-crop-content" isLoading={isLoading} />
+            : (
+              <ImageEditor
+                className={className}
+                ref={refEditor}
+                crossOrigin="anonymous"
+                image={imageData.source}
+                width={width}
+                height={height}
+                border={0}
+              />
+            ) }
+        </div>
+        <Box>
+          <Button
+            variant="outlined"
+            color="default"
+            className="done-button"
+            onClick={handleClose}
+          >
+          Cancel
+          </Button>
+          <Button
+            variant="outlined"
+            color="default"
+            className="done-button"
+            onClick={onLoadSuccess}
+          >
+          Ok
+          </Button>
+        </Box>
+      </Box>
+    </div>
+  );
+});
 
 ImageCropper.propTypes = {
   className: PropTypes.string,
