@@ -367,6 +367,7 @@ const Library = observer(() => {
         <div className="library__audio-toolbar">
           <ProviderList
             activeItem={activeBtn}
+            title={Object.keys(tabItems).length ? tabItems[activeTab].find : ''}
             userContentTitle={tabItems[activeTab].label}
             handleButtonClick={handleButtonClick}
             list={listProviders}
@@ -381,6 +382,7 @@ const Library = observer(() => {
       default: return (
         <ProviderList
           activeItem={activeBtn}
+          title={Object.keys(tabItems).length ? tabItems[activeTab].find : ''}
           userContentTitle={tabItems[activeTab].label}
           handleButtonClick={handleButtonClick}
           list={listProviders}
