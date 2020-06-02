@@ -25,9 +25,13 @@ const ClipEditor = observer(({ values, fields, onChange }) => {
     end,
     duration,
     kind,
+    audioFadeIn,
+    audioFadeOut,
   } = values;
 
   const [videoOut, setVideoOut] = useState(end - start + from);
+  const [fadeInMax, setFadeInMax] = useState();
+  const [fadeOutMax, setFadeOutMax] = useState();
 
   useEffect(() => {
     if (mute) {
@@ -90,6 +94,40 @@ const ClipEditor = observer(({ values, fields, onChange }) => {
   //   onChange(field);
   //   onChange({ end });
   // }, [end, from]);
+
+  useEffect(() => {
+    const defaultMax = fields[popcornConstants.AUDIO_FADE_IN].max;
+    const videoLength = Math.floor(end - start);
+    // if (videoLength < defaultMax) {
+    //   setFadeIn(Math.floor(videoLength));
+    // }
+    if ((videoLength - audioFadeOut) >= defaultMax) {
+      setFadeInMax(defaultMax);
+    } else {
+      setFadeInMax(videoLength - audioFadeOut);
+      // if (audioFadeIn > (videoLength - audioFadeOut)) {
+      //   onChange({ audioFadeIn: videoLength - audioFadeOut });
+      // }
+    }
+
+    if ((videoLength - audioFadeIn) >= defaultMax) {
+      setFadeOutMax(defaultMax);
+    } else {
+      setFadeOutMax(videoLength - audioFadeIn);
+      // if (audioFadeOut > (videoLength - audioFadeIn)) {
+      //   onChange({ audioFadeOut: videoLength - audioFadeIn });
+      // }
+    }
+
+    if ((audioFadeIn + audioFadeOut) > videoLength) {
+      onChange({ audioFadeIn: Math.floor(videoLength / 2) });
+      onChange({ audioFadeOut: Math.floor(videoLength / 2) });
+    }
+  }, [audioFadeIn, audioFadeOut, end]);
+
+  const changeFadeIn = field => {
+    const value = field.audioFadeIn;
+  };
 
   return (
     <div className="video-settings-container">
@@ -193,6 +231,50 @@ const ClipEditor = observer(({ values, fields, onChange }) => {
           onChange={onChange}
           className="video-settings__time"
         />
+      </div>
+
+      <div className="video-settings__fade">
+        <div className="video-settings__fade-block">
+          <div className="video-settings__fade-header">
+            <label>Fade In</label>
+            <p>
+              {audioFadeIn !== undefined
+                ? `${audioFadeIn}s` : `${fields[popcornConstants.AUDIO_FADE_IN].default}s`}
+            </p>
+          </div>
+          <FieldBuilder
+            type={fields[popcornConstants.AUDIO_FADE_IN].type}
+            value={audioFadeIn !== undefined
+              ? audioFadeIn : fields[popcornConstants.AUDIO_FADE_IN].default}
+            name={popcornConstants.AUDIO_FADE_IN}
+            onChange={onChange}
+            containerClassName="video-settings-slider-block"
+            sliderClassName="video-settings-slider"
+            inputClassName="video-settings-slider-input"
+            maxValue={fadeInMax}
+            withoutInput
+          />
+        </div>
+        <div className="video-settings__fade-block">
+          <div className="video-settings__fade-header">
+            <label>Fade Out</label>
+            <p>
+              {audioFadeOut !== undefined
+                ? `${audioFadeOut}s` : `${fields[popcornConstants.AUDIO_FADE_OUT].default}s`}
+            </p>
+          </div>
+          <FieldBuilder
+            type={fields[popcornConstants.AUDIO_FADE_OUT].type}
+            value={audioFadeOut !== undefined
+              ? audioFadeOut : fields[popcornConstants.AUDIO_FADE_OUT].default}
+            name={popcornConstants.AUDIO_FADE_OUT}
+            onChange={onChange}
+            containerClassName="video-settings-slider-block"
+            sliderClassName="video-settings-slider"
+            maxValue={fadeOutMax}
+            withoutInput
+          />
+        </div>
       </div>
     </div>
   );
