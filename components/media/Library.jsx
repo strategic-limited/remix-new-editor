@@ -313,6 +313,9 @@ const Library = observer(() => {
   };
 
   const onSelect = async (item) => {
+    if (isLoading) {
+      return;
+    }
     item.src = item.src || item.url;
     item.type = MEDIA_TYPES[activeTab];
     if (updateElementInLibrary && activeTab === LIBRARY_TABS.IMAGE) {
@@ -320,7 +323,16 @@ const Library = observer(() => {
       openSettings();
       setUpdateElementInLibrary();
     } else {
-      await projectStore.addElement(item, updateElementInLibrary);
+      setIsLoading(true);
+      setIsInitialLoading(true);
+      try {
+        await projectStore.addElement(item);
+      } catch (e) {
+        showError(e.message);
+      } finally {
+        setIsLoading(false);
+        setIsInitialLoading(false);
+      }
     }
   };
 
