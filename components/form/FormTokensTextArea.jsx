@@ -37,7 +37,7 @@ const FormTokensTextArea = observer((props) => {
       const pastedText = e.clipboardData.getData('text/plain');
       const currentArray = e.target.innerText.split('');
       // eslint-disable-next-line no-unused-vars
-      const newArrayToChangeCurrent = currentArray.splice(caretOffset,0, pastedText);
+      const newArrayToChangeCurrent = currentArray.splice(caretOffset, 0, pastedText);
       v = currentArray.join('');
     } else {
       v = e.target.value;
