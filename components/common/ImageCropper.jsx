@@ -6,7 +6,7 @@ import { Box, Button } from '@material-ui/core';
 import PropTypes from '../../lib/PropTypes';
 import { showError } from '../../lib/services/alertService';
 import MediaTypeDetector from '../../lib/utils/mediaTypeDetector';
-import Loader from './Loader';
+import InfiniteLoading from './InfiniteLoading';
 import useMediaStore from '../hooks/useMediaStore';
 
 const ImageCropper = observer(({
@@ -20,12 +20,17 @@ const ImageCropper = observer(({
   const [isLoading, setLoading] = useState(false);
   const [editor, setEditor] = useState();
   const { uploadMedia } = useMediaStore();
-  const { width, height } = resolution;
+  const { width, height } = React.useMemo(() => resolution, [resolution]);
 
   const onLoadSuccess = async () => {
-    setLoading(true);
-    await uploadFile(editor.getImage().toDataURL('image/png'));
-    setLoading(false);
+    try {
+      setLoading(true);
+      await uploadFile(editor.getImage().toDataURL('image/png'));
+    } catch (err) {
+      return showError(err.message || 'This image can\'t be uploaded.');
+    } finally {
+      setLoading(false);
+    }
   };
 
   const uploadFile = async (imageMeta) => {
@@ -53,7 +58,7 @@ const ImageCropper = observer(({
     <div className="image-crop-content">
       <Box>
         <div className="canvas-container">
-          { isLoading ? <Loader className="image-crop-content" isLoading={isLoading} />
+          { isLoading ? <InfiniteLoading className="image-crop-content" />
             : (
               <ImageEditor
                 className={className}
