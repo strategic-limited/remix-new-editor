@@ -103,28 +103,20 @@ const ClipEditor = observer(({ values, fields, onChange }) => {
   useEffect(() => {
     const defaultMax = fields[popcornConstants.AUDIO_FADE_IN].max;
     const videoLength = Math.floor(end - start);
-    // if (videoLength < defaultMax) {
-    //   setFadeIn(Math.floor(videoLength));
-    // }
-    if ((videoLength - audioFadeOut) >= defaultMax) {
+
+    if ((videoLength - (audioFadeOut || 0)) >= defaultMax) {
       setFadeInMax(defaultMax);
     } else {
-      setFadeInMax(videoLength - audioFadeOut);
-      // if (audioFadeIn > (videoLength - audioFadeOut)) {
-      //   onChange({ audioFadeIn: videoLength - audioFadeOut });
-      // }
+      setFadeInMax(videoLength - (audioFadeOut || 0));
     }
 
-    if ((videoLength - audioFadeIn) >= defaultMax) {
+    if ((videoLength - (audioFadeIn || 0)) >= defaultMax) {
       setFadeOutMax(defaultMax);
     } else {
-      setFadeOutMax(videoLength - audioFadeIn);
-      // if (audioFadeOut > (videoLength - audioFadeIn)) {
-      //   onChange({ audioFadeOut: videoLength - audioFadeIn });
-      // }
+      setFadeOutMax(videoLength - (audioFadeIn || 0));
     }
 
-    if ((audioFadeIn + audioFadeOut) > videoLength) {
+    if (((audioFadeIn || 0) + (audioFadeOut || 0)) > videoLength) {
       onChange({ audioFadeIn: Math.floor(videoLength / 2) });
       onChange({ audioFadeOut: Math.floor(videoLength / 2) });
     }
