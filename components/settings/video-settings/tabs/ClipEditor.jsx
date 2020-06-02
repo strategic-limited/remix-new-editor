@@ -59,7 +59,12 @@ const ClipEditor = observer(({ values, fields, onChange }) => {
   }, [mute, volume]);
 
   const changeVolume = useCallback((field) => {
-    onChange(field);
+    if (field.volume > 100) {
+      onChange({ volume: 100 });
+    } else {
+      onChange(field);
+    }
+
     if (field.volume > 0 && mute) {
       onChange({ mute: false });
     }
