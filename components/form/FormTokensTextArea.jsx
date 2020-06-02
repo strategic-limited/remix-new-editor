@@ -35,10 +35,10 @@ const FormTokensTextArea = observer((props) => {
     if (e.type === 'paste') {
       e.preventDefault();
       const pastedText = e.clipboardData.getData('text/plain');
-      const currentArray = e.target.innerText.split('');
+      const inputTextArray = e.target.innerText.split('');
       // eslint-disable-next-line no-unused-vars
-      const newArrayToChangeCurrent = currentArray.splice(caretOffset, 0, pastedText);
-      v = currentArray.join('');
+      const addPastedTextToArray = inputTextArray.splice(caretOffset, 0, pastedText);
+      v = inputTextArray.join('');
     } else {
       v = e.target.value;
     }
