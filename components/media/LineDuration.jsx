@@ -28,12 +28,14 @@ const LineDuration = ({ duration, from, to, changeFrom, changeOut, changeFromOut
     const parentTo = +to.toFixed(2);
 
     if (parentFrom !== secondsFrom) {
-      setInitialStart((((parentWidth / duration) * parentFrom) / parentWidth) * 100);
+      setInitialStart((((parentWidth / (duration || 1))
+        * parentFrom) / parentWidth) * 100);
       setSecondsFrom(parentFrom);
     }
 
     if (parentTo !== secondsTo) {
-      setInitialWidth((((parentWidth / duration) * (parentTo - parentFrom)) / parentWidth) * 100);
+      setInitialWidth((((parentWidth / (duration || 1))
+        * (parentTo - parentFrom)) / parentWidth) * 100);
       setSecondsTo(parentTo);
     }
   }, [from, to]);
