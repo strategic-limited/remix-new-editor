@@ -85,7 +85,8 @@ const LineDuration = ({ duration, from, to, changeFrom, changeOut, changeFromOut
     const { target } = event;
     const parentWidth = refSlider.current.parentNode.offsetWidth;
     const leftButton = target.style.left.replace(/%/g, '');
-    const rightButton = (parseFloat(target.style.left.replace(/%/g, '')) + (parseFloat(target.offsetWidth) / parentWidth) * 100); // position in %
+    const rightButton = (parseFloat(target.style.left.replace(/%/g, ''))
+      + (parseFloat(target.offsetWidth) / parentWidth) * 100); // position in %
 
     const xLeft = ((parentWidth * leftButton) / 100) || 0 + event.dx;
     const xRight = ((parentWidth * rightButton) / 100) || 0 + event.dx;
