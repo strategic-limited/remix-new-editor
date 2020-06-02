@@ -130,10 +130,6 @@ const ClipEditor = observer(({ values, fields, onChange }) => {
     }
   }, [audioFadeIn, audioFadeOut, end]);
 
-  const changeFadeIn = field => {
-    const value = field.audioFadeIn;
-  };
-
   return (
     <div className="video-settings-container">
       {/* ToDo implement in next PR */}
