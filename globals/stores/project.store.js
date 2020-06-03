@@ -38,6 +38,11 @@ export default class ProjectStore extends BaseStore {
         if (!this.popcorn.on) {
           return;
         }
+        this.popcorn.on('seeking', () => {
+          if (this.isPlayed) {
+            this.playPause();
+          }
+        });
         this.popcorn.on('canplayall', () => {
           this.duration = (this.popcorn.duration() || 30) * SANTISECOND;
           this.isLoaded = true;
