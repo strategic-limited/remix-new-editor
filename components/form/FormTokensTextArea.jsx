@@ -30,21 +30,19 @@ const FormTokensTextArea = observer((props) => {
   } = props;
 
   const onEdit = (e) => {
-    let v;
-    const caretOffset = catchCaretCharacterOffsetWithin(e);
-    if (e.type === 'paste') {
-      e.preventDefault();
-      const pastedText = e.clipboardData.getData('text/plain');
-      const inputTextArray = e.target.innerText.split('');
-      // eslint-disable-next-line no-unused-vars
-      const addPastedTextToArray = inputTextArray.splice(caretOffset, 0, pastedText);
-      v = inputTextArray.join('');
-    } else {
-      v = e.target.value;
-    }
+    let { target: { value: v } } = e;
     const text = unwrapTokens(v);
     v = wrapTokens(v);
+    const caretOffset = catchCaretCharacterOffsetWithin(e);
     onChange(v, { [caretName]: caretOffset, [additionalFieldName]: text });
+  };
+
+  const pasteData = (e) => {
+    e.preventDefault();
+    const sanitizingElem = document.createElement('DIV');
+    sanitizingElem.innerHTML = (e.clipboardData || window.clipboardData).getData('text/plain');
+    const pasteString = sanitizingElem.textContent || sanitizingElem.innerText || '';
+    document.execCommand('insertHTML', false, wrapTokens(pasteString));
   };
 
   const onClick = (e) => {
@@ -67,7 +65,7 @@ const FormTokensTextArea = observer((props) => {
         html={wrapTokens(value) || ''}
         onChange={onEdit}
         onClick={onClick}
-        onPaste={onEdit}
+        onPaste={pasteData}
         onKeyPress={onKeyPress}
         disabled={disabled}
       />
