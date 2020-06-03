@@ -164,6 +164,8 @@ export default class ProjectStore extends BaseStore {
         options.in = options.start;
         options.out = options.end;
         options.volume = item.volume || 100;
+        options.audioFadeIn = 0;
+        options.audioFadeOut = 0;
         break;
       }
       default:
