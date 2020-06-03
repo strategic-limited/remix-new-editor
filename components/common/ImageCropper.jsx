@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useRef, useState } from 'react';
 import { observer } from 'mobx-react';
 import ImageEditor from 'react-avatar-editor';
 
@@ -8,6 +8,12 @@ import { showError } from '../../lib/services/alertService';
 import MediaTypeDetector from '../../lib/utils/mediaTypeDetector';
 import InfiniteLoading from './InfiniteLoading';
 import useMediaStore from '../hooks/useMediaStore';
+import {
+  IMAGE_CANT_BE_UPLOADED_ERROR,
+  IMAGE_NOT_FOUND_ERROR,
+  IMAGE_NOT_SUPPORTED_ERROR,
+} from '../../lib/constants/settings/image';
+import { MEDIA_TYPES } from '../../lib/constants/popcorn';
 
 const ImageCropper = observer(({
   resolution,
@@ -18,78 +24,74 @@ const ImageCropper = observer(({
 }) => {
   const refEditor = useRef();
   const [isLoading, setLoading] = useState(false);
-  const [editor, setEditor] = useState();
   const { uploadMedia } = useMediaStore();
   const { width, height } = React.useMemo(() => resolution, [resolution]);
 
-  const onLoadSuccess = async () => {
+  const onLoadSuccess = useCallback(async () => {
     try {
       setLoading(true);
-      await uploadFile(editor.getImage().toDataURL('image/png'));
+      await uploadFile(refEditor.current.getImageScaledToCanvas().toDataURL('image/png'));
     } catch (err) {
-      return showError(err.message || 'This image can\'t be uploaded.');
+      return showError(err.message || IMAGE_CANT_BE_UPLOADED_ERROR);
     } finally {
       setLoading(false);
     }
-  };
+  });
 
-  const uploadFile = async (imageMeta) => {
+  const uploadFile = useCallback(async (imageMeta) => {
     try {
       if (imageMeta) {
         const newUrl = (await uploadMedia({ data: imageMeta, isCrop: true })).url;
         const metadata = await new MediaTypeDetector()
           .getMetadata(newUrl);
-        if (!metadata.contentType.includes('image')) {
-          return showError('Image not found');
+        if (!metadata.contentType.includes(MEDIA_TYPES.IMAGE)) {
+          return showError(IMAGE_NOT_FOUND_ERROR);
         }
         onImageCropped(metadata);
       }
     } catch (err) {
-      return showError(err.message || 'This image format is not supported.');
+      return showError(err.message || IMAGE_NOT_SUPPORTED_ERROR);
     } finally {
       setLoading(false);
     }
-  };
-  useEffect(() => {
-    setEditor(refEditor.current);
-  }, []);
+  });
 
   return (
     <div className="image-crop-content">
-      <Box>
-        <div className="canvas-container">
-          { isLoading ? <InfiniteLoading className="image-crop-content" />
-            : (
-              <ImageEditor
-                className={className}
-                ref={refEditor}
-                crossOrigin="anonymous"
-                image={imageData.source}
-                width={width}
-                height={height}
-                border={0}
-              />
-            ) }
-        </div>
+      { isLoading ? <InfiniteLoading className="image-crop-content" /> : (
         <Box>
-          <Button
-            variant="outlined"
-            color="default"
-            className="done-button"
-            onClick={handleClose}
-          >
-          Cancel
-          </Button>
-          <Button
-            variant="outlined"
-            color="default"
-            className="done-button"
-            onClick={onLoadSuccess}
-          >
-          Ok
-          </Button>
+          <div className="canvas-container">
+            <ImageEditor
+              className={className}
+              ref={refEditor}
+              crossOrigin="anonymous"
+              image={imageData.source}
+              width={width}
+              height={height}
+              border={0}
+              scale={1}
+            />
+          </div>
+          <Box>
+            <Button
+              variant="outlined"
+              color="default"
+              className="done-button"
+              onClick={handleClose}
+            >
+Cancel
+            </Button>
+            <Button
+              variant="outlined"
+              color="default"
+              className="done-button"
+              onClick={onLoadSuccess}
+            >
+Ok
+            </Button>
+          </Box>
         </Box>
-      </Box>
+      ) }
     </div>
   );
 });

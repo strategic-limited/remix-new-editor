@@ -1,10 +1,9 @@
 
-.image-cropper-modal {
-  width: 750px;
+div.image-cropper-modal {
   overflow: hidden;
 }
 
-.canvas-container {
-  height: 421px;
-  margin-left: 50px;
+div.canvas-container {
+ height: 100%;
+  width: 100%;
 }
