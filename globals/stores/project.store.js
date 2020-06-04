@@ -275,14 +275,9 @@ export default class ProjectStore extends BaseStore {
 
   @action
   editElement = (elementId) => {
-    debugger
     if (this.retarget
       && this.retarget.id
       && this.retarget.id !== elementId) {
-      this.retarget.end();
-    }
-    if (this.retarget && !this.activeElementId && !this.retarget.id) {
-      this.createRetargetForm(DEFAULT_SETTINGS[POPCORN_ELEMENT_TYPES.RETARGET]);
       this.retarget.end();
     }
     this.activeElementId = elementId;
@@ -701,7 +696,7 @@ export default class ProjectStore extends BaseStore {
           },
         });
       this.setProjectData(JSON.parse(this.item.project.data));
-      if (this.item.project.retargetForm) {
+      if (this.item.project.retargetForm && !this.retarget) {
         this.retarget = this.item.project.retargetForm;
       }
       if (this.item.project && this.item.project.allowedSocials) {
@@ -924,7 +919,8 @@ export default class ProjectStore extends BaseStore {
       let serializedData = this.serializeProject();
       if (this.retarget && this.retarget.id) {
         const retargetForm = {
-          ...this.retarget,
+          showed: this.retarget.showed,
+          options: { ...this.retarget.options },
         };
         serializedData = { retargetForm, ...serializedData };
       }
