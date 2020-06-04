@@ -13,7 +13,7 @@ import useModalStore from '../../hooks/useModalStore';
 import FieldBuilder from '../../form/FieldBuilder';
 import DropzoneArea from '../../media/DropzoneArea';
 import DropButton from '../../media/DropButton';
-import { RECOMMENDED_RESOLUTION } from '../../../lib/constants/settings/image';
+import { CROP_RECOMMENDED_RESOLUTION } from '../../../lib/constants/settings/image';
 import { IMAGE_CROPPER_MODAL } from '../../../lib/constants/modals';
 import { checkImageResolution } from '../../../lib/utils/cropHelper';
 import MediaTypeDetector from '../../../lib/utils/mediaTypeDetector';
@@ -73,7 +73,12 @@ const SettingPanel = observer(() => {
     checkImageResolution({
       imageMeta,
       onFileUploaded: openModal(IMAGE_CROPPER_MODAL,
-        { imageMeta: metadata, src: src || item.thumbnail, onImageCropped }),
+        {
+          recommendedResolution: CROP_RECOMMENDED_RESOLUTION,
+          imageMeta: metadata,
+          src: src || item.thumbnail,
+          onImageCropped,
+        }),
     });
   };
 
@@ -155,7 +160,6 @@ const SettingPanel = observer(() => {
             </div>
           </div>
           <div className="settings__row-block">
-            {/* eslint-disable-next-line no-unused-expressions */}
             <Button
               onClick={() => openCropper(item.thumbnail)}
               disableRipple
@@ -180,9 +184,9 @@ Use Thumbnails Editor
             />
             <p className="settings__row-text-2">
 recommended image resolution
-              {RECOMMENDED_RESOLUTION.width}
+              {CROP_RECOMMENDED_RESOLUTION.width}
 x
-              {RECOMMENDED_RESOLUTION.height}
+              {CROP_RECOMMENDED_RESOLUTION.height}
             </p>
           </div>
           <div className="settings__row-block">
