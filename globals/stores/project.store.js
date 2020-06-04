@@ -219,13 +219,7 @@ export default class ProjectStore extends BaseStore {
   addRetargetForm = (retargetForm) => {
     if (!this.retarget || (this.retarget && !this.retarget.id)) {
       this.createRetargetForm(retargetForm);
-      // this.retarget.start();
     }
-    // if (this.retarget && !this.retarget.id) {
-    //   this.createRetargetForm(retargetForm);
-    //   this.editElement(this.retarget.id);
-    //   this.retarget.start();
-    // }
     this.editElement(this.retarget.id);
     this.retarget.start();
     this.retarget.showed = true;
