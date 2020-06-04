@@ -6,7 +6,7 @@ import BaseStore from './base.store';
 import { emitter, emitterActions } from '../../lib/mitt/emitter';
 import blendModeConstants from '../../lib/constants/blendMode';
 
-import { SEQUENCER } from '../../lib/constants/popcorn';
+import { POPCORN_ELEMENT_TYPES, SEQUENCER } from '../../lib/constants/popcorn';
 import { isLayerFulfilled } from '../../lib/utils/project';
 import { NONE_CLASS } from '../../lib/constants/animations';
 import { DEFAULT_OPTIONS } from '../../lib/constants/settings/retarget-settings';
@@ -24,6 +24,7 @@ import {
 
 import MediaTypeDetector from '../../lib/utils/mediaTypeDetector';
 import { getCustomVarsFromMediaArr } from '../../lib/utils/tokens-helper';
+import {DEFAULT_SETTINGS} from "../../lib/constants/settings";
 
 export default class ProjectStore extends BaseStore {
   constructor(props) {
@@ -194,7 +195,6 @@ export default class ProjectStore extends BaseStore {
 
     // eslint-disable-next-line no-underscore-dangle
     popcornFunctions._setup(retargetOptions);
-    this.editElement(retargetOptions.id);
     this.retarget = { ...retargetOptions, ...popcornFunctions };
     this.retarget.end = () => {
       if (popcornFunctions.end) {
@@ -210,16 +210,17 @@ export default class ProjectStore extends BaseStore {
 
   @action
   addRetargetForm = (retargetForm) => {
-    if (!this.retarget) {
+    if (!this.retarget || (this.retarget && !this.retarget.id)) {
       this.createRetargetForm(retargetForm);
-      this.retarget.start();
-    } else if (this.retarget && !this.retarget.id) {
-      this.createRetargetForm(retargetForm);
-      this.retarget.start();
-    } else {
-      this.editElement(this.retarget.id);
-      this.retarget.start();
+      // this.retarget.start();
     }
+    // if (this.retarget && !this.retarget.id) {
+    //   this.createRetargetForm(retargetForm);
+    //   this.editElement(this.retarget.id);
+    //   this.retarget.start();
+    // }
+    this.editElement(this.retarget.id);
+    this.retarget.start();
     this.retarget.showed = true;
     this.modified = true;
   };
@@ -274,9 +275,14 @@ export default class ProjectStore extends BaseStore {
 
   @action
   editElement = (elementId) => {
+    debugger
     if (this.retarget
       && this.retarget.id
       && this.retarget.id !== elementId) {
+      this.retarget.end();
+    }
+    if (this.retarget && !this.activeElementId && !this.retarget.id) {
+      this.createRetargetForm(DEFAULT_SETTINGS[POPCORN_ELEMENT_TYPES.RETARGET]);
       this.retarget.end();
     }
     this.activeElementId = elementId;
@@ -918,8 +924,7 @@ export default class ProjectStore extends BaseStore {
       let serializedData = this.serializeProject();
       if (this.retarget && this.retarget.id) {
         const retargetForm = {
-          showed: this.retarget.showed,
-          options: { ...this.retarget.options },
+          ...this.retarget,
         };
         serializedData = { retargetForm, ...serializedData };
       }
