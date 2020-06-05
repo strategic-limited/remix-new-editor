@@ -9,12 +9,16 @@ import useUIStore from '../hooks/useUIStore';
 import useProjectStore from '../hooks/useProjectStore';
 
 import { DEFAULT_TABS, CUSTOM_TABS } from '../../lib/constants/settings';
+import { LB_INTEGRATIONS, POPCORN_ELEMENT_TYPES } from '../../lib/constants/popcorn';
+import { FEATURES } from '../../lib/constants/features';
 import CloseButton from './CloseButton';
+import useUserStore from '../hooks/useUserStore';
 
 const SettingsEditor = observer(() => {
   const [activeTab, setTab] = useState(0);
 
   const { element, retarget, activeElementId, releaseElement } = useProjectStore();
+  const { currentUser, isSuperAdmin, isfeatureEnabled } = useUserStore();
   const { closeSecondaryWindow, toggleRightBlock, isTimelineOpen } = useUIStore();
 
   const currentElement = useMemo(() => {
@@ -35,9 +39,14 @@ const SettingsEditor = observer(() => {
   const { type } = currentElement;
 
   let tabs = React.useMemo(
-    () => CUSTOM_TABS[type] || DEFAULT_TABS,
-    [type],
-  );
+    () => {
+      if (type === POPCORN_ELEMENT_TYPES.RETARGET && currentUser.features
+        && (isfeatureEnabled(FEATURES.REVOLUTION_LB_INTEGRATIONS) || isSuperAdmin)) {
+        return CUSTOM_TABS[LB_INTEGRATIONS] || CUSTOM_TABS[type];
+      }
+      return CUSTOM_TABS[type] || DEFAULT_TABS;
+    }, [type]);
+
   tabs = tabs.filter(tab => !tab.disabled);
 
   React.useEffect(() => {
