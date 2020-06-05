@@ -171,7 +171,8 @@ export default class ProjectStore extends BaseStore {
         options.contentType = fileMeta.contentType;
         options.in = options.start;
         options.out = options.end;
-        options.volume = item.volume || 100;
+        options.volume = item.volume !== undefined ? item.volume : 100;
+        options.mute = item.volume === 0;
         break;
       }
       default:

@@ -34,6 +34,7 @@ const ClipEditor = observer(({ values, fields, element, onChange }) => {
       onChange({ volume: 0 });
       return 0;
     }
+
     return volume !== undefined ? volume : fields[popcornConstants.VOLUME].default;
   }, [mute, volume]);
 
