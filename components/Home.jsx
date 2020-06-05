@@ -184,9 +184,8 @@ const Home = observer(() => {
   return (
     <React.Fragment>
       {(asyncHero.loading) && ( // todo implement loading
-        <Loader isLoading />
+        <Loader isLoading preloader />
       )}
-      <Loader isLoading preloader />
       {asyncHero.error && ( // todo implement err message
         <div>Error</div>
       )}
