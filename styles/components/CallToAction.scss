@@ -1,0 +1,101 @@
+.library-cta {
+  position: relative;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  max-width: 31.75rem;
+  height: $toolbarHeight - 5vh;
+  background: $light-twinlight;
+  box-sizing: border-box;
+  z-index: 1;
+  font-size: 0.875rem;
+  line-height: 1;
+  color: $white;
+  overflow: hidden;
+  padding: 1.3rem 2.56rem 1.68rem 1.75rem;
+  font-family: $font-primary;
+  transition: 0.3s all;
+
+  &-title {
+    font-weight: bold;
+    line-height: 1;
+    margin-bottom: 1rem;
+    color: #fff;
+    text-align: left;
+  }
+
+  &-items {
+    display: flex;
+    flex-flow: row wrap;
+    justify-content: flex-start;
+  }
+
+  &-item {
+    position: relative;
+    flex: 1;
+    display: flex;
+    flex-flow: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 33.3%;
+    max-width: 33.3%;
+    min-height: 6rem;
+    padding: 0.5em;
+
+    .inner-wrapper {
+      flex: 1;
+      align-self: stretch;
+      background-color: $dropzone-bg;
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-position: center center;
+      border-radius: 2px;
+      border: 1px solid transparent;
+      transition: 0.25s ease;
+    }
+
+    &:hover {
+      .inner-wrapper {
+        border-color: $secondary-color;
+      }
+
+      .btn-add {
+        transform: scale(1);
+      }
+
+      .title {
+        transform: translate(-50%, -50%) scale(1);
+      }
+    }
+
+    .btn-add {
+      position: absolute;
+      top: 0.51rem;
+      right: 0.51rem;
+      transform: scale(0);
+      transform-origin: right top;
+      transition: 0.25s ease;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: $modal-header-bg;
+      color: $white;
+      font-size: 1.5rem;
+      border: none;
+      width: 1.8rem;
+      height: 1.8rem;
+    }
+
+    .title {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, 10%) scale(0);
+      transform-origin: center bottom;
+      transition: 0.25s ease;
+    }
+  }
+}
