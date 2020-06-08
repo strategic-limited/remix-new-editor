@@ -10,6 +10,7 @@ import {
   EMBED_ENGINE,
   EMBED_LOCATION,
   FACEBOOK_LOGIN,
+
   FACEBOOK_PAGE,
   FACEBOOK_POST,
   DEFAULT,
@@ -57,6 +58,7 @@ const FacebookCampaign = observer(({
     invalidateFbCache,
     linkToFbPage,
     updateItem,
+    save,
   } = useProjectStore();
 
   const { closeModal } = useModalStore();
@@ -91,6 +93,7 @@ const FacebookCampaign = observer(({
     });
 
     try {
+      await save();
       await invalidateFbCache(shareOptions.projectUrl);
 
       expandConductor();
