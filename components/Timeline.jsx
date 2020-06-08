@@ -65,11 +65,7 @@ const Timeline = observer(() => {
               alt="Add Layer"
               className="timeline-add icon-button"
             />
-            <PlayTime
-              duration={duration}
-              alt="Add Layer"
-              className="timeline-add icon-button"
-            />
+            <PlayTime />
           </Grid>
         </Grid>
         <Grid item xs={9}>
