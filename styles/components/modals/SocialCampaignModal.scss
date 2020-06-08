@@ -1,4 +1,5 @@
 .social-campaign-modal {
+  @include tiny-scrollbar;
   .embed-grid {
     .form-check-input {
       margin-left: 0;
