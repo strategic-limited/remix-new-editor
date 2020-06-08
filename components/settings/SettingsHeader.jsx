@@ -26,7 +26,7 @@ const SettingsHeader = ({ className, tabs, setTab, activeTab, title }) => {
             type="button"
             className={classnames('header-tabs__item', { 'header-tabs__item--active': activeTab === i })}
             onClick={() => handleChange(i)}
-            disabled={tab.disabled}
+            disabled={false}
           >
             {tab.label}
           </button>
@@ -43,6 +43,7 @@ SettingsHeader.propTypes = {
   tabs: PropTypes.arrayOf(PropTypes.shape({
     label: PropTypes.string,
     disabled: PropTypes.bool,
+    requiredFeature: PropTypes.string,
   })),
   title: PropTypes.string,
 };
