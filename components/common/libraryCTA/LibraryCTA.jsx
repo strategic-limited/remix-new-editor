@@ -5,7 +5,7 @@ import { showError } from '../../../lib/services/alertService';
 import PropTypes from '../../../lib/PropTypes';
 import useProjectStore from '../../hooks/useProjectStore';
 
-const perPage = 100;
+const perPage = 12;
 
 const LibraryCTA = ({ className, onSelect }) => {
   const [items, setItems] = React.useState([]);

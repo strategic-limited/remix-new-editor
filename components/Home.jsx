@@ -46,6 +46,7 @@ const Home = observer(() => {
     lowerThirdsEnabled,
     templateGeneratorEnabled,
     linkedinEnabled,
+    ctaEnabled,
   } = userStore;
   const uiStore = useUIStore();
   const { openModal, closeModal } = useModalStore();
@@ -170,6 +171,7 @@ const Home = observer(() => {
         stickersEnabled,
         lowerThirdsEnabled,
         linkedinEnabled,
+        ctaEnabled,
       },
     });
     return items && items.length ? items : [];
