@@ -4,9 +4,11 @@ import { observer } from 'mobx-react';
 import PropTypes from '../../lib/PropTypes';
 import useProjectStore from '../hooks/useProjectStore';
 import { SETTINGS_COMPONENTS } from '../../lib/constants/settings';
+import useUserStore from '../hooks/useUserStore';
 
 const SettingsContainer = observer(({ tab, handleClose, element }) => {
   const { activeElementId, findAndUpdate, form, findElement } = useProjectStore();
+  const { isfeatureEnabled, currentUser } = useUserStore();
   const { type } = element;
 
   const SettingsComponent = useMemo(
@@ -41,6 +43,8 @@ const SettingsContainer = observer(({ tab, handleClose, element }) => {
 
   return (
     <SettingsComponent
+      isfeatureEnabled={isfeatureEnabled}
+      currentUser={currentUser}
       tab={tab}
       fields={fields}
       element={element}

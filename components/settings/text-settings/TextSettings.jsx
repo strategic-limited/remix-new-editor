@@ -11,7 +11,17 @@ const TabMap = {
   [ADVANCED]: Advanced,
 };
 
-const TextSettings = observer(({ tab = BASIC, element, update, fields, handleClose }) => {
+const TextSettings = observer((
+  {
+    tab = BASIC,
+    element,
+    update,
+    fields,
+    handleClose,
+    currentUser,
+    isfeatureEnabled,
+  },
+) => {
   const Tab = TabMap[tab];
 
   const handleChange = (value, options) => {
@@ -26,6 +36,8 @@ const TextSettings = observer(({ tab = BASIC, element, update, fields, handleClo
     <div className="text-form">
       {element && element.popcornOptions && (
         <Tab
+          user={currentUser}
+          checkStateFeature={isfeatureEnabled}
           values={element.popcornOptions}
           onChange={(field, options) => handleChange(field, options)}
           fields={fields}
@@ -47,6 +59,8 @@ TextSettings.propTypes = {
   }).isRequired,
   tab: PropTypes.string,
   update: PropTypes.func.isRequired,
+  currentUser: PropTypes.shape({}),
+  isfeatureEnabled: PropTypes.func,
 };
 
 export default TextSettings;
