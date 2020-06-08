@@ -1110,4 +1110,21 @@ export default class ProjectStore extends BaseStore {
       });
     });
   };
+
+  @action
+  changeDuration = (newDuration) => {
+    const { duration, elements } = this;
+    if (newDuration !== duration) {
+      for (let i = 0; i < elements.length; i++) {
+        if (elements[i].start * SANTISECOND < newDuration
+          && elements[i].end * SANTISECOND > newDuration) {
+          this.findAndUpdate(elements[i].id, { end: newDuration / SANTISECOND });
+        }
+        if (elements[i].start * SANTISECOND >= newDuration) {
+          this.removeElement(elements[i].id);
+        }
+      }
+      this.duration = newDuration;
+    }
+  }
 }
