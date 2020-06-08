@@ -1,11 +1,13 @@
 import * as React from 'react';
+import { Waypoint } from 'react-waypoint';
+
 import useMakeStore from '../../hooks/useMakeStore';
 import { showError } from '../../../lib/services/alertService';
 
 import PropTypes from '../../../lib/PropTypes';
 import useProjectStore from '../../hooks/useProjectStore';
 
-const perPage = 12;
+const perPage = 21;
 
 const LibraryCTA = ({ className, onSelect }) => {
   const [items, setItems] = React.useState([]);
@@ -62,6 +64,12 @@ const LibraryCTA = ({ className, onSelect }) => {
     }
   }, [page]);
 
+  const uploadNewItems = () => {
+    if (page !== 1) {
+      getItems();
+    }
+  };
+
   return (
     <div className={className}>
       {items && items.length
@@ -77,6 +85,8 @@ const LibraryCTA = ({ className, onSelect }) => {
           </React.Fragment>
         )
         : null}
+
+      {hasMore && <Waypoint bottomOffset="3%" onEnter={uploadNewItems} />}
     </div>
   );
 };
