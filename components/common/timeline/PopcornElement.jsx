@@ -13,7 +13,7 @@ const PopcornElement = observer(({ item }) => {
   const projectStore = useProjectStore();
   const gridElementRef = useRef();
 
-  const { releaseElement, activeElementId } = projectStore;
+  const { releaseElement } = projectStore;
 
   let rest = {};
 
@@ -26,9 +26,7 @@ const PopcornElement = observer(({ item }) => {
   rest = {
     onClick: (e) => {
       if (Object.values(POPCORN_ELEMENT_TYPES).includes(item.type)) {
-        if (activeElementId !== item.i) {
-          selectItem(e, item.i);
-        }
+        selectItem(e, item.i);
       } else {
         releaseElement();
       }

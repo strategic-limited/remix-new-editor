@@ -28,7 +28,6 @@ const PopcornElements = observer(({ width }) => {
     elements,
     layers,
     addElement,
-    activeElementId,
   } = projectStore;
 
   const layersCount = React.useMemo(() => layers.length, [layers.length]);
@@ -131,9 +130,7 @@ const PopcornElements = observer(({ width }) => {
   }), [layouts, cols]);
 
   const onDragStop = (element, oldElement, newElement) => {
-    if (activeElementId !== newElement.i) {
-      selectItem({ type: 'click' }, newElement.i);
-    }
+    selectItem({ type: 'click' }, newElement.i);
 
     if (oldElement.y !== newElement.y) {
       setLayer(oldElement.i, newElement.y);
