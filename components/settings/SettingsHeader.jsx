@@ -26,7 +26,7 @@ const SettingsHeader = ({ className, tabs, setTab, activeTab, title }) => {
             type="button"
             className={classnames('header-tabs__item', { 'header-tabs__item--active': activeTab === i })}
             onClick={() => handleChange(i)}
-            disabled={false}
+            disabled={tab.disabled}
           >
             {tab.label}
           </button>
