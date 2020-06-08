@@ -261,6 +261,10 @@ Basic.propTypes = {
     rotation: PropTypes.shape({}),
   }),
   closeModal: PropTypes.func,
+  user: PropTypes.shape({
+    features: PropTypes.shape({}),
+  }),
+  checkStateFeature: PropTypes.func,
 };
 
 export default Basic;
