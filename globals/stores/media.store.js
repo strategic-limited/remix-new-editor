@@ -241,6 +241,8 @@ export default class Media extends BaseStore {
   };
 
   uploadMedia = async ({ data, preview }) => {
+    console.log('===== In uploadMedia =====');
+    console.log('data', data);
     let asset;
     try {
       const headers = {};
@@ -249,8 +251,10 @@ export default class Media extends BaseStore {
       if (typeof data === 'string') {
         body = { [data.includes('data:') ? 'dataUri' : 'srcUrl']: data };
       } else {
+        console.log('is else string');
         const fd = new FormData();
         fd.append('media', data);
+        console.log('fd', fd);
         body = fd;
       }
 
@@ -267,6 +271,7 @@ export default class Media extends BaseStore {
         },
       );
     } catch (e) {
+      console.log('catch in media.store', e);
       throw new Error(e.message);
     }
     return asset;
