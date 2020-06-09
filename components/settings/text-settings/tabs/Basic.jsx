@@ -112,11 +112,6 @@ const Basic = observer(({ values, fields, onChange, closeModal }) => {
   );
 
   const textToRender = useMemo(() => {
-    console.log('===== IN =====');
-    console.log('htmlText', htmlText);
-    console.log('text', text);
-    console.log('fields.htmlText.default', fields.htmlText.default);
-    console.log('===== IN =====');
     if (htmlText !== undefined) {
       return htmlText;
     } else if (htmlText === undefined && text !== undefined) {
@@ -126,7 +121,15 @@ const Basic = observer(({ values, fields, onChange, closeModal }) => {
     }
   }, [htmlText, text, fields]);
 
-  console.log('htmlUrl', htmlUrl);
+  const urlToRender = useMemo(() => {
+    if (htmlUrl !== undefined) {
+      return htmlUrl;
+    } else if (htmlUrl === undefined && linkUrl !== undefined) {
+      return wrapTokens(linkUrl);
+    } else {
+      return '';
+    }
+  }, [htmlUrl, linkUrl]);
 
   return (
     <Fragment>
@@ -178,7 +181,7 @@ const Basic = observer(({ values, fields, onChange, closeModal }) => {
       <div>
         <div className="link-url-container">
           <FieldBuilder
-            value={htmlUrl || ''}
+            value={urlToRender}
             {...fields.htmlUrl}
             className="input-url-position"
             onChange={onChange}
