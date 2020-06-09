@@ -91,6 +91,8 @@ export default observer(({ options: { type, useAudio }, handleClose }) => {
       setLibraryType(LIBRARY_TABS.VIDEO);
       handleClose();
     } catch (e) {
+      console.log('In catch');
+      console.log('e.message', e.message);
       showError(e.message);
     } finally {
       setIsLoading(false);
