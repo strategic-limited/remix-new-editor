@@ -32,6 +32,10 @@ const Basic = observer(({ values, fields, onChange, closeModal }) => {
     height,
   } = values;
 
+  console.log('values', values);
+  console.log('==============');
+  console.log('fields', fields);
+
   const openLibrary = () => {
     closeModal();
     openAnimation();
@@ -108,6 +112,11 @@ const Basic = observer(({ values, fields, onChange, closeModal }) => {
   );
 
   const textToRender = useMemo(() => {
+    console.log('===== IN =====');
+    console.log('htmlText', htmlText);
+    console.log('text', text);
+    console.log('fields.htmlText.default', fields.htmlText.default);
+    console.log('===== IN =====');
     if (htmlText !== undefined) {
       return htmlText;
     } else if (htmlText === undefined && text !== undefined) {
@@ -116,6 +125,8 @@ const Basic = observer(({ values, fields, onChange, closeModal }) => {
       return fields.htmlText.default;
     }
   }, [htmlText, text, fields]);
+
+  console.log('textToRender', textToRender);
 
   return (
     <Fragment>
