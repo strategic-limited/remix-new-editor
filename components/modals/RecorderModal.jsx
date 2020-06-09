@@ -83,7 +83,10 @@ export default observer(({ options: { type, useAudio }, handleClose }) => {
     }
     setIsLoading(true);
     try {
+      console.log('In try');
+      console.log('data', player.recordedData);
       const asset = await uploadMedia({ data: player.recordedData });
+      console.log('asset', asset);
       await storeAsset(asset, LIBRARY_TABS.VIDEO);
       setLibraryType(LIBRARY_TABS.VIDEO);
       handleClose();
