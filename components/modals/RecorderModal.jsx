@@ -48,8 +48,11 @@ export default observer(({ options: { type, useAudio }, handleClose }) => {
     [type, useAudio]);
 
   useEffect(() => {
+    console.log('useEffect');
     if (videoRef.current && useAudio !== undefined && type) {
+      console.log('in if');
       player = videojs(videoRef.current, config);
+      console.log('player', player);
 
       player.on('finishRecord', () => {
         setSaveOptionsVisible(true);
