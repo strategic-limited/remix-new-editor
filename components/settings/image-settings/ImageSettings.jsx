@@ -10,13 +10,7 @@ const TabMap = {
 };
 
 const ImageSettings = observer((props) => {
-  const {
-    tab = BASIC,
-    element,
-    update,
-    fields,
-    handleClose,
-  } = props;
+  const { tab = BASIC, element, update, fields, handleClose } = props;
   const Tab = TabMap[tab];
 
   return (
