@@ -86,16 +86,14 @@ export default observer(({ options: { type, useAudio }, handleClose }) => {
     }
     setIsLoading(true);
     try {
-      console.log('In try');
-      console.log('data', player.recordedData);
+      const file = new File([player.recordedData], 'name');
+      console.log('file', file);
+      console.log('player.recordedData', player.recordedData);
       const asset = await uploadMedia({ data: player.recordedData });
-      console.log('asset', asset);
       await storeAsset(asset, LIBRARY_TABS.VIDEO);
       setLibraryType(LIBRARY_TABS.VIDEO);
       handleClose();
     } catch (e) {
-      console.log('In catch');
-      console.log('e.message', e.message);
       showError(e.message);
     } finally {
       setIsLoading(false);
