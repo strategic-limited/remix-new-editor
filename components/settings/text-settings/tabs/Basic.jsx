@@ -126,7 +126,7 @@ const Basic = observer(({ values, fields, onChange, closeModal }) => {
     }
   }, [htmlText, text, fields]);
 
-  console.log('textToRender', textToRender);
+  console.log('htmlUrl', htmlUrl);
 
   return (
     <Fragment>
