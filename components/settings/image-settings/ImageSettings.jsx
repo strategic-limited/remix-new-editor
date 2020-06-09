@@ -16,8 +16,6 @@ const ImageSettings = observer((props) => {
     update,
     fields,
     handleClose,
-    currentUser,
-    isfeatureEnabled,
   } = props;
   const Tab = TabMap[tab];
 
@@ -25,8 +23,6 @@ const ImageSettings = observer((props) => {
     <div className="image-settings-form">
       {element && element.popcornOptions && (
         <Tab
-          user={currentUser}
-          checkStateFeature={isfeatureEnabled}
           values={element.popcornOptions}
           onChange={(field) => update(field)}
           fields={fields}
@@ -48,8 +44,6 @@ ImageSettings.propTypes = {
   }),
   tab: PropTypes.string,
   update: PropTypes.func.isRequired,
-  currentUser: PropTypes.shape({}),
-  isfeatureEnabled: PropTypes.func,
 };
 
 export default ImageSettings;

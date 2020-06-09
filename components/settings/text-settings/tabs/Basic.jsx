@@ -5,28 +5,21 @@ import PropTypes from '../../../../lib/PropTypes';
 
 import FieldBuilder from '../../../form/FieldBuilder';
 import useUIStore from '../../../hooks/useUIStore';
+import useUserStore from '../../../hooks/useUserStore';
 import { iconAlignmentHorizontal, iconPositionVertical, padding, TEXT_POSITION } from '../../../../lib/constants/settings/vrtext-element';
 
 import { LABEL_CLICK_TO_PHONE } from '../../../../lib/constants/popcorn';
 import PersonalizeButton from '../../../common/personalization/PersonalizeButton';
-import { addToken, wrapTokens } from '../../../../lib/utils/tokens-helper';
 
+import { addToken, wrapTokens } from '../../../../lib/utils/tokens-helper';
 import { FEATURES } from '../../../../lib/constants/features';
 
-const Basic = observer((
-  {
-    values,
-    fields,
-    onChange,
-    closeModal,
-    checkStateFeature,
-    user,
-  },
-) => {
+const Basic = observer(({ values, fields, onChange, closeModal }) => {
   const [positionHorizontal, setPositionHorizontal] = useState();
   const [positionVertical, setPositionVertical] = useState();
 
   const { openAnimation } = useUIStore();
+  const { currentUser: user, isfeatureEnabled: checkStateFeature } = useUserStore();
 
   const {
     start,
@@ -261,10 +254,6 @@ Basic.propTypes = {
     rotation: PropTypes.shape({}),
   }),
   closeModal: PropTypes.func,
-  user: PropTypes.shape({
-    features: PropTypes.shape({}),
-  }),
-  checkStateFeature: PropTypes.func,
 };
 
 export default Basic;

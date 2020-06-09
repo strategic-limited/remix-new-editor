@@ -7,6 +7,7 @@ import * as popcornConstants from '../../../../lib/constants/popcorn';
 
 import useUIStore from '../../../hooks/useUIStore';
 import useProjectStore from '../../../hooks/useProjectStore';
+import useUserStore from '../../../hooks/useUserStore';
 
 import FieldBuilder from '../../../form/FieldBuilder';
 import DropzoneArea from '../../../media/DropzoneArea';
@@ -16,10 +17,11 @@ import arrowIcon from '../../../../public/static/images/arrow-red.svg';
 import { INITIAL_VALUES } from '../../../../lib/constants/settings/image';
 import { FEATURES } from '../../../../lib/constants/features';
 
-const Basic = ({ values, fields, onChange, handleClose, user, checkStateFeature }) => {
+const Basic = ({ values, fields, onChange, handleClose }) => {
   const [isLoading, setIsLoading] = useState(false);
   const { setLibraryType, setUpdateElementInLibrary } = useUIStore();
   const { findAndUpdate, element } = useProjectStore();
+  const { currentUser: user, isfeatureEnabled: checkStateFeature } = useUserStore();
 
   const backToLibrary = () => {
     handleClose();
@@ -163,10 +165,6 @@ Basic.propTypes = {
     [popcornConstants.ROTATION]: PropTypes.number,
     [popcornConstants.CORNER_RADIUS]: PropTypes.bool,
   }),
-  user: PropTypes.shape({
-    features: PropTypes.shape({}),
-  }),
-  checkStateFeature: PropTypes.func,
   onChange: PropTypes.func.isRequired,
   handleClose: PropTypes.func.isRequired,
   fields: PropTypes.shape({
