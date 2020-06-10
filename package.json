@@ -12,7 +12,6 @@
       "pre-push": "npm run eslint"
     }
   },
-
   "scripts": {
     "dev": "node runner.js",
     "build": "next build && next export",
