@@ -1,12 +1,12 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { observer } from 'mobx-react';
 import SVGInline from 'react-svg-inline';
 
 import PropTypes from '../../../../lib/PropTypes';
 
 import * as popcornConstants from '../../../../lib/constants/popcorn';
-import { ASSET_TYPES } from '../../../../lib/constants/media';
 
+import useProjectStore from '../../../hooks/useProjectStore';
 
 import FieldBuilder from '../../../form/FieldBuilder';
 // import LineDuration from '../../../media/LineDuration';
@@ -14,7 +14,7 @@ import FieldBuilder from '../../../form/FieldBuilder';
 import videoIcon from '../../../../public/static/images/media/icon-video.svg';
 import audioIcon from '../../../../public/static/images/media/icon-audio-2.svg';
 
-const ClipEditor = observer(({ values, fields, onChange }) => {
+const ClipEditor = observer(({ values, fields, element, onChange }) => {
   const {
     from,
     mute,
@@ -24,16 +24,23 @@ const ClipEditor = observer(({ values, fields, onChange }) => {
     start,
     end,
     duration,
-    kind,
+    audioFadeIn,
+    audioFadeOut,
   } = values;
 
+  const { isAudio } = useProjectStore();
   const [videoOut, setVideoOut] = useState(end - start + from);
+  const [fadeInMax, setFadeInMax] = useState();
+  const [fadeOutMax, setFadeOutMax] = useState();
 
-  useEffect(() => {
+  const itemVolume = useMemo(() => {
     if (mute) {
       onChange({ volume: 0 });
+      return 0;
     }
-  }, []);
+
+    return volume !== undefined ? volume : fields[popcornConstants.VOLUME].default;
+  }, [mute, volume]);
 
   useEffect(() => {
     setVideoOut(end - start + from);
@@ -55,7 +62,12 @@ const ClipEditor = observer(({ values, fields, onChange }) => {
   }, [mute, volume]);
 
   const changeVolume = useCallback((field) => {
-    onChange(field);
+    if (field.volume > 100) {
+      onChange({ volume: 100 });
+    } else {
+      onChange(field);
+    }
+
     if (field.volume > 0 && mute) {
       onChange({ mute: false });
     }
@@ -63,7 +75,7 @@ const ClipEditor = observer(({ values, fields, onChange }) => {
     if (field.volume === 0 && !mute) {
       onChange({ mute: true });
     }
-  }, [volume, mute]);
+  }, [volume, mute, element.id]);
 
   const changeFrom = useCallback((field) => {
     const value = field.from;
@@ -90,6 +102,28 @@ const ClipEditor = observer(({ values, fields, onChange }) => {
   //   onChange(field);
   //   onChange({ end });
   // }, [end, from]);
+
+  useEffect(() => {
+    const defaultMax = fields[popcornConstants.AUDIO_FADE_IN].max;
+    const videoLength = Math.floor(end - start);
+
+    if ((videoLength - (audioFadeOut || 0)) >= defaultMax) {
+      setFadeInMax(defaultMax);
+    } else {
+      setFadeInMax(videoLength - (audioFadeOut || 0));
+    }
+
+    if ((videoLength - (audioFadeIn || 0)) >= defaultMax) {
+      setFadeOutMax(defaultMax);
+    } else {
+      setFadeOutMax(videoLength - (audioFadeIn || 0));
+    }
+
+    if (((audioFadeIn || 0) + (audioFadeOut || 0)) > videoLength) {
+      onChange({ audioFadeIn: Math.floor(videoLength / 2) });
+      onChange({ audioFadeOut: Math.floor(videoLength / 2) });
+    }
+  }, [audioFadeIn, audioFadeOut, end]);
 
   return (
     <div className="video-settings-container">
@@ -122,7 +156,7 @@ const ClipEditor = observer(({ values, fields, onChange }) => {
       </div>
       <div className="video-settings__block">
         <div className="video-settings__block-checkboxes">
-          {kind !== ASSET_TYPES.AUDIO && (
+          {!isAudio(element) && (
             <div className="video-settings__block-element">
               <SVGInline
                 className="video-settings__icon"
@@ -159,7 +193,7 @@ const ClipEditor = observer(({ values, fields, onChange }) => {
         <FieldBuilder
           label={fields[popcornConstants.VOLUME].label}
           type={fields[popcornConstants.VOLUME].type}
-          value={volume !== undefined ? volume : fields[popcornConstants.VOLUME].default}
+          value={itemVolume}
           name={popcornConstants.VOLUME}
           onChange={changeVolume}
           containerClassName="video-settings-slider-block"
@@ -193,6 +227,50 @@ const ClipEditor = observer(({ values, fields, onChange }) => {
           onChange={onChange}
           className="video-settings__time"
         />
+      </div>
+
+      <div className="video-settings__fade">
+        <div className="video-settings__fade-block">
+          <div className="video-settings__fade-header">
+            <label>Fade In</label>
+            <p>
+              {audioFadeIn !== undefined
+                ? `${audioFadeIn}s` : `${fields[popcornConstants.AUDIO_FADE_IN].default}s`}
+            </p>
+          </div>
+          <FieldBuilder
+            type={fields[popcornConstants.AUDIO_FADE_IN].type}
+            value={audioFadeIn !== undefined
+              ? audioFadeIn : fields[popcornConstants.AUDIO_FADE_IN].default}
+            name={popcornConstants.AUDIO_FADE_IN}
+            onChange={onChange}
+            containerClassName="video-settings-slider-block"
+            sliderClassName="video-settings-slider"
+            inputClassName="video-settings-slider-input"
+            maxValue={fadeInMax}
+            withoutInput
+          />
+        </div>
+        <div className="video-settings__fade-block">
+          <div className="video-settings__fade-header">
+            <label>Fade Out</label>
+            <p>
+              {audioFadeOut !== undefined
+                ? `${audioFadeOut}s` : `${fields[popcornConstants.AUDIO_FADE_OUT].default}s`}
+            </p>
+          </div>
+          <FieldBuilder
+            type={fields[popcornConstants.AUDIO_FADE_OUT].type}
+            value={audioFadeOut !== undefined
+              ? audioFadeOut : fields[popcornConstants.AUDIO_FADE_OUT].default}
+            name={popcornConstants.AUDIO_FADE_OUT}
+            onChange={onChange}
+            containerClassName="video-settings-slider-block"
+            sliderClassName="video-settings-slider"
+            maxValue={fadeOutMax}
+            withoutInput
+          />
+        </div>
       </div>
     </div>
   );
