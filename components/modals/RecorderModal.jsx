@@ -75,7 +75,10 @@ export default observer(({ options: { type, useAudio }, handleClose }) => {
     if (!player) {
       return;
     }
-    player.record().saveAs({ [type === RECORDER_TYPES.AUDIO ? RECORDER_TYPES.AUDIO : RECORDER_TYPES.CAMERA]: `${type}.${EXTENSIONS_MAP[type]}` });
+    player.record().saveAs({
+      [type === RECORDER_TYPES.AUDIO
+        ? RECORDER_TYPES.AUDIO : RECORDER_TYPES.CAMERA]: `${type}.${EXTENSIONS_MAP[type]}`,
+    });
   }, [player]);
 
   const handleUpload = React.useCallback(async () => {
@@ -103,7 +106,7 @@ export default observer(({ options: { type, useAudio }, handleClose }) => {
   }, [player]);
 
   return (
-    <div style={{ padding: isLoading ? '10px' : 0 }}>
+    <div className={isLoading && 'recorder-await'}>
       {
         isLoading
           ? (
