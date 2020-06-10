@@ -67,13 +67,13 @@ const PopcornElements = observer(({ width }) => {
     });
 
     projectData.media.forEach((media) => {
-      media.tracks = media.tracks.map((track) => {
+      media.tracks.map((track) => {
         track.trackEvents.forEach(trackEvent => {
           if (trackEvent.track === currentLayerId) {
             elementsEnds.push(trackEvent.popcornOptions.end);
           }
         });
-        return track;
+        return null;
       });
     });
 
