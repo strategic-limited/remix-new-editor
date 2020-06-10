@@ -6,7 +6,7 @@ import BaseStore from './base.store';
 import { emitter, emitterActions } from '../../lib/mitt/emitter';
 import blendModeConstants from '../../lib/constants/blendMode';
 
-import { POPCORN_ELEMENT_TYPES, SEQUENCER } from '../../lib/constants/popcorn';
+import { NO_SETTINGS_ELEMENT_TYPES, SEQUENCER } from '../../lib/constants/popcorn';
 import { isLayerFulfilled } from '../../lib/utils/project';
 import { NONE_CLASS } from '../../lib/constants/animations';
 import { DEFAULT_OPTIONS } from '../../lib/constants/settings/retarget-settings';
@@ -66,7 +66,7 @@ export default class ProjectStore extends BaseStore {
         emitter.on(emitterActions.SELECT, id => {
           if (this.activeElementId !== id && id) {
             const element = this.getElementById(id);
-            if (element.type !== POPCORN_ELEMENT_TYPES.LOTTIE_JSON) {
+            if (this.isElementWithSettings(element.type)) {
               this.editElement(id);
             }
             const { popcornOptions } = element;
@@ -191,6 +191,8 @@ export default class ProjectStore extends BaseStore {
     return options;
   };
 
+  isElementWithSettings = (type) => !NO_SETTINGS_ELEMENT_TYPES.some(e => e === type);
+
   @action
   createRetargetForm = (initialOptions) => {
     const { type } = initialOptions;
@@ -281,7 +283,7 @@ export default class ProjectStore extends BaseStore {
     // update timeline
     this.elements = [element, ...this.elements];
 
-    if (element.type !== POPCORN_ELEMENT_TYPES.LOTTIE_JSON) {
+    if (this.isElementWithSettings(element.type)) {
       this.editElement(element.id);
     } else {
       this.releaseElement();
