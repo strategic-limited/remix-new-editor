@@ -103,12 +103,12 @@ export default observer(({ options: { type, useAudio }, handleClose }) => {
   }, [player]);
 
   return (
-    <React.Fragment>
+    <div style={{ padding: isLoading ? '10px' : 0 }}>
       {
         isLoading
           ? (
             <ClipLoader
-              size={300}
+              size={150}
               loading
             />
           ) : (
@@ -133,6 +133,6 @@ export default observer(({ options: { type, useAudio }, handleClose }) => {
             </div>
           )
       }
-    </React.Fragment>
+    </div>
   );
 });
