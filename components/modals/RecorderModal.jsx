@@ -4,6 +4,7 @@ import videojs from 'video.js';
 import { ClipLoader } from 'react-spinners';
 import WaveSurfer from 'wavesurfer.js';
 import MicrophonePlugin from 'wavesurfer.js/dist/plugin/wavesurfer.microphone';
+import getBlobDuration from 'get-blob-duration';
 
 import 'recordrtc';
 import 'videojs-wavesurfer-dealiased/dist/videojs.wavesurfer.min';
@@ -83,9 +84,16 @@ export default observer(({ options: { type, useAudio }, handleClose }) => {
     }
     setIsLoading(true);
     try {
+      const duration = await getBlobDuration(player.recordedData);
+      const videoFile = player.recordedData.type.indexOf('video') === 0;
+      const libraryType = videoFile ? LIBRARY_TABS.VIDEO : LIBRARY_TABS.AUDIO;
+
       const asset = await uploadMedia({ data: player.recordedData });
-      await storeAsset(asset, LIBRARY_TABS.VIDEO);
-      setLibraryType(LIBRARY_TABS.VIDEO);
+      if (videoFile) {
+        asset.duration = duration;
+      }
+      await storeAsset(asset, libraryType);
+      setLibraryType(libraryType);
       handleClose();
     } catch (e) {
       showError(e.message);
