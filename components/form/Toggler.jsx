@@ -37,8 +37,8 @@ const SmallSwitch = withStyles((theme) => ({
   checked: {},
 }))(Switch);
 
-const OnOffSwitch = ({ label, checked, onChange, title }) => (
-  <Typography component="div" className="on-off-switch" title={title}>
+const Toggler = ({ label, checked, onChange }) => (
+  <Typography component="div" className="on-off-switch">
     {label && <Typography className="on-off-switch-label" component="div">{label}</Typography>}
     <Grid className="on-off-switch-control" component="label" container alignItems="center" spacing={1}>
       <Grid item>Off</Grid>
@@ -50,11 +50,10 @@ const OnOffSwitch = ({ label, checked, onChange, title }) => (
   </Typography>
 );
 
-OnOffSwitch.propTypes = {
+Toggler.propTypes = {
   label: PropTypes.string,
-  title: PropTypes.string,
   checked: PropTypes.bool,
   onChange: PropTypes.func,
 };
 
-export default OnOffSwitch;
+export default Toggler;

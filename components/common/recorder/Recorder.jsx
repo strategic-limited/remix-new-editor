@@ -8,7 +8,7 @@ import useUIStore from '../../hooks/useUIStore';
 
 import recorderItemsGenerator from '../../../lib/generators/recorderItemsGenerator';
 import CloseButton from '../CloseButton';
-import OnOffSwitch from '../../form/OnOffSwitch';
+import Toggler from '../../form/Toggler';
 
 export default observer(() => {
   const [useAudio, setUseAudio] = React.useState(true);
@@ -53,10 +53,10 @@ export default observer(() => {
           </button>
         ))}
         <div className="mute-btn">
-          <OnOffSwitch
+          <Toggler
             onChange={() => setUseAudio(!useAudio)}
             checked={useAudio}
-            label="Computer Audio"
+            label="Microphone"
           />
         </div>
       </div>
