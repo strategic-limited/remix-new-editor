@@ -2,6 +2,8 @@ import React from 'react';
 import { observer } from 'mobx-react';
 import classnames from 'classnames';
 
+import { TRANSITION_DEFAULT_DURATION } from '../../../lib/constants/settings/video-transition';
+
 import PopcornElement from './PopcornElement';
 import ResponsiveGrid from '../../form/grids/ResponsiveGrid';
 
@@ -28,6 +30,8 @@ const PopcornElements = observer(({ width }) => {
     elements,
     layers,
     addElement,
+    updateVideoDuration,
+    projectData,
   } = projectStore;
 
   const layersCount = React.useMemo(() => layers.length, [layers.length]);
@@ -52,6 +56,30 @@ const PopcornElements = observer(({ width }) => {
   }, [getExtraDuration]);
 
   const insertTransition = async ({ transition, element }) => {
+    let currentLayerId = 0;
+    const elementsEnds = [];
+
+    elements.forEach(item => {
+      if (item.id === element.id) {
+        currentLayerId = item.track;
+      }
+      return null;
+    });
+
+    projectData.media.forEach((media) => {
+      media.tracks = media.tracks.map((track) => {
+        track.trackEvents.forEach(trackEvent => {
+          if (trackEvent.track === currentLayerId) {
+            elementsEnds.push(trackEvent.popcornOptions.end);
+          }
+        });
+        return track;
+      });
+    });
+
+    if (cols < (Math.max.apply(null, elementsEnds) + TRANSITION_DEFAULT_DURATION) * SANTISECOND) {
+      await updateVideoDuration(element.end);
+    }
     await updateStartEnd(element.id, element.start, element.end);
     await addElement({
       ...DEFAULT_SETTINGS[POPCORN_ELEMENT_TYPES.VIDEO_TRANSITION],
@@ -94,6 +122,7 @@ const PopcornElements = observer(({ width }) => {
       dimensions,
     };
   }), [cols, elements, getEnd, getExtraDuration, layers]);
+
   const components = React.useMemo(() => layouts.map((item, index, items) => {
     const transitionButtons = getTransitionButtons(item, index, items);
 
