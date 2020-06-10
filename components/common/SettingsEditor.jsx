@@ -42,13 +42,13 @@ const SettingsEditor = observer(() => {
   );
 
   tabs = tabs.filter(tab => {
-    if (tab.disabled
-      && tab.requiredFeature
-      && currentUser.features
-      && isfeatureEnabled(tab.requiredFeature)) {
-      tab.disabled = false;
+    if (tab.disabled) {
+      return false;
     }
-    return !tab.disabled;
+    if (!tab.requiredFeature) {
+      return true;
+    }
+    return currentUser.features && isfeatureEnabled(tab.requiredFeature);
   });
 
   React.useEffect(() => {
