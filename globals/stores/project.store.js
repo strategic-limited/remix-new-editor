@@ -1121,25 +1121,23 @@ export default class ProjectStore extends BaseStore {
     let lastEnd = newDuration;
 
     if (lastEnd < duration) {
-      for (let i = 0; i < elements.length; i++) {
-        const { popcornOptions: { end }, type } = elements[i];
+      elements.forEach(({ popcornOptions: { end }, type }) => {
         if (type === SEQUENCER) { // element is image or audio
           if (lastEnd < end * SANTISECOND) {
             lastEnd = end * SANTISECOND;
           }
         }
-      }
-      for (let i = 0; i < elements.length; i++) {
-        const { popcornOptions: { end, start }, type } = elements[i];
+      });
+      elements.forEach(({ popcornOptions: { start, end }, id, type }) => {
         if (type !== SEQUENCER) {
           if (start * SANTISECOND < lastEnd && lastEnd < end * SANTISECOND) {
-            this.findAndUpdate(elements[i].id, { end: lastEnd / SANTISECOND });
+            this.findAndUpdate(id, { end: lastEnd / SANTISECOND });
           }
           if (lastEnd < start * SANTISECOND) {
-            this.removeElement(elements[i].id);
+            this.removeElement(id);
           }
         }
-      }
+      });
       this.duration = lastEnd;
     }
     if (lastEnd > duration) {

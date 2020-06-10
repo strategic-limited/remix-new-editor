@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { observer } from 'mobx-react';
 
 import useProjectStore from '../../hooks/useProjectStore';
@@ -11,19 +11,16 @@ const PlayTime = observer(() => {
   const [newDuration, onDurationChange] = useState(null);
   const projectStore = useProjectStore();
   const { time, duration: currentDuration, changeDuration } = projectStore;
-
-  const editDuration = (value) => {
-    onDurationChange(value);
-  };
+  const currentTime = useMemo(() => toTimecode(time / SANTISECOND, 2), [time]);
 
   return (
     <div className="play-time">
       <div className="time-current">
-        {toTimecode(time / SANTISECOND, 2)}
+        {currentTime}
       </div>
       <FormTextField
         className="time-total"
-        onChange={(v) => editDuration(v)}
+        onChange={(v) => onDurationChange(v)}
         onEnter={(v) => { changeDuration(toSeconds(v) * SANTISECOND); }}
         value={newDuration || toTimecode(currentDuration / SANTISECOND, 2)}
         onBlur={() => (newDuration ? changeDuration(toSeconds(newDuration) * SANTISECOND)
