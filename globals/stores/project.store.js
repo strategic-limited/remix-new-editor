@@ -1114,17 +1114,36 @@ export default class ProjectStore extends BaseStore {
   @action
   changeDuration = (newDuration) => {
     const { duration, elements } = this;
-    if (newDuration !== duration) {
+    if (newDuration === duration) {
+      return;
+    }
+    this.modified = true;
+    let lastEnd = newDuration;
+
+    if (lastEnd < duration) {
       for (let i = 0; i < elements.length; i++) {
-        if (elements[i].start * SANTISECOND < newDuration
-          && elements[i].end * SANTISECOND > newDuration) {
-          this.findAndUpdate(elements[i].id, { end: newDuration / SANTISECOND });
-        }
-        if (elements[i].start * SANTISECOND >= newDuration) {
-          this.removeElement(elements[i].id);
+        const { popcornOptions: { end }, type } = elements[i];
+        if (type === SEQUENCER) { // element is image or audio
+          if (lastEnd < end * SANTISECOND) {
+            lastEnd = end * SANTISECOND;
+          }
         }
       }
-      this.duration = newDuration;
+      for (let i = 0; i < elements.length; i++) {
+        const { popcornOptions: { end, start }, type } = elements[i];
+        if (type !== SEQUENCER) {
+          if (start * SANTISECOND < lastEnd && lastEnd < end * SANTISECOND) {
+            this.findAndUpdate(elements[i].id, { end: lastEnd / SANTISECOND });
+          }
+          if (lastEnd < start * SANTISECOND) {
+            this.removeElement(elements[i].id);
+          }
+        }
+      }
+      this.duration = lastEnd;
+    }
+    if (lastEnd > duration) {
+      this.duration = lastEnd;
     }
   }
 }
