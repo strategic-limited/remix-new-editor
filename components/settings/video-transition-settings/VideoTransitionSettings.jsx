@@ -101,13 +101,13 @@ const VideoTransitionSettings = observer(({ element, update, fields, find }) => 
 
   React.useEffect(() => {
     if (fromPlayer && fromPlayer.current) {
-      fromPlayer.current.video.seek(duration - 0.5);
+      fromPlayer.current.video.seek(end - 1);
     }
   }, [duration, fromVideo]);
 
   React.useEffect(() => {
     if (toPlayer && toPlayer.current) {
-      toPlayer.current.video.seek(0.5);
+      toPlayer.current.video.seek(end + 1);
     }
   }, [toVideo]);
 
