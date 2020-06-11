@@ -10,16 +10,24 @@ import { ASSET_TYPES } from '../../../../lib/constants/media';
 import { iconAlignmentAdvanced } from '../../../../lib/constants/settings/vrtext-element';
 import fonts from '../../../../lib/constants/fonts';
 import { tabItems } from '../../../../lib/constants/library';
+import useModalStore from '../../../hooks/useModalStore';
+import { CROP_RECOMMENDED_RESOLUTION } from '../../../../lib/constants/settings/image';
 
 const StylesTab = ({ showedForm, values, fields, onChange, onClose }) => {
   const [isDisabledUploadLogo, setIsDisabledUploadLogo] = useState(false);
   const [isDisabledUploadImage, setIsDisabledUploadImage] = useState(false);
 
+  const { openCropper } = useModalStore();
+
+  const onCrop = (image, option) => {
+    onChange({ [option]: image.url });
+  };
+
   const onUploadedImage = (image, extension, option) => {
     Object.keys(tabItems).forEach(tab => {
       tabItems[tab].formats.forEach(format => {
         if (format === extension) {
-          onChange({ [option]: image.url });
+          openCropper(image.url, onCrop, CROP_RECOMMENDED_RESOLUTION, option);
         }
       });
     });

@@ -14,10 +14,6 @@ import FieldBuilder from '../../form/FieldBuilder';
 import DropzoneArea from '../../media/DropzoneArea';
 import DropButton from '../../media/DropButton';
 import { CROP_RECOMMENDED_RESOLUTION } from '../../../lib/constants/settings/image';
-import { IMAGE_CROPPER_MODAL } from '../../../lib/constants/modals';
-import { checkImageResolution } from '../../../lib/utils/cropHelper';
-import MediaTypeDetector from '../../../lib/utils/mediaTypeDetector';
-import { showError } from '../../../lib/services/alertService';
 
 const SettingPanel = observer(() => {
   const [isDisabledUpload, setIsDisabledUpload] = useState(false);
@@ -27,7 +23,7 @@ const SettingPanel = observer(() => {
   const { linkedinEnabled } = useUserStore();
   const { item, updateItem } = useProjectStore();
   let { item: { allowedSocials = [] } } = useProjectStore();
-  const { openModal } = useModalStore();
+  const { openCropper } = useModalStore();
 
   const updateSocials = (data) => {
     const socialValue = data[Object.keys(data)[0]];
@@ -49,7 +45,7 @@ const SettingPanel = observer(() => {
     Object.keys(tabItems).forEach(tab => {
       tabItems[tab].formats.forEach(format => {
         if (format === extension) {
-          openCropper(image.url);
+          openCropper(image.url, onImageCropped);
         }
       });
     });
@@ -57,29 +53,6 @@ const SettingPanel = observer(() => {
 
   const onImageCropped = (thumbnail) => {
     updateItem({ thumbnail });
-  };
-
-  const openCropper = async (src) => {
-    if (!src && !item.thumbnail) {
-      return;
-    }
-    const imageMeta = new Image();
-    imageMeta.src = src || item.thumbnail;
-    const metadata = await new MediaTypeDetector()
-      .getMetadata(src || item.thumbnail);
-    if (!metadata.contentType.includes('image')) {
-      return showError('Image not found');
-    }
-    checkImageResolution({
-      imageMeta,
-      onFileUploaded: openModal(IMAGE_CROPPER_MODAL,
-        {
-          recommendedResolution: CROP_RECOMMENDED_RESOLUTION,
-          imageMeta: metadata,
-          src: src || item.thumbnail,
-          onImageCropped,
-        }),
-    });
   };
 
   return (
@@ -161,7 +134,7 @@ const SettingPanel = observer(() => {
           </div>
           <div className="settings__row-block">
             <Button
-              onClick={() => openCropper(item.thumbnail)}
+              onClick={() => openCropper(item.thumbnail, onImageCropped)}
               disableRipple
               disableFocusRipple
               disableTouchRipple

@@ -1,4 +1,4 @@
-import React, { useCallback, useRef, useState } from 'react';
+import React, { useCallback, useMemo, useRef, useState } from 'react';
 import { observer } from 'mobx-react';
 import ImageEditor from 'react-avatar-editor';
 
@@ -6,7 +6,7 @@ import { Box, Button } from '@material-ui/core';
 import PropTypes from '../../lib/PropTypes';
 import { showError } from '../../lib/services/alertService';
 import MediaTypeDetector from '../../lib/utils/mediaTypeDetector';
-import InfiniteLoading from './InfiniteLoading';
+import Loader from './Loader';
 import useMediaStore from '../hooks/useMediaStore';
 import {
   IMAGE_CANT_BE_UPLOADED_ERROR,
@@ -25,7 +25,8 @@ const ImageCropper = observer(({
   const refEditor = useRef();
   const [isLoading, setLoading] = useState(false);
   const { uploadMedia } = useMediaStore();
-  const { width, height } = React.useMemo(() => resolution, [resolution]);
+  const { width, height } = useMemo(() => resolution, [resolution]);
+  const { source } = useMemo(() => imageData, [imageData]);
 
   const onLoadSuccess = useCallback(async () => {
     try {
@@ -58,21 +59,21 @@ const ImageCropper = observer(({
 
   return (
     <div className="image-crop-content">
-      { isLoading ? <InfiniteLoading className="image-crop-content" /> : (
+      { isLoading ? <Loader isLoading={isLoading} className="image-crop-content" /> : (
         <Box>
           <div className="canvas-container">
             <ImageEditor
               className={className}
               ref={refEditor}
               crossOrigin="anonymous"
-              image={imageData.source}
+              image={source}
               width={width}
               height={height}
               border={0}
               scale={1}
             />
           </div>
-          <Box>
+          <Box className="cropper-buttons">
             <Button
               variant="outlined"
               color="default"
@@ -99,14 +100,14 @@ Ok
 ImageCropper.propTypes = {
   className: PropTypes.string,
   imageData: PropTypes.shape({
-    source: PropTypes.string.isRequired,
+    source: PropTypes.string,
     width: PropTypes.number,
     height: PropTypes.number,
-  }).isRequired,
+  }),
   resolution: PropTypes.shape({
     width: PropTypes.number,
     height: PropTypes.number,
-  }).isRequired,
+  }),
   onImageCropped: PropTypes.func.isRequired,
 };
 
