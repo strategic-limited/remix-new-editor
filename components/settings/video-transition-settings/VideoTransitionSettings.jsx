@@ -13,14 +13,14 @@ import useMediaStore from '../../hooks/useMediaStore';
 import useProjectStore from '../../hooks/useProjectStore';
 
 import { KIND } from '../../../lib/constants/popcorn';
-import { TRANSITION_TIMELINE_OFFSET } from '../../../lib/constants/settings/video-transition';
+import { TRANSITION_TIMELINE_OFFSET, TRANSITION_DEFAULT_DURATION } from '../../../lib/constants/settings/video-transition';
 
 import { loadImage } from '../../../lib/requestCreator';
 import { makeTransition, playTransition } from '../../../lib/utils/transition';
 import Loader from '../../common/Loader';
 
 const VideoTransitionSettings = observer(({ element, update, fields, find }) => {
-  const { findAndUpdate, setPopcorn } = useProjectStore();
+  const { findAndUpdate, setPopcorn, updateVideoDuration } = useProjectStore();
   const { uploadMedia } = useMediaStore();
 
   const [isLoading, setIsLoading] = React.useState(false);
@@ -56,6 +56,9 @@ const VideoTransitionSettings = observer(({ element, update, fields, find }) => 
   } = values;
 
   const duration = React.useMemo(() => end - start, [start, end]);
+  console.log("end", end);
+  console.log("start", start);
+  console.log(duration);
 
   const fromVideo = React.useMemo(() => {
     if (values) {
@@ -101,13 +104,13 @@ const VideoTransitionSettings = observer(({ element, update, fields, find }) => 
 
   React.useEffect(() => {
     if (fromPlayer && fromPlayer.current) {
-      fromPlayer.current.video.seek(end - 1);
+      fromPlayer.current.video.seek(end - TRANSITION_DEFAULT_DURATION);
     }
   }, [duration, fromVideo]);
 
   React.useEffect(() => {
     if (toPlayer && toPlayer.current) {
-      toPlayer.current.video.seek(end + 1);
+      toPlayer.current.video.seek(end + TRANSITION_DEFAULT_DURATION);
     }
   }, [toVideo]);
 
@@ -189,12 +192,14 @@ const VideoTransitionSettings = observer(({ element, update, fields, find }) => 
 
       // 5. update From video end
       findAndUpdate(fromVideo.id, fromVideoNewOptions);
+      console.log("fromVideoNewOptions", fromVideoNewOptions);
 
       // 6. update transition element
       update(transitionOptions);
 
       // 7. update To video start
       findAndUpdate(toVideo.id, toVideoNewOptions);
+      console.log("toVideoNewOptions", toVideoNewOptions);
 
       // 8. Set popcorn
       setPopcorn();
