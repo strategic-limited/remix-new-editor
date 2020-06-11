@@ -47,18 +47,12 @@ const VideoTransitionSettings = observer(({ element, update, fields, find }) => 
 
   const {
     kind,
-    start,
     end,
     fromUrl,
     toUrl,
     width,
     height,
   } = values;
-
-  const duration = React.useMemo(() => end - start, [start, end]);
-  console.log("end", end);
-  console.log("start", start);
-  console.log(duration);
 
   const fromVideo = React.useMemo(() => {
     if (values) {
@@ -81,12 +75,17 @@ const VideoTransitionSettings = observer(({ element, update, fields, find }) => 
   }, [from, to, canvas, kind]);
 
   React.useEffect(() => {
-    if (isPlaying && transition && canvas && duration) {
-      playTransition({ canvas, duration, ...transition, callback: () => setIsPlaying(false) });
+    if (isPlaying && transition && canvas) {
+      playTransition({
+        canvas,
+        TRANSITION_DEFAULT_DURATION,
+        ...transition,
+        callback: () => setIsPlaying(false),
+      });
     } else {
       setIsPlaying(false);
     }
-  }, [duration, isPlaying, transition]);
+  }, [isPlaying, transition]);
 
   React.useEffect(() => {
     (async () => {
@@ -106,7 +105,7 @@ const VideoTransitionSettings = observer(({ element, update, fields, find }) => 
     if (fromPlayer && fromPlayer.current) {
       fromPlayer.current.video.seek(end - TRANSITION_DEFAULT_DURATION);
     }
-  }, [duration, fromVideo]);
+  }, [fromVideo]);
 
   React.useEffect(() => {
     if (toPlayer && toPlayer.current) {
@@ -172,7 +171,7 @@ const VideoTransitionSettings = observer(({ element, update, fields, find }) => 
       };
 
       const transitionStart = fromVideoNewOptions.end + TRANSITION_TIMELINE_OFFSET;
-      const transitionEnd = transitionStart + duration;
+      const transitionEnd = transitionStart + TRANSITION_DEFAULT_DURATION;
 
       // 3. Prepare to update transition
       const transitionOptions = {
@@ -210,7 +209,6 @@ const VideoTransitionSettings = observer(({ element, update, fields, find }) => 
       setIsLoading(false);
     }
   }, [
-    duration,
     from,
     fromVideo,
     to,
