@@ -167,6 +167,7 @@ export default class UIStore {
       this.checkboxLeft = true;
       this.setPrevStateProduce(false);
     } else {
+      this.projectStore.releaseElement();
       this.checkboxLeft = true;
       this.checkboxRight = false;
       this.radioButtonBottom = true;
