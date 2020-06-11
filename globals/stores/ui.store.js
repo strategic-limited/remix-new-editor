@@ -112,11 +112,13 @@ export default class UIStore {
 
   @action
   openStickers = (type) => {
+    this.toggleRightBlock();
     this.secondaryWindowType = type;
   };
 
   @action
   openLowerThird = (tab = WINDOW_TYPES.LOWER_THIRDS) => {
+    this.toggleRightBlock();
     this.secondaryWindowType = tab;
   }
 
