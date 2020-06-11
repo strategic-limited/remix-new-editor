@@ -103,13 +103,15 @@ const VideoTransitionSettings = observer(({ element, update, fields, find }) => 
 
   React.useEffect(() => {
     if (fromPlayer && fromPlayer.current) {
-      fromPlayer.current.video.seek(end - TRANSITION_DEFAULT_DURATION);
+      fromPlayer.current.video.seek(end - TRANSITION_DEFAULT_DURATION
+        - (TRANSITION_DEFAULT_DURATION / 2));
     }
   }, [fromVideo]);
 
   React.useEffect(() => {
     if (toPlayer && toPlayer.current) {
-      toPlayer.current.video.seek(end + TRANSITION_DEFAULT_DURATION);
+      toPlayer.current.video.seek(end + TRANSITION_DEFAULT_DURATION
+        + (TRANSITION_DEFAULT_DURATION / 2));
     }
   }, [toVideo]);
 
@@ -190,15 +192,15 @@ const VideoTransitionSettings = observer(({ element, update, fields, find }) => 
       };
 
       // 5. update From video end
+      console.log("from END", fromVideo.popcornOptions.end);
+      console.log("fromVideoNewOptions.END", fromVideoNewOptions.end);
       findAndUpdate(fromVideo.id, fromVideoNewOptions);
-      console.log("fromVideoNewOptions", fromVideoNewOptions);
 
       // 6. update transition element
       update(transitionOptions);
 
       // 7. update To video start
       findAndUpdate(toVideo.id, toVideoNewOptions);
-      console.log("toVideoNewOptions", toVideoNewOptions);
 
       // 8. Set popcorn
       setPopcorn();
