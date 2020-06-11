@@ -57,6 +57,7 @@ const PopcornElements = observer(({ width }) => {
 
   const insertTransition = async ({ transition, element }) => {
     let currentLayerId = 0;
+    const elementsForUpdate = [];
     const elementsEnds = [];
 
     elements.forEach(item => {
@@ -71,6 +72,9 @@ const PopcornElements = observer(({ width }) => {
         track.trackEvents.forEach(trackEvent => {
           if (trackEvent.track === currentLayerId) {
             elementsEnds.push(trackEvent.popcornOptions.end);
+            if ((element.end - TRANSITION_DEFAULT_DURATION) < trackEvent.popcornOptions.start) {
+              elementsForUpdate.push(trackEvent);
+            }
           }
         });
         return null;
@@ -80,6 +84,12 @@ const PopcornElements = observer(({ width }) => {
     if (cols < (Math.max.apply(null, elementsEnds) + TRANSITION_DEFAULT_DURATION) * SANTISECOND) {
       await updateVideoDuration((cols / SANTISECOND) + TRANSITION_DEFAULT_DURATION);
     }
+    await elementsForUpdate.forEach(item => {
+      updateStartEnd(
+        item.id,
+        item.popcornOptions.start + TRANSITION_DEFAULT_DURATION,
+        item.popcornOptions.end + TRANSITION_DEFAULT_DURATION);
+    });
     await updateStartEnd(element.id, element.start, element.end);
     await addElement({
       ...DEFAULT_SETTINGS[POPCORN_ELEMENT_TYPES.VIDEO_TRANSITION],
