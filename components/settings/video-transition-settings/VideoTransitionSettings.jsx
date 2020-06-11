@@ -13,14 +13,15 @@ import useMediaStore from '../../hooks/useMediaStore';
 import useProjectStore from '../../hooks/useProjectStore';
 
 import { KIND } from '../../../lib/constants/popcorn';
-import { TRANSITION_TIMELINE_OFFSET, TRANSITION_DEFAULT_DURATION } from '../../../lib/constants/settings/video-transition';
+import { TRANSITION_TIMELINE_OFFSET } from '../../../lib/constants/settings/video-transition';
+import { SANTISECOND } from '../../../lib/constants/project';
 
 import { loadImage } from '../../../lib/requestCreator';
 import { makeTransition, playTransition } from '../../../lib/utils/transition';
 import Loader from '../../common/Loader';
 
 const VideoTransitionSettings = observer(({ element, update, fields, find }) => {
-  const { findAndUpdate, setPopcorn, updateVideoDuration } = useProjectStore();
+  const { findAndUpdate, setPopcorn, updateVideoDuration, elements, projectData, duration: clipDuration } = useProjectStore();
   const { uploadMedia } = useMediaStore();
 
   const [isLoading, setIsLoading] = React.useState(false);
@@ -47,12 +48,15 @@ const VideoTransitionSettings = observer(({ element, update, fields, find }) => 
 
   const {
     kind,
+    start,
     end,
     fromUrl,
     toUrl,
     width,
     height,
   } = values;
+
+  const duration = React.useMemo(() => +((end - start).toFixed(2)), [start, end]);
 
   const fromVideo = React.useMemo(() => {
     if (values) {
@@ -75,17 +79,12 @@ const VideoTransitionSettings = observer(({ element, update, fields, find }) => 
   }, [from, to, canvas, kind]);
 
   React.useEffect(() => {
-    if (isPlaying && transition && canvas) {
-      playTransition({
-        canvas,
-        TRANSITION_DEFAULT_DURATION,
-        ...transition,
-        callback: () => setIsPlaying(false),
-      });
+    if (isPlaying && transition && canvas && duration) {
+      playTransition({ canvas, duration, ...transition, callback: () => setIsPlaying(false) });
     } else {
       setIsPlaying(false);
     }
-  }, [isPlaying, transition]);
+  }, [duration, isPlaying, transition]);
 
   React.useEffect(() => {
     (async () => {
@@ -103,15 +102,13 @@ const VideoTransitionSettings = observer(({ element, update, fields, find }) => 
 
   React.useEffect(() => {
     if (fromPlayer && fromPlayer.current) {
-      fromPlayer.current.video.seek(end - TRANSITION_DEFAULT_DURATION
-        - (TRANSITION_DEFAULT_DURATION / 2));
+      fromPlayer.current.video.seek(end - duration);
     }
   }, [fromVideo]);
 
   React.useEffect(() => {
     if (toPlayer && toPlayer.current) {
-      toPlayer.current.video.seek(end + TRANSITION_DEFAULT_DURATION
-        + (TRANSITION_DEFAULT_DURATION / 2));
+      toPlayer.current.video.seek(end + duration);
     }
   }, [toVideo]);
 
@@ -166,14 +163,15 @@ const VideoTransitionSettings = observer(({ element, update, fields, find }) => 
       const { from: toVideoFrom } = toVideo.popcornOptions;
 
       // 2. Prepare to update the first video
-      const fromVideoNewOptions = {
-        end: newFromEnd.current
-          ? (fromVideoStart + newFromEnd.current - TRANSITION_TIMELINE_OFFSET)
-          : fromVideoEnd,
-      };
+      const newEnd = newFromEnd.current
+        ? (+((fromVideoStart + newFromEnd.current - TRANSITION_TIMELINE_OFFSET).toFixed(2)))
+        : fromVideoEnd;
 
-      const transitionStart = fromVideoNewOptions.end + TRANSITION_TIMELINE_OFFSET;
-      const transitionEnd = transitionStart + TRANSITION_DEFAULT_DURATION;
+      const fromVideoNewOptions = {
+        end: newEnd,
+      };
+      const transitionStart = +((fromVideoNewOptions.end + TRANSITION_TIMELINE_OFFSET).toFixed(2));
+      const transitionEnd = transitionStart + duration;
 
       // 3. Prepare to update transition
       const transitionOptions = {
@@ -186,14 +184,48 @@ const VideoTransitionSettings = observer(({ element, update, fields, find }) => 
       };
 
       // 4. Prepare to update the second video
+      const newFrom = newToStart.current
+        ? +((newToStart.current + TRANSITION_TIMELINE_OFFSET).toFixed(2)) : toVideoFrom;
+
       const toVideoNewOptions = {
-        from: newToStart.current ? newToStart.current + TRANSITION_TIMELINE_OFFSET : toVideoFrom,
+        from: newFrom,
         start: transitionOptions.end + TRANSITION_TIMELINE_OFFSET,
+        end: (toVideo.popcornOptions.end - toVideo.popcornOptions.start) + (newFrom + newEnd),
       };
 
+      // 4.1 update clip duration
+      let currentLayerId = 0;
+      const elementsForUpdate = [];
+      const elementsEnds = [];
+      elementsEnds.push(fromVideoNewOptions.end);
+      elementsEnds.push(toVideoNewOptions.end);
+
+      elements.forEach(item => {
+        if (item.id === fromVideo.id) {
+          currentLayerId = item.track;
+        }
+        return null;
+      });
+
+      projectData.media.forEach((media) => {
+        media.tracks.map((track) => {
+          track.trackEvents.forEach(trackEvent => {
+            if (trackEvent.track === currentLayerId) {
+              if (toVideo.popcornOptions.end < trackEvent.popcornOptions.start) {
+                elementsForUpdate.push(trackEvent);
+                elementsEnds.push(trackEvent.popcornOptions.end);
+              }
+            }
+          });
+          return null;
+        });
+      });
+
+      if (clipDuration < (Math.max.apply(null, elementsEnds) * SANTISECOND)) {
+        await updateVideoDuration(Math.max.apply(null, elementsEnds) + duration);
+      }
+
       // 5. update From video end
-      console.log("from END", fromVideo.popcornOptions.end);
-      console.log("fromVideoNewOptions.END", fromVideoNewOptions.end);
       findAndUpdate(fromVideo.id, fromVideoNewOptions);
 
       // 6. update transition element
@@ -203,7 +235,7 @@ const VideoTransitionSettings = observer(({ element, update, fields, find }) => 
       findAndUpdate(toVideo.id, toVideoNewOptions);
 
       // 8. Set popcorn
-      setPopcorn();
+      // setPopcorn();
 
       // 9. Clear time refs
       newFromEnd.current = null;
@@ -211,6 +243,7 @@ const VideoTransitionSettings = observer(({ element, update, fields, find }) => 
       setIsLoading(false);
     }
   }, [
+    duration,
     from,
     fromVideo,
     to,
