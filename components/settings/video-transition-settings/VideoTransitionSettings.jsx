@@ -39,6 +39,7 @@ const VideoTransitionSettings = observer(({ element, update, fields, find }) => 
   const toPlayer = React.useRef(null);
   const canvasEl = React.useRef(null);
   const canvasContainerRef = React.useRef(null);
+  const animationRef = React.useRef(null);
 
   const { popcornOptions: values } = element || {};
 
@@ -235,7 +236,7 @@ const VideoTransitionSettings = observer(({ element, update, fields, find }) => 
       findAndUpdate(toVideo.id, toVideoNewOptions);
 
       // 8. Set popcorn
-      setPopcorn();
+      // setPopcorn();
 
       // 9. Clear time refs
       newFromEnd.current = null;
@@ -263,16 +264,21 @@ const VideoTransitionSettings = observer(({ element, update, fields, find }) => 
     }
   };
 
+  const updateAnimation = (value) => {
+    animationRef.current = value.kind;
+    update(value);
+  };
+
   return (
     <div className="video-transition-settings">
       <Loader isLoading={isLoading} />
-      {values && (
+      {values && isCaptured && (
         <div className="video-transition-form">
           <FieldBuilder
             ref={selectRef}
             name={KIND}
             value={values.kind}
-            onChange={update}
+            onChange={updateAnimation}
             {...fields[KIND]}
           />
         </div>
@@ -351,7 +357,7 @@ const VideoTransitionSettings = observer(({ element, update, fields, find }) => 
             className="video-transition-btn apply"
             type="button"
             onClick={handleSave}
-            disabled={!(from && to)}
+            disabled={!(from && to) || !animationRef.current}
           >
             Apply
           </button>
