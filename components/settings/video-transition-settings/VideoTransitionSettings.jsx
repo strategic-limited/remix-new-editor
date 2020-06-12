@@ -21,7 +21,13 @@ import { makeTransition, playTransition } from '../../../lib/utils/transition';
 import Loader from '../../common/Loader';
 
 const VideoTransitionSettings = observer(({ element, update, fields, find }) => {
-  const { findAndUpdate, setPopcorn, updateVideoDuration, elements, projectData, duration: clipDuration } = useProjectStore();
+  const {
+    findAndUpdate,
+    updateVideoDuration,
+    elements,
+    projectData,
+    duration: clipDuration,
+  } = useProjectStore();
   const { uploadMedia } = useMediaStore();
 
   const [isLoading, setIsLoading] = React.useState(false);
@@ -187,8 +193,6 @@ const VideoTransitionSettings = observer(({ element, update, fields, find }) => 
       // 4. Prepare to update the second video
       const newFrom = newToStart.current
         ? +((newToStart.current + TRANSITION_TIMELINE_OFFSET).toFixed(2)) : toVideoFrom;
-      // let toVideoNewEnd = (toVideo.popcornOptions.end - toVideo.popcornOptions.start - newFrom)
-      //   + transitionOptions.end + TRANSITION_TIMELINE_OFFSET;
 
       let toVideoNewEnd = transitionOptions.end + TRANSITION_TIMELINE_OFFSET
         + (toVideo.popcornOptions.end - toVideo.popcornOptions.start)
@@ -205,7 +209,7 @@ const VideoTransitionSettings = observer(({ element, update, fields, find }) => 
         end: toVideoNewEnd,
       };
 
-      // 4.1 Update clip duration and
+      // 5. Update clip duration and
       // Update start and end in elements after second video with animation
       let currentLayerId = 0;
       const elementsForUpdate = [];
@@ -253,19 +257,19 @@ const VideoTransitionSettings = observer(({ element, update, fields, find }) => 
         });
       }
 
-      // 5. update From video end
+      // 6. update From video end
       findAndUpdate(fromVideo.id, fromVideoNewOptions);
 
-      // 6. update transition element
+      // 7. update transition element
       update(transitionOptions);
 
-      // 7. update To video start
+      // 8. update To video start
       findAndUpdate(toVideo.id, toVideoNewOptions);
 
-      // 8. Set popcorn
+      // 9. Set popcorn
       // setPopcorn();
 
-      // 9. Clear time refs
+      // 10. Clear time refs
       newFromEnd.current = null;
       newToStart.current = null;
       setIsLoading(false);
