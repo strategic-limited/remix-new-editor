@@ -187,9 +187,15 @@ const VideoTransitionSettings = observer(({ element, update, fields, find }) => 
       // 4. Prepare to update the second video
       const newFrom = newToStart.current
         ? +((newToStart.current + TRANSITION_TIMELINE_OFFSET).toFixed(2)) : toVideoFrom;
-      let toVideoNewEnd = (toVideo.popcornOptions.end - toVideo.popcornOptions.start) + newEnd + newFrom;
-      if (toVideoNewEnd > (transitionOptions.end + TRANSITION_TIMELINE_OFFSET + toVideo.popcornOptions.duration)) {
-        toVideoNewEnd = transitionOptions.end + TRANSITION_TIMELINE_OFFSET + toVideo.popcornOptions.duration;
+      // let toVideoNewEnd = (toVideo.popcornOptions.end - toVideo.popcornOptions.start - newFrom)
+      //   + transitionOptions.end + TRANSITION_TIMELINE_OFFSET;
+
+      let toVideoNewEnd = transitionOptions.end + TRANSITION_TIMELINE_OFFSET
+        + (toVideo.popcornOptions.end - toVideo.popcornOptions.start) - newFrom;
+      if ((toVideo.popcornOptions.duration - newFrom)
+        < (toVideo.popcornOptions.end - toVideo.popcornOptions.start)) {
+        toVideoNewEnd = +((toVideo.popcornOptions.duration - newFrom).toFixed(2))
+          + transitionOptions.end + TRANSITION_TIMELINE_OFFSET;
       }
 
       const toVideoNewOptions = {
@@ -198,7 +204,8 @@ const VideoTransitionSettings = observer(({ element, update, fields, find }) => 
         end: toVideoNewEnd,
       };
 
-      // 4.1 Update clip duration and Update start and end in elements after second video with animation
+      // 4.1 Update clip duration and
+      // Update start and end in elements after second video with animation
       let currentLayerId = 0;
       const elementsForUpdate = [];
       const elementsEnds = [];
