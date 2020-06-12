@@ -109,7 +109,7 @@ const VideoTransitionSettings = observer(({ element, update, fields, find }) => 
 
   React.useEffect(() => {
     if (toPlayer && toPlayer.current) {
-      toPlayer.current.video.seek(0);
+      toPlayer.current.video.seek(toVideo.popcornOptions.from);
     }
   }, [toVideo]);
 
@@ -191,7 +191,8 @@ const VideoTransitionSettings = observer(({ element, update, fields, find }) => 
       //   + transitionOptions.end + TRANSITION_TIMELINE_OFFSET;
 
       let toVideoNewEnd = transitionOptions.end + TRANSITION_TIMELINE_OFFSET
-        + (toVideo.popcornOptions.end - toVideo.popcornOptions.start) - newFrom;
+        + (toVideo.popcornOptions.end - toVideo.popcornOptions.start)
+        - newFrom + toVideo.popcornOptions.from;
       if ((toVideo.popcornOptions.duration - newFrom)
         < (toVideo.popcornOptions.end - toVideo.popcornOptions.start)) {
         toVideoNewEnd = +((toVideo.popcornOptions.duration - newFrom).toFixed(2))
