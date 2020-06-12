@@ -109,7 +109,7 @@ const VideoTransitionSettings = observer(({ element, update, fields, find }) => 
 
   React.useEffect(() => {
     if (fromPlayer && fromPlayer.current) {
-      fromPlayer.current.video.seek(end - duration);
+      fromPlayer.current.video.seek(end - duration - (duration / 2));
     }
   }, [fromVideo]);
 
@@ -122,6 +122,7 @@ const VideoTransitionSettings = observer(({ element, update, fields, find }) => 
   const handleCaptureClick = React.useCallback(async () => {
     setIsPlaying(false);
     if (isCaptured) {
+      animationRef.current = null;
       return setIsCaptured(false);
     }
     setIsLoading(true);
