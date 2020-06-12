@@ -109,7 +109,7 @@ const VideoTransitionSettings = observer(({ element, update, fields, find }) => 
 
   React.useEffect(() => {
     if (toPlayer && toPlayer.current) {
-      toPlayer.current.video.seek(end + duration);
+      toPlayer.current.video.seek(0);
     }
   }, [toVideo]);
 
@@ -187,19 +187,29 @@ const VideoTransitionSettings = observer(({ element, update, fields, find }) => 
       // 4. Prepare to update the second video
       const newFrom = newToStart.current
         ? +((newToStart.current + TRANSITION_TIMELINE_OFFSET).toFixed(2)) : toVideoFrom;
+      let toVideoNewEnd = (toVideo.popcornOptions.end - toVideo.popcornOptions.start) + newEnd + newFrom;
+      if (toVideoNewEnd > (transitionOptions.end + TRANSITION_TIMELINE_OFFSET + toVideo.popcornOptions.duration)) {
+        toVideoNewEnd = transitionOptions.end + TRANSITION_TIMELINE_OFFSET + toVideo.popcornOptions.duration;
+      }
 
       const toVideoNewOptions = {
         from: newFrom,
         start: transitionOptions.end + TRANSITION_TIMELINE_OFFSET,
-        end: (toVideo.popcornOptions.end - toVideo.popcornOptions.start) + (newFrom + newEnd),
+        end: toVideoNewEnd,
       };
 
-      // 4.1 update clip duration
+      // 4.1 Update clip duration and Update start and end in elements after second video with animation
       let currentLayerId = 0;
       const elementsForUpdate = [];
       const elementsEnds = [];
       elementsEnds.push(fromVideoNewOptions.end);
       elementsEnds.push(toVideoNewOptions.end);
+
+      const firstVideoDifference = +((fromVideoNewOptions.end - fromVideo.popcornOptions.end)
+        .toFixed(2));
+      const secondVideoDifference = +((toVideoNewOptions.end - toVideo.popcornOptions.end)
+        .toFixed(2));
+      const difference = firstVideoDifference + secondVideoDifference;
 
       elements.forEach(item => {
         if (item.id === fromVideo.id) {
@@ -214,7 +224,7 @@ const VideoTransitionSettings = observer(({ element, update, fields, find }) => 
             if (trackEvent.track === currentLayerId) {
               if (toVideo.popcornOptions.end < trackEvent.popcornOptions.start) {
                 elementsForUpdate.push(trackEvent);
-                elementsEnds.push(trackEvent.popcornOptions.end);
+                elementsEnds.push(trackEvent.popcornOptions.end + difference);
               }
             }
           });
@@ -223,7 +233,16 @@ const VideoTransitionSettings = observer(({ element, update, fields, find }) => 
       });
 
       if (clipDuration < (Math.max.apply(null, elementsEnds) * SANTISECOND)) {
-        await updateVideoDuration(Math.max.apply(null, elementsEnds) + duration);
+        await updateVideoDuration(Math.max.apply(null, elementsEnds));
+      }
+
+      if (elementsForUpdate && elementsForUpdate.length) {
+        await elementsForUpdate.forEach(item => {
+          findAndUpdate(item.id, {
+            start: item.popcornOptions.start + difference,
+            end: item.popcornOptions.end + difference,
+          });
+        });
       }
 
       // 5. update From video end
