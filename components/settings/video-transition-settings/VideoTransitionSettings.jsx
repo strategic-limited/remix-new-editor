@@ -235,7 +235,7 @@ const VideoTransitionSettings = observer(({ element, update, fields, find }) => 
       findAndUpdate(toVideo.id, toVideoNewOptions);
 
       // 8. Set popcorn
-      // setPopcorn();
+      setPopcorn();
 
       // 9. Clear time refs
       newFromEnd.current = null;
