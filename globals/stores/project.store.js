@@ -650,6 +650,8 @@ export default class ProjectStore extends BaseStore {
 
   @action
   updateVideoDuration = (value) => {
+    this.recompressProject(value, false);
+    this.setPopcorn(this.popcorn.target);
     this.duration = value * SANTISECOND;
   };
 
