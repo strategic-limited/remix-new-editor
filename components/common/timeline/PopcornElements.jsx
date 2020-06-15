@@ -104,7 +104,6 @@ const PopcornElements = observer(({ width }) => {
       minW: (MIN_DURATION + getExtraDuration(animation, outDuration)) * SANTISECOND,
       layer,
       dimensions,
-      isResizable: type !== POPCORN_ELEMENT_TYPES.PAUSE,
     };
   }), [cols, elements, getEnd, getExtraDuration, layers]);
   const components = React.useMemo(() => layouts.map((item, index, items) => {
