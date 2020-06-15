@@ -87,7 +87,7 @@ const FacebookCampaign = observer(({
     shareOptions.backendUrl = BACKEND_URL;
 
     updateItem({
-      name: postData.title,
+      title: postData.title,
       description: postData.description,
       thumbnail: postData.thumbnail,
     });
@@ -98,11 +98,12 @@ const FacebookCampaign = observer(({
 
       expandConductor();
       const { result } = await share(shareOptions);
+      console.info(result);
 
       collapseConductor();
 
       if (result.error_code) {
-        showError(result.error_message);
+        return showError(result.error_message);
       }
 
       if (embedLocation.key === FACEBOOK_PAGE) {
@@ -346,6 +347,7 @@ FacebookCampaign.propTypes = {
     preload: PropTypes.bool,
     postData: PropTypes.shape({
       title: PropTypes.string,
+      description: PropTypes.string,
       thumbnail: PropTypes.string,
     }),
   }).isRequired,
