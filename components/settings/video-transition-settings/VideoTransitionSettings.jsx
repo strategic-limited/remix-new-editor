@@ -217,6 +217,7 @@ const VideoTransitionSettings = observer(({ element, update, fields, find }) => 
       const elementsEnds = [];
       elementsEnds.push(fromVideoNewOptions.end);
       elementsEnds.push(toVideoNewOptions.end);
+      let itemStartAfterToVideo = null;
 
       const difference = +((toVideoNewOptions.end - toVideo.popcornOptions.end)
         .toFixed(2));
@@ -242,17 +243,26 @@ const VideoTransitionSettings = observer(({ element, update, fields, find }) => 
         });
       });
 
-      if (clipDuration < (Math.max.apply(null, elementsEnds) * SANTISECOND)) {
-        await updateVideoDuration(Math.max.apply(null, elementsEnds));
-      }
+      itemStartAfterToVideo = elementsForUpdate[0].popcornOptions.start;
+      elementsForUpdate.forEach(item => {
+        if (item.popcornOptions.start < itemStartAfterToVideo) {
+          itemStartAfterToVideo = item.popcornOptions.start;
+        }
+      });
 
-      if (elementsForUpdate && elementsForUpdate.length && difference > 0) {
-        await elementsForUpdate.forEach(item => {
-          findAndUpdate(item.id, {
-            start: item.popcornOptions.start + difference,
-            end: item.popcornOptions.end + difference,
+      if (toVideoNewOptions.end > itemStartAfterToVideo) {
+        if (clipDuration < (Math.max.apply(null, elementsEnds) * SANTISECOND)) {
+          await updateVideoDuration(Math.max.apply(null, elementsEnds));
+        }
+
+        if (elementsForUpdate && elementsForUpdate.length && difference > 0) {
+          await elementsForUpdate.forEach(item => {
+            findAndUpdate(item.id, {
+              start: item.popcornOptions.start + difference,
+              end: item.popcornOptions.end + difference,
+            });
           });
-        });
+        }
       }
 
       // 6. update From video end
