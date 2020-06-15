@@ -108,13 +108,13 @@ const VideoTransitionSettings = observer(({ element, update, fields, find }) => 
   }, [fromUrl, toUrl]);
 
   React.useEffect(() => {
-    if (fromPlayer && fromPlayer.current) {
+    if (fromPlayer && fromPlayer.current && !isCaptured) {
       fromPlayer.current.video.seek(end - duration);
     }
   }, [fromVideo, isCaptured]);
 
   React.useEffect(() => {
-    if (toPlayer && toPlayer.current) {
+    if (toPlayer && toPlayer.current && !isCaptured) {
       toPlayer.current.video.seek(toVideo.popcornOptions.from);
     }
   }, [toVideo, isCaptured]);
@@ -206,7 +206,7 @@ const VideoTransitionSettings = observer(({ element, update, fields, find }) => 
 
       const toVideoNewOptions = {
         from: newFrom,
-        start: transitionOptions.end + TRANSITION_TIMELINE_OFFSET,
+        start: transitionOptions.end + 0.001,
         end: toVideoNewEnd,
       };
 
@@ -218,11 +218,8 @@ const VideoTransitionSettings = observer(({ element, update, fields, find }) => 
       elementsEnds.push(fromVideoNewOptions.end);
       elementsEnds.push(toVideoNewOptions.end);
 
-      const firstVideoDifference = +((fromVideoNewOptions.end - fromVideo.popcornOptions.end)
+      const difference = +((toVideoNewOptions.end - toVideo.popcornOptions.end)
         .toFixed(2));
-      const secondVideoDifference = +((toVideoNewOptions.end - toVideo.popcornOptions.end)
-        .toFixed(2));
-      const difference = firstVideoDifference + secondVideoDifference;
 
       elements.forEach(item => {
         if (item.id === fromVideo.id) {
@@ -249,7 +246,7 @@ const VideoTransitionSettings = observer(({ element, update, fields, find }) => 
         await updateVideoDuration(Math.max.apply(null, elementsEnds));
       }
 
-      if (elementsForUpdate && elementsForUpdate.length) {
+      if (elementsForUpdate && elementsForUpdate.length && difference > 0) {
         await elementsForUpdate.forEach(item => {
           findAndUpdate(item.id, {
             start: item.popcornOptions.start + difference,
