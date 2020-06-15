@@ -98,7 +98,6 @@ const FacebookCampaign = observer(({
 
       expandConductor();
       const { result } = await share(shareOptions);
-      console.info(result);
 
       collapseConductor();
 
