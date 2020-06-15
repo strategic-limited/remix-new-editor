@@ -45,7 +45,6 @@ const PopcornElement = observer(({ item }) => {
   }
 
   return (
-
     <Element
       item={item}
       ref={gridElementRef}
