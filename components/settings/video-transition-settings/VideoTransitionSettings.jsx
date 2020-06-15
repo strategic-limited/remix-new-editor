@@ -111,13 +111,13 @@ const VideoTransitionSettings = observer(({ element, update, fields, find }) => 
     if (fromPlayer && fromPlayer.current) {
       fromPlayer.current.video.seek(end - duration);
     }
-  }, [fromVideo]);
+  }, [fromVideo, isCaptured]);
 
   React.useEffect(() => {
     if (toPlayer && toPlayer.current) {
       toPlayer.current.video.seek(toVideo.popcornOptions.from);
     }
-  }, [toVideo]);
+  }, [toVideo, isCaptured]);
 
   const handleCaptureClick = React.useCallback(async () => {
     setIsPlaying(false);
