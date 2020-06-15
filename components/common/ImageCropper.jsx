@@ -9,11 +9,13 @@ import MediaTypeDetector from '../../lib/utils/mediaTypeDetector';
 import Loader from './Loader';
 import useMediaStore from '../hooks/useMediaStore';
 import {
+  CROP_BRAND_LOGO_RESOLUTION,
   IMAGE_CANT_BE_UPLOADED_ERROR,
   IMAGE_NOT_FOUND_ERROR,
   IMAGE_NOT_SUPPORTED_ERROR,
 } from '../../lib/constants/settings/image';
 import { MEDIA_TYPES } from '../../lib/constants/popcorn';
+import FormSlider from '../form/FormSlider';
 
 const ImageCropper = observer(({
   resolution,
@@ -27,7 +29,7 @@ const ImageCropper = observer(({
   const { uploadMedia } = useMediaStore();
   const { width, height } = useMemo(() => resolution, [resolution]);
   const { source } = useMemo(() => imageData, [imageData]);
-
+  const [scale, setScale] = useState(1);
   const onLoadSuccess = useCallback(async () => {
     try {
       setLoading(true);
@@ -69,10 +71,20 @@ const ImageCropper = observer(({
               image={source}
               width={width}
               height={height}
-              border={0}
-              scale={1}
+              border={height === CROP_BRAND_LOGO_RESOLUTION.height ? 500 : 50}
+              scale={scale}
             />
           </div>
+          <FormSlider
+            onChange={(value) => setScale(value)}
+            value={scale}
+            minValue={0.25}
+            maxValue={10}
+            step={0.05}
+            sliderWidth={200}
+            withoutInput
+            sliderClassName="cropper-scale"
+          />
           <Box className="cropper-buttons">
             <Button
               variant="outlined"
