@@ -212,7 +212,6 @@ const VideoTransitionSettings = observer(({ element, update, fields, find }) => 
 
       // 5. Update clip duration and
       // Update start and end in elements after second video with animation
-      let currentLayerId = 0;
       const elementsForUpdate = [];
       const elementsEnds = [];
       elementsEnds.push(fromVideoNewOptions.end);
@@ -222,17 +221,12 @@ const VideoTransitionSettings = observer(({ element, update, fields, find }) => 
       const difference = +((toVideoNewOptions.end - toVideo.popcornOptions.end)
         .toFixed(2));
 
-      elements.forEach(item => {
-        if (item.id === fromVideo.id) {
-          currentLayerId = item.track;
-        }
-        return null;
-      });
+      const currentLayer = elements.filter(item => item.id === element.id);
 
       projectData.media.forEach((media) => {
         media.tracks.map((track) => {
           track.trackEvents.forEach(trackEvent => {
-            if (trackEvent.track === currentLayerId) {
+            if (trackEvent.track === currentLayer[0].track) {
               if (toVideo.popcornOptions.end < trackEvent.popcornOptions.start) {
                 elementsForUpdate.push(trackEvent);
                 elementsEnds.push(trackEvent.popcornOptions.end + difference);
@@ -243,20 +237,21 @@ const VideoTransitionSettings = observer(({ element, update, fields, find }) => 
         });
       });
 
-      itemStartAfterToVideo = elementsForUpdate[0].popcornOptions.start;
-      elementsForUpdate.forEach(item => {
-        if (item.popcornOptions.start < itemStartAfterToVideo) {
-          itemStartAfterToVideo = item.popcornOptions.start;
-        }
-      });
+      if (elementsForUpdate && elementsForUpdate.length) {
+        elementsForUpdate.forEach(item => {
+          if (item.popcornOptions.start < itemStartAfterToVideo || !itemStartAfterToVideo) {
+            itemStartAfterToVideo = item.popcornOptions.start;
+          }
+        });
+      }
 
       if (toVideoNewOptions.end > itemStartAfterToVideo) {
         if (clipDuration < (Math.max.apply(null, elementsEnds) * SANTISECOND)) {
-          await updateVideoDuration(Math.max.apply(null, elementsEnds));
+          updateVideoDuration(Math.max.apply(null, elementsEnds));
         }
 
         if (elementsForUpdate && elementsForUpdate.length && difference > 0) {
-          await elementsForUpdate.forEach(item => {
+          elementsForUpdate.forEach(item => {
             findAndUpdate(item.id, {
               start: item.popcornOptions.start + difference,
               end: item.popcornOptions.end + difference,

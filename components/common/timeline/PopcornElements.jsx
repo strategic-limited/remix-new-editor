@@ -58,22 +58,17 @@ const PopcornElements = observer(({ width }) => {
   }, [getExtraDuration]);
 
   const insertTransition = async ({ transition, element }) => {
-    let currentLayerId = 0;
+    // let currentLayerId = 0;
     const elementsForUpdate = [];
     const elementsEnds = [];
     let itemStartAfterToVideo = null;
 
-    elements.forEach(item => {
-      if (item.id === element.id) {
-        currentLayerId = item.track;
-      }
-      return null;
-    });
+    const currentLayer = elements.filter(item => item.id === element.id);
 
     projectData.media.forEach((media) => {
       media.tracks.map((track) => {
         track.trackEvents.forEach(trackEvent => {
-          if (trackEvent.track === currentLayerId) {
+          if (trackEvent.track === currentLayer[0].track) {
             elementsEnds.push(trackEvent.popcornOptions.end);
             if ((element.end - TRANSITION_DEFAULT_DURATION) < trackEvent.popcornOptions.start) {
               elementsForUpdate.push(trackEvent);
@@ -84,24 +79,27 @@ const PopcornElements = observer(({ width }) => {
       });
     });
 
-    itemStartAfterToVideo = elementsForUpdate[0].popcornOptions.start;
-    elementsForUpdate.forEach(item => {
-      if (item.popcornOptions.start < itemStartAfterToVideo) {
-        itemStartAfterToVideo = item.popcornOptions.start;
-      }
-    });
+    if (elementsForUpdate && elementsForUpdate.length) {
+      elementsForUpdate.forEach(item => {
+        if (item.popcornOptions.start < itemStartAfterToVideo || !itemStartAfterToVideo) {
+          itemStartAfterToVideo = item.popcornOptions.start;
+        }
+      });
+    }
 
     if (element.end > itemStartAfterToVideo) {
       if (cols < (Math.max.apply(null, elementsEnds) + TRANSITION_DEFAULT_DURATION) * SANTISECOND) {
         await updateVideoDuration((cols / SANTISECOND) + TRANSITION_DEFAULT_DURATION);
       }
 
-      await elementsForUpdate.forEach(item => {
-        updateStartEnd(
-          item.id,
-          item.popcornOptions.start + TRANSITION_DEFAULT_DURATION,
-          item.popcornOptions.end + TRANSITION_DEFAULT_DURATION);
-      });
+      if (elementsForUpdate && elementsForUpdate.length) {
+        elementsForUpdate.forEach(item => {
+          updateStartEnd(
+            item.id,
+            item.popcornOptions.start + TRANSITION_DEFAULT_DURATION,
+            item.popcornOptions.end + TRANSITION_DEFAULT_DURATION);
+        });
+      }
     }
 
     await updateStartEnd(element.id, element.start, element.end);
