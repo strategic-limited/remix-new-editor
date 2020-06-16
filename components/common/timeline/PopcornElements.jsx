@@ -88,7 +88,7 @@ const PopcornElements = observer(({ width }) => {
     }
 
     if (element.end > itemStartAfterToVideo) {
-      if (cols < (Math.max.apply(null, elementsEnds) + TRANSITION_DEFAULT_DURATION) * SANTISECOND) {
+      if (cols < (Math.max(...elementsEnds) + TRANSITION_DEFAULT_DURATION) * SANTISECOND) {
         await updateVideoDuration((cols / SANTISECOND) + TRANSITION_DEFAULT_DURATION);
       }
 

@@ -246,8 +246,8 @@ const VideoTransitionSettings = observer(({ element, update, fields, find }) => 
       }
 
       if (toVideoNewOptions.end > itemStartAfterToVideo) {
-        if (clipDuration < (Math.max.apply(null, elementsEnds) * SANTISECOND)) {
-          updateVideoDuration(Math.max.apply(null, elementsEnds));
+        if (clipDuration < (Math.max(...elementsEnds) * SANTISECOND)) {
+          updateVideoDuration(Math.max(...elementsEnds));
         }
 
         if (elementsForUpdate && elementsForUpdate.length && difference > 0) {
