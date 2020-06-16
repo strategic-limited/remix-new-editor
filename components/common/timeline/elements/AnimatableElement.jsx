@@ -41,7 +41,7 @@ const AnimatableElement = React.forwardRef(({ onSelect, item, ...rest }, ref) =>
 
   return (
     <Grid
-      title={item.title || item.text || item.type}
+      title={item.title || item.htmlText || item.type}
       container
       className="popcorn-element"
       onClick={onSelect}
@@ -50,11 +50,11 @@ const AnimatableElement = React.forwardRef(({ onSelect, item, ...rest }, ref) =>
       {...rest}
     >
       <span className="popcorn-element-name">
-        {item.text ? (
+        {item.htmlText ? (
           <ContentEditable
             className="popcorn-element-text"
             tagName="span"
-            html={wrapTokens(item.text)}
+            html={wrapTokens(item.htmlText)}
             onChange={() => {}}
           />
         ) : item.type}
@@ -72,7 +72,7 @@ AnimatableElement.propTypes = {
     animation: PropTypes.shape({}),
     i: PropTypes.string.isRequired,
     title: PropTypes.string,
-    text: PropTypes.string,
+    htmlText: PropTypes.string,
   }).isRequired,
   onSelect: PropTypes.func.isRequired,
 };
