@@ -39,7 +39,7 @@ const AnimatableElement = React.forwardRef(({ onSelect, item, ...rest }, ref) =>
 
   return (
     <Grid
-      title={item.text || item.htmlText || item.type}
+      title={item.title || item.htmlText || item.type}
       container
       className="popcorn-element"
       onClick={onSelect}
@@ -48,7 +48,7 @@ const AnimatableElement = React.forwardRef(({ onSelect, item, ...rest }, ref) =>
       {...rest}
     >
       <span className="popcorn-element-name">
-        {item.text || POPCORN_ELEMENT_LABELS[item.type]}
+        {item.htmlText || POPCORN_ELEMENT_LABELS[item.type]}
       </span>
       {getGridItem(ANIMATION_TYPES.IN)}
       {getGridItem(ANIMATION_TYPES.IDLE)}
