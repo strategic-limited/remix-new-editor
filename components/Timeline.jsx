@@ -32,6 +32,7 @@ const Timeline = observer(() => {
     removeLayer,
     moveElements,
   } = projectStore;
+
   const { isTimelineOpen, toggleTimeLine } = uiStore;
 
   const onSortEnd = ({ oldIndex, newIndex }) => {
