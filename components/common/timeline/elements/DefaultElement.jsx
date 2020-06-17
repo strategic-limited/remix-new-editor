@@ -1,9 +1,13 @@
 import * as React from 'react';
 import Grid from '@material-ui/core/Grid/Grid';
 import PropTypes from '../../../../lib/PropTypes';
-import { POPCORN_ELEMENT_LABELS } from "../../../../lib/constants/popcorn";
+import { POPCORN_ELEMENT_LABELS } from '../../../../lib/constants/popcorn';
+import useProjectStore from '../../../hooks/useProjectStore';
 
 const DefaultElement = React.forwardRef(({ item, ...rest }, ref) => {
+  const { isAudio } = useProjectStore();
+  const { contentType, type } = item
+
   return (
     <Grid
       container
@@ -14,7 +18,7 @@ const DefaultElement = React.forwardRef(({ item, ...rest }, ref) => {
       {...rest}
     >
       <span className="popcorn-element-name">
-        {POPCORN_ELEMENT_LABELS[item.type]}
+        {POPCORN_ELEMENT_LABELS[item.type] || (isAudio({popcornOptions: {contentType, type}}) ? 'Audio' : 'Video')}
       </span>
     </Grid>
   );
