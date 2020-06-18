@@ -27,6 +27,9 @@ import useUserStore from '../hooks/useUserStore';
 import useMediaStore from '../hooks/useMediaStore';
 import useProjectStore from '../hooks/useProjectStore';
 import AudioControls from '../common/library/AudioControls';
+import DragPasteInput from './DragPasteInput';
+
+import withModal from '../hoc/withValidation';
 
 const Library = observer(() => {
   const uiStore = useUIStore();
@@ -293,6 +296,9 @@ const Library = observer(() => {
     }
   };
 
+  const onEnter = (url) => {
+  };
+
   const { getInputProps } = useDropzone({
     accept: mediaConstants.ACCEPTED_MEDIA_TYPES,
     onDrop,
@@ -397,7 +403,7 @@ const Library = observer(() => {
       <Tabs setActiveTab={updateActiveTab} activeTab={activeTab} />
       <div className="library__body">
         <div className="library__row library__row-first">
-          <div>
+          <div className="library__add-file__container">
             <div className="library__add-file">
               <input id="add-file" {...getInputProps()} disabled={isDisabledUpload} />
               <label htmlFor="add-file" className="library__add">
@@ -407,8 +413,16 @@ const Library = observer(() => {
               </label>
             </div>
           </div>
-          <div className="library__block">
-            {
+          <div>
+            <div className="library__block">
+              {
+              activeBtn === LIBRARY_KEYS.USER && (
+                <DragPasteInput type="video" onDrop={onDrop} accept={['video/*']} onEnter />
+              )
+            }
+            </div>
+            <div className="library__block">
+              {
               activeBtn !== LIBRARY_KEYS.DROPMOCK && (
                 <Fragment>
                   <input
@@ -431,6 +445,7 @@ const Library = observer(() => {
                 </Fragment>
               )
             }
+            </div>
           </div>
         </div>
 
@@ -473,4 +488,4 @@ const Library = observer(() => {
 });
 
 
-export default Library;
+export default withModal(Library);

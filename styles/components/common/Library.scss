@@ -149,6 +149,11 @@ button.library__tab {
   cursor: text !important;
 }
 
+.library__add-file__container {
+  display: flex;
+  align-self: flex-start;
+}
+
 .library__add-file {
   input {
     display: none;
