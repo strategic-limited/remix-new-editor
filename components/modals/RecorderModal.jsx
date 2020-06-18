@@ -54,8 +54,10 @@ export default observer(({ options: { type, useAudio }, handleClose }) => {
 
       player.on('finishRecord', () => {
         setSaveOptionsVisible(true);
+        player.record().stopStream();
       });
       player.on('error', (element, error) => {
+        player.record().stopStream();
         console.log({ element, error });
         showError(error.message);
       });
@@ -70,6 +72,8 @@ export default observer(({ options: { type, useAudio }, handleClose }) => {
       player.dispose();
     }
   }, []);
+
+  useEffect(() => () => player.record().stopStream(), []);
 
   const handleDownload = React.useCallback(() => {
     if (!player) {
