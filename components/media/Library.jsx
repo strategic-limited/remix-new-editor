@@ -14,6 +14,7 @@ import { LOADING_COLOR } from '../../lib/constants/ui';
 import mediaConstants from '../../lib/constants/media';
 import { MEDIA_TYPES } from '../../lib/constants/popcorn';
 import { URL_RULE } from '../../lib/constants/regExps';
+import { TYPES } from '../../lib/constants/validator';
 import config from '../../config/config';
 import { showError } from '../../lib/services/alertService';
 
@@ -32,7 +33,8 @@ import DragPasteInput from './DragPasteInput';
 
 import withModal from '../hoc/withValidation';
 
-const Library = observer(() => {
+const Library = observer((props) => {
+  const { checkValue, setError } = props;
   const uiStore = useUIStore();
   const projectStore = useProjectStore();
   const userStore = useUserStore();
@@ -52,7 +54,6 @@ const Library = observer(() => {
     storeAsset,
     getAssets,
     deleteAsset,
-    mediaTypeDetector,
     libraryItemsForDelete,
     setLibraryItemsForDelete,
     videoProvidersInfo,
@@ -300,16 +301,13 @@ const Library = observer(() => {
   };
 
   const onEnter = (url) => {
-    if (!URL_RULE.test(url)) {
+    if (url && !URL_RULE.test(url)) {
       url = `${window.location.protocol}//${url}`;
     }
-    try {
-      new URL(url);
-    } catch (err) {
-      // todo update it
-      return showError(err.message);
+    const err = checkValue(url, { type: TYPES.URL, isRequired: true });
+    if (!err) {
+      return onSelect({ url });
     }
-    return onSelect({ url });
   };
 
   const { getInputProps } = useDropzone({
@@ -347,7 +345,7 @@ const Library = observer(() => {
       try {
         await projectStore.addElement(item);
       } catch (e) {
-        showError(e.message);
+        setError(e.message);
       } finally {
         setIsLoading(false);
         setIsInitialLoading(false);
@@ -429,9 +427,13 @@ const Library = observer(() => {
           <div>
             <div className="library__block">
               {
-              activeBtn === LIBRARY_KEYS.USER && (
-                <DragPasteInput type="video" onDrop={onDrop} accept={['video/*']} onEnter={onEnter} />
-              )
+                activeTab === LIBRARY_TABS.VIDEO && (
+                <DragPasteInput
+                  onDrop={onDrop}
+                  accept={['video/*']}
+                  onEnter={onEnter}
+                />
+                )
             }
             </div>
             <div className="library__block">
