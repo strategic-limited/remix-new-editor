@@ -29,7 +29,7 @@ import useUserStore from '../hooks/useUserStore';
 import useMediaStore from '../hooks/useMediaStore';
 import useProjectStore from '../hooks/useProjectStore';
 import AudioControls from '../common/library/AudioControls';
-import DragPasteInput from './DragPasteInput';
+import DropPasteInput from './DropPasteInput';
 
 import withModal from '../hoc/withValidation';
 
@@ -428,7 +428,7 @@ const Library = observer((props) => {
             <div className="library__block">
               {
                 activeTab === LIBRARY_TABS.VIDEO && (
-                <DragPasteInput
+                <DropPasteInput
                   onDrop={onDrop}
                   accept={['video/*']}
                   onEnter={onEnter}

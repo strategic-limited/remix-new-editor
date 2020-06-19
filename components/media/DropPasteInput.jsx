@@ -6,7 +6,7 @@ import PropTypes from '../../lib/PropTypes';
 
 import { ENTER_KEY } from '../../lib/constants/keyCodes';
 
-const DragPasteInput = (
+const DropPasteInput = (
   {
     accept,
     onDrop,
@@ -55,16 +55,17 @@ const DragPasteInput = (
   );
 };
 
-DragPasteInput.propTypes = {
+DropPasteInput.propTypes = {
   onDrop: PropTypes.func.isRequired,
   onEnter: PropTypes.func.isRequired,
   startUpload: PropTypes.func,
+  isDisabled: PropTypes.bool,
   accept: PropTypes.arrayOf(PropTypes.string),
   placeholder: PropTypes.string,
 };
 
-DragPasteInput.defaultProps = {
+DropPasteInput.defaultProps = {
   placeholder: 'Drop your file here to start uploading it. Paste the URL/Link to external video hosting (Youtube, Vimeo, ect)',
 };
 
-export default DragPasteInput;
+export default DropPasteInput;
