@@ -59,13 +59,13 @@ const LinkedinPost = observer((props) => {
               />
             </div>
             <div className="row embed-group">
-              <label className="cell" htmlFor="linkedin-post-image-input">
+              <label className="col-md-4" htmlFor="linkedin-post-image-input">
                 Post Image
               </label>
               {
                 settings.postData
                 && (
-                  <div>
+                  <div className="col-md-8">
                     {
                       settings.postData.thumbnail
                       && (
@@ -98,7 +98,7 @@ const LinkedinPost = observer((props) => {
                   </div>
                 )
               }
-              <p className="text-resolution">
+              <p className="col-md-12 my-2 text-resolution">
                 {`*Recommended image resolution ${POSTER_FRAME_RECOMMENDED_RESOLUTION_PROMPT}`}
               </p>
             </div>
