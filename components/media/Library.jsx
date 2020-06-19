@@ -13,6 +13,7 @@ import {
 import { LOADING_COLOR } from '../../lib/constants/ui';
 import mediaConstants from '../../lib/constants/media';
 import { MEDIA_TYPES } from '../../lib/constants/popcorn';
+import { URL_RULE } from '../../lib/constants/regExps';
 import config from '../../config/config';
 import { showError } from '../../lib/services/alertService';
 
@@ -51,6 +52,7 @@ const Library = observer(() => {
     storeAsset,
     getAssets,
     deleteAsset,
+    mediaTypeDetector,
     libraryItemsForDelete,
     setLibraryItemsForDelete,
     videoProvidersInfo,
@@ -298,6 +300,16 @@ const Library = observer(() => {
   };
 
   const onEnter = (url) => {
+    if (!URL_RULE.test(url)) {
+      url = `${window.location.protocol}//${url}`;
+    }
+    try {
+      new URL(url);
+    } catch (err) {
+      // todo update it
+      return showError(err.message);
+    }
+    return onSelect({ url });
   };
 
   const { getInputProps } = useDropzone({
@@ -418,7 +430,7 @@ const Library = observer(() => {
             <div className="library__block">
               {
               activeBtn === LIBRARY_KEYS.USER && (
-                <DragPasteInput type="video" onDrop={onDrop} accept={['video/*']} onEnter />
+                <DragPasteInput type="video" onDrop={onDrop} accept={['video/*']} onEnter={onEnter} />
               )
             }
             </div>

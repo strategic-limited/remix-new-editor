@@ -8,8 +8,6 @@ import PropTypes from '../../lib/PropTypes';
 import useMediaStore from '../hooks/useMediaStore';
 import { ENTER_KEY } from '../../lib/constants/keyCodes';
 
-const regExp = /((https|http|www)?:\/\/.*\.(?:png|jpg|jpeg|bmp|svg))/;
-
 const DropButton = (
   {
     accept,
@@ -38,21 +36,18 @@ const DropButton = (
   const onKeyPress = (e) => {
     if (e.which === ENTER_KEY) {
       e.preventDefault();
+      onEnter(currentValue);
       // onEnter(currentValue);
-      let checkedUrl;
-      try {
-        checkedUrl = new URL(currentValue, `${window.location.protocol}//`);
-      } catch (e) {
-        return console.error(e);
-      }
-      if (!checkedUrl.protocol) {
-        setCurrentValue(`${window.location.protocol}//${currentValue}`);
-      }
+
+      // try {
+      //   checkedUrl = new URL(currentValue);
+      // } catch (err) {
+      //   return console.error(err);
+      // }
     }
   };
 
   React.useEffect(() => {
-    mediaTypeDetector.checkUrl(currentValue);
   }, [currentValue]);
 
 

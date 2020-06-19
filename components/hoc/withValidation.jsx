@@ -2,7 +2,7 @@ import * as React from 'react';
 import { Button, Modal, ModalHeader, ModalBody, ModalFooter } from 'reactstrap';
 
 const withValidation = (WrappedComponent) => (props) => {
-  const [error, setError] = React.useState(null);
+  const [errors, setErrors] = React.useState({});
 
   const checkValue = (value, options) => {
   };
