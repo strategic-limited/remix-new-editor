@@ -499,7 +499,7 @@ export default class ProjectStore extends BaseStore {
         };
         layers.push(layer);
       });
-      media.tracks = media.tracks.sort((a, b) => a.order - b.order);
+      media.tracks = media.tracks.replace(media.tracks.slice().sort((a, b) => a.order - b.order));
     });
     layers = layers.sort((a, b) => a.order - b.order);
     this.layers = layers;
@@ -1139,16 +1139,16 @@ export default class ProjectStore extends BaseStore {
   @action
   undoRedoAction = (target = 'undo') => {
     this.updateTime(0);
-    const { pData } = this[`${target}Store`][this[`${target}Store`].length - 1]
-    const { trackEvents } = this[`${target}Store`][this[`${target}Store`].length - 1]
+    const { pData } = this[`${target}Store`][this[`${target}Store`].length - 1];
+    const { trackEvents } = this[`${target}Store`][this[`${target}Store`].length - 1];
     const snapshot = toJS(this.projectData);
     this[`${target}Store`].pop();
     this.activeElementId = null;
-    const unTarget = target === 'undo' ? 'redo' : 'undo';
+    const reTarget = target === 'undo' ? 'redo' : 'undo';
     this.setUndoRedoAction({
       pData: snapshot,
       trackEvents: this.popcornObject.popcornElements,
-    }, unTarget);
+    }, reTarget);
     this.setProjectData(pData);
     const currentTrackEvents = this.popcorn.getTrackEvents();
     currentTrackEvents.forEach(event => this.popcorn.removeTrackEvent(event.id));
@@ -1247,10 +1247,10 @@ export default class ProjectStore extends BaseStore {
     if (lastEnd > duration) {
       this.duration = lastEnd;
     }
-  }
+  };
 
   includesAction = (actionName) => {
-    const obsevedActions = Object.values(OBSERVED_ACTIONS);
-    return obsevedActions.includes(actionName);
+    const observedActions = Object.values(OBSERVED_ACTIONS);
+    return observedActions.includes(actionName);
   }
 }
