@@ -1,7 +1,6 @@
-import { observable, action, computed, reaction, runInAction } from 'mobx';
+import { observable, action, computed, reaction, runInAction, spy, toJS } from 'mobx';
 import arrayMove from 'array-move';
 import size from 'lodash/size';
-
 import BaseStore from './base.store';
 import { emitter, emitterActions } from '../../lib/mitt/emitter';
 import blendModeConstants from '../../lib/constants/blendMode';
@@ -23,6 +22,7 @@ import {
 
 import MediaTypeDetector from '../../lib/utils/mediaTypeDetector';
 import { getCustomVarsFromMediaArr } from '../../lib/utils/tokens-helper';
+import { OBSERVED_ACTIONS, NUMBER_OF_STEPS } from '../../lib/constants/actions';
 
 export default class ProjectStore extends BaseStore {
   constructor(props) {
@@ -99,6 +99,19 @@ export default class ProjectStore extends BaseStore {
       },
     );
 
+
+    spy(event => {
+      if (event.type === 'action' && this.popcorn.getTrackEvents) {
+        if (this.includesAction(event.name)) {
+          const snapshot = toJS(this.projectData);
+          this.setUndoRedoAction({
+            pData: snapshot,
+            trackEvents: this.popcornObject.popcornElements,
+          });
+        }
+      }
+    });
+
     reaction(
       () => this.item.allowedSocials
         && this.item.allowedSocials.some(allowedSocial => allowedSocial === SOCIALS.LINKEDIN),
@@ -129,6 +142,10 @@ export default class ProjectStore extends BaseStore {
 
   @observable projectData = {};
 
+  @observable undoStore = [];
+
+  @observable redoStore = [];
+
   @observable layers;
 
   @observable elements = [];
@@ -145,7 +162,7 @@ export default class ProjectStore extends BaseStore {
 
   getPersonalization = () => getCustomVarsFromMediaArr(this.projectData.media);
 
-  generateUid = () => `${Date.now()}/${Math.random()}/${Date.now() * Math.random()}`;
+  generateUid = () => `${Date.now() / Math.random()}`;
 
   @observable duration = 30 * SANTISECOND;
 
@@ -337,7 +354,7 @@ export default class ProjectStore extends BaseStore {
   updateElement = (elementId, options) => {
     // we need to update the elements, if the user updates the start,
     // end or animation, this is necessary to rerender the elements
-    const { start, end, animation, title, duration, htmlText } = options;
+    const { start, end, animation, title, duration } = options;
     this.elements = this.elements.map(element => {
       if (element.id === elementId) {
         const newOptions = {};
@@ -355,9 +372,6 @@ export default class ProjectStore extends BaseStore {
         }
         if (title) {
           newOptions.title = title;
-        }
-        if (htmlText !== undefined) {
-          newOptions.htmlText = htmlText;
         }
         if (size(newOptions) > 0) {
           element.popcornOptions = {
@@ -668,13 +682,6 @@ export default class ProjectStore extends BaseStore {
   };
 
   @action
-  updateVideoDuration = (value) => {
-    this.recompressProject(value, false);
-    this.setPopcorn(this.popcorn.target);
-    this.duration = value * SANTISECOND;
-  };
-
-  @action
   updateStartEnd = (elementId, start, end) => {
     this.elements = this.elements.map(element => {
       if (element.id === elementId) {
@@ -885,7 +892,8 @@ export default class ProjectStore extends BaseStore {
     this.popcorn[type]({ id, ...popcornOptions });
     this.projectData.media.forEach((media) => {
       media.tracks.forEach(track => {
-        if (track.id === trackEvent.track) {
+        if (track.id === trackEvent.track
+          && !track.trackEvents.find(event => event.id === trackEvent.id)) {
           track.trackEvents.push(trackEvent);
         }
       });
@@ -897,6 +905,8 @@ export default class ProjectStore extends BaseStore {
     if (!this.modified) {
       return;
     }
+    this.undoStore = [];
+    this.redoStore = [];
     this.isLoading = true;
 
     // Todo add in future
@@ -1058,7 +1068,7 @@ export default class ProjectStore extends BaseStore {
     } else {
       this.projectData.media.forEach((media) => {
         if (media.tracks.length > 0) {
-          const elementId = `0.${this.generateUid()}`;
+          const elementId = this.generateUid();
           const layerId = this.generateUid();
           media.tracks.push({
             name: `${media.tracks.length}`,
@@ -1117,6 +1127,39 @@ export default class ProjectStore extends BaseStore {
     console.info(currentElement);
     return currentElement;
   }
+
+  @action
+  setUndoRedoAction = (pData, target = 'undo') => {
+    this[`${target}Store`].push(pData);
+    if (this[`${target}Store`].length >= NUMBER_OF_STEPS) {
+      this[`${target}Store`].shift();
+    }
+  };
+
+  @action
+  undoRedoAction = (target = 'undo') => {
+    this.updateTime(0);
+    const { pData } = this[`${target}Store`][this[`${target}Store`].length - 1]
+    const { trackEvents } = this[`${target}Store`][this[`${target}Store`].length - 1]
+    const snapshot = toJS(this.projectData);
+    this[`${target}Store`].pop();
+    this.activeElementId = null;
+    const unTarget = target === 'undo' ? 'redo' : 'undo';
+    this.setUndoRedoAction({
+      pData: snapshot,
+      trackEvents: this.popcornObject.popcornElements,
+    }, unTarget);
+    this.setProjectData(pData);
+    const currentTrackEvents = this.popcorn.getTrackEvents();
+    currentTrackEvents.forEach(event => this.popcorn.removeTrackEvent(event.id));
+    trackEvents.forEach(event => this.addElementToProject(event));
+  };
+
+  @computed
+  get canUndo() { return this.undoStore.length; }
+
+  @computed
+  get canRedo() { return this.redoStore.length; }
 
   getElementById(id) {
     return this.popcornElements.find(element => element.id === id);
@@ -1204,5 +1247,10 @@ export default class ProjectStore extends BaseStore {
     if (lastEnd > duration) {
       this.duration = lastEnd;
     }
+  }
+
+  includesAction = (actionName) => {
+    const obsevedActions = Object.values(OBSERVED_ACTIONS);
+    return obsevedActions.includes(actionName);
   }
 }
