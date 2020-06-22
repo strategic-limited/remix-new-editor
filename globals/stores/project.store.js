@@ -64,7 +64,7 @@ export default class ProjectStore extends BaseStore {
           this.isPlayed = true;
         });
         emitter.on(emitterActions.SELECT, id => {
-          if (this.activeElementId !== id && id) {
+          if (id) {
             const element = this.getElementById(id);
             if (this.isElementWithSettings(element.type)) {
               this.editElement(id);
