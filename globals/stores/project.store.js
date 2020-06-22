@@ -1,6 +1,7 @@
 import { observable, action, computed, reaction, runInAction, spy, toJS } from 'mobx';
 import arrayMove from 'array-move';
 import size from 'lodash/size';
+
 import BaseStore from './base.store';
 import { emitter, emitterActions } from '../../lib/mitt/emitter';
 import blendModeConstants from '../../lib/constants/blendMode';
@@ -98,7 +99,6 @@ export default class ProjectStore extends BaseStore {
         });
       },
     );
-
 
     spy(event => {
       if (event.type === 'action' && this.popcorn.getTrackEvents) {
@@ -1134,11 +1134,13 @@ export default class ProjectStore extends BaseStore {
     if (this[`${target}Store`].length >= NUMBER_OF_STEPS) {
       this[`${target}Store`].shift();
     }
+    console.log('undoSTORE', toJS(this.undoStore));
+    console.log('redoSTORE', toJS(this.redoStore));
   };
 
   @action
   undoRedoAction = (target = 'undo') => {
-    this.updateTime(0);
+    this.popcorn.currentTime(0);
     const { pData } = this[`${target}Store`][this[`${target}Store`].length - 1];
     const { trackEvents } = this[`${target}Store`][this[`${target}Store`].length - 1];
     const snapshot = toJS(this.projectData);
