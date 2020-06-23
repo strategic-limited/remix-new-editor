@@ -15,6 +15,7 @@ import mediaConstants from '../../lib/constants/media';
 import { MEDIA_TYPES } from '../../lib/constants/popcorn';
 import { URL_RULE } from '../../lib/constants/regExps';
 import { TYPES } from '../../lib/constants/validator';
+import { ALL_VIDEO } from '../../lib/constants/formats';
 import config from '../../config/config';
 import { showError } from '../../lib/services/alertService';
 
@@ -430,7 +431,7 @@ const Library = observer((props) => {
                 activeTab === LIBRARY_TABS.VIDEO && (
                 <DropPasteInput
                   onDrop={onDrop}
-                  accept={['video/*']}
+                  accept={[{ ALL_VIDEO }]}
                   onEnter={onEnter}
                 />
                 )
