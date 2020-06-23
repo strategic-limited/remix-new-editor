@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 
 import PropTypes from '../../../../lib/PropTypes';
 
+import { rgba2hex } from '../../../../lib/lottie/utils';
+
 import FieldBuilder from '../../../form/FieldBuilder';
 import DropzoneArea from '../../../media/DropzoneArea';
 import DropButton from '../../../media/DropButton';
@@ -34,16 +36,8 @@ const StylesTab = ({ values, fields, onChange, type, showedForm, onClose }) => {
     });
   };
 
-  const rgb2hex = (rgb) => {
-    rgb = rgb.match(/^rgba?[\s+]?\([\s+]?(\d+)[\s+]?,[\s+]?(\d+)[\s+]?,[\s+]?(\d+)[\s+]?/i);
-    return (rgb && rgb.length === 4) ? `#${
-      (`0${parseInt(rgb[1], 10).toString(16)}`).slice(-2)
-    }${(`0${parseInt(rgb[2], 10).toString(16)}`).slice(-2)
-    }${(`0${parseInt(rgb[3], 10).toString(16)}`).slice(-2)}` : '';
-  };
-
   const handleChangeColor = (rgbColor) => {
-    onChange({ [Object.keys(rgbColor).join()]: rgb2hex(Object.values(rgbColor).join()) });
+    onChange({ [Object.keys(rgbColor).join()]: rgba2hex(Object.values(rgbColor).join()) });
   };
 
   return (
