@@ -141,7 +141,7 @@ const Library = observer(() => {
         fetchItems({ source: activeBtn });
       }
     }
-  }, [activeBtn, activeTab]);
+  }, [activeBtn]);
 
   const fetchItems = async ({ source = activeBtn, queryStr = query || '', isScrolling = false }) => {
     let currentPage = 0;
@@ -364,7 +364,7 @@ const Library = observer(() => {
           fetchItems({ source: activeBtn, queryStr: searchText });
         }
       })
-      .catch(e => showError(`Error while deleting items, ${e}`));
+      .catch(e => showError(`Error while deleting items, ${e.message}`));
   };
 
   const renderSidebar = React.useCallback(() => {
