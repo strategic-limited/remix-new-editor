@@ -23,7 +23,7 @@ import {
 
 import MediaTypeDetector from '../../lib/utils/mediaTypeDetector';
 import { getCustomVarsFromMediaArr } from '../../lib/utils/tokens-helper';
-import {OBSERVED_ACTIONS, NUMBER_OF_STEPS, EXCEPTIONS} from '../../lib/constants/actions';
+import { OBSERVED_ACTIONS, NUMBER_OF_STEPS, EXCEPTIONS } from '../../lib/constants/actions';
 import { showInfo } from '../../lib/services/alertService';
 import { FORM_ONE_LG } from '../../lib/constants/text-info';
 
@@ -66,19 +66,19 @@ export default class ProjectStore extends BaseStore {
         this.popcorn.on('play', () => {
           this.isPlayed = true;
         });
-        // emitter.on(emitterActions.SELECT, id => {
-        //   if (this.activeElementId !== id && id) {
-        //     const element = this.getElementById(id);
-        //     if (this.isElementWithSettings(element.type)) {
-        //       this.editElement(id);
-        //     }
-        //     const { popcornOptions } = element;
-        //     const currentTime = this.time / SANTISECOND;
-        //     if (currentTime < popcornOptions.start || currentTime > popcornOptions.end) {
-        //       this.updateTime(popcornOptions.start * SANTISECOND);
-        //     }
-        //   }
-        // });
+        emitter.on(emitterActions.SELECT, id => {
+          if (this.activeElementId !== id && id) {
+            const element = this.getElementById(id);
+            if (element && this.isElementWithSettings(element.type)) {
+              this.editElement(id);
+            }
+            const { popcornOptions } = element;
+            const currentTime = this.time / SANTISECOND;
+            if (currentTime < popcornOptions.start || currentTime > popcornOptions.end) {
+              this.updateTime(popcornOptions.start * SANTISECOND);
+            }
+          }
+        });
         emitter.on(emitterActions.DELETE, id => {
           this.removeElement(id);
         });
@@ -879,7 +879,6 @@ export default class ProjectStore extends BaseStore {
     tags: this.item.tags,
   });
 
-  // todo implement
   @action
   recompressProject = (newDuration, updateElements = true) => {
     const elements = [];
