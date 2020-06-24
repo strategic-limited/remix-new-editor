@@ -66,19 +66,19 @@ export default class ProjectStore extends BaseStore {
         this.popcorn.on('play', () => {
           this.isPlayed = true;
         });
-        emitter.on(emitterActions.SELECT, id => {
-          if (this.activeElementId !== id && id) {
-            const element = this.getElementById(id);
-            if (this.isElementWithSettings(element.type)) {
-              this.editElement(id);
-            }
-            const { popcornOptions } = element;
-            const currentTime = this.time / SANTISECOND;
-            if (currentTime < popcornOptions.start || currentTime > popcornOptions.end) {
-              this.updateTime(popcornOptions.start * SANTISECOND);
-            }
-          }
-        });
+        // emitter.on(emitterActions.SELECT, id => {
+        //   if (this.activeElementId !== id && id) {
+        //     const element = this.getElementById(id);
+        //     if (this.isElementWithSettings(element.type)) {
+        //       this.editElement(id);
+        //     }
+        //     const { popcornOptions } = element;
+        //     const currentTime = this.time / SANTISECOND;
+        //     if (currentTime < popcornOptions.start || currentTime > popcornOptions.end) {
+        //       this.updateTime(popcornOptions.start * SANTISECOND);
+        //     }
+        //   }
+        // });
         emitter.on(emitterActions.DELETE, id => {
           this.removeElement(id);
         });
@@ -1213,7 +1213,6 @@ export default class ProjectStore extends BaseStore {
     elements.forEach(element => {
       this.updatePopcorn(element, { blendMode });
     });
-
     this.layers = this.layers.map(layer => {
       if (layer.id === layerId) {
         layer.blendMode = blendMode;
