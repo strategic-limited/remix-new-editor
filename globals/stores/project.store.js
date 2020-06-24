@@ -6,7 +6,7 @@ import BaseStore from './base.store';
 import { emitter, emitterActions } from '../../lib/mitt/emitter';
 import blendModeConstants from '../../lib/constants/blendMode';
 
-import { NO_SETTINGS_ELEMENT_TYPES, SEQUENCER } from '../../lib/constants/popcorn';
+import { NO_SETTINGS_ELEMENT_TYPES, SEQUENCER, POPCORN_ELEMENT_TYPES } from '../../lib/constants/popcorn';
 import { isLayerFulfilled } from '../../lib/utils/project';
 import { NONE_CLASS } from '../../lib/constants/animations';
 import { DEFAULT_OPTIONS } from '../../lib/constants/settings/retarget-settings';
@@ -24,6 +24,8 @@ import {
 import MediaTypeDetector from '../../lib/utils/mediaTypeDetector';
 import { getCustomVarsFromMediaArr } from '../../lib/utils/tokens-helper';
 import { OBSERVED_ACTIONS, NUMBER_OF_STEPS } from '../../lib/constants/actions';
+import { showInfo } from '../../lib/services/alertService';
+import { FORM_ONE_LG } from '../../lib/constants/text-info';
 
 export default class ProjectStore extends BaseStore {
   constructor(props) {
@@ -162,7 +164,7 @@ export default class ProjectStore extends BaseStore {
 
   getPersonalization = () => getCustomVarsFromMediaArr(this.projectData.media);
 
-  generateUid = () => `${Date.now() / Math.random()}`;
+  generateUid = () => `${Date.now()}/${Math.random()}/${Date.now() * Math.random()}`;
 
   @observable duration = 30 * SANTISECOND;
 
@@ -263,6 +265,11 @@ export default class ProjectStore extends BaseStore {
     if (this.isPlayed) {
       this.playPause();
     }
+    if (type === POPCORN_ELEMENT_TYPES.LEAD_GENERATOR
+      && this.elements.some(el => el.type === type)) {
+      this.releaseElement();
+      return showInfo(FORM_ONE_LG.text, FORM_ONE_LG.title);
+    }
 
     const options = await this.setElementOptions(item);
 
@@ -354,7 +361,7 @@ export default class ProjectStore extends BaseStore {
   updateElement = (elementId, options) => {
     // we need to update the elements, if the user updates the start,
     // end or animation, this is necessary to rerender the elements
-    const { start, end, animation, title, duration } = options;
+    const { start, end, animation, title, duration, htmlText } = options;
     this.elements = this.elements.map(element => {
       if (element.id === elementId) {
         const newOptions = {};
@@ -372,6 +379,9 @@ export default class ProjectStore extends BaseStore {
         }
         if (title) {
           newOptions.title = title;
+        }
+        if (htmlText !== undefined) {
+          newOptions.htmlText = htmlText;
         }
         if (size(newOptions) > 0) {
           element.popcornOptions = {
@@ -499,7 +509,7 @@ export default class ProjectStore extends BaseStore {
         };
         layers.push(layer);
       });
-      media.tracks = media.tracks.replace(media.tracks.slice().sort((a, b) => a.order - b.order));
+      media.tracks = media.tracks.sort((a, b) => a.order - b.order);
     });
     layers = layers.sort((a, b) => a.order - b.order);
     this.layers = layers;
@@ -679,6 +689,13 @@ export default class ProjectStore extends BaseStore {
   updateTime = (value) => {
     this.time = value;
     return this.popcorn.currentTime((value && value / SANTISECOND) || 0);
+  };
+
+  @action
+  updateVideoDuration = (value) => {
+    this.recompressProject(value, false);
+    this.setPopcorn(this.popcorn.target);
+    this.duration = value * SANTISECOND;
   };
 
   @action
@@ -892,8 +909,7 @@ export default class ProjectStore extends BaseStore {
     this.popcorn[type]({ id, ...popcornOptions });
     this.projectData.media.forEach((media) => {
       media.tracks.forEach(track => {
-        if (track.id === trackEvent.track
-          && !track.trackEvents.find(event => event.id === trackEvent.id)) {
+        if (track.id === trackEvent.track) {
           track.trackEvents.push(trackEvent);
         }
       });
@@ -909,36 +925,36 @@ export default class ProjectStore extends BaseStore {
     this.redoStore = [];
     this.isLoading = true;
 
-    // Todo add in future
-    // const { byEnd } = this.popcorn && this.popcorn.data.trackEvents;
-    //
-    // if (byEnd && byEnd.length && byEnd.length > 1) {
-    //   const lastEvent = byEnd[byEnd.length - 2];
-    //   let eventEnd = 0;
-    //
-    //   switch (lastEvent.type) {
-    //     case POPCORN_ELEMENT_TYPES.TEXT:
-    //       if (lastEvent.animation.out && lastEvent.animation.out.duration) {
-    //         eventEnd = lastEvent.end + lastEvent.animation.out.duration;
-    //       } else {
-    //         eventEnd = lastEvent.end;
-    //       }
-    //       break;
-    //     case POPCORN_ELEMENT_TYPES.JSON_ANIMATION:
-    //       if (lastEvent.outDuration) {
-    //         eventEnd = lastEvent.end + lastEvent.outDuration;
-    //       } else {
-    //         eventEnd = lastEvent.end;
-    //       }
-    //       break;
-    //     default:
-    //       eventEnd = lastEvent.end;
-    //   }
-    //
-    //   if (lastEvent.end !== this.popcorn.duration()) {
-    //     this.projectData.media[0].url = `#t=,${eventEnd}`;
-    //   }
-    // }
+    const { byEnd } = this.popcorn && this.popcorn.data.trackEvents;
+
+    if (byEnd && byEnd.length && byEnd.length > 1) {
+      const lastEvent = byEnd[byEnd.length - 2];
+      let eventEnd = 0;
+
+      switch (lastEvent.type) {
+        case POPCORN_ELEMENT_TYPES.TEXT:
+          if (lastEvent.animation && lastEvent.animation.out && lastEvent.animation.out.duration) {
+            eventEnd = lastEvent.end + lastEvent.animation.out.duration;
+          } else {
+            eventEnd = lastEvent.end;
+          }
+          break;
+        case POPCORN_ELEMENT_TYPES.JSON_ANIMATION:
+          if (lastEvent.outDuration) {
+            eventEnd = lastEvent.end + lastEvent.outDuration;
+          } else {
+            eventEnd = lastEvent.end;
+          }
+          break;
+        default:
+          eventEnd = lastEvent.end;
+      }
+
+      if (lastEvent.end !== this.popcorn.duration()) {
+        this.projectData.media[0].url = `#t=,${eventEnd}`;
+        this.duration = eventEnd * SANTISECOND;
+      }
+    }
 
     try {
       const path = this.item._id
@@ -1068,7 +1084,7 @@ export default class ProjectStore extends BaseStore {
     } else {
       this.projectData.media.forEach((media) => {
         if (media.tracks.length > 0) {
-          const elementId = this.generateUid();
+          const elementId = `0.${this.generateUid()}`;
           const layerId = this.generateUid();
           media.tracks.push({
             name: `${media.tracks.length}`,
@@ -1121,10 +1137,14 @@ export default class ProjectStore extends BaseStore {
     }
     const popcornOptions = this.popcorn.getTrackEvent(this.activeElementId);
 
-    console.info(popcornOptions);
-    currentElement.popcornOptions = { ...currentElement.popcornOptions, ...popcornOptions };
+    if (popcornOptions) {
+      currentElement.popcornOptions = {
+        ...currentElement.popcornOptions,
+        src: popcornOptions.src,
+        duration: popcornOptions.duration,
+      };
+    }
 
-    console.info(currentElement);
     return currentElement;
   }
 
