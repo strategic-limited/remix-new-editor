@@ -23,7 +23,7 @@ import {
 
 import MediaTypeDetector from '../../lib/utils/mediaTypeDetector';
 import { getCustomVarsFromMediaArr } from '../../lib/utils/tokens-helper';
-import { OBSERVED_ACTIONS, NUMBER_OF_STEPS } from '../../lib/constants/actions';
+import {OBSERVED_ACTIONS, NUMBER_OF_STEPS, EXCEPTIONS} from '../../lib/constants/actions';
 import { showInfo } from '../../lib/services/alertService';
 import { FORM_ONE_LG } from '../../lib/constants/text-info';
 
@@ -105,6 +105,15 @@ export default class ProjectStore extends BaseStore {
     spy(event => {
       if (event.type === 'action' && this.popcorn.getTrackEvents) {
         if (this.includesAction(event.name)) {
+          const exception = EXCEPTIONS[event.name];
+          if (exception && event.arguments[exception.argumentIndex] && exception.checkObject) {
+            const keys = Object.keys(event.arguments[exception.argumentIndex]);
+            if (keys.every(key => exception.notObserverFields.includes(key))) {
+              return;
+            }
+          }
+          console.info(event.name);
+          console.info(event);
           const snapshot = toJS(this.projectData);
           this.setUndoRedoAction({
             pData: snapshot,
