@@ -28,35 +28,118 @@ import { showInfo } from '../../lib/services/alertService';
 import { FORM_ONE_LG } from '../../lib/constants/text-info';
 
 export default class ProjectStore extends BaseStore {
-  generatePopcornObject = () => {
-    let popcornObject = {};
-    this.projectData.media.forEach((currentMedia) => {
-      // We expect a string (one url) or an array of url strings.
-      // Turn a single url into an array of 1 string.
-      const mediaUrls = typeof currentMedia.url === 'string' ? [currentMedia.url] : currentMedia.url;
-      const mediaUrlsString = `[ '${mediaUrls.join('')}' ]`;
-
-      const mediaPopcornOptions = currentMedia.popcornOptions || {};
-      // Force the Popcorn instance we generate to have an ID we can query.
-      mediaPopcornOptions.id = 'Butter-Generated';
-
-      const popcornData = {
-        target: currentMedia.target,
-        mediaUrlsString,
-        popcornElements: [],
-      };
-
-      currentMedia.tracks.forEach((currentTrack) => {
-        currentTrack.trackEvents.forEach((currentTrackEvent) => {
-          popcornData.popcornElements.push({
-            ...currentTrackEvent,
+  constructor(props, runReaction = true) {
+    super(props);
+    this.layers = [];
+    this.elements = [];
+    this.mediaTypeDetector = new MediaTypeDetector();
+    this.userStore = props.userStore;
+    if (runReaction) {
+      reaction(
+        () => this.popcorn,
+        () => {
+          if (!this.popcorn.on) {
+            return;
+          }
+          this.popcorn.on('seeking', () => {
+            if (this.isPlayed) {
+              this.playPause();
+            }
           });
-        });
+          this.popcorn.on('canplayall', () => {
+            this.duration = (this.popcorn.duration() || 30) * SANTISECOND;
+            this.isLoaded = true;
+          });
+          this.popcorn.on('elementUpdated', (data) => {
+            const { element, options } = data;
+            this.findAndUpdate(element.id, options);
+          });
+          this.popcorn.on('timeupdate', () => {
+            this.time = this.popcorn.currentTime() * SANTISECOND;
+          });
+          this.popcorn.on('ended', () => {
+            this.time = 0;
+            this.updateTime(0);
+          });
+          this.popcorn.on('pause', () => {
+            this.isPlayed = false;
+          });
+          this.popcorn.on('play', () => {
+            this.isPlayed = true;
+          });
+          emitter.on(emitterActions.SELECT, id => {
+            if (this.activeElementId !== id && id) {
+              const element = this.getElementById(id);
+              if (element) {
+                if (this.isElementWithSettings(element.type)) {
+                  this.editElement(id);
+                }
+                const { popcornOptions } = element;
+                const currentTime = this.time / SANTISECOND;
+                if (currentTime < popcornOptions.start || currentTime > popcornOptions.end) {
+                  this.updateTime(popcornOptions.start * SANTISECOND);
+                }
+              }
+            }
+          });
+          emitter.on(emitterActions.DELETE, id => {
+            this.removeElement(id);
+          });
+          emitter.on(emitterActions.SEQUENCES_LOADING, () => {
+            this.isLoadingSequencer = true;
+          });
+          emitter.on(emitterActions.SEQUENCES_READY, () => {
+            this.isLoadingSequencer = false;
+          });
+          emitter.on(emitterActions.VIDEO_READY, ({ id, width, height }) => {
+            this.elements = this.elements.map(el => {
+              if (el.id === id) {
+                return {
+                  ...el,
+                  dimensions: { width, height },
+                };
+              }
+              return el;
+            });
+          });
+        },
+      );
+
+      reaction(
+        () => this.item.allowedSocials
+          && this.item.allowedSocials.some(allowedSocial => allowedSocial === SOCIALS.LINKEDIN),
+        () => {
+          if (!this.userStore.linkedinEnabled) {
+            this.item.allowedSocials = this.item.allowedSocials
+              .filter(allowedSocial => allowedSocial !== SOCIALS.LINKEDIN);
+          }
+        },
+      );
+      spy(event => {
+        if (event.type === 'action' && this.popcorn.getTrackEvents) {
+          if (this.includesAction(event.name)) {
+            const exception = EXCEPTIONS[event.name];
+            if (exception && event.arguments[exception.argumentIndex] && exception.checkObject) {
+              const keys = Object.keys(event.arguments[exception.argumentIndex]);
+              if (keys.every(key => exception.notObserverFields.includes(key))) {
+                return;
+              }
+            }
+            console.info(event.name);
+            console.info(this.retarget);
+            const snapshot = toJS(this.projectData);
+            this.setUndoRedoAction({
+              pData: snapshot,
+              trackEvents: this.popcornObject.popcornElements.slice(),
+              duration: this.duration,
+              retarget: this.retarget,
+              activeElementId: this.activeElementId,
+            });
+          }
+        }
       });
-      popcornObject = popcornData;
-    });
-    return popcornObject;
-  };
+    }
+  }
 
   @observable userStore = {};
 
@@ -149,7 +232,6 @@ export default class ProjectStore extends BaseStore {
   createRetargetForm = () => {
     const popcornFunctions = window.Popcorn.compositions.retargetForm();
     const manifest = window.Popcorn.manifest.retargetForm;
-    console.info(this.retarget);
     let options;
     if (this.retarget && this.retarget.options) {
       options = { ...this.retarget.options };
@@ -379,6 +461,7 @@ export default class ProjectStore extends BaseStore {
     if (!this.popcornObject) {
       return;
     }
+
     if (!target) {
       target = this.popcorn && this.popcorn.target;
     }
@@ -390,7 +473,6 @@ export default class ProjectStore extends BaseStore {
       this.popcornObject.mediaUrlsString, this.popcornObject.mediaPopcornOptions);
     this.attach(target);
   };
-
   @action
   updateElementFromTimeline = (options) => {
     const { needUpdateLayer, needUpdateStartEnd, elementId, start, end, layerLevel } = options;
@@ -400,6 +482,37 @@ export default class ProjectStore extends BaseStore {
     if (needUpdateStartEnd) {
       this.updateStartEnd(elementId, start, end);
     }
+  };
+
+
+  generatePopcornObject = () => {
+    let popcornObject = {};
+    this.projectData.media.forEach((currentMedia) => {
+      // We expect a string (one url) or an array of url strings.
+      // Turn a single url into an array of 1 string.
+      const mediaUrls = typeof currentMedia.url === 'string' ? [currentMedia.url] : currentMedia.url;
+      const mediaUrlsString = `[ '${mediaUrls.join('')}' ]`;
+
+      const mediaPopcornOptions = currentMedia.popcornOptions || {};
+      // Force the Popcorn instance we generate to have an ID we can query.
+      mediaPopcornOptions.id = 'Butter-Generated';
+
+      const popcornData = {
+        target: currentMedia.target,
+        mediaUrlsString,
+        popcornElements: [],
+      };
+
+      currentMedia.tracks.forEach((currentTrack) => {
+        currentTrack.trackEvents.forEach((currentTrackEvent) => {
+          popcornData.popcornElements.push({
+            ...currentTrackEvent,
+          });
+        });
+      });
+      popcornObject = popcornData;
+    });
+    return popcornObject;
   };
 
   @action
@@ -1103,6 +1216,16 @@ export default class ProjectStore extends BaseStore {
     return currentElement;
   }
 
+  getElementById(id) {
+    return this.popcornElements.find(element => element.id === id);
+  }
+
+  @computed
+  get canUndo() { return this.undoStore.length; }
+
+  @computed
+  get canRedo() { return this.redoStore.length; }
+
   @action
   setUndoRedoAction = (pData, target = 'undo') => {
     this[`${target}Store`].push(pData);
@@ -1113,128 +1236,6 @@ export default class ProjectStore extends BaseStore {
     console.log('redoSTORE', toJS(this.redoStore));
   };
 
-  constructor(props) {
-    super(props);
-    this.layers = [];
-    this.elements = [];
-    this.mediaTypeDetector = new MediaTypeDetector();
-    this.userStore = props.userStore;
-    reaction(
-      () => this.popcorn,
-      () => {
-        if (!this.popcorn.on) {
-          return;
-        }
-        this.popcorn.on('seeking', () => {
-          if (this.isPlayed) {
-            this.playPause();
-          }
-        });
-        this.popcorn.on('canplayall', () => {
-          this.duration = (this.popcorn.duration() || 30) * SANTISECOND;
-          this.isLoaded = true;
-        });
-        this.popcorn.on('elementUpdated', (data) => {
-          const { element, options } = data;
-          this.findAndUpdate(element.id, options);
-        });
-        this.popcorn.on('timeupdate', () => {
-          this.time = this.popcorn.currentTime() * SANTISECOND;
-        });
-        this.popcorn.on('ended', () => {
-          this.time = 0;
-          this.updateTime(0);
-        });
-        this.popcorn.on('pause', () => {
-          this.isPlayed = false;
-        });
-        this.popcorn.on('play', () => {
-          this.isPlayed = true;
-        });
-        emitter.on(emitterActions.SELECT, id => {
-          if (this.activeElementId !== id && id) {
-            const element = this.getElementById(id);
-            if (!element) {
-              return;
-            }
-            if (this.isElementWithSettings(element.type)) {
-              this.editElement(id);
-            }
-            const { popcornOptions } = element;
-            const currentTime = this.time / SANTISECOND;
-            if (currentTime < popcornOptions.start || currentTime > popcornOptions.end) {
-              this.updateTime(popcornOptions.start * SANTISECOND);
-            }
-          }
-        });
-        emitter.on(emitterActions.DELETE, id => {
-          this.removeElement(id);
-        });
-        emitter.on(emitterActions.SEQUENCES_LOADING, () => {
-          this.isLoadingSequencer = true;
-        });
-        emitter.on(emitterActions.SEQUENCES_READY, () => {
-          this.isLoadingSequencer = false;
-        });
-        emitter.on(emitterActions.VIDEO_READY, ({ id, width, height }) => {
-          this.elements = this.elements.map(el => {
-            if (el.id === id) {
-              return {
-                ...el,
-                dimensions: { width, height },
-              };
-            }
-            return el;
-          });
-        });
-      },
-    );
-
-    spy(event => {
-      if (event.type === 'action' && this.popcorn.getTrackEvents) {
-        if (this.includesAction(event.name)) {
-          const exception = EXCEPTIONS[event.name];
-          if (exception && event.arguments[exception.argumentIndex] && exception.checkObject) {
-            const keys = Object.keys(event.arguments[exception.argumentIndex]);
-            if (keys.every(key => exception.notObserverFields.includes(key))) {
-              return;
-            }
-          }
-          console.info(event.name);
-          console.info(this.retarget);
-          const snapshot = toJS(this.projectData);
-          this.setUndoRedoAction({
-            pData: snapshot,
-            trackEvents: this.popcornObject.popcornElements.slice(),
-            duration: this.duration,
-            retarget: this.retarget,
-            activeElementId: this.activeElementId,
-          });
-        }
-      }
-    });
-
-    reaction(
-      () => this.item.allowedSocials
-        && this.item.allowedSocials.some(allowedSocial => allowedSocial === SOCIALS.LINKEDIN),
-      () => {
-        if (!this.userStore.linkedinEnabled) {
-          this.item.allowedSocials = this.item.allowedSocials
-            .filter(allowedSocial => allowedSocial !== SOCIALS.LINKEDIN);
-        }
-      },
-    );
-  }
-
-  @computed
-  get canUndo() { return this.undoStore.length; }
-
-  @computed
-  get canRedo() { return this.redoStore.length; }
-
-  getElementById(id) {
-    return this.popcornElements.find(element => element.id === id);
-  }
 
   @action
   runTextfill = () => {
