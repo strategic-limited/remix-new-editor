@@ -146,11 +146,10 @@ export default class ProjectStore extends BaseStore {
   isElementWithSettings = (type) => !NO_SETTINGS_ELEMENT_TYPES.some(e => e === type);
 
   @action
-  createRetargetForm = (initialOptions) => {
-    const { type } = initialOptions;
+  createRetargetForm = () => {
     const popcornFunctions = window.Popcorn.compositions.retargetForm();
     const manifest = window.Popcorn.manifest.retargetForm;
-
+    console.info(this.retarget);
     let options;
     if (this.retarget && this.retarget.options) {
       options = { ...this.retarget.options };
@@ -161,7 +160,7 @@ export default class ProjectStore extends BaseStore {
     const retargetOptions = {
       id: `0.${this.generateUid()}`,
       manifest,
-      type,
+      type: POPCORN_ELEMENT_TYPES.RETARGET,
       options,
     };
 
@@ -181,9 +180,9 @@ export default class ProjectStore extends BaseStore {
   };
 
   @action
-  addRetargetForm = (retargetForm) => {
+  addRetargetForm = () => {
     if (!this.retarget || (this.retarget && !this.retarget.id)) {
-      this.createRetargetForm(retargetForm);
+      this.createRetargetForm();
     }
     this.editElement(this.retarget.id);
     this.retarget.start();
@@ -264,6 +263,8 @@ export default class ProjectStore extends BaseStore {
 
   @action
   findAndUpdate = (elementId, options) => {
+    console.info('call find');
+    console.info(this.retarget);
     if (this.retarget && elementId === this.retarget.id) {
       this.modified = true;
       this.retarget.options = {
@@ -620,7 +621,7 @@ export default class ProjectStore extends BaseStore {
     this.releaseElement();
     this.modified = true;
     const { pData } = this[`${target}Store`][this[`${target}Store`].length - 1];
-    const { trackEvents, duration } = this[`${target}Store`][this[`${target}Store`].length - 1];
+    const { trackEvents, duration, retarget, activeElementId } = this[`${target}Store`][this[`${target}Store`].length - 1];
     const snapshot = toJS(this.projectData);
     this[`${target}Store`].pop();
     const reTarget = target === 'undo' ? 'redo' : 'undo';
@@ -628,14 +629,28 @@ export default class ProjectStore extends BaseStore {
       pData: snapshot,
       trackEvents: this.popcornObject.popcornElements,
       duration: this.duration,
+      retarget: this.retarget,
+      activeElementId: this.activeElementId,
     }, reTarget);
     this.setProjectData(pData);
     this.elements.forEach(event => this.removeTrackEvent(event.id));
     trackEvents.forEach(event => {
       this.addElementToProject(event);
     });
+    if (this.retarget && this.retarget.end) {
+      this.retarget.end();
+    }
+    this.retarget = retarget;
+    this.editElement(activeElementId);
+    if (this.retarget && this.retarget.id === activeElementId) {
+      if (this.retarget._update) {
+        this.retarget._update(this.retarget, this.retarget.options);
+      }
+      if (this.retarget.start) {
+        this.retarget.start();
+      }
+    }
     this.duration = duration;
-    console.info(trackEvents);
     this.elements = [...trackEvents];
   };
 
@@ -1186,12 +1201,14 @@ export default class ProjectStore extends BaseStore {
             }
           }
           console.info(event.name);
-          console.info(event);
+          console.info(this.retarget);
           const snapshot = toJS(this.projectData);
           this.setUndoRedoAction({
             pData: snapshot,
             trackEvents: this.popcornObject.popcornElements.slice(),
             duration: this.duration,
+            retarget: this.retarget,
+            activeElementId: this.activeElementId,
           });
         }
       }
