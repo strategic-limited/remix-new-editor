@@ -25,7 +25,6 @@ const PopcornElements = observer(({ width }) => {
 
   const {
     duration: cols,
-    setLayer,
     updateElementFromTimeline,
     elements,
     layers,
