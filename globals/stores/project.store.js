@@ -30,7 +30,6 @@ import { FORM_ONE_LG } from '../../lib/constants/text-info';
 export default class ProjectStore extends BaseStore {
   generatePopcornObject = () => {
     let popcornObject = {};
-    console.info('generate');
     this.projectData.media.forEach((currentMedia) => {
       // We expect a string (one url) or an array of url strings.
       // Turn a single url into an array of 1 string.
@@ -47,7 +46,6 @@ export default class ProjectStore extends BaseStore {
         popcornElements: [],
       };
 
-      console.info('popcornData ' + popcornData);
       currentMedia.tracks.forEach((currentTrack) => {
         currentTrack.trackEvents.forEach((currentTrackEvent) => {
           popcornData.popcornElements.push({
@@ -391,6 +389,7 @@ export default class ProjectStore extends BaseStore {
       this.popcornObject.mediaUrlsString, this.popcornObject.mediaPopcornOptions);
     this.attach(target);
   };
+
   @action
   updateElementFromTimeline = (options) => {
     const { needUpdateLayer, needUpdateStartEnd, elementId, start, end, layerLevel } = options;
@@ -423,9 +422,9 @@ export default class ProjectStore extends BaseStore {
         };
         layers.push(layer);
       });
-      media.tracks = media.tracks.sort((a, b) => a.order - b.order);
+      media.tracks = media.tracks.slice().sort((a, b) => a.order - b.order);
     });
-    layers = layers.sort((a, b) => a.order - b.order);
+    layers = layers.slice().sort((a, b) => a.order - b.order);
     this.layers = layers;
     this.elements = elements;
     this.projectData = projectData;
@@ -502,15 +501,18 @@ export default class ProjectStore extends BaseStore {
     this.modified = true;
     this.releaseElement();
     if (this.projectData.media) {
-      this.projectData.media.forEach((media) => {
-        media.tracks.forEach((track) => {
-          track.trackEvents = track.trackEvents.filter(trackEvent => trackEvent.id !== id);
-          this.popcorn.removeTrackEvent(id);
-        });
-      });
-
+      this.removeTrackEvent(id);
       this.elements = this.elements.filter(element => element.id !== id);
     }
+  };
+
+  removeTrackEvent = (id) => {
+    this.projectData.media.forEach((media) => {
+      media.tracks.forEach((track) => {
+        track.trackEvents = track.trackEvents.filter(trackEvent => trackEvent.id !== id);
+        this.popcorn.removeTrackEvent(id);
+      });
+    });
   };
 
   @action
@@ -611,23 +613,30 @@ export default class ProjectStore extends BaseStore {
     this.setPopcorn(this.popcorn.target);
     this.duration = value * SANTISECOND;
   };
+
   @action
   undoRedoAction = (target = 'undo') => {
-    this.popcorn.currentTime(0);
+    // this.popcorn.currentTime(0);
+    this.releaseElement();
+    this.modified = true;
     const { pData } = this[`${target}Store`][this[`${target}Store`].length - 1];
-    const { trackEvents } = this[`${target}Store`][this[`${target}Store`].length - 1];
+    const { trackEvents, duration } = this[`${target}Store`][this[`${target}Store`].length - 1];
     const snapshot = toJS(this.projectData);
     this[`${target}Store`].pop();
-    this.activeElementId = null;
     const reTarget = target === 'undo' ? 'redo' : 'undo';
     this.setUndoRedoAction({
       pData: snapshot,
-      trackEvents: this.popcornObject.popcornElements.slice(),
+      trackEvents: this.popcornObject.popcornElements,
+      duration: this.duration,
     }, reTarget);
     this.setProjectData(pData);
-    const currentTrackEvents = this.popcorn.getTrackEvents();
-    currentTrackEvents.forEach(event => this.popcorn.removeTrackEvent(event.id));
-    trackEvents.forEach(event => this.addElementToProject(event));
+    this.elements.forEach(event => this.removeTrackEvent(event.id));
+    trackEvents.forEach(event => {
+      this.addElementToProject(event);
+    });
+    this.duration = duration;
+    console.info(trackEvents);
+    this.elements = [...trackEvents];
   };
 
   @action
@@ -1182,6 +1191,7 @@ export default class ProjectStore extends BaseStore {
           this.setUndoRedoAction({
             pData: snapshot,
             trackEvents: this.popcornObject.popcornElements.slice(),
+            duration: this.duration,
           });
         }
       }
