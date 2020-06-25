@@ -23,92 +23,98 @@ import {
 
 import MediaTypeDetector from '../../lib/utils/mediaTypeDetector';
 import { getCustomVarsFromMediaArr } from '../../lib/utils/tokens-helper';
+import { showInfo } from '../../lib/services/alertService';
+import { FORM_ONE_LG } from '../../lib/constants/text-info';
 
 export default class ProjectStore extends BaseStore {
-  constructor(props) {
+  constructor(props, runReaction = true) {
     super(props);
     this.layers = [];
     this.elements = [];
     this.mediaTypeDetector = new MediaTypeDetector();
     this.userStore = props.userStore;
-    reaction(
-      () => this.popcorn,
-      () => {
-        if (!this.popcorn.on) {
-          return;
-        }
-        this.popcorn.on('seeking', () => {
-          if (this.isPlayed) {
-            this.playPause();
+    if (runReaction) {
+      reaction(
+        () => this.popcorn,
+        () => {
+          if (!this.popcorn.on) {
+            return;
           }
-        });
-        this.popcorn.on('canplayall', () => {
-          this.duration = (this.popcorn.duration() || 30) * SANTISECOND;
-          this.isLoaded = true;
-        });
-        this.popcorn.on('elementUpdated', (data) => {
-          const { element, options } = data;
-          this.findAndUpdate(element.id, options);
-        });
-        this.popcorn.on('timeupdate', () => {
-          this.time = this.popcorn.currentTime() * SANTISECOND;
-        });
-        this.popcorn.on('ended', () => {
-          this.time = 0;
-          this.updateTime(0);
-        });
-        this.popcorn.on('pause', () => {
-          this.isPlayed = false;
-        });
-        this.popcorn.on('play', () => {
-          this.isPlayed = true;
-        });
-        emitter.on(emitterActions.SELECT, id => {
-          if (this.activeElementId !== id && id) {
-            const element = this.getElementById(id);
-            if (this.isElementWithSettings(element.type)) {
-              this.editElement(id);
+          this.popcorn.on('seeking', () => {
+            if (this.isPlayed) {
+              this.playPause();
             }
-            const { popcornOptions } = element;
-            const currentTime = this.time / SANTISECOND;
-            if (currentTime < popcornOptions.start || currentTime > popcornOptions.end) {
-              this.updateTime(popcornOptions.start * SANTISECOND);
-            }
-          }
-        });
-        emitter.on(emitterActions.DELETE, id => {
-          this.removeElement(id);
-        });
-        emitter.on(emitterActions.SEQUENCES_LOADING, () => {
-          this.isLoadingSequencer = true;
-        });
-        emitter.on(emitterActions.SEQUENCES_READY, () => {
-          this.isLoadingSequencer = false;
-        });
-        emitter.on(emitterActions.VIDEO_READY, ({ id, width, height }) => {
-          this.elements = this.elements.map(el => {
-            if (el.id === id) {
-              return {
-                ...el,
-                dimensions: { width, height },
-              };
-            }
-            return el;
           });
-        });
-      },
-    );
+          this.popcorn.on('canplayall', () => {
+            this.duration = (this.popcorn.duration() || 30) * SANTISECOND;
+            this.isLoaded = true;
+          });
+          this.popcorn.on('elementUpdated', (data) => {
+            const { element, options } = data;
+            this.findAndUpdate(element.id, options);
+          });
+          this.popcorn.on('timeupdate', () => {
+            this.time = this.popcorn.currentTime() * SANTISECOND;
+          });
+          this.popcorn.on('ended', () => {
+            this.time = 0;
+            this.updateTime(0);
+          });
+          this.popcorn.on('pause', () => {
+            this.isPlayed = false;
+          });
+          this.popcorn.on('play', () => {
+            this.isPlayed = true;
+          });
+          emitter.on(emitterActions.SELECT, id => {
+            if (this.activeElementId !== id && id) {
+              const element = this.getElementById(id);
+              if (element) {
+                if (this.isElementWithSettings(element.type)) {
+                  this.editElement(id);
+                }
+                const { popcornOptions } = element;
+                const currentTime = this.time / SANTISECOND;
+                if (currentTime < popcornOptions.start || currentTime > popcornOptions.end) {
+                  this.updateTime(popcornOptions.start * SANTISECOND);
+                }
+              }
+            }
+          });
+          emitter.on(emitterActions.DELETE, id => {
+            this.removeElement(id);
+          });
+          emitter.on(emitterActions.SEQUENCES_LOADING, () => {
+            this.isLoadingSequencer = true;
+          });
+          emitter.on(emitterActions.SEQUENCES_READY, () => {
+            this.isLoadingSequencer = false;
+          });
+          emitter.on(emitterActions.VIDEO_READY, ({ id, width, height }) => {
+            this.elements = this.elements.map(el => {
+              if (el.id === id) {
+                return {
+                  ...el,
+                  dimensions: { width, height },
+                };
+              }
+              return el;
+            });
+          });
+        },
+      );
 
-    reaction(
-      () => this.item.allowedSocials
-        && this.item.allowedSocials.some(allowedSocial => allowedSocial === SOCIALS.LINKEDIN),
-      () => {
-        if (!this.userStore.linkedinEnabled) {
-          this.item.allowedSocials = this.item.allowedSocials
-            .filter(allowedSocial => allowedSocial !== SOCIALS.LINKEDIN);
-        }
-      },
-    );
+      reaction(
+        () => this.item.allowedSocials
+          && this.item.allowedSocials.some(allowedSocial => allowedSocial === SOCIALS.LINKEDIN),
+        () => {
+          if (!this.userStore.linkedinEnabled) {
+            this.item.allowedSocials = this.item.allowedSocials
+              .filter(allowedSocial => allowedSocial !== SOCIALS.LINKEDIN);
+          }
+        },
+      );
+    }
   }
 
   @observable userStore = {};
@@ -145,7 +151,7 @@ export default class ProjectStore extends BaseStore {
 
   getPersonalization = () => getCustomVarsFromMediaArr(this.projectData.media);
 
-  generateUid = () => `${Date.now() / Math.random()}`;
+  generateUid = () => `${Date.now()}/${Math.random()}/${Date.now() * Math.random()}`;
 
   @observable duration = 30 * SANTISECOND;
 
@@ -246,6 +252,11 @@ export default class ProjectStore extends BaseStore {
     if (this.isPlayed) {
       this.playPause();
     }
+    if (type === POPCORN_ELEMENT_TYPES.LEAD_GENERATOR
+      && this.elements.some(el => el.type === type)) {
+      this.releaseElement();
+      return showInfo(FORM_ONE_LG.text, FORM_ONE_LG.title);
+    }
 
     const options = await this.setElementOptions(item);
 
@@ -337,7 +348,7 @@ export default class ProjectStore extends BaseStore {
   updateElement = (elementId, options) => {
     // we need to update the elements, if the user updates the start,
     // end or animation, this is necessary to rerender the elements
-    const { start, end, animation, title, duration } = options;
+    const { start, end, animation, title, duration, htmlText } = options;
     this.elements = this.elements.map(element => {
       if (element.id === elementId) {
         const newOptions = {};
@@ -355,6 +366,9 @@ export default class ProjectStore extends BaseStore {
         }
         if (title) {
           newOptions.title = title;
+        }
+        if (htmlText !== undefined) {
+          newOptions.htmlText = htmlText;
         }
         if (size(newOptions) > 0) {
           element.popcornOptions = {
@@ -419,6 +433,7 @@ export default class ProjectStore extends BaseStore {
     if (!this.popcornObject) {
       return;
     }
+
     if (!target) {
       target = this.popcorn && this.popcorn.target;
     }
@@ -512,6 +527,7 @@ export default class ProjectStore extends BaseStore {
     if (!this.isLoaded) {
       return;
     }
+
     if (this.isPlayed) {
       this.popcorn.pause();
     } else {
@@ -662,6 +678,13 @@ export default class ProjectStore extends BaseStore {
   updateTime = (value) => {
     this.time = value;
     return this.popcorn.currentTime((value && value / SANTISECOND) || 0);
+  };
+
+  @action
+  updateVideoDuration = (value) => {
+    this.recompressProject(value, false);
+    this.setPopcorn(this.popcorn.target);
+    this.duration = value * SANTISECOND;
   };
 
   @action
@@ -1048,7 +1071,7 @@ export default class ProjectStore extends BaseStore {
     } else {
       this.projectData.media.forEach((media) => {
         if (media.tracks.length > 0) {
-          const elementId = this.generateUid();
+          const elementId = `0.${this.generateUid()}`;
           const layerId = this.generateUid();
           media.tracks.push({
             name: `${media.tracks.length}`,
@@ -1101,10 +1124,14 @@ export default class ProjectStore extends BaseStore {
     }
     const popcornOptions = this.popcorn.getTrackEvent(this.activeElementId);
 
-    console.info(popcornOptions);
-    currentElement.popcornOptions = { ...currentElement.popcornOptions, ...popcornOptions };
+    if (popcornOptions) {
+      currentElement.popcornOptions = {
+        ...currentElement.popcornOptions,
+        src: popcornOptions.src,
+        duration: popcornOptions.duration,
+      };
+    }
 
-    console.info(currentElement);
     return currentElement;
   }
 

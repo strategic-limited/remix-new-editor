@@ -44,6 +44,7 @@ const Home = observer(() => {
     recorderEnabled,
     stickersEnabled,
     lowerThirdsEnabled,
+    presetsEnabled,
     templateGeneratorEnabled,
     linkedinEnabled,
     ctaEnabled,
@@ -96,6 +97,7 @@ const Home = observer(() => {
     toolsWidth,
     setListBuilder,
     openCTA,
+    toggleRightBlock,
   } = uiStore;
 
   const {
@@ -159,6 +161,7 @@ const Home = observer(() => {
         setSecondaryWindowType,
         openMediaButton,
         openCTA,
+        toggleRightBlock,
       },
       project: {
         allowedSocials,
@@ -172,6 +175,7 @@ const Home = observer(() => {
         recorderEnabled,
         stickersEnabled,
         lowerThirdsEnabled,
+        presetsEnabled,
         linkedinEnabled,
         ctaEnabled,
       },
@@ -204,7 +208,7 @@ const Home = observer(() => {
           { isLoading ? <div className="hover-loading" /> : null }
           <Loader isLoading={isLoading} />
           <Grid container className="controls">
-            <Grid item xs={toolsWidth} style={{ minWidth: '105px' }}>
+            <Grid item xs={toolsWidth} className="controls-block">
               <Grid container>
 
                 <Grid item xs={radioButtonBottom ? 12 : 6} style={{ maxWidth: radioButtonBottom ? '100%' : '23.3em', flexBasis: !radioButtonBottom && 'auto' }}>
