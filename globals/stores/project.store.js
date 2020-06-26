@@ -1,3 +1,4 @@
+/* eslint-disable no-trailing-spaces */
 import { observable, action, computed, reaction, runInAction, spy, toJS } from 'mobx';
 import arrayMove from 'array-move';
 import size from 'lodash/size';
@@ -203,7 +204,9 @@ export default class ProjectStore extends BaseStore {
       activeElementId: this.activeElementId,
     }, !undo);
 
-    this.releaseElement();
+    if (this.activeElementId !== activeElementId) {
+      this.releaseElement();
+    }
     this.elements.map(event => this.popcorn.removeTrackEvent(event.id));
     this.setProjectData(projectData);
     this.attach(this.popcorn.target);
