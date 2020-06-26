@@ -38,7 +38,8 @@ const MenuAppBar = observer(() => {
     modified,
     item,
     undoRedoAction,
-    canUndo, canRedo,
+    canUndo,
+    canRedo,
   } = useProjectStore();
   // const { openModal } = useModalStore();
   const common = useCommonStore();
