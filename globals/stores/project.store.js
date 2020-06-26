@@ -74,6 +74,7 @@ export default class ProjectStore extends BaseStore {
   @observable duration = 30 * SANTISECOND;
 
   @observable time = 0;
+
   @action
   undoRedoAction = (undo = true) => {
     const targetData = undo ? this.undoStore : this.redoStore;
@@ -466,6 +467,7 @@ export default class ProjectStore extends BaseStore {
     track.order = index;
     return track;
   });
+
   @action
   remixOne = async (projectId) => {
     this.modified = true;
@@ -704,6 +706,7 @@ export default class ProjectStore extends BaseStore {
     }
     return this.item;
   };
+
   @action
   setUndoRedoAction = (projectData, undo = true) => {
     const targetData = undo ? this.undoStore : this.redoStore;
@@ -711,8 +714,6 @@ export default class ProjectStore extends BaseStore {
     if (targetData.length >= NUMBER_OF_STEPS) {
       targetData.shift();
     }
-    console.log('undoSTORE', toJS(this.undoStore));
-    console.log('redoSTORE', toJS(this.redoStore));
   };
 
   @computed
@@ -1054,11 +1055,63 @@ export default class ProjectStore extends BaseStore {
     return this.popcornElements.find(element => element.id === id);
   }
 
-  @computed
-  get canUndo() { return this.undoStore.length; }
+  // analog for addElement
+  @action
+  createNewElement = async (item) => {
+    const { type } = item;
+    this.modified = true;
+    if (this.isPlayed) {
+      this.playPause();
+    }
+    if (type === POPCORN_ELEMENT_TYPES.LEAD_GENERATOR
+      && this.elements.some(el => el.type === type)) {
+      this.releaseElement();
+      return showInfo(FORM_ONE_LG.text, FORM_ONE_LG.title);
+    }
 
-  @computed
-  get canRedo() { return this.redoStore.length; }
+    const options = await this.setElementOptions(item);
+
+    // get first track
+    let track = item.track || this.layers[0];
+
+    if (track.blendMode) {
+      options.blendMode = track.blendMode;
+    } else {
+      options.blendMode = blendModeConstants.normal.value;
+    }
+
+    const layerElements = this.elements.filter(element => element.track === track.id);
+    if (isLayerFulfilled(options, layerElements)) {
+      this.createNewLayer();
+      [track] = this.layers;
+    }
+
+    const element = {
+      id: options.id,
+      type,
+      track: track.id,
+      name: options.id,
+      popcornOptions: { ...item, ...options },
+    };
+
+    this.addElementToProject(element);
+
+    // update duration
+    if (options.end > this.duration / SANTISECOND) {
+      this.recompressProject(options.end, false);
+      this.setPopcorn(this.popcorn.target);
+      this.duration = options.end * SANTISECOND;
+    }
+
+    // update timeline
+    this.elements = [element, ...this.elements];
+
+    if (this.isElementWithSettings(element.type)) {
+      this.editElement(element.id);
+    } else {
+      this.releaseElement();
+    }
+  };
 
   constructor(props, runReaction = true) {
     super(props);
@@ -1157,8 +1210,8 @@ export default class ProjectStore extends BaseStore {
                 return;
               }
             }
-            console.info(event.name);
             const snapshot = toJS(this.projectData);
+            this.redoStore = [];
             this.setUndoRedoAction({
               projectData: snapshot,
               duration: this.duration,
@@ -1169,6 +1222,11 @@ export default class ProjectStore extends BaseStore {
         }
       });
     }
+  }
+
+  @computed
+  get canUndo() {
+    return this.undoStore.length;
   }
 
 
@@ -1281,60 +1339,9 @@ export default class ProjectStore extends BaseStore {
   };
 
   // untraceable methods for undo redo
-  // analog for addElement
-  @action
-  createNewElement = async (item) => {
-    const { type } = item;
-    if (this.isPlayed) {
-      this.playPause();
-    }
-    if (type === POPCORN_ELEMENT_TYPES.LEAD_GENERATOR
-      && this.elements.some(el => el.type === type)) {
-      this.releaseElement();
-      return showInfo(FORM_ONE_LG.text, FORM_ONE_LG.title);
-    }
 
-    const options = await this.setElementOptions(item);
-
-    // get first track
-    let track = item.track || this.layers[0];
-
-    if (track.blendMode) {
-      options.blendMode = track.blendMode;
-    } else {
-      options.blendMode = blendModeConstants.normal.value;
-    }
-
-    const layerElements = this.elements.filter(element => element.track === track.id);
-    if (isLayerFulfilled(options, layerElements)) {
-      this.createNewLayer();
-      [track] = this.layers;
-    }
-
-    const element = {
-      id: options.id,
-      type,
-      track: track.id,
-      name: options.id,
-      popcornOptions: { ...item, ...options },
-    };
-
-    this.addElementToProject(element);
-
-    // update duration
-    if (options.end > this.duration / SANTISECOND) {
-      this.recompressProject(options.end, false);
-      this.setPopcorn(this.popcorn.target);
-      this.duration = options.end * SANTISECOND;
-    }
-
-    // update timeline
-    this.elements = [element, ...this.elements];
-
-    if (this.isElementWithSettings(element.type)) {
-      this.editElement(element.id);
-    } else {
-      this.releaseElement();
-    }
-  };
+  @computed
+  get canRedo() {
+    return this.redoStore.length;
+  }
 }

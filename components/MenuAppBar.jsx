@@ -1,6 +1,7 @@
 import * as React from 'react';
 import { observer } from 'mobx-react';
 import Router from 'next/router';
+import classnames from 'classnames';
 import SVGInline from 'react-svg-inline';
 import { Grid, AppBar, Toolbar } from '@material-ui/core';
 
@@ -71,7 +72,7 @@ const MenuAppBar = observer(() => {
         closeAllWindows();
         const project = await save();
         if (project && project._id) {
-          await Router.push(
+          Router.push(
             {
               pathname: ROUTES.edit,
               query: {
@@ -87,7 +88,7 @@ const MenuAppBar = observer(() => {
         }
       }
     } catch (e) {
-      await showError(e.message);
+      showError(e.message);
     }
   }, [item, save, setInitialView, showProducePanel]);
 
@@ -125,7 +126,7 @@ const MenuAppBar = observer(() => {
             <Grid item xs={1} className="flex-vertical-center">
               <div className="auto-margin">
                 <SVGInline
-                  className="auto-margin icon icon-button"
+                  className={classnames('auto-margin icon icon-button', { active: canUndo })}
                   classSuffix=""
                   svg={undoIcon}
                   cleanup={['title']}
@@ -133,11 +134,17 @@ const MenuAppBar = observer(() => {
                   disabled={!canUndo}
                   onClick={() => undoRedoAction(true)}
                 />
-                <button className="icon-button" onClick={() => undoRedoAction(true)}>undo</button>
+                <button
+                  className={classnames('icon-button', { active: canUndo })}
+                  disabled={!canUndo}
+                  onClick={() => undoRedoAction(true)}
+                >
+                  undo
+                </button>
               </div>
               <div className="auto-margin">
                 <SVGInline
-                  className="auto-margin icon icon-button"
+                  className={classnames('auto-margin icon icon-button', { active: canRedo })}
                   classSuffix=""
                   svg={redoIcon}
                   cleanup={['title']}
@@ -145,7 +152,13 @@ const MenuAppBar = observer(() => {
                   disabled={!canRedo}
                   onClick={() => undoRedoAction(false)}
                 />
-                <button className="icon-button" onClick={() => undoRedoAction(false)}>redo</button>
+                <button
+                  className={classnames('icon-button', { active: canRedo })}
+                  disabled={!canRedo}
+                  onClick={() => undoRedoAction(false)}
+                >
+                  redo
+                </button>
               </div>
               <div className="auto-margin">
                 <SVGInline
