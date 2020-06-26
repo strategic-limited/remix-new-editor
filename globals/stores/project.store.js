@@ -28,118 +28,8 @@ import { showInfo } from '../../lib/services/alertService';
 import { FORM_ONE_LG } from '../../lib/constants/text-info';
 
 export default class ProjectStore extends BaseStore {
-  constructor(props, runReaction = true) {
-    super(props);
-    this.layers = [];
-    this.elements = [];
-    this.mediaTypeDetector = new MediaTypeDetector();
-    this.userStore = props.userStore;
-    if (runReaction) {
-      reaction(
-        () => this.popcorn,
-        () => {
-          if (!this.popcorn.on) {
-            return;
-          }
-          this.popcorn.on('seeking', () => {
-            if (this.isPlayed) {
-              this.playPause();
-            }
-          });
-          this.popcorn.on('canplayall', () => {
-            this.duration = (this.popcorn.duration() || 30) * SANTISECOND;
-            this.isLoaded = true;
-          });
-          this.popcorn.on('elementUpdated', (data) => {
-            const { element, options } = data;
-            this.findAndUpdate(element.id, options);
-          });
-          this.popcorn.on('timeupdate', () => {
-            this.time = this.popcorn.currentTime() * SANTISECOND;
-          });
-          this.popcorn.on('ended', () => {
-            this.time = 0;
-            this.updateTime(0);
-          });
-          this.popcorn.on('pause', () => {
-            this.isPlayed = false;
-          });
-          this.popcorn.on('play', () => {
-            this.isPlayed = true;
-          });
-          emitter.on(emitterActions.SELECT, id => {
-            if (this.activeElementId !== id && id) {
-              const element = this.getElementById(id);
-              if (element) {
-                if (this.isElementWithSettings(element.type)) {
-                  this.editElement(id);
-                }
-                const { popcornOptions } = element;
-                const currentTime = this.time / SANTISECOND;
-                if (currentTime < popcornOptions.start || currentTime > popcornOptions.end) {
-                  this.updateTime(popcornOptions.start * SANTISECOND);
-                }
-              }
-            }
-          });
-          emitter.on(emitterActions.DELETE, id => {
-            this.removeElement(id);
-          });
-          emitter.on(emitterActions.SEQUENCES_LOADING, () => {
-            this.isLoadingSequencer = true;
-          });
-          emitter.on(emitterActions.SEQUENCES_READY, () => {
-            this.isLoadingSequencer = false;
-          });
-          emitter.on(emitterActions.VIDEO_READY, ({ id, width, height }) => {
-            this.elements = this.elements.map(el => {
-              if (el.id === id) {
-                return {
-                  ...el,
-                  dimensions: { width, height },
-                };
-              }
-              return el;
-            });
-          });
-        },
-      );
-
-      reaction(
-        () => this.item.allowedSocials
-          && this.item.allowedSocials.some(allowedSocial => allowedSocial === SOCIALS.LINKEDIN),
-        () => {
-          if (!this.userStore.linkedinEnabled) {
-            this.item.allowedSocials = this.item.allowedSocials
-              .filter(allowedSocial => allowedSocial !== SOCIALS.LINKEDIN);
-          }
-        },
-      );
-      spy(event => {
-        if (event.type === 'action' && this.popcorn.getTrackEvents) {
-          if (this.includesAction(event.name)) {
-            const exception = EXCEPTIONS[event.name];
-            if (exception && event.arguments[exception.argumentIndex] && exception.checkObject) {
-              const keys = Object.keys(event.arguments[exception.argumentIndex]);
-              if (keys.every(key => exception.notObserverFields.includes(key))) {
-                return;
-              }
-            }
-            console.info(event.name);
-            console.info(this.retarget);
-            const snapshot = toJS(this.projectData);
-            this.setUndoRedoAction({
-              pData: snapshot,
-              trackEvents: this.popcornObject.popcornElements.slice(),
-              duration: this.duration,
-              retarget: this.retarget,
-              activeElementId: this.activeElementId,
-            });
-          }
-        }
-      });
-    }
-  }
+  @action
+  addElement = (item) => this.createNewElement(item);
 
   @observable userStore = {};
 
@@ -271,62 +161,8 @@ export default class ProjectStore extends BaseStore {
     this.retarget.showed = true;
     this.modified = true;
   };
-
   @action
-  addElement = async (item) => {
-    const { type } = item;
-    if (this.isPlayed) {
-      this.playPause();
-    }
-    if (type === POPCORN_ELEMENT_TYPES.LEAD_GENERATOR
-      && this.elements.some(el => el.type === type)) {
-      this.releaseElement();
-      return showInfo(FORM_ONE_LG.text, FORM_ONE_LG.title);
-    }
-
-    const options = await this.setElementOptions(item);
-
-    // get first track
-    let track = item.track || this.layers[0];
-
-    if (track.blendMode) {
-      options.blendMode = track.blendMode;
-    } else {
-      options.blendMode = blendModeConstants.normal.value;
-    }
-
-    const layerElements = this.elements.filter(element => element.track === track.id);
-    if (isLayerFulfilled(options, layerElements)) {
-      this.addLayer();
-      [track] = this.layers;
-    }
-
-    const element = {
-      id: options.id,
-      type,
-      track: track.id,
-      name: options.id,
-      popcornOptions: { ...item, ...options },
-    };
-
-    this.addElementToProject(element);
-
-    // update duration
-    if (options.end > this.duration / SANTISECOND) {
-      this.recompressProject(options.end, false);
-      this.setPopcorn(this.popcorn.target);
-      this.duration = options.end * SANTISECOND;
-    }
-
-    // update timeline
-    this.elements = [element, ...this.elements];
-
-    if (this.isElementWithSettings(element.type)) {
-      this.editElement(element.id);
-    } else {
-      this.releaseElement();
-    }
-  };
+  addLayer = () => this.createNewLayer();
 
   @action
   editElement = (elementId) => {
@@ -345,8 +181,6 @@ export default class ProjectStore extends BaseStore {
 
   @action
   findAndUpdate = (elementId, options) => {
-    console.info('call find');
-    console.info(this.retarget);
     if (this.retarget && elementId === this.retarget.id) {
       this.modified = true;
       this.retarget.options = {
@@ -473,6 +307,7 @@ export default class ProjectStore extends BaseStore {
       this.popcornObject.mediaUrlsString, this.popcornObject.mediaPopcornOptions);
     this.attach(target);
   };
+
   @action
   updateElementFromTimeline = (options) => {
     const { needUpdateLayer, needUpdateStartEnd, elementId, start, end, layerLevel } = options;
@@ -585,29 +420,43 @@ export default class ProjectStore extends BaseStore {
     track.order = index;
     return track;
   });
-
   @action
-  addLayer = () => {
+  undoRedoAction = (target = 'undo') => {
+    // this.popcorn.currentTime(0);
     this.modified = true;
-    this.projectData.media.forEach((media) => {
-      media.tracks = media.tracks.map(track => {
-        track.order += 1;
-        const zindex = MAX_ZINDEX - track.order;
-        track.trackEvents.forEach(element => {
-          element.popcornOptions.zindex = zindex;
-          this.updatePopcorn(element, { zindex });
-        });
-        return track;
-      });
-      media.tracks.unshift({ ...DEFAULT_LAYER, id: `${media.tracks.length}` });
-    });
+    const { pData } = this[`${target}Store`][this[`${target}Store`].length - 1];
+    const { trackEvents, duration, retarget, activeElementId } = this[`${target}Store`][this[`${target}Store`].length - 1];
+    const snapshot = toJS(this.projectData);
+    this[`${target}Store`].pop();
+    const reTarget = target === 'undo' ? 'redo' : 'undo';
+    this.setUndoRedoAction({
+      pData: snapshot,
+      trackEvents: this.popcornObject.popcornElements,
+      duration: this.duration,
+      retarget: { ...this.retarget },
+      activeElementId: this.activeElementId,
+    }, reTarget);
+    this.elements.map(event => this.popcorn.removeTrackEvent(event.id));
+    this.releaseElement();
+    this.setProjectData(pData);
+    console.info(this.elements);
+    this.attach(this.popcorn.target);
 
-    this.layers = this.layers.map(track => {
-      track.order += 1;
-      track.defaultName = `Layer ${track.order}`;
-      return track;
-    });
-    this.layers.unshift({ ...DEFAULT_LAYER, id: `${this.layers.length}`, defaultName: 'Layer 0' });
+    if (this.retarget && this.retarget.end) {
+      this.retarget.end();
+    }
+    this.retarget = retarget;
+    this.editElement(activeElementId);
+    if (this.retarget && this.retarget.id === activeElementId) {
+      if (this.retarget._update) {
+        this.retarget._update(this.retarget, this.retarget.options);
+      }
+      if (this.retarget.start) {
+        this.retarget.start();
+      }
+    }
+    this.duration = duration;
+    // this.elements = [...trackEvents];
   };
 
   @action
@@ -727,44 +576,24 @@ export default class ProjectStore extends BaseStore {
     this.setPopcorn(this.popcorn.target);
     this.duration = value * SANTISECOND;
   };
-
   @action
-  undoRedoAction = (target = 'undo') => {
-    // this.popcorn.currentTime(0);
-    this.releaseElement();
-    this.modified = true;
-    const { pData } = this[`${target}Store`][this[`${target}Store`].length - 1];
-    const { trackEvents, duration, retarget, activeElementId } = this[`${target}Store`][this[`${target}Store`].length - 1];
-    const snapshot = toJS(this.projectData);
-    this[`${target}Store`].pop();
-    const reTarget = target === 'undo' ? 'redo' : 'undo';
-    this.setUndoRedoAction({
-      pData: snapshot,
-      trackEvents: this.popcornObject.popcornElements,
-      duration: this.duration,
-      retarget: this.retarget,
-      activeElementId: this.activeElementId,
-    }, reTarget);
-    this.setProjectData(pData);
-    this.elements.forEach(event => this.removeTrackEvent(event.id));
-    trackEvents.forEach(event => {
-      this.addElementToProject(event);
-    });
-    if (this.retarget && this.retarget.end) {
-      this.retarget.end();
+  addData = (makeTemplate = {}) => {
+    let newData = makeTemplate.project.data;
+    if (!newData) {
+      return;
     }
-    this.retarget = retarget;
-    this.editElement(activeElementId);
-    if (this.retarget && this.retarget.id === activeElementId) {
-      if (this.retarget._update) {
-        this.retarget._update(this.retarget, this.retarget.options);
-      }
-      if (this.retarget.start) {
-        this.retarget.start();
-      }
-    }
-    this.duration = duration;
-    this.elements = [...trackEvents];
+    newData = JSON.parse(newData);
+    newData.media.map((media) => media.tracks
+      .map((track) => track.trackEvents.map((trackEvent) => {
+        const item = {
+          ...trackEvent.popcornOptions,
+          track: null,
+          start: null,
+          end: null,
+          zindex: null,
+        };
+        return this.createNewElement(item);
+      })));
   };
 
   @action
@@ -1106,24 +935,9 @@ export default class ProjectStore extends BaseStore {
     this.setProjectData(this.projectData);
     this.setPopcorn();
   };
-
-  addData = (makeTemplate = {}) => {
-    let newData = makeTemplate.project.data;
-    if (!newData) {
-      return;
-    }
-    newData = JSON.parse(newData);
-    newData.media.map((media) => media.tracks
-      .map((track) => track.trackEvents.map((trackEvent) => {
-        const item = {
-          ...trackEvent.popcornOptions,
-          track: null,
-          start: null,
-          end: null,
-          zindex: null,
-        };
-        return this.addElement(item);
-      })));
+  includesAction = (actionName) => {
+    const observedActions = Object.values(OBSERVED_ACTIONS);
+    return observedActions.includes(actionName);
   };
 
   @action
@@ -1319,9 +1133,198 @@ export default class ProjectStore extends BaseStore {
       this.duration = lastEnd;
     }
   };
+  // analog for addLayer
+  @action
+  createNewLayer = () => {
+    this.modified = true;
+    this.projectData.media.forEach((media) => {
+      media.tracks = media.tracks.map(track => {
+        track.order += 1;
+        const zindex = MAX_ZINDEX - track.order;
+        track.trackEvents.forEach(element => {
+          element.popcornOptions.zindex = zindex;
+          this.updatePopcorn(element, { zindex });
+        });
+        return track;
+      });
+      media.tracks.unshift({ ...DEFAULT_LAYER, id: `${media.tracks.length}` });
+    });
 
-  includesAction = (actionName) => {
-    const observedActions = Object.values(OBSERVED_ACTIONS);
-    return observedActions.includes(actionName);
+    this.layers = this.layers.map(track => {
+      track.order += 1;
+      track.defaultName = `Layer ${track.order}`;
+      return track;
+    });
+    this.layers.unshift({ ...DEFAULT_LAYER, id: `${this.layers.length}`, defaultName: 'Layer 0' });
+  };
+
+  // untraceable methods for undo redo
+  // analog for addElement
+  @action
+  createNewElement = async (item) => {
+    const { type } = item;
+    if (this.isPlayed) {
+      this.playPause();
+    }
+    if (type === POPCORN_ELEMENT_TYPES.LEAD_GENERATOR
+      && this.elements.some(el => el.type === type)) {
+      this.releaseElement();
+      return showInfo(FORM_ONE_LG.text, FORM_ONE_LG.title);
+    }
+
+    const options = await this.setElementOptions(item);
+
+    // get first track
+    let track = item.track || this.layers[0];
+
+    if (track.blendMode) {
+      options.blendMode = track.blendMode;
+    } else {
+      options.blendMode = blendModeConstants.normal.value;
+    }
+
+    const layerElements = this.elements.filter(element => element.track === track.id);
+    if (isLayerFulfilled(options, layerElements)) {
+      this.createNewLayer();
+      [track] = this.layers;
+    }
+
+    const element = {
+      id: options.id,
+      type,
+      track: track.id,
+      name: options.id,
+      popcornOptions: { ...item, ...options },
+    };
+
+    this.addElementToProject(element);
+
+    // update duration
+    if (options.end > this.duration / SANTISECOND) {
+      this.recompressProject(options.end, false);
+      this.setPopcorn(this.popcorn.target);
+      this.duration = options.end * SANTISECOND;
+    }
+
+    // update timeline
+    this.elements = [element, ...this.elements];
+
+    if (this.isElementWithSettings(element.type)) {
+      this.editElement(element.id);
+    } else {
+      this.releaseElement();
+    }
+  };
+
+  constructor(props, runReaction = true) {
+    super(props);
+    this.layers = [];
+    this.elements = [];
+    this.mediaTypeDetector = new MediaTypeDetector();
+    this.userStore = props.userStore;
+    if (runReaction) {
+      reaction(
+        () => this.popcorn,
+        () => {
+          if (!this.popcorn.on) {
+            return;
+          }
+          this.popcorn.on('seeking', () => {
+            if (this.isPlayed) {
+              this.playPause();
+            }
+          });
+          this.popcorn.on('canplayall', () => {
+            this.duration = (this.popcorn.duration() || 30) * SANTISECOND;
+            this.isLoaded = true;
+          });
+          this.popcorn.on('elementUpdated', (data) => {
+            const { element, options } = data;
+            this.findAndUpdate(element.id, options);
+          });
+          this.popcorn.on('timeupdate', () => {
+            this.time = this.popcorn.currentTime() * SANTISECOND;
+          });
+          this.popcorn.on('ended', () => {
+            this.time = 0;
+            this.updateTime(0);
+          });
+          this.popcorn.on('pause', () => {
+            this.isPlayed = false;
+          });
+          this.popcorn.on('play', () => {
+            this.isPlayed = true;
+          });
+          emitter.on(emitterActions.SELECT, id => {
+            if (this.activeElementId !== id && id) {
+              const element = this.getElementById(id);
+              if (element) {
+                if (this.isElementWithSettings(element.type)) {
+                  this.editElement(id);
+                }
+                const { popcornOptions } = element;
+                const currentTime = this.time / SANTISECOND;
+                if (currentTime < popcornOptions.start || currentTime > popcornOptions.end) {
+                  this.updateTime(popcornOptions.start * SANTISECOND);
+                }
+              }
+            }
+          });
+          emitter.on(emitterActions.DELETE, id => {
+            this.removeElement(id);
+          });
+          emitter.on(emitterActions.SEQUENCES_LOADING, () => {
+            this.isLoadingSequencer = true;
+          });
+          emitter.on(emitterActions.SEQUENCES_READY, () => {
+            this.isLoadingSequencer = false;
+          });
+          emitter.on(emitterActions.VIDEO_READY, ({ id, width, height }) => {
+            this.elements = this.elements.map(el => {
+              if (el.id === id) {
+                return {
+                  ...el,
+                  dimensions: { width, height },
+                };
+              }
+              return el;
+            });
+          });
+        },
+      );
+
+      reaction(
+        () => this.item.allowedSocials
+          && this.item.allowedSocials.some(allowedSocial => allowedSocial === SOCIALS.LINKEDIN),
+        () => {
+          if (!this.userStore.linkedinEnabled) {
+            this.item.allowedSocials = this.item.allowedSocials
+              .filter(allowedSocial => allowedSocial !== SOCIALS.LINKEDIN);
+          }
+        },
+      );
+      spy(event => {
+        if (event.type === 'action' && this.popcorn.getTrackEvents) {
+          if (this.includesAction(event.name)) {
+            const exception = EXCEPTIONS[event.name];
+            if (exception && event.arguments[exception.argumentIndex] && exception.checkObject) {
+              const keys = Object.keys(event.arguments[exception.argumentIndex]);
+              if (keys.every(key => exception.notObserverFields.includes(key))) {
+                return;
+              }
+            }
+            console.info(event.name);
+            const snapshot = toJS(this.projectData);
+            this.setUndoRedoAction({
+              pData: snapshot,
+              trackEvents: this.popcornObject.popcornElements.slice(),
+              duration: this.duration,
+              retarget: { ...this.retarget },
+              activeElementId: this.activeElementId,
+            });
+          }
+        }
+      });
+    }
   }
 }
