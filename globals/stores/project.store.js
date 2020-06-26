@@ -203,8 +203,8 @@ export default class ProjectStore extends BaseStore {
       activeElementId: this.activeElementId,
     }, !undo);
 
-    this.elements.map(event => this.popcorn.removeTrackEvent(event.id));
     this.releaseElement();
+    this.elements.map(event => this.popcorn.removeTrackEvent(event.id));
     this.setProjectData(projectData);
     this.attach(this.popcorn.target);
 
