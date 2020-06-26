@@ -131,9 +131,9 @@ const MenuAppBar = observer(() => {
                   cleanup={['title']}
                   component="button"
                   disabled={!canUndo}
-                  onClick={() => undoRedoAction('undo')}
+                  onClick={() => undoRedoAction(true)}
                 />
-                <button className="icon-button" onClick={() => undoRedoAction('undo')}>undo</button>
+                <button className="icon-button" onClick={() => undoRedoAction(true)}>undo</button>
               </div>
               <div className="auto-margin">
                 <SVGInline
@@ -143,9 +143,9 @@ const MenuAppBar = observer(() => {
                   cleanup={['title']}
                   component="button"
                   disabled={!canRedo}
-                  onClick={() => undoRedoAction('redo')}
+                  onClick={() => undoRedoAction(false)}
                 />
-                <button className="icon-button" onClick={() => undoRedoAction('redo')}>redo</button>
+                <button className="icon-button" onClick={() => undoRedoAction(false)}>redo</button>
               </div>
               <div className="auto-margin">
                 <SVGInline
