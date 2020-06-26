@@ -196,30 +196,6 @@ export default class ProjectStore extends BaseStore {
       }
     };
   };
-  // analog for addLayer
-  @action
-  createNewLayer = () => {
-    this.modified = true;
-    this.projectData.media.forEach((media) => {
-      media.tracks = media.tracks.map(track => {
-        track.order += 1;
-        const zindex = MAX_ZINDEX - track.order;
-        track.trackEvents.forEach(element => {
-          element.popcornOptions.zindex = zindex;
-          this.updatePopcorn(element, { zindex });
-        });
-        return track;
-      });
-      media.tracks.unshift({ ...DEFAULT_LAYER, id: `${media.tracks.length}` });
-    });
-
-    this.layers = this.layers.map(track => {
-      track.order += 1;
-      track.defaultName = `Layer ${track.order}`;
-      return track;
-    });
-    this.layers.unshift({ ...DEFAULT_LAYER, id: `${this.layers.length}`, defaultName: 'Layer 0' });
-  };
 
   @action
   addRetargetForm = () => {
@@ -538,6 +514,30 @@ export default class ProjectStore extends BaseStore {
       this.removeTrackEvent(id);
       this.elements = this.elements.filter(element => element.id !== id);
     }
+  };
+  // analog for addLayer
+  @action
+  createNewLayer = () => {
+    this.modified = true;
+    this.projectData.media.forEach((media) => {
+      media.tracks = media.tracks.map(track => {
+        track.order += 1;
+        const zindex = MAX_ZINDEX - track.order;
+        track.trackEvents.forEach(element => {
+          element.popcornOptions.zindex = zindex;
+          this.updatePopcorn(element, { zindex });
+        });
+        return track;
+      });
+      media.tracks.unshift({ ...DEFAULT_LAYER, id: `${media.tracks.length}` });
+    });
+
+    this.layers = this.layers.map(track => {
+      track.order += 1;
+      track.defaultName = `Layer ${track.order}`;
+      return track;
+    });
+    this.layers.unshift({ ...DEFAULT_LAYER, id: `${this.layers.length}`, defaultName: 'Layer 0' });
   };
 
   removeTrackEvent = (id) => {
