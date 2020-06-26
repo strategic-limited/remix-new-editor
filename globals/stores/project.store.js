@@ -119,6 +119,7 @@ export default class ProjectStore extends BaseStore {
       spy(event => {
         if (event.type === 'action' && this.popcorn.getTrackEvents) {
           if (this.includesAction(event.name)) {
+            console.info(event.name);
             const exception = EXCEPTIONS[event.name];
             if (exception && event.arguments[exception.argumentIndex] && exception.checkObject) {
               const keys = Object.keys(event.arguments[exception.argumentIndex]);

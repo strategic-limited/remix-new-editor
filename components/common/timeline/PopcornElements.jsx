@@ -196,14 +196,16 @@ const PopcornElements = observer(({ width }) => {
       start = newElement.x / SANTISECOND;
       end = start + (newElement.w - newElement.minW) / SANTISECOND + MIN_DURATION;
     }
-    updateElementFromTimeline({
-      end,
-      start,
-      needUpdateLayer,
-      needUpdateStartEnd,
-      elementId: oldElement.i,
-      layerLevel: newElement.y,
-    });
+    if (needUpdateStartEnd || needUpdateLayer) {
+      updateElementFromTimeline({
+        end,
+        start,
+        needUpdateLayer,
+        needUpdateStartEnd,
+        elementId: oldElement.i,
+        layerLevel: newElement.y,
+      });
+    }
   };
   const onResizeStop = (element, oldElement, newElement) => {
     if (oldElement.x !== newElement.x || oldElement.w !== newElement.w) {
