@@ -24,7 +24,7 @@ import {
 
 import MediaTypeDetector from '../../lib/utils/mediaTypeDetector';
 import { getCustomVarsFromMediaArr } from '../../lib/utils/tokens-helper';
-import { OBSERVED_ACTIONS, NUMBER_OF_STEPS, EXCEPTIONS } from '../../lib/constants/actions';
+import { TRACKED_ACTIONS, NUMBER_OF_STEPS, TRACKED_EXCEPTIONS } from '../../lib/constants/actions';
 import { showInfo } from '../../lib/services/alertService';
 import { FORM_ONE_LG } from '../../lib/constants/text-info';
 
@@ -120,7 +120,7 @@ export default class ProjectStore extends BaseStore {
         if (event.type === 'action' && this.popcorn.getTrackEvents) {
           if (this.includesAction(event.name)) {
             console.info(event.name);
-            const exception = EXCEPTIONS[event.name];
+            const exception = TRACKED_EXCEPTIONS[event.name];
             if (exception && event.arguments[exception.argumentIndex] && exception.checkObject) {
               const keys = Object.keys(event.arguments[exception.argumentIndex]);
               if (keys.every(key => exception.notObserverFields.includes(key))) {
@@ -1072,7 +1072,7 @@ export default class ProjectStore extends BaseStore {
   };
 
   includesAction = (actionName) => {
-    const observedActions = Object.values(OBSERVED_ACTIONS);
+    const observedActions = Object.values(TRACKED_ACTIONS);
     return observedActions.includes(actionName);
   };
 
