@@ -12,6 +12,7 @@ import Library from './media/Library';
 import BlendModeLibrary from './media/BlendModeLibrary';
 import Stickers from './media/Stickers';
 import LowerThirds from './media/LowerThirds';
+import JsonTransition from './media/JsonTransition';
 import Toolbar from './common/toolbar/Toolbar';
 import SizeSelector from './canvas/SizeSelector';
 import AnimationList from './media/AnimationList';
@@ -32,6 +33,7 @@ import { WINDOW_TYPES } from '../lib/constants/ui';
 import { ROUTES } from '../lib/constants/routing';
 import AnimatedWindow from './common/AnimatedWindow';
 import { TEMPLATE_GENERATOR_MODAL } from '../lib/constants/modals';
+import {JSON_TRANSITION_TABS} from "../lib/constants/jsonTransition";
 
 const Home = observer(() => {
   const { pathname, query: { project, remix }, push } = useRouter();
@@ -45,6 +47,7 @@ const Home = observer(() => {
     recorderEnabled,
     stickersEnabled,
     lowerThirdsEnabled,
+    jsonTransitionEnabled,
     presetsEnabled,
     templateGeneratorEnabled,
     linkedinEnabled,
@@ -101,6 +104,7 @@ const Home = observer(() => {
     openCTA,
     toggleRightBlock,
     openBlendMode,
+    openJsonTransition,
   } = uiStore;
 
   const {
@@ -137,6 +141,12 @@ const Home = observer(() => {
       case WINDOW_TYPES.PRESETS.value: {
         return <LowerThirds />;
       }
+      case WINDOW_TYPES['16:9'].value:
+      case WINDOW_TYPES['9:16'].value:
+      case WINDOW_TYPES['4:5'].value:
+      case WINDOW_TYPES['1:1'].value: {
+        return <JsonTransition />;
+      }
       case WINDOW_TYPES.RECORDER: {
         return <Recorder />;
       }
@@ -169,6 +179,7 @@ const Home = observer(() => {
         openCTA,
         toggleRightBlock,
         openBlendMode,
+        openJsonTransition,
       },
       project: {
         allowedSocials,
@@ -182,6 +193,7 @@ const Home = observer(() => {
         recorderEnabled,
         stickersEnabled,
         lowerThirdsEnabled,
+        jsonTransitionEnabled,
         presetsEnabled,
         linkedinEnabled,
         ctaEnabled,

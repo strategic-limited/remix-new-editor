@@ -64,6 +64,11 @@ export default class UserStore {
   }
 
   @computed
+  get jsonTransitionEnabled() {
+    return this.isfeatureEnabled(FEATURES.SVG_TRANSITIONS);
+  }
+
+  @computed
   get presetsEnabled() {
     return this.isfeatureEnabled(FEATURES.PRESETS);
   }
