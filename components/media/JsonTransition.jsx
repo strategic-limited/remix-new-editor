@@ -1,6 +1,8 @@
-import React, { useCallback, useState } from 'react';
+import React, { useCallback, useState, useMemo } from 'react';
 import classnames from 'classnames';
 import { observer } from 'mobx-react';
+
+import { JSON_TRANSITION_TABS } from '../../lib/constants/jsonTransition';
 
 import useUIStore from '../hooks/useUIStore';
 import useMakeStore from '../hooks/useMakeStore';
@@ -9,6 +11,8 @@ import useProjectStore from '../hooks/useProjectStore';
 import Tabs from '../common/json-transition/Tabs';
 import CloseButton from '../common/CloseButton';
 import { showError } from '../../lib/services/alertService';
+
+const perPage = 12;
 
 const JsonTransition = observer(() => {
   const [items, setItems] = React.useState([]);
@@ -25,6 +29,16 @@ const JsonTransition = observer(() => {
     secondaryWindowType: activeTab,
     setLibraryType: setActiveTab,
   } = useUIStore();
+
+  const filter = useMemo(() => {
+    let result;
+    Object.keys(JSON_TRANSITION_TABS).forEach(item => {
+      if (item === activeTab) {
+        result = JSON_TRANSITION_TABS[item].data;
+      }
+    });
+    return result;
+  }, [activeTab]);
 
   const updateActiveTab = useCallback((tab) => {
     if (!isLoading) {
@@ -45,10 +59,11 @@ const JsonTransition = observer(() => {
 
     if (hasMore) {
       try {
-        const results = await getTemplatesCTA({
+        const results = await getJsonTransitions({
           query: '',
           page,
           perPage,
+          filter,
         });
 
         setItems([...items, ...results]);
