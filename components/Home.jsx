@@ -17,6 +17,7 @@ import AnimationList from './media/AnimationList';
 import SettingsEditor from './common/SettingsEditor';
 import Recorder from './common/recorder/Recorder';
 import CallToAction from './media/CallToAction';
+import VoiceOver from './media/VoiceOver';
 
 import useProjectStore from './hooks/useProjectStore';
 import useModalStore from './hooks/useModalStore';
@@ -97,6 +98,7 @@ const Home = observer(() => {
     toolsWidth,
     setListBuilder,
     openCTA,
+    openVoiceOver,
     toggleRightBlock,
   } = uiStore;
 
@@ -140,6 +142,9 @@ const Home = observer(() => {
       case WINDOW_TYPES.CTA: {
         return <CallToAction />;
       }
+      case WINDOW_TYPES.VOICE_OVER: {
+        return <VoiceOver />;
+      }
       default: {
         return null;
       }
@@ -161,6 +166,7 @@ const Home = observer(() => {
         setSecondaryWindowType,
         openMediaButton,
         openCTA,
+        openVoiceOver,
         toggleRightBlock,
       },
       project: {
