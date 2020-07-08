@@ -11,6 +11,7 @@ import {
   SEQUENCER,
   POPCORN_ELEMENT_TYPES,
   CARET_NAMES,
+  SOCIAL_TYPES,
 } from '../../lib/constants/popcorn';
 import { isLayerFulfilled } from '../../lib/utils/project';
 import { NONE_CLASS } from '../../lib/constants/animations';
@@ -1297,7 +1298,7 @@ export default class ProjectStore extends BaseStore {
   // analog for addElement
   @action
   createNewElement = async (item) => {
-    const { type } = item;
+    let { type } = item;
     this.modified = true;
     if (this.isPlayed) {
       this.playPause();
@@ -1324,7 +1325,9 @@ export default class ProjectStore extends BaseStore {
     } else {
       options.blendMode = blendModeConstants.normal.value;
     }
-
+    if (Object.values(SOCIAL_TYPES).some(t => t === type)) {
+      type = 'social';
+    }
     const element = {
       id: options.id,
       type,

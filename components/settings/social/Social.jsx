@@ -12,9 +12,10 @@ const TabMap = {
 const Social = observer(({ tab = BASIC, element, update, fields }) => {
   const Tab = TabMap[tab];
   const handleChange = (field) => {
+    console.log(field,11);
     update(field);
   };
-
+  console.log(element,12);
   return (
     <div className="json-animation-form">
       <Tab options={element.popcornOptions} onChange={handleChange} fields={fields} />
