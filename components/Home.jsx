@@ -12,7 +12,7 @@ import Library from './media/Library';
 import BlendModeLibrary from './media/BlendModeLibrary';
 import Stickers from './media/Stickers';
 import LowerThirds from './media/LowerThirds';
-import JsonTransition from './media/JsonTransition';
+import Overlay from './media/JsonTransition';
 import Toolbar from './common/toolbar/Toolbar';
 import SizeSelector from './canvas/SizeSelector';
 import AnimationList from './media/AnimationList';
@@ -105,6 +105,7 @@ const Home = observer(() => {
     toggleRightBlock,
     openBlendMode,
     openJsonTransition,
+    openUploadTransition,
   } = uiStore;
 
   const {
@@ -145,7 +146,7 @@ const Home = observer(() => {
       case WINDOW_TYPES['9:16'].value:
       case WINDOW_TYPES['4:5'].value:
       case WINDOW_TYPES['1:1'].value: {
-        return <JsonTransition />;
+        return <Overlay />;
       }
       case WINDOW_TYPES.RECORDER: {
         return <Recorder />;
@@ -180,6 +181,7 @@ const Home = observer(() => {
         toggleRightBlock,
         openBlendMode,
         openJsonTransition,
+        openUploadTransition,
       },
       project: {
         allowedSocials,
