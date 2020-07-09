@@ -33,7 +33,7 @@ import { WINDOW_TYPES } from '../lib/constants/ui';
 import { ROUTES } from '../lib/constants/routing';
 import AnimatedWindow from './common/AnimatedWindow';
 import { TEMPLATE_GENERATOR_MODAL } from '../lib/constants/modals';
-import {JSON_TRANSITION_TABS} from "../lib/constants/jsonTransition";
+// import { JSON_TRANSITION_TABS } from "../lib/constants/jsonTransition";
 
 const Home = observer(() => {
   const { pathname, query: { project, remix }, push } = useRouter();
