@@ -68,9 +68,11 @@
         align-items: center;
       }
 
+      &.popcorn-timeline-icon,
       &.popcorn-pause-end,
       &.popcorn-pause {
         width: 1rem;
+        min-width: 1rem;
         height: auto;
         margin: auto 0.2rem;
       }
@@ -84,9 +86,14 @@
       }
     }
   }
+
+  &-title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
 }
 
-.popcorn-pause-element {
+.popcorn-pause-element, .popcorn-skip-element {
   justify-content: space-between;
 }
 
@@ -132,6 +139,7 @@
   .popcorn-element {
     border: none;
     align-items: center;
+    flex-wrap: nowrap;
   }
 
   .popcorn-element-part {
