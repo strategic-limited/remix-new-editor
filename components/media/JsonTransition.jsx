@@ -6,7 +6,7 @@ import { JSON_TRANSITION_TABS } from '../../lib/constants/jsonTransition';
 
 import useUIStore from '../hooks/useUIStore';
 import useMakeStore from '../hooks/useMakeStore';
-import useProjectStore from '../hooks/useProjectStore';
+// import useProjectStore from '../hooks/useProjectStore';
 
 import Tabs from '../common/json-transition/Tabs';
 import CloseButton from '../common/CloseButton';
@@ -18,10 +18,11 @@ const JsonTransition = observer(() => {
   const [items, setItems] = React.useState([]);
   const [page, setPage] = React.useState(1);
   const [hasMore, setHasMore] = React.useState(true);
+  // eslint-disable-next-line no-unused-vars
   const [isLoading, setIsLoading] = useState(false);
 
   const { getJsonTransitions } = useMakeStore();
-  const { addData } = useProjectStore();
+  // const { addData } = useProjectStore();
 
   const {
     toggleRightBlock,
@@ -85,11 +86,11 @@ const JsonTransition = observer(() => {
     }
   }, [page]);
 
-  const uploadNewItems = () => {
-    if (page !== 1) {
-      getItems();
-    }
-  };
+  // const uploadNewItems = () => {
+  //   if (page !== 1) {
+  //     getItems();
+  //   }
+  // };
 
   return (
     <div className={classnames('json-transition', { 'big-window': !isTimelineOpen })}>
