@@ -1,16 +1,50 @@
-import React from 'react';
+import React, { useRef, useEffect, useState } from 'react';
 import { observer } from 'mobx-react';
 import classnames from 'classnames';
 
 import CloseButton from '../common/CloseButton';
-
 import useUIStore from '../hooks/useUIStore';
-import FieldBuilder from "../form/FieldBuilder";
+import { socket } from '../../socket';
+import config from '../../config/config';
 
 const VoiceOver = observer(() => {
+  const refSelect = useRef();
+  const refStandard = useRef();
+  const refText = useRef();
+  const refButton = useRef();
   const { toggleRightBlock, isTimelineOpen } = useUIStore();
+  const [state, setState] = useState();
+  const url = config.backend.pollyUrl;
+  const auth = Buffer.from(`${config.backend.clientId}:${config.backend.clientSecret}`).toString('base64');
+
 
   const handleClose = () => toggleRightBlock(false);
+  const btnClick = () => {
+    const xmlhttp = new XMLHttpRequest();
+    xmlhttp.open('POST', url);
+    xmlhttp.setRequestHeader('Content-Type', 'application/json;charset=UTF-8');
+    xmlhttp.setRequestHeader('Authorization', `Basic ${auth}`);
+    const params = {
+      text: refText.current.value,
+      engine: refStandard.current.value,
+      voice: refSelect.current.value,
+    };
+    xmlhttp.send(JSON.stringify(params));
+  };
+
+  useEffect(() => {
+    subscribeToSocketEvent(handleSocketEvent);
+  });
+
+  const subscribeToSocketEvent = handler => {
+    socket.on('message', (event) => {
+      handler(event.message.url);
+    });
+  };
+
+  const handleSocketEvent = (msg) => {
+    setState(msg);
+  };
 
   return (
     <div className={classnames('voice-over', { 'big-window': !isTimelineOpen })}>
@@ -24,28 +58,26 @@ const VoiceOver = observer(() => {
         <div className="voice-over-options">
           <div className="voice-over-left">
             <div className="voice-over-select-wrapper">
-              <select className="voice-over-select">
-                <option value="English">English</option>
-                <option value="Spanish">Spanish</option>
+              <label>Voice</label>
+              <select ref={refSelect} className="voice-over-select" id="voice-over-select">
+                <option selected value="Salli">Salli, Female</option>
+                <option value="Joanna">Joanna, Female</option>
+                <option value="Ivy">Ivy, Female</option>
+                <option value="Kendra">Kendra, Female</option>
+                <option value="Kimberly">Kimberly, Female</option>
+                <option value="Matthew">Matthew, Male</option>
+                <option value="Justin">Justin, Male</option>
+                <option value="Joey">Joey, Male</option>
               </select>
-            </div>
-            <div className="voice-over-select-wrapper">
-              <select className="voice-over-select">
-                <option value="English">English</option>
-                <option value="Spanish">Spanish</option>
-              </select>
-            </div>
-            <div className="voice-over-select-wrapper">
-              <span className="text-settings-label">Open Link In</span>
-              {/*<FieldBuilder*/}
-              {/*  value={linkTarget || fields.linkTarget.default}*/}
-              {/*  {...fields.linkTarget}*/}
-              {/*  onChange={onChange}*/}
-              {/*/>*/}
+              <input ref={refStandard} className="voice-over-engine" value="standard" type="radio" id="standard" checked="true" />
+              <label htmlFor="standard">Standard</label>
             </div>
           </div>
           <div className="voice-over-right" />
+          <textarea ref={refText} className="voice-over-text" id="voice-over-text" cols="30" rows="10" />
         </div>
+        <audio controls="controls" autoPlay="autoplay" src={state} />
+        <input ref={refButton} id="voice-over-submit-button" type="submit" value="get voice" className="voice-over-submit-button" onClick={btnClick} />
       </div>
       <CloseButton onClick={handleClose} />
     </div>
@@ -53,4 +85,3 @@ const VoiceOver = observer(() => {
 });
 
 export default VoiceOver;
-{ /* <input className="voice-over-input"/> */ }
