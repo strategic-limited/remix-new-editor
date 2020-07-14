@@ -13,6 +13,7 @@ import { BACKGROUND_COLOR, POPCORN_ELEMENT_TYPES } from '../../../../lib/constan
 import { iconAlignmentAdvanced } from '../../../../lib/constants/settings/vrtext-element';
 import fonts from '../../../../lib/constants/fonts';
 import { tabItems } from '../../../../lib/constants/library';
+import useUIStore from '../../../hooks/useUIStore';
 // import useModalStore from '../../../hooks/useModalStore';
 // import {
 //   CROP_RECOMMENDED_RESOLUTION,
@@ -22,6 +23,8 @@ import { tabItems } from '../../../../lib/constants/library';
 const StylesTab = ({ values, fields, onChange, type, showedForm, onClose }) => {
   const [isDisabledUploadLogo, setIsDisabledUploadLogo] = useState(false);
   const [isDisabledUploadImage, setIsDisabledUploadImage] = useState(false);
+
+  const { openAnimation } = useUIStore();
 
   // const { openCropper } = useModalStore();
   //
@@ -42,6 +45,11 @@ const StylesTab = ({ values, fields, onChange, type, showedForm, onClose }) => {
   const onUploadBrandLogo = (item, ext) => {
     onUploadedImage(item, ext,
       fields.brandLogoSrc.name);
+  };
+
+  const openLibrary = () => {
+    onClose();
+    openAnimation();
   };
 
   const handleChangeColor = (rgbColor) => {
@@ -238,13 +246,17 @@ const StylesTab = ({ values, fields, onChange, type, showedForm, onClose }) => {
               {...fields.btnBottomBorder}
               onChange={handleChangeColor}
             />
-            <FieldBuilder
-              value={values.transition ?? fields.transition.default}
-              {...fields.transition}
-              onChange={onChange}
-              className="container-transition-list"
-              labelClassName="form-control-label"
-            />
+            {/* <FieldBuilder */}
+            {/* value={values.transition ?? fields.transition.default} */}
+            {/* {...fields.transition} */}
+            {/* onChange={onChange} */}
+            {/* className="container-transition-list" */}
+            {/* labelClassName="form-control-label" */}
+            {/* /> */}
+            <div className="text-transform-container-transition">
+              <span className="text-settings-label">Animations</span>
+              <button className="btn-library" onClick={() => openLibrary()}>Open Library</button>
+            </div>
           </div>
         </div>
       </div>
