@@ -40,7 +40,6 @@ const VoiceOver = observer(() => {
 
   const subscribeToSocketEvent = handler => {
     socket.on('message', (event) => {
-      console.log(event)
       handler(event.message.url);
     });
   };
