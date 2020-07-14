@@ -23,11 +23,13 @@ const VoiceOver = observer(() => {
     const xmlhttp = new XMLHttpRequest();
     xmlhttp.open('POST', url);
     xmlhttp.setRequestHeader('Content-Type', 'application/json;charset=UTF-8');
-    xmlhttp.setRequestHeader('Authorization', `Basic ${auth}`);
+    xmlhttp.setRequestHeader('Authorization', `Client ${auth}`);
     const params = {
       text: refText.current.value,
       engine: refStandard.current.value,
       voice: refSelect.current.value,
+      client_id: config.backend.clientId,
+      client_secret: config.backend.clientSecret,
     };
     xmlhttp.send(JSON.stringify(params));
   };
@@ -38,6 +40,7 @@ const VoiceOver = observer(() => {
 
   const subscribeToSocketEvent = handler => {
     socket.on('message', (event) => {
+      console.log(event)
       handler(event.message.url);
     });
   };

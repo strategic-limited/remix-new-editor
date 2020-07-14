@@ -6,14 +6,10 @@ const auth = Buffer.from(`${backend.clientId}:${backend.clientSecret}`).toString
 
 export const socket = io(config.loginServer.url, { query: { authorization: `Client ${auth}` }, transports: ['websocket'] });
 
-console.log(socket.request); // false
+console.log(socket.connected); // false
 
-socket.on('connection', () => {
+socket.on('connect', () => {
   console.log(socket.connected); // true
-});
-
-socket.on('message', (data) => {
-  console.log('DATA', data);
 });
 
 socket.on('disconnect', () => {
