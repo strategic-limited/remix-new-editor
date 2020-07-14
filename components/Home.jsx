@@ -9,6 +9,7 @@ import Loader from './common/Loader';
 import Canvas from './Canvas';
 import Timeline from './Timeline';
 import Library from './media/Library';
+import BlendModeLibrary from './media/BlendModeLibrary';
 import Stickers from './media/Stickers';
 import LowerThirds from './media/LowerThirds';
 import Toolbar from './common/toolbar/Toolbar';
@@ -25,6 +26,8 @@ import useUIStore from './hooks/useUIStore';
 import useUserStore from './hooks/useUserStore';
 
 import toolbarItems from '../lib/generators/toolbarItemsGenerator';
+
+import Warning from './common/snackBars/Warning';
 
 import { CANVAS_SIZES } from '../lib/constants/media';
 import { DEFAULT_RATIO } from '../lib/constants/project';
@@ -49,6 +52,7 @@ const Home = observer(() => {
     templateGeneratorEnabled,
     linkedinEnabled,
     ctaEnabled,
+    blendModeEnabled,
   } = userStore;
   const uiStore = useUIStore();
   const { openModal, closeModal } = useModalStore();
@@ -100,6 +104,7 @@ const Home = observer(() => {
     openCTA,
     openVoiceOver,
     toggleRightBlock,
+    openBlendMode,
   } = uiStore;
 
   const {
@@ -112,6 +117,7 @@ const Home = observer(() => {
     modified,
     addRetargetForm,
     releaseElement,
+    warning,
   } = projectStore;
 
   const SecondaryWindow = React.useMemo(() => {
@@ -142,6 +148,9 @@ const Home = observer(() => {
       case WINDOW_TYPES.CTA: {
         return <CallToAction />;
       }
+      case WINDOW_TYPES.BLEND_MODE_LIBRARY: {
+        return <BlendModeLibrary />;
+      }
       case WINDOW_TYPES.VOICE_OVER: {
         return <VoiceOver />;
       }
@@ -168,6 +177,7 @@ const Home = observer(() => {
         openCTA,
         openVoiceOver,
         toggleRightBlock,
+        openBlendMode,
       },
       project: {
         allowedSocials,
@@ -184,6 +194,7 @@ const Home = observer(() => {
         presetsEnabled,
         linkedinEnabled,
         ctaEnabled,
+        blendModeEnabled,
       },
     });
     return items && items.length ? items : [];
@@ -243,6 +254,7 @@ const Home = observer(() => {
           </Grid>
         </div>
       )}
+      {warning && <Warning message={warning} />}
     </React.Fragment>
   );
 });

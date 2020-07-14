@@ -122,6 +122,11 @@ export default class UIStore {
   };
 
   @action
+  openBlendMode = (type) => {
+    this.secondaryWindowType = type;
+  };
+
+  @action
   openVoiceOver = (type) => {
     this.secondaryWindowType = type;
   };
