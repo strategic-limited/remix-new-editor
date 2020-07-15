@@ -69,8 +69,10 @@
       }
 
       &.popcorn-timeline-icon,
-      &.popcorn-pause-end,
-      &.popcorn-pause {
+      &.popcorn-pausePlugin-end,
+      &.popcorn-pausePlugin,
+      &.popcorn-loopPlugin,
+      &.popcorn-loopPlugin-end {
         width: 1rem;
         min-width: 1rem;
         height: auto;
@@ -93,7 +95,9 @@
   }
 }
 
-.popcorn-pause-element, .popcorn-skip-element {
+.popcorn-pausePlugin-element,
+.popcorn-loopPlugin-element,
+.popcorn-skip-element {
   justify-content: space-between;
 }
 
