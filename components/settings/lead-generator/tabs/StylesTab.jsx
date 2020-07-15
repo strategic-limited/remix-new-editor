@@ -48,7 +48,7 @@ const StylesTab = ({ values, fields, onChange, type, showedForm, onClose }) => {
   };
 
   const openLibrary = () => {
-    onClose();
+    // onClose();
     openAnimation();
   };
 
