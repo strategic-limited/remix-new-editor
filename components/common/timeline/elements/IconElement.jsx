@@ -19,7 +19,7 @@ const IconElement = React.forwardRef(({ item, onSelect, ...rest }, ref) => {
   return (
     <Grid
       container
-      className={classnames(('popcorn-element icon-element'), `popcorn-${item.type}-element`)}
+      className={classnames('popcorn-element', 'icon-element', `popcorn-${item.type}-element`)}
       onClick={onSelect}
       ref={ref}
       title={item.title || item.htmlText || item.type}
@@ -27,7 +27,7 @@ const IconElement = React.forwardRef(({ item, onSelect, ...rest }, ref) => {
       {...rest}
     >
       {icon && (
-        <div className={classnames('inner-wrapper', `popcorn-timeline-icon`)}>
+        <div className={classnames('inner-wrapper', 'popcorn-timeline-icon')}>
           <SVGInline
             className="icon-btn"
             classSuffix="--inline"
@@ -39,7 +39,7 @@ const IconElement = React.forwardRef(({ item, onSelect, ...rest }, ref) => {
       <div className="popcorn-element-title">
         {POPCORN_ELEMENT_LABELS[item.type]}
       </div>
-      <div className={classnames('inner-wrapper', `popcorn-timeline-icon`)}>
+      <div className={classnames('inner-wrapper', 'popcorn-timeline-icon')}>
         {
           defaultIcon &&
             item[DEFAULT_FIELD[item.type]] === DEFAULT_SETTINGS[item.type][DEFAULT_FIELD[item.type]]
