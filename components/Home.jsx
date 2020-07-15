@@ -110,6 +110,7 @@ const Home = observer(() => {
     modified,
     addRetargetForm,
     releaseElement,
+    element,
   } = projectStore;
 
   const SecondaryWindow = React.useMemo(() => {
@@ -118,7 +119,12 @@ const Home = observer(() => {
         return <SettingsEditor />;
       }
       case WINDOW_TYPES.ANIMATION: {
-        return <AnimationList onSelect={(item, type) => updateAnimation(type, item)} />;
+        return (
+          <AnimationList
+            onSelect={(item, type) => updateAnimation(type, item)}
+            element={element}
+          />
+        );
       }
       case WINDOW_TYPES.VIDEO:
       case WINDOW_TYPES.AUDIO:
@@ -144,7 +150,7 @@ const Home = observer(() => {
         return null;
       }
     }
-  }, [secondaryWindowType, updateAnimation]);
+  }, [secondaryWindowType, updateAnimation, element]);
 
   const toolbarContent = React.useMemo(() => {
     const items = toolbarItems({
