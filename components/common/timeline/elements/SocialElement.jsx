@@ -6,30 +6,27 @@ import SVGInline from 'react-svg-inline';
 import PropTypes from '../../../../lib/PropTypes';
 import socialIcon from '../../../../public/static/svgImages/popcorn/social.svg';
 
-const IconElement = React.forwardRef(({ item, onSelect, ...rest }, ref) => {
-  console.log(item);
-  return (
-    <Grid
-      container
-      className="popcorn-element icon-element"
-      onClick={onSelect}
-      ref={ref}
-      title={item.title || item.htmlText || item.type}
-      tabIndex={-1}
-      {...rest}
-    >
-      <div className={classnames('inner-wrapper', 'popcorn-social')}>
-        <SVGInline
-          className="icon-btn"
-          classSuffix="--inline"
-          svg={socialIcon}
-          cleanup={['title']}
-        />
-      </div>
-      {item.title}
-    </Grid>
-  );
-});
+const IconElement = React.forwardRef(({ item, onSelect, ...rest }, ref) => (
+  <Grid
+    container
+    className="popcorn-element icon-element"
+    onClick={onSelect}
+    ref={ref}
+    title={item.title || item.htmlText || item.type}
+    tabIndex={-1}
+    {...rest}
+  >
+    <div className={classnames('inner-wrapper', 'popcorn-social')}>
+      <SVGInline
+        className="icon-btn"
+        classSuffix="--inline"
+        svg={socialIcon}
+        cleanup={['title']}
+      />
+    </div>
+    {item.title}
+  </Grid>
+));
 
 IconElement.propTypes = {
   item: PropTypes.shape({
