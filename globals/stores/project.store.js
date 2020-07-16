@@ -348,10 +348,12 @@ export default class ProjectStore extends BaseStore {
     }
     if (this.retarget && elementId === this.retarget.id) {
       this.modified = true;
-      this.retarget.options = {
-        ...this.retarget.options,
-        ...options,
-      };
+      if (!options.animation) {
+        this.retarget.options = {
+          ...this.retarget.options,
+          ...options,
+        };
+      }
       // eslint-disable-next-line no-underscore-dangle
       this.retarget._update(this.retarget, options);
     } else {
@@ -442,8 +444,12 @@ export default class ProjectStore extends BaseStore {
     }
   };
 
+  @action
   updateAnimation = async (type, animationName = NONE_CLASS) => {
-    const oldAnimation = this.element && this.element.popcornOptions.animation;
+    const isRetarget = this.retarget && this.retarget.id
+      && this.retarget.id === this.activeElementId;
+    const oldAnimation = isRetarget ? this.retarget.options.animation
+      : (this.element && this.element.popcornOptions.animation);
     const durationOut = 1;
 
     const animation = {
@@ -455,7 +461,8 @@ export default class ProjectStore extends BaseStore {
       },
     };
 
-    if (type === ANIMATION_TYPES.OUT && animationName !== NONE_CLASS) {
+    if (type === ANIMATION_TYPES.OUT && animationName !== NONE_CLASS
+      && !isRetarget) {
       const layerElements = this.elements.filter(el => el.track === this.element.track
         && el.popcornOptions.start > this.element.popcornOptions.end);
 

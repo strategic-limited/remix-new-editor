@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { observer } from 'mobx-react';
 import { useRouter } from 'next/router';
 import Grid from '@material-ui/core/Grid';
@@ -111,7 +111,20 @@ const Home = observer(() => {
     addRetargetForm,
     releaseElement,
     element,
+    retarget,
+    activeElementId,
   } = projectStore;
+
+  const currentElement = useMemo(() => {
+    if (retarget) {
+      if (retarget.id !== activeElementId) {
+        return element;
+      } else {
+        return { ...retarget, popcornOptions: retarget.options };
+      }
+    }
+    return element;
+  }, [element, retarget, activeElementId]);
 
   const SecondaryWindow = React.useMemo(() => {
     switch (secondaryWindowType) {
@@ -122,7 +135,7 @@ const Home = observer(() => {
         return (
           <AnimationList
             onSelect={(item, type) => updateAnimation(type, item)}
-            element={element}
+            element={currentElement}
           />
         );
       }
@@ -150,7 +163,7 @@ const Home = observer(() => {
         return null;
       }
     }
-  }, [secondaryWindowType, updateAnimation, element]);
+  }, [secondaryWindowType, updateAnimation, currentElement]);
 
   const toolbarContent = React.useMemo(() => {
     const items = toolbarItems({

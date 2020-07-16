@@ -11,24 +11,19 @@ import AnimationPreview from '../common/AnimationPreview';
 import CloseButton from '../common/CloseButton';
 
 const AnimationList = observer(({ onSelect, element }) => {
-  const { toggleRightBlock } = useUIStore();
+  const { closeAnimationLibrary } = useUIStore();
 
   const animationGroups = React.useMemo(() => ANIMATION_GROUPS[element.type]
     || Object.values(ANIMATION_TYPES), [element]);
 
-  const selected = React.useMemo(() => {
-    if (!element.popcornOptions.animation) {
-      return {};
-    }
-    return {
-      [ANIMATION_TYPES.IN]: element.popcornOptions.animation.in
-      && element.popcornOptions.animation.in.type,
-      [ANIMATION_TYPES.IDLE]: element.popcornOptions.animation.idle
-      && element.popcornOptions.animation.idle.type,
-      [ANIMATION_TYPES.OUT]: element.popcornOptions.animation.out
-      && element.popcornOptions.animation.out.type,
-    };
-  }, [element]);
+  const selected = element.popcornOptions.animation ? {
+    [ANIMATION_TYPES.IN]: element.popcornOptions.animation.in
+    && element.popcornOptions.animation.in.type,
+    [ANIMATION_TYPES.IDLE]: element.popcornOptions.animation.idle
+    && element.popcornOptions.animation.idle.type,
+    [ANIMATION_TYPES.OUT]: element.popcornOptions.animation.out
+    && element.popcornOptions.animation.out.type,
+  } : {};
 
   const block = React.useCallback((type) => (
     <div key={type} className="animation-block">
@@ -52,7 +47,7 @@ const AnimationList = observer(({ onSelect, element }) => {
       <div className="animation-blocks">
         {animationGroups.map((type => block(type)))}
       </div>
-      <CloseButton onClick={() => toggleRightBlock(false)} />
+      <CloseButton onClick={() => closeAnimationLibrary()} />
     </div>
   );
 },
