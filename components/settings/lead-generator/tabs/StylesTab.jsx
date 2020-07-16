@@ -47,11 +47,6 @@ const StylesTab = ({ values, fields, onChange, type, showedForm, onClose }) => {
       fields.brandLogoSrc.name);
   };
 
-  const openLibrary = () => {
-    // onClose();
-    openAnimation();
-  };
-
   const handleChangeColor = (rgbColor) => {
     if (Object.keys(rgbColor).join() === BACKGROUND_COLOR && values.backgroundImage) {
       onChange({ [Object.keys(rgbColor).join()]: rgba2hex(Object.values(rgbColor).join()), backgroundImage: '' });
@@ -255,7 +250,7 @@ const StylesTab = ({ values, fields, onChange, type, showedForm, onClose }) => {
             {/* /> */}
             <div className="text-transform-container-transition">
               <span className="text-settings-label">Animations</span>
-              <button className="btn-library" onClick={() => openLibrary()}>Open Library</button>
+              <button className="btn-library" onClick={() => openAnimation()}>Open Library</button>
             </div>
           </div>
         </div>
