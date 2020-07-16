@@ -215,15 +215,8 @@ const StylesTab = ({ values, fields, onChange, type, showedForm, onClose }) => {
               {...fields.btnBottomBorder}
               onChange={handleChangeColor}
             />
-            {/* <FieldBuilder */}
-            {/* value={values.transition ?? fields.transition.default} */}
-            {/* {...fields.transition} */}
-            {/* onChange={onChange} */}
-            {/* className="container-transition-list" */}
-            {/* labelClassName="form-control-label" */}
-            {/* /> */}
-            <div className="text-transform-container-transition">
-              <span className="text-settings-label">Animations</span>
+            <div className="container-transition">
+              <span className="form-control-label">Animations</span>
               <button className="btn-library" onClick={() => openAnimation()}>Open Library</button>
             </div>
           </div>
