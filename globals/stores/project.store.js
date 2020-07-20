@@ -33,7 +33,6 @@ import { NUMBER_OF_STEPS } from '../../lib/constants/actions';
 import { showInfo } from '../../lib/services/alertService';
 import {
   FORM_ONE_LG,
-  INFO_POPUP_RETARGET,
   WARNING_OPACITY,
 } from '../../lib/constants/text-info';
 
@@ -346,9 +345,6 @@ export default class ProjectStore extends BaseStore {
 
   @action
   addRetargetForm = ({ kind }) => {
-    if (this.retarget && this.retarget.kind && kind !== this.retarget.kind) {
-      showInfo(INFO_POPUP_RETARGET[kind], INFO_POPUP_RETARGET.title);
-    }
     if (!this.retarget || (this.retarget && !this.retarget.id)) {
       this.createRetargetForm();
     }
