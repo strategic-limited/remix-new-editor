@@ -16,10 +16,9 @@ export const initializeSockets = (authToken) => {
     socketInstance.emit('join-room', { room: payload.data.userId });
   });
 
-  socketInstance.on('disconnect', (payload) => {
-    (typeof payload === 'string')
-      ? console.info(payload)
-      : socketInstance.emit('leave-room', { room: payload.data.userId });
-  });
+  socketInstance.on('disconnect', (payload) => ((typeof payload === 'string')
+    ? console.info(payload)
+    : socketInstance.emit('leave-room', { room: payload.data.userId })),
+  );
   socket.instance = socketInstance;
 };
