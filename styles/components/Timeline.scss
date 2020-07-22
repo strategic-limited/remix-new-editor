@@ -68,11 +68,7 @@
         align-items: center;
       }
 
-      &.popcorn-timeline-icon,
-      &.popcorn-pausePlugin-end,
-      &.popcorn-pausePlugin,
-      &.popcorn-loopPlugin,
-      &.popcorn-loopPlugin-end {
+      &.popcorn-timeline-icon {
         width: 1rem;
         min-width: 1rem;
         height: auto;
