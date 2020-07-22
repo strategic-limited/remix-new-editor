@@ -60,6 +60,12 @@ const VoiceOver = observer(() => {
         <div className="voice-over-options">
           <div className="voice-over-left">
             <div className="voice-over-select-wrapper">
+              <select ref={refSelect} className="voice-over-select">
+                <option selected value="Salli">Salli, Female</option>
+                <option value="Joanna">Joanna, Female</option>
+              </select>
+            </div>
+            <div className="voice-over-select-wrapper">
               <label>Voice</label>
               <select ref={refSelect} className="voice-over-select" id="voice-over-select">
                 <option selected value="Salli">Salli, Female</option>
@@ -71,15 +77,51 @@ const VoiceOver = observer(() => {
                 <option value="Justin">Justin, Male</option>
                 <option value="Joey">Joey, Male</option>
               </select>
-              <input ref={refStandard} className="voice-over-engine" value="standard" type="radio" id="standard" checked="true" />
-              <label htmlFor="standard">Standard</label>
+            </div>
+            <div className="voice-over-radio-group">
+              <div className="voice-over-check">
+                <label htmlFor="standard">Standart Voice</label>
+                <input
+                  ref={refStandard}
+                  className="voice-over-engine"
+                  value="standard"
+                  type="radio"
+                  id="standard"
+                  checked="true"
+                  name="voice"
+                />
+              </div>
+              <div className="voice-over-check">
+                <label htmlFor="pro">PRO Voice</label>
+                <input
+                  className="voice-over-engine"
+                  value="standard"
+                  type="radio"
+                  id="pro"
+                  name="voice"
+                />
+              </div>
+            </div>
+            <button className="btn-custom">Personalize Voice</button>
+          </div>
+          <div className="voice-over-right">
+            <div className="voice-over-text-wrapper">
+              <label htmlFor="voice-over-text">Text</label>
+              <textarea
+                ref={refText}
+                className="voice-over-text"
+                id="voice-over-text"
+                cols="10"
+                rows="5"
+              />
+            </div>
+            <div className="voice-over-btn-group">
+              <button className="btn-custom">GET VOICE</button>
+              <button className="btn-custom">Open Library</button>
             </div>
           </div>
-          <div className="voice-over-right" />
-          <textarea ref={refText} className="voice-over-text" id="voice-over-text" cols="30" rows="10" />
         </div>
-        <audio controls="controls" autoPlay="autoplay" src={state} />
-        <input ref={refButton} id="voice-over-submit-button" type="submit" value="get voice" className="voice-over-submit-button" onClick={btnClick} />
+        {/*<input ref={refButton} id="voice-over-submit-button" type="submit" value="get voice" className="voice-over-submit-button" onClick={btnClick} />*/}
       </div>
       <CloseButton onClick={handleClose} />
     </div>
