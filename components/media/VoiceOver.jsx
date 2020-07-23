@@ -4,7 +4,7 @@ import classnames from 'classnames';
 
 import CloseButton from '../common/CloseButton';
 import useUIStore from '../hooks/useUIStore';
-import { socket } from '../../socket';
+import { socket } from '../../globals/socket-io';
 import config from '../../config/config';
 
 const VoiceOver = observer(() => {
@@ -39,8 +39,8 @@ const VoiceOver = observer(() => {
   });
 
   const subscribeToSocketEvent = handler => {
-    socket.on('message', (event) => {
-      handler(event.message.url);
+    socket.instance.on('voice-over-ready', (event) => {
+      handler(event.url);
     });
   };
 

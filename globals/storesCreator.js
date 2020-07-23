@@ -12,6 +12,7 @@ import UIStore from './stores/ui.store';
 import PresetStore from './stores/preset.store';
 import MakeStore from './stores/make.store';
 import WhiteLabelManager from '../lib/white-label/manager';
+import { initializeSockets } from './socket-io';
 
 let creator = null;
 let stores = null;
@@ -91,6 +92,7 @@ class Creator {
       () => this.refreshToken(),
     );
     this.assetsRequest = requestCreator(common.assetsPath, this.authorization, isServer, () => {});
+    initializeSockets(this.authorization);
   }
 
   async refreshToken() {
