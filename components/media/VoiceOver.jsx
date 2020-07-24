@@ -61,8 +61,8 @@ const VoiceOver = observer(() => {
           <div className="voice-over-left">
             <div className="voice-over-select-wrapper">
               <select ref={refSelect} className="voice-over-select">
-                <option selected value="Salli">Salli, Female</option>
-                <option value="Joanna">Joanna, Female</option>
+                <option selected value="English">English</option>
+                <option value="Russian">Russian</option>
               </select>
             </div>
             <div className="voice-over-select-wrapper">
@@ -115,6 +115,7 @@ const VoiceOver = observer(() => {
                 rows="5"
               />
             </div>
+
             <div className="voice-over-btn-group">
               <button className="btn-custom">GET VOICE</button>
               <button className="btn-custom">Open Library</button>
