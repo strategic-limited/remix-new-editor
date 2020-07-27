@@ -410,9 +410,17 @@ export default class ProjectStore extends BaseStore {
         const newOptions = {};
         if (start !== undefined && start !== element.popcornOptions.start) {
           newOptions.start = start;
+          if (start > element.popcornOptions.end) {
+            newOptions.start = element.popcornOptions.end;
+            newOptions.end = start;
+          }
         }
         if (end !== undefined && end !== element.popcornOptions.end) {
           newOptions.end = end;
+          if (end < element.popcornOptions.start) {
+            newOptions.end = element.popcornOptions.start;
+            newOptions.start = end;
+          }
         }
         if (duration !== undefined && duration !== element.popcornOptions.duration) {
           newOptions.duration = duration;
