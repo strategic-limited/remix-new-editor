@@ -1,11 +1,27 @@
 .voice-over {
-  position: relative;
+  //position: relative;
+  //max-width: 31.75rem;
+  //height: 53vh;
+  //background: #1C1C26;
+  //transition: 0.3s all;
+  //padding-bottom: 35px;
+  //font-size: 0.875rem;
+
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  width: 100%;
   max-width: 31.75rem;
-  height: 53vh;
-  background: #1C1C26;
+  height: $toolbarHeight - 5vh;
+  background: $light-twinlight;
   transition: 0.3s all;
-  padding-bottom: 35px;
-  font-size: 0.875rem;
+
+  .btn-custom {
+    width: 100%;
+  }
 
   label {
     margin: 0;
@@ -25,6 +41,7 @@
     align-items: center;
   }
   &-content-wrapper {
+    @include tiny-scrollbar;
     padding: 1rem;
   }
 
@@ -44,15 +61,38 @@
 
   &-left {
     width: 48%;
+
+    .btn-custom {
+      margin-top: 1rem;
+    }
   }
 
-  &-select-wrapper {
-  }
+  //&-select-wrapper {
+  //  text-align: left;
+  //
+  //  & + & {
+  //    margin-top: 1rem;
+  //  }
+  //
+  //  .select-label-top {
+  //    margin-bottom: 1rem;
+  //  }
+  //}
 
   &-select {
     width: 100%;
-    &:after {
+    text-align: left;
 
+    & + & {
+      margin-top: 1rem;
+    }
+
+    .select-label-top {
+      margin-bottom: 1rem;
+    }
+
+    .select-element {
+      min-width: 0;
     }
   }
 
@@ -63,6 +103,22 @@
   &-text {
     display: block;
     width: 100%;
+    margin-bottom: 1rem;
+  }
+
+  &-radio-container {
+    width: 100%;
+
+    &.MuiFormControl-root {
+      margin-top: 1rem;
+    }
+  }
+
+  &-radio {
+
+    label {
+      justify-content: space-between;
+    }
   }
 
   &-radio-group {
@@ -75,8 +131,61 @@
     align-items: center;
   }
 
-  &-btn-group {
+  &-loader-btn-group-wrapper {
     margin-top: 1rem;
+    display: flex;
+  }
+
+  &-loader, &-btn-group {
+    width: 50%;
+  }
+
+  &-btn-group {
+
+    .btn-custom + .btn-custom {
+      margin-top: 1rem;
+    }
+  }
+
+  .MuiIconButton-label {
+
+    &:hover {
+
+      .radio-button-icon {
+        border-color: #EB5054;
+      }
+    }
+  }
+
+  .radio-button-icon {
+    width: 1.07rem;
+    height: 1.07rem;
+    background-color: #131319;
+    display: inline-block;
+    border: 0.055rem solid;
+    border-color: #999;
+    border-radius: 0.175rem;
+
+    &:after {
+      content: "";
+      width: 0.205rem;
+      height: 0.205rem;
+      display: inline-block;
+      border-radius: 50%;
+      background-color: #ffffff;
+      z-index: 1;
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+    }
+
+    &.icon-svg-checked {
+      border-color: #EB5054;
+
+      &:after {
+        background-color: #EB5054;
+      }
+    }
   }
 
   &-items {
@@ -110,6 +219,25 @@
 
     }
   }
+
+  .btn-open-library {
+    background: none;
+    border: 1px solid #EB5054;
+  }
+
+  @media screen and (max-width: 991px) {
+    &-options {
+      flex-direction: column;
+    }
+
+    &-right, &-left {
+      width: 100%;
+    }
+
+    &-right {
+      margin-top: 1rem;
+    }
+  }
 }
 
 @media screen and (max-width: 1200px) {
@@ -117,11 +245,4 @@
   }
 }
 
-@media screen and (max-width: 1000px) {
-  .library-voice-over-item {
-  }
 
-  .library-voice-over-item {
-
-  }
-}
