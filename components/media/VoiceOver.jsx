@@ -103,6 +103,7 @@ const VoiceOver = observer(() => {
               containerClassName="voice-over-radio-container"
               radioClassName="voice-over-radio"
               onChange={(e) => setValueRadio(e)}
+              column
             />
             <button className="btn-custom">Personalize Voice</button>
           </div>
