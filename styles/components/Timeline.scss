@@ -68,14 +68,21 @@
         align-items: center;
       }
 
-
       &.popcorn-social,
       &.popcorn-pausePlugin-end,
       &.popcorn-pausePlugin,
       &.popcorn-loopPlugin,
-      &.popcorn-loopPlugin-end {
+      &.popcorn-loopPlugin-end,
+      &.popcorn-timeline-icon {
 
         width: 1rem;
+        min-width: 1rem;
+        height: auto;
+        margin: auto 0.2rem;
+      }
+      &.popcorn-overlay {
+        width: 1rem;
+        min-width: 1rem;
         height: auto;
         margin: auto 0.2rem;
       }
@@ -89,9 +96,17 @@
       }
     }
   }
+
+  &-title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
 }
 
-.popcorn-pausePlugin-element, .popcorn-loopPlugin-element {
+.popcorn-pausePlugin-element,
+.popcorn-loopPlugin-element,
+.popcorn-skip-element,
+.popcorn-json-transition-element {
   justify-content: space-between;
 }
 
@@ -137,6 +152,7 @@
   .popcorn-element {
     border: none;
     align-items: center;
+    flex-wrap: nowrap;
   }
 
   .popcorn-element-part {
