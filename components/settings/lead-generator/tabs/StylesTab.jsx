@@ -82,7 +82,7 @@ const StylesTab = ({ kindRetarget, values, fields, onChange, type, showedForm, o
           />
           <DropButton
             onUploaded={(item, ext) => { onUploadBrandLogo(item, ext); }}
-            type={ASSET_TYPES.IMAGE}
+            mediaType={ASSET_TYPES.IMAGE}
             isDisabled={isDisabledUploadLogo}
             startUpload={() => setIsDisabledUploadLogo(true)}
             endUpload={() => setIsDisabledUploadLogo(false)}
@@ -109,7 +109,7 @@ const StylesTab = ({ kindRetarget, values, fields, onChange, type, showedForm, o
             onUploaded={(item, ext) => {
               onUploadedImage(item, ext, fields.backgroundImage.name);
             }}
-            type={ASSET_TYPES.IMAGE}
+            mediaType={ASSET_TYPES.IMAGE}
             isDisabled={isDisabledUploadImage}
             optionName={fields.backgroundImage.name}
             startUpload={() => setIsDisabledUploadImage(true)}

@@ -153,7 +153,7 @@ const SettingPanel = observer(() => {
           <div className="settings__row-block">
             <DropButton
               onUploaded={onUploadedImage}
-              type={ASSET_TYPES.IMAGE}
+              mediaType={ASSET_TYPES.IMAGE}
               isDisabled={isDisabledUpload}
               startUpload={() => setIsDisabledUpload(true)}
               endUpload={() => setIsDisabledUpload(false)}

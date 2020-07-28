@@ -4,10 +4,10 @@ import lottie from 'lottie-web';
 import mediaConstants from '../../../lib/constants/media';
 import { POPCORN_ELEMENT_TYPES } from '../../../lib/constants/popcorn';
 import { loadUrl } from '../../../lib/requestCreator';
+import { DROP_BUTTON } from '../../../lib/constants/forms';
 
 import PropTypes from '../../../lib/PropTypes';
 import FieldBuilder from '../../form/FieldBuilder';
-import DropButton from '../../media/DropButton';
 
 const Basic = ({ options, update, fields, onChange, ...props }) => {
   const [isDisabled, setIsDisabled] = useState(false);
@@ -41,21 +41,26 @@ const Basic = ({ options, update, fields, onChange, ...props }) => {
   // ToDo move dropzone to manifest.
   return (
     <div className={`inputs-${options.type}-wrapper`}>
-      {update && (options.type === POPCORN_ELEMENT_TYPES.JSON_TRANSITION
-        || options.type === POPCORN_ELEMENT_TYPES.JSON_ANIMATION) && (
-        <DropButton
-          accept={[mediaConstants.JSON_CONTENT_TYPE]}
-          type={mediaConstants.JSON_CONTENT_TYPE}
-          onUploaded={onUploaded}
-          startUpload={() => processUpload(true)}
-          endUpload={() => processUpload(false)}
-          multiple={false}
-          needSaveAsset={false}
-          isDisabled={isDisabled}
-        />
-      )}
       {fields && Object.keys(fields).map(key => {
         const { label, type, ...fieldProps } = fields[key];
+        if (type === DROP_BUTTON) {
+          return (
+            <FieldBuilder
+              {...fieldProps}
+              {...props}
+              type={type}
+              key={key}
+              accept={[mediaConstants.JSON_CONTENT_TYPE]}
+              mediaType={mediaConstants.JSON_CONTENT_TYPE}
+              onUploaded={onUploaded}
+              startUpload={() => processUpload(true)}
+              endUpload={() => processUpload(false)}
+              multiple={false}
+              needSaveAsset={false}
+              isDisabled={isDisabled}
+            />
+          );
+        }
         return (
           <FieldBuilder
             {...fieldProps}

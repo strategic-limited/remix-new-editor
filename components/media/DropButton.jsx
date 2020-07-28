@@ -14,7 +14,7 @@ const DropButton = (
   {
     accept,
     onUploaded,
-    type,
+    mediaType,
     startUpload,
     endUpload,
     isDisabled,
@@ -33,7 +33,7 @@ const DropButton = (
     Promise.all(acceptedFiles.map(async data => {
       const asset = await uploadMedia({ data });
       if (needSaveAsset) {
-        const element = await storeAsset(asset, type.toUpperCase());
+        const element = await storeAsset(asset, mediaType.toUpperCase());
         elements.push(element);
       } else {
         elements.push(asset);
@@ -76,7 +76,7 @@ const DropButton = (
 
 DropButton.propTypes = {
   onUploaded: PropTypes.func.isRequired,
-  type: PropTypes.string.isRequired,
+  mediaType: PropTypes.string.isRequired,
   startUpload: PropTypes.func,
   endUpload: PropTypes.func,
   isDisabled: PropTypes.bool,
