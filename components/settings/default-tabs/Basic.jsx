@@ -1,13 +1,11 @@
 import React, { useState } from 'react';
 import lottie from 'lottie-web';
 
-import mediaConstants from '../../../lib/constants/media';
 import { POPCORN_ELEMENT_TYPES } from '../../../lib/constants/popcorn';
 import { loadUrl } from '../../../lib/requestCreator';
 
 import PropTypes from '../../../lib/PropTypes';
 import FieldBuilder from '../../form/FieldBuilder';
-import DropButton from '../../media/DropButton';
 
 const Basic = ({ options, update, fields, onChange, ...props }) => {
   const [isDisabled, setIsDisabled] = useState(false);
