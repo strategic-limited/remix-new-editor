@@ -9,6 +9,10 @@ import config from '../../config/config';
 import FormTextArea from '../form/FormTextArea';
 import FormSelect from '../form/FormSelect';
 import FormRadioButton from '../form/FormRadioButton';
+// import SVGInline from 'react-svg-inline';
+// import trashIcon from '../../public/static/svgImages/common/trash.svg';
+// import svgVoice from '../../public/static/svgImages/common/voice.svg';
+// import FormTextField from '../form/FormTextField';
 
 const VoiceOver = observer(() => {
   const refSelect = useRef();
@@ -42,7 +46,7 @@ const VoiceOver = observer(() => {
   });
 
   const subscribeToSocketEvent = handler => {
-    socket.instance.on('voice-over-ready', (event) => {
+    socket.instance.on('text-to-speech__ready', (event) => {
       handler(event.url);
     });
   };
@@ -52,11 +56,16 @@ const VoiceOver = observer(() => {
   };
 
   const [valueTextarea, setValueTextarea] = useState(null)
+  const [valueSelect, setValueSelect] = useState(2)
   const selectItems = [
-    { value: 'First item' },
-    { value: 'Second item' },
-    { value: 'New item' },
+    { label: 'First item', value: 1 },
+    { label: 'Second item', value: 2 },
+    { label: 'New item', value: 3 },
   ];
+  const onChange = v => {
+    const item = selectItems.filter(item => item.value === v)
+    setValueSelect(item.value)
+  }
   const radioArr = [
     {
       value: 'item-1',
@@ -74,58 +83,90 @@ const VoiceOver = observer(() => {
     }
   ]
 
-  const [valueRadio, setValueRadio] = React.useState('female');
+  const [valueRadio, setValueRadio] = useState('item-1');
+  // const [valueInput, setValueInput] = useState(null)
 
   return (
-    <div className={classnames('voice-over', { 'big-window': !isTimelineOpen })}>
-      <div className="voice-over-title-wrapper">
-        <span className="voice-over-title">VOICE OVER</span>
+    <div className={classnames('text-to-speech', { 'big-window': !isTimelineOpen })}>
+      <div className="text-to-speech__title-wrapper">
+        <span className="text-to-speech__title">VOICE OVER</span>
       </div>
-      <div className="voice-over-content-wrapper">
-        <div className="voice-over-input-wrapper">
-          <input className="voice-over-input" />
-        </div>
-        <div className="voice-over-options">
-          <div className="voice-over-left">
+      <div className="text-to-speech__content">
+        {/*<div className="text-to-speech__input-wrapper">*/}
+          {/*<FormTextField*/}
+            {/*inputClassName="text-to-speech__input"*/}
+            {/*type="input"*/}
+            {/*placeholder="Hello world!"*/}
+            {/*value={valueInput}*/}
+            {/*onChange={(v) => setValueInput(v)}*/}
+          {/*/>*/}
+          {/*<div className="text-to-speech__input-icon-left">*/}
+            {/*<SVGInline*/}
+              {/*className="icon"*/}
+              {/*classSuffix=""*/}
+              {/*svg={svgVoice}*/}
+              {/*cleanup={['title']}*/}
+              {/*alt="Remove item"*/}
+              {/*data-tip="Remove item"*/}
+            {/*/>*/}
+          {/*</div>*/}
+          {/*<div className="text-to-speech__input-icon-right">*/}
+            {/*<SVGInline*/}
+              {/*className="icon"*/}
+              {/*classSuffix=""*/}
+              {/*svg={trashIcon}*/}
+              {/*cleanup={['title']}*/}
+              {/*alt="Remove item"*/}
+              {/*data-tip="Remove item"*/}
+            {/*/>*/}
+            {/*<button onClick={() => onRemove(item)} className="icon icon-button svg-fix" type="button" />*/}
+          {/*</div>*/}
+        {/*</div>*/}
+        <div className="text-to-speech__options">
+          <div className="text-to-speech__left">
             <FormSelect
               items={selectItems}
-              className="voice-over-select"
+              className="text-to-speech__select"
+              value={valueSelect}
+              onChange={ (v) => onChange(v)  }
             />
             <FormSelect
               label="Voice"
               items={selectItems}
-              className="voice-over-select"
+              className="text-to-speech__select"
+              value={valueSelect}
+              onChange={ (v) => onChange(v)  }
             />
             <FormRadioButton
               items={radioArr}
               groupName="groupName"
               value={valueRadio}
-              containerClassName="voice-over-radio-container"
-              radioClassName="voice-over-radio"
+              containerClassName="text-to-speech__radio-container"
+              radioClassName="text-to-speech__radio"
               onChange={(e) => setValueRadio(e)}
               column
             />
             <button className="btn-custom">Personalize Voice</button>
           </div>
-          <div className="voice-over-right">
-            <div className="voice-over-text-wrapper">
+          <div className="text-to-speech__right">
+            <div className="text-to-speech__text-wrapper">
               <FormTextArea
                 label="Text"
                 text="text"
                 value={valueTextarea}
                 onChange={(e) => setValueTextarea(e)}
+                rows="6"
               />
             </div>
-            <div className="voice-over-loader-btn-group-wrapper">
-              <div className="voice-over-loader"></div>
-              <div className="voice-over-btn-group">
+            <div className="text-to-speech__loader-btn-group-wrapper">
+              <div className="text-to-speech__loader"></div>
+              <div className="text-to-speech__btn-group">
                 <button className="btn-custom">GET VOICE</button>
                 <button className="btn-custom btn-open-library">Open Library</button>
               </div>
             </div>
           </div>
         </div>
-        {/*<input ref={refButton} id="voice-over-submit-button" type="submit" value="get voice" className="voice-over-submit-button" onClick={btnClick} />*/}
       </div>
       <CloseButton onClick={handleClose} />
     </div>

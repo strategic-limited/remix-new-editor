@@ -1,12 +1,4 @@
-.voice-over {
-  //position: relative;
-  //max-width: 31.75rem;
-  //height: 53vh;
-  //background: #1C1C26;
-  //transition: 0.3s all;
-  //padding-bottom: 35px;
-  //font-size: 0.875rem;
-
+.text-to-speech {
   position: absolute;
   top: 0;
   left: 50%;
@@ -19,67 +11,86 @@
   background: $light-twinlight;
   transition: 0.3s all;
 
+  button {
+    font-size: .875em;
+  }
+
   .btn-custom {
     width: 100%;
+
+    &.btn-open-library {
+      background: none;
+      border: 1px solid $red;
+    }
   }
 
   label {
     margin: 0;
   }
 
-  &-title {
+  &__title {
     font-weight: normal;
-    font-size: 14px;
-    line-height: 17px;
+    font-size: .875em;
+    line-height: .941em;
     color: $white;
   }
-  &-title-wrapper {
+  &__title-wrapper {
     display: flex;
     background-color: #3E3E51;
     height: 33px;
     justify-content: center;
     align-items: center;
   }
-  &-content-wrapper {
+  &__content {
     @include tiny-scrollbar;
-    padding: 1rem;
+    padding: 1rem 2.62rem 1rem 1rem;
   }
 
-  &-input {
+  & &__input {
     width: 100%;
+    padding: 0 1.5rem;
+
+
+    input {
+      color: #999;
+    }
   }
 
-  &-options {
+  &__input-wrapper {
+    position: relative;
+  }
+
+  &__input-icon-left {
+    position: absolute;
+    top: 30%;
+    left: .3rem;
+  }
+
+  &__input-icon-right {
+    position: absolute;
+    top: 30%;
+    right: .3rem;
+  }
+
+  &__options {
     display: flex;
     justify-content: space-between;
     margin-top: 1rem;
   }
 
-  &-right {
-    width: 48%;
+  &__right {
+    width: 50%;
   }
 
-  &-left {
-    width: 48%;
+  &__left {
+    width: 40%;
 
     .btn-custom {
       margin-top: 1rem;
     }
   }
 
-  //&-select-wrapper {
-  //  text-align: left;
-  //
-  //  & + & {
-  //    margin-top: 1rem;
-  //  }
-  //
-  //  .select-label-top {
-  //    margin-bottom: 1rem;
-  //  }
-  //}
-
-  &-select {
+  &__select {
     width: 100%;
     text-align: left;
 
@@ -89,6 +100,7 @@
 
     .select-label-top {
       margin-bottom: 1rem;
+      font-size: .875em;
     }
 
     .select-element {
@@ -96,17 +108,17 @@
     }
   }
 
-  &-text-wrapper {
+  &__text-wrapper {
     text-align: left;
   }
 
-  &-text {
+  &__text {
     display: block;
     width: 100%;
     margin-bottom: 1rem;
   }
 
-  &-radio-container {
+  &__radio-container {
     width: 100%;
 
     &.MuiFormControl-root {
@@ -114,33 +126,29 @@
     }
   }
 
-  &-radio {
+  &__radio {
 
     label {
       justify-content: space-between;
     }
   }
 
-  &-radio-group {
-
-  }
-
-  &-check {
+  &__check {
     display: flex;
     justify-content: space-between;
     align-items: center;
   }
 
-  &-loader-btn-group-wrapper {
+  &__loader-btn-group-wrapper {
     margin-top: 1rem;
     display: flex;
   }
 
-  &-loader, &-btn-group {
+  &__loader, &__btn-group {
     width: 50%;
   }
 
-  &-btn-group {
+  &__btn-group {
 
     .btn-custom + .btn-custom {
       margin-top: 1rem;
@@ -152,9 +160,13 @@
     &:hover {
 
       .radio-button-icon {
-        border-color: #EB5054;
+        border-color: $red;
       }
     }
+  }
+
+  .MuiFormControlLabel-label {
+    font-size: .875em;
   }
 
   .radio-button-icon {
@@ -180,69 +192,37 @@
     }
 
     &.icon-svg-checked {
-      border-color: #EB5054;
+      border-color: $red;
 
       &:after {
-        background-color: #EB5054;
+        background-color: $red;
       }
     }
   }
 
-  &-items {
-    @include tiny-scrollbar();
-
-  }
-
-  &-item {
-
-
-    .inner-wrapper {
-
-    }
-
-    &:hover {
-      .inner-wrapper {
-      }
-
-      .btn-add {
-      }
-
-      .title {
-      }
-    }
-
-    .btn-add {
-
-    }
-
-    .title {
-
-    }
-  }
-
-  .btn-open-library {
-    background: none;
-    border: 1px solid #EB5054;
-  }
-
-  @media screen and (max-width: 991px) {
-    &-options {
+  @media screen and (max-width: 1200px) {
+    &__options {
       flex-direction: column;
     }
 
-    &-right, &-left {
+    &__right, &__left {
       width: 100%;
     }
 
-    &-right {
+    &__right {
       margin-top: 1rem;
+    }
+
+    &__loader, &__btn-group {
+      width: 100%;
+    }
+
+    &__loader-btn-group-wrapper {
+      flex-direction: column;
     }
   }
 }
 
-@media screen and (max-width: 1200px) {
-  .library-voice-over-item {
-  }
-}
+
 
 
