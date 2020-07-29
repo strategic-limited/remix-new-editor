@@ -1,10 +1,8 @@
 import React, { useState } from 'react';
 import lottie from 'lottie-web';
 
-import mediaConstants from '../../../lib/constants/media';
 import { POPCORN_ELEMENT_TYPES } from '../../../lib/constants/popcorn';
 import { loadUrl } from '../../../lib/requestCreator';
-import { DROP_BUTTON } from '../../../lib/constants/forms';
 
 import PropTypes from '../../../lib/PropTypes';
 import FieldBuilder from '../../form/FieldBuilder';
@@ -43,24 +41,6 @@ const Basic = ({ options, update, fields, onChange, ...props }) => {
     <div className={`inputs-${options.type}-wrapper`}>
       {fields && Object.keys(fields).map(key => {
         const { label, type, ...fieldProps } = fields[key];
-        if (type === DROP_BUTTON) {
-          return (
-            <FieldBuilder
-              {...fieldProps}
-              {...props}
-              type={type}
-              key={key}
-              accept={[mediaConstants.JSON_CONTENT_TYPE]}
-              mediaType={mediaConstants.JSON_CONTENT_TYPE}
-              onUploaded={onUploaded}
-              startUpload={() => processUpload(true)}
-              endUpload={() => processUpload(false)}
-              multiple={false}
-              needSaveAsset={false}
-              isDisabled={isDisabled}
-            />
-          );
-        }
         return (
           <FieldBuilder
             {...fieldProps}
@@ -72,6 +52,10 @@ const Basic = ({ options, update, fields, onChange, ...props }) => {
             name={key}
             disabled={isDisabled}
             onChange={handleChange}
+            onUploaded={onUploaded}
+            startUpload={() => processUpload(true)}
+            endUpload={() => processUpload(false)}
+            isDisabled={isDisabled}
           />
         );
       })}
