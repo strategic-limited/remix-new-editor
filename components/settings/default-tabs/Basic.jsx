@@ -41,19 +41,6 @@ const Basic = ({ options, update, fields, onChange, ...props }) => {
   // ToDo move dropzone to manifest.
   return (
     <div className={`inputs-${options.type}-wrapper`}>
-      {update && (options.type === POPCORN_ELEMENT_TYPES.JSON_TRANSITION
-        || options.type === POPCORN_ELEMENT_TYPES.JSON_ANIMATION) && (
-        <DropButton
-          accept={[mediaConstants.JSON_CONTENT_TYPE]}
-          type={mediaConstants.JSON_CONTENT_TYPE}
-          onUploaded={onUploaded}
-          startUpload={() => processUpload(true)}
-          endUpload={() => processUpload(false)}
-          multiple={false}
-          needSaveAsset={false}
-          isDisabled={isDisabled}
-        />
-      )}
       {fields && Object.keys(fields).map(key => {
         const { label, type, ...fieldProps } = fields[key];
         return (
@@ -67,6 +54,10 @@ const Basic = ({ options, update, fields, onChange, ...props }) => {
             name={key}
             disabled={isDisabled}
             onChange={handleChange}
+            onUploaded={onUploaded}
+            startUpload={() => processUpload(true)}
+            endUpload={() => processUpload(false)}
+            isDisabled={isDisabled}
           />
         );
       })}
