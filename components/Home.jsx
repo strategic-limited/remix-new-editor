@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { observer } from 'mobx-react';
 import { useRouter } from 'next/router';
 import Grid from '@material-ui/core/Grid';
@@ -12,6 +12,7 @@ import Library from './media/Library';
 import BlendModeLibrary from './media/BlendModeLibrary';
 import Stickers from './media/Stickers';
 import LowerThirds from './media/LowerThirds';
+import Overlay from './media/OverlayListTransitions';
 import Toolbar from './common/toolbar/Toolbar';
 import SizeSelector from './canvas/SizeSelector';
 import AnimationList from './media/AnimationList';
@@ -31,7 +32,7 @@ import Warning from './common/snackBars/Warning';
 
 import { CANVAS_SIZES } from '../lib/constants/media';
 import { DEFAULT_RATIO } from '../lib/constants/project';
-import { WINDOW_TYPES } from '../lib/constants/ui';
+import { WINDOW_TYPES, SCREEN_RATIO } from '../lib/constants/ui';
 import { ROUTES } from '../lib/constants/routing';
 import AnimatedWindow from './common/AnimatedWindow';
 import { TEMPLATE_GENERATOR_MODAL } from '../lib/constants/modals';
@@ -53,6 +54,7 @@ const Home = observer(() => {
     linkedinEnabled,
     ctaEnabled,
     blendModeEnabled,
+    jsonTransitionEnabled,
   } = userStore;
   const uiStore = useUIStore();
   const { openModal, closeModal } = useModalStore();
@@ -104,7 +106,8 @@ const Home = observer(() => {
     openCTA,
     openTextToSpeech,
     toggleRightBlock,
-    openBlendMode,
+    openUploadTransition,
+    openToolbarElement,
   } = uiStore;
 
   const {
@@ -118,7 +121,21 @@ const Home = observer(() => {
     addRetargetForm,
     releaseElement,
     warning,
+    element,
+    retarget,
+    activeElementId,
   } = projectStore;
+
+  const currentElement = useMemo(() => {
+    if (retarget) {
+      if (retarget.id !== activeElementId) {
+        return element;
+      } else {
+        return { ...retarget, popcornOptions: retarget.options };
+      }
+    }
+    return element;
+  }, [element, retarget, activeElementId]);
 
   const SecondaryWindow = React.useMemo(() => {
     switch (secondaryWindowType) {
@@ -126,7 +143,12 @@ const Home = observer(() => {
         return <SettingsEditor />;
       }
       case WINDOW_TYPES.ANIMATION: {
-        return <AnimationList onSelect={(item, type) => updateAnimation(type, item)} />;
+        return (
+          <AnimationList
+            onSelect={(item, type) => updateAnimation(type, item)}
+            element={currentElement}
+          />
+        );
       }
       case WINDOW_TYPES.VIDEO:
       case WINDOW_TYPES.AUDIO:
@@ -141,6 +163,12 @@ const Home = observer(() => {
       case WINDOW_TYPES.LOWER_THIRDS.value:
       case WINDOW_TYPES.PRESETS.value: {
         return <LowerThirds />;
+      }
+      case SCREEN_RATIO['16:9'].value:
+      case SCREEN_RATIO['9:16'].value:
+      case SCREEN_RATIO['4:5'].value:
+      case SCREEN_RATIO['1:1'].value: {
+        return <Overlay />;
       }
       case WINDOW_TYPES.RECORDER: {
         return <Recorder />;
@@ -158,7 +186,7 @@ const Home = observer(() => {
         return null;
       }
     }
-  }, [secondaryWindowType, updateAnimation]);
+  }, [secondaryWindowType, updateAnimation, currentElement]);
 
   const toolbarContent = React.useMemo(() => {
     const items = toolbarItems({
@@ -177,7 +205,8 @@ const Home = observer(() => {
         openCTA,
         openTextToSpeech,
         toggleRightBlock,
-        openBlendMode,
+        openUploadTransition,
+        openToolbarElement,
       },
       project: {
         allowedSocials,
@@ -195,6 +224,9 @@ const Home = observer(() => {
         linkedinEnabled,
         ctaEnabled,
         blendModeEnabled,
+        jsonTransitionEnabled,
+        width,
+        height,
       },
     });
     return items && items.length ? items : [];
@@ -210,14 +242,16 @@ const Home = observer(() => {
     userStore,
     allowedSocials,
     linkedinEnabled,
+    width,
+    height,
   ]);
 
   return (
     <React.Fragment>
-      {(asyncHero.loading) && ( // todo implement loading
+      {(asyncHero.loading) && (
         <Loader isLoading preloader />
       )}
-      {asyncHero.error && ( // todo implement err message
+      {asyncHero.error && (
         <div>Error</div>
       )}
       {(!asyncHero.loading || isLoaded) && (

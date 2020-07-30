@@ -1,16 +1,16 @@
 import React, { useCallback, useState } from 'react';
 
-import { perPage } from '../../../lib/constants/library';
+import { perPage } from '../../lib/constants/library';
 
-import PropTypes from '../../../lib/PropTypes';
+import PropTypes from '../../lib/PropTypes';
 
-import useMakeStore from '../../hooks/useMakeStore';
-import usePresetStore from '../../hooks/usePresetStore';
-import useProjectStore from '../../hooks/useProjectStore';
+import useMakeStore from '../hooks/useMakeStore';
+import usePresetStore from '../hooks/usePresetStore';
+import useProjectStore from '../hooks/useProjectStore';
 
-import { showError } from '../../../lib/services/alertService';
-import PresetsList from './PresetsList';
-import PresetsPreview from './PresetsPreview';
+import { showError } from '../../lib/services/alertService';
+import List from '../common/projectDataList/List';
+import Preview from '../common/projectDataList/Preview';
 
 const Presets = ({ handleClose }) => {
   const [items, setItems] = useState([]);
@@ -18,7 +18,7 @@ const Presets = ({ handleClose }) => {
   const [page, setPage] = useState(1);
   const [hasMore, setHasMore] = useState(true);
   const [preview, setPreview] = useState('');
-  const [isLoading, setIsLoading] = useState(null);
+  const [isLoading, setIsLoading] = useState(false);
 
   const { getPresets } = useMakeStore();
   const { setPreviewData, updateTime } = usePresetStore();
@@ -38,7 +38,7 @@ const Presets = ({ handleClose }) => {
       newData = JSON.stringify(newData);
       activeItem.project.data = newData;
 
-      await addData(activeItem);
+      await addData(activeItem, true);
       handleClose();
     } catch (e) {
       await showError(e.message);
@@ -65,7 +65,7 @@ const Presets = ({ handleClose }) => {
           perPage,
         });
 
-        setItems([...items, ...results]);
+        setItems(elements => [...elements, ...results]);
         if (!activeItem) {
           await setPreviewData(results[0].project.data);
           setPreview(results[0].thumbnail);
@@ -102,7 +102,7 @@ const Presets = ({ handleClose }) => {
       <p className="presets__header">LOWER THIRDS PRESETS</p>
       <div className="presets__body">
         <div className="presets-list-container">
-          <PresetsList
+          <List
             items={items}
             hasMore={hasMore}
             uploadNewItems={uploadNewItems}
@@ -112,7 +112,7 @@ const Presets = ({ handleClose }) => {
           />
         </div>
         <div className="presets__control">
-          <PresetsPreview
+          <Preview
             preview={preview}
             activeItem={activeItem}
           />
