@@ -13,6 +13,10 @@ import { ASSET_TYPES, REMOTE_ASSET_TYPES } from '../../lib/constants/media';
 import { LIBRARY_KEYS, libraryProviders, perPage } from '../../lib/constants/library';
 import { FEATURES } from '../../lib/constants/features';
 import MediaTypeDetector from '../../lib/utils/mediaTypeDetector';
+import config from '../../config/config';
+
+const auth = Buffer.from(`${config.backend.clientId}:${config.backend.clientSecret}`).toString('base64');
+
 
 export default class Media extends BaseStore {
   @observable providersConfiguration = null;
@@ -90,6 +94,21 @@ export default class Media extends BaseStore {
       return data;
     } catch (e) {
       throw new Error('An error occurred while loading items.');
+    }
+  };
+
+  postTextToSpeech = async (engine, language, text, voice, clientId, clientSecret) => {
+    try {
+      await this.request(
+        '/api/users/me/media-assets/get-voice', {
+          method: 'POST',
+          headers: {
+            Authorization: `Client ${auth}`,
+          },
+          body: { engine, language, text, voice, client_id: clientId, client_secret: clientSecret },
+        });
+    } catch (e) {
+      console.error(e);
     }
   };
 

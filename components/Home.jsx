@@ -18,7 +18,7 @@ import AnimationList from './media/AnimationList';
 import SettingsEditor from './common/SettingsEditor';
 import Recorder from './common/recorder/Recorder';
 import CallToAction from './media/CallToAction';
-import VoiceOver from './media/VoiceOver';
+import TextToSpeech from './media/TextToSpeech';
 
 import useProjectStore from './hooks/useProjectStore';
 import useModalStore from './hooks/useModalStore';
@@ -102,7 +102,7 @@ const Home = observer(() => {
     toolsWidth,
     setListBuilder,
     openCTA,
-    openVoiceOver,
+    openTextToSpeech,
     toggleRightBlock,
     openBlendMode,
   } = uiStore;
@@ -151,8 +151,8 @@ const Home = observer(() => {
       case WINDOW_TYPES.BLEND_MODE_LIBRARY: {
         return <BlendModeLibrary />;
       }
-      case WINDOW_TYPES.VOICE_OVER: {
-        return <VoiceOver />;
+      case WINDOW_TYPES.TEXT_TO_SPEECH: {
+        return <TextToSpeech />;
       }
       default: {
         return null;
@@ -175,7 +175,7 @@ const Home = observer(() => {
         setSecondaryWindowType,
         openMediaButton,
         openCTA,
-        openVoiceOver,
+        openTextToSpeech,
         toggleRightBlock,
         openBlendMode,
       },

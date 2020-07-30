@@ -4,6 +4,7 @@ import classnames from 'classnames';
 
 import CloseButton from '../common/CloseButton';
 import useUIStore from '../hooks/useUIStore';
+import useMediaStore from '../hooks/useMediaStore';
 import { socket } from '../../globals/socket-io';
 import config from '../../config/config';
 import FormTextArea from '../form/FormTextArea';
@@ -13,56 +14,53 @@ import FormRadioButton from '../form/FormRadioButton';
 // import trashIcon from '../../public/static/svgImages/common/trash.svg';
 // import svgVoice from '../../public/static/svgImages/common/voice.svg';
 // import FormTextField from '../form/FormTextField';
-import { VOICES, LANGUAGES, LANGUAGE_CODES } from '../../lib/constants/textToSpeech';
+import { VOICES, LANGUAGES } from '../../lib/constants/textToSpeech';
 
-const VoiceOver = observer(() => {
+const TextToSpeech = observer(() => {
   const refButton = useRef();
   const { toggleRightBlock, isTimelineOpen } = useUIStore();
+  const { postTextToSpeech } = useMediaStore();
   const [state, setState] = useState(); // for popup
   const [valueTextarea, setValueTextarea] = useState(null);
   const [valueSelect, setValueSelect] = useState(2);
   const [voiceSelect, setVoiceSelect] = useState('Salli');
   const [languageSelect, setLanguageSelect] = useState('en-US');
-  const selectItems = LANGUAGES;
-  const [selectVoices, setSelectVoices] = useState(VOICES.DE_DE);
+  const [selectVoices, setSelectVoices] = useState(VOICES['en-US']);
+  const [valueRadio, setValueRadio] = useState('standard');
   const selectLanguages = LANGUAGES;
-  const url = config.backend.pollyUrl;
-  const auth = Buffer.from(`${config.backend.clientId}:${config.backend.clientSecret}`).toString('base64');
+  // const selectItems = [
+  //   { label: 'First item', value: 1 },
+  //   { label: 'Second item', value: 2 },
+  //   { label: 'New item', value: 3 },
+  // ];
   // const [valueInput, setValueInput] = useState(null)
-
-  useEffect(() => {
-    const item = selectItems.filter(item => item.value === languageSelect);
-    for (const code in LANGUAGE_CODES) {
-      if (LANGUAGE_CODES[code] === item[0].value) {
-        setSelectVoices(VOICES[code]);
-      }
-    }
-  }, [languageSelect]);
+  //
+  // const onChange = v => {
+  //   const item = selectItems.filter(item => item.value === v);
+  //   setValueSelect(item.value);
+  // };
 
   const handleClose = () => toggleRightBlock(false);
-  const btnClick = () => {
-    const xmlhttp = new XMLHttpRequest();
-    xmlhttp.open('POST', url);
-    xmlhttp.setRequestHeader('Content-Type', 'application/json;charset=UTF-8');
-    xmlhttp.setRequestHeader('Authorization', `Client ${auth}`);
-    console.log(languageSelect);
-    const params = {
-      language: languageSelect,
-      text: valueTextarea,
-      engine: valueRadio,
-      voice: voiceSelect,
-      client_id: config.backend.clientId,
-      client_secret: config.backend.clientSecret,
-    };
-    xmlhttp.send(JSON.stringify(params));
+
+  const getVoice = () => {
+    postTextToSpeech(valueRadio, languageSelect, valueTextarea, voiceSelect,
+      config.backend.clientId, config.backend.clientSecret);
   };
+
+  useEffect(() => {
+    const item = selectLanguages.filter(language => language.value === languageSelect);
+    const current = VOICES[item[0].value];
+    if (current.length !== 0) {
+      setSelectVoices(current);
+    }
+  }, [languageSelect]);
 
   useEffect(() => {
     subscribeToSocketEvent(handleSocketEvent);
   });
 
   const subscribeToSocketEvent = handler => {
-    socket.instance.on('text-to-speech__ready', (event) => {
+    socket.instance.on('text-to-speech-ready', (event) => {
       handler(event.url);
     });
   };
@@ -71,18 +69,13 @@ const VoiceOver = observer(() => {
     setState(msg);
   };
 
-  const onChange = v => {
-    const item = selectItems.filter(item => item.value === v);
-    setValueSelect(item.value);
-  };
-
   const onVoiceSelect = v => {
-    const item = selectVoices.filter(item => item.value === v);
+    const item = selectVoices.filter(voice => voice.value === v);
     setVoiceSelect(item[0].value);
   };
 
   const onLanguageSelect = v => {
-    const item = selectLanguages.filter(item => item.value === v);
+    const item = selectLanguages.filter(language => language.value === v);
     setLanguageSelect(item[0].value);
   };
 
@@ -103,12 +96,10 @@ const VoiceOver = observer(() => {
     },
   ];
 
-  const [valueRadio, setValueRadio] = useState('standard');
-
   return (
     <div className={classnames('text-to-speech', { 'big-window': !isTimelineOpen })}>
       <div className="text-to-speech__title-wrapper">
-        <span className="text-to-speech__title">VOICE OVER</span>
+        <span className="text-to-speech__title">TEXT TO SPEECH</span>
       </div>
       <div className="text-to-speech__content">
         {/* <div className="text-to-speech__input-wrapper"> */}
@@ -181,7 +172,7 @@ const VoiceOver = observer(() => {
             <div className="text-to-speech__loader-btn-group-wrapper">
               <div className="text-to-speech__loader" />
               <div className="text-to-speech__btn-group">
-                <button ref={refButton} onClick={btnClick} className="btn-custom">GET VOICE</button>
+                <button ref={refButton} onClick={getVoice} className="btn-custom">GET VOICE</button>
                 <button className="btn-custom btn-open-library">Open Library</button>
               </div>
             </div>
@@ -193,4 +184,4 @@ const VoiceOver = observer(() => {
   );
 });
 
-export default VoiceOver;
+export default TextToSpeech;

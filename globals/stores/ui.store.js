@@ -127,7 +127,7 @@ export default class UIStore {
   };
 
   @action
-  openVoiceOver = (type) => {
+  openTextToSpeech = (type) => {
     this.secondaryWindowType = type;
   };
 
