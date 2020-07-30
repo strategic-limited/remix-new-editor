@@ -39,7 +39,6 @@ const Basic = ({ options, update, fields, ...props }) => {
             key={key}
             name={key}
             disabled={isDisabled}
-            onChange={handleChange}
             onUploaded={onUploaded}
             startUpload={() => processUpload(true)}
             endUpload={() => processUpload(false)}
