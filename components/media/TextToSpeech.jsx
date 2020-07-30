@@ -20,8 +20,10 @@ const TextToSpeech = observer(() => {
   const refButton = useRef();
   const { toggleRightBlock, isTimelineOpen } = useUIStore();
   const { postTextToSpeech } = useMediaStore();
+  // eslint-disable-next-line no-unused-vars
   const [state, setState] = useState(); // for popup
   const [valueTextarea, setValueTextarea] = useState(null);
+  // eslint-disable-next-line no-unused-vars
   const [valueSelect, setValueSelect] = useState(2);
   const [voiceSelect, setVoiceSelect] = useState('Salli');
   const [languageSelect, setLanguageSelect] = useState('en-US');
@@ -129,7 +131,8 @@ const TextToSpeech = observer(() => {
         {/* alt="Remove item" */}
         {/* data-tip="Remove item" */}
         {/* /> */}
-        {/* <button onClick={() => onRemove(item)} className="icon icon-button svg-fix" type="button" /> */}
+        {/* <button onClick={() => onRemove(item)}
+        className="icon icon-button svg-fix" type="button" /> */}
         {/* </div> */}
         {/* </div> */}
         <div className="text-to-speech__options">

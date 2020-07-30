@@ -8,7 +8,6 @@ module.exports = {
     url: process.env.BACKEND || 'dev-api.vidcloud.io',
     clientId: process.env.BACKEND_CLIENT_ID || 'service',
     clientSecret: process.env.BACKEND_CLIENT_SECRET || 'q39Jy70X6ao9dTca',
-    pollyUrl: process.env.BACKEND_POLLY_URL || 'http://localhost:1340/api/users/me/media-assets/get-voice',
   },
   whiteLabel: {
     devDefault: 'videoremix.io',
