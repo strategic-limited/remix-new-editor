@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { observer } from 'mobx-react';
 import { useRouter } from 'next/router';
 import Grid from '@material-ui/core/Grid';
@@ -36,6 +36,7 @@ import { WINDOW_TYPES, SCREEN_RATIO } from '../lib/constants/ui';
 import { ROUTES } from '../lib/constants/routing';
 import AnimatedWindow from './common/AnimatedWindow';
 import { TEMPLATE_GENERATOR_MODAL } from '../lib/constants/modals';
+import { socket } from '../globals/socket-io';
 
 const Home = observer(() => {
   const { pathname, query: { project, remix }, push } = useRouter();
@@ -59,6 +60,22 @@ const Home = observer(() => {
   const uiStore = useUIStore();
   const { openModal, closeModal } = useModalStore();
   const [shouldShowTGModal, setShouldShowTGModal] = useState(templateGeneratorEnabled);
+  // eslint-disable-next-line no-unused-vars,max-len
+  const [state, setState] = useState(); // To Do: implement popUp, use 'state'/'setState' or renamed equivalent
+
+  useEffect(() => {
+    subscribeToSocketEvent(handleSocketEvent);
+  });
+
+  const subscribeToSocketEvent = handler => {
+    socket.instance.on('text-to-speech-ready', (event) => {
+      handler(event.url);
+    });
+  };
+
+  const handleSocketEvent = (msg) => {
+    setState(msg);
+  };
 
   React.useEffect(() => {
     if (!project && pathname !== ROUTES.edit) {

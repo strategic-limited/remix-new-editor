@@ -5,7 +5,6 @@ import classnames from 'classnames';
 import CloseButton from '../common/CloseButton';
 import useUIStore from '../hooks/useUIStore';
 import useMediaStore from '../hooks/useMediaStore';
-import { socket } from '../../globals/socket-io';
 import config from '../../config/config';
 import FormTextArea from '../form/FormTextArea';
 import FormSelect from '../form/FormSelect';
@@ -21,7 +20,7 @@ const TextToSpeech = observer(() => {
   const { toggleRightBlock, isTimelineOpen } = useUIStore();
   const { postTextToSpeech } = useMediaStore();
   // eslint-disable-next-line no-unused-vars
-  const [state, setState] = useState(); // for popup
+  // const [state, setState] = useState(); // for popup
   const [valueTextarea, setValueTextarea] = useState(null);
   // eslint-disable-next-line no-unused-vars
   const [valueSelect, setValueSelect] = useState(2);
@@ -56,20 +55,6 @@ const TextToSpeech = observer(() => {
       setSelectVoices(current);
     }
   }, [languageSelect]);
-
-  useEffect(() => {
-    subscribeToSocketEvent(handleSocketEvent);
-  });
-
-  const subscribeToSocketEvent = handler => {
-    socket.instance.on('text-to-speech-ready', (event) => {
-      handler(event.url);
-    });
-  };
-
-  const handleSocketEvent = (msg) => {
-    setState(msg);
-  };
 
   const onVoiceSelect = v => {
     const item = selectVoices.filter(voice => voice.value === v);
