@@ -60,21 +60,18 @@ const Home = observer(() => {
   const uiStore = useUIStore();
   const { openModal, closeModal } = useModalStore();
   const [shouldShowTGModal, setShouldShowTGModal] = useState(templateGeneratorEnabled);
-  // eslint-disable-next-line no-unused-vars,max-len
-  const [state, setState] = useState(); // To Do: implement popUp, use 'state'/'setState' or renamed equivalent
+  // eslint-disable-next-line no-unused-vars
+  const [state, setState] = useState();
+  // To Do: implement popUp, use 'state'/'setState' or renamed equivalent
 
   useEffect(() => {
-    subscribeToSocketEvent(handleSocketEvent);
+    subscribeToSocketEvent(setState);
   });
 
   const subscribeToSocketEvent = handler => {
     socket.instance.on('text-to-speech-ready', (event) => {
       handler(event.url);
     });
-  };
-
-  const handleSocketEvent = (msg) => {
-    setState(msg);
   };
 
   React.useEffect(() => {

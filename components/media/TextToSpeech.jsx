@@ -13,14 +13,13 @@ import FormRadioButton from '../form/FormRadioButton';
 // import trashIcon from '../../public/static/svgImages/common/trash.svg';
 // import svgVoice from '../../public/static/svgImages/common/voice.svg';
 // import FormTextField from '../form/FormTextField';
-import { VOICES, LANGUAGES } from '../../lib/constants/textToSpeech';
+import { VOICES, LANGUAGES, radioArr } from '../../lib/constants/textToSpeech';
 
 const TextToSpeech = observer(() => {
   const refButton = useRef();
   const { toggleRightBlock, isTimelineOpen } = useUIStore();
   const { postTextToSpeech } = useMediaStore();
   // eslint-disable-next-line no-unused-vars
-  // const [state, setState] = useState(); // for popup
   const [valueTextarea, setValueTextarea] = useState(null);
   // eslint-disable-next-line no-unused-vars
   const [valueSelect, setValueSelect] = useState(2);
@@ -40,9 +39,6 @@ const TextToSpeech = observer(() => {
   //   const item = selectItems.filter(item => item.value === v);
   //   setValueSelect(item.value);
   // };
-
-  const handleClose = () => toggleRightBlock(false);
-
   const getVoice = () => {
     postTextToSpeech(valueRadio, languageSelect, valueTextarea, voiceSelect,
       config.backend.clientId, config.backend.clientSecret);
@@ -50,9 +46,9 @@ const TextToSpeech = observer(() => {
 
   useEffect(() => {
     const item = selectLanguages.filter(language => language.value === languageSelect);
-    const current = VOICES[item[0].value];
-    if (current.length !== 0) {
-      setSelectVoices(current);
+    const currentVoice = VOICES[item[0].value];
+    if (currentVoice.length) {
+      setSelectVoices(currentVoice);
     }
   }, [languageSelect]);
 
@@ -65,23 +61,6 @@ const TextToSpeech = observer(() => {
     const item = selectLanguages.filter(language => language.value === v);
     setLanguageSelect(item[0].value);
   };
-
-  const radioArr = [
-    {
-      value: 'standard',
-      label: 'Standart Voice',
-      position: 'Start',
-      icon: '',
-      checkedIcon: '',
-    },
-    {
-      value: 'neural',
-      label: 'PRO Voice',
-      position: 'Start',
-      icon: '',
-      checkedIcon: '',
-    },
-  ];
 
   return (
     <div className={classnames('text-to-speech', { 'big-window': !isTimelineOpen })}>
@@ -154,7 +133,7 @@ const TextToSpeech = observer(() => {
                 text="text"
                 value={valueTextarea}
                 onChange={(e) => setValueTextarea(e)}
-                rows="6"
+                rows={6}
               />
             </div>
             <div className="text-to-speech__loader-btn-group-wrapper">
@@ -167,7 +146,7 @@ const TextToSpeech = observer(() => {
           </div>
         </div>
       </div>
-      <CloseButton onClick={handleClose} />
+      <CloseButton onClick={() => toggleRightBlock(false)} />
     </div>
   );
 });

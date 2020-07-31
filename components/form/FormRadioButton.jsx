@@ -8,8 +8,9 @@ import SVGInline from 'react-svg-inline';
 import PropTypes from '../../lib/PropTypes';
 
 const FormRadioButton = (props) => {
-  // eslint-disable-next-line max-len
-  const { items, groupName, onChange, value, containerClassName, label, radioClassName, column, row } = props;
+  const {
+    items, groupName, onChange, value, containerClassName, label, radioClassName, column, row,
+  } = props;
 
   const handleChange = event => {
     const { value: val } = event.target;
