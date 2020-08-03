@@ -8,7 +8,7 @@ import { TIME_DISPLAY_FORMAT } from '../../lib/constants/formats';
 import { START } from '../../lib/constants/popcorn';
 
 import useProjectStore from '../hooks/useProjectStore';
-import {SANTISECOND} from '../../lib/constants/project';
+import { SANTISECOND } from '../../lib/constants/project';
 
 const DEFAULT_TIME_VALUE = '0:00:00';
 
@@ -25,7 +25,7 @@ const TimeInput = ({
   value,
   duration: elementDuration,
 }) => {
-  const { duration } = useProjectStore();
+  const { duration: videoDuration } = useProjectStore();
   const conditionalProps = {};
 
   if (onEnter) {
@@ -41,8 +41,9 @@ const TimeInput = ({
     const diffTime = moment({ minutes: 0, seconds: 0 });
     const newValue = moment.duration(time.diff(diffTime)).asSeconds();
     if ((Math.ceil(value * 100) / 100) !== newValue) {
-      if (newValue >= 0 &&
-        newValue <=  duration / SANTISECOND - (label.toLowerCase() === START ? elementDuration || 0: 0)) {
+      if (newValue >= 0
+        && newValue <= videoDuration / SANTISECOND
+        - (label.toLowerCase() === START ? elementDuration || 0 : 0)) {
         onChange(newValue);
       }
     }
