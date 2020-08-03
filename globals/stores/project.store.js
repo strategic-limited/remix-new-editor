@@ -408,12 +408,10 @@ export default class ProjectStore extends BaseStore {
     this.elements = this.elements.map(element => {
       if (element.id === elementId) {
         const newOptions = {};
-        if (start !== undefined && start !== element.popcornOptions.start
-          && start >= 0 && start <= this.duration / SANTISECOND) {
+        if (start !== undefined && start !== element.popcornOptions.start) {
           newOptions.start = start;
         }
-        if (end !== undefined && end !== element.popcornOptions.end
-          && end >= 0 && end <= this.duration / SANTISECOND) {
+        if (end !== undefined && end !== element.popcornOptions.end) {
           newOptions.end = end;
         }
         if (duration !== undefined && duration !== element.popcornOptions.duration) {

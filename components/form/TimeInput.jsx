@@ -5,6 +5,10 @@ import NumberFormat from 'react-number-format';
 
 import PropTypes from '../../lib/PropTypes';
 import { TIME_DISPLAY_FORMAT } from '../../lib/constants/formats';
+import { START } from '../../lib/constants/popcorn';
+
+import useProjectStore from '../hooks/useProjectStore';
+import {SANTISECOND} from '../../lib/constants/project';
 
 const DEFAULT_TIME_VALUE = '0:00:00';
 
@@ -19,7 +23,9 @@ const TimeInput = ({
   className,
   placeholder,
   value,
+  duration: elementDuration,
 }) => {
+  const { duration } = useProjectStore();
   const conditionalProps = {};
 
   if (onEnter) {
@@ -35,7 +41,10 @@ const TimeInput = ({
     const diffTime = moment({ minutes: 0, seconds: 0 });
     const newValue = moment.duration(time.diff(diffTime)).asSeconds();
     if ((Math.ceil(value * 100) / 100) !== newValue) {
-      onChange(newValue);
+      if (newValue >= 0 &&
+        newValue <=  duration / SANTISECOND - (label.toLowerCase() === START ? elementDuration || 0: 0)) {
+        onChange(newValue);
+      }
     }
   };
 
@@ -79,6 +88,7 @@ TimeInput.propTypes = {
   labelClassName: PropTypes.string,
   placeholder: PropTypes.string,
   value: PropTypes.oneOfType([PropTypes.string, PropTypes.number, PropTypes.shape({})]),
+  duration: PropTypes.number,
 };
 
 TimeInput.defaultProps = {
