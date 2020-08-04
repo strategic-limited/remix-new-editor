@@ -48,8 +48,8 @@ const TimeInput = ({
           if (newValue + out > videoDuration / SANTISECOND
             && newValue + out <= MAX_DURATION) {
             updateVideoDuration(newValue + out);
-            onChange(newValue);
             findAndUpdate(element.id, { [END]: newValue + out });
+            onChange(newValue);
           }
         }
         if (label === END) {
