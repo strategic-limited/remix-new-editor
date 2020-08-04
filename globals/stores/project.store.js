@@ -380,12 +380,12 @@ export default class ProjectStore extends BaseStore {
   };
 
   @action
-  findAndUpdate = (elementId, options = {}, noUndo) => {
-
   releaseKindRetarget = () => {
     this.kindRetarget = null;
   };
 
+  @action
+  findAndUpdate = (elementId, options = {}, noUndo) => {
     const newValues = Object.keys(options);
     if (newValues && newValues.length
       && !newValues.every(key => caretNames.includes(key)) && !noUndo) {
