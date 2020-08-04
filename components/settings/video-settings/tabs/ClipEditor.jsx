@@ -215,7 +215,6 @@ const ClipEditor = observer(({ values, fields, element, onChange }) => {
           label={fields[popcornConstants.START].label}
           type={fields[popcornConstants.START].type}
           value={start || fields[popcornConstants.START].default}
-          element={fields[popcornConstants.START].element}
           name={popcornConstants.START}
           onChange={onChange}
           className="video-settings__time"
@@ -224,7 +223,6 @@ const ClipEditor = observer(({ values, fields, element, onChange }) => {
           label={fields[popcornConstants.END].label}
           type={fields[popcornConstants.END].type}
           value={end}
-          element={fields[popcornConstants.END].element}
           name={popcornConstants.END}
           onChange={onChange}
           className="video-settings__time"

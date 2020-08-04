@@ -370,9 +370,10 @@ export default class ProjectStore extends BaseStore {
   };
 
   @action
-  findAndUpdate = (elementId, options = {}) => {
+  findAndUpdate = (elementId, options = {}, noUndo) => {
     const newValues = Object.keys(options);
-    if (newValues && newValues.length && !newValues.every(key => caretNames.includes(key))) {
+    if (newValues && newValues.length
+      && !newValues.every(key => caretNames.includes(key)) && !noUndo) {
       this.setUndo();
     }
     if (this.retarget && elementId === this.retarget.id) {
@@ -395,8 +396,8 @@ export default class ProjectStore extends BaseStore {
           });
         });
       });
-      this.updateElement(elementId, options);
       this.updatePopcorn(elementId, options);
+      this.updateElement(elementId, options);
     }
   };
 
@@ -405,14 +406,45 @@ export default class ProjectStore extends BaseStore {
     // we need to update the elements, if the user updates the start,
     // end or animation, this is necessary to rerender the elements
     const { start, end, animation, title, duration, htmlText, loop } = options;
+    const maxDuration = MAX_DURATION / SANTISECOND;
+    const currentDuration = this.duration / SANTISECOND;
     this.elements = this.elements.map(element => {
       if (element.id === elementId) {
         const newOptions = {};
-        if (start !== undefined && start !== element.popcornOptions.start) {
-          newOptions.start = start;
+        const { type } = element.popcornOptions;
+        if (start !== undefined && start !== element.popcornOptions.start
+        && start >= 0 && start <= maxDuration) {
+          if (POPCORN_ELEMENT_TYPES[type] === POPCORN_ELEMENT_TYPES[SEQUENCER]) {
+            const newEnd = start + (element.popcornOptions.end - element.popcornOptions.start);
+            if (newEnd <= maxDuration) {
+              if (newEnd > currentDuration) {
+                this.updateVideoDuration(newEnd);
+                this.findAndUpdate(elementId, { end: newEnd }, true);
+                this.updateStartEnd(elementId, start, newEnd);
+                newOptions.start = start;
+              } else {
+                newOptions.start = start;
+                this.findAndUpdate(elementId, { end: newEnd }, true);
+                this.updateStartEnd(elementId, start, newEnd);
+              }
+              newOptions.start = start;
+            }
+          } else if (POPCORN_ELEMENT_TYPES[type]) {
+            if (start > currentDuration) {
+              this.updateVideoDuration(start);
+            }
+            newOptions.start = start;
+          }
+          if (!POPCORN_ELEMENT_TYPES[type]) {
+            newOptions.start = start;
+          }
         }
-        if (end !== undefined && end !== element.popcornOptions.end) {
+        if (end !== undefined && end !== element.popcornOptions.end
+        && end >= 0 && end <= maxDuration) {
           newOptions.end = end;
+          if (end > currentDuration) {
+            this.updateVideoDuration(end);
+          }
         }
         if (duration !== undefined && duration !== element.popcornOptions.duration) {
           newOptions.duration = duration;

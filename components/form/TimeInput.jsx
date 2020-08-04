@@ -5,10 +5,6 @@ import NumberFormat from 'react-number-format';
 
 import PropTypes from '../../lib/PropTypes';
 import { TIME_DISPLAY_FORMAT } from '../../lib/constants/formats';
-import { END, START } from '../../lib/constants/popcorn';
-
-import useProjectStore from '../hooks/useProjectStore';
-import { MAX_DURATION, SANTISECOND } from '../../lib/constants/project';
 
 const DEFAULT_TIME_VALUE = '0:00:00';
 
@@ -23,9 +19,7 @@ const TimeInput = ({
   className,
   placeholder,
   value,
-  element,
 }) => {
-  const { duration: videoDuration, updateVideoDuration, findAndUpdate } = useProjectStore();
   const conditionalProps = {};
 
   if (onEnter) {
@@ -41,26 +35,8 @@ const TimeInput = ({
     const diffTime = moment({ minutes: 0, seconds: 0 });
     const newValue = moment.duration(time.diff(diffTime)).asSeconds();
 
-    if ((Math.ceil(value * 100) / 100) !== newValue && element) {
-      const { out } = element;
-      if (newValue >= 0 && newValue <= MAX_DURATION) {
-        if (label === START) {
-          if (newValue + out > videoDuration / SANTISECOND
-            && newValue + out <= MAX_DURATION) {
-            updateVideoDuration(newValue + out);
-            findAndUpdate(element.id, { [END]: newValue + out });
-            onChange(newValue);
-          }
-        }
-        if (label === END) {
-          if (newValue > videoDuration / SANTISECOND) {
-            updateVideoDuration(newValue);
-            onChange(newValue);
-          }
-        }
-      } else {
-        onChange(value);
-      }
+    if ((Math.ceil(value * 100) / 100) !== newValue) {
+      onChange(newValue);
     }
   };
 
@@ -104,7 +80,6 @@ TimeInput.propTypes = {
   labelClassName: PropTypes.string,
   placeholder: PropTypes.string,
   value: PropTypes.oneOfType([PropTypes.string, PropTypes.number, PropTypes.shape({})]),
-  element: PropTypes.oneOfType([PropTypes.string, PropTypes.number, PropTypes.shape({})]),
 };
 
 TimeInput.defaultProps = {
