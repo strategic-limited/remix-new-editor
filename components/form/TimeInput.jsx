@@ -5,10 +5,10 @@ import NumberFormat from 'react-number-format';
 
 import PropTypes from '../../lib/PropTypes';
 import { TIME_DISPLAY_FORMAT } from '../../lib/constants/formats';
-import { START } from '../../lib/constants/popcorn';
+import { END, START } from '../../lib/constants/popcorn';
 
 import useProjectStore from '../hooks/useProjectStore';
-import { SANTISECOND } from '../../lib/constants/project';
+import { MAX_DURATION, SANTISECOND } from '../../lib/constants/project';
 
 const DEFAULT_TIME_VALUE = '0:00:00';
 
@@ -23,9 +23,9 @@ const TimeInput = ({
   className,
   placeholder,
   value,
-  duration: elementDuration,
+  element,
 }) => {
-  const { duration: videoDuration } = useProjectStore();
+  const { duration: videoDuration, updateVideoDuration, findAndUpdate } = useProjectStore();
   const conditionalProps = {};
 
   if (onEnter) {
@@ -40,11 +40,26 @@ const TimeInput = ({
     const time = moment(formattedValue, TIME_DISPLAY_FORMAT);
     const diffTime = moment({ minutes: 0, seconds: 0 });
     const newValue = moment.duration(time.diff(diffTime)).asSeconds();
-    if ((Math.ceil(value * 100) / 100) !== newValue) {
-      if (newValue >= 0
-        && newValue <= videoDuration / SANTISECOND
-        - (label.toLowerCase() === START ? elementDuration || 0 : 0)) {
-        onChange(newValue);
+
+    if ((Math.ceil(value * 100) / 100) !== newValue && element) {
+      const { out } = element;
+      if (newValue >= 0 && newValue <= MAX_DURATION) {
+        if (label === START) {
+          if (newValue + out > videoDuration / SANTISECOND
+            && newValue + out <= MAX_DURATION) {
+            updateVideoDuration(newValue + out);
+            onChange(newValue);
+            findAndUpdate(element.id, { [END]: newValue + out });
+          }
+        }
+        if (label === END) {
+          if (newValue >= videoDuration / SANTISECOND) {
+            updateVideoDuration(newValue);
+            onChange(newValue);
+          }
+        }
+      } else {
+        onChange(value);
       }
     }
   };
@@ -89,7 +104,7 @@ TimeInput.propTypes = {
   labelClassName: PropTypes.string,
   placeholder: PropTypes.string,
   value: PropTypes.oneOfType([PropTypes.string, PropTypes.number, PropTypes.shape({})]),
-  duration: PropTypes.number,
+  element: PropTypes.oneOfType([PropTypes.string, PropTypes.number, PropTypes.shape({})]),
 };
 
 TimeInput.defaultProps = {
