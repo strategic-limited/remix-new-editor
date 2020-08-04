@@ -31,7 +31,10 @@ import MediaTypeDetector from '../../lib/utils/mediaTypeDetector';
 import { getCustomVarsFromMediaArr } from '../../lib/utils/tokens-helper';
 import { NUMBER_OF_STEPS } from '../../lib/constants/actions';
 import { showInfo } from '../../lib/services/alertService';
-import { FORM_ONE_LG, WARNING_OPACITY } from '../../lib/constants/text-info';
+import {
+  FORM_ONE_LG,
+  WARNING_OPACITY,
+} from '../../lib/constants/text-info';
 
 const caretNames = Object.values(CARET_NAMES);
 
@@ -150,6 +153,8 @@ export default class ProjectStore extends BaseStore {
 
   @observable activeElementId;
 
+  @observable kindRetarget;
+
   @observable assets = [];
 
   @observable item = {};
@@ -246,7 +251,8 @@ export default class ProjectStore extends BaseStore {
     const { track } = item || {};
     const options = {};
     options.start = item.start || (Math.ceil(this.time) / SANTISECOND);
-    options.end = item.end || options.start + DEFAULT_DURATION;
+    const duration = item.duration || DEFAULT_DURATION;
+    options.end = item.end || (options.start + duration);
     options.id = `0.${this.generateUid()}`;
     options.zindex = track && track.order ? MAX_ZINDEX - track.order : MAX_ZINDEX;
     options.opacity = 100;
@@ -320,6 +326,7 @@ export default class ProjectStore extends BaseStore {
       manifest,
       type: POPCORN_ELEMENT_TYPES.RETARGET,
       options,
+      kind: this?.retarget?.kind || null,
     };
 
     // eslint-disable-next-line no-underscore-dangle
@@ -338,10 +345,12 @@ export default class ProjectStore extends BaseStore {
   };
 
   @action
-  addRetargetForm = () => {
+  addRetargetForm = ({ kind }) => {
     if (!this.retarget || (this.retarget && !this.retarget.id)) {
       this.createRetargetForm();
     }
+    this.kindRetarget = kind;
+    this.retarget.kindRetarget = this.kindRetarget;
     this.editElement(this.retarget.id);
     this.retarget.start();
     this.retarget.showed = true;
@@ -358,8 +367,9 @@ export default class ProjectStore extends BaseStore {
   editElement = (elementId) => {
     if (this.retarget
       && this.retarget.id
-      && this.retarget.id !== elementId) {
+      && this.retarget.id !== elementId && this.retarget.end) {
       this.retarget.end();
+      this.releaseKindRetarget();
     }
     this.activeElementId = elementId;
   };
@@ -371,6 +381,11 @@ export default class ProjectStore extends BaseStore {
 
   @action
   findAndUpdate = (elementId, options = {}, noUndo) => {
+
+  releaseKindRetarget = () => {
+    this.kindRetarget = null;
+  };
+
     const newValues = Object.keys(options);
     if (newValues && newValues.length
       && !newValues.every(key => caretNames.includes(key)) && !noUndo) {
@@ -378,10 +393,12 @@ export default class ProjectStore extends BaseStore {
     }
     if (this.retarget && elementId === this.retarget.id) {
       this.modified = true;
-      this.retarget.options = {
-        ...this.retarget.options,
-        ...options,
-      };
+      if (!options.animation) {
+        this.retarget.options = {
+          ...this.retarget.options,
+          ...options,
+        };
+      }
       // eslint-disable-next-line no-underscore-dangle
       this.retarget._update(this.retarget, options);
     } else {
@@ -506,9 +523,14 @@ export default class ProjectStore extends BaseStore {
     }
   };
 
+  @action
   updateAnimation = async (type, animationName = NONE_CLASS) => {
-    const oldAnimation = this.element && this.element.popcornOptions.animation;
-    const durationOut = 1;
+    const isRetarget = this.retarget && this.retarget.id
+      && this.retarget.id === this.activeElementId;
+    const oldAnimation = isRetarget ? this.retarget.options.animation
+      : (this.element && this.element.popcornOptions.animation);
+    const durationOut = isRetarget
+    || (this.element && this.element.type === POPCORN_ELEMENT_TYPES.LEAD_GENERATOR) ? 2 : 1;
 
     const animation = {
       ...(oldAnimation ? { ...oldAnimation } : {}),
@@ -519,9 +541,10 @@ export default class ProjectStore extends BaseStore {
       },
     };
 
-    if (type === ANIMATION_TYPES.OUT && animationName !== NONE_CLASS) {
+    if (type === ANIMATION_TYPES.OUT && animationName !== NONE_CLASS
+      && !isRetarget && (!oldAnimation || !oldAnimation.out || !oldAnimation.out.type)) {
       const layerElements = this.elements.filter(el => el.track === this.element.track
-        && el.popcornOptions.start > this.element.popcornOptions.end);
+        && el.popcornOptions.start >= this.element.popcornOptions.end);
 
       const needUpdateDuration = [this.element, ...layerElements].some(el => {
         const animationOut = el.popcornOptions.animation && el.popcornOptions.animation.out
@@ -636,6 +659,7 @@ export default class ProjectStore extends BaseStore {
     this.layers = layers;
     this.elements = elements;
     this.projectData = projectData;
+    this.retarget = { ...this.retarget, ...this.item.project?.retargetForm };
   };
 
   @computed
@@ -882,6 +906,7 @@ export default class ProjectStore extends BaseStore {
             start: null,
             end: null,
             zindex: null,
+            duration: trackEvent.popcornOptions.end - trackEvent.popcornOptions.start,
           };
           return this.createNewElement(item);
         });
@@ -992,9 +1017,6 @@ export default class ProjectStore extends BaseStore {
           },
         });
       this.setProjectData(JSON.parse(this.item.project.data));
-      if (this.item.project.retargetForm && !this.retarget) {
-        this.retarget = this.item.project.retargetForm;
-      }
       if (this.item.project && this.item.project.allowedSocials) {
         this.item.allowedSocials = this.item.project.allowedSocials;
       }
@@ -1188,6 +1210,7 @@ export default class ProjectStore extends BaseStore {
         const retargetForm = {
           showed: this.retarget.showed,
           options: { ...this.retarget.options },
+          kind: this.retarget.kindRetarget,
         };
         serializedData = { retargetForm, ...serializedData };
       }
