@@ -53,7 +53,7 @@ const TimeInput = ({
           }
         }
         if (label === END) {
-          if (newValue >= videoDuration / SANTISECOND) {
+          if (newValue > videoDuration / SANTISECOND) {
             updateVideoDuration(newValue);
             onChange(newValue);
           }
