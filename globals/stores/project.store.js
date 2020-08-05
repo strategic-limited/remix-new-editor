@@ -433,7 +433,8 @@ export default class ProjectStore extends BaseStore {
         && start >= 0 && start <= maxDuration) {
           if (POPCORN_ELEMENT_TYPES[type] === POPCORN_ELEMENT_TYPES[SEQUENCER]) {
             const newEnd = start + (element.popcornOptions.end - element.popcornOptions.start);
-            if (newEnd <= maxDuration) {
+            if (newEnd <= maxDuration
+              && (element.popcornOptions.end - element.popcornOptions.start) > 0) {
               if (newEnd > currentDuration) {
                 this.updateVideoDuration(newEnd);
                 this.findAndUpdate(elementId, { end: newEnd }, true);

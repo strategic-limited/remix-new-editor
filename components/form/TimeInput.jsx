@@ -6,7 +6,7 @@ import NumberFormat from 'react-number-format';
 import PropTypes from '../../lib/PropTypes';
 import { TIME_DISPLAY_FORMAT } from '../../lib/constants/formats';
 
-const DEFAULT_TIME_VALUE = '0:00:00';
+const DEFAULT_TIME_VALUE = '00:00:00';
 
 const TimeInput = ({
   name,
@@ -54,7 +54,7 @@ const TimeInput = ({
       <NumberFormat
         placeholder={placeholder}
         disabled={disabled}
-        format="#:##.##"
+        format="##:##.##"
         displayType="input"
         name={name}
         id={name}
