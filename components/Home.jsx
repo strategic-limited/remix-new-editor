@@ -36,6 +36,16 @@ import { ROUTES } from '../lib/constants/routing';
 import AnimatedWindow from './common/AnimatedWindow';
 import { TEMPLATE_GENERATOR_MODAL } from '../lib/constants/modals';
 
+import ThemeProvider from '@material-ui/styles/ThemeProvider';
+import {createMuiTheme} from '@material-ui/core/styles';
+
+const theme = createMuiTheme({
+  typography: {
+    fontFamily: 'unset',
+    // fontSize: '.875em',
+  },
+});
+
 const Home = observer(() => {
   const { pathname, query: { project, remix }, push } = useRouter();
   const projectStore = useProjectStore();
@@ -213,6 +223,7 @@ const Home = observer(() => {
   ]);
 
   return (
+    <ThemeProvider theme={theme}>
     <React.Fragment>
       {(asyncHero.loading) && ( // todo implement loading
         <Loader isLoading preloader />
@@ -256,6 +267,7 @@ const Home = observer(() => {
       )}
       {warning && <Warning message={warning} />}
     </React.Fragment>
+    </ThemeProvider>
   );
 });
 
