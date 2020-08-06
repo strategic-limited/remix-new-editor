@@ -97,18 +97,16 @@ export default class Media extends BaseStore {
     }
   };
 
-  postTextToSpeech = async (engine, language, text, voice, clientId, clientSecret) => {
+  postTextToSpeech = async (engine, language, text, voice) => {
     try {
       await this.request(
         '/api/users/me/media-assets/get-voice', {
           method: 'POST',
-          headers: {
-            Authorization: `Client ${auth}`,
-          },
-          body: { engine, language, text, voice, client_id: clientId, client_secret: clientSecret },
+          body: { engine, language, text, voice },
         });
     } catch (e) {
       console.error(e);
+      throw e;
     }
   };
 

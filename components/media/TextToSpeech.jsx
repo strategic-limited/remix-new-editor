@@ -5,7 +5,6 @@ import classnames from 'classnames';
 import CloseButton from '../common/CloseButton';
 import useUIStore from '../hooks/useUIStore';
 import useMediaStore from '../hooks/useMediaStore';
-import config from '../../config/config';
 import FormTextArea from '../form/FormTextArea';
 import FormSelect from '../form/FormSelect';
 import FormRadioButton from '../form/FormRadioButton';
@@ -13,7 +12,7 @@ import FormRadioButton from '../form/FormRadioButton';
 // import trashIcon from '../../public/static/svgImages/common/trash.svg';
 // import svgVoice from '../../public/static/svgImages/common/voice.svg';
 // import FormTextField from '../form/FormTextField';
-import { VOICES, LANGUAGES, radioArr } from '../../lib/constants/textToSpeech';
+import { VOICES, LANGUAGES, engineType } from '../../lib/constants/textToSpeech';
 
 const TextToSpeech = observer(() => {
   const refButton = useRef();
@@ -23,7 +22,7 @@ const TextToSpeech = observer(() => {
   const [valueTextarea, setValueTextarea] = useState(null);
   // eslint-disable-next-line no-unused-vars
   const [valueSelect, setValueSelect] = useState(2);
-  const [voiceSelect, setVoiceSelect] = useState('Salli');
+  const [voiceSelect, setVoiceSelect] = useState();
   const [languageSelect, setLanguageSelect] = useState('en-US');
   const [selectVoices, setSelectVoices] = useState(VOICES['en-US']);
   const [valueRadio, setValueRadio] = useState('standard');
@@ -40,8 +39,7 @@ const TextToSpeech = observer(() => {
   //   setValueSelect(item.value);
   // };
   const getVoice = () => {
-    postTextToSpeech(valueRadio, languageSelect, valueTextarea, voiceSelect,
-      config.backend.clientId, config.backend.clientSecret);
+    postTextToSpeech(valueRadio, languageSelect, valueTextarea, voiceSelect);
   };
 
   useEffect(() => {
@@ -116,7 +114,7 @@ const TextToSpeech = observer(() => {
               onChange={(v) => onVoiceSelect(v)}
             />
             <FormRadioButton
-              items={radioArr}
+              items={engineType}
               groupName="groupName"
               value={valueRadio}
               containerClassName="text-to-speech__radio-container"
