@@ -31,20 +31,30 @@ const TimeInput = ({
   }
 
   const onEdit = ({ formattedValue }) => {
-    const time = moment(formattedValue, TIME_DISPLAY_FORMAT);
+    const validValue = `${formattedValue
+      .substring(0, 1).replace(/[6-9]/, 5)
+      + formattedValue.substring(1, 2)}:${
+      +formattedValue.substring(3, 4).replace(/[6-9]/, 5)
+    }${formattedValue.substring(4, 5)}:${
+      formattedValue.substring(6, 8)}`;
+
+    const time = moment(validValue, TIME_DISPLAY_FORMAT);
     const diffTime = moment({ minutes: 0, seconds: 0 });
     const newValue = moment.duration(time.diff(diffTime)).asSeconds();
+
     if ((Math.ceil(value * 100) / 100) !== newValue) {
-      onChange(newValue || 0);
+      onChange(newValue);
     }
   };
 
   const formattedValue = seconds => {
+    // console.log(value,33);
     if (!seconds) {
       return DEFAULT_TIME_VALUE;
     }
 
     const duration = moment.duration({ seconds });
+    // console.log(duration);
     return moment({ minutes: 0, seconds: 0 }).add(duration).format(TIME_DISPLAY_FORMAT);
   };
 
