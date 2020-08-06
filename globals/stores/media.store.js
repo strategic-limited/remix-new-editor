@@ -15,7 +15,6 @@ import { FEATURES } from '../../lib/constants/features';
 import MediaTypeDetector from '../../lib/utils/mediaTypeDetector';
 import config from '../../config/config';
 
-const auth = Buffer.from(`${config.backend.clientId}:${config.backend.clientSecret}`).toString('base64');
 
 
 export default class Media extends BaseStore {
