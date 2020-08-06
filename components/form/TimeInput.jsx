@@ -48,13 +48,11 @@ const TimeInput = ({
   };
 
   const formattedValue = seconds => {
-    // console.log(value,33);
     if (!seconds) {
       return DEFAULT_TIME_VALUE;
     }
 
     const duration = moment.duration({ seconds });
-    // console.log(duration);
     return moment({ minutes: 0, seconds: 0 }).add(duration).format(TIME_DISPLAY_FORMAT);
   };
 
