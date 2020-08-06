@@ -35,7 +35,7 @@ const TimeInput = ({
     const diffTime = moment({ minutes: 0, seconds: 0 });
     const newValue = moment.duration(time.diff(diffTime)).asSeconds();
     if ((Math.ceil(value * 100) / 100) !== newValue) {
-      onChange(newValue);
+      onChange(newValue || 0);
     }
   };
 

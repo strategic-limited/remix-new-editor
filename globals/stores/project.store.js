@@ -432,9 +432,8 @@ export default class ProjectStore extends BaseStore {
         if (start !== undefined && start !== element.popcornOptions.start
         && start >= 0 && start <= maxDuration) {
           if (POPCORN_ELEMENT_TYPES[type] === POPCORN_ELEMENT_TYPES[SEQUENCER]) {
-            const newEnd = start + (element.popcornOptions.end - element.popcornOptions.start);
-            if (newEnd <= maxDuration
-              && (element.popcornOptions.end - element.popcornOptions.start) > 0) {
+            const newEnd = start + element.popcornOptions.out;
+            if (start <= maxDuration - element.popcornOptions.out) {
               if (newEnd > currentDuration) {
                 this.updateVideoDuration(newEnd);
                 this.findAndUpdate(elementId, { end: newEnd }, true);
@@ -442,12 +441,11 @@ export default class ProjectStore extends BaseStore {
                 newOptions.start = start;
               } else {
                 newOptions.start = start;
-                this.findAndUpdate(elementId, { end: newEnd }, true);
                 this.updateStartEnd(elementId, start, newEnd);
+                this.findAndUpdate(elementId, { end: newEnd }, true);
               }
-              newOptions.start = start;
             }
-          } else if (POPCORN_ELEMENT_TYPES[type]) {
+          } else if (POPCORN_ELEMENT_TYPES[type] && start < element.popcornOptions.end) {
             if (start > currentDuration) {
               this.updateVideoDuration(start);
             }
@@ -459,10 +457,10 @@ export default class ProjectStore extends BaseStore {
         }
         if (end !== undefined && end !== element.popcornOptions.end
         && end >= 0 && end <= maxDuration) {
-          newOptions.end = end;
           if (end > currentDuration) {
             this.updateVideoDuration(end);
           }
+          newOptions.end = end;
         }
         if (duration !== undefined && duration !== element.popcornOptions.duration) {
           newOptions.duration = duration;
