@@ -388,9 +388,7 @@ export default class Media extends BaseStore {
 
   @computed
   get voiceProvidersInfo() {
-    const providersInfo = { ...this.defaultProvidersInfo };
-
-    return providersInfo;
+    return this.defaultProvidersInfo;
   }
 
   constructor(props) {

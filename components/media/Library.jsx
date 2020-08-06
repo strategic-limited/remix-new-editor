@@ -395,22 +395,7 @@ const Library = observer((props) => {
 
   const renderSidebar = React.useCallback(() => {
     switch (activeTab) {
-      case LIBRARY_TABS.AUDIO: return (
-        <div className="library__audio-toolbar">
-          <ProviderList
-            activeItem={activeBtn}
-            title={Object.keys(tabItems).length ? tabItems[activeTab].find : ''}
-            userContentTitle={tabItems[activeTab].label}
-            handleButtonClick={handleButtonClick}
-            list={listProviders}
-          />
-          <AudioControls
-            selected={activeItem}
-            volume={volume}
-            setVolume={setVolume}
-          />
-        </div>
-      );
+      case LIBRARY_TABS.AUDIO:
       case LIBRARY_TABS.VOICE: return (
         <div className="library__audio-toolbar">
           <ProviderList
@@ -447,11 +432,12 @@ const Library = observer((props) => {
         <div className="library__row library__row-first">
           <div className="library__add-file__container">
             {activeTab === LIBRARY_TABS.VOICE
+              // todo Open Voice Modal
               ? (
                 <div className="library__add-file">
                   <input id="add-file" />
                   <label htmlFor="add-file" className="library__add">
-                    {'Add Voice'}
+                    Add Voice
                   </label>
                 </div>
               )
