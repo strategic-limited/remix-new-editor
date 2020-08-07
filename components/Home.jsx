@@ -19,6 +19,7 @@ import AnimationList from './media/AnimationList';
 import SettingsEditor from './common/SettingsEditor';
 import Recorder from './common/recorder/Recorder';
 import CallToAction from './media/CallToAction';
+import Giphy from './media/Giphy';
 import TextToSpeech from './media/TextToSpeech';
 
 import useProjectStore from './hooks/useProjectStore';
@@ -120,6 +121,8 @@ const Home = observer(() => {
     toggleRightBlock,
     openUploadTransition,
     openToolbarElement,
+    openGif,
+    openSticker,
   } = uiStore;
 
   const {
@@ -191,6 +194,12 @@ const Home = observer(() => {
       case WINDOW_TYPES.BLEND_MODE_LIBRARY: {
         return <BlendModeLibrary />;
       }
+      case WINDOW_TYPES.GIF: {
+        return <Giphy type="gifs" />;
+      }
+      case WINDOW_TYPES.STICKER: {
+        return <Giphy type="stickers" />;
+      }
       case WINDOW_TYPES.TEXT_TO_SPEECH: {
         return <TextToSpeech />;
       }
@@ -219,6 +228,8 @@ const Home = observer(() => {
         toggleRightBlock,
         openUploadTransition,
         openToolbarElement,
+        openGif,
+        openSticker,
       },
       project: {
         allowedSocials,
