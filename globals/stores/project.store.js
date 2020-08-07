@@ -441,6 +441,7 @@ export default class ProjectStore extends BaseStore {
               this.findAndUpdate(elementId, { end: newEnd }, true);
               this.updateStartEnd(elementId, start, newEnd);
             } else {
+              this.updateVideoDuration(maxDuration);
               this.updateStartEnd(elementId,
                 maxDuration - element.popcornOptions.out, maxDuration);
             }
