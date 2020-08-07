@@ -35,8 +35,7 @@ const TimeInput = ({
       .substring(0, 1).replace(/[6-9]/, 5)
       + formattedValue.substring(1, 2)}:${
       +formattedValue.substring(3, 4).replace(/[6-9]/, 5)
-    }${formattedValue.substring(4, 5)}:${
-      formattedValue.substring(6, 8)}`;
+    }${formattedValue.substring(4, 8)}`;
 
     const time = moment(validValue, TIME_DISPLAY_FORMAT);
     const diffTime = moment({ minutes: 0, seconds: 0 });
