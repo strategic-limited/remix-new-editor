@@ -110,4 +110,14 @@ export default class UserStore {
   get jsonTransitionEnabled() {
     return this.isfeatureEnabled(FEATURES.SVG_TRANSITIONS);
   }
+
+  @computed
+  get textToSpeechStandardEnabled() {
+    return this.isfeatureEnabled(FEATURES.REVOLUTION_TEXT_TO_SPEECH_STANDARD);
+  }
+
+  @computed
+  get textToSpeechNeuralEnabled() {
+    return this.isfeatureEnabled(FEATURES.REVOLUTION_TEXT_TO_SPEECH_NEURAL);
+  }
 }

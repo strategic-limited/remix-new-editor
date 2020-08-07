@@ -25,6 +25,7 @@ import useProjectStore from './hooks/useProjectStore';
 import useModalStore from './hooks/useModalStore';
 import useUIStore from './hooks/useUIStore';
 import useUserStore from './hooks/useUserStore';
+import useSocketStore from './hooks/useSocketStore';
 
 import toolbarItems from '../lib/generators/toolbarItemsGenerator';
 
@@ -36,12 +37,12 @@ import { WINDOW_TYPES, SCREEN_RATIO } from '../lib/constants/ui';
 import { ROUTES } from '../lib/constants/routing';
 import AnimatedWindow from './common/AnimatedWindow';
 import { TEMPLATE_GENERATOR_MODAL } from '../lib/constants/modals';
-import { socket } from '../globals/socket-io';
 
 const Home = observer(() => {
   const { pathname, query: { project, remix }, push } = useRouter();
   const projectStore = useProjectStore();
   const userStore = useUserStore();
+  const { subscribeToSocketEvent, unsubscribeToSocketEvent } = useSocketStore();
 
   const {
     optinCodeEnabled,
@@ -56,25 +57,22 @@ const Home = observer(() => {
     ctaEnabled,
     blendModeEnabled,
     jsonTransitionEnabled,
+    textToSpeechStandardEnabled,
+    textToSpeechNeuralEnabled,
   } = userStore;
   const uiStore = useUIStore();
   const { openModal, closeModal } = useModalStore();
   const [shouldShowTGModal, setShouldShowTGModal] = useState(templateGeneratorEnabled);
-  // eslint-disable-next-line no-unused-vars
-  const [state, setState] = useState();
-  // To Do: implement popUp, use 'state'/'setState' or renamed equivalent
+
+  const socketHandler = event => console.info(event.url);
+  // toDo: implement PopUp, event.url is supposed to be used for PopUp.
 
   useEffect(() => {
-    subscribeToSocketEvent(setState);
-  });
+    subscribeToSocketEvent('text-to-speech-ready', socketHandler);
+    return () => unsubscribeToSocketEvent('text-to-speech-ready', socketHandler);
+  }, []);
 
-  const subscribeToSocketEvent = handler => {
-    socket.instance.on('text-to-speech-ready', (event) => {
-      handler(event.url);
-    });
-  };
-
-  React.useEffect(() => {
+  useEffect(() => {
     if (!project && pathname !== ROUTES.edit) {
       push({
         pathname: ROUTES.edit,
@@ -241,6 +239,8 @@ const Home = observer(() => {
         jsonTransitionEnabled,
         width,
         height,
+        textToSpeechStandardEnabled,
+        textToSpeechNeuralEnabled,
       },
     });
     return items && items.length ? items : [];

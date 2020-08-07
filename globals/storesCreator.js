@@ -11,6 +11,7 @@ import MediaStore from './stores/media.store';
 import UIStore from './stores/ui.store';
 import PresetStore from './stores/preset.store';
 import MakeStore from './stores/make.store';
+import SocketStore from './stores/socket.store';
 import WhiteLabelManager from '../lib/white-label/manager';
 import { initializeSockets } from './socket-io';
 
@@ -162,6 +163,7 @@ export async function initCreateStores(isServer, source, req, preloader) {
   if (isServer || !creator) {
     creator = new Creator(isServer, source, req);
     const userStore = new UserStore(creator.currentUser, creator.request);
+    const socketStore = new SocketStore();
     const projectStore = new ProjectStore({
       request: creator.request,
       common: creator.common,
@@ -187,6 +189,7 @@ export async function initCreateStores(isServer, source, req, preloader) {
       modalStore: ModalStore(),
       uiStore: new UIStore({ projectStore }),
       userStore,
+      socketStore,
       makeStore: new MakeStore({
         request: creator.request,
         common: creator.common,
@@ -216,6 +219,7 @@ export function init(source) {
     const isServer = false;
     creator = new Creator(false, source);
     const userStore = new UserStore(creator.currentUser, creator.request);
+    const socketStore = new SocketStore();
     const projectStore = new ProjectStore({
       request: creator.request,
       common: creator.common,
@@ -237,6 +241,7 @@ export function init(source) {
         assetsRequest: creator.assetsRequest,
         userStore,
       }),
+      socketStore,
       projectStore,
       uiStore: new UIStore({ projectStore }),
       userStore,
