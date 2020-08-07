@@ -431,27 +431,26 @@ export default class ProjectStore extends BaseStore {
         const { type } = element.popcornOptions;
         if (start !== undefined && start !== element.popcornOptions.start
         && start >= 0 && start <= maxDuration) {
-          if (POPCORN_ELEMENT_TYPES[type] === POPCORN_ELEMENT_TYPES[SEQUENCER]) {
-            const newEnd = start + element.popcornOptions.out;
-            if (start < maxDuration - element.popcornOptions.out
-              && newEnd > start) {
-              if (newEnd > currentDuration) {
-                this.updateVideoDuration(newEnd);
+          if (Object.values(POPCORN_ELEMENT_TYPES).some(p => p === type)) {
+            const isPause = type === POPCORN_ELEMENT_TYPES.PAUSE;
+            const elementDuration = (element.popcornOptions.end - element.popcornOptions.start);
+            const newEnd = !isPause ? start + elementDuration : element.popcornOptions.end;
+            if ((!isPause && (start < maxDuration - elementDuration && newEnd > start))
+              || (isPause && start < maxDuration)) {
+              if ((!isPause && newEnd > currentDuration)
+                || (isPause && start > currentDuration)) {
+                this.updateVideoDuration(!isPause ? newEnd : start);
               }
               this.updateStartEnd(elementId, start, newEnd);
-              this.findAndUpdate(elementId, { end: newEnd }, true);
+              if (!isPause) {
+                this.findAndUpdate(elementId, { end: newEnd }, true);
+              }
             } else {
               this.updateStartEnd(elementId,
-                maxDuration - element.popcornOptions.out, maxDuration);
+                maxDuration - elementDuration, !isPause ? maxDuration : newEnd);
               this.updateVideoDuration(maxDuration);
             }
-          } else if (POPCORN_ELEMENT_TYPES[type] && start < element.popcornOptions.end) {
-            if (start > currentDuration) {
-              this.updateVideoDuration(start);
-            }
-            newOptions.start = start;
-          }
-          if (!POPCORN_ELEMENT_TYPES[type]) {
+          } else {
             newOptions.start = start;
           }
         }
