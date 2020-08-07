@@ -404,6 +404,11 @@ export default class Media extends BaseStore {
     return providersInfo;
   }
 
+  @computed
+  get voiceProvidersInfo() {
+    return this.defaultProvidersInfo;
+  }
+
   constructor(props) {
     super(props);
     this.assetsRequest = props.assetsRequest;
@@ -431,6 +436,11 @@ export default class Media extends BaseStore {
         ),
         [ASSET_TYPES.AUDIO]: new UserProvider(
           ASSET_TYPES.AUDIO,
+          this.providersConfiguration[LIBRARY_KEYS.USER],
+          this.request,
+        ),
+        [ASSET_TYPES.VOICE]: new UserProvider(
+          ASSET_TYPES.VOICE,
           this.providersConfiguration[LIBRARY_KEYS.USER],
           this.request,
         ),

@@ -152,7 +152,8 @@ const Home = observer(() => {
       }
       case WINDOW_TYPES.VIDEO:
       case WINDOW_TYPES.AUDIO:
-      case WINDOW_TYPES.IMAGE: {
+      case WINDOW_TYPES.IMAGE:
+      case WINDOW_TYPES.VOICE: {
         return <Library />;
       }
       case WINDOW_TYPES.STICKERS.value:
