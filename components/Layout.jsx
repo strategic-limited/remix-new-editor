@@ -41,10 +41,6 @@ class Layout extends Component {
     if (process.browser) {
       PopcornProxy.init(window);
     }
-    debugger;
-    console.log(this.stores.common.whiteLabelManager.domain === 'videoremix.io');
-    console.log(config.scriptStatistic && true);
-    console.log(config.mongo);
     const { children } = this.props;
     return (
       <Provider {...this.stores}>
