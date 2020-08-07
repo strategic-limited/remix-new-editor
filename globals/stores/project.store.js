@@ -438,12 +438,12 @@ export default class ProjectStore extends BaseStore {
               if (newEnd > currentDuration) {
                 this.updateVideoDuration(newEnd);
               }
-              this.findAndUpdate(elementId, { end: newEnd }, true);
               this.updateStartEnd(elementId, start, newEnd);
+              this.findAndUpdate(elementId, { end: newEnd }, true);
             } else {
-              this.updateVideoDuration(maxDuration);
               this.updateStartEnd(elementId,
                 maxDuration - element.popcornOptions.out, maxDuration);
+              this.updateVideoDuration(maxDuration);
             }
           } else if (POPCORN_ELEMENT_TYPES[type] && start < element.popcornOptions.end) {
             if (start > currentDuration) {
