@@ -45,7 +45,7 @@ class Layout extends Component {
     return (
       <Provider {...this.stores}>
         {this.stores.common.whiteLabelManager.domain === 'videoremix.io'
-        && config.scriptStatistic && true && (
+        && config.scriptStatistic === true && (
           <>
             <noscript dangerouslySetInnerHTML={{
               __html: `<iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WMCHG8T"
