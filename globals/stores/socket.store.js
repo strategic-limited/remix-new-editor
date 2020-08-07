@@ -12,4 +12,3 @@ export default class SocketStore {
     socket.instance.removeListener(eventType, handler);
   }
 }
-// To Do: implement popUp, use 'speechUrl'/'setSpeechUrl' or renamed equivalent
