@@ -133,9 +133,73 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
+  text-align: left;
+  margin-top: 1rem;
 
   &-input {
     width: 48%;
+  }
+
+  & > &-input {
+    margin-bottom: 1rem;
+  }
+}
+
+@media screen and (max-width: 1366px) {
+  .font-section {
+    flex-direction: column;
+
+    .slider-container {
+      margin-top: 1rem;
+    }
+  }
+
+  .font-decoration-section {
+    flex-direction: column;
+
+    .icon-edit-text {
+      justify-content: flex-start;
+    }
+  }
+
+  .font-style-section {
+    flex-direction: column;
+    text-align: left;
+  }
+
+  .font-style-container {
+    max-width: 100%;
+    flex-direction: column;
+
+    .checkbox-element {
+      justify-content: space-between;
+
+      .MuiButtonBase-root {
+        padding-right: 0;
+      }
+    }
+  }
+
+  .font-color-container {
+
+    .checkbox-element {
+      width: 100%;
+      justify-content: space-between;
+
+      .MuiButtonBase-root {
+        padding-right: 0;
+      }
+    }
+  }
+
+  .MuiFormGroup-root {
+
+    .MuiFormControlLabel-root:first-child {
+
+      & > span {
+        padding-left: 0;
+      }
+    }
   }
 }
 

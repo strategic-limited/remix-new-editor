@@ -1,5 +1,6 @@
 .text-settings-label {
   font-size: $small;
+  line-height: $defaultLineHeight;
 }
 
 .text-container {
@@ -7,7 +8,7 @@
   margin-bottom: 1em;
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-end;
 
   &-time {
     display: flex;
@@ -23,6 +24,7 @@
     width: 45%;
     display: flex;
     flex-direction: column;
+    text-align: left;
 
     & label {
       font-size: $small;
@@ -60,6 +62,7 @@
       flex-direction: row;
       align-items: center;
       justify-content: space-between;
+      text-align: left;
 
       &-label {
         line-height: 1.4;
@@ -133,7 +136,7 @@
   background: $secondary-color;
   border-radius: 4px;
   color: $white;
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -150,4 +153,133 @@
     display: flex;
     align-items: baseline;
   }
+}
+
+@media screen and (max-width: 1366px) {
+  .text-form {
+    .text-container {
+      flex-direction: column;
+      align-items: flex-start;
+      margin-bottom: 0;
+
+      .text-settings-label {
+        margin-top: 1rem;
+      }
+    }
+
+    .text-container-time {
+      flex-direction: column;
+      width: 100%;
+      line-height: 1;
+
+      .input-time-position {
+        width: 100%;
+
+        & + .input-time-position {
+          margin-top: 1rem;
+        }
+      }
+    }
+
+    .text-position-container {
+      flex-direction: column-reverse;
+      align-items: flex-start;
+
+      .MuiRadio-root {
+        padding-top: 0;
+        padding-bottom: 0;
+      }
+
+      .MuiFormControlLabel-root {
+        margin: 0;
+      }
+    }
+
+    .personalize-container, .btn-personalize, .MuiFormGroup-root {
+      width: 100%;
+    }
+
+    .link-url-container {
+      flex-direction: column;
+    }
+
+    .link-url-container .input-url-position {
+      width: 100%;
+      margin-top: 1rem;
+
+      .text-area-label {
+        margin-bottom: .5rem;
+      }
+    }
+
+    .email-link-container {
+
+      .email-notify {
+        flex-direction: column;
+      }
+
+      .email-notify-label, .email-notify-input {
+        width: 100%;
+      }
+    }
+
+    .open-link-container {
+      flex-direction: column;
+      text-align: left;
+
+      .text-settings-label {
+        width: 100%;
+      }
+    }
+
+    .text-transform-container-rotation {
+      width: 100%;
+    }
+
+    .text-transform-container-input {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .form-angle {
+      width: 100%;
+      justify-content: space-between;
+    }
+
+    .text-transform-container-transition {
+      width: 100%;
+      margin-top: 1rem;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .btn-library {
+      width: 100%;
+    }
+  }
+
+  .text-settings-label {
+    margin-bottom: .5rem;
+
+  }
+}
+
+.MuiFormControlLabel-root {
+  margin: 0!important;
+}
+
+// for Chrome
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+// for Firefox
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+input[type="number"]:hover,
+input[type="number"]:focus {
+  -moz-appearance: textfield;
 }

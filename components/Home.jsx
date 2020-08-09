@@ -37,6 +37,9 @@ import { ROUTES } from '../lib/constants/routing';
 import AnimatedWindow from './common/AnimatedWindow';
 import { TEMPLATE_GENERATOR_MODAL } from '../lib/constants/modals';
 
+import ThemeProvider from '@material-ui/styles/ThemeProvider';
+import {createMuiTheme} from '@material-ui/core/styles';
+
 const Home = observer(() => {
   const { pathname, query: { project, remix }, push } = useRouter();
   const projectStore = useProjectStore();
@@ -59,6 +62,15 @@ const Home = observer(() => {
   const uiStore = useUIStore();
   const { openModal, closeModal } = useModalStore();
   const [shouldShowTGModal, setShouldShowTGModal] = useState(templateGeneratorEnabled);
+
+  const theme = createMuiTheme({
+    typography: {
+      fontFamily: 'unset',
+      lineHeight: '17px',
+      // fontSize: '.875em',
+      // fontSize: 14,
+    },
+  });
 
   React.useEffect(() => {
     if (!project && pathname !== ROUTES.edit) {
@@ -250,49 +262,51 @@ const Home = observer(() => {
   ]);
 
   return (
-    <React.Fragment>
-      {(asyncHero.loading) && (
-        <Loader isLoading preloader />
-      )}
-      {asyncHero.error && (
-        <div>Error</div>
-      )}
-      {(!asyncHero.loading || isLoaded) && (
-        <div className={classnames('home', { disabled: isLoading })}>
-          { isLoading ? <div className="hover-loading" /> : null }
-          <Loader isLoading={isLoading} />
-          <Grid container className="controls">
-            <Grid item xs={toolsWidth} className="controls-block">
-              <Grid container>
+    <ThemeProvider theme={theme}>
+      <React.Fragment>
+        {(asyncHero.loading) && (
+          <Loader isLoading preloader />
+        )}
+        {asyncHero.error && (
+          <div>Error</div>
+        )}
+        {(!asyncHero.loading || isLoaded) && (
+          <div className={classnames('home', { disabled: isLoading })}>
+            { isLoading ? <div className="hover-loading" /> : null }
+            <Loader isLoading={isLoading} />
+            <Grid container className="controls">
+              <Grid item xs={toolsWidth} className="controls-block">
+                <Grid container>
 
-                <Grid item xs={radioButtonBottom ? 12 : 6} style={{ maxWidth: radioButtonBottom ? '100%' : '23.3em', flexBasis: !radioButtonBottom && 'auto' }}>
-                  <Toolbar
-                    items={toolbarContent}
-                  />
-                </Grid>
-
-                {checkboxRight && !radioButtonBottom && (
-                  <Grid item xs={radioButtonBottom ? false : 6} className="home__center" style={{ flex: 1, maxWidth: 'none' }}>
-                    <AnimatedWindow isOpen={checkboxRight}>
-                      {SecondaryWindow}
-                    </AnimatedWindow>
+                  <Grid item xs={radioButtonBottom ? 12 : 6} style={{ maxWidth: radioButtonBottom ? '100%' : '23.3em', flexBasis: !radioButtonBottom && 'auto' }}>
+                    <Toolbar
+                      items={toolbarContent}
+                    />
                   </Grid>
-                )}
 
+                  {checkboxRight && !radioButtonBottom && (
+                    <Grid item xs={radioButtonBottom ? false : 6} className="home__center" style={{ flex: 1, maxWidth: 'none' }}>
+                      <AnimatedWindow isOpen={checkboxRight}>
+                        {SecondaryWindow}
+                      </AnimatedWindow>
+                    </Grid>
+                  )}
+
+                </Grid>
+              </Grid>
+              <Grid item xs={canvasWidth}>
+                <Canvas />
               </Grid>
             </Grid>
-            <Grid item xs={canvasWidth}>
-              <Canvas />
+            <SizeSelector sizes={CANVAS_SIZES} onChange={updateItem} active={{ width, height }} />
+            <Grid container className={classnames('timeline', { 'timeline-open': isTimelineOpen })}>
+              <Timeline />
             </Grid>
-          </Grid>
-          <SizeSelector sizes={CANVAS_SIZES} onChange={updateItem} active={{ width, height }} />
-          <Grid container className={classnames('timeline', { 'timeline-open': isTimelineOpen })}>
-            <Timeline />
-          </Grid>
-        </div>
-      )}
-      {warning && <Warning message={warning} />}
-    </React.Fragment>
+          </div>
+        )}
+        {warning && <Warning message={warning} />}
+      </React.Fragment>
+    </ThemeProvider>
   );
 });
 
