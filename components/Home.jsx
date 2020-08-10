@@ -66,9 +66,9 @@ const Home = observer(() => {
   const theme = createMuiTheme({
     typography: {
       fontFamily: 'unset',
-      lineHeight: '17px',
+      lineHeight: 17,
       // fontSize: '.875em',
-      // fontSize: 14,
+      fontSize: 14,
     },
   });
 
