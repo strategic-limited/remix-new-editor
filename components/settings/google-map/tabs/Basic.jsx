@@ -28,7 +28,8 @@ const Basic = ({ values, fields, onChange }) => {
         <FieldBuilder
           label={fields[popcornConstants.ZOOM].label}
           type={fields[popcornConstants.ZOOM].type}
-          value={values[popcornConstants.ZOOM] || fields[popcornConstants.ZOOM].default}
+          value={values[popcornConstants.ZOOM]
+            !== undefined ? values[popcornConstants.ZOOM] : fields[popcornConstants.ZOOM].default}
           name={popcornConstants.ZOOM}
           onChange={onChange}
           maxValue={fields[popcornConstants.ZOOM].maxValue}
