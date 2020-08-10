@@ -29,6 +29,7 @@
 
   &>div:first-child {
     width: 108px;
+    min-width: 108px;
   }
 }
 
@@ -50,4 +51,17 @@
 .map-settings-slider-block {
   width: 46%;
   margin-left: auto;
+}
+
+.map-settings-select {
+  flex: 1;
+
+  .select-element {
+    min-width: auto;
+  }
+}
+
+.map-settings-checkbox {
+  flex-direction: row-reverse;
+  margin-left: 2.5rem;
 }

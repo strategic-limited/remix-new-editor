@@ -62,6 +62,16 @@ const Basic = ({ values, fields, onChange }) => {
           name={popcornConstants.TYPE}
           onChange={onChange}
           items={fields[popcornConstants.TYPE].items}
+          className="map-settings-select"
+        />
+        <FieldBuilder
+          type={fields[popcornConstants.FULLSCREEN].type}
+          value={values[popcornConstants.FULLSCREEN]
+            || fields[popcornConstants.FULLSCREEN].default}
+          name={popcornConstants.FULLSCREEN}
+          onChange={onChange}
+          label={fields[popcornConstants.FULLSCREEN].label}
+          floatClassName="map-settings-checkbox"
         />
       </div>
 
