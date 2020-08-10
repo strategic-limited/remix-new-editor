@@ -22,7 +22,7 @@ const FormRadioButton = (props) => {
         name={groupName}
         value={value}
         onChange={handleChange}
-        row={column ? false : row}
+        row={row}
         column={column}
         className={radioClassName}
       >
@@ -37,7 +37,6 @@ const FormRadioButton = (props) => {
                 disableRipple
                 checkedIcon={<SVGInline className="radio-button-icon icon-svg-checked" svg={item.checkedIcon || item.icon} cleanup={['title']} />}
                 icon={<SVGInline className="radio-button-icon" svg={item.icon} cleanup={['title']} />}
-                // position={item.position}
               />
 )}
           />
@@ -68,7 +67,7 @@ FormRadioButton.propTypes = {
 
 FormRadioButton.defaultProps = {
   groupName: 'default',
-  row: true,
+  row: false,
   column: false,
 };
 
