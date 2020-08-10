@@ -32,6 +32,17 @@ const Basic = ({ values, fields, onChange }) => {
     return valueType;
   }, [values[popcornConstants.TYPE]]);
 
+  const transitionValue = useMemo(() => {
+    const valueType = values[popcornConstants.TRANSITION];
+    const typeItems = fields[popcornConstants.TRANSITION].items;
+    if (!valueType) {
+      const result = typeItems.filter(item => item.value
+        === fields[popcornConstants.TRANSITION].default);
+      return result[0].value;
+    }
+    return valueType;
+  }, [values[popcornConstants.TRANSITION]]);
+
   return (
     <Fragment>
       <div className="map-settings__block">
@@ -109,6 +120,14 @@ const Basic = ({ values, fields, onChange }) => {
         <div className="map-settings__block-child">
           <span className="map-settings__text">Transition</span>
         </div>
+        <FieldBuilder
+          type={fields[popcornConstants.TRANSITION].type}
+          value={transitionValue}
+          name={popcornConstants.TRANSITION}
+          onChange={onChange}
+          items={fields[popcornConstants.TRANSITION].items}
+          className="map-settings-select"
+        />
       </div>
     </Fragment>
   );
