@@ -8,7 +8,6 @@ module.exports = {
     url: process.env.BACKEND || 'dev-api.vidcloud.io',
     clientId: process.env.BACKEND_CLIENT_ID || 'service',
     clientSecret: process.env.BACKEND_CLIENT_SECRET || 'q39Jy70X6ao9dTca',
-    pollyUrl: process.env.BACKEND_POLLY_URL || 'http://localhost:1340/api/users/me/media-assets/get-voice',
   },
   whiteLabel: {
     devDefault: 'videoremix.io',
@@ -52,6 +51,10 @@ module.exports = {
   intercom: {
     appId: process.env.INTERCOM_APP_ID,
     secret: process.env.INTERCOM_SECRET,
+  },
+  helpCrunch: {
+    applicationId: process.env.HELP_CRUNCH_APP_ID || '1',
+    applicationSecret: process.env.HELP_CRUNCH_SECRET || '1',
   },
   newRelic: {
     enabled: process.env.NEW_RELIC_ENABLED || false,
@@ -113,6 +116,9 @@ module.exports = {
       apiKey: process.env.DROPMOCK_API_KEY || 'bTzbENea9u3p35y726pn5xALu7KerQulOWxIPt0F',
       imagesApiPath: 'api/v1/images',
       videosApiPath: 'api/v1/fusion/videos',
+    },
+    GIPHY: {
+      apiKey: process.env.GIPHY_API_KEY || 'sXpGFDGZs0Dv1mmNFvYaGUvYwKX0PWIh',
     },
   },
 };

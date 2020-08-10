@@ -1,5 +1,6 @@
 import { action, computed, observable } from 'mobx';
 
+import { GiphyFetch } from '@giphy/js-fetch-api';
 import BaseStore from './base.store';
 
 import PexelsProvider from '../../lib/utils/media/PexelsProvider';
@@ -13,6 +14,8 @@ import { ASSET_TYPES, REMOTE_ASSET_TYPES } from '../../lib/constants/media';
 import { LIBRARY_KEYS, libraryProviders, perPage } from '../../lib/constants/library';
 import { FEATURES } from '../../lib/constants/features';
 import MediaTypeDetector from '../../lib/utils/mediaTypeDetector';
+import config from '../../config/config';
+
 
 export default class Media extends BaseStore {
   @observable providersConfiguration = null;
@@ -93,6 +96,19 @@ export default class Media extends BaseStore {
     }
   };
 
+  postTextToSpeech = async (engine, language, text, voice) => {
+    try {
+      await this.request(
+        '/api/users/me/media-assets/get-voice', {
+          method: 'POST',
+          body: { engine, language, text, voice },
+        });
+    } catch (e) {
+      console.error(e);
+      throw e;
+    }
+  };
+
   mergeMedia = async (videoSrc, audioSrc) => {
     try {
       await this.selfRequest(
@@ -158,10 +174,26 @@ export default class Media extends BaseStore {
         });
     } catch (e) {
       console.error(e);
-      return e;
+      throw e;
     }
     return file;
   };
+
+   getGiphyData = async ({ type, page, query: value }) => {
+     const offset = perPage * page;
+     const giphyFetch = new GiphyFetch(config.mediaProviders.GIPHY.apiKey);
+     const res = await giphyFetch.search(value, { type, offset, limit: perPage });
+     if (res.meta.status !== 200) {
+       throw new Error('Something wrong: An error while fetching data');
+     }
+
+     return res.data.map((gif) => ({
+       data: gif.images.original.url,
+       preview: gif.images.preview_gif.url,
+       _id: gif.id,
+     }));
+   };
+
 
   @action
   setLibraryItemsForDelete = (id) => {
@@ -294,6 +326,42 @@ export default class Media extends BaseStore {
       );
     } catch (e) {
       console.error(e);
+    }
+    return asset;
+  };
+
+  saveFiles = async (files, needSave, type, multiple) => {
+    files = multiple ? files : files[0];
+    let result;
+    try {
+      if (multiple) {
+        result = await Promise.all(files
+          .map(async data => this.saveFile(data, needSave, type)))
+          .catch((e) => {
+            console.error(e);
+            throw e;
+          });
+      } else {
+        result = await this.saveFile(files, needSave, type);
+      }
+    } catch (e) {
+      console.error(e);
+      throw e;
+    }
+
+    return result;
+  };
+
+  saveFile = async (data, needSave, type) => {
+    let asset;
+    try {
+      asset = await this.uploadMedia({ data, isCrop: true });
+      if (needSave) {
+        asset = await this.storeAsset(asset, type);
+      }
+    } catch (e) {
+      console.error(e);
+      throw e;
     }
     return asset;
   };

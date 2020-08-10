@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { observer } from 'mobx-react';
 import { useRouter } from 'next/router';
 import Grid from '@material-ui/core/Grid';
@@ -12,18 +12,21 @@ import Library from './media/Library';
 import BlendModeLibrary from './media/BlendModeLibrary';
 import Stickers from './media/Stickers';
 import LowerThirds from './media/LowerThirds';
+import Overlay from './media/OverlayListTransitions';
 import Toolbar from './common/toolbar/Toolbar';
 import SizeSelector from './canvas/SizeSelector';
 import AnimationList from './media/AnimationList';
 import SettingsEditor from './common/SettingsEditor';
 import Recorder from './common/recorder/Recorder';
 import CallToAction from './media/CallToAction';
-import VoiceOver from './media/VoiceOver';
+import Giphy from './media/Giphy';
+import TextToSpeech from './media/TextToSpeech';
 
 import useProjectStore from './hooks/useProjectStore';
 import useModalStore from './hooks/useModalStore';
 import useUIStore from './hooks/useUIStore';
 import useUserStore from './hooks/useUserStore';
+import useSocketStore from './hooks/useSocketStore';
 
 import toolbarItems from '../lib/generators/toolbarItemsGenerator';
 
@@ -31,7 +34,7 @@ import Warning from './common/snackBars/Warning';
 
 import { CANVAS_SIZES } from '../lib/constants/media';
 import { DEFAULT_RATIO } from '../lib/constants/project';
-import { WINDOW_TYPES } from '../lib/constants/ui';
+import { WINDOW_TYPES, SCREEN_RATIO } from '../lib/constants/ui';
 import { ROUTES } from '../lib/constants/routing';
 import AnimatedWindow from './common/AnimatedWindow';
 import { TEMPLATE_GENERATOR_MODAL } from '../lib/constants/modals';
@@ -50,6 +53,7 @@ const Home = observer(() => {
   const { pathname, query: { project, remix }, push } = useRouter();
   const projectStore = useProjectStore();
   const userStore = useUserStore();
+  const { subscribeToSocketEvent, unsubscribeToSocketEvent } = useSocketStore();
 
   const {
     optinCodeEnabled,
@@ -63,12 +67,23 @@ const Home = observer(() => {
     linkedinEnabled,
     ctaEnabled,
     blendModeEnabled,
+    jsonTransitionEnabled,
+    textToSpeechStandardEnabled,
+    textToSpeechNeuralEnabled,
   } = userStore;
   const uiStore = useUIStore();
   const { openModal, closeModal } = useModalStore();
   const [shouldShowTGModal, setShouldShowTGModal] = useState(templateGeneratorEnabled);
 
-  React.useEffect(() => {
+  const socketHandler = event => console.info(event.url);
+  // toDo: implement PopUp, event.url is supposed to be used for PopUp.
+
+  useEffect(() => {
+    subscribeToSocketEvent('text-to-speech-ready', socketHandler);
+    return () => unsubscribeToSocketEvent('text-to-speech-ready', socketHandler);
+  }, []);
+
+  useEffect(() => {
     if (!project && pathname !== ROUTES.edit) {
       push({
         pathname: ROUTES.edit,
@@ -112,9 +127,12 @@ const Home = observer(() => {
     toolsWidth,
     setListBuilder,
     openCTA,
-    openVoiceOver,
+    openTextToSpeech,
     toggleRightBlock,
-    openBlendMode,
+    openUploadTransition,
+    openToolbarElement,
+    openGif,
+    openSticker,
   } = uiStore;
 
   const {
@@ -128,7 +146,21 @@ const Home = observer(() => {
     addRetargetForm,
     releaseElement,
     warning,
+    element,
+    retarget,
+    activeElementId,
   } = projectStore;
+
+  const currentElement = useMemo(() => {
+    if (retarget) {
+      if (retarget.id !== activeElementId) {
+        return element;
+      } else {
+        return { ...retarget, popcornOptions: retarget.options };
+      }
+    }
+    return element;
+  }, [element, retarget, activeElementId]);
 
   const SecondaryWindow = React.useMemo(() => {
     switch (secondaryWindowType) {
@@ -136,7 +168,12 @@ const Home = observer(() => {
         return <SettingsEditor />;
       }
       case WINDOW_TYPES.ANIMATION: {
-        return <AnimationList onSelect={(item, type) => updateAnimation(type, item)} />;
+        return (
+          <AnimationList
+            onSelect={(item, type) => updateAnimation(type, item)}
+            element={currentElement}
+          />
+        );
       }
       case WINDOW_TYPES.VIDEO:
       case WINDOW_TYPES.AUDIO:
@@ -152,6 +189,12 @@ const Home = observer(() => {
       case WINDOW_TYPES.PRESETS.value: {
         return <LowerThirds />;
       }
+      case SCREEN_RATIO['16:9'].value:
+      case SCREEN_RATIO['9:16'].value:
+      case SCREEN_RATIO['4:5'].value:
+      case SCREEN_RATIO['1:1'].value: {
+        return <Overlay />;
+      }
       case WINDOW_TYPES.RECORDER: {
         return <Recorder />;
       }
@@ -161,14 +204,20 @@ const Home = observer(() => {
       case WINDOW_TYPES.BLEND_MODE_LIBRARY: {
         return <BlendModeLibrary />;
       }
-      case WINDOW_TYPES.VOICE_OVER: {
-        return <VoiceOver />;
+      case WINDOW_TYPES.GIF: {
+        return <Giphy type="gifs" />;
+      }
+      case WINDOW_TYPES.STICKER: {
+        return <Giphy type="stickers" />;
+      }
+      case WINDOW_TYPES.TEXT_TO_SPEECH: {
+        return <TextToSpeech />;
       }
       default: {
         return null;
       }
     }
-  }, [secondaryWindowType, updateAnimation]);
+  }, [secondaryWindowType, updateAnimation, currentElement]);
 
   const toolbarContent = React.useMemo(() => {
     const items = toolbarItems({
@@ -185,9 +234,12 @@ const Home = observer(() => {
         setSecondaryWindowType,
         openMediaButton,
         openCTA,
-        openVoiceOver,
+        openTextToSpeech,
         toggleRightBlock,
-        openBlendMode,
+        openUploadTransition,
+        openToolbarElement,
+        openGif,
+        openSticker,
       },
       project: {
         allowedSocials,
@@ -205,6 +257,11 @@ const Home = observer(() => {
         linkedinEnabled,
         ctaEnabled,
         blendModeEnabled,
+        jsonTransitionEnabled,
+        width,
+        height,
+        textToSpeechStandardEnabled,
+        textToSpeechNeuralEnabled,
       },
     });
     return items && items.length ? items : [];
@@ -220,15 +277,17 @@ const Home = observer(() => {
     userStore,
     allowedSocials,
     linkedinEnabled,
+    width,
+    height,
   ]);
 
   return (
     <ThemeProvider theme={theme}>
     <React.Fragment>
-      {(asyncHero.loading) && ( // todo implement loading
+      {(asyncHero.loading) && (
         <Loader isLoading preloader />
       )}
-      {asyncHero.error && ( // todo implement err message
+      {asyncHero.error && (
         <div>Error</div>
       )}
       {(!asyncHero.loading || isLoaded) && (
