@@ -1,6 +1,7 @@
 import React, { Fragment, useMemo, useState } from 'react';
 
 import * as popcornConstants from '../../../../lib/constants/popcorn';
+import { GOOGLE_MAP_VALUES } from '../../../../lib/constants/googleMap';
 import PropTypes from '../../../../lib/PropTypes';
 
 import FieldBuilder from '../../../form/FieldBuilder';
@@ -9,6 +10,13 @@ const Basic = ({ values, fields, onChange }) => {
   const [locationValue, setLocationValue] = useState(
     values[popcornConstants.LOCATION] || fields[popcornConstants.LOCATION].default,
   );
+
+  const viewSettingSteet = useMemo(() => {
+    if (values[popcornConstants.TYPE] === GOOGLE_MAP_VALUES.STREETVIEW) {
+      return true;
+    }
+    return false;
+  }, [values[popcornConstants.TYPE]]);
 
   const changeLocation = (value) => {
     setLocationValue(value.location);
@@ -78,6 +86,33 @@ const Basic = ({ values, fields, onChange }) => {
           labelClassName="map-settings-zoom-label"
         />
       </div>
+
+      {viewSettingSteet ? (
+        <div className="map-settings__block">
+          <div>
+            <FieldBuilder
+              label={fields[popcornConstants.HEADING].label}
+              type={fields[popcornConstants.HEADING].type}
+              value={values[popcornConstants.HEADING]
+              !== undefined ? values[popcornConstants.HEADING]
+                : fields[popcornConstants.HEADING].default}
+              name={popcornConstants.HEADING}
+              onChange={onChange}
+              inputClassName="map-setting-number"
+            />
+          </div>
+          <FieldBuilder
+            label={fields[popcornConstants.PITCH].label}
+            type={fields[popcornConstants.PITCH].type}
+            value={values[popcornConstants.PITCH]
+            !== undefined ? values[popcornConstants.PITCH]
+              : fields[popcornConstants.PITCH].default}
+            name={popcornConstants.PITCH}
+            onChange={onChange}
+            inputClassName="map-setting-number"
+          />
+        </div>
+      ) : null}
 
       <div className="map-settings__block">
         <div className="map-settings__block-child">
