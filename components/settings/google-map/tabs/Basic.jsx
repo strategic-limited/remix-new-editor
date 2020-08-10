@@ -1,4 +1,4 @@
-import React, { Fragment, useMemo } from 'react';
+import React, { Fragment, useMemo, useState } from 'react';
 
 import * as popcornConstants from '../../../../lib/constants/popcorn';
 import PropTypes from '../../../../lib/PropTypes';
@@ -6,6 +6,22 @@ import PropTypes from '../../../../lib/PropTypes';
 import FieldBuilder from '../../../form/FieldBuilder';
 
 const Basic = ({ values, fields, onChange }) => {
+  const [locationValue, setLocationValue] = useState(
+    values[popcornConstants.LOCATION] || fields[popcornConstants.LOCATION].default,
+  );
+
+  const changeLocation = (value) => {
+    setLocationValue(value.location);
+  };
+
+  const updateLocation = (location) => {
+    if (!location) {
+      setLocationValue(fields[popcornConstants.LOCATION].default);
+      return onChange({ location: fields[popcornConstants.LOCATION].default });
+    }
+    onChange({ location });
+  };
+
   const typeValue = useMemo(() => {
     const valueType = values[popcornConstants.TYPE];
     const typeItems = fields[popcornConstants.TYPE].items;
@@ -79,6 +95,14 @@ const Basic = ({ values, fields, onChange }) => {
         <div className="map-settings__block-child">
           <span className="map-settings__text">Location</span>
         </div>
+        <FieldBuilder
+          type={fields[popcornConstants.LOCATION].type}
+          value={locationValue}
+          name={popcornConstants.LOCATION}
+          onChange={changeLocation}
+          onEnter={updateLocation}
+          className="map-settings-select"
+        />
       </div>
 
       <div className="map-settings__block">
