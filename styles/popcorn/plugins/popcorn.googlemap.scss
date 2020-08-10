@@ -1,0 +1,29 @@
+.popcorn-googlemap {
+  display: flex;
+}
+
+.popcorn-googlemap .map {
+  width: 100%;
+  height: 100%;
+}
+
+.popcorn-googlemap .streetview {
+  width: 0;
+  height: 100%;
+}
+
+.popcorn-googlemap.streetview .map {
+  width: 0;
+}
+
+.popcorn-googlemap.streetview .streetview {
+  width: 100%;
+}
+
+.popcorn-googlemap.sidebyside .map {
+  width: 50%;
+}
+
+.popcorn-googlemap.sidebyside .streetview {
+  width: 50%;
+}
