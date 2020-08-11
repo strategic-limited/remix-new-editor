@@ -76,10 +76,10 @@ const Home = observer(() => {
   useEffect(() => {
     if (!project && pathname !== ROUTES.edit) {
       push({
-        pathname: ROUTES.edit,
-      },
-      undefined,
-      { shallow: true },
+          pathname: ROUTES.edit,
+        },
+        undefined,
+        { shallow: true },
       )
         .finally(() => {
           if (shouldShowTGModal) {

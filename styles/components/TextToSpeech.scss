@@ -131,6 +131,10 @@
     label {
       justify-content: space-between;
     }
+
+    .MuiRadio-root {
+      padding-right: 0;
+    }
   }
 
   &__check {

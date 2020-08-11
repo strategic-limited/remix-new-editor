@@ -24,7 +24,7 @@ const FormRadioButton = (props) => {
         name={groupName}
         value={value}
         onChange={handleChange}
-        row={column ? false : row}
+        row={row}
         column={column}
         className={radioClassName}
       >
@@ -69,7 +69,7 @@ FormRadioButton.propTypes = {
 
 FormRadioButton.defaultProps = {
   groupName: 'default',
-  row: true,
+  row: false,
   column: false,
 };
 
