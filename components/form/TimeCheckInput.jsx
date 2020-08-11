@@ -61,13 +61,14 @@ const TimeCheckInput = observer(({
     const elementDuration = (end - start);
     const isStart = label.toLowerCase() === START;
     const isEnd = label.toLowerCase() === END;
-    if ((Math.ceil(value * 100) / 100) !== newValue) {
+    if ((Math.ceil(value * 100) / 100) !== newValue && newValue >= 0 && newValue <= maxDuration) {
       if (isPause) {
         onChange(newValue);
       }
       if (!isPause) {
         if (isStart) {
-          const newEnd = newValue + elementDuration;
+          const newEnd = isStart ? newValue + elementDuration : newValue;
+
           if (newValue < maxDuration - elementDuration && newEnd > newValue) {
             onChange(newValue);
             if (newEnd > currentDuration) {
@@ -86,9 +87,6 @@ const TimeCheckInput = observer(({
           }
           if (newValue > start) {
             onChange(newValue);
-          } else {
-            updateStartEnd(element.id,
-              start, end);
           }
         }
       }

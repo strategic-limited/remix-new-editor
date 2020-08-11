@@ -413,8 +413,8 @@ export default class ProjectStore extends BaseStore {
           });
         });
       });
-      this.updatePopcorn(elementId, options);
       this.updateElement(elementId, options);
+      this.updatePopcorn(elementId, options);
     }
   };
 
@@ -1159,6 +1159,7 @@ export default class ProjectStore extends BaseStore {
         this.projectData.media[0].url = `#t=,${eventEnd}`;
         this.projectData.media[0].duration = eventEnd;
         this.duration = eventEnd * SANTISECOND;
+        this.findAndUpdate(lastEvent.id, { end: eventEnd });
         this.setPopcorn();
       }
 
