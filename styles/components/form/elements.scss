@@ -16,10 +16,15 @@
 label.form-control-label {
   font-size: $small;
   color: $white;
+  line-height: $defaultLineHeight;
 }
 
 .form-group {
   .col {
     margin-bottom: 0.2em;
   }
+}
+
+.MuiInput-underline:before {
+  border-bottom: none!important;
 }
