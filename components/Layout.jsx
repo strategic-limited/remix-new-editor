@@ -4,8 +4,6 @@ import { Provider, observer } from 'mobx-react';
 
 import 'styles/index.scss';
 
-import config from '../config/config';
-
 import Header from './Header';
 import UnauthorizedView from './common/UnauthorizedView';
 
