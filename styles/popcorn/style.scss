@@ -166,4 +166,7 @@ body.editor-minimized .stage-wrapper {
   border-radius: 2px;
   text-align: center;
   transition: 0.3s opacity;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
 }
