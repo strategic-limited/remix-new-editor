@@ -45,7 +45,7 @@ class Layout extends Component {
     return (
       <Provider {...this.stores}>
         {this.stores.common.whiteLabelManager.domain === 'videoremix.io'
-        && config.scriptStatistic === true && (
+        && this.stores.common.scriptStatistic && (
           <>
             <noscript dangerouslySetInnerHTML={{
               __html: `<iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WMCHG8T"
@@ -73,7 +73,7 @@ class Layout extends Component {
             />
             {/* Google Tag Manager */}
             {this.stores.common.whiteLabelManager.domain === 'videoremix.io'
-            && config.scriptStatistic && true && (
+            && this.stores.common.scriptStatistic && (
               <>
                 <script dangerouslySetInnerHTML={{
                   __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
