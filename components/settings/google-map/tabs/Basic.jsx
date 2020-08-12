@@ -114,7 +114,7 @@ const Basic = ({ values, fields, onChange }) => {
         </div>
       ) : null}
 
-      <div className="map-settings__block">
+      <div className="map-settings__block map-settings__type">
         <div className="map-settings__block-child">
           <span className="map-settings__text">Map Type</span>
         </div>
@@ -151,7 +151,7 @@ const Basic = ({ values, fields, onChange }) => {
         />
       </div>
 
-      <div className="map-settings__block">
+      <div className="map-settings__block map-settings__transition">
         <div className="map-settings__block-child">
           <span className="map-settings__text">Transition</span>
         </div>

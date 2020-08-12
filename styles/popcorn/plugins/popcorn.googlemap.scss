@@ -46,6 +46,23 @@
 }
 
 @media screen and (max-width: 1240px) {
+  .map-settings {
+    display: flex;
+    flex-direction: column;
+
+    .select__menu {
+      z-index: 10;
+    }
+  }
+
+  .map-settings__transition {
+    order: -2;
+  }
+
+  .map-settings__type {
+    order: -1;
+  }
+
   div.map-settings__block {
     flex-direction: column;
     align-items: flex-start;
