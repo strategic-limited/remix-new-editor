@@ -1,11 +1,7 @@
 import React from 'react';
-import classnames from 'classnames';
-import moment from 'moment';
-import NumberFormat from 'react-number-format';
 
 import { observer } from 'mobx-react';
 import PropTypes from '../../lib/PropTypes';
-import { TIME_DISPLAY_FORMAT } from '../../lib/constants/formats';
 import {
   END,
   POPCORN_ELEMENT_TYPES,
@@ -14,8 +10,7 @@ import {
 
 import useProjectStore from '../hooks/useProjectStore';
 import { MAX_DURATION, SANTISECOND } from '../../lib/constants/project';
-
-const DEFAULT_TIME_VALUE = '00:00:00';
+import TimeInput from './TimeInput';
 
 const TimeCheckInput = observer(({
   name,
@@ -32,26 +27,8 @@ const TimeCheckInput = observer(({
 }) => {
   const projectStore = useProjectStore();
   const { duration, updateVideoDuration, updateStartEnd, findAndUpdate } = projectStore;
-  const conditionalProps = {};
 
-  if (onEnter) {
-    conditionalProps.onKeyPress = ({ which, target: { value: v } }) => {
-      if (which === 13) {
-        onEnter(v);
-      }
-    };
-  }
-
-  const onEdit = ({ formattedValue }) => {
-    const validValue = `${formattedValue
-      .substring(0, 1).replace(/[6-9]/, 5)
-    + formattedValue.substring(1, 2)}:${
-      +formattedValue.substring(3, 4).replace(/[6-9]/, 5)
-    }${formattedValue.substring(4, 8)}`;
-
-    const time = moment(validValue, TIME_DISPLAY_FORMAT);
-    const diffTime = moment({ minutes: 0, seconds: 0 });
-    const newValue = moment.duration(time.diff(diffTime)).asSeconds();
+  const onEdit = (newValue) => {
     const type = element && element.type;
     const start = element && element.start;
     const end = element && element.end;
@@ -93,32 +70,19 @@ const TimeCheckInput = observer(({
     }
   };
 
-  const formattedValue = seconds => {
-    if (!seconds) {
-      return DEFAULT_TIME_VALUE;
-    }
-
-    const newValue = moment.duration({ seconds });
-    return moment({ minutes: 0, seconds: 0 }).add(newValue).format(TIME_DISPLAY_FORMAT);
-  };
-
   return (
-    <div className={classnames(className)}>
-      <label htmlFor={name} className={classnames(labelClassName)}>{label}</label>
-      <NumberFormat
-        placeholder={placeholder}
-        disabled={disabled}
-        format="##:##.##"
-        displayType="input"
-        name={name}
-        id={name}
-        onValueChange={onEdit}
-        className={classnames('time-input input-field', inputClassName)}
-        value={formattedValue(value)}
-        type="tel"
-        allowNegative={false}
-      />
-    </div>
+    <TimeInput
+      name={name}
+      value={value}
+      className={className}
+      onEnter={onEnter}
+      labelClassName={labelClassName}
+      onChange={onEdit}
+      label={label}
+      inputClassName={inputClassName}
+      disabled={disabled}
+      placeholder={placeholder}
+    />
   );
 });
 
