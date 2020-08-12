@@ -38,3 +38,62 @@
 .popcorn-googlemap.sidebyside .streetview {
   width: 50%;
 }
+
+@media screen and (max-width: 1300px) {
+  div.map-settings-checkbox {
+    margin-left: 1rem;
+  }
+}
+
+@media screen and (max-width: 1240px) {
+  div.map-settings__block {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 0;
+
+    &>div:first-child,
+    .map-settings__time,
+    .map-settings-slider-block,
+    .map-settings-select {
+      flex: none;
+      width: 100%;
+    }
+
+    .map-settings__time,
+    .map-settings-slider-block,
+    .map-settings-select {
+      margin-bottom: 1rem;
+    }
+
+    .map-settings__block-child {
+      margin-bottom: 0.93rem;
+    }
+
+    div.map-settings-checkbox {
+      margin-left: auto;
+      margin-bottom: 0.6rem;
+    }
+  }
+
+  div.map-settings__numbers {
+    flex-direction: row;
+    justify-content: space-between;
+
+    &>div:first-child,
+    &>div:last-child {
+      width: auto;
+      margin-bottom: 1rem;
+    }
+  }
+}
+
+@media screen and (max-width: 1000px) {
+  div.map-settings__numbers {
+    flex-direction: column;
+
+    &>div:first-child,
+    &>div:last-child {
+      width: 100%;
+    }
+  }
+}

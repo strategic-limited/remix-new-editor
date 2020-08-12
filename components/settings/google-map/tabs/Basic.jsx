@@ -88,7 +88,7 @@ const Basic = ({ values, fields, onChange }) => {
       </div>
 
       {viewSettingSteet ? (
-        <div className="map-settings__block">
+        <div className="map-settings__block map-settings__numbers">
           <div>
             <FieldBuilder
               label={fields[popcornConstants.HEADING].label}
