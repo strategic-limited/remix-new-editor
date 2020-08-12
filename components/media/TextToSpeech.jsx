@@ -27,6 +27,7 @@ const TextToSpeech = observer(() => {
   const [selectVoices, setSelectVoices] = useState(VOICES['en-US']);
   const [valueRadio, setValueRadio] = useState('standard');
   const selectLanguages = LANGUAGES;
+  // toDo: Code commented below should be used for upper(white) input
   // const selectItems = [
   //   { label: 'First item', value: 1 },
   //   { label: 'Second item', value: 2 },
@@ -66,6 +67,7 @@ const TextToSpeech = observer(() => {
         <span className="text-to-speech__title">TEXT TO SPEECH</span>
       </div>
       <div className="text-to-speech__content">
+        {/* toDo: Code below should be used for upper(white) input */}
         {/* <div className="text-to-speech__input-wrapper"> */}
         {/* <FormTextField */}
         {/* inputClassName="text-to-speech__input" */}
