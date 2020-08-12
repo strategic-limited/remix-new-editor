@@ -36,7 +36,6 @@ import {
   FORM_ONE_LG,
   WARNING_OPACITY,
 } from '../../lib/constants/text-info';
-import { FB_PLUGINS } from '../../lib/constants/settings/social';
 
 const caretNames = Object.values(CARET_NAMES);
 
@@ -414,8 +413,8 @@ export default class ProjectStore extends BaseStore {
           });
         });
       });
-      this.updatePopcorn(elementId, options);
       this.updateElement(elementId, options);
+      this.updatePopcorn(elementId, options);
     }
   };
 
@@ -449,13 +448,7 @@ export default class ProjectStore extends BaseStore {
           newOptions.htmlText = htmlText;
         }
         if (type !== undefined && type !== element.popcornOptions.type) {
-          Object.keys(FB_PLUGINS[element.popcornOptions.type]).forEach(key => {
-            newOptions[key] = undefined;
-          });
-          Object.keys(FB_PLUGINS[type]).forEach(key => {
-            newOptions[key] = FB_PLUGINS[type][key];
-          });
-          this.updatePopcorn(elementId, newOptions);
+          newOptions.type = type;
         }
         if (size(newOptions) > 0) {
           element.popcornOptions = {
