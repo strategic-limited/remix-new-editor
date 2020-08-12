@@ -28,3 +28,19 @@ label.form-control-label {
 .MuiInput-underline:before {
   border-bottom: none!important;
 }
+
+.MuiFormGroup-root {
+
+  .MuiFormControlLabel-root:first-child {
+
+    & > span {
+      padding-left: 0;
+    }
+  }
+}
+
+@media screen and (max-width: 1366px) {
+  .MuiFormGroup-root {
+    width: 100%;
+  }
+}

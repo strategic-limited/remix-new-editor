@@ -171,6 +171,11 @@
 
 @media screen and (max-width: 1366px) {
   .text-form {
+
+    .MuiFormGroup-root {
+      width: 100%;
+    }
+
     .text-container {
       flex-direction: column;
       align-items: flex-start;
@@ -253,7 +258,7 @@
       flex-direction: column;
       text-align: left;
 
-      .text-settings-label, .MuiFormGroup-root {
+      .text-settings-label {
         width: 100%;
       }
     }
@@ -289,6 +294,13 @@
   .text-settings-label {
     margin-bottom: .5rem;
 
+  }
+
+  .btn-personalize,
+  .btn-library,
+  .btn-upload,
+  .btn-custom {
+    width: 100%;
   }
 }
 
