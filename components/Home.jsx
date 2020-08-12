@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { observer } from 'mobx-react';
 import { useRouter } from 'next/router';
 import Grid from '@material-ui/core/Grid';
@@ -20,11 +20,13 @@ import SettingsEditor from './common/SettingsEditor';
 import Recorder from './common/recorder/Recorder';
 import CallToAction from './media/CallToAction';
 import Giphy from './media/Giphy';
+import TextToSpeech from './media/TextToSpeech';
 
 import useProjectStore from './hooks/useProjectStore';
 import useModalStore from './hooks/useModalStore';
 import useUIStore from './hooks/useUIStore';
 import useUserStore from './hooks/useUserStore';
+import useSocketStore from './hooks/useSocketStore';
 
 import toolbarItems from '../lib/generators/toolbarItemsGenerator';
 
@@ -41,6 +43,7 @@ const Home = observer(() => {
   const { pathname, query: { project, remix }, push } = useRouter();
   const projectStore = useProjectStore();
   const userStore = useUserStore();
+  const { subscribeToSocketEvent, unsubscribeToSocketEvent } = useSocketStore();
 
   const {
     optinCodeEnabled,
@@ -55,18 +58,28 @@ const Home = observer(() => {
     ctaEnabled,
     blendModeEnabled,
     jsonTransitionEnabled,
+    textToSpeechStandardEnabled,
+    textToSpeechNeuralEnabled,
   } = userStore;
   const uiStore = useUIStore();
   const { openModal, closeModal } = useModalStore();
   const [shouldShowTGModal, setShouldShowTGModal] = useState(templateGeneratorEnabled);
 
-  React.useEffect(() => {
+  const socketHandler = event => console.info(event.url);
+  // toDo: implement PopUp, event.url is supposed to be used for PopUp.
+
+  useEffect(() => {
+    subscribeToSocketEvent('text-to-speech-ready', socketHandler);
+    return () => unsubscribeToSocketEvent('text-to-speech-ready', socketHandler);
+  }, []);
+
+  useEffect(() => {
     if (!project && pathname !== ROUTES.edit) {
       push({
-        pathname: ROUTES.edit,
-      },
-      undefined,
-      { shallow: true },
+          pathname: ROUTES.edit,
+        },
+        undefined,
+        { shallow: true },
       )
         .finally(() => {
           if (shouldShowTGModal) {
@@ -103,6 +116,8 @@ const Home = observer(() => {
     canvasWidth,
     toolsWidth,
     setListBuilder,
+    openCTA,
+    openTextToSpeech,
     toggleRightBlock,
     openUploadTransition,
     openToolbarElement,
@@ -186,6 +201,9 @@ const Home = observer(() => {
       case WINDOW_TYPES.STICKER: {
         return <Giphy type="stickers" />;
       }
+      case WINDOW_TYPES.TEXT_TO_SPEECH: {
+        return <TextToSpeech />;
+      }
       default: {
         return null;
       }
@@ -206,6 +224,8 @@ const Home = observer(() => {
         setListBuilder,
         setSecondaryWindowType,
         openMediaButton,
+        openCTA,
+        openTextToSpeech,
         toggleRightBlock,
         openUploadTransition,
         openToolbarElement,
@@ -231,6 +251,8 @@ const Home = observer(() => {
         jsonTransitionEnabled,
         width,
         height,
+        textToSpeechStandardEnabled,
+        textToSpeechNeuralEnabled,
       },
     });
     return items && items.length ? items : [];

@@ -16,6 +16,7 @@ import { FEATURES } from '../../lib/constants/features';
 import MediaTypeDetector from '../../lib/utils/mediaTypeDetector';
 import config from '../../config/config';
 
+
 export default class Media extends BaseStore {
   @observable providersConfiguration = null;
 
@@ -92,6 +93,19 @@ export default class Media extends BaseStore {
       return data;
     } catch (e) {
       throw new Error('An error occurred while loading items.');
+    }
+  };
+
+  postTextToSpeech = async (engine, language, text, voice) => {
+    try {
+      await this.request(
+        '/api/users/me/media-assets/get-voice', {
+          method: 'POST',
+          body: { engine, language, text, voice },
+        });
+    } catch (e) {
+      console.error(e);
+      throw e;
     }
   };
 
