@@ -39,13 +39,7 @@
   width: 50%;
 }
 
-@media screen and (max-width: 1300px) {
-  div.map-settings-checkbox {
-    margin-left: 1rem;
-  }
-}
-
-@media screen and (max-width: 1240px) {
+@media screen and (max-width: 1350px) {
   .map-settings {
     display: flex;
     flex-direction: column;
@@ -93,13 +87,14 @@
   }
 
   div.map-settings__numbers {
-    flex-direction: row;
-    justify-content: space-between;
-
     &>div:first-child,
     &>div:last-child {
-      width: auto;
+      width: 100%;
       margin-bottom: 1rem;
+    }
+
+    .map-setting-number {
+      width: 100%;
     }
   }
 }
