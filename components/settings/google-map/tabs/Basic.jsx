@@ -1,4 +1,4 @@
-import React, { Fragment, useMemo, useState } from 'react';
+import React, { Fragment, useEffect, useMemo, useState } from 'react';
 
 import * as popcornConstants from '../../../../lib/constants/popcorn';
 import { GOOGLE_MAP_VALUES } from '../../../../lib/constants/googleMap';
@@ -7,11 +7,14 @@ import PropTypes from '../../../../lib/PropTypes';
 import FieldBuilder from '../../../form/FieldBuilder';
 
 const Basic = ({ values, fields, onChange }) => {
-  const [locationValue, setLocationValue] = useState(
-    values[popcornConstants.LOCATION] || fields[popcornConstants.LOCATION].default,
-  );
+  const [locationValue, setLocationValue] = useState();
 
-  const viewSettingSteet = useMemo(() => {
+  useEffect(() => {
+    setLocationValue(values[popcornConstants.LOCATION]
+      || fields[popcornConstants.LOCATION].default);
+  }, [values[popcornConstants.LOCATION]]);
+
+  const viewSettingStreet = useMemo(() => {
     if (values[popcornConstants.TYPE] === GOOGLE_MAP_VALUES.STREETVIEW) {
       return true;
     }
@@ -87,7 +90,7 @@ const Basic = ({ values, fields, onChange }) => {
         />
       </div>
 
-      {viewSettingSteet ? (
+      {viewSettingStreet ? (
         <div className="map-settings__block map-settings__numbers">
           <div>
             <FieldBuilder
