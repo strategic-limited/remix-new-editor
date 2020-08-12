@@ -146,6 +146,7 @@ body.editor-minimized .stage-wrapper {
   left: 0;
   z-index: 1;
   overflow: hidden;
+  outline: none;
 
   &:hover .butter-tooltip {
     opacity: 1;
