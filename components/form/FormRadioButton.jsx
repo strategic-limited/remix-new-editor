@@ -9,7 +9,15 @@ import PropTypes from '../../lib/PropTypes';
 
 const FormRadioButton = (props) => {
   const {
-    items, groupName, onChange, value, containerClassName, label, radioClassName, column, row,
+    items,
+    groupName,
+    onChange,
+    value,
+    containerClassName,
+    label,
+    radioClassName,
+    column,
+    row,
   } = props;
 
   const handleChange = event => {

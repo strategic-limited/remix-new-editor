@@ -127,7 +127,6 @@
   }
 
   &__radio {
-
     label {
       justify-content: space-between;
     }
@@ -153,16 +152,13 @@
   }
 
   &__btn-group {
-
     .btn-custom + .btn-custom {
       margin-top: 1rem;
     }
   }
 
   .MuiIconButton-label {
-
     &:hover {
-
       .radio-button-icon {
         border-color: $red;
       }
