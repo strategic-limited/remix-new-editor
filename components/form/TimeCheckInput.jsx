@@ -38,7 +38,7 @@ const TimeCheckInput = observer(({
     const elementDuration = (end - start);
     const isStart = label.toLowerCase() === START;
     const isEnd = label.toLowerCase() === END;
-    if ((Math.ceil(value * 100) / 100) !== newValue && newValue >= 0 && newValue <= maxDuration) {
+    if (newValue >= 0 && newValue <= maxDuration) {
       if (isPause) {
         onChange(newValue);
       }
