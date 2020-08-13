@@ -14,12 +14,9 @@ const Basic = ({ values, fields, onChange }) => {
       || fields[popcornConstants.LOCATION].default);
   }, [values[popcornConstants.LOCATION]]);
 
-  const viewSettingStreet = useMemo(() => {
-    if (values[popcornConstants.TYPE] === GOOGLE_MAP_VALUES.STREETVIEW) {
-      return true;
-    }
-    return false;
-  }, [values[popcornConstants.TYPE]]);
+  const viewSettingStreet = useMemo(() => (
+    values[popcornConstants.TYPE] === GOOGLE_MAP_VALUES.STREETVIEW
+  ), [values[popcornConstants.TYPE]]);
 
   const changeLocation = (value) => {
     setLocationValue(value.location);
@@ -172,8 +169,78 @@ const Basic = ({ values, fields, onChange }) => {
 };
 
 Basic.propTypes = {
-  values: PropTypes.shape(),
-  fields: PropTypes.shape(),
+  values: PropTypes.shape({
+    start: PropTypes.number,
+    end: PropTypes.number,
+    zoom: PropTypes.number,
+    heading: PropTypes.number,
+    pitch: PropTypes.number,
+    type: PropTypes.string,
+    fullscreen: PropTypes.bool,
+    location: PropTypes.string,
+    transition: PropTypes.arrayOf(PropTypes.shape({
+      label: PropTypes.string.isRequired,
+      value: PropTypes.string.isRequired,
+    })),
+  }),
+  fields: PropTypes.shape({
+    start: PropTypes.shape({
+      type: PropTypes.string,
+      label: PropTypes.string,
+    }),
+    end: PropTypes.shape({
+      type: PropTypes.string,
+      label: PropTypes.string,
+    }),
+    zoom: PropTypes.shape({
+      default: PropTypes.number,
+      label: PropTypes.string,
+      maxValue: PropTypes.number,
+      step: PropTypes.oneOfType([
+        PropTypes.string,
+        PropTypes.number,
+      ]),
+      type: PropTypes.string,
+    }),
+    fullscreen: PropTypes.shape({
+      default: PropTypes.bool,
+      label: PropTypes.string,
+      type: PropTypes.string,
+    }),
+    heading: PropTypes.shape({
+      default: PropTypes.number,
+      label: PropTypes.string,
+      type: PropTypes.string,
+    }),
+    location: PropTypes.shape({
+      default: PropTypes.string,
+      label: PropTypes.string,
+      type: PropTypes.string,
+    }),
+    pitch: PropTypes.shape({
+      default: PropTypes.number,
+      label: PropTypes.string,
+      type: PropTypes.string,
+    }),
+    transition: PropTypes.shape({
+      default: PropTypes.string,
+      items: PropTypes.arrayOf(PropTypes.shape({
+        label: PropTypes.string.isRequired,
+        value: PropTypes.string.isRequired,
+      })),
+      label: PropTypes.string,
+      type: PropTypes.string,
+    }),
+    type: PropTypes.shape({
+      default: PropTypes.string,
+      items: PropTypes.arrayOf(PropTypes.shape({
+        label: PropTypes.string.isRequired,
+        value: PropTypes.string.isRequired,
+      })),
+      label: PropTypes.string,
+      type: PropTypes.string,
+    }),
+  }),
   onChange: PropTypes.func,
 };
 
