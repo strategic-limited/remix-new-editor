@@ -32,39 +32,58 @@ const TimeCheckInput = observer(({
     const type = element && element.type;
     const start = element && element.start;
     const end = element && element.end;
-    const isPause = type === POPCORN_ELEMENT_TYPES.PAUSE;
     const currentDuration = duration / SANTISECOND;
     const maxDuration = MAX_DURATION / SANTISECOND;
-    const elementDuration = (end - start);
     const isStart = label.toLowerCase() === START;
     const isEnd = label.toLowerCase() === END;
-    if (isPause) {
-      onChange(newValue);
-    }
-    if (!isPause) {
-      if (isStart) {
-        const newEnd = newValue + elementDuration;
-
-        if (newValue < maxDuration - elementDuration) {
-          onChange(newValue);
-          if (newEnd > currentDuration) {
-            updateVideoDuration(newEnd);
+    switch (true) {
+      case type === POPCORN_ELEMENT_TYPES.PAUSE:
+        onChange(newValue);
+        break;
+      case type === POPCORN_ELEMENT_TYPES.SEQUENCER:
+        if (isStart) {
+          const elementDuration = (end - start);
+          const newEnd = newValue + elementDuration;
+          if (newValue < maxDuration - elementDuration) {
+            onChange(newValue);
+            if (newEnd > currentDuration) {
+              updateVideoDuration(newEnd);
+            }
+            updateStartEnd(element.id, newValue, newEnd);
+            findAndUpdate(element.id, { end: newEnd }, true);
+          } else {
+            updateVideoDuration(maxDuration);
+            updateStartEnd(element.id, maxDuration - elementDuration, maxDuration);
           }
-          updateStartEnd(element.id, newValue, newEnd);
-          findAndUpdate(element.id, { end: newEnd }, true);
-        } else {
-          updateStartEnd(element.id, maxDuration - elementDuration, maxDuration);
-          updateVideoDuration(maxDuration);
         }
-      }
-      if (isEnd) {
+        if (isEnd) {
+          if (newValue > currentDuration) {
+            updateVideoDuration(newValue);
+          }
+          if (newValue > start) {
+            onChange(newValue);
+          }
+        }
+        break;
+      default:
         if (newValue > currentDuration) {
           updateVideoDuration(newValue);
         }
-        if (newValue > start) {
-          onChange(newValue);
+        if (isStart) {
+          if (newValue < end) {
+            onChange(newValue);
+          } else {
+            findAndUpdate(element.id, { end: newValue });
+          }
         }
-      }
+        if (isEnd) {
+          if (newValue > start) {
+            onChange(newValue);
+          } else {
+            findAndUpdate(element.id, { start: newValue });
+          }
+        }
+        break;
     }
   };
 
