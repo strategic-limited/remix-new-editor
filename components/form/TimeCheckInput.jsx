@@ -38,33 +38,31 @@ const TimeCheckInput = observer(({
     const elementDuration = (end - start);
     const isStart = label.toLowerCase() === START;
     const isEnd = label.toLowerCase() === END;
-    if (newValue >= 0 && newValue <= maxDuration) {
-      if (isPause) {
-        onChange(newValue);
-      }
-      if (!isPause) {
-        if (isStart) {
-          const newEnd = isStart ? newValue + elementDuration : newValue;
+    if (isPause) {
+      onChange(newValue);
+    }
+    if (!isPause) {
+      if (isStart) {
+        const newEnd = newValue + elementDuration;
 
-          if (newValue < maxDuration - elementDuration && newEnd > newValue) {
-            onChange(newValue);
-            if (newEnd > currentDuration) {
-              updateVideoDuration(newEnd);
-            }
-            updateStartEnd(element.id, newValue, newEnd);
-            findAndUpdate(element.id, { end: newEnd }, true);
-          } else {
-            updateStartEnd(element.id, maxDuration - elementDuration, maxDuration);
-            updateVideoDuration(maxDuration);
+        if (newValue < maxDuration - elementDuration) {
+          onChange(newValue);
+          if (newEnd > currentDuration) {
+            updateVideoDuration(newEnd);
           }
+          updateStartEnd(element.id, newValue, newEnd);
+          findAndUpdate(element.id, { end: newEnd }, true);
+        } else {
+          updateStartEnd(element.id, maxDuration - elementDuration, maxDuration);
+          updateVideoDuration(maxDuration);
         }
-        if (isEnd) {
-          if (newValue > currentDuration) {
-            updateVideoDuration(newValue);
-          }
-          if (newValue > start) {
-            onChange(newValue);
-          }
+      }
+      if (isEnd) {
+        if (newValue > currentDuration) {
+          updateVideoDuration(newValue);
+        }
+        if (newValue > start) {
+          onChange(newValue);
         }
       }
     }
@@ -82,6 +80,8 @@ const TimeCheckInput = observer(({
       inputClassName={inputClassName}
       disabled={disabled}
       placeholder={placeholder}
+      min={0}
+      max={MAX_DURATION}
     />
   );
 });

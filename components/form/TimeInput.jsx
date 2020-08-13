@@ -5,6 +5,7 @@ import NumberFormat from 'react-number-format';
 
 import PropTypes from '../../lib/PropTypes';
 import { TIME_DISPLAY_FORMAT } from '../../lib/constants/formats';
+import { MAX_DURATION } from '../../lib/constants/project';
 
 const DEFAULT_TIME_VALUE = '00:00:00';
 
@@ -19,6 +20,8 @@ const TimeInput = ({
   className,
   placeholder,
   value,
+  min,
+  max,
 }) => {
   const conditionalProps = {};
 
@@ -41,7 +44,7 @@ const TimeInput = ({
     const diffTime = moment({ minutes: 0, seconds: 0 });
     const newValue = moment.duration(time.diff(diffTime)).asSeconds();
 
-    if ((Math.ceil(value * 100) / 100) !== newValue) {
+    if ((Math.ceil(value * 100) / 100) !== newValue && newValue >= min && newValue <= max) {
       onChange(newValue);
     }
   };
@@ -86,12 +89,16 @@ TimeInput.propTypes = {
   labelClassName: PropTypes.string,
   placeholder: PropTypes.string,
   value: PropTypes.oneOfType([PropTypes.string, PropTypes.number, PropTypes.shape({})]),
+  min: PropTypes.number,
+  max: PropTypes.number,
 };
 
 TimeInput.defaultProps = {
   label: '',
   disabled: false,
   onChange: () => {},
+  min: 0,
+  max: MAX_DURATION,
 };
 
 export default TimeInput;
