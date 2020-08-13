@@ -25,7 +25,10 @@ const TimeInput = ({
 }) => {
   const conditionalProps = {};
   const [newValue, setValue] = useState(value);
-  useEffect(() => { setValue(value); }, [value]);
+
+  useEffect(() => {
+    setValue(value);
+  }, [value]);
 
   if (onEnter) {
     conditionalProps.onKeyPress = ({ which }) => {
@@ -75,8 +78,8 @@ const TimeInput = ({
         value={formattedValue(newValue)}
         type="tel"
         allowNegative={false}
-        {...conditionalProps}
         onBlur={() => onBlur(newValue)}
+        {...conditionalProps}
       />
     </div>
   );
