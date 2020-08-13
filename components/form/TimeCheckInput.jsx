@@ -16,7 +16,6 @@ const TimeCheckInput = observer(({
   name,
   label,
   onChange,
-  onEnter,
   disabled,
   inputClassName,
   labelClassName,
@@ -29,61 +28,69 @@ const TimeCheckInput = observer(({
   const { duration, updateVideoDuration, updateStartEnd, findAndUpdate } = projectStore;
 
   const onEdit = (newValue) => {
-    const type = element && element.type;
-    const start = element && element.start;
-    const end = element && element.end;
-    const currentDuration = duration / SANTISECOND;
-    const maxDuration = MAX_DURATION / SANTISECOND;
-    const isStart = label.toLowerCase() === START;
-    const isEnd = label.toLowerCase() === END;
-    switch (true) {
-      case type === POPCORN_ELEMENT_TYPES.PAUSE:
-        onChange(newValue);
-        break;
-      case type === POPCORN_ELEMENT_TYPES.SEQUENCER:
-        if (isStart) {
-          const elementDuration = (end - start);
-          const newEnd = newValue + elementDuration;
-          if (newValue < maxDuration - elementDuration) {
-            onChange(newValue);
-            if (newEnd > currentDuration) {
-              updateVideoDuration(newEnd);
+    if (value !== newValue) {
+      const type = element && element.type;
+      const start = element && element.start;
+      const end = element && element.end;
+      const currentDuration = duration / SANTISECOND;
+      const maxDuration = MAX_DURATION / SANTISECOND;
+      const isStart = label.toLowerCase() === START;
+      const isEnd = label.toLowerCase() === END;
+      switch (true) {
+        case type === POPCORN_ELEMENT_TYPES.PAUSE:
+          onChange(newValue);
+          break;
+        case type === POPCORN_ELEMENT_TYPES.SEQUENCER:
+          if (isStart) {
+            const elementDuration = (end - start);
+            const newEnd = newValue + elementDuration;
+            if (newValue < maxDuration - elementDuration) {
+              if (newValue < end) {
+                onChange(newValue);
+                findAndUpdate(element.id, { end: newEnd }, true);
+                updateStartEnd(element.id, newValue, newEnd);
+              } else {
+                findAndUpdate(element.id, { end: newValue });
+              }
+              if (newEnd > currentDuration) {
+                updateVideoDuration(newEnd);
+              }
+            } else {
+              updateVideoDuration(maxDuration);
+              updateStartEnd(element.id, maxDuration - elementDuration, maxDuration);
             }
-            updateStartEnd(element.id, newValue, newEnd);
-            findAndUpdate(element.id, { end: newEnd }, true);
-          } else {
-            updateVideoDuration(maxDuration);
-            updateStartEnd(element.id, maxDuration - elementDuration, maxDuration);
           }
-        }
-        if (isEnd) {
+          if (isEnd) {
+            if (newValue > currentDuration) {
+              updateVideoDuration(newValue);
+            }
+            if (newValue > start) {
+              onChange(newValue);
+            } else {
+              findAndUpdate(element.id, { start: newValue });
+            }
+          }
+          break;
+        default:
           if (newValue > currentDuration) {
             updateVideoDuration(newValue);
           }
-          if (newValue > start) {
-            onChange(newValue);
+          if (isStart) {
+            if (newValue < end) {
+              onChange(newValue);
+            } else {
+              findAndUpdate(element.id, { end: newValue });
+            }
           }
-        }
-        break;
-      default:
-        if (newValue > currentDuration) {
-          updateVideoDuration(newValue);
-        }
-        if (isStart) {
-          if (newValue < end) {
-            onChange(newValue);
-          } else {
-            findAndUpdate(element.id, { end: newValue });
+          if (isEnd) {
+            if (newValue > start) {
+              onChange(newValue);
+            } else {
+              findAndUpdate(element.id, { start: newValue });
+            }
           }
-        }
-        if (isEnd) {
-          if (newValue > start) {
-            onChange(newValue);
-          } else {
-            findAndUpdate(element.id, { start: newValue });
-          }
-        }
-        break;
+          break;
+      }
     }
   };
 
@@ -92,9 +99,9 @@ const TimeCheckInput = observer(({
       name={name}
       value={value}
       className={className}
-      onEnter={onEnter}
+      onBlur={onEdit}
+      onEnter={onEdit}
       labelClassName={labelClassName}
-      onChange={onEdit}
       label={label}
       inputClassName={inputClassName}
       disabled={disabled}

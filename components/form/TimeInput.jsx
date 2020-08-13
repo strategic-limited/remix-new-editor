@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import classnames from 'classnames';
 import moment from 'moment';
 import NumberFormat from 'react-number-format';
@@ -12,8 +12,8 @@ const DEFAULT_TIME_VALUE = '00:00:00';
 const TimeInput = ({
   name,
   label,
-  onChange,
   onEnter,
+  onBlur,
   disabled,
   inputClassName,
   labelClassName,
@@ -24,11 +24,13 @@ const TimeInput = ({
   max,
 }) => {
   const conditionalProps = {};
+  const [newValue, setValue] = useState(value);
+  useEffect(() => { setValue(value); }, [value]);
 
   if (onEnter) {
-    conditionalProps.onKeyPress = ({ which, target: { value: v } }) => {
+    conditionalProps.onKeyPress = ({ which }) => {
       if (which === 13) {
-        onEnter(v);
+        onEnter(newValue);
       }
     };
   }
@@ -42,10 +44,10 @@ const TimeInput = ({
 
     const time = moment(validValue, TIME_DISPLAY_FORMAT);
     const diffTime = moment({ minutes: 0, seconds: 0 });
-    const newValue = moment.duration(time.diff(diffTime)).asSeconds();
+    const seconds = moment.duration(time.diff(diffTime)).asSeconds();
 
-    if ((Math.ceil(value * 100) / 100) !== newValue && newValue >= min && newValue <= max) {
-      onChange(newValue);
+    if ((Math.ceil(value * 100) / 100) !== seconds && seconds >= min && seconds <= max) {
+      setValue(seconds);
     }
   };
 
@@ -70,9 +72,11 @@ const TimeInput = ({
         id={name}
         onValueChange={onEdit}
         className={classnames('time-input input-field', inputClassName)}
-        value={formattedValue(value)}
+        value={formattedValue(newValue)}
         type="tel"
         allowNegative={false}
+        {...conditionalProps}
+        onBlur={() => onBlur(newValue)}
       />
     </div>
   );
@@ -80,7 +84,6 @@ const TimeInput = ({
 
 TimeInput.propTypes = {
   name: PropTypes.string.isRequired,
-  onChange: PropTypes.func,
   label: PropTypes.string,
   onEnter: PropTypes.func,
   disabled: PropTypes.bool,
@@ -91,12 +94,12 @@ TimeInput.propTypes = {
   value: PropTypes.oneOfType([PropTypes.string, PropTypes.number, PropTypes.shape({})]),
   min: PropTypes.number,
   max: PropTypes.number,
+  onBlur: PropTypes.func,
 };
 
 TimeInput.defaultProps = {
   label: '',
   disabled: false,
-  onChange: () => {},
   min: 0,
   max: MAX_DURATION,
 };
