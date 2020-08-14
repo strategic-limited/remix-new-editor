@@ -16,7 +16,11 @@ const Social = observer(({ tab = BASIC, element, update, fields }) => {
   };
   return (
     <div className="social-settings">
-      <Tab values={element.popcornOptions} onChange={handleChange} fields={fields} />
+      <Tab
+        values={element.popcornOptions}
+        onChange={handleChange}
+        fields={fields}
+      />
     </div>
   );
 });
