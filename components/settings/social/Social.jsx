@@ -3,7 +3,7 @@ import { observer } from 'mobx-react';
 
 import PropTypes from '../../../lib/PropTypes';
 import { BASIC } from '../../../lib/constants/popcorn';
-import Basic from '../default-tabs/Basic';
+import Basic from './tabs/Basic';
 
 const TabMap = {
   [BASIC]: Basic,
@@ -15,8 +15,8 @@ const Social = observer(({ tab = BASIC, element, update, fields }) => {
     update(field);
   };
   return (
-    <div className="json-animation-form">
-      <Tab options={element.popcornOptions} onChange={handleChange} fields={fields} />
+    <div className="social-settings">
+      <Tab values={element.popcornOptions} onChange={handleChange} fields={fields} />
     </div>
   );
 });

@@ -16,6 +16,7 @@ import {
 import { isLayerFulfilled } from '../../lib/utils/project';
 import { NONE_CLASS, ANIMATION_TYPES } from '../../lib/constants/animations';
 import { DEFAULT_OPTIONS } from '../../lib/constants/settings/retarget-settings';
+import { FB_PLUGINS } from '../../lib/constants/settings/social';
 
 import {
   SANTISECOND,
@@ -449,6 +450,11 @@ export default class ProjectStore extends BaseStore {
         }
         if (type !== undefined && type !== element.popcornOptions.type) {
           newOptions.type = type;
+          Object.values(SOCIAL_TYPES).forEach(item => {
+            if (item === type) {
+              newOptions.title = FB_PLUGINS[item].title;
+            }
+          });
         }
         if (size(newOptions) > 0) {
           element.popcornOptions = {
@@ -1475,7 +1481,7 @@ export default class ProjectStore extends BaseStore {
   // analog for addElement
   @action
   createNewElement = async (item) => {
-    let { type } = item;
+    const { type } = item;
     this.modified = true;
     if (this.isPlayed) {
       this.playPause();
@@ -1503,10 +1509,6 @@ export default class ProjectStore extends BaseStore {
       options.blendMode = blendModeConstants.normal.value;
     }
 
-    if (Object.values(SOCIAL_TYPES).some(t => t === type)) {
-      type = 'social';
-    }
-
     if (track.opacity) {
       options.opacity = track.opacity;
     }
@@ -1516,7 +1518,7 @@ export default class ProjectStore extends BaseStore {
       type,
       track: track.id,
       name: options.id,
-      popcornOptions: { ...item, ...options },
+      popcornOptions: { ...item, ...options, type: undefined },
     };
 
     this.addElementToProject(element);
