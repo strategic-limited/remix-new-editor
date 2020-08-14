@@ -14,7 +14,7 @@
     text-transform: uppercase;
     background: $modal-lightdark-bg;
     color: $secondary-color;
-    font-size: 0.875rem;
+    font-size: $defaultFontSize;
   }
 
   &__body {

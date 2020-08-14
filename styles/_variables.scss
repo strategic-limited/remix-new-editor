@@ -42,8 +42,9 @@ $sm: 540px;
 $md: 720px;
 $lg: 960px;
 $xl: 1140px;
+$xxl: 1366px;
 $mock: 1920px;
-$xxl: 2560px;
+$xxxl: 2560px;
 
 //animations
 $inColor: #A627B1;
@@ -74,4 +75,11 @@ $placeholderOpacity: 0.3;
 
 $default-border: 1px solid $secondary-color;
 
+//line-height
 $defaultLineHeight: 17px;
+$smallLineHeight: 15px;
+$xsmallLineHeight: 12px;
+
+//buttons
+$defaultHeightBtn: 2.18rem;
+

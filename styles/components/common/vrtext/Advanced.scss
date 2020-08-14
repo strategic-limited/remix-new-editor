@@ -84,6 +84,12 @@
 
   .font-decoration-container {
     display: flex;
+
+    .checkbox-element {
+      & + .checkbox-element {
+        margin-left: 1rem;
+      }
+    }
   }
 
   .icon-edit-text {
@@ -104,6 +110,20 @@
   max-width: 45%;
   justify-content: flex-end;
   padding-top: 2em;
+}
+
+.font-style-group {
+  display: flex;
+
+  & + & {
+    margin-top: 1rem;
+  }
+
+  .checkbox-element {
+    & + .checkbox-element {
+      margin-left: 1rem;
+    }
+  }
 }
 
 .container-icon-arrow {
@@ -146,14 +166,19 @@
   }
 
   .checkbox-element {
+    padding-top: 1rem;
 
     .MuiButtonBase-root {
       padding-right: 0;
     }
+
+    .MuiButton-text {
+      margin-right: 1rem;
+    }
   }
 }
 
-@media screen and (max-width: 1366px) {
+@media screen and (max-width: $xxl) {
   .font-section {
     flex-direction: column;
 
@@ -190,6 +215,20 @@
     }
   }
 
+  .font-style-group {
+    flex-direction: column;
+
+    & + & {
+      margin-top: 0;
+    }
+
+    .checkbox-element {
+      & + .checkbox-element {
+        margin-left: 0;
+      }
+    }
+  }
+
   .font-color-container {
 
     .checkbox-element {
@@ -207,6 +246,27 @@
       }
     }
   }
+}
+
+@media screen and (max-width: $lg) {
+  .font-decoration-section {
+    .font-decoration-container {
+      flex-direction: column;
+
+      .checkbox-element {
+        justify-content: space-between;
+
+        & + .checkbox-element {
+          margin-left: 0;
+        }
+      }
+
+      .MuiButtonBase-root {
+        padding-right: 0;
+      }
+    }
+  }
+
 }
 
 

@@ -1,5 +1,5 @@
 .text-settings-label {
-  font-size: $small;
+  font-size: $defaultFontSize;
   line-height: $defaultLineHeight;
 }
 
@@ -27,7 +27,7 @@
     text-align: left;
 
     & label {
-      font-size: $small;
+      font-size: $defaultFontSize;
     }
 
     &:hover input {
@@ -85,7 +85,6 @@
 
     &-rotation, &-transition {
       display: flex;
-      //width: 10em;
       justify-content: space-between;
       align-items: center;
 
@@ -150,7 +149,7 @@
   background: $secondary-color;
   border-radius: 4px;
   color: $white;
-  font-size: 0.875rem;
+  font-size: $defaultFontSize;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -167,11 +166,16 @@
     display: flex;
     align-items: baseline;
   }
+
+  .MuiFormGroup-root {
+    .MuiFormControlLabel-root:first-child > .MuiIconButton-root {
+      padding-left: 9px;
+    }
+  }
 }
 
-@media screen and (max-width: 1366px) {
+@media screen and (max-width: $xxl) {
   .text-form {
-
     .MuiFormGroup-root {
       width: 100%;
     }
@@ -204,12 +208,11 @@
       flex-direction: column-reverse;
       align-items: flex-start;
 
-      .MuiFormControl-root:last-child {
+      .MuiFormControl-root:first-child {
         .MuiFormGroup-root {
           .MuiFormControlLabel-root:first-child {
-
             & > span:first-child {
-              padding-left: 9px;
+              padding-left: 0;
             }
           }
         }
@@ -217,7 +220,6 @@
 
       .MuiFormGroup-root {
         .MuiFormControlLabel-root {
-
           & > span {
             padding-top: 0;
           }
@@ -304,22 +306,20 @@
   }
 }
 
-.MuiFormControlLabel-root {
-  margin: 0!important;
-}
+@media screen and (max-width: $lg) {
+  .text-form {
+    .text-position-container-icons {
+      flex-direction: column;
 
-// for Chrome
-input[type="number"]::-webkit-outer-spin-button,
-input[type="number"]::-webkit-inner-spin-button {
-  -webkit-appearance: none;
-  margin: 0;
-}
-
-// for Firefox
-input[type="number"] {
-  -moz-appearance: textfield;
-}
-input[type="number"]:hover,
-input[type="number"]:focus {
-  -moz-appearance: textfield;
+      .MuiFormControl-root:last-child {
+        .MuiFormGroup-root {
+          .MuiFormControlLabel-root:first-child {
+            & > span:first-child {
+              padding-left: 0;
+            }
+          }
+        }
+      }
+    }
+  }
 }

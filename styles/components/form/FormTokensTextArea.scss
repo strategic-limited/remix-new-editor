@@ -33,7 +33,7 @@
   border: 1px solid $red;
   color: $white;
   display: inline-block;
-  font-size: 0.875rem;
+  font-size: $defaultFontSize;
   line-height: 1;
   padding: 2px 7px;
   position: relative;
@@ -61,7 +61,7 @@
 
 .text-area-label {
   text-align: left;
-  font-size: $small;
+  font-size: $defaultFontSize;
 }
 
 .multiline {

@@ -61,12 +61,12 @@ input, div, textarea {
     font-style: normal;
     font-weight: normal;
     background: $sidebr-bg;
-    font-size: 0.875rem;
+    font-size: $defaultFontSize;
     line-height: 1;
 
     input {
       padding: 0;
-      font-size: 0.875rem;
+      font-size: $defaultFontSize;
       min-height: 2.065rem;
     }
   }
@@ -92,7 +92,7 @@ label {
   &.select-label-left,
   &.select-label-top {
     font-family: $font-primary;
-    font-size: $small;
+    font-size: $defaultFontSize;
     vertical-align: middle;
     color: $white;
     line-height: $defaultLineHeight;
@@ -134,6 +134,7 @@ label {
 
     fieldset {
       border-color: $btn-gray;
+      top: 0;
     }
 
     .MuiOutlinedInput-root:hover fieldset, .MuiOutlinedInput-root.Mui-focused fieldset {

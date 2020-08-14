@@ -4,6 +4,13 @@
     font-size: $defaultFontSize;
     line-height: $defaultLineHeight;
   }
+
+  .checkbox-element {
+    span.MuiButtonBase-root {
+      margin-left: 1rem;
+    }
+  }
+
   .brand-logo-container {
     display: flex;
     justify-content: space-between;
@@ -152,8 +159,17 @@
   }
 }
 
-@media screen and (max-width: 1366px) {
-  .retarget-form {
+@media screen and (max-width: $xxl) {
+  .retarget-form, .lead-form {
+    .checkbox-element {
+      justify-content: space-between;
+      text-align: left;
+
+      .MuiButtonBase-root {
+        padding-right: 0;
+        text-align: left;
+      }
+    }
 
     .brand-logo-container {
       flex-direction: column;
@@ -176,7 +192,6 @@
     }
 
     .select-container {
-
       & > .MuiFormGroup-root {
         width: 100%;
       }

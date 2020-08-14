@@ -14,7 +14,7 @@
 }
 
 label.form-control-label {
-  font-size: $small;
+  font-size: $defaultFontSize;
   color: $white;
   line-height: $defaultLineHeight;
 }
@@ -40,10 +40,30 @@ label.form-control-label {
 }
 
 .MuiInputBase-root {
-  font-size: .875rem!important;
+  font-size: $defaultFontSize!important;
 }
 
-@media screen and (max-width: 1366px) {
+.MuiFormControlLabel-root {
+  margin: 0!important;
+}
+
+// for Chrome
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+// for Firefox
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+input[type="number"]:hover,
+input[type="number"]:focus {
+  -moz-appearance: textfield;
+}
+
+@media screen and (max-width: $xxl) {
   .MuiFormGroup-root {
     width: 100%;
   }
