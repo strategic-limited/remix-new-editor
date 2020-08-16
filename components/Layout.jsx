@@ -1,6 +1,8 @@
 import React, { Component } from 'react';
 import Head from 'next/head';
 import { Provider, observer } from 'mobx-react';
+import ThemeProvider from '@material-ui/styles/ThemeProvider';
+import { createMuiTheme } from '@material-ui/core/styles';
 
 import 'styles/index.scss';
 
@@ -35,45 +37,53 @@ class Layout extends Component {
     this.hasPermissions = hasPermissions;
   }
 
+  theme = createMuiTheme({
+    typography: {
+      fontFamily: 'unset',
+    },
+  });
+
   render() {
     if (process.browser) {
       PopcornProxy.init(window);
     }
     const { children } = this.props;
     return (
-      <Provider {...this.stores}>
-        <div className="layout-container">
-          <Head>
-            <title>{DEFAULT_TITLE}</title>
-            <link
-              rel="shortcut icon"
-              href={
-                this.stores.common.whiteLabelManager.shouldOverride
-                  ? `//cdn.vidcloud.io/wl/${this.stores.common.whiteLabelManager.domain}/resources/vc_favicon`
-                  : '//cdn.vidcloud.io/resources/revolution/favicon.png'
-              }
-            />
-          </Head>
-          {this.hasPermissions ? (
-            <div>
-              <Header {...this.props} />
-              <div {...this.props} className="main">
-                <ModalContainer />
-                {children}
-                {this.stores.userStore.currentUser && this.stores.common.whiteLabelManager && this.stores.common.whiteLabelManager.domain === 'videoremix.io'
-                  ? (
-                    <HelpCrunch
-                      userStore={this.stores.userStore}
-                      applicationId={this.stores.common.helpCrunch.applicationId}
-                      applicationSecret={this.stores.common.helpCrunch.applicationSecret}
-                    />
-                  ) : null}
+      <ThemeProvider theme={this.theme}>
+        <Provider {...this.stores}>
+          <div className="layout-container">
+            <Head>
+              <title>{DEFAULT_TITLE}</title>
+              <link
+                rel="shortcut icon"
+                href={
+                  this.stores.common.whiteLabelManager.shouldOverride
+                    ? `//cdn.vidcloud.io/wl/${this.stores.common.whiteLabelManager.domain}/resources/vc_favicon`
+                    : '//cdn.vidcloud.io/resources/revolution/favicon.png'
+                }
+              />
+            </Head>
+            {this.hasPermissions ? (
+              <div>
+                <Header {...this.props} />
+                <div {...this.props} className="main">
+                  <ModalContainer />
+                  {children}
+                  {this.stores.userStore.currentUser && this.stores.common.whiteLabelManager && this.stores.common.whiteLabelManager.domain === 'videoremix.io'
+                    ? (
+                      <HelpCrunch
+                        userStore={this.stores.userStore}
+                        applicationId={this.stores.common.helpCrunch.applicationId}
+                        applicationSecret={this.stores.common.helpCrunch.applicationSecret}
+                      />
+                    ) : null}
+                </div>
               </div>
-            </div>
-          )
-            : <UnauthorizedView />}
-        </div>
-      </Provider>
+            )
+              : <UnauthorizedView />}
+          </div>
+        </Provider>
+      </ThemeProvider>
     );
   }
 }
