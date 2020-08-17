@@ -7,7 +7,12 @@ import { rgba2hex } from '../../../../lib/lottie/utils';
 import FieldBuilder from '../../../form/FieldBuilder';
 import DropAndEditButton from '../../../media/DropAndEditButton';
 import GoogleFontsLoader from '../../../wizard/editor/GoogleFontsLoader';
-import { BACKGROUND_COLOR, POPCORN_ELEMENT_TYPES } from '../../../../lib/constants/popcorn';
+import {
+  BACKGROUND_COLOR,
+  POPCORN_ELEMENT_TYPES,
+  START,
+  END,
+} from '../../../../lib/constants/popcorn';
 import { DEACTIVATE_LB } from '../../../../lib/constants/text-info';
 import { iconAlignmentAdvanced } from '../../../../lib/constants/settings/vrtext-element';
 import fonts from '../../../../lib/constants/fonts';
@@ -287,12 +292,16 @@ const StylesTab = (options) => {
           <FieldBuilder
             value={values.start ?? fields.start.default}
             {...fields.start}
+            type={fields[START].type}
+            name={START}
             className="form-settings__time"
             onChange={onChange}
           />
           <FieldBuilder
             value={values.end || fields.end.default}
             {...fields.end}
+            type={fields[END].type}
+            name={END}
             className="form-settings__time"
             onChange={onChange}
           />
