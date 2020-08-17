@@ -75,7 +75,6 @@
       &.popcorn-loopPlugin,
       &.popcorn-loopPlugin-end,
       &.popcorn-timeline-icon {
-
         width: 1rem;
         min-width: 1rem;
         height: auto;
@@ -108,6 +107,7 @@
 .popcorn-pausePlugin-element,
 .popcorn-loopPlugin-element,
 .popcorn-skip-element,
+.popcorn-googlemap-element,
 .popcorn-json-transition-element,
 .popcorn-social-element {
   justify-content: space-between;
