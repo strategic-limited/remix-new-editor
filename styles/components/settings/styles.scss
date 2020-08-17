@@ -32,3 +32,10 @@
 .select-loop {
   margin-top: 2rem;
 }
+
+.background-color-container + .form-settings__timer {
+  margin-top: -1rem;
+  .form-settings__time {
+    width: 10rem;
+  }
+}
