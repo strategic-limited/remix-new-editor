@@ -110,4 +110,10 @@ export default class UserStore {
   get jsonTransitionEnabled() {
     return this.isfeatureEnabled(FEATURES.SVG_TRANSITIONS);
   }
+
+  @computed
+  get video360Enabled() {
+    return [FEATURES.OP_360, FEATURES.OWP_360, FEATURES.VIDEO_360]
+      .some(feature => this.isfeatureEnabled(feature));
+  }
 }

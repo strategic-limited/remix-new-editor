@@ -33,6 +33,7 @@ import AudioControls from '../common/library/AudioControls';
 import DropPasteInput from './DropPasteInput';
 
 import withModal from '../hoc/withValidation';
+import Is360 from '../settings/video-settings/components/Is360';
 
 const Library = observer((props) => {
   const { checkValue, setError } = props;
@@ -63,6 +64,8 @@ const Library = observer((props) => {
     defaultProvidersInfo,
   } = useMediaStore();
 
+  const { video360Enabled } = userStore;
+
   // =============== STATE ===============
   const [query, setQuery] = useState('');
 
@@ -74,6 +77,7 @@ const Library = observer((props) => {
   const [isLoading, setIsLoading] = useState(false);
   const [isInitialLoading, setIsInitialLoading] = useState(true);
   const [isDisabledUpload, setIsDisabledUpload] = useState(false);
+  const [is360, set360] = useState(false);
 
   const [items, setItems] = useState([]);
   const [uploadedItems, setUploadedItems] = useState([]);
@@ -309,6 +313,10 @@ const Library = observer((props) => {
     }
     const err = checkValue(url, { type: TYPES.URL, isRequired: true });
     if (!err) {
+      if (is360) {
+        // todo check HTML5
+        url = `vr360://${url}`;
+      }
       return onSelect({ url });
     }
   };
@@ -431,11 +439,14 @@ const Library = observer((props) => {
             <div className="library__block">
               {
                 activeTab === LIBRARY_TABS.VIDEO && (
-                <DropPasteInput
-                  onDrop={onDrop}
-                  accept={[ALL_VIDEO]}
-                  onEnter={onEnter}
-                />
+                  <>
+                    <DropPasteInput
+                      onDrop={onDrop}
+                      accept={[ALL_VIDEO]}
+                      onEnter={onEnter}
+                    />
+                    {video360Enabled && <Is360 value={is360} onChange={() => set360(!is360)} />}
+                  </>
                 )
             }
             </div>

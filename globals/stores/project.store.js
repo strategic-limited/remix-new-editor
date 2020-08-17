@@ -256,7 +256,6 @@ export default class ProjectStore extends BaseStore {
     options.id = `0.${this.generateUid()}`;
     options.zindex = track && track.order ? MAX_ZINDEX - track.order : MAX_ZINDEX;
     options.opacity = 100;
-
     switch (item.type) {
       case SEQUENCER: {
         this.isLoadingSequencer = true;
@@ -1041,12 +1040,7 @@ export default class ProjectStore extends BaseStore {
   @action
   attach = (target) => {
     this.popcornObject.popcornElements.forEach((element) => {
-      if (element.type === 'sequencer' && element.popcornOptions.source[0].split('|').length > 1) {
-        element.popcornOptions.source = [this.findMediaSource(
-          element.popcornOptions.source[0].split('|'), ['mp4', 'webm', 'ogv'],
-        )];
-      }
-      this.popcorn[element.type](target
+      return this.popcorn[element.type](target
         ? { ...element.popcornOptions, target }
         : element.popcornOptions);
     });

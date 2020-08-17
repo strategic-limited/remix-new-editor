@@ -7,6 +7,7 @@ import classnames from 'classnames';
 import PropTypes from '../../lib/PropTypes';
 
 const FormCheckboxField = (props) => {
+  console.info('render');
   const { onChange, value, disabled, label, floatClassName } = props;
 
   const onClick = () => {
