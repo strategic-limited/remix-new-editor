@@ -119,22 +119,24 @@ const ImageCropper = observer(({
           />
         </div>
         <div className="img-size-settings black">
-          { zoomable && <>
-            <IconButton
-              aria-label="zoom"
-              onClick={() => refEditor.current.cropper.zoom(-0.1)}
-              className="zoom-icon"
-            >
-              <Icon className="fa fa-search-minus" />
-            </IconButton>
-            <IconButton
-              aria-label="reduce"
-              onClick={() => refEditor.current.cropper.zoom(0.1)}
-              className="zoom-icon"
-            >
-              <Icon className="fa fa-search-plus" />
-            </IconButton>
-          </>}
+          { zoomable && (
+            <>
+              <IconButton
+                aria-label="zoom"
+                onClick={() => refEditor.current.cropper.zoom(-0.1)}
+                className="zoom-icon"
+              >
+                <Icon className="fa fa-search-minus" />
+              </IconButton>
+              <IconButton
+                aria-label="reduce"
+                onClick={() => refEditor.current.cropper.zoom(0.1)}
+                className="zoom-icon"
+              >
+                <Icon className="fa fa-search-plus" />
+              </IconButton>
+            </>
+          )}
           <FieldBuilder
             className="input-settings"
             type={CHECKBOX}
