@@ -2,6 +2,7 @@
 .form-settings__timer {
   display: flex;
   flex-wrap: wrap;
+  margin-top: -1rem;
 }
 
 .form-settings__time {
@@ -15,24 +16,19 @@
   }
   label {
     margin-bottom: 0;
+    font-size: 0.7em;
   }
   input {
     margin-top: 0;
   }
 }
 
-
 @media screen and (max-width: 980px) {
-  .form-settings__timer {
-    margin-top: 1rem;
-  }
-
   .form-settings__time {
     width: 100%;
 
     &:first-child {
       margin-right: 0;
-      margin-bottom: 1rem;
     }
   }
 }
