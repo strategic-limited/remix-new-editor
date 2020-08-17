@@ -222,6 +222,20 @@ const StylesTab = ({ kindRetarget, values, fields, onChange, type, showedForm, o
             </div>
           </div>
         </div>
+        <div className="form-settings__timer">
+          <FieldBuilder
+            value={values.start ?? fields.start.default}
+            {...fields.start}
+            className="form-settings__time"
+            onChange={onChange}
+          />
+          <FieldBuilder
+            value={values.end || fields.end.default}
+            {...fields.end}
+            className="form-settings__time"
+            onChange={onChange}
+          />
+        </div>
       </div>
     </div>
   );
@@ -253,6 +267,8 @@ StylesTab.propTypes = {
     buttonBorderRadius: PropTypes.string,
     btnBottomBorder: PropTypes.string,
     transition: PropTypes.string,
+    start: PropTypes.string,
+    end: PropTypes.string,
   }),
   onChange: PropTypes.func.isRequired,
   fields: PropTypes.shape({
@@ -317,6 +333,12 @@ StylesTab.propTypes = {
     }),
     transition: PropTypes.shape({
       default: PropTypes.string,
+    }),
+    start: PropTypes.shape({
+      default: PropTypes.number,
+    }),
+    end: PropTypes.shape({
+      default: PropTypes.number,
     }),
   }),
 };
