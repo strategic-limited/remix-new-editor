@@ -1,0 +1,44 @@
+
+.form-settings__timer {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.form-settings__time {
+  width: 45%;
+  &:first-child {
+    margin-right: 2.18rem;
+  }
+
+  .time-input {
+    width: 100%;
+  }
+  label {
+    margin-bottom: 0;
+  }
+  input {
+    margin-top: 0;
+  }
+}
+
+
+@media screen and (max-width: 980px) {
+  .form-settings__timer {
+    margin-top: 1rem;
+  }
+
+  .form-settings__time {
+    width: 100%;
+
+    &:first-child {
+      margin-right: 0;
+      margin-bottom: 1rem;
+    }
+  }
+}
+
+@media screen and (min-width: 980px) and (max-width: 1337px) {
+  .form-settings__time {
+    width: 40%;
+  }
+}

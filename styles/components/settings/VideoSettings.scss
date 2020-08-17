@@ -124,13 +124,13 @@ span.video-settings-slider {
   padding: 0 3px;
 }
 
-.video-settings__timer, .form-settings__timer {
+.video-settings__timer {
   display: flex;
   flex-wrap: wrap;
   margin-top: 2rem;
 }
 
-.video-settings__time, .form-settings__time {
+.video-settings__time {
   width: 4.56rem;
 
   &:first-child {
