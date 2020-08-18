@@ -224,7 +224,14 @@ const ClipEditor = observer(({ values, fields, element, onChange }) => {
           sliderClassName="video-settings-slider"
           inputClassName="video-settings-slider-input"
         />
-        {is360allowed && <Is360 value={is360} onChange={() => changeIs360()} />}
+        {is360allowed
+        && (
+        <Is360
+          value={is360}
+          className="flex-end is-360"
+          onChange={() => changeIs360()}
+        />
+        )}
       </div>
 
       <FieldBuilder

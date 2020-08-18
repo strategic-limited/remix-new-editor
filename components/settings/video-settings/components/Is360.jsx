@@ -1,31 +1,41 @@
 import React from 'react';
-import TextField from '@material-ui/core/TextField';
-import classnames from 'classnames';
 
 import PropTypes from '../../../../lib/PropTypes';
-import FormRadioButton from '../../../form/FormRadioButton';
 import FormCheckboxField from '../../../form/FormCheckboxField';
 
-// todo move it
-const Is360 = React.memo(({ value, onChange }) => {
-  console.info('render1');
-  return (
-    <FormCheckboxField label="360 video" onChange={onChange} value={value} />
-  );
-});
+// todo update layout
+const Is360 = React.memo(({ value, onChange, className, showHint }) => (
+  <>
+    <FormCheckboxField
+      label="360 video"
+      onChange={onChange}
+      value={value}
+      floatClassName={className}
+    />
+    {showHint
+      && (
+        <div className="hint-360">
+        For 360 videos, we recommend using only videos downloaded from your computer. You can use
+          &nbsp;
+          <a
+            href="http://download.vidcloud.io/"
+            className="library__block--title"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+          our downloader
+          </a>
+        </div>
+      )
+      }
+  </>
+));
 
 Is360.propTypes = {
-  onChange: PropTypes.func,
-  label: PropTypes.string,
-  text: PropTypes.bool,
+  onChange: PropTypes.func.isRequired,
+  value: PropTypes.bool,
+  showHint: PropTypes.bool,
   className: PropTypes.string,
-  inputClassName: PropTypes.string,
-  textClassName: PropTypes.string,
-  placeholder: PropTypes.string,
-  rows: PropTypes.number,
-  variant: PropTypes.string,
-  value: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
-  inputRef: PropTypes.shape({}),
 };
 Is360.defaultProps = {
   label: '',

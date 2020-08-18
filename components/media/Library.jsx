@@ -313,11 +313,7 @@ const Library = observer((props) => {
     }
     const err = checkValue(url, { type: TYPES.URL, isRequired: true });
     if (!err) {
-      if (is360) {
-        // todo check HTML5
-        url = `vr360://${url}`;
-      }
-      return onSelect({ url });
+      return onSelect({ url, is360 });
     }
   };
 
@@ -345,6 +341,7 @@ const Library = observer((props) => {
       return;
     }
     item.src = item.src || item.url;
+    item.is360 = is360;
     item.type = MEDIA_TYPES[activeTab];
     if (updateElementInLibrary && activeTab === LIBRARY_TABS.IMAGE) {
       projectStore.findAndUpdate(updateElementInLibrary, item);
@@ -445,7 +442,15 @@ const Library = observer((props) => {
                       accept={[ALL_VIDEO]}
                       onEnter={onEnter}
                     />
-                    {video360Enabled && <Is360 value={is360} onChange={() => set360(!is360)} />}
+                    {video360Enabled
+                    && (
+                    <Is360
+                      value={is360}
+                      onChange={() => set360(!is360)}
+                      className="flex-end is-360"
+                      showHint
+                    />
+                    )}
                   </>
                 )
             }

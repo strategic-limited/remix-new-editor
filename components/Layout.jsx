@@ -54,7 +54,7 @@ class Layout extends Component {
               }
             />
             {/*// todo add min*/}
-            <script src="https://cdn.vidcloud.io/external/vrview/dist/vrview.js" />
+            <script src={this.stores.common.vrviewPath} />
           </Head>
           {this.hasPermissions ? (
             <div>

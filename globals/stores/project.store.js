@@ -259,11 +259,20 @@ export default class ProjectStore extends BaseStore {
     switch (item.type) {
       case SEQUENCER: {
         this.isLoadingSequencer = true;
+        if (item.is360 && this.userStore.video360Enabled) {
+          // todo check HTML5
+          if (item.extra && item.extra.source && item.extra.source.length) {
+            item.extra.source[0] = `vr360://${item.extra.source[0]}`;
+          } else {
+            item.url = `vr360://${item.url}`;
+          }
+        }
         const source = (item.extra && item.extra.source) || [item.url];
         const fileDuration = (item.extra && item.extra.duration) || null;
         let fileMeta;
         try {
-          fileMeta = await this.mediaTypeDetector.getMetadata(source[0], null, fileDuration);
+          fileMeta = await this.mediaTypeDetector.getMetadata(source[0], null, fileDuration,
+            this.userStore.video360Enabled);
         } catch (e) {
           // if there is no error, then loading will hide, after adding the item to the popcorn
           this.isLoadingSequencer = false;
@@ -1039,11 +1048,9 @@ export default class ProjectStore extends BaseStore {
 
   @action
   attach = (target) => {
-    this.popcornObject.popcornElements.forEach((element) => {
-      return this.popcorn[element.type](target
-        ? { ...element.popcornOptions, target }
-        : element.popcornOptions);
-    });
+    this.popcornObject.popcornElements.forEach((element) => this.popcorn[element.type](target
+      ? { ...element.popcornOptions, target }
+      : element.popcornOptions));
     this.popcorn.target = target;
     return this.popcorn;
   };
