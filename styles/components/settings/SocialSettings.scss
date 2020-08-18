@@ -32,6 +32,18 @@
   margin-bottom: 1.3rem;
 }
 
+.social-settings__warning {
+  text-align: left;
+  font-size: 0.875rem;
+  color: $secondary-color;
+  line-height: 1.2;
+  margin-bottom: 1.3rem;
+}
+
+.social-settings-slider-block {
+  margin-bottom: 1.3rem;
+}
+
 @media screen and (max-width: 1000px) {
   .social-settings__block {
     flex-direction: column;

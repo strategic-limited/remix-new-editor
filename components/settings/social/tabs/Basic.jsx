@@ -4,8 +4,12 @@ import * as popcornConstants from '../../../../lib/constants/popcorn';
 import PropTypes from '../../../../lib/PropTypes';
 
 import FieldBuilder from '../../../form/FieldBuilder';
+import {SOCIAL_TYPES} from "../../../../lib/constants/popcorn";
+import { FB_PLUGINS } from "../../../../lib/constants/settings/social";
 
 const Basic = ({ values, fields, onChange }) => {
+  console.log(values);
+  console.log(fields);
   const typeValue = useMemo(() => {
     const valueType = values[popcornConstants.TYPE];
     const typeItems = fields[popcornConstants.TYPE].items;
@@ -15,6 +19,15 @@ const Basic = ({ values, fields, onChange }) => {
     }
     return valueType;
   }, [values[popcornConstants.TYPE]]);
+
+  const viewWarning = useMemo(() => {
+    if (values.type === SOCIAL_TYPES.FB_LIKE
+      || values.type === SOCIAL_TYPES.FB_PAGE
+      || values.type === SOCIAL_TYPES.FB_COMMENTS_EMBED) {
+      return true;
+    }
+    return false;
+  }, [values.type]);
 
   return (
     <Fragment>
@@ -37,6 +50,12 @@ const Basic = ({ values, fields, onChange }) => {
         />
       </div>
 
+      {viewWarning && (
+        <p className="social-settings__warning">
+          {`For "${FB_PLUGINS[values.type].title}" we use Facebook plugins. The dimensions in the editor and player may differ on different devices. Please be careful.`}
+        </p>
+      )}
+
       <FieldBuilder
         type={fields[popcornConstants.TYPE].type}
         label={fields[popcornConstants.TYPE].label}
@@ -55,6 +74,42 @@ const Basic = ({ values, fields, onChange }) => {
         items={fields[popcornConstants.HREF].items}
         className="social-settings__input"
       />
+
+      {
+        (values.type === SOCIAL_TYPES.FB_PAGE || values.type === SOCIAL_TYPES.FB_COMMENTS_EMBED) && (
+          <FieldBuilder
+            type={fields[popcornConstants.WIDTH].type}
+            label={fields[popcornConstants.WIDTH].label}
+            value={values[popcornConstants.WIDTH] || FB_PLUGINS[values.type].width}
+            name={popcornConstants.WIDTH}
+            onChange={onChange}
+            minValue={FB_PLUGINS[values.type].minWidth}
+            maxValue={FB_PLUGINS[values.type].maxWidth}
+            containerClassName="social-settings-slider-block"
+            sliderClassName="video-settings-slider"
+            inputClassName="video-settings-slider-input"
+            labelClassName="map-settings-zoom-label"
+          />
+        )
+      }
+
+      {
+        values.type === SOCIAL_TYPES.FB_PAGE && (
+          <FieldBuilder
+            type={fields[popcornConstants.HEIGHT].type}
+            label={fields[popcornConstants.HEIGHT].label}
+            value={values[popcornConstants.HEIGHT] || FB_PLUGINS[values.type].height}
+            name={popcornConstants.HEIGHT}
+            onChange={onChange}
+            minValue={FB_PLUGINS[values.type].minHeight}
+            maxValue={FB_PLUGINS[values.type].maxHeight}
+            containerClassName="social-settings-slider-block"
+            sliderClassName="video-settings-slider"
+            inputClassName="video-settings-slider-input"
+            labelClassName="map-settings-zoom-label"
+          />
+        )
+      }
     </Fragment>
   );
 };
@@ -63,6 +118,7 @@ Basic.propTypes = {
   values: PropTypes.shape({
     start: PropTypes.number,
     end: PropTypes.number,
+    title: PropTypes.string,
     zoom: PropTypes.number,
     heading: PropTypes.number,
     pitch: PropTypes.number,

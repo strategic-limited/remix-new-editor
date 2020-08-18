@@ -25,6 +25,7 @@ const Canvas = observer(() => {
     item: { ratio: { width, height } = DEFAULT_RATIO },
     runTextfill,
     isLoadingSequencer,
+    updateSocials,
   } = projectStore;
 
   const {
@@ -76,6 +77,7 @@ const Canvas = observer(() => {
     if (wrapper.current) {
       setFontSize(`${DEFAULT_FONT_SIZE * (wrapper.current.offsetWidth / DEFAULT_VIDEO_WIDTH)}px`);
       runTextfill();
+      // updateSocials();
     }
   }, [style]);
 
