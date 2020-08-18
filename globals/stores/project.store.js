@@ -35,7 +35,7 @@ import {
   FORM_ONE_LG,
   WARNING_OPACITY,
 } from '../../lib/constants/text-info';
-import {video360prefix} from "../../lib/constants/settings/video";
+import { video360prefix } from '../../lib/constants/settings/video';
 
 const caretNames = Object.values(CARET_NAMES);
 
