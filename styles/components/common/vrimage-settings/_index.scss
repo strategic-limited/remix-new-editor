@@ -1,6 +1,6 @@
 @import "Basic";
 
-@media screen and (max-width: 1366px) {
+@media screen and (max-width: $xxl) {
   .vrimage-settings__block {
     flex-direction: column;
     align-items: self-start;

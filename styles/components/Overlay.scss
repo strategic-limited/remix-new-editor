@@ -104,21 +104,3 @@
   color: $white;
   margin-left: auto;
 }
-
-@media screen and (max-width: $xl) {
-  .overlay__body {
-    flex-direction: column;
-  }
-
-  .overlay-container {
-    width: 100%;
-  }
-
-  .overlay__control {
-    margin-top: 1rem;
-  }
-
-  .overlay__use {
-    max-width: unset;
-  }
-}

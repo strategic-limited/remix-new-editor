@@ -44,7 +44,7 @@
 
   &-active {
     background: $scrollbarColor;
-    color: $red;
+    color: $secondary-color;
   }
 }
 
@@ -116,7 +116,7 @@
   .settings-panel-text,
   label.settings-panel-text,
   .settings-input .tags-input-title {
-    margin-bottom: 1rem;
+    margin-bottom: .5rem;
     padding-right: 0;
   }
 
@@ -124,7 +124,7 @@
     margin-bottom: 0.5rem;
 
     &.text-area-label {
-      margin-bottom: 1rem;
+      margin-bottom: .5rem;
     }
   }
 
@@ -154,7 +154,7 @@
     label {
       width: 100%;
       text-align: left;
-      margin-bottom: 1rem;
+      margin-bottom: .5rem;
     }
   }
 }

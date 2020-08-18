@@ -3,7 +3,7 @@
   min-height: 2.17rem;
   margin: auto;
   color: $white;
-  font-size: $main;
+  font-size: $defaultFontSize;
   font-family: $font-primary;
   text-align: initial;
   overflow-x: hidden;
@@ -62,6 +62,7 @@
 .text-area-label {
   text-align: left;
   font-size: $defaultFontSize;
+  line-height: $defaultLineHeight;
 }
 
 .multiline {

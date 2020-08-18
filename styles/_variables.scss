@@ -55,8 +55,6 @@ $outColor: #01AACD;
 $font-primary: 'Proxima Nova', sans-serif;
 
 //font sizes
-$small: 0.875rem;
-$main: 1em;
 $defaultFontSize: .875rem;
 $smallFontSize: .75rem;
 $xsmallFontSize: .625rem;
@@ -76,9 +74,9 @@ $placeholderOpacity: 0.3;
 $default-border: 1px solid $secondary-color;
 
 //line-height
-$defaultLineHeight: 17px;
-$smallLineHeight: 15px;
-$xsmallLineHeight: 12px;
+$defaultLineHeight: 1.0625rem;
+$smallLineHeight: .9375rem;
+$xsmallLineHeight: .75rem;
 
 //buttons
 $defaultHeightBtn: 2.18rem;
