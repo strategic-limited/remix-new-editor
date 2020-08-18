@@ -26,8 +26,7 @@ const Is360 = React.memo(({ value, onChange, className, showHint }) => (
           our downloader
           </a>
         </div>
-      )
-      }
+      )}
   </>
 ));
 
@@ -37,9 +36,5 @@ Is360.propTypes = {
   showHint: PropTypes.bool,
   className: PropTypes.string,
 };
-Is360.defaultProps = {
-  label: '',
-  rows: 3,
-  variant: 'outlined',
-};
+
 export default Is360;

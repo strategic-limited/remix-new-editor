@@ -53,7 +53,6 @@ class Layout extends Component {
                   : '//cdn.vidcloud.io/resources/revolution/favicon.png'
               }
             />
-            {/*// todo add min*/}
             <script src={this.stores.common.vrviewPath} />
           </Head>
           {this.hasPermissions ? (
