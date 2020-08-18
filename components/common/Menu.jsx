@@ -61,10 +61,8 @@ const Menu = observer((
         window.open('/');
         break;
       case arg === ACTION_MAKE_COPY:
-        save({ makeCopy: true });
-        break;
       case arg === ACTION_WATCH_VIDEO:
-        save({ watchVideo: true });
+        save(arg);
         break;
       case arg === ACTION_TO_TRASH:
         if (options.disabled) {

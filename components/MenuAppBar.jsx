@@ -12,6 +12,7 @@ import UserBox from './common/user/UserBox';
 import ExpandButton from './common/ExpandButton';
 import { ROUTES } from '../lib/constants/routing';
 import {
+  ACTION_MAKE_COPY, ACTION_WATCH_VIDEO,
   PRODUCE_TABS,
   PROJECT_ADMIN_MENU,
   PROJECT_MENU_ITEMS,
@@ -62,7 +63,7 @@ const MenuAppBar = observer(() => {
 
   const openUrl = (url) => { window.open(url); };
 
-  const saveProject = useCallback(async ({ makeCopy, watchVideo }) => {
+  const saveProject = useCallback(async (options) => {
     try {
       const errors = validateBeforeSave(item);
       if (errors) {
@@ -80,10 +81,10 @@ const MenuAppBar = observer(() => {
         const project = await save();
 
         if (!modified) {
-          if (makeCopy) {
+          if (options === ACTION_MAKE_COPY) {
             openUrl(`/edit?remix=${item._id}`);
           }
-          if (watchVideo) {
+          if (options === ACTION_WATCH_VIDEO) {
             openUrl(item.url);
           }
         }
