@@ -1,28 +1,35 @@
 import React, { Fragment, useMemo } from 'react';
 
-import * as popcornConstants from '../../../../lib/constants/popcorn';
+import { FB_PLUGINS } from '../../../../lib/constants/settings/social';
+import {
+  SOCIAL_TYPES,
+  POPCORN_ELEMENT_TYPES,
+  TYPE,
+  START,
+  END,
+  HREF,
+  WIDTH,
+  HEIGHT,
+} from '../../../../lib/constants/popcorn';
 import PropTypes from '../../../../lib/PropTypes';
 
 import FieldBuilder from '../../../form/FieldBuilder';
-import {SOCIAL_TYPES} from "../../../../lib/constants/popcorn";
-import { FB_PLUGINS } from "../../../../lib/constants/settings/social";
 
 const Basic = ({ values, fields, onChange }) => {
-  console.log(values);
   const typeValue = useMemo(() => {
-    const valueType = values[popcornConstants.TYPE];
-    const typeItems = fields[popcornConstants.TYPE].items;
-    if (valueType === popcornConstants.POPCORN_ELEMENT_TYPES.SOCIAL || !valueType) {
-      const result = typeItems.filter(item => item.value === fields[popcornConstants.TYPE].default);
+    const valueType = values[TYPE];
+    const typeItems = fields[TYPE].items;
+    if (valueType === POPCORN_ELEMENT_TYPES.SOCIAL || !valueType) {
+      const result = typeItems.filter(item => item.value === fields[TYPE].default);
       return result[0].value;
     }
     return valueType;
-  }, [values[popcornConstants.TYPE]]);
+  }, [values[TYPE]]);
 
   const viewWarning = useMemo(() => {
     if (values.type === SOCIAL_TYPES.FB_LIKE
       || values.type === SOCIAL_TYPES.FB_PAGE
-      || values.type === SOCIAL_TYPES.FB_COMMENTS_EMBED) {
+      || values.type === SOCIAL_TYPES.FB_COMMENTS_EMBED || values.type === SOCIAL_TYPES.FB_POST) {
       return true;
     }
     return false;
@@ -32,18 +39,18 @@ const Basic = ({ values, fields, onChange }) => {
     <Fragment>
       <div className="social-settings__block">
         <FieldBuilder
-          label={fields[popcornConstants.START].label}
-          type={fields[popcornConstants.START].type}
-          value={values[popcornConstants.START] || fields[popcornConstants.START].default}
-          name={popcornConstants.START}
+          label={fields[START].label}
+          type={fields[START].type}
+          value={values[START] || fields[START].default}
+          name={START}
           onChange={onChange}
           className="social-settings__time"
         />
         <FieldBuilder
-          label={fields[popcornConstants.END].label}
-          type={fields[popcornConstants.END].type}
-          value={values[popcornConstants.END] || fields[popcornConstants.END].default}
-          name={popcornConstants.END}
+          label={fields[END].label}
+          type={fields[END].type}
+          value={values[END] || fields[END].default}
+          name={END}
           onChange={onChange}
           className="social-settings__time"
         />
@@ -56,21 +63,21 @@ const Basic = ({ values, fields, onChange }) => {
       )}
 
       <FieldBuilder
-        type={fields[popcornConstants.TYPE].type}
-        label={fields[popcornConstants.TYPE].label}
+        type={fields[TYPE].type}
+        label={fields[TYPE].label}
         value={typeValue}
-        name={popcornConstants.TYPE}
+        name={TYPE}
         onChange={onChange}
-        items={fields[popcornConstants.TYPE].items}
+        items={fields[TYPE].items}
         className="social-settings__input"
       />
       <FieldBuilder
-        type={fields[popcornConstants.HREF].type}
-        label={fields[popcornConstants.HREF].label}
-        value={values[popcornConstants.HREF] || fields[popcornConstants.HREF].default}
-        name={popcornConstants.HREF}
+        type={fields[HREF].type}
+        label={fields[HREF].label}
+        value={values[HREF] || fields[HREF].default}
+        name={HREF}
         onChange={onChange}
-        items={fields[popcornConstants.HREF].items}
+        items={fields[HREF].items}
         className="social-settings__input"
       />
 
@@ -79,10 +86,10 @@ const Basic = ({ values, fields, onChange }) => {
           || values.type === SOCIAL_TYPES.FB_COMMENTS_EMBED
           || values.type === SOCIAL_TYPES.FB_POST) && (
           <FieldBuilder
-            type={fields[popcornConstants.WIDTH].type}
-            label={fields[popcornConstants.WIDTH].label}
-            value={values[popcornConstants.WIDTH] || FB_PLUGINS[values.type].width}
-            name={popcornConstants.WIDTH}
+            type={fields[WIDTH].type}
+            label={fields[WIDTH].label}
+            value={values[WIDTH] || FB_PLUGINS[values.type].width}
+            name={WIDTH}
             onChange={onChange}
             minValue={FB_PLUGINS[values.type].minWidth}
             maxValue={FB_PLUGINS[values.type].maxWidth}
@@ -97,10 +104,10 @@ const Basic = ({ values, fields, onChange }) => {
       {
         values.type === SOCIAL_TYPES.FB_PAGE && (
           <FieldBuilder
-            type={fields[popcornConstants.HEIGHT].type}
-            label={fields[popcornConstants.HEIGHT].label}
-            value={values[popcornConstants.HEIGHT] || FB_PLUGINS[values.type].height}
-            name={popcornConstants.HEIGHT}
+            type={fields[HEIGHT].type}
+            label={fields[HEIGHT].label}
+            value={values[HEIGHT] || FB_PLUGINS[values.type].height}
+            name={HEIGHT}
             onChange={onChange}
             minValue={FB_PLUGINS[values.type].minHeight}
             maxValue={FB_PLUGINS[values.type].maxHeight}
