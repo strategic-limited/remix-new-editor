@@ -35,6 +35,7 @@ import {
   FORM_ONE_LG,
   WARNING_OPACITY,
 } from '../../lib/constants/text-info';
+import {video360prefix} from "../../lib/constants/settings/video";
 
 const caretNames = Object.values(CARET_NAMES);
 
@@ -260,11 +261,10 @@ export default class ProjectStore extends BaseStore {
       case SEQUENCER: {
         this.isLoadingSequencer = true;
         if (item.is360 && this.userStore.video360Enabled) {
-          // todo check HTML5
           if (item.extra && item.extra.source && item.extra.source.length) {
-            item.extra.source[0] = `vr360://${item.extra.source[0]}`;
+            item.extra.source[0] = `${video360prefix}${item.extra.source[0]}`;
           } else {
-            item.url = `vr360://${item.url}`;
+            item.url = `${video360prefix}${item.url}`;
           }
         }
         const source = (item.extra && item.extra.source) || [item.url];
