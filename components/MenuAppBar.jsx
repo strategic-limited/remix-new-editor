@@ -1,37 +1,41 @@
-import * as React from 'react';
+import React, { useRef, useCallback, useMemo } from 'react';
 import { observer } from 'mobx-react';
 import Router from 'next/router';
 import classnames from 'classnames';
 import SVGInline from 'react-svg-inline';
-import { AppBar, Toolbar } from '@material-ui/core';
+import { AppBar, Toolbar, Grid } from '@material-ui/core';
 
 import { radioButton } from '../lib/constants/windowsLogics';
 
 import Menu from './common/Menu';
 import UserBox from './common/user/UserBox';
 import ExpandButton from './common/ExpandButton';
-// import { SAVE_PROJECT_MODAL } from '../lib/constants/modals';
 import { ROUTES } from '../lib/constants/routing';
-import { PRODUCE_TABS, USER_MENU_ITEMS } from '../lib/constants/ui';
+import {
+  PRODUCE_TABS,
+  PROJECT_ADMIN_MENU,
+  PROJECT_MENU_ITEMS,
+  USER_MENU_ITEMS,
+} from '../lib/constants/ui';
 
-// import logoIcon from '../public/static/svgImages/header/logo.svg';
+import logoIcon from '../public/static/svgImages/header/logo.svg';
 import redoIcon from '../public/static/svgImages/header/redo.svg';
 import undoIcon from '../public/static/svgImages/header/undo.svg';
 import saveIcon from '../public/static/svgImages/header/save.svg';
-// import hamburgerIcon from '../public/static/svgImages/header/hamburger.svg';
-// import saveAsIcon from '../public/static/svgImages/menu/save-as.svg';
+import hamburgerIcon from '../public/static/svgImages/header/hamburger.svg';
 
 import useProjectStore from './hooks/useProjectStore';
 import useCommonStore from './hooks/useCommonStore';
-// import useModalStore from './hooks/useModalStore';
+import useModalStore from './hooks/useModalStore';
 
 import { showError } from '../lib/services/alertService';
 import useUIStore from './hooks/useUIStore';
 import { validateBeforeSave } from '../lib/utils/project';
+import useUserStore from './hooks/useUserStore';
 
 
 const MenuAppBar = observer(() => {
-  const anchorRef = React.useRef(null);
+  const anchorRef = useRef(null);
 
   const {
     save,
@@ -41,22 +45,24 @@ const MenuAppBar = observer(() => {
     canUndo,
     canRedo,
   } = useProjectStore();
-  // const { openModal } = useModalStore();
+  const { openModal } = useModalStore();
   const common = useCommonStore();
-  const { showProducePanel, setInitialView, changeRadioButton, closeAllWindows } = useUIStore();
+  const {
+    showProducePanel,
+    setInitialView,
+    changeRadioButton,
+    closeAllWindows,
+    openSettings,
+  } = useUIStore();
+  const { isSuperAdmin } = useUserStore();
+  const menu = useMemo(() => [
+    ...PROJECT_MENU_ITEMS(modified, common),
+    ...(isSuperAdmin ? PROJECT_ADMIN_MENU : []),
+  ], [modified, openModal, openSettings]);
 
-  // const menu = React.useMemo(() => {
-  // const projectAdminMenu = [
-  //   { title: 'Save as', icon: saveAsIcon, action: () => openModal(SAVE_PROJECT_MODAL) },
-  // ];
+  const openUrl = (url) => { window.open(url); };
 
-  // return [
-  //   ...PROJECT_MENU_ITEMS,
-  // ...(isSuperAdmin ? projectAdminMenu : []),
-  // ];
-  // }, [openModal]);
-
-  const saveProject = React.useCallback(async () => {
+  const saveProject = useCallback(async ({ makeCopy, watchVideo }) => {
     try {
       const errors = validateBeforeSave(item);
       if (errors) {
@@ -72,6 +78,15 @@ const MenuAppBar = observer(() => {
       } else {
         closeAllWindows();
         const project = await save();
+
+        if (!modified) {
+          if (makeCopy) {
+            openUrl(`/edit?remix=${item._id}`);
+          }
+          if (watchVideo) {
+            openUrl(item.url);
+          }
+        }
         if (project && project._id) {
           Router.push(
             {
@@ -93,36 +108,50 @@ const MenuAppBar = observer(() => {
     }
   }, [item, save, setInitialView, showProducePanel]);
 
+
+  const openSettingsMenu = useCallback(async () => {
+    try {
+      closeAllWindows();
+      changeRadioButton(radioButton.BOTTOM);
+      showProducePanel({ tab: PRODUCE_TABS.SETTINGS });
+    } catch (e) {
+      showError(e.message);
+    }
+  }, [item, showProducePanel]);
+
   return (
     <div className="container-header" ref={anchorRef}>
       <AppBar position="static" className="app-bar">
         <Toolbar className="container-menu">
-          {/* <Grid item xs={1} className="flex-vertical-center"> */}
-          {/*   <Menu */}
-          {/*   toggleElement={ */}
-          {/*   ( */}
-          {/*   <SVGInline */}
-          {/*   className="icon icon-button" */}
-          {/*   classSuffix="" */}
-          {/*   svg={hamburgerIcon} */}
-          {/*   cleanup={['title']} */}
-          {/*   /> */}
-          {/*   ) */}
-          {/*   } */}
-          {/*   items={menu} */}
-          {/*   className="project-menu" */}
-          {/*   parent={anchorRef} */}
-          {/*   placement="bottom-start" */}
-          {/*   /> */}
-          {/* </Grid> */}
-          {/* <Grid item xs={2} className="flex-vertical-center"> */}
-          {/*   <SVGInline */}
-          {/*   className="logo flex" */}
-          {/*   classSuffix="" */}
-          {/*   svg={logoIcon} */}
-          {/*   cleanup={['title']} */}
-          {/*   /> */}
-          {/* </Grid> */}
+          <Grid item xs={1} className="flex-vertical-center">
+            <Menu
+              toggleElement={
+                (
+                  <SVGInline
+                    className="icon icon-button"
+                    classSuffix=""
+                    svg={hamburgerIcon}
+                    cleanup={['title']}
+                  />
+                )
+              }
+              items={menu}
+              className="project-menu"
+              parent={anchorRef}
+              placement="bottom-start"
+              action={openModal}
+              openSettings={openSettingsMenu}
+              save={saveProject}
+            />
+          </Grid>
+          <Grid item xs={2} className="flex-vertical-center">
+            <SVGInline
+              className="logo flex"
+              classSuffix=""
+              svg={logoIcon}
+              cleanup={['title']}
+            />
+          </Grid>
 
           <div className="container-menu__actions">
             <div>

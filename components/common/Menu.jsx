@@ -7,6 +7,17 @@ import { Popper, Button, Grow, ClickAwayListener, Paper } from '@material-ui/cor
 import togglerIcon from '../../public/static/svgImages/common/toggler.svg';
 
 import PropTypes from '../../lib/PropTypes';
+import {
+  ACTION_WATCH_VIDEO,
+  ACTION_LOGOUT,
+  ACTION_MAKE_COPY,
+  ACTION_NEW_PROJECT,
+  ACTION_RENAME_PROJECT,
+  ACTION_SAVE_PROJECT,
+  ACTION_TO_TRASH,
+} from '../../lib/constants/ui';
+import { SAVE_PROJECT_MODAL } from '../../lib/constants/modals';
+import { showError } from '../../lib/services/alertService';
 
 const Menu = observer((
   {
@@ -17,20 +28,54 @@ const Menu = observer((
     placement,
     useButton,
     onClick,
+    action,
+    openSettings,
+    save,
   }) => {
   const anchorRef = React.useRef(null);
   const [open, setOpen] = React.useState(false);
   const { push } = useRouter();
 
-  const handleAction = (arg) => {
-    if (arg === 'logout') {
-      if (window.HelpCrunch) {
-        window.HelpCrunch('logout', () => {
+  const handleAction = (arg, options) => {
+    setOpen(false);
+    switch (true) {
+      case arg === ACTION_LOGOUT:
+        if (window.HelpCrunch) {
+          window.HelpCrunch('logout', () => {
+            push('/logout');
+          });
+        } else {
           push('/logout');
-        });
-      } else {
-        push('/logout');
-      }
+        }
+        break;
+      case arg === SAVE_PROJECT_MODAL:
+        action(SAVE_PROJECT_MODAL);
+        break;
+      case arg === ACTION_SAVE_PROJECT:
+        save();
+        break;
+      case arg === ACTION_RENAME_PROJECT:
+        openSettings();
+        break;
+      case arg === ACTION_NEW_PROJECT:
+        window.open('/');
+        break;
+      case arg === ACTION_MAKE_COPY:
+        save({ makeCopy: true });
+        break;
+      case arg === ACTION_WATCH_VIDEO:
+        save({ watchVideo: true });
+        break;
+      case arg === ACTION_TO_TRASH:
+        if (options.disabled) {
+          showError('Project not saved');
+        }
+        break;
+      default:
+        if (typeof arg === 'function') {
+          arg();
+        }
+        break;
     }
   };
 
@@ -38,7 +83,7 @@ const Menu = observer((
     <button
       key={`menu-${buttonItem.title}`}
       onClick={onClick
-        ? (() => onClick(buttonItem.value)) : (() => handleAction(buttonItem.action))}
+        ? (() => onClick(buttonItem.value)) : (() => handleAction(buttonItem.action, buttonItem))}
       className="menu__item"
     >
       {buttonItem.icon ? (
@@ -47,6 +92,7 @@ const Menu = observer((
           classSuffix=""
           svg={buttonItem.icon}
           cleanup={['title']}
+          disabled={buttonItem.disabled}
         />
       ) : null}
       {buttonItem.title}
@@ -121,7 +167,7 @@ const Menu = observer((
                     item.url
                       ? (
                         // eslint-disable-next-line react/jsx-no-target-blank
-                        <a key={item.url} href={`//${item.url}`} target="_blank">
+                        <a key={item.url} href={!item.disabled ? `//${item.url}` : null} target="_blank">
                           {menuButton(item)}
                         </a>
                       )
