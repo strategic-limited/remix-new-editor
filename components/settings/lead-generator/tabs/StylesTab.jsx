@@ -288,6 +288,7 @@ const StylesTab = (options) => {
             </div>
           </div>
         </div>
+        {type === POPCORN_ELEMENT_TYPES.LEAD_GENERATOR && (
         <div className="form-settings__timer">
           <FieldBuilder
             value={values.start ?? fields.start.default}
@@ -306,6 +307,7 @@ const StylesTab = (options) => {
             onChange={onChange}
           />
         </div>
+        ) }
       </div>
     </div>
   );
