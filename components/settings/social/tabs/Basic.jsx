@@ -9,7 +9,6 @@ import { FB_PLUGINS } from "../../../../lib/constants/settings/social";
 
 const Basic = ({ values, fields, onChange }) => {
   console.log(values);
-  console.log(fields);
   const typeValue = useMemo(() => {
     const valueType = values[popcornConstants.TYPE];
     const typeItems = fields[popcornConstants.TYPE].items;
