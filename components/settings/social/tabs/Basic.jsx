@@ -76,7 +76,9 @@ const Basic = ({ values, fields, onChange }) => {
       />
 
       {
-        (values.type === SOCIAL_TYPES.FB_PAGE || values.type === SOCIAL_TYPES.FB_COMMENTS_EMBED) && (
+        (values.type === SOCIAL_TYPES.FB_PAGE
+          || values.type === SOCIAL_TYPES.FB_COMMENTS_EMBED
+          || values.type === SOCIAL_TYPES.FB_POST) && (
           <FieldBuilder
             type={fields[popcornConstants.WIDTH].type}
             label={fields[popcornConstants.WIDTH].label}
