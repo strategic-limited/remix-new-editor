@@ -579,22 +579,6 @@ export default class ProjectStore extends BaseStore {
     }
   };
 
-  @action
-  updateSocials = () => {
-    this.projectData.media.forEach((currentMedia) => {
-      currentMedia.tracks.forEach((currentTrack) => {
-        currentTrack.trackEvents.forEach((currentTrackEvent) => {
-          if (currentTrackEvent.type === POPCORN_ELEMENT_TYPES.SOCIAL) {
-            this.updatePopcorn(
-              currentTrackEvent.id,
-              { type: currentTrackEvent.popcornOptions.type },
-            );
-          }
-        });
-      });
-    });
-  };
-
   generatePopcornObject = () => {
     let popcornObject = {};
     this.projectData.media.forEach((currentMedia) => {
