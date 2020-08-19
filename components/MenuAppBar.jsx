@@ -124,7 +124,7 @@ const MenuAppBar = observer(() => {
     <div className="container-header" ref={anchorRef}>
       <AppBar position="static" className="app-bar">
         <Toolbar className="container-menu">
-          <Grid item xs={1} className="flex-vertical-center">
+          <div className="flex-vertical-center">
             <Menu
               toggleElement={
                 (
@@ -144,15 +144,15 @@ const MenuAppBar = observer(() => {
               openSettings={openSettingsMenu}
               save={saveProject}
             />
-          </Grid>
-          <Grid item xs={2} className="flex-vertical-center">
-            <SVGInline
-              className="logo flex"
-              classSuffix=""
-              svg={logoIcon}
-              cleanup={['title']}
-            />
-          </Grid>
+          </div>
+          {/* <div className="flex-vertical-center"> */}
+          {/*  <SVGInline */}
+          {/*    className="logo flex" */}
+          {/*    classSuffix="" */}
+          {/*    svg={logoIcon} */}
+          {/*    cleanup={['title']} */}
+          {/*  /> */}
+          {/* </div> */}
 
           <div className="container-menu__actions">
             <div>

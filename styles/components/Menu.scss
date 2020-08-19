@@ -24,6 +24,9 @@ button.menu__open {
       stroke: $white;
     }
   }
+  &.inactive:hover {
+      background: $btn-gray;
+  }
 }
 
 .menu__item-icon {

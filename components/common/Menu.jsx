@@ -3,6 +3,7 @@ import * as React from 'react';
 import { observer } from 'mobx-react';
 import SVGInline from 'react-svg-inline';
 import { Popper, Button, Grow, ClickAwayListener, Paper } from '@material-ui/core';
+import classnames from 'classnames';
 
 import togglerIcon from '../../public/static/svgImages/common/toggler.svg';
 
@@ -82,7 +83,7 @@ const Menu = observer((
       key={`menu-${buttonItem.title}`}
       onClick={onClick
         ? (() => onClick(buttonItem.value)) : (() => handleAction(buttonItem.action, buttonItem))}
-      className="menu__item"
+      className={classnames('menu__item', { inactive: buttonItem.disabled })}
     >
       {buttonItem.icon ? (
         <SVGInline
