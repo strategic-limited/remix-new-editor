@@ -1,4 +1,4 @@
-import React, {Fragment, useCallback, useMemo} from 'react';
+import React, { Fragment, useCallback, useMemo } from 'react';
 
 import { FB_PLUGINS } from '../../../../lib/constants/settings/social';
 import {
@@ -31,9 +31,7 @@ const Basic = ({ values, fields, onChange }) => {
     values.type !== SOCIAL_TYPES.FB_COMMENTS
   ), [values.type]);
 
-  const pluginType = useMemo(() => {
-    return values.type || SOCIAL_TYPES.FB_LIKE;
-  }, [values]);
+  const pluginType = useMemo(() => values.type || SOCIAL_TYPES.FB_LIKE, [values]);
 
   const pluginTitle = useMemo(() => (
     FB_PLUGINS[values.type] && FB_PLUGINS[values.type].title
