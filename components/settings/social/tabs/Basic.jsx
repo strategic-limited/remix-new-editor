@@ -1,4 +1,4 @@
-import React, { Fragment, useMemo } from 'react';
+import React, {Fragment, useCallback, useMemo} from 'react';
 
 import { FB_PLUGINS } from '../../../../lib/constants/settings/social';
 import {
@@ -8,8 +8,9 @@ import {
   START,
   END,
   HREF,
-  WIDTH,
-  HEIGHT,
+  EDITOR_WIDTH,
+  EDITOR_HEIGHT,
+  BACKGROUND,
 } from '../../../../lib/constants/popcorn';
 import PropTypes from '../../../../lib/PropTypes';
 
@@ -26,14 +27,22 @@ const Basic = ({ values, fields, onChange }) => {
     return valueType;
   }, [values[TYPE]]);
 
-  const viewWarning = useMemo(() => {
-    if (values.type === SOCIAL_TYPES.FB_LIKE
-      || values.type === SOCIAL_TYPES.FB_PAGE
-      || values.type === SOCIAL_TYPES.FB_COMMENTS_EMBED || values.type === SOCIAL_TYPES.FB_POST) {
-      return true;
-    }
-    return false;
-  }, [values.type]);
+  const viewWarning = useMemo(() => (
+    values.type !== SOCIAL_TYPES.FB_COMMENTS
+  ), [values.type]);
+
+  const pluginType = useMemo(() => {
+    return values.type || SOCIAL_TYPES.FB_LIKE;
+  }, [values]);
+
+  const pluginTitle = useMemo(() => (
+    FB_PLUGINS[values.type] && FB_PLUGINS[values.type].title
+      ? FB_PLUGINS[values.type].title : FB_PLUGINS[SOCIAL_TYPES.FB_LIKE].title
+  ), [FB_PLUGINS[values.type]]);
+
+  const removeBackground = useCallback(() => {
+    onChange({ background: 'rgb(255, 255, 255, 0)' });
+  }, [pluginType]);
 
   return (
     <Fragment>
@@ -58,7 +67,7 @@ const Basic = ({ values, fields, onChange }) => {
 
       {viewWarning && (
         <p className="social-settings__warning">
-          {`For "${FB_PLUGINS[values.type].title}" we use Facebook plugins. The dimensions in the editor and player may differ on different devices. Please be careful.`}
+          {`For "${pluginTitle}" we use Facebook plugins. The dimensions in the editor and player may differ on different devices. Please be careful.`}
         </p>
       )}
 
@@ -81,18 +90,32 @@ const Basic = ({ values, fields, onChange }) => {
         className="social-settings__input"
       />
 
+      <FieldBuilder
+        label={fields[BACKGROUND].label}
+        type={fields[BACKGROUND].type}
+        value={values[BACKGROUND] || fields[BACKGROUND].default}
+        name={BACKGROUND}
+        onChange={onChange}
+        className="social-settings__color"
+      />
+
+      <button
+        onClick={removeBackground}
+        className="social-settings__remove"
+      >
+        Remove background
+      </button>
+
       {
-        (values.type === SOCIAL_TYPES.FB_PAGE
-          || values.type === SOCIAL_TYPES.FB_COMMENTS_EMBED
-          || values.type === SOCIAL_TYPES.FB_POST) && (
+        (values.type !== SOCIAL_TYPES.FB_LIKE) && (
           <FieldBuilder
-            type={fields[WIDTH].type}
-            label={fields[WIDTH].label}
-            value={values[WIDTH] || FB_PLUGINS[values.type].width}
-            name={WIDTH}
+            type={fields[EDITOR_WIDTH].type}
+            label={fields[EDITOR_WIDTH].label}
+            value={values[EDITOR_WIDTH] || FB_PLUGINS[pluginType].width}
+            name={EDITOR_WIDTH}
             onChange={onChange}
-            minValue={FB_PLUGINS[values.type].minWidth}
-            maxValue={FB_PLUGINS[values.type].maxWidth}
+            minValue={FB_PLUGINS[pluginType].minWidth}
+            maxValue={FB_PLUGINS[pluginType].maxWidth}
             containerClassName="social-settings-slider-block"
             sliderClassName="video-settings-slider"
             inputClassName="video-settings-slider-input"
@@ -104,13 +127,13 @@ const Basic = ({ values, fields, onChange }) => {
       {
         values.type === SOCIAL_TYPES.FB_PAGE && (
           <FieldBuilder
-            type={fields[HEIGHT].type}
-            label={fields[HEIGHT].label}
-            value={values[HEIGHT] || FB_PLUGINS[values.type].height}
-            name={HEIGHT}
+            type={fields[EDITOR_HEIGHT].type}
+            label={fields[EDITOR_HEIGHT].label}
+            value={values[EDITOR_HEIGHT] || FB_PLUGINS[pluginType].height}
+            name={EDITOR_HEIGHT}
             onChange={onChange}
-            minValue={FB_PLUGINS[values.type].minHeight}
-            maxValue={FB_PLUGINS[values.type].maxHeight}
+            minValue={FB_PLUGINS[pluginType].minHeight}
+            maxValue={FB_PLUGINS[pluginType].maxHeight}
             containerClassName="social-settings-slider-block"
             sliderClassName="video-settings-slider"
             inputClassName="video-settings-slider-input"

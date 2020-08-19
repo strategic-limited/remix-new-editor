@@ -28,7 +28,8 @@
   }
 }
 
-.social-settings__input {
+.social-settings__input,
+.social-settings__color {
   margin-bottom: 1.3rem;
 }
 
@@ -41,6 +42,17 @@
 }
 
 .social-settings-slider-block {
+  margin-bottom: 1.3rem;
+}
+
+.social-settings__remove {
+  @include reset-button;
+  width: 100%;
+  height: 2.17rem;
+  background: $secondary-color;
+  font-size: 0.875rem;
+  color: $white;
+  border-radius: 0.218rem;
   margin-bottom: 1.3rem;
 }
 
