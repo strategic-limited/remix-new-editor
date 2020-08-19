@@ -431,27 +431,25 @@ const Library = observer((props) => {
                 }
               </label>
             </div>
+            {video360Enabled
+            && (
+              <Is360
+                value={is360}
+                onChange={() => set360(!is360)}
+                className="flex-end is-360"
+                showHint
+              />
+            )}
           </div>
-          <div>
+          <div className="library__block-wrapper">
             <div className="library__block">
               {
                 activeTab === LIBRARY_TABS.VIDEO && (
-                  <>
-                    <DropPasteInput
-                      onDrop={onDrop}
-                      accept={[ALL_VIDEO]}
-                      onEnter={onEnter}
-                    />
-                    {video360Enabled
-                    && (
-                    <Is360
-                      value={is360}
-                      onChange={() => set360(!is360)}
-                      className="flex-end is-360"
-                      showHint
-                    />
-                    )}
-                  </>
+                  <DropPasteInput
+                    onDrop={onDrop}
+                    accept={[ALL_VIDEO]}
+                    onEnter={onEnter}
+                  />
                 )
             }
             </div>

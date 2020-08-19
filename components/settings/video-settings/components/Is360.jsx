@@ -5,7 +5,7 @@ import FormCheckboxField from '../../../form/FormCheckboxField';
 
 // todo update layout
 const Is360 = React.memo(({ value, onChange, className, showHint }) => (
-  <>
+  <div className="is-360-wrapper">
     <FormCheckboxField
       label="360 video"
       onChange={onChange}
@@ -27,7 +27,7 @@ const Is360 = React.memo(({ value, onChange, className, showHint }) => (
           </a>
         </div>
       )}
-  </>
+  </div>
 ));
 
 Is360.propTypes = {
