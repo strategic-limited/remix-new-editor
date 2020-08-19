@@ -118,20 +118,20 @@ const Basic = ({ values, fields, onChange }) => {
 
       {
        (values.type === SOCIAL_TYPES.FB_PAGE || values.type === SOCIAL_TYPES.FB_COMMENTS) && (
-          <FieldBuilder
-            type={fields[EDITOR_HEIGHT].type}
-            label={fields[EDITOR_HEIGHT].label}
-            value={values[EDITOR_HEIGHT] || FB_PLUGINS[pluginType].height}
-            name={EDITOR_HEIGHT}
-            onChange={onChange}
-            minValue={FB_PLUGINS[pluginType].minHeight}
-            maxValue={FB_PLUGINS[pluginType].maxHeight}
-            containerClassName="social-settings-slider-block"
-            sliderClassName="video-settings-slider"
-            inputClassName="video-settings-slider-input"
-            labelClassName="map-settings-zoom-label"
-          />
-        )
+       <FieldBuilder
+         type={fields[EDITOR_HEIGHT].type}
+         label={fields[EDITOR_HEIGHT].label}
+         value={values[EDITOR_HEIGHT] || FB_PLUGINS[pluginType].height}
+         name={EDITOR_HEIGHT}
+         onChange={onChange}
+         minValue={FB_PLUGINS[pluginType].minHeight}
+         maxValue={FB_PLUGINS[pluginType].maxHeight}
+         containerClassName="social-settings-slider-block"
+         sliderClassName="video-settings-slider"
+         inputClassName="video-settings-slider-input"
+         labelClassName="map-settings-zoom-label"
+       />
+       )
       }
     </Fragment>
   );
