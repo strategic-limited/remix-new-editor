@@ -99,7 +99,7 @@ const Basic = ({ values, fields, onChange }) => {
       </button>
 
       {
-        (values.type !== SOCIAL_TYPES.FB_LIKE) && (
+        (pluginType !== SOCIAL_TYPES.FB_LIKE) && (
           <FieldBuilder
             type={fields[EDITOR_WIDTH].type}
             label={fields[EDITOR_WIDTH].label}
