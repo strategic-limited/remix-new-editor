@@ -3,7 +3,7 @@ import { observer } from 'mobx-react';
 import Router from 'next/router';
 import classnames from 'classnames';
 import SVGInline from 'react-svg-inline';
-import { AppBar, Toolbar, Grid } from '@material-ui/core';
+import { AppBar, Toolbar } from '@material-ui/core';
 
 import { radioButton } from '../lib/constants/windowsLogics';
 
@@ -19,7 +19,7 @@ import {
   USER_MENU_ITEMS,
 } from '../lib/constants/ui';
 
-import logoIcon from '../public/static/svgImages/header/logo.svg';
+// import logoIcon from '../public/static/svgImages/header/logo.svg';
 import redoIcon from '../public/static/svgImages/header/redo.svg';
 import undoIcon from '../public/static/svgImages/header/undo.svg';
 import saveIcon from '../public/static/svgImages/header/save.svg';
