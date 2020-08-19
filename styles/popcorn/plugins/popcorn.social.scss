@@ -1,5 +1,7 @@
 .social-plugin-div {
   &.active {
+    outline: dotted;
+
     .resize-handle {
       position: absolute;
       width: 8px;

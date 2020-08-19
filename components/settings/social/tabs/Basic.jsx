@@ -27,10 +27,6 @@ const Basic = ({ values, fields, onChange }) => {
     return valueType;
   }, [values[TYPE]]);
 
-  const viewWarning = useMemo(() => (
-    values.type !== SOCIAL_TYPES.FB_COMMENTS
-  ), [values.type]);
-
   const pluginType = useMemo(() => values.type || SOCIAL_TYPES.FB_LIKE, [values]);
 
   const pluginTitle = useMemo(() => (
@@ -63,11 +59,9 @@ const Basic = ({ values, fields, onChange }) => {
         />
       </div>
 
-      {viewWarning && (
-        <p className="social-settings__warning">
-          {`For "${pluginTitle}" we use Facebook plugins. The dimensions in the editor and player may differ on different devices. Please be careful.`}
-        </p>
-      )}
+      <p className="social-settings__warning">
+        {`For "${pluginTitle}" we use Facebook plugins. The dimensions in the editor and player may differ on different devices. Please be careful.`}
+      </p>
 
       <FieldBuilder
         type={fields[TYPE].type}
