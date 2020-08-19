@@ -117,7 +117,7 @@ const Basic = ({ values, fields, onChange }) => {
       }
 
       {
-        values.type === SOCIAL_TYPES.FB_PAGE && (
+       (values.type === SOCIAL_TYPES.FB_PAGE || values.type === SOCIAL_TYPES.FB_COMMENTS) && (
           <FieldBuilder
             type={fields[EDITOR_HEIGHT].type}
             label={fields[EDITOR_HEIGHT].label}
