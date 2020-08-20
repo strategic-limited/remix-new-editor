@@ -133,6 +133,14 @@ const Basic = ({ values, fields, onChange }) => {
        />
        )
       }
+
+      {
+        pluginType === SOCIAL_TYPES.FB_COMMENTS && (
+          <p className="social-settings__warning">
+            {`The height of ${pluginTitle} is calculated in relation to the height of the player.`}
+          </p>
+        )
+      }
     </Fragment>
   );
 };
