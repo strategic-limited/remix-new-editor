@@ -99,7 +99,7 @@ const OverlayListTransitions = observer(() => {
           query: '',
           page,
           perPage,
-          filter: filter || JSON_TRANSITION_TABS['16:9'].data,
+          filter,
         });
 
         if (page === 1) {
