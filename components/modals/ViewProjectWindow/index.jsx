@@ -28,7 +28,9 @@ const ViewProjectWindow = ({ handleClose, fetchItems, title }) => {
       let newData = JSON.parse(item.project.data);
       newData.media[0].tracks.reverse();
       newData.media[0].tracks.forEach(element => {
-        element.trackEvents[0].popcornOptions.zindex = ++zIndex;
+        if (element.trackEvents.length) {
+          element.trackEvents[0].popcornOptions.zindex = ++zIndex;
+        }
       });
       newData = JSON.stringify(newData);
 
