@@ -109,7 +109,6 @@ const MenuAppBar = observer(() => {
     }
   }, [item, save, setInitialView, showProducePanel]);
 
-
   const openSettingsMenu = useCallback(async () => {
     try {
       closeAllWindows();
