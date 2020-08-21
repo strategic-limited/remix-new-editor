@@ -21,7 +21,7 @@
 }
 
 .slider-container,
-.styles-field {
+ {
   margin-top: 2rem;
 
   & label {
@@ -30,6 +30,7 @@
   }
 }
 
-.select-loop {
+.select-loop,
+.styles-field {
   margin-top: 2rem;
 }
