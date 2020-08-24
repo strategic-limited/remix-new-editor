@@ -341,8 +341,8 @@ StylesTab.propTypes = {
     buttonBorderRadius: PropTypes.string,
     btnBottomBorder: PropTypes.string,
     transition: PropTypes.string,
-    start: PropTypes.string,
-    end: PropTypes.string,
+    start: PropTypes.number,
+    end: PropTypes.number,
   }),
   onChange: PropTypes.func.isRequired,
   fields: PropTypes.shape({
