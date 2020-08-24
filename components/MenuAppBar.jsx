@@ -1,4 +1,4 @@
-import React, { useRef, useCallback, useMemo } from 'react';
+import React, { useRef, useCallback } from 'react';
 import { observer } from 'mobx-react';
 import Router from 'next/router';
 import classnames from 'classnames';
@@ -12,10 +12,7 @@ import UserBox from './common/user/UserBox';
 import ExpandButton from './common/ExpandButton';
 import { ROUTES } from '../lib/constants/routing';
 import {
-  ACTION_MAKE_COPY, ACTION_WATCH_VIDEO,
   PRODUCE_TABS,
-  PROJECT_ADMIN_MENU,
-  PROJECT_MENU_ITEMS,
   USER_MENU_ITEMS,
 } from '../lib/constants/ui';
 
@@ -23,17 +20,14 @@ import {
 import redoIcon from '../public/static/svgImages/header/redo.svg';
 import undoIcon from '../public/static/svgImages/header/undo.svg';
 import saveIcon from '../public/static/svgImages/header/save.svg';
-import hamburgerIcon from '../public/static/svgImages/header/hamburger.svg';
 
 import useProjectStore from './hooks/useProjectStore';
 import useCommonStore from './hooks/useCommonStore';
-import useModalStore from './hooks/useModalStore';
 
 import { showError } from '../lib/services/alertService';
 import useUIStore from './hooks/useUIStore';
 import { validateBeforeSave } from '../lib/utils/project';
-import useUserStore from './hooks/useUserStore';
-
+import Sidebar from './Sidebar';
 
 const MenuAppBar = observer(() => {
   const anchorRef = useRef(null);
@@ -46,24 +40,15 @@ const MenuAppBar = observer(() => {
     canUndo,
     canRedo,
   } = useProjectStore();
-  const { openModal } = useModalStore();
   const common = useCommonStore();
   const {
     showProducePanel,
     setInitialView,
     changeRadioButton,
     closeAllWindows,
-    openSettings,
   } = useUIStore();
-  const { isSuperAdmin } = useUserStore();
-  const menu = useMemo(() => [
-    ...PROJECT_MENU_ITEMS(modified, common),
-    ...(isSuperAdmin ? PROJECT_ADMIN_MENU : []),
-  ], [modified, openModal, openSettings]);
 
-  const openUrl = (url) => { window.open(url); };
-
-  const saveProject = useCallback(async (options) => {
+  const saveProject = useCallback(async () => {
     try {
       const errors = validateBeforeSave(item);
       if (errors) {
@@ -79,15 +64,6 @@ const MenuAppBar = observer(() => {
       } else {
         closeAllWindows();
         const project = await save();
-
-        if (!modified) {
-          if (options === ACTION_MAKE_COPY) {
-            openUrl(`/edit?remix=${item._id}`);
-          }
-          if (options === ACTION_WATCH_VIDEO) {
-            openUrl(item.url);
-          }
-        }
         if (project && project._id) {
           Router.push(
             {
@@ -109,40 +85,12 @@ const MenuAppBar = observer(() => {
     }
   }, [item, save, setInitialView, showProducePanel]);
 
-  const openSettingsMenu = useCallback(async () => {
-    try {
-      closeAllWindows();
-      changeRadioButton(radioButton.BOTTOM);
-      showProducePanel({ tab: PRODUCE_TABS.SETTINGS });
-    } catch (e) {
-      showError(e.message);
-    }
-  }, [item, showProducePanel]);
-
   return (
     <div className="container-header" ref={anchorRef}>
       <AppBar position="static" className="app-bar">
         <Toolbar className="container-menu">
           <div className="flex-vertical-center">
-            <Menu
-              toggleElement={
-                (
-                  <SVGInline
-                    className="icon icon-button"
-                    classSuffix=""
-                    svg={hamburgerIcon}
-                    cleanup={['title']}
-                  />
-                )
-              }
-              items={menu}
-              className="project-menu"
-              parent={anchorRef}
-              placement="bottom-start"
-              action={openModal}
-              openSettings={openSettingsMenu}
-              save={saveProject}
-            />
+            <Sidebar />
           </div>
           {/* <div className="flex-vertical-center"> */}
           {/*  <SVGInline */}
