@@ -89,9 +89,7 @@ const MenuAppBar = observer(() => {
     <div className="container-header" ref={anchorRef}>
       <AppBar position="static" className="app-bar">
         <Toolbar className="container-menu">
-          <div className="flex-vertical-center">
-            <Sidebar />
-          </div>
+          <Sidebar />
           {/* <div className="flex-vertical-center"> */}
           {/*  <SVGInline */}
           {/*    className="logo flex" */}

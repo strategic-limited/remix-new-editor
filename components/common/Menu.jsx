@@ -12,7 +12,8 @@ import { ACTION_LOGOUT } from '../../lib/constants/ui';
 const Menu = observer((
   {
     toggleElement,
-    items, className,
+    items,
+    className,
     needEndIcon,
     parent,
     placement,

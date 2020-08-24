@@ -26,7 +26,7 @@ import useProjectStore from './hooks/useProjectStore';
 import useCommonStore from './hooks/useCommonStore';
 import useModalStore from './hooks/useModalStore';
 
-import { showError } from '../lib/services/alertService';
+import { showError, showInfo } from '../lib/services/alertService';
 import useUIStore from './hooks/useUIStore';
 import { validateBeforeSave } from '../lib/utils/project';
 import useUserStore from './hooks/useUserStore';
@@ -49,15 +49,14 @@ const Sidebar = observer(() => {
     setInitialView,
     changeRadioButton,
     closeAllWindows,
-    openSettings,
   } = useUIStore();
   const { isSuperAdmin } = useUserStore();
   const elements = useMemo(() => [
     ...SIDEBAR_MENU_ITEMS(modified, common),
     ...(isSuperAdmin ? PROJECT_ADMIN_MENU : []),
-  ], [modified, openModal, openSettings]);
+  ], [modified]);
 
-  const openUrl = (url) => { window.open(url); };
+  const openUrl = useCallback((url) => { window.open(url); }, []);
 
   const saveProject = useCallback(async (options) => {
     try {
@@ -129,7 +128,7 @@ const Sidebar = observer(() => {
         break;
       case ACTION_TO_TRASH:
         if (options.disabled) {
-          showError('Project not saved');
+          showInfo('Project not saved');
         }
         break;
       default:
@@ -158,7 +157,6 @@ const Sidebar = observer(() => {
       {buttonItem.title}
     </button>
   );
-
 
   return (
     <div className="flex-vertical-center">
