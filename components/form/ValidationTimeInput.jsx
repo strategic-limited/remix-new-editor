@@ -43,7 +43,7 @@ const ValidationTimeInput = observer(({
             updateStartEnd(element.id, newValue, newPauseEnd);
           } else if (newPauseEnd > maxDuration) {
             await updateVideoDuration(maxDuration);
-            updateStartEnd(element.id, newValue, maxDuration);
+            updateStartEnd(element.id, maxDuration - 5, maxDuration);
           } else {
             updateStartEnd(element.id, newValue, newPauseEnd);
           }
@@ -116,7 +116,11 @@ const ValidationTimeInput = observer(({
           }
           if (isEnd) {
             if (newValue === start) {
-              updateStartEnd(element.id, (newValue - (end - start)), newValue);
+              let newStart = newValue - (end - start);
+              if (newStart < 0) {
+                newStart = 0;
+              }
+              updateStartEnd(element.id, newStart, newValue);
             } else if (newValue < start) {
               const newStart = newValue - 1;
               if (newStart < 0) {
