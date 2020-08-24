@@ -97,6 +97,8 @@ const Library = observer((props) => {
     }
   }, []);
 
+  const isVideoTab = React.useMemo(() => activeTab === LIBRARY_TABS.VIDEO, [activeTab]);
+
   const updateActiveTab = React.useCallback((tab) => {
     if (!isLoading) {
       setActiveTab(tab);
@@ -431,7 +433,7 @@ const Library = observer((props) => {
                 }
               </label>
             </div>
-            {video360Enabled
+            {video360Enabled && isVideoTab
             && (
               <Is360
                 value={is360}
@@ -444,7 +446,7 @@ const Library = observer((props) => {
           <div className="library__block-wrapper">
             <div className="library__block">
               {
-                activeTab === LIBRARY_TABS.VIDEO && (
+                isVideoTab && (
                   <DropPasteInput
                     onDrop={onDrop}
                     accept={[ALL_VIDEO]}
