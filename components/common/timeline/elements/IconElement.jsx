@@ -12,7 +12,7 @@ import {
   TIMELINE_ELEMENT_ICONS,
 } from '../../../../lib/constants/timeline';
 
-const IconElement = React.forwardRef(({ item, onSelect, ...rest }, ref) => {
+const IconElement = React.forwardRef(({ item, ...rest }, ref) => {
   const icon = useMemo(() => TIMELINE_ELEMENT_ICONS[item.type], [item]);
   const quantityIcon = useMemo(() => TIMELINE_ELEMENT_DEFAULT_ICONS[item.type], [item]);
 
@@ -27,7 +27,6 @@ const IconElement = React.forwardRef(({ item, onSelect, ...rest }, ref) => {
     <Grid
       container
       className={classnames('popcorn-element', 'icon-element', `popcorn-${item.type}-element`)}
-      onClick={onSelect}
       ref={ref}
       title={item.title || item.htmlText || item.type}
       tabIndex={-1}
@@ -71,7 +70,6 @@ IconElement.propTypes = {
     title: PropTypes.string,
     htmlText: PropTypes.string,
   }).isRequired,
-  onSelect: PropTypes.func,
 };
 
 export default IconElement;

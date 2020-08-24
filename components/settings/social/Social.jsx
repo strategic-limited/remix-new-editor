@@ -11,14 +11,12 @@ const TabMap = {
 
 const Social = observer(({ tab = BASIC, element, update, fields }) => {
   const Tab = TabMap[tab];
-  const handleChange = (field) => {
-    update(field);
-  };
+
   return (
     <div className="social-settings">
       <Tab
         values={element.popcornOptions}
-        onChange={handleChange}
+        onChange={update}
         fields={fields}
       />
     </div>

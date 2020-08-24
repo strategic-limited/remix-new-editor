@@ -3,7 +3,6 @@ import React, { Fragment, useCallback, useMemo } from 'react';
 import { FB_PLUGINS } from '../../../../lib/constants/settings/social';
 import {
   SOCIAL_TYPES,
-  POPCORN_ELEMENT_TYPES,
   TYPE,
   START,
   END,
@@ -19,10 +18,8 @@ import FieldBuilder from '../../../form/FieldBuilder';
 const Basic = ({ values, fields, onChange }) => {
   const typeValue = useMemo(() => {
     const valueType = values[TYPE];
-    const typeItems = fields[TYPE].items;
-    if (valueType === POPCORN_ELEMENT_TYPES.SOCIAL || !valueType) {
-      const result = typeItems.filter(item => item.value === fields[TYPE].default);
-      return result[0].value;
+    if (!valueType) {
+      return fields[TYPE].default;
     }
     return valueType;
   }, [values[TYPE]]);
@@ -36,7 +33,7 @@ const Basic = ({ values, fields, onChange }) => {
 
   const removeBackground = useCallback(() => {
     onChange({ background: 'rgb(255, 255, 255, 0)' });
-  }, [pluginType]);
+  }, []);
 
   return (
     <Fragment>
