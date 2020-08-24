@@ -121,4 +121,7 @@ module.exports = {
       apiKey: process.env.GIPHY_API_KEY || 'sXpGFDGZs0Dv1mmNFvYaGUvYwKX0PWIh',
     },
   },
+  social: {
+    SOCIALIZER_APP_ID: '701751126630371',
+  },
 };
