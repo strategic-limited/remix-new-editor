@@ -14,6 +14,7 @@ const TimeInput = ({
   label,
   onEnter,
   onBlur,
+  onChange,
   disabled,
   inputClassName,
   labelClassName,
@@ -78,7 +79,7 @@ const TimeInput = ({
         value={formattedValue(newValue)}
         type="tel"
         allowNegative={false}
-        onBlur={() => onBlur(newValue)}
+        onBlur={() => (onBlur ? onBlur(newValue) : onChange(newValue))}
         {...conditionalProps}
       />
     </div>
@@ -98,6 +99,7 @@ TimeInput.propTypes = {
   min: PropTypes.number,
   max: PropTypes.number,
   onBlur: PropTypes.func,
+  onChange: PropTypes.func,
 };
 
 TimeInput.defaultProps = {

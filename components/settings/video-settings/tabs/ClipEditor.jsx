@@ -147,7 +147,7 @@ const ClipEditor = observer(({ values, fields, element, onChange }) => {
         />
         <FieldBuilder
           label="Out"
-          type={fields[popcornConstants.END].type}
+          type={fields[popcornConstants.DURATION].type}
           value={videoOut}
           name="out"
           onChange={changeOut}
@@ -217,8 +217,9 @@ const ClipEditor = observer(({ values, fields, element, onChange }) => {
           value={start || fields[popcornConstants.START].default}
           name={popcornConstants.START}
           onChange={onChange}
+          onEnter={onChange}
           className="video-settings__time"
-          element={element.popcornOptions}
+          element={values}
         />
         <FieldBuilder
           label={fields[popcornConstants.END].label}
@@ -226,8 +227,9 @@ const ClipEditor = observer(({ values, fields, element, onChange }) => {
           value={end}
           name={popcornConstants.END}
           onChange={onChange}
+          onEnter={onChange}
           className="video-settings__time"
-          element={element.popcornOptions}
+          element={values}
         />
       </div>
 
