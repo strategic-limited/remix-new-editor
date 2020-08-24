@@ -136,6 +136,12 @@ a.library__block--title {
 
 .library__block-wrapper {
   width: 100%;
+
+  .container-textarea {
+    p.label {
+      margin-top: .5rem;
+    }
+  }
 }
 
 button.library__tab {
@@ -163,6 +169,19 @@ button.library__tab {
   &-second {
     max-height: calc(100% - 6vh);
     flex: 1;
+    justify-content: space-between;
+
+    & > .library__block {
+      width: 30%;
+    }
+
+    .library__items {
+      width: 65%;
+    }
+
+    .library__audio-toolbar {
+      width: 30%;
+    }
   }
 }
 
@@ -442,6 +461,10 @@ button.library__tab {
 
     .library__block--title {
       text-align: center;
+    }
+
+    &-second {
+      justify-content: unset;
     }
   }
 
