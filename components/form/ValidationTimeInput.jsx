@@ -162,7 +162,7 @@ ValidationTimeInput.propTypes = {
   labelClassName: PropTypes.string,
   placeholder: PropTypes.string,
   value: PropTypes.oneOfType([PropTypes.string, PropTypes.number, PropTypes.shape()]),
-  element: PropTypes.oneOfType([PropTypes.string, PropTypes.number, PropTypes.shape()]),
+  element: PropTypes.oneOfType([PropTypes.string, PropTypes.number, PropTypes.shape()]).isRequired,
 };
 
 ValidationTimeInput.defaultProps = {

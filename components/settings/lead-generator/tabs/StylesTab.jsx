@@ -101,6 +101,7 @@ const StylesTab = (options) => {
             name={START}
             className="form-settings__time"
             onChange={onChange}
+            element={values}
           />
           <FieldBuilder
             value={values.end || fields.end.default}
@@ -109,6 +110,7 @@ const StylesTab = (options) => {
             name={END}
             className="form-settings__time"
             onChange={onChange}
+            element={values}
           />
         </div>
       ) }
