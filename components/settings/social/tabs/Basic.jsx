@@ -14,6 +14,7 @@ import {
 import PropTypes from '../../../../lib/PropTypes';
 
 import FieldBuilder from '../../../form/FieldBuilder';
+import DefaultBasic from '../../default-tabs/Basic';
 
 const Basic = ({ values, fields, onChange }) => {
   const typeValue = useMemo(() => {
@@ -37,24 +38,15 @@ const Basic = ({ values, fields, onChange }) => {
 
   return (
     <Fragment>
-      <div className="social-settings__block">
-        <FieldBuilder
-          label={fields[START].label}
-          type={fields[START].type}
-          value={values[START] || fields[START].default}
-          name={START}
-          onChange={onChange}
-          className="social-settings__time"
-        />
-        <FieldBuilder
-          label={fields[END].label}
-          type={fields[END].type}
-          value={values[END] || fields[END].default}
-          name={END}
-          onChange={onChange}
-          className="social-settings__time"
-        />
-      </div>
+      <DefaultBasic
+        fields={{
+          [START]: { ...fields[START] },
+          [END]: { ...fields[END] },
+        }}
+        options={values}
+        onChange={onChange}
+        containerClass="social-settings__block"
+      />
 
       <p className="social-settings__warning">
         {`For "${pluginTitle}" we use Facebook plugins. The dimensions in the editor and player may differ on different devices. Please be careful.`}
@@ -69,23 +61,14 @@ const Basic = ({ values, fields, onChange }) => {
         items={fields[TYPE].items}
         className="social-settings__input"
       />
-      <FieldBuilder
-        type={fields[HREF].type}
-        label={fields[HREF].label}
-        value={values[HREF] || fields[HREF].default}
-        name={HREF}
-        onChange={onChange}
-        items={fields[HREF].items}
-        className="social-settings__input"
-      />
 
-      <FieldBuilder
-        label={fields[BACKGROUND].label}
-        type={fields[BACKGROUND].type}
-        value={values[BACKGROUND] || fields[BACKGROUND].default}
-        name={BACKGROUND}
+      <DefaultBasic
+        fields={{
+          [HREF]: { ...fields[HREF] },
+          [BACKGROUND]: { ...fields[BACKGROUND] },
+        }}
+        options={values}
         onChange={onChange}
-        className="social-settings__color"
         setDefaultColor={removeBackground}
         resetText="Remove background"
       />
