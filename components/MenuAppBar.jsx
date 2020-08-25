@@ -1,20 +1,13 @@
 import React, { useRef, useCallback } from 'react';
 import { observer } from 'mobx-react';
-import Router from 'next/router';
 import classnames from 'classnames';
 import SVGInline from 'react-svg-inline';
 import { AppBar, Toolbar } from '@material-ui/core';
 
-import { radioButton } from '../lib/constants/windowsLogics';
-
 import Menu from './common/Menu';
 import UserBox from './common/user/UserBox';
 import ExpandButton from './common/ExpandButton';
-import { ROUTES } from '../lib/constants/routing';
-import {
-  PRODUCE_TABS,
-  USER_MENU_ITEMS,
-} from '../lib/constants/ui';
+import { USER_MENU_ITEMS } from '../lib/constants/ui';
 
 // import logoIcon from '../public/static/svgImages/header/logo.svg';
 import redoIcon from '../public/static/svgImages/header/redo.svg';
@@ -24,21 +17,18 @@ import saveIcon from '../public/static/svgImages/header/save.svg';
 import useProjectStore from './hooks/useProjectStore';
 import useCommonStore from './hooks/useCommonStore';
 
-import { showError } from '../lib/services/alertService';
 import useUIStore from './hooks/useUIStore';
-import { validateBeforeSave } from '../lib/utils/project';
 import Sidebar from './Sidebar';
 
 const MenuAppBar = observer(() => {
   const anchorRef = useRef(null);
 
   const {
-    save,
     modified,
-    item,
     undoRedoAction,
     canUndo,
     canRedo,
+    validSave,
   } = useProjectStore();
   const common = useCommonStore();
   const {
@@ -49,41 +39,8 @@ const MenuAppBar = observer(() => {
   } = useUIStore();
 
   const saveProject = useCallback(async () => {
-    try {
-      const errors = validateBeforeSave(item);
-      if (errors) {
-        switch (true) {
-          case errors.title: {
-            changeRadioButton(radioButton.BOTTOM);
-            return showProducePanel({ tab: PRODUCE_TABS.SETTINGS });
-          }
-          default: {
-            return showError('The project is not valid.');
-          }
-        }
-      } else {
-        closeAllWindows();
-        const project = await save();
-        if (project && project._id) {
-          Router.push(
-            {
-              pathname: ROUTES.edit,
-              query: {
-                project: project._id,
-              },
-            },
-            undefined,
-            {
-              shallow: true,
-            },
-          );
-          setInitialView();
-        }
-      }
-    } catch (e) {
-      showError(e.message);
-    }
-  }, [item, save, setInitialView, showProducePanel]);
+    validSave({ changeRadioButton, showProducePanel, closeAllWindows, setInitialView });
+  }, [setInitialView, showProducePanel]);
 
   return (
     <div className="container-header" ref={anchorRef}>

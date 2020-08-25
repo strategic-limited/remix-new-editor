@@ -1,13 +1,11 @@
 import React, { useCallback, useMemo } from 'react';
 import { observer } from 'mobx-react';
-import { useRouter } from 'next/router';
 import classnames from 'classnames';
 import SVGInline from 'react-svg-inline';
 
 import { Button, ClickAwayListener, Grow, Paper, Popper } from '@material-ui/core';
 import { radioButton } from '../lib/constants/windowsLogics';
 
-import { ROUTES } from '../lib/constants/routing';
 import {
   ACTION_MAKE_COPY,
   ACTION_NEW_PROJECT,
@@ -19,28 +17,25 @@ import {
   PROJECT_ADMIN_MENU,
   SIDEBAR_MENU_ITEMS,
 } from '../lib/constants/ui';
+import { SAVE_PROJECT_MODAL } from '../lib/constants/modals';
 
 import hamburgerIcon from '../public/static/svgImages/header/hamburger.svg';
 
 import useProjectStore from './hooks/useProjectStore';
 import useCommonStore from './hooks/useCommonStore';
 import useModalStore from './hooks/useModalStore';
-
-import { showError, showInfo } from '../lib/services/alertService';
 import useUIStore from './hooks/useUIStore';
-import { validateBeforeSave } from '../lib/utils/project';
 import useUserStore from './hooks/useUserStore';
-import { SAVE_PROJECT_MODAL } from '../lib/constants/modals';
+
+import { showInfo } from '../lib/services/alertService';
 
 const Sidebar = observer(() => {
-  const { push } = useRouter();
   const anchorRef = React.useRef(null);
   const [open, setOpen] = React.useState(false);
 
   const {
-    save,
     modified,
-    item,
+    validSave,
   } = useProjectStore();
   const { openModal } = useModalStore();
   const common = useCommonStore();
@@ -58,54 +53,22 @@ const Sidebar = observer(() => {
 
   const openUrl = useCallback((url) => { window.open(url); }, []);
 
-  const saveProject = useCallback(async (options) => {
-    try {
-      const errors = validateBeforeSave(item);
-      if (errors) {
-        if (errors && errors.title) {
-          changeRadioButton(radioButton.BOTTOM);
-          return showProducePanel({ tab: PRODUCE_TABS.SETTINGS });
-        } else {
-          return showError('The project is not valid.');
-        }
-      } else {
-        closeAllWindows();
-        const project = await save();
-
-        if (!modified) {
-          if (options === ACTION_MAKE_COPY) {
-            openUrl(`/edit?remix=${item._id}`);
-          }
-          if (options === ACTION_WATCH_VIDEO) {
-            openUrl(item.url);
-          }
-        }
-        if (project && project._id) {
-          push(
-            {
-              pathname: ROUTES.edit,
-              query: {
-                project: project._id,
-              },
-            },
-            undefined,
-            {
-              shallow: true,
-            },
-          );
-          setInitialView();
-        }
-      }
-    } catch (e) {
-      showError(e.message);
-    }
-  }, [item, save, setInitialView, showProducePanel]);
+  const saveProject = useCallback(async (actionType) => {
+    validSave({
+      changeRadioButton,
+      showProducePanel,
+      closeAllWindows,
+      setInitialView,
+      actionType,
+      afterSave: openUrl,
+    });
+  }, [setInitialView, showProducePanel]);
 
   const openSettingsMenu = useCallback(() => {
     closeAllWindows();
     changeRadioButton(radioButton.BOTTOM);
     showProducePanel({ tab: PRODUCE_TABS.SETTINGS });
-  }, [item, showProducePanel]);
+  }, [showProducePanel]);
 
   const handleAction = (arg, options) => {
     setOpen(false);
@@ -198,8 +161,13 @@ const Sidebar = observer(() => {
                     {elements.map(element => (
                       element.url
                         ? (
-                          // eslint-disable-next-line react/jsx-no-target-blank
-                          <a key={element.url} href={!element.disabled ? `//${element.url}` : null} target="_blank">
+                          <a
+                            key={element.url}
+                            style={{ textDecoration: 'none' }}
+                            href={!element.disabled ? `//${element.url}` : null}
+                            // eslint-disable-next-line react/jsx-no-target-blank
+                            target="_blank"
+                          >
                             {menuButton(element)}
                           </a>
                         )
