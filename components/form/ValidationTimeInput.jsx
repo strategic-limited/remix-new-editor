@@ -26,6 +26,36 @@ const ValidationTimeInput = observer(({
 }) => {
   const { duration, updateVideoDuration, updateStartEnd } = useProjectStore();
 
+  /* eslint max-len: ["error", { "ignoreComments": true }] */
+  // Description:
+  // Video, audio files:
+  // 1. Change start - change end (to save the duration) and check.
+  //    1.1 If the new end is longer than the length of the video clip, the length of the video clip will increase.
+  //    1.2 If the new end is greater than the maximum length of the video, then the new end will be equal to the maximum length of the video, and
+  //    the beginning will be as follows: new end - 2s.
+  // 2. Change end - start do not changes and check.
+  //    2.1 If the new end is longer than the length of the video clip, the length of the video clip will increase.
+  //    2.2 If the new end is greater than the maximum length of the video, then the new end will be equal to the maximum length of the video.
+  //    2.3 When changing the end, a check is made for the maximum possible duration of the video file. For example, the duration of a video file is 20 seconds, the beginning is 2 seconds, and the end is 10 seconds. This means that the maximum, we can specify the end for it - 2 s + 20 = 22 s.
+  //    2.4 If the end is less than the beginning, then we set a new value for the end, and a new value for the start, taking into account the duration of the video file.
+  // Pause:
+  // 1. We change only start. If you apply the beginning via input - duration is persists.
+  // 2. If the new end of the pause is longer than the duration of the video clip, the duration of the video clip will increase.
+  // 3. If the new end is greater than the maximum length of the video, then the new end will be equal to the maximum length of the video, and
+  //    the beginning will be as follows: a new end - 5 sec.
+  // Other file types:
+  // 1. We change the beginning - don't touch the end and do a check.
+  //    1.1 If the beginning is greater than the end, then the new end will be equal to: new beginning + 1s.
+  //    1.2 If the new end is longer than the length of the video clip, the length of the video clip will increase.
+  //    1.3 If the new end is greater than the maximum length of the video, then the new end will be equal to the maximum length of the video, and
+  //    the beginning will be as follows: new end - 2s.
+  //    1.4 If a new start = end, then the element will change its end, taking into account the duration, that is:
+  //    newEnd = (oldEnd - oldStart) + newStart.
+  // 2. Change end - do not touch start and do a check.
+  //    2.1 If end is equal to start, then new start = newEnd - (oldEnd - oldStart). That is, we keep the duration.
+  //    If the new start value is less than 0, then it will be equal to 0.
+  //    2.2 If the end is less than the start, we change the beginning and the new value for the start will be: newEnd - 1s. If the new start is less than 0, then it will be equal to 0.
+
   const onEdit = async (newValue) => {
     if (value !== newValue) {
       const type = element && element.type;
@@ -63,7 +93,8 @@ const ValidationTimeInput = observer(({
               if (currentDuration < maxDuration) {
                 await updateVideoDuration(maxDuration);
               }
-              const criticalStart = newValue <= maxDuration - 2 ? newValue : maxDuration - 2;
+              const criticalStart = newValue <= maxDuration - 2
+                ? newValue : maxDuration - 2;
               updateStartEnd(element.id, criticalStart, maxDuration);
             }
           }
@@ -164,8 +195,16 @@ ValidationTimeInput.propTypes = {
   inputClassName: PropTypes.string,
   labelClassName: PropTypes.string,
   placeholder: PropTypes.string,
-  value: PropTypes.oneOfType([PropTypes.string, PropTypes.number, PropTypes.shape()]),
-  element: PropTypes.oneOfType([PropTypes.string, PropTypes.number, PropTypes.shape()]).isRequired,
+  value: PropTypes.oneOfType([
+    PropTypes.string,
+    PropTypes.number,
+    PropTypes.shape(),
+  ]),
+  element: PropTypes.oneOfType([
+    PropTypes.string,
+    PropTypes.number,
+    PropTypes.shape(),
+  ]).isRequired,
 };
 
 ValidationTimeInput.defaultProps = {
