@@ -12,8 +12,6 @@ const DEFAULT_TIME_VALUE = '00:00:00';
 const TimeInput = ({
   name,
   label,
-  onEnter,
-  onBlur,
   onChange,
   disabled,
   inputClassName,
@@ -31,13 +29,11 @@ const TimeInput = ({
     setValue(value);
   }, [value]);
 
-  if (onEnter) {
-    conditionalProps.onKeyPress = ({ which }) => {
-      if (which === 13) {
-        onEnter(newValue);
-      }
-    };
-  }
+  conditionalProps.onKeyPress = ({ which }) => {
+    if (which === 13) {
+      onChange(newValue);
+    }
+  };
 
   const onEdit = ({ formattedValue }) => {
     const validValue = `${formattedValue
@@ -79,7 +75,7 @@ const TimeInput = ({
         value={formattedValue(newValue)}
         type="tel"
         allowNegative={false}
-        onBlur={() => (onBlur ? onBlur(newValue) : onChange(newValue))}
+        onBlur={() => onChange(newValue)}
         {...conditionalProps}
       />
     </div>
@@ -89,7 +85,6 @@ const TimeInput = ({
 TimeInput.propTypes = {
   name: PropTypes.string.isRequired,
   label: PropTypes.string,
-  onEnter: PropTypes.func,
   disabled: PropTypes.bool,
   className: PropTypes.string,
   inputClassName: PropTypes.string,
@@ -98,7 +93,6 @@ TimeInput.propTypes = {
   value: PropTypes.oneOfType([PropTypes.string, PropTypes.number, PropTypes.shape({})]),
   min: PropTypes.number,
   max: PropTypes.number,
-  onBlur: PropTypes.func,
   onChange: PropTypes.func,
 };
 

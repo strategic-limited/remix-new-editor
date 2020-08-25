@@ -78,9 +78,14 @@ const ClipEditor = observer(({ values, fields, element, onChange }) => {
   }, [volume, mute, element.id]);
 
   const changeFrom = useCallback((field) => {
-    const value = field.from;
+    let value;
+    if (typeof field === 'number') {
+      value = field;
+    } else {
+      value = field.from;
+    }
     if (value < (end - start + from)) {
-      onChange(field);
+      onChange({ from: value });
       onChange({ end: +(end - value + from).toFixed(2) });
     } else {
       onChange({ from });
@@ -89,7 +94,12 @@ const ClipEditor = observer(({ values, fields, element, onChange }) => {
   }, [start, end, from]);
 
   const changeOut = useCallback((field) => {
-    const value = field.out;
+    let value;
+    if (typeof field === 'number') {
+      value = field;
+    } else {
+      value = field.out;
+    }
     if (value < duration && value > from) {
       onChange({ end: +(start + value - from).toFixed(2) });
     } else {
