@@ -39,7 +39,7 @@ class Layout extends Component {
 
   theme = createMuiTheme({
     typography: {
-      fontFamily: 'unset',
+      fontFamily: '"Proxima Nova", sans-serif',
     },
   });
 
