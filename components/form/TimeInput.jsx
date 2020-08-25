@@ -3,6 +3,7 @@ import classnames from 'classnames';
 import moment from 'moment';
 import NumberFormat from 'react-number-format';
 
+import { ENTER_KEY } from '../../lib/constants/keyCodes';
 import PropTypes from '../../lib/PropTypes';
 import { TIME_DISPLAY_FORMAT } from '../../lib/constants/formats';
 import { MAX_DURATION } from '../../lib/constants/project';
@@ -30,7 +31,7 @@ const TimeInput = ({
   }, [value]);
 
   conditionalProps.onKeyPress = ({ which }) => {
-    if (which === 13) {
+    if (which === ENTER_KEY) {
       onChange(newValue);
     }
   };
@@ -93,7 +94,7 @@ TimeInput.propTypes = {
   value: PropTypes.oneOfType([PropTypes.string, PropTypes.number, PropTypes.shape({})]),
   min: PropTypes.number,
   max: PropTypes.number,
-  onChange: PropTypes.func,
+  onChange: PropTypes.func.isRequired,
 };
 
 TimeInput.defaultProps = {

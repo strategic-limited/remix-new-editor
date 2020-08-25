@@ -1,15 +1,15 @@
-import React from 'react';
-
+import React, { useCallback } from 'react';
 import { observer } from 'mobx-react';
+
 import PropTypes from '../../lib/PropTypes';
 import {
   END,
   POPCORN_ELEMENT_TYPES,
   START,
 } from '../../lib/constants/popcorn';
-
 import useProjectStore from '../hooks/useProjectStore';
 import { MAX_DURATION, SANTISECOND } from '../../lib/constants/project';
+
 import TimeInput from './TimeInput';
 
 const ValidationTimeInput = observer(({
@@ -56,11 +56,9 @@ const ValidationTimeInput = observer(({
   //    If the new start value is less than 0, then it will be equal to 0.
   //    2.2 If the end is less than the start, we change the beginning and the new value for the start will be: newEnd - 1s. If the new start is less than 0, then it will be equal to 0.
 
-  const onEdit = async (newValue) => {
+  const onEdit = useCallback(async (newValue) => {
     if (value !== newValue) {
-      const type = element && element.type;
-      const start = element && element.start;
-      const end = element && element.end;
+      const { type, start, end } = element;
       const currentDuration = duration / SANTISECOND;
       const maxDuration = MAX_DURATION / SANTISECOND;
       const isStart = label.toLowerCase() === START;
@@ -166,7 +164,7 @@ const ValidationTimeInput = observer(({
         }
       }
     }
-  };
+  }, [element]);
 
   return (
     <TimeInput
@@ -187,9 +185,8 @@ const ValidationTimeInput = observer(({
 
 ValidationTimeInput.propTypes = {
   name: PropTypes.string.isRequired,
-  onChange: PropTypes.func,
+  onChange: PropTypes.func.isRequired,
   label: PropTypes.string,
-  onEnter: PropTypes.func,
   disabled: PropTypes.bool,
   className: PropTypes.string,
   inputClassName: PropTypes.string,
