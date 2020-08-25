@@ -111,15 +111,15 @@ console.log('values => ', values)
         />
       </div>
       <PersonalizeButton onAdd={onAddTextToken} />
-      <div>
-        <FieldBuilder
-          className="input-textarea-container"
-          inputClassName="input-backgroundTransparent"
-          value={opacity || fields.backgroundTransparent.default}
-          {...fields.backgroundTransparent}
-          onChange={onChange}
-        />
-      </div>
+      {/*<div>*/}
+      {/*  <FieldBuilder*/}
+      {/*    className="input-textarea-container"*/}
+      {/*    inputClassName="input-backgroundTransparent"*/}
+      {/*    value={opacity || fields.backgroundTransparent.default}*/}
+      {/*    {...fields.backgroundTransparent}*/}
+      {/*    onChange={onChange}*/}
+      {/*  />*/}
+      {/*</div>*/}
     </Fragment>
   );
 });
