@@ -86,14 +86,9 @@ const Basic = ({ values, fields, onChange }) => {
         name={BACKGROUND}
         onChange={onChange}
         className="social-settings__color"
+        setDefaultColor={removeBackground}
+        resetText="Remove background"
       />
-
-      <button
-        onClick={removeBackground}
-        className="social-settings__remove"
-      >
-        Remove background
-      </button>
 
       {
         (pluginType !== SOCIAL_TYPES.FB_LIKE) && (

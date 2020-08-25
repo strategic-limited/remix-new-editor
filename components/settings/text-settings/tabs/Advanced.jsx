@@ -114,13 +114,8 @@ const Advanced = ({ values, fields, onChange }) => {
               {...fields.fontColor}
               onChange={handleChangeColor}
               className="font-color-container-input"
+              setDefaultColor={setDefaultColor}
             />
-            <button
-              onClick={setDefaultColor}
-              className="font-color-btn"
-            >
-              Default color
-            </button>
           </div>
           <div className="font-style-container">
             <FieldBuilder
