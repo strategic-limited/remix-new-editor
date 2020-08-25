@@ -88,8 +88,8 @@ const ClipEditor = observer(({ values, fields, element, onChange }) => {
       onChange({ from: value });
       onChange({ end: +(end - value + from).toFixed(2) });
     } else {
-      onChange({ from });
-      onChange({ end });
+      onChange({ from: 0 });
+      onChange({ end: end + from });
     }
   }, [start, end, from]);
 
@@ -103,7 +103,7 @@ const ClipEditor = observer(({ values, fields, element, onChange }) => {
     if (value < duration && value > from) {
       onChange({ end: +(start + value - from).toFixed(2) });
     } else {
-      onChange({ end });
+      onChange({ end: end + 1 - start < duration ? end + 1 : start + duration });
     }
   }, [start, end, duration]);
 
