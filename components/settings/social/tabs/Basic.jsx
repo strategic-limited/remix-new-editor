@@ -28,7 +28,7 @@ const Basic = ({ values, fields, onChange }) => {
 
   const pluginTitle = useMemo(() => (
     FB_PLUGINS[values.type] && FB_PLUGINS[values.type].title
-      ? FB_PLUGINS[values.type].title : FB_PLUGINS[SOCIAL_TYPES.FB_LIKE].title
+      ? FB_PLUGINS[values.type].title : FB_PLUGINS[pluginType].title
   ), [FB_PLUGINS[values.type]]);
 
   const removeBackground = useCallback(() => {
