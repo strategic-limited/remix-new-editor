@@ -12,6 +12,10 @@ import { MAX_DURATION, SANTISECOND } from '../../lib/constants/project';
 
 import TimeInput from './TimeInput';
 
+const startEndDifference = 2;
+const defaultDifference = 1;
+const pauseDifference = 5;
+
 const ValidationTimeInput = observer(({
   name,
   label,
@@ -71,7 +75,11 @@ const ValidationTimeInput = observer(({
             updateStartEnd(element.id, newValue, newPauseEnd);
           } else if (newPauseEnd > maxDuration) {
             await updateVideoDuration(maxDuration);
-            updateStartEnd(element.id, maxDuration - 5, maxDuration);
+            updateStartEnd(
+              element.id,
+              maxDuration - pauseDifference,
+              maxDuration,
+            );
           } else {
             updateStartEnd(element.id, newValue, newPauseEnd);
           }
@@ -91,8 +99,9 @@ const ValidationTimeInput = observer(({
               if (currentDuration < maxDuration) {
                 await updateVideoDuration(maxDuration);
               }
-              const criticalStart = newValue <= maxDuration - 2
-                ? newValue : maxDuration - 2;
+              const criticalStart = newValue <= maxDuration
+                - startEndDifference
+                ? newValue : maxDuration - startEndDifference;
               updateStartEnd(element.id, criticalStart, maxDuration);
             }
           }
@@ -127,11 +136,15 @@ const ValidationTimeInput = observer(({
             if (newValue === end) {
               updateStartEnd(element.id, newValue, (end - start + newValue));
             } else if (newValue > end) {
-              const newEnd = newValue + 1;
+              const newEnd = newValue + defaultDifference;
               if (newEnd > currentDuration) {
                 if (newEnd > maxDuration) {
                   await updateVideoDuration(maxDuration);
-                  updateStartEnd(element.id, maxDuration - 2, maxDuration);
+                  updateStartEnd(
+                    element.id,
+                    maxDuration - startEndDifference,
+                    maxDuration,
+                  );
                 } else {
                   await updateVideoDuration(newEnd);
                   updateStartEnd(element.id, newValue, newEnd);
@@ -151,7 +164,7 @@ const ValidationTimeInput = observer(({
               }
               updateStartEnd(element.id, newStart, newValue);
             } else if (newValue < start) {
-              const newStart = newValue - 1;
+              const newStart = newValue - defaultDifference;
               if (newStart < 0) {
                 updateStartEnd(element.id, 0, newValue);
               } else {
