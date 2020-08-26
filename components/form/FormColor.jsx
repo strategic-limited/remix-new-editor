@@ -11,7 +11,7 @@ import FormTextField from './FormTextField';
 import { colorToRgbaString, parseRgbaString } from '../../lib/utils/color';
 import { rgba2hex, fade } from '../../lib/lottie/utils';
 
-const FormColor = ({ label, onChange, value, className, disabled, setDefaultColor, resetText }) => {
+const FormColor = ({ label, onChange, value, className, disabled, allowReset, resetText }) => {
   const colorPrimary = 'rgb(235, 80, 84, 1)';
   const [anchorEl, setAnchorEl] = useState(null);
   const [color, setColor] = useState(value || colorPrimary);
@@ -87,9 +87,9 @@ const FormColor = ({ label, onChange, value, className, disabled, setDefaultColo
         </Box>
 
         {
-          setDefaultColor && (
+          allowReset && (
             <button
-              onClick={setDefaultColor}
+              onClick={allowReset}
               className="color-reset-button"
             >
               {resetText}
@@ -106,7 +106,7 @@ FormColor.propTypes = {
   value: PropTypes.string,
   disabled: PropTypes.bool,
   className: PropTypes.string,
-  setDefaultColor: PropTypes.func,
+  allowReset: PropTypes.func,
   resetText: PropTypes.string,
 };
 

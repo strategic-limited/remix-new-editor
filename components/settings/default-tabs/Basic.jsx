@@ -36,7 +36,7 @@ const Basic = ({ options, update, fields, containerClass, ...props }) => {
             {...props}
             label={label}
             type={type}
-            value={options[key]}
+            value={options[key] || fields[key].default}
             key={key}
             name={key}
             disabled={isDisabled}
@@ -64,6 +64,7 @@ Basic.propTypes = {
     PropTypes.shape({
       type: PropTypes.string.isRequired,
       label: PropTypes.string,
+      default: PropTypes.any,
     }),
   ),
   update: PropTypes.func,

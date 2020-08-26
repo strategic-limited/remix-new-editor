@@ -17,14 +17,6 @@ import FieldBuilder from '../../../form/FieldBuilder';
 import DefaultBasic from '../../default-tabs/Basic';
 
 const Basic = ({ values, fields, onChange }) => {
-  const typeValue = useMemo(() => {
-    const valueType = values[TYPE];
-    if (!valueType) {
-      return fields[TYPE].default;
-    }
-    return valueType;
-  }, [values[TYPE]]);
-
   const pluginType = useMemo(() => values.type || SOCIAL_TYPES.FB_LIKE, [values]);
 
   const pluginTitle = useMemo(() => (
@@ -52,24 +44,15 @@ const Basic = ({ values, fields, onChange }) => {
         {`For "${pluginTitle}" we use Facebook plugins. The dimensions in the editor and player may differ on different devices. Please be careful.`}
       </p>
 
-      <FieldBuilder
-        type={fields[TYPE].type}
-        label={fields[TYPE].label}
-        value={typeValue}
-        name={TYPE}
-        onChange={onChange}
-        items={fields[TYPE].items}
-        className="social-settings__input"
-      />
-
       <DefaultBasic
         fields={{
+          [TYPE]: { ...fields[TYPE] },
           [HREF]: { ...fields[HREF] },
           [BACKGROUND]: { ...fields[BACKGROUND] },
         }}
         options={values}
         onChange={onChange}
-        setDefaultColor={removeBackground}
+        allowReset={removeBackground}
         resetText="Remove background"
       />
 

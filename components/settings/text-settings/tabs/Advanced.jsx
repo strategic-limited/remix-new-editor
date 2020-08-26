@@ -114,7 +114,7 @@ const Advanced = ({ values, fields, onChange }) => {
               {...fields.fontColor}
               onChange={handleChangeColor}
               className="font-color-container-input"
-              setDefaultColor={setDefaultColor}
+              allowReset={setDefaultColor}
             />
           </div>
           <div className="font-style-container">
