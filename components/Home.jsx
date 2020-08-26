@@ -69,6 +69,7 @@ const Home = observer(() => {
   // toDo: implement PopUp, event.url is supposed to be used for PopUp.
 
   useEffect(() => {
+    openModal('voice');
     subscribeToSocketEvent('text-to-speech-ready', socketHandler);
     return () => unsubscribeToSocketEvent('text-to-speech-ready', socketHandler);
   }, []);
@@ -76,10 +77,10 @@ const Home = observer(() => {
   useEffect(() => {
     if (!project && pathname !== ROUTES.edit) {
       push({
-          pathname: ROUTES.edit,
-        },
-        undefined,
-        { shallow: true },
+        pathname: ROUTES.edit,
+      },
+      undefined,
+      { shallow: true },
       )
         .finally(() => {
           if (shouldShowTGModal) {
