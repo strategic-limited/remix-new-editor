@@ -13,6 +13,7 @@ import FieldBuilder from '../../../form/FieldBuilder';
 
 import videoIcon from '../../../../public/static/images/media/icon-video.svg';
 import audioIcon from '../../../../public/static/images/media/icon-audio-2.svg';
+import fillIcon from '../../../../public/static/images/fill.svg';
 
 const ClipEditor = observer(({ values, fields, element, onChange }) => {
   const {
@@ -174,6 +175,11 @@ const ClipEditor = observer(({ values, fields, element, onChange }) => {
                 />
               </div>
               <div className="video-settings__block-element">
+                <SVGInline
+                  className="video-settings__icon"
+                  svg={fillIcon}
+                  cleanup={['title']}
+                />
                 <FieldBuilder
                   label={fields[popcornConstants.FILL].label}
                   type={fields[popcornConstants.FILL].type}
