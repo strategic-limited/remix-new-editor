@@ -28,7 +28,7 @@ const ClipEditor = observer(({ values, fields, element, onChange }) => {
     audioFadeOut,
   } = values;
 
-  const { isAudio } = useProjectStore();
+  const { isAudio, duration: timelineDuration, updateVideoDuration } = useProjectStore();
   const [videoOut, setVideoOut] = useState(end - start + from);
   const [fadeInMax, setFadeInMax] = useState();
   const [fadeOutMax, setFadeOutMax] = useState();
@@ -88,12 +88,12 @@ const ClipEditor = observer(({ values, fields, element, onChange }) => {
       onChange({ from: value });
       onChange({ end: +(end - value + from).toFixed(2) });
     } else {
-      onChange({ from: 0 });
-      onChange({ end: end + from });
+      onChange({ from: videoOut - 1 });
+      onChange({ end: start + 1 });
     }
   }, [start, end, from]);
 
-  const changeOut = useCallback((field) => {
+  const changeOut = useCallback(async (field) => {
     let value;
     if (typeof field === 'number') {
       value = field;
@@ -101,9 +101,13 @@ const ClipEditor = observer(({ values, fields, element, onChange }) => {
       value = field.out;
     }
     if (value < duration && value > from) {
-      onChange({ end: +(start + value - from).toFixed(2) });
+      const newEnd = +(start + value - from).toFixed(2);
+      if (newEnd * 100 > timelineDuration) {
+        await updateVideoDuration(newEnd);
+      }
+      onChange({ end: newEnd });
     } else {
-      onChange({ end: end + 1 - start < duration ? end + 1 : start + duration });
+      onChange({ end: start + 1 });
     }
   }, [start, end, duration]);
 
