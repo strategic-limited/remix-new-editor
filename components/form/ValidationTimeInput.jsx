@@ -41,7 +41,7 @@ const ValidationTimeInput = observer(({
   //    2.1 If the new end is longer than the length of the video clip, the length of the video clip will increase.
   //    2.2 If the new end is greater than the maximum length of the video, then the new end will be equal to the maximum length of the video.
   //    2.3 When changing the end, a check is made for the maximum possible duration of the video file. For example, the duration of a video file is 20 seconds, the beginning is 2 seconds, and the end is 10 seconds. This means that the maximum, we can specify the end for it - 2 s + 20 = 22 s.
-  //    2.4 If the end is less than the beginning, then we set a new value for the end, and a new value for the start, taking into account the duration of the video file.
+  //    2.4 If the end is less than the start, then we set a new value for the end, and a new value for the start, taking into account the duration of the video file.
   // Pause:
   // 1. We change only start. If you apply the beginning via input - duration is persists.
   // 2. If the new end of the pause is longer than the duration of the video clip, the duration of the video clip will increase.
@@ -96,13 +96,11 @@ const ValidationTimeInput = observer(({
               await updateVideoDuration(newEnd);
               updateStartEnd(element.id, newValue, newEnd);
             } else {
-              if (currentDuration < maxDuration) {
-                await updateVideoDuration(maxDuration);
-              }
-              const criticalStart = newValue <= maxDuration
+              await updateVideoDuration(maxDuration);
+              const maximumStart = newValue <= maxDuration
                 - startEndDifference
                 ? newValue : maxDuration - startEndDifference;
-              updateStartEnd(element.id, criticalStart, maxDuration);
+              updateStartEnd(element.id, maximumStart, maxDuration);
             }
           }
           if (isEnd) {
