@@ -102,6 +102,9 @@ export default class Media extends BaseStore {
         '/api/users/me/media-assets/get-voice', {
           method: 'POST',
           body: { engine, language, text, voice },
+          headers: {
+            'on-behalf': this.currentUser.id,
+          },
         });
     } catch (e) {
       console.error(e);
