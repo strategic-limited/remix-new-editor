@@ -35,7 +35,7 @@ const Sidebar = observer(() => {
 
   const {
     modified,
-    validSave,
+    checkAndSave,
   } = useProjectStore();
   const { openModal } = useModalStore();
   const common = useCommonStore();
@@ -54,7 +54,7 @@ const Sidebar = observer(() => {
   const openUrl = useCallback((url) => { window.open(url); }, []);
 
   const saveProject = useCallback(async (actionType) => {
-    validSave({
+    checkAndSave({
       changeRadioButton,
       showProducePanel,
       closeAllWindows,

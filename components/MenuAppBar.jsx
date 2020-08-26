@@ -28,7 +28,7 @@ const MenuAppBar = observer(() => {
     undoRedoAction,
     canUndo,
     canRedo,
-    validSave,
+    checkAndSave,
   } = useProjectStore();
   const common = useCommonStore();
   const {
@@ -39,7 +39,7 @@ const MenuAppBar = observer(() => {
   } = useUIStore();
 
   const saveProject = useCallback(async () => {
-    validSave({ changeRadioButton, showProducePanel, closeAllWindows, setInitialView });
+    checkAndSave({ changeRadioButton, showProducePanel, closeAllWindows, setInitialView });
   }, [setInitialView, showProducePanel]);
 
   return (

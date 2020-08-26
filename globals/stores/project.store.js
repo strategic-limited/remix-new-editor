@@ -1222,7 +1222,7 @@ export default class ProjectStore extends BaseStore {
   };
 
   @action
-  validSave = async ({
+  checkAndSave = async ({
     changeRadioButton,
     showProducePanel,
     closeAllWindows,
