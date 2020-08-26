@@ -29,6 +29,10 @@ button.menu__open {
   }
 }
 
+.menu__item + a {
+  text-decoration: none;
+}
+
 .menu__item-icon {
   width: 0.93rem;
   height: 0.93rem;

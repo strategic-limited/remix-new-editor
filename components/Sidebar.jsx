@@ -161,13 +161,8 @@ const Sidebar = observer(() => {
                     {elements.map(element => (
                       element.url
                         ? (
-                          <a
-                            key={element.url}
-                            style={{ textDecoration: 'none' }}
-                            href={!element.disabled ? `//${element.url}` : null}
-                            // eslint-disable-next-line react/jsx-no-target-blank
-                            target="_blank"
-                          >
+                          // eslint-disable-next-line react/jsx-no-target-blank
+                          <a key={element.url} href={!element.disabled ? `//${element.url}` : null} target="_blank">
                             {menuButton(element)}
                           </a>
                         )
