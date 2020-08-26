@@ -60,6 +60,9 @@ export default class ProjectStore extends BaseStore {
           this.popcorn.on('canplayall', () => {
             this.duration = (this.popcorn.duration() || 30) * SANTISECOND;
             this.isLoaded = true;
+            if (this.retarget && this.retarget.showed && this.retarget.kind) {
+              emitter.emit(emitterActions.LOAD_LIST_BUILDER, this.retarget.kind);
+            }
           });
           this.popcorn.on('elementUpdated', (data) => {
             const { element, options } = data;
@@ -121,6 +124,11 @@ export default class ProjectStore extends BaseStore {
           });
           emitter.on(emitterActions.VIDEO_LOOPED, () => {
             this.isLooped = true;
+          });
+          emitter.on(emitterActions.LOAD_LIST_BUILDER, (kind) => {
+            if (kind) {
+              this.addRetargetForm({ kind, noUndo: true });
+            }
           });
         },
       );
@@ -310,8 +318,10 @@ export default class ProjectStore extends BaseStore {
   isElementWithSettings = (type) => !NO_SETTINGS_ELEMENT_TYPES.some(e => e === type);
 
   @action
-  createRetargetForm = () => {
-    this.setUndo();
+  createRetargetForm = (noUndo) => {
+    if (!noUndo) {
+      this.setUndo();
+    }
     const popcornFunctions = window.Popcorn.compositions.retargetForm();
     const manifest = window.Popcorn.manifest.retargetForm;
     let options;
@@ -345,16 +355,18 @@ export default class ProjectStore extends BaseStore {
   };
 
   @action
-  addRetargetForm = ({ kind }) => {
+  addRetargetForm = ({ kind, noUndo }) => {
     if (!this.retarget || (this.retarget && !this.retarget.id)) {
-      this.createRetargetForm();
+      this.createRetargetForm(noUndo);
     }
     this.kindRetarget = kind;
     this.retarget.kindRetarget = this.kindRetarget;
     this.editElement(this.retarget.id);
     this.retarget.start();
     this.retarget.showed = true;
-    this.modified = true;
+    if (!noUndo) {
+      this.modified = true;
+    }
   };
 
   @action
@@ -600,11 +612,11 @@ export default class ProjectStore extends BaseStore {
   };
 
   @action
-  setProjectData = (data) => {
+  setProjectData = async (data) => {
     let layers = [];
     const elements = [];
     const projectData = data;
-    projectData.media.forEach((media) => {
+    await projectData.media.forEach((media) => {
       media.tracks.forEach((track) => {
         track.trackEvents.forEach((trackEvent) => {
           elements.push({
