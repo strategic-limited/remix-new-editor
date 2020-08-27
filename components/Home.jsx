@@ -65,11 +65,9 @@ const Home = observer(() => {
   const { openModal, closeModal } = useModalStore();
   const [shouldShowTGModal, setShouldShowTGModal] = useState(templateGeneratorEnabled);
 
-  const socketHandler = event => console.info(event.url);
-  // toDo: implement PopUp, event.url is supposed to be used for PopUp.
+  const socketHandler = () => openModal('voice');
 
   useEffect(() => {
-    openModal('voice');
     subscribeToSocketEvent('text-to-speech-ready', socketHandler);
     return () => unsubscribeToSocketEvent('text-to-speech-ready', socketHandler);
   }, []);

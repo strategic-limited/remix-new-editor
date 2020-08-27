@@ -2,6 +2,8 @@ import React, { useRef, useEffect, useState } from 'react';
 import { observer } from 'mobx-react';
 import classnames from 'classnames';
 
+import { ASSET_TYPES } from '../../lib/constants/media';
+import { LIBRARY_TABS } from '../../lib/constants/library';
 import CloseButton from '../common/CloseButton';
 import useUIStore from '../hooks/useUIStore';
 import useMediaStore from '../hooks/useMediaStore';
@@ -16,9 +18,10 @@ import { VOICES, LANGUAGES, engineType } from '../../lib/constants/textToSpeech'
 
 const TextToSpeech = observer(() => {
   const refButton = useRef();
-  const { toggleRightBlock, isTimelineOpen } = useUIStore();
+
+  const { toggleRightBlock, isTimelineOpen, setLibraryType } = useUIStore();
   const { postTextToSpeech } = useMediaStore();
-  // eslint-disable-next-line no-unused-vars
+
   const [valueTextarea, setValueTextarea] = useState(null);
   // eslint-disable-next-line no-unused-vars
   const [valueSelect, setValueSelect] = useState(2);
@@ -39,8 +42,19 @@ const TextToSpeech = observer(() => {
   //   const item = selectItems.filter(item => item.value === v);
   //   setValueSelect(item.value);
   // };
+
+  const backToLibrary = () => {
+    setLibraryType(LIBRARY_TABS.VOICE);
+  };
+
   const getVoice = () => {
-    postTextToSpeech(valueRadio, languageSelect, valueTextarea, voiceSelect);
+    postTextToSpeech(
+      valueRadio,
+      languageSelect,
+      valueTextarea,
+      voiceSelect,
+      ASSET_TYPES.VOICE,
+    );
   };
 
   useEffect(() => {
@@ -48,6 +62,7 @@ const TextToSpeech = observer(() => {
     const currentVoice = VOICES[item[0].value];
     if (currentVoice.length) {
       setSelectVoices(currentVoice);
+      setVoiceSelect(currentVoice[0].value);
     }
   }, [languageSelect]);
 
@@ -106,14 +121,14 @@ const TextToSpeech = observer(() => {
               items={selectLanguages}
               className="text-to-speech__select"
               value={languageSelect}
-              onChange={(v) => onLanguageSelect(v)}
+              onChange={onLanguageSelect}
             />
             <FormSelect
               label="Voice"
               items={selectVoices}
               className="text-to-speech__select"
               value={voiceSelect}
-              onChange={(v) => onVoiceSelect(v)}
+              onChange={onVoiceSelect}
             />
             <FormRadioButton
               items={engineType}
@@ -121,8 +136,7 @@ const TextToSpeech = observer(() => {
               value={valueRadio}
               containerClassName="text-to-speech__radio-container"
               radioClassName="text-to-speech__radio"
-              onChange={(e) => setValueRadio(e)}
-              column
+              onChange={setValueRadio}
             />
             <button className="btn-custom">Personalize Voice</button>
           </div>
@@ -130,9 +144,9 @@ const TextToSpeech = observer(() => {
             <div className="text-to-speech__text-wrapper">
               <FormTextArea
                 label="Text"
-                text="text"
+                text
                 value={valueTextarea}
-                onChange={(e) => setValueTextarea(e)}
+                onChange={setValueTextarea}
                 rows={6}
               />
             </div>
@@ -140,7 +154,7 @@ const TextToSpeech = observer(() => {
               <div className="text-to-speech__loader" />
               <div className="text-to-speech__btn-group">
                 <button ref={refButton} onClick={getVoice} className="btn-custom">GET VOICE</button>
-                <button className="btn-custom btn-open-library">Open Library</button>
+                <button className="btn-custom btn-open-library" onClick={backToLibrary}>Open Library</button>
               </div>
             </div>
           </div>
