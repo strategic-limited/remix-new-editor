@@ -1,4 +1,4 @@
-import React, { Fragment, useCallback } from 'react';
+import React, { Fragment } from 'react';
 import classnames from 'classnames';
 
 import GoogleFontsLoader from '../../../wizard/editor/GoogleFontsLoader';
@@ -53,10 +53,6 @@ const Advanced = ({ values, fields, onChange }) => {
   const handleChangeColor = (rgbColor) => {
     onChange({ [Object.keys(rgbColor).join()]: rgba2hex(Object.values(rgbColor).join()) });
   };
-
-  const setDefaultColor = useCallback(() => {
-    onChange({ fontColor: '#FFFFFF' });
-  }, []);
 
   return (
     <Fragment>
@@ -114,7 +110,6 @@ const Advanced = ({ values, fields, onChange }) => {
               {...fields.fontColor}
               onChange={handleChangeColor}
               className="font-color-container-input"
-              allowReset={setDefaultColor}
             />
           </div>
           <div className="font-style-container">
