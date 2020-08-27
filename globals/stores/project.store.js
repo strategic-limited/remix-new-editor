@@ -727,7 +727,6 @@ export default class ProjectStore extends BaseStore {
       // eslint-disable-next-line no-underscore-dangle
       this.setProjectData(JSON.parse(result.project.data));
       if (result.project && result.project.retargetForm) {
-        console.log(result.project.retargetForm, this.item.project.retargetForm);
         this.retarget = this.item.project.retargetForm || result.project.retargetForm;
       }
       if (result.project && result.project.allowedSocials) {
