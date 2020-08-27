@@ -4,9 +4,9 @@ import config from '../config/config';
 
 
 export const socket = {};
-export const initializeSockets = (authToken) => {
+export const initializeSockets = (authToken, user) => {
   const socketInstance = io(config.loginServer.url, {
-    query: { authorization: `${authToken}` },
+    query: { authorization: `${authToken}`, userId: user.id },
     transports: ['websocket'],
   });
 

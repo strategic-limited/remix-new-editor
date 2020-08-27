@@ -69,7 +69,7 @@ class Creator {
     Object.assign(this, source);
     this.clientAuthHeader = `Basic ${btoa(`${this.common.clientId}:${this.common.clientSecret}`)}`;
     const accessToken = this.getCookies(AUTH_DATA_CONFIG.accessToken);
-    this.setupNetworkServices(accessToken, isServer);
+    this.setupNetworkServices(accessToken, isServer, this.currentUser);
   }
 
   getCookies(key) {
@@ -82,7 +82,7 @@ class Creator {
     }
   }
 
-  setupNetworkServices(accessToken, isServer) {
+  setupNetworkServices(accessToken, isServer = false, user) {
     const { common } = this;
     if (accessToken) {
       this.authorization = `Bearer ${accessToken}`;
@@ -96,7 +96,7 @@ class Creator {
       () => this.refreshToken(),
     );
     this.assetsRequest = requestCreator(common.assetsPath, this.authorization, isServer, () => {});
-    initializeSockets(this.authorization);
+    initializeSockets(this.authorization, user);
   }
 
   async refreshToken() {
