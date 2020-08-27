@@ -66,90 +66,9 @@ const Advanced = ({ values, fields, onChange }) => {
             onChange={onChange}
             className="font-section__input"
           />
-          {/*<FieldBuilder*/}
-          {/*  value={fontSize || fields.fontSize.default}*/}
-          {/*  name={fields.fontSize.name}*/}
-          {/*  {...fields.fontSize}*/}
-          {/*  onChange={onChange}*/}
-          {/*  disabled={fontDecorations.responsive}*/}
-          {/*  minValue={1}*/}
-          {/*  containerClassName={classnames('slider-container', { 'slider-element': !fontDecorations.responsive })}*/}
-          {/*/>*/}
         </div>
-        <div className="font-decoration-section">
-          <div className="font-decoration-container">
-            {/*<FieldBuilder*/}
-            {/*  value={fontDecorations.bold}*/}
-            {/*  name={fields.fontDecorations.labels.bold}*/}
-            {/*  {...fields.fontDecorations.default.bold}*/}
-            {/*  onChange={(v) => handleChange(v)}*/}
-            {/*/>*/}
-            {/*<FieldBuilder*/}
-            {/*  value={fontDecorations.italics}*/}
-            {/*  name={fields.fontDecorations.italics.name}*/}
-            {/*  {...fields.fontDecorations.italics}*/}
-            {/*  onChange={(v) => handleChange(v)}*/}
-            {/*/>*/}
-          </div>
-          {/*<div className="icon-edit-text">*/}
-          {/*  <FieldBuilder*/}
-          {/*    value={alignment || fields.alignment.default}*/}
-          {/*    name={fields.alignment.name}*/}
-          {/*    {...fields.alignment}*/}
-          {/*    onChange={onChange}*/}
-          {/*    containerClass="text-radio-container"*/}
-          {/*    items={iconAlignmentAdvanced}*/}
-          {/*  />*/}
-          {/*</div>*/}
-        </div>
-        <div className="font-style-section">
-          {/*<FieldBuilder*/}
-          {/*  value={fontColor || fields.fontColor.default}*/}
-          {/*  name={fields.fontColor.name}*/}
-          {/*  {...fields.fontColor}*/}
-          {/*  onChange={handleChangeColor}*/}
-          {/*  className="font-color-container-input"*/}
-          {/*/>*/}
-          <div className="font-style-container">
-            {/*<FieldBuilder*/}
-            {/*  value={shadow || fields.shadow.default}*/}
-            {/*  name={fields.shadow.name}*/}
-            {/*  {...fields.shadow}*/}
-            {/*  onChange={checkboxBoxShadow}*/}
-            {/*/>*/}
-            {/*<FieldBuilder*/}
-            {/*  value={stroke || fields.stroke.default}*/}
-            {/*  name={fields.stroke.name}*/}
-            {/*  {...fields.stroke}*/}
-            {/*  onChange={checkboxStroke}*/}
-            {/*/>*/}
-            {/*<FieldBuilder*/}
-            {/*  value={background || fields.background.default}*/}
-            {/*  name={fields.background.name}*/}
-            {/*  {...fields.background}*/}
-            {/*  onChange={checkboxBackground}*/}
-            {/*/>*/}
-          </div>
-        </div>
-
       </div>
       <div className="font-color-container">
-        {/*<FieldBuilder*/}
-        {/*  value={shadowColor || fields.shadowColor.default}*/}
-        {/*  disabled={!values.shadow}*/}
-        {/*  name={fields.shadowColor.name}*/}
-        {/*  {...fields.shadowColor}*/}
-        {/*  onChange={handleChangeColor}*/}
-        {/*  className="font-color-container-input"*/}
-        {/*/>*/}
-        {/*<FieldBuilder*/}
-        {/*  value={strokeColor || fields.strokeColor.default}*/}
-        {/*  disabled={!values.stroke}*/}
-        {/*  name={fields.strokeColor.name}*/}
-        {/*  {...fields.strokeColor}*/}
-        {/*  onChange={handleChangeColor}*/}
-        {/*  className="font-color-container-input"*/}
-        {/*/>*/}
         <FieldBuilder
           value={backgroundColor || fields.backgroundColor.default}
           disabled={!values.background}
@@ -158,12 +77,22 @@ const Advanced = ({ values, fields, onChange }) => {
           onChange={handleChangeColor}
           className="font-color-container-input"
         />
-        {/*<FieldBuilder*/}
-        {/*  value={fontDecorations.responsive}*/}
-        {/*  name={fields.fontDecorations.responsive.name}*/}
-        {/*  {...fields.fontDecorations.responsive}*/}
-        {/*  onChange={(v) => handleChange(v, fields.fontDecorations.responsive.name)}*/}
-        {/*/>*/}
+        <FieldBuilder
+          value={background || fields.background.default}
+          name={fields.background.name}
+          {...fields.background}
+          onChange={checkboxBackground}
+        />
+      </div>
+      <div className="font-decoration-section">
+        <div className="font-decoration-container">
+          <FieldBuilder
+            value={fontDecorations ? fontDecorations.bold : fields.fontDecorations.default.bold}
+            name={fields.fontDecorations.bold.name}
+            {...fields.fontDecorations.bold}
+            onChange={(v) => handleChange(v)}
+          />
+        </div>
       </div>
     </Fragment>
   );

@@ -24,7 +24,7 @@ console.log('fields => ', fields)
   };
 
   return (
-    <div className="text-form">
+    <div className="text-mask-form">
       {element && element.popcornOptions && (
         <Tab
           values={element.popcornOptions}
