@@ -60,8 +60,8 @@ export default class ProjectStore extends BaseStore {
           this.popcorn.on('canplayall', () => {
             this.duration = (this.popcorn.duration() || 30) * SANTISECOND;
             this.isLoaded = true;
-            if (this.retarget && this.retarget.showed && this.retarget.kind) {
-              emitter.emit(emitterActions.LOAD_LIST_BUILDER, this.retarget.kind);
+            if (this.retarget && this.retarget.showed) {
+              this.addRetargetForm({ kind: POPCORN_ELEMENT_TYPES.LIST_BUILDER, noUndo: true });
             }
           });
           this.popcorn.on('elementUpdated', (data) => {
@@ -124,11 +124,6 @@ export default class ProjectStore extends BaseStore {
           });
           emitter.on(emitterActions.VIDEO_LOOPED, () => {
             this.isLooped = true;
-          });
-          emitter.on(emitterActions.LOAD_LIST_BUILDER, (kind) => {
-            if (kind) {
-              this.addRetargetForm({ kind, noUndo: true });
-            }
           });
         },
       );
@@ -612,11 +607,11 @@ export default class ProjectStore extends BaseStore {
   };
 
   @action
-  setProjectData = async (data) => {
+  setProjectData = (data) => {
     let layers = [];
     const elements = [];
     const projectData = data;
-    await projectData.media.forEach((media) => {
+    projectData.media.forEach((media) => {
       media.tracks.forEach((track) => {
         track.trackEvents.forEach((trackEvent) => {
           elements.push({
@@ -732,7 +727,8 @@ export default class ProjectStore extends BaseStore {
       // eslint-disable-next-line no-underscore-dangle
       this.setProjectData(JSON.parse(result.project.data));
       if (result.project && result.project.retargetForm) {
-        this.retarget = this.item.project.retargetForm;
+        console.log(result.project.retargetForm, this.item.project.retargetForm);
+        this.retarget = this.item.project.retargetForm || result.project.retargetForm;
       }
       if (result.project && result.project.allowedSocials) {
         this.item.allowedSocials = this.item.project.allowedSocials;
