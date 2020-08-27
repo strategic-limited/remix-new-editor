@@ -23,14 +23,13 @@ const TextToSpeech = observer(() => {
   const { postTextToSpeech } = useMediaStore();
 
   const [valueTextarea, setValueTextarea] = useState(null);
-  // eslint-disable-next-line no-unused-vars
-  const [valueSelect, setValueSelect] = useState(2);
   const [voiceSelect, setVoiceSelect] = useState();
-  const [languageSelect, setLanguageSelect] = useState('en-US');
+  const [languageSelect, setLanguageSelect] = useState(LANGUAGES[0].value);
   const [selectVoices, setSelectVoices] = useState(VOICES['en-US']);
-  const [valueRadio, setValueRadio] = useState('standard');
-  const selectLanguages = LANGUAGES;
+  const [valueRadio, setValueRadio] = useState(engineType[0].value);
+
   // toDo: Code commented below should be used for upper(white) input
+  // const [valueSelect, setValueSelect] = useState(2);
   // const selectItems = [
   //   { label: 'First item', value: 1 },
   //   { label: 'Second item', value: 2 },
@@ -58,7 +57,7 @@ const TextToSpeech = observer(() => {
   };
 
   useEffect(() => {
-    const item = selectLanguages.filter(language => language.value === languageSelect);
+    const item = LANGUAGES.filter(language => language.value === languageSelect);
     const currentVoice = VOICES[item[0].value];
     if (currentVoice.length) {
       setSelectVoices(currentVoice);
@@ -72,7 +71,7 @@ const TextToSpeech = observer(() => {
   };
 
   const onLanguageSelect = v => {
-    const item = selectLanguages.filter(language => language.value === v);
+    const item = LANGUAGES.filter(language => language.value === v);
     setLanguageSelect(item[0].value);
   };
 
@@ -118,7 +117,7 @@ const TextToSpeech = observer(() => {
           <div className="text-to-speech__left">
             <FormSelect
               label="Language"
-              items={selectLanguages}
+              items={LANGUAGES}
               className="text-to-speech__select"
               value={languageSelect}
               onChange={onLanguageSelect}
