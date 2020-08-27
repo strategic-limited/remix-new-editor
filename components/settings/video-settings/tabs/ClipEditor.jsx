@@ -183,10 +183,7 @@ const ClipEditor = observer(({ values, fields, element, onChange }) => {
                 <FieldBuilder
                   label={fields[popcornConstants.FILL].label}
                   type={fields[popcornConstants.FILL].type}
-                  value={
-                    values[popcornConstants.FILL] !== undefined
-                      ? values[popcornConstants.FILL] : fields[popcornConstants.FILL].default
-                  }
+                  value={values[popcornConstants.FILL]}
                   name={popcornConstants.FILL}
                   onChange={onChange}
                 />
