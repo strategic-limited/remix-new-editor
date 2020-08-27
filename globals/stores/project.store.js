@@ -724,7 +724,6 @@ export default class ProjectStore extends BaseStore {
       this.item.description = result.description;
       this.item.remixedFrom = result.project._id;
       this.remixedFromUrl = `${window.location.protocol}//${this.common.self}/edit?project=${result._id}`;
-      // eslint-disable-next-line no-underscore-dangle
       this.setProjectData(JSON.parse(result.project.data));
       if (result.project && result.project.retargetForm) {
         this.retarget = this.item.project.retargetForm || result.project.retargetForm;
