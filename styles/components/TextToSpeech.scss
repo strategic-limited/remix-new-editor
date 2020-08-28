@@ -153,6 +153,7 @@
   }
 
   &__btn-group {
+    width: 100%;
     .btn-custom + .btn-custom {
       margin-top: 1rem;
     }
