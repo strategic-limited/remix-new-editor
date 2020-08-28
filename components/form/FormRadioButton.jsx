@@ -44,7 +44,7 @@ const FormRadioButton = (props) => {
                 checkedIcon={<SVGInline className="radio-button-icon icon-svg-checked" svg={item.checkedIcon || item.icon} cleanup={['title']} />}
                 icon={<SVGInline className="radio-button-icon" svg={item.icon} cleanup={['title']} />}
               />
-)}
+            )}
           />
         ))}
       </RadioGroup>
