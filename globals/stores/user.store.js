@@ -112,6 +112,16 @@ export default class UserStore {
   }
 
   @computed
+  get googleMapsEnabled() {
+    return this.isfeatureEnabled(FEATURES.GOOGLE_MAPS);
+  }
+
+  @computed
+  get socialFbEnabled() {
+    return this.isfeatureEnabled(FEATURES.SOCIAL_FB_ELEMENT);
+  }
+
+  @computed
   get textToSpeechStandardEnabled() {
     return this.isfeatureEnabled(FEATURES.REVOLUTION_TEXT_TO_SPEECH_STANDARD);
   }

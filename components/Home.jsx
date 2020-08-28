@@ -61,6 +61,8 @@ const Home = observer(() => {
     jsonTransitionEnabled,
     textToSpeechStandardEnabled,
     textToSpeechNeuralEnabled,
+    googleMapsEnabled,
+    socialFbEnabled,
   } = userStore;
   const uiStore = useUIStore();
   const { openModal, closeModal } = useModalStore();
@@ -254,6 +256,8 @@ const Home = observer(() => {
         height,
         textToSpeechStandardEnabled,
         textToSpeechNeuralEnabled,
+        googleMapsEnabled,
+        socialFbEnabled,
       },
     });
     return items && items.length ? items : [];
