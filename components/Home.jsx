@@ -61,6 +61,7 @@ const Home = observer(() => {
     jsonTransitionEnabled,
     textToSpeechStandardEnabled,
     textToSpeechNeuralEnabled,
+    leadGeneratorEnabled,
     googleMapsEnabled,
     socialFbEnabled,
   } = userStore;
@@ -251,6 +252,7 @@ const Home = observer(() => {
         linkedinEnabled,
         ctaEnabled,
         blendModeEnabled,
+        leadGeneratorEnabled,
         jsonTransitionEnabled,
         width,
         height,
