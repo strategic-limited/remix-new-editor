@@ -15,6 +15,7 @@ const Warning = observer(({ message }) => {
       message={message}
       handleClose={() => showSuccess()}
       contentClassName="success-snackbar-content"
+      className="success-snackbar"
     />
   );
 });
