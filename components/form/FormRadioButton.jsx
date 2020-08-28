@@ -16,6 +16,7 @@ const FormRadioButton = (props) => {
     containerClassName,
     label,
     radioClassName,
+    row,
   } = props;
 
   const handleChange = event => {
@@ -30,6 +31,7 @@ const FormRadioButton = (props) => {
         name={groupName}
         value={value}
         onChange={handleChange}
+        row={row}
         className={radioClassName}
       >
         {items.map((item) => (
@@ -44,7 +46,7 @@ const FormRadioButton = (props) => {
                 checkedIcon={<SVGInline className="radio-button-icon icon-svg-checked" svg={item.checkedIcon || item.icon} cleanup={['title']} />}
                 icon={<SVGInline className="radio-button-icon" svg={item.icon} cleanup={['title']} />}
               />
-            )}
+)}
           />
         ))}
       </RadioGroup>
@@ -67,10 +69,12 @@ FormRadioButton.propTypes = {
   containerClassName: PropTypes.string,
   label: PropTypes.string,
   radioClassName: PropTypes.string,
+  row: PropTypes.bool,
 };
 
 FormRadioButton.defaultProps = {
   groupName: 'default',
+  row: false,
 };
 
 export default FormRadioButton;
