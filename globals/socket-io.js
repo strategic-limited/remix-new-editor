@@ -2,7 +2,6 @@ import io from 'socket.io-client';
 
 import config from '../config/config';
 
-
 export const socket = {};
 export const initializeSockets = (authToken, user) => {
   const socketInstance = io(config.loginServer.url, {

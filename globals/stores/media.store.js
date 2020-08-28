@@ -16,7 +16,6 @@ import { FEATURES } from '../../lib/constants/features';
 import MediaTypeDetector from '../../lib/utils/mediaTypeDetector';
 import config from '../../config/config';
 
-
 export default class Media extends BaseStore {
   @observable providersConfiguration = null;
 
