@@ -31,6 +31,7 @@ import useSocketStore from './hooks/useSocketStore';
 import toolbarItems from '../lib/generators/toolbarItemsGenerator';
 
 import Warning from './common/snackBars/Warning';
+import Success from './common/snackBars/Success';
 
 import { CANVAS_SIZES } from '../lib/constants/media';
 import { DEFAULT_RATIO } from '../lib/constants/project';
@@ -135,6 +136,7 @@ const Home = observer(() => {
     addRetargetForm,
     releaseElement,
     warning,
+    success,
     element,
     retarget,
     activeElementId,
@@ -314,6 +316,7 @@ const Home = observer(() => {
         </div>
       )}
       {warning && <Warning message={warning} />}
+      {success && <Success message={success} />}
     </React.Fragment>
   );
 });

@@ -1,27 +1,33 @@
-import React, { useRef, useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { observer } from 'mobx-react';
 import classnames from 'classnames';
 
+import { TEXT_TO_SPEECH_SUCCESS, TEXT_TO_SPEECH_ERROR } from '../../lib/constants/text-info';
 import { ASSET_TYPES } from '../../lib/constants/media';
 import { LIBRARY_TABS } from '../../lib/constants/library';
-import CloseButton from '../common/CloseButton';
+import { VOICES, LANGUAGES, engineType } from '../../lib/constants/textToSpeech';
+
 import useUIStore from '../hooks/useUIStore';
 import useMediaStore from '../hooks/useMediaStore';
+import useProjectStore from '../hooks/useProjectStore';
+
 import FormTextArea from '../form/FormTextArea';
 import FormSelect from '../form/FormSelect';
 import FormRadioButton from '../form/FormRadioButton';
+import { showError } from '../../lib/services/alertService';
+import CloseButton from '../common/CloseButton';
+import { LibrarySpinner } from './Loader';
 // import SVGInline from 'react-svg-inline';
 // import trashIcon from '../../public/static/svgImages/common/trash.svg';
 // import svgVoice from '../../public/static/svgImages/common/voice.svg';
 // import FormTextField from '../form/FormTextField';
-import { VOICES, LANGUAGES, engineType } from '../../lib/constants/textToSpeech';
 
 const TextToSpeech = observer(() => {
-  const refButton = useRef();
-
   const { toggleRightBlock, isTimelineOpen, setLibraryType } = useUIStore();
   const { postTextToSpeech } = useMediaStore();
+  const { showSuccess } = useProjectStore();
 
+  const [loading, setLoading] = useState(false);
   const [valueTextarea, setValueTextarea] = useState(null);
   const [voiceSelect, setVoiceSelect] = useState();
   const [languageSelect, setLanguageSelect] = useState(LANGUAGES[0].value);
@@ -47,13 +53,17 @@ const TextToSpeech = observer(() => {
   };
 
   const getVoice = () => {
+    setLoading(true);
     postTextToSpeech(
       valueRadio,
       languageSelect,
       valueTextarea,
       voiceSelect,
       ASSET_TYPES.VOICE,
-    );
+    )
+      .then(() => showSuccess(TEXT_TO_SPEECH_SUCCESS.title))
+      .catch(() => showError(TEXT_TO_SPEECH_ERROR.title))
+      .finally(() => setLoading(false));
   };
 
   useEffect(() => {
@@ -152,7 +162,15 @@ const TextToSpeech = observer(() => {
             <div className="text-to-speech__loader-btn-group-wrapper">
               <div className="text-to-speech__loader" />
               <div className="text-to-speech__btn-group">
-                <button ref={refButton} onClick={getVoice} className="btn-custom">GET VOICE</button>
+                <button
+                  onClick={getVoice}
+                  className={classnames('btn-custom', { 'btn-custom-disabled': !valueTextarea || loading })}
+                  disabled={!valueTextarea}
+                >
+                  {loading && <LibrarySpinner />}
+                  GET VOICE
+                </button>
+
                 <button className="btn-custom btn-open-library" onClick={backToLibrary}>Open Library</button>
               </div>
             </div>

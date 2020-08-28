@@ -141,6 +141,11 @@
   padding: 0 3px;
 }
 
+.btn-custom-disabled {
+  opacity: 0.5;
+  cursor: auto;
+}
+
 .text-position-container {
   display: flex;
   align-items: center;
