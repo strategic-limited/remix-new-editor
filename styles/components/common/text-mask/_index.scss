@@ -1,3 +1,11 @@
 @import "Basic";
 @import "Advanced";
 
+.inner-canvas {
+  svg {
+    position: absolute;
+    left: 0;
+    top: 0;
+  }
+}
+
