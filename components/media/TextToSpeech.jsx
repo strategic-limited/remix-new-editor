@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { observer } from 'mobx-react';
 import classnames from 'classnames';
 
@@ -6,12 +6,12 @@ import { TEXT_TO_SPEECH_SUCCESS, TEXT_TO_SPEECH_ERROR } from '../../lib/constant
 import { ASSET_TYPES } from '../../lib/constants/media';
 import { LIBRARY_TABS } from '../../lib/constants/library';
 import { VOICES, LANGUAGES, engineType } from '../../lib/constants/textToSpeech';
+import { addToken, wrapTokens, unwrapTokens } from '../../lib/utils/tokens-helper';
 
 import useUIStore from '../hooks/useUIStore';
 import useMediaStore from '../hooks/useMediaStore';
 import useProjectStore from '../hooks/useProjectStore';
 
-import FormTextArea from '../form/FormTextArea';
 import FormSelect from '../form/FormSelect';
 import FormRadioButton from '../form/FormRadioButton';
 import { showError } from '../../lib/services/alertService';
@@ -19,7 +19,8 @@ import CloseButton from '../common/CloseButton';
 import { LibrarySpinner } from './Loader';
 import PersonalizeButton from '../common/personalization/PersonalizeButton';
 import FormTokensTextArea from '../form/FormTokensTextArea';
-import { addToken, wrapTokens } from '../../lib/utils/tokens-helper';
+import FormTextField from '../form/FormTextField';
+import FormTextArea from '../form/FormTextArea';
 // import SVGInline from 'react-svg-inline';
 // import trashIcon from '../../public/static/svgImages/common/trash.svg';
 // import svgVoice from '../../public/static/svgImages/common/voice.svg';
@@ -31,7 +32,8 @@ const TextToSpeech = observer(() => {
   const { showSuccess } = useProjectStore();
 
   const [loading, setLoading] = useState(false);
-  const [valueTextarea, setValueTextarea] = useState(null);
+  const [valueTextarea, setValueTextarea] = useState('');
+  const [fallbackValue, setFallbackValue] = useState('');
   const [voiceSelect, setVoiceSelect] = useState();
   const [languageSelect, setLanguageSelect] = useState(LANGUAGES[0].value);
   const [selectVoices, setSelectVoices] = useState(VOICES['en-US']);
@@ -99,6 +101,16 @@ const TextToSpeech = observer(() => {
     setCaret(data.caretOffset);
   }, []);
 
+  const isPersonalizeText = useMemo(() => valueTextarea && unwrapTokens(valueTextarea).indexOf('{{') !== -1, [valueTextarea]);
+
+  const isDisabledButton = useMemo(() => {
+    if (isPersonalizeText) {
+      return !fallbackValue;
+    } else {
+      return !valueTextarea;
+    }
+  }, [valueTextarea, fallbackValue, isPersonalizeText]);
+
   return (
     <div className={classnames('text-to-speech', { 'big-window': !isTimelineOpen })}>
       <div className="text-to-speech__title-wrapper">
@@ -165,6 +177,17 @@ const TextToSpeech = observer(() => {
           </div>
           <div className="text-to-speech__right">
             <div className="text-to-speech__text-wrapper">
+              {isPersonalizeText && (
+                <FormTextArea
+                  label="Fallback Value"
+                  value={fallbackValue}
+                  onChange={setFallbackValue}
+                  className="text-to-speech__textarea"
+                  inputClassName="text-to-speech__textarea-input"
+                  rows={6}
+                  text
+                />
+              )}
               <p className="text-to-speech__label">Text</p>
               <FormTokensTextArea
                 inputClassName="text-to-speech__textarea"
@@ -181,8 +204,8 @@ const TextToSpeech = observer(() => {
               <div className="text-to-speech__btn-group">
                 <button
                   onClick={getVoice}
-                  className={classnames('btn-custom btn-speech-get', { 'btn-custom-disabled': !valueTextarea || loading })}
-                  disabled={!valueTextarea}
+                  className={classnames('btn-custom btn-speech-get', { 'btn-custom-disabled': isDisabledButton || loading })}
+                  disabled={isDisabledButton}
                 >
                   {loading ? <LibrarySpinner /> : <span>GET VOICE</span>}
                 </button>
