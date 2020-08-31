@@ -2,10 +2,10 @@
 .input-loop-start,
 .input-loop-end,
 .input-background-time {
-  width: 30%;
+  width: 4.55rem;
   display: flex;
   flex-direction: column;
-
+  margin-bottom: 0.7rem;
   & label {
     font-size: $defaultFontSize;
     text-align: left;
@@ -50,12 +50,24 @@
   .input-time-start,
   .input-loop-start,
   .input-loop-end,
-  .input-background-time{
+  .input-background-time {
     width: 100%;
   }
 
   .input-loop-end {
     margin-top: 1rem;
     margin-left: 0;
+  }
+}
+
+@media screen and (min-width: $lg) {
+
+  .input-time-start,
+  .input-loop-start,
+  .input-loop-end,
+  .input-background-time {
+    &:first-child {
+      margin-right: 2.1875rem;
+    }
   }
 }
