@@ -62,9 +62,10 @@ const TextToSpeech = observer(() => {
     postTextToSpeech(
       valueRadio,
       languageSelect,
-      valueTextarea,
+      isPersonalizeText ? unwrapTokens(valueTextarea) : valueTextarea,
       voiceSelect,
       isPersonalizeText ? ASSET_TYPES.PERSONALIZED_VOICE : ASSET_TYPES.VOICE,
+      isPersonalizeText ? fallbackValue : null,
     )
       .then(() => showSuccess(TEXT_TO_SPEECH_SUCCESS.title))
       .catch(() => showError(TEXT_TO_SPEECH_ERROR.title))
@@ -104,7 +105,7 @@ const TextToSpeech = observer(() => {
 
   const isDisabledButton = useMemo(() => {
     if (isPersonalizeText) {
-      return !fallbackValue && !valueTextarea;
+      return !fallbackValue;
     } else {
       return !valueTextarea;
     }

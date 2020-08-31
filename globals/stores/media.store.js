@@ -95,19 +95,25 @@ export default class Media extends BaseStore {
     }
   };
 
-  postTextToSpeech = async (engine, language, text, voice, kind) => {
+  postTextToSpeech = async (engine, language, text, voice, kind, fallbackValue) => {
     let url;
+    let body;
     if (kind === ASSET_TYPES.PERSONALIZED_VOICE) {
       url = '/api/users/me/media-assets/get-voice-template';
+      body = {
+        kind,
+        extra: { text, voice, engine, fallbackValue, language },
+      };
     } else {
       url = '/api/users/me/media-assets/get-voice';
+      body = { engine, language, text, voice, kind };
     }
 
     try {
       await this.request(
         url, {
           method: 'POST',
-          body: { engine, language, text, voice, kind },
+          body,
           headers: {
             'on-behalf': this.currentUser.id,
           },
