@@ -164,11 +164,10 @@ const TextToSpeech = observer(() => {
               <div className="text-to-speech__btn-group">
                 <button
                   onClick={getVoice}
-                  className={classnames('btn-custom', { 'btn-custom-disabled': !valueTextarea || loading })}
+                  className={classnames('btn-custom btn-speech-get', { 'btn-custom-disabled': !valueTextarea || loading })}
                   disabled={!valueTextarea}
                 >
-                  {loading && <LibrarySpinner />}
-                  GET VOICE
+                  {loading ? <LibrarySpinner /> : <span>GET VOICE</span>}
                 </button>
 
                 <button className="btn-custom btn-open-library" onClick={backToLibrary}>Open Library</button>

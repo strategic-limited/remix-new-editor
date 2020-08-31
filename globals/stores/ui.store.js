@@ -122,7 +122,7 @@ export default class UIStore {
   };
 
   @action
-  openTextToSpeech = (type) => {
+  openSecondaryModal = (type) => {
     this.secondaryWindowType = type;
   };
 
