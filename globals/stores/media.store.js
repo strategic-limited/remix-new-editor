@@ -473,6 +473,11 @@ export default class Media extends BaseStore {
           this.providersConfiguration[LIBRARY_KEYS.USER],
           this.request,
         ),
+        [ASSET_TYPES.PERSONALIZED_VOICE]: new UserProvider(
+          ASSET_TYPES.PERSONALIZED_VOICE,
+          this.providersConfiguration[LIBRARY_KEYS.USER],
+          this.request,
+        ),
       },
       [LIBRARY_KEYS.PEXELS]: {
         [ASSET_TYPES.IMAGE]: new PexelsProvider(
