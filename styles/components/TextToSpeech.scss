@@ -12,7 +12,7 @@
   transition: 0.3s all;
 
   button {
-    font-size: .875em;
+    font-size: $defaultFontSize;
   }
 
   .btn-custom {
@@ -20,7 +20,7 @@
 
     &.btn-open-library {
       background: none;
-      border: 1px solid $red;
+      border: 1px solid $secondary-color;
     }
   }
 
@@ -30,10 +30,11 @@
 
   &__title {
     font-weight: normal;
-    font-size: .875em;
+    font-size: $defaultFontSize;
     line-height: .941em;
     color: $white;
   }
+
   &__title-wrapper {
     display: flex;
     background-color: #3E3E51;
@@ -41,16 +42,16 @@
     justify-content: center;
     align-items: center;
   }
+
   &__content {
     @include tiny-scrollbar;
     height: 100%;
     padding: 1rem 2.62rem 1rem 1rem;
   }
 
-  & &__input {
+  &__input {
     width: 100%;
     padding: 0 1.5rem;
-
 
     input {
       color: #999;
@@ -101,7 +102,7 @@
 
     .select-label-top {
       margin-bottom: 1rem;
-      font-size: .875em;
+      font-size: $defaultFontSize;
     }
 
     .select-element {
@@ -162,7 +163,7 @@
   .MuiIconButton-label {
     &:hover {
       .radio-button-icon {
-        border-color: $red;
+        border-color: $secondary-color;
       }
     }
   }
@@ -176,8 +177,7 @@
     height: 1.07rem;
     background-color: #131319;
     display: inline-block;
-    border: 0.055rem solid;
-    border-color: #999;
+    border: 0.055rem solid $border-grey;
     border-radius: 0.175rem;
 
     &:after {
@@ -194,12 +194,19 @@
     }
 
     &.icon-svg-checked {
-      border-color: $red;
+      border-color: $secondary-color;
 
       &:after {
-        background-color: $red;
+        background-color: $secondary-color;
       }
     }
+  }
+
+  button.btn-speech-get {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
   }
 
   @media screen and (max-width: 1200px) {
@@ -224,7 +231,3 @@
     }
   }
 }
-
-
-
-

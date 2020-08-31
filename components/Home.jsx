@@ -3,8 +3,8 @@ import { observer } from 'mobx-react';
 import { useRouter } from 'next/router';
 import Grid from '@material-ui/core/Grid';
 import { useAsync } from 'react-async-hook';
-
 import classnames from 'classnames';
+
 import Loader from './common/Loader';
 import Canvas from './Canvas';
 import Timeline from './Timeline';
@@ -33,7 +33,7 @@ import toolbarItems from '../lib/generators/toolbarItemsGenerator';
 import Warning from './common/snackBars/Warning';
 import Success from './common/snackBars/Success';
 
-import { CANVAS_SIZES } from '../lib/constants/media';
+import { CANVAS_SIZES, ASSET_TYPES } from '../lib/constants/media';
 import { DEFAULT_RATIO } from '../lib/constants/project';
 import { WINDOW_TYPES, SCREEN_RATIO } from '../lib/constants/ui';
 import { ROUTES } from '../lib/constants/routing';
@@ -69,7 +69,7 @@ const Home = observer(() => {
   const { openModal, closeModal } = useModalStore();
   const [shouldShowTGModal, setShouldShowTGModal] = useState(templateGeneratorEnabled);
 
-  const socketHandler = () => openModal('voice');
+  const socketHandler = () => openModal(ASSET_TYPES.VOICE);
 
   useEffect(() => {
     subscribeToSocketEvent('text-to-speech-ready', socketHandler);
@@ -120,7 +120,7 @@ const Home = observer(() => {
     toolsWidth,
     setListBuilder,
     openCTA,
-    openTextToSpeech,
+    openSecondaryModal,
     toggleRightBlock,
     openUploadTransition,
     openToolbarElement,
@@ -229,7 +229,7 @@ const Home = observer(() => {
         setSecondaryWindowType,
         openMediaButton,
         openCTA,
-        openTextToSpeech,
+        openSecondaryModal,
         toggleRightBlock,
         openUploadTransition,
         openToolbarElement,
