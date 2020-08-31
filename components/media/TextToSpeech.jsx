@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { observer } from 'mobx-react';
 import classnames from 'classnames';
 
@@ -17,6 +17,8 @@ import FormRadioButton from '../form/FormRadioButton';
 import { showError } from '../../lib/services/alertService';
 import CloseButton from '../common/CloseButton';
 import { LibrarySpinner } from './Loader';
+import PersonalizeButton from '../common/personalization/PersonalizeButton';
+import { addToken, wrapTokens } from '../../lib/utils/tokens-helper';
 // import SVGInline from 'react-svg-inline';
 // import trashIcon from '../../public/static/svgImages/common/trash.svg';
 // import svgVoice from '../../public/static/svgImages/common/voice.svg';
@@ -85,6 +87,11 @@ const TextToSpeech = observer(() => {
     setLanguageSelect(item[0].value);
   };
 
+  // const onAddTextToken = useCallback((token) => {
+  //   const result = addToken(text, token, caretOffset);
+  //   onChange({ text: result, htmlText: wrapTokens(result) });
+  // }, [text, caretOffset, onChange]);
+
   return (
     <div className={classnames('text-to-speech', { 'big-window': !isTimelineOpen })}>
       <div className="text-to-speech__title-wrapper">
@@ -147,10 +154,24 @@ const TextToSpeech = observer(() => {
               radioClassName="text-to-speech__radio"
               onChange={setValueRadio}
             />
+            {/*<PersonalizeButton onAdd={onAddTextToken} text="Personalize Voice" />*/}
             <button className="btn-custom">Personalize Voice</button>
           </div>
           <div className="text-to-speech__right">
             <div className="text-to-speech__text-wrapper">
+              {/*<FieldBuilder*/}
+              {/*  className="input-textarea-container"*/}
+              {/*  inputClassName="input-text-area"*/}
+              {/*  value={valueTextarea}*/}
+              {/*  onChange={setValueTextarea}*/}
+              {/*  additionalFieldName="text"*/}
+              {/*  caretName="caretOffset"*/}
+              {/*  default="Video Editor"*/}
+              {/*  name="htmlText"*/}
+              {/*  type="contenteditableTextarea"*/}
+              {/*  variant="multiline"*/}
+              {/*  // updateCaret={(value) => onChange({ caretOffset: value })}*/}
+              {/*/>*/}
               <FormTextArea
                 label="Text"
                 text
