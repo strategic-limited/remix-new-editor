@@ -19,7 +19,6 @@ import CloseButton from '../common/CloseButton';
 import { LibrarySpinner } from './Loader';
 import PersonalizeButton from '../common/personalization/PersonalizeButton';
 import FormTokensTextArea from '../form/FormTokensTextArea';
-import FormTextField from '../form/FormTextField';
 import FormTextArea from '../form/FormTextArea';
 // import SVGInline from 'react-svg-inline';
 // import trashIcon from '../../public/static/svgImages/common/trash.svg';
@@ -105,7 +104,7 @@ const TextToSpeech = observer(() => {
 
   const isDisabledButton = useMemo(() => {
     if (isPersonalizeText) {
-      return !fallbackValue;
+      return !fallbackValue && !valueTextarea;
     } else {
       return !valueTextarea;
     }
