@@ -18,6 +18,7 @@ import { showError } from '../../lib/services/alertService';
 import CloseButton from '../common/CloseButton';
 import { LibrarySpinner } from './Loader';
 import PersonalizeButton from '../common/personalization/PersonalizeButton';
+import FormTokensTextArea from '../form/FormTokensTextArea';
 import { addToken, wrapTokens } from '../../lib/utils/tokens-helper';
 // import SVGInline from 'react-svg-inline';
 // import trashIcon from '../../public/static/svgImages/common/trash.svg';
@@ -35,6 +36,7 @@ const TextToSpeech = observer(() => {
   const [languageSelect, setLanguageSelect] = useState(LANGUAGES[0].value);
   const [selectVoices, setSelectVoices] = useState(VOICES['en-US']);
   const [valueRadio, setValueRadio] = useState(engineType[0].value);
+  const [caret, setCaret] = useState();
 
   // toDo: Code commented below should be used for upper(white) input
   // const [valueSelect, setValueSelect] = useState(2);
@@ -87,10 +89,15 @@ const TextToSpeech = observer(() => {
     setLanguageSelect(item[0].value);
   };
 
-  // const onAddTextToken = useCallback((token) => {
-  //   const result = addToken(text, token, caretOffset);
-  //   onChange({ text: result, htmlText: wrapTokens(result) });
-  // }, [text, caretOffset, onChange]);
+  const onAddTextToken = useCallback((token) => {
+    const result = addToken(valueTextarea, token, caret);
+    setValueTextarea(wrapTokens(result));
+  }, [valueTextarea, caret]);
+
+  const handleChange = useCallback((text, data) => {
+    setValueTextarea(data.text);
+    setCaret(data.caretOffset);
+  }, []);
 
   return (
     <div className={classnames('text-to-speech', { 'big-window': !isTimelineOpen })}>
@@ -154,30 +161,19 @@ const TextToSpeech = observer(() => {
               radioClassName="text-to-speech__radio"
               onChange={setValueRadio}
             />
-            {/*<PersonalizeButton onAdd={onAddTextToken} text="Personalize Voice" />*/}
-            <button className="btn-custom">Personalize Voice</button>
+            <PersonalizeButton onAdd={onAddTextToken} text="Personalize Voice" />
           </div>
           <div className="text-to-speech__right">
             <div className="text-to-speech__text-wrapper">
-              {/*<FieldBuilder*/}
-              {/*  className="input-textarea-container"*/}
-              {/*  inputClassName="input-text-area"*/}
-              {/*  value={valueTextarea}*/}
-              {/*  onChange={setValueTextarea}*/}
-              {/*  additionalFieldName="text"*/}
-              {/*  caretName="caretOffset"*/}
-              {/*  default="Video Editor"*/}
-              {/*  name="htmlText"*/}
-              {/*  type="contenteditableTextarea"*/}
-              {/*  variant="multiline"*/}
-              {/*  // updateCaret={(value) => onChange({ caretOffset: value })}*/}
-              {/*/>*/}
-              <FormTextArea
-                label="Text"
-                text
+              <p className="text-to-speech__label">Text</p>
+              <FormTokensTextArea
+                inputClassName="text-to-speech__textarea"
                 value={valueTextarea}
-                onChange={setValueTextarea}
-                rows={6}
+                onChange={handleChange}
+                additionalFieldName="text"
+                caretName="caretOffset"
+                variant="multiline"
+                updateCaret={(value) => setCaret(value.caretOffset)}
               />
             </div>
             <div className="text-to-speech__loader-btn-group-wrapper">
