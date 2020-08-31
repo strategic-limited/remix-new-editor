@@ -64,7 +64,7 @@ const TextToSpeech = observer(() => {
       languageSelect,
       valueTextarea,
       voiceSelect,
-      ASSET_TYPES.VOICE,
+      isPersonalizeText ? ASSET_TYPES.PERSONALIZED_VOICE : ASSET_TYPES.VOICE,
     )
       .then(() => showSuccess(TEXT_TO_SPEECH_SUCCESS.title))
       .catch(() => showError(TEXT_TO_SPEECH_ERROR.title))
