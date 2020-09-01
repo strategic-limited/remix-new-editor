@@ -71,7 +71,7 @@ const FormColor = ({ label, onChange, value, className, disabled }) => {
           onClose={handleClose}
           anchorOrigin={{
             vertical: 'bottom',
-            horizontal: 'center',
+            horizontal: 'right',
           }}
           transformOrigin={{
             vertical: 'top',

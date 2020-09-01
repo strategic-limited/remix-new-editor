@@ -26,10 +26,13 @@
     align-items: center;
 
     .user-menu {
+      padding: 7px 15px 7px 10px;
+      background-color: #3E3E51;
+
       .MuiButton-label {
         color: $white;
         font-family: $font-primary;
-        font-size: $xsmallFontSize;
+        font-size: $defaultFontSize;
 
         .MuiButton-endIcon {
           margin-left: 12px;
@@ -39,7 +42,6 @@
 
       .MuiPaper-root {
         border-radius: 0;
-        outline: 1px solid $secondary-color;
         background-color: $menu-panel;
 
         .MuiList-root {
@@ -67,6 +69,7 @@
       }
       .menu__list {
         width: 10rem;
+        background-color: #4B4B61;
 
         a:hover {
           text-decoration: none;
@@ -172,3 +175,15 @@
     border-bottom: 1px solid $secondary-color;
   }
 }
+
+//@media screen and (max-width: $xxl) {
+//  .menu-app-bar {
+//    .container-menu {
+//      .user-menu {
+//        .MuiButton-label {
+//          font-size: $xsmallFontSize;
+//        }
+//      }
+//    }
+//  }
+//}
