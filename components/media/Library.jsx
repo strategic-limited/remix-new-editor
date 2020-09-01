@@ -419,8 +419,8 @@ const Library = observer((props) => {
               setVolume={setVolume}
             />
           </div>
-        )
-      };
+        );
+      }
       default: return (
         <ProviderList
           activeItem={activeBtn}
