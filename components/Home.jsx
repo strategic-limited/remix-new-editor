@@ -54,6 +54,8 @@ const Home = observer(() => {
     linkedinEnabled,
     ctaEnabled,
     blendModeEnabled,
+    gifsEnabled,
+    libraryStickerEnabled,
     jsonTransitionEnabled,
   } = userStore;
   const uiStore = useUIStore();
@@ -228,6 +230,8 @@ const Home = observer(() => {
         ctaEnabled,
         blendModeEnabled,
         jsonTransitionEnabled,
+        gifsEnabled,
+        libraryStickerEnabled,
         width,
         height,
       },
