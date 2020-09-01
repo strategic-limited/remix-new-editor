@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { observer } from 'mobx-react';
 import classnames from 'classnames';
 
@@ -39,6 +39,11 @@ const FormSettings = observer(({ tab = BASIC, element, update, fields, handleClo
     retarget.showed = activateState;
     setShowedForm(!showedForm);
   };
+
+  useEffect(() => {
+    setShowedForm(retarget.showed);
+  },
+  [retarget.showed]);
 
   return (
     <div className={classnames({ 'lead-form': element.type === 'form', 'retarget-form': element.type === 'retargetForm' })}>
