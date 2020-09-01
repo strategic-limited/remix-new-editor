@@ -9,7 +9,6 @@ import FieldBuilder from '../form/FieldBuilder';
 import personalizerIcon from '../../public/static/svgImages/personalizer.svg';
 import { POPCORN_ELEMENT_TYPES } from '../../lib/constants/popcorn';
 
-// To-Do add icon
 const PersonalizerActivation = observer(({ kind, marginLeft, retarget }) => {
   const [showedForm, setShowedForm] = React.useState(true);
 
@@ -28,6 +27,7 @@ const PersonalizerActivation = observer(({ kind, marginLeft, retarget }) => {
     retarget.showed = activateState;
     setShowedForm(!activateState);
   };
+
   useEffect(() => {
     setShowedForm(retarget.showed);
   },
