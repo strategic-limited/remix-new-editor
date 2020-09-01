@@ -92,12 +92,12 @@ const TextToSpeech = observer(() => {
   };
 
   const onAddTextToken = useCallback((token) => {
-    const result = addToken(valueTextarea, token, caret);
+    const result = addToken(unwrapTokens(valueTextarea), token, caret);
     setValueTextarea(wrapTokens(result));
   }, [valueTextarea, caret]);
 
   const handleChange = useCallback((text, data) => {
-    setValueTextarea(data.text);
+    setValueTextarea(text);
     setCaret(data.caretOffset);
   }, []);
 
