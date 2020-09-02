@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { observer } from 'mobx-react';
 import classnames from 'classnames';
 
@@ -9,7 +9,6 @@ import { STYLES, FIELDS, INTEGRATIONS, BASIC } from '../../../lib/constants/popc
 import StylesTab from './tabs/StylesTab';
 import FieldsTab from './tabs/FieldsTab';
 import IntegrationsTab from './tabs/IntegrationsTab';
-import useProjectStore from '../../hooks/useProjectStore';
 
 const TabMap = {
   [STYLES]: StylesTab,
@@ -19,8 +18,6 @@ const TabMap = {
 
 const FormSettings = observer(({ tab = BASIC, element, update, fields, handleClose }) => {
   const Tab = TabMap[tab];
-  const [showedForm, setShowedForm] = React.useState(true);
-  const { retarget, kindRetarget } = useProjectStore();
 
   const handleChange = (value, options) => {
     let newOptions = { ...value };
@@ -30,33 +27,15 @@ const FormSettings = observer(({ tab = BASIC, element, update, fields, handleClo
     update(newOptions);
   };
 
-  const toggleDeactivate = (activateState) => {
-    if (activateState) {
-      retarget.start();
-    } else if (retarget && retarget.end) {
-      retarget.end();
-    }
-    retarget.showed = activateState;
-    setShowedForm(!showedForm);
-  };
-
-  useEffect(() => {
-    setShowedForm(retarget.showed);
-  },
-  [retarget.showed]);
-
   return (
     <div className={classnames({ 'lead-form': element.type === 'form', 'retarget-form': element.type === 'retargetForm' })}>
       {element && (element.popcornOptions || element.options) && (
         <Tab
-          kindRetarget={kindRetarget}
           type={element.type}
-          showedForm={showedForm}
           values={element.popcornOptions ?? element.options}
           onChange={(field, options) => handleChange(field, options)}
           fields={fields}
           closeModal={handleClose}
-          onClose={toggleDeactivate}
         />
       )}
     </div>

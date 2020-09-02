@@ -13,7 +13,6 @@ import {
   START,
   END,
 } from '../../../../lib/constants/popcorn';
-import { DEACTIVATE_LB } from '../../../../lib/constants/text-info';
 import { iconAlignmentAdvanced } from '../../../../lib/constants/settings/vrtext-element';
 import fonts from '../../../../lib/constants/fonts';
 import {
@@ -28,13 +27,10 @@ import useMediaStore from '../../../hooks/useMediaStore';
 
 const StylesTab = (options) => {
   const {
-    kindRetarget,
     values,
     fields,
     onChange,
     type,
-    showedForm,
-    onClose,
     checkValue,
     setError,
   } = options;
@@ -114,15 +110,6 @@ const StylesTab = (options) => {
           />
         </div>
       ) }
-      {type === POPCORN_ELEMENT_TYPES.RETARGET && (
-        <FieldBuilder
-          value={showedForm}
-          type="checkbox"
-          name="showedUI"
-          label={DEACTIVATE_LB[kindRetarget]}
-          onChange={() => onClose(!showedForm)}
-        />
-      )}
       <div className="brand-logo-container">
         <div className="upload-container">
           <FieldBuilder
@@ -321,10 +308,7 @@ Open Library
 };
 
 StylesTab.propTypes = {
-  kindRetarget: PropTypes.string,
   type: PropTypes.string.isRequired,
-  showedForm: PropTypes.bool,
-  onClose: PropTypes.func,
   values: PropTypes.shape({
     brandLogoSrc: PropTypes.string,
     backgroundImage: PropTypes.string,
@@ -420,11 +404,6 @@ StylesTab.propTypes = {
       default: PropTypes.number,
     }),
   }),
-};
-
-StylesTab.defaultProps = {
-  showedForm: false,
-  onClose: () => {},
 };
 
 export default withValidation(StylesTab);

@@ -27,7 +27,7 @@ const Canvas = observer(() => {
     runTextfill,
     isLoadingSequencer,
     retarget,
-    kindRetarget,
+    togglePersonalizer,
   } = projectStore;
 
   const {
@@ -91,8 +91,8 @@ const Canvas = observer(() => {
       <GuidelinesActivation marginLeft={style.margin && style.margin.split(' ')[1]} />
       <PersonalizerActivation
         marginLeft={style.margin && style.margin.split(' ')[1]}
-        kind={kindRetarget}
         retarget={retarget}
+        togglePersonalizer={togglePersonalizer}
       />
       <div style={{ ...style }} className="embed-wrapper">
         {hasGuidLines && <Guidelines />}

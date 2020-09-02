@@ -66,8 +66,12 @@ export default class ProjectStore extends BaseStore {
           this.popcorn.on('canplayall', () => {
             this.duration = (this.popcorn.duration() || 30) * SANTISECOND;
             this.isLoaded = true;
-            if (this.retarget && this.retarget.showed) {
-              this.addRetargetForm({ kind: POPCORN_ELEMENT_TYPES.LIST_BUILDER, noUndo: true });
+            if (this.retarget) {
+              this.addRetargetForm({
+                kind: this.retarget.kind,
+                showed: this.retarget.showed,
+                noUndo: true,
+              });
             }
           });
           this.popcorn.on('elementUpdated', (data) => {
@@ -233,9 +237,6 @@ export default class ProjectStore extends BaseStore {
     this.elements.map(event => this.popcorn.removeTrackEvent(event.id));
     this.setProjectData(projectData);
     this.attach(this.popcorn.target);
-    if (this.retarget && this.retarget.end) {
-      this.retarget.end();
-    }
     this.retarget = retarget;
     this.editElement(activeElementId);
     if (this.retarget && this.retarget.id === activeElementId) {
@@ -244,8 +245,10 @@ export default class ProjectStore extends BaseStore {
         // eslint-disable-next-line no-underscore-dangle
         this.retarget._update(this.retarget, this.retarget.options);
       }
-      if (this.retarget.start) {
+      if (this.retarget.showed) {
         this.retarget.start();
+      } else {
+        this.retarget.end();
       }
     }
     if (this.duration !== duration) {
@@ -356,15 +359,17 @@ export default class ProjectStore extends BaseStore {
   };
 
   @action
-  addRetargetForm = ({ kind, noUndo }) => {
-    if (!this.retarget || (this.retarget && !this.retarget.id)) {
+  addRetargetForm = ({ kind, showed, noUndo }) => {
+    if (!this.retarget || (this.retarget && !this.retarget.id) || !showed) {
       this.createRetargetForm(noUndo);
     }
     this.kindRetarget = kind;
     this.retarget.kindRetarget = this.kindRetarget;
     this.editElement(this.retarget.id);
-    this.retarget.start();
-    this.retarget.showed = true;
+    if (showed) {
+      this.retarget.start();
+    }
+    this.retarget.showed = showed;
     if (!noUndo) {
       this.modified = true;
     }
@@ -1659,4 +1664,17 @@ export default class ProjectStore extends BaseStore {
       opacity,
     });
   };
+
+  @action
+  togglePersonalizer = (showed) => {
+    this.modified = true;
+    this.setUndo();
+    this.retarget.showed = showed;
+
+    if (showed) {
+      this.retarget.start();
+    } else {
+      this.retarget.end();
+    }
+  }
 }
