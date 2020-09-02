@@ -21,7 +21,7 @@ import Recorder from './common/recorder/Recorder';
 import CallToAction from './media/CallToAction';
 import Giphy from './media/Giphy';
 
-import { twoKeysEvent, TWO_KEYS_EVENT_REMOVE } from '../lib/utils/twoKeysEvent';
+import { twoKeysEvent } from '../lib/utils/twoKeysEvent';
 import { CTRL, S, Y, Z } from '../lib/constants/keyCodes';
 
 import useProjectStore from './hooks/useProjectStore';
@@ -101,12 +101,6 @@ const Home = observer(() => {
     twoKeysEvent({ callBack: saveProject, codes: [CTRL, S] });
     twoKeysEvent({ callBack: undo, codes: [CTRL, Z] });
     twoKeysEvent({ callBack: redo, codes: [CTRL, Y] });
-
-    return () => {
-      twoKeysEvent({ action: TWO_KEYS_EVENT_REMOVE });
-      twoKeysEvent({ action: TWO_KEYS_EVENT_REMOVE });
-      twoKeysEvent({ action: TWO_KEYS_EVENT_REMOVE });
-    };
   }, []);
 
   const asyncHero = useAsync(
