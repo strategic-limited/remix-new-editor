@@ -28,7 +28,9 @@ const IconElement = React.forwardRef(({ item, ...rest }, ref) => {
     if (item.kind === ASSET_TYPES.VOICE
       || item.kind === ASSET_TYPES.VIDEO
       || item.kind === ASSET_TYPES.AUDIO) {
-      return item.kind;
+      let title = item.kind;
+      title = item.kind[0].toUpperCase() + item.kind.slice(1);
+      return title;
     }
 
     if (item.type === POPCORN_ELEMENT_TYPES.SOCIAL) {
