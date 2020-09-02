@@ -365,6 +365,7 @@ export default class ProjectStore extends BaseStore {
     }
     this.kindRetarget = kind;
     this.retarget.kindRetarget = this.kindRetarget;
+    this.retarget.kind = kind;
     this.editElement(this.retarget.id);
     if (showed) {
       this.retarget.start();
