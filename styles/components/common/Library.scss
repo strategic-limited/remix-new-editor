@@ -23,7 +23,8 @@
     color: $white;
   }
 
-  &-audio {
+  &-audio,
+  &-voice {
     @include max-w(1450px) {
       .library__audio-toolbar {
         position: relative;
