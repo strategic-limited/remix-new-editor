@@ -32,7 +32,14 @@
     margin: 0;
     margin-bottom: 1rem;
     font-size: $defaultFontSize;
-    line-height: 1.0625rem;
+    line-height: $defaultLineHeight;
+  }
+
+  &__info {
+    font-size: $defaultFontSize;
+    color: $secondary-color;
+    margin: 0.2rem 0 1rem;
+    line-height: 1;
   }
 
   &__textarea.multiline {
@@ -41,8 +48,6 @@
   }
 
   &__textarea {
-    margin-bottom: 1rem;
-
     &-input {
       background: $sidebr-bg;
     }
