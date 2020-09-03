@@ -17,6 +17,7 @@ import svgAudioIcon from '../../../../public/static/images/media/icon-audio.svg'
 
 const IconElement = React.forwardRef(({ item, ...rest }, ref) => {
   const icon = useMemo(() => {
+    // ToDO add icons for voice and personalized voice
     if (item.kind === ASSET_TYPES.AUDIO) {
       return svgAudioIcon;
     }
