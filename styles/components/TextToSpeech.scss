@@ -35,14 +35,19 @@
     line-height: 1.0625rem;
   }
 
+  &__info {
+    font-size: $defaultFontSize;
+    color: $secondary-color;
+    margin: 0.2rem 0 1rem;
+    line-height: 1;
+  }
+
   &__textarea.multiline {
     height: 9.3125rem;
     margin-bottom: 0;
   }
 
   &__textarea {
-    margin-bottom: 1rem;
-
     &-input {
       background: $sidebr-bg;
     }
