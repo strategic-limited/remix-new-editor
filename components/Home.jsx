@@ -90,14 +90,14 @@ const Home = observer(() => {
     }
   }, [shouldShowTGModal, pathname, project, remix, push]);
 
+  const saveProject = () => checkAndSave({
+    changeRadioButton, showProducePanel, closeAllWindows, setInitialView,
+  });
+
+  const undo = () => undoRedoAction(true);
+  const redo = () => undoRedoAction(false);
+
   React.useEffect(() => {
-    const saveProject = () => checkAndSave({
-      changeRadioButton, showProducePanel, closeAllWindows, setInitialView,
-    });
-
-    const undo = () => undoRedoAction(true);
-    const redo = () => undoRedoAction(false);
-
     twoKeysEvent({ callBack: saveProject, codes: [CTRL, S] });
     twoKeysEvent({ callBack: undo, codes: [CTRL, Z] });
     twoKeysEvent({ callBack: redo, codes: [CTRL, Y] });
