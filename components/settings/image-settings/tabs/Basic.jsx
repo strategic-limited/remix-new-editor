@@ -58,7 +58,7 @@ const Basic = ({ values, fields, onChange, handleClose }) => {
             labelClassName="image-settings__label--input"
             className="image-settings__field"
           />
-          {!values.blendModeImage && (
+          {values.kind !== popcornConstants.BLEND_MODE && (
             <FieldBuilder
               label={fields[popcornConstants.CALL_NOTIFY_ADDRESS].label}
               type={fields[popcornConstants.CALL_NOTIFY_ADDRESS].type}
@@ -96,7 +96,7 @@ const Basic = ({ values, fields, onChange, handleClose }) => {
         </div>
       </div>
 
-      {!values.blendModeImage && (
+      {values.kind !== popcornConstants.BLEND_MODE && (
         <div className="image-settings__block">
           <div className="image-settings__cell--first">
             <FieldBuilder
@@ -211,7 +211,7 @@ Basic.propTypes = {
     [popcornConstants.CALL_NOTIFY_ADDRESS]: PropTypes.string,
     [popcornConstants.ROTATION]: PropTypes.number,
     [popcornConstants.CORNER_RADIUS]: PropTypes.bool,
-    blendModeImage: PropTypes.bool,
+    kind: PropTypes.string,
   }),
   onChange: PropTypes.func.isRequired,
   handleClose: PropTypes.func.isRequired,

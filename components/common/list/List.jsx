@@ -4,7 +4,7 @@ import { observer } from 'mobx-react';
 
 import PropTypes from '../../../lib/PropTypes';
 import { perPage } from '../../../lib/constants/library';
-import { MEDIA_TYPES } from '../../../lib/constants/popcorn';
+import { MEDIA_TYPES, POPCORN_ELEMENT_TYPES } from '../../../lib/constants/popcorn';
 
 import useProjectStore from '../../hooks/useProjectStore';
 
@@ -36,7 +36,7 @@ const List = observer((
     try {
       if (projectElement) {
         if (blendModeImage) {
-          item.blendModeImage = blendModeImage;
+          item.kind = POPCORN_ELEMENT_TYPES.BLEND_MODE;
         }
         await addData(item);
       } else {
