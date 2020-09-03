@@ -141,7 +141,7 @@ const PopcornElements = observer(({ width }) => {
     let { popcornOptions: { end } } = element;
 
     if (kind === ASSET_TYPES.PERSONALIZED_VOICE) {
-      end = cols / fractionalNumber > 1 ? cols / fractionalNumber : 1;
+      end = start + (cols / fractionalNumber > 1 ? cols / fractionalNumber : 1);
     }
 
     const layer = layers.find(item => item.id === element.track);
