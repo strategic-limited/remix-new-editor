@@ -917,6 +917,7 @@ export default class ProjectStore extends BaseStore {
             end: null,
             zindex: null,
             duration: trackEvent.popcornOptions.end - trackEvent.popcornOptions.start,
+            blendModeImage: makeTemplate.blendModeImage,
           };
           return this.createNewElement(item);
         });
