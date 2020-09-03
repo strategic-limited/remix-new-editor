@@ -24,9 +24,18 @@
     color: $white;
   }
 
+  &__header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 2.1rem;
+    background: $scrollbarColor;
+    color: $secondary-color;
+    text-transform: uppercase;
+  }
+
   &__body {
     max-height: 100%;
-    flex: 1;
     padding: 1.43rem 2.6rem 1.68rem 1.75rem;
   }
 }
@@ -167,7 +176,6 @@
 @media screen and (max-width: 1200px) {
   .lower-thirds-content__item {
     width: 100%;
-    margin: 0;
   }
 }
 
