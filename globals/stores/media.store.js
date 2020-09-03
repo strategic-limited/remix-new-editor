@@ -435,11 +435,11 @@ export default class Media extends BaseStore {
 
   @computed
   get voiceProvidersInfo() {
-    const providersInfo = {};
-    providersInfo[LIBRARY_KEYS.VOICE] = this.providersConfiguration[LIBRARY_KEYS.VOICE];
-    // eslint-disable-next-line max-len
-    providersInfo[LIBRARY_KEYS.PERSONALIZED_VOICE] = this.providersConfiguration[LIBRARY_KEYS.PERSONALIZED_VOICE];
-    return providersInfo;
+    return {
+      [LIBRARY_KEYS.VOICE]: this.providersConfiguration[LIBRARY_KEYS.VOICE],
+      [LIBRARY_KEYS.PERSONALIZED_VOICE]:
+        this.providersConfiguration[LIBRARY_KEYS.PERSONALIZED_VOICE],
+    };
   }
 
   constructor(props) {

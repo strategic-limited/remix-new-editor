@@ -20,6 +20,8 @@ import { ASSET_TYPES } from '../../../lib/constants/media';
 import { getTransitionButtons } from '../../../lib/utils/timeline';
 import TransitionButton from './TransitionButton';
 
+const fractionalNumber = 3000;
+
 const PopcornElements = observer(({ width }) => {
   const projectStore = useProjectStore();
 
@@ -139,7 +141,7 @@ const PopcornElements = observer(({ width }) => {
     let { popcornOptions: { end } } = element;
 
     if (kind === ASSET_TYPES.PERSONALIZED_VOICE) {
-      end = cols / 3000 > 1 ? cols / 3000 : 1;
+      end = cols / fractionalNumber > 1 ? cols / fractionalNumber : 1;
     }
 
     const layer = layers.find(item => item.id === element.track);
