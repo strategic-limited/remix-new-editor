@@ -8,8 +8,8 @@
 }
 
 .layout-container {
-  .MuiIconButton-colorSecondary {
-    &:hover {
+  .MuiRadio-colorSecondary {
+    &.Mui-checked:hover, &:hover {
       background-color: rgba(245, 0, 87, 0.1);
     }
   }
