@@ -27,7 +27,7 @@ const Canvas = observer(() => {
     runTextfill,
     isLoadingSequencer,
     retarget,
-    togglePersonalizer,
+    toggleViewPersonalizer,
   } = projectStore;
 
   const {
@@ -89,11 +89,13 @@ const Canvas = observer(() => {
   return (
     <div ref={ref} className={classnames('stager-wrapper', { 'stager-wrapper-big': !isTimelineOpen })}>
       <GuidelinesActivation marginLeft={style.margin && style.margin.split(' ')[1]} />
-      <PersonalizerActivation
-        marginLeft={style.margin && style.margin.split(' ')[1]}
-        retarget={retarget}
-        togglePersonalizer={togglePersonalizer}
-      />
+      { retarget && retarget.showed ? (
+        <PersonalizerActivation
+          marginLeft={style.margin && style.margin.split(' ')[1]}
+          retarget={retarget}
+          togglePersonalizer={toggleViewPersonalizer}
+        />
+      ) : null}
       <div style={{ ...style }} className="embed-wrapper">
         {hasGuidLines && <Guidelines />}
 

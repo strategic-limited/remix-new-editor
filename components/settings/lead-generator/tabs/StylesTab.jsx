@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { observer } from 'mobx-react';
 
 import PropTypes from '../../../../lib/PropTypes';
 
@@ -13,6 +14,7 @@ import {
   START,
   END,
 } from '../../../../lib/constants/popcorn';
+import { DEACTIVATE_LB } from '../../../../lib/constants/text-info';
 import { iconAlignmentAdvanced } from '../../../../lib/constants/settings/vrtext-element';
 import fonts from '../../../../lib/constants/fonts';
 import {
@@ -24,8 +26,9 @@ import { TYPES } from '../../../../lib/constants/validator';
 import withValidation from '../../../hoc/withValidation';
 import { ASSET_TYPES } from '../../../../lib/constants/media';
 import useMediaStore from '../../../hooks/useMediaStore';
+import useProjectStore from '../../../hooks/useProjectStore';
 
-const StylesTab = (options) => {
+const StylesTab = observer((options) => {
   const {
     values,
     fields,
@@ -39,6 +42,9 @@ const StylesTab = (options) => {
 
   const { openAnimation } = useUIStore();
   const { openCropper } = useModalStore();
+  const { retarget, togglePersonalizer } = useProjectStore();
+
+  const showed = React.useMemo(() => retarget.showed, [retarget.showed]);
 
   const onUploadedImage = (image, option) => {
     onChange({ [option]: image.url || image });
@@ -110,6 +116,15 @@ const StylesTab = (options) => {
           />
         </div>
       ) }
+      {type === POPCORN_ELEMENT_TYPES.RETARGET && (
+        <FieldBuilder
+          value={!showed}
+          type="checkbox"
+          name="showedUI"
+          label={DEACTIVATE_LB[retarget.kind]}
+          onChange={() => togglePersonalizer(!showed)}
+        />
+      )}
       <div className="brand-logo-container">
         <div className="upload-container">
           <FieldBuilder
@@ -305,10 +320,11 @@ Open Library
       </div>
     </div>
   );
-};
+});
 
 StylesTab.propTypes = {
   type: PropTypes.string.isRequired,
+  onClose: PropTypes.func,
   values: PropTypes.shape({
     brandLogoSrc: PropTypes.string,
     backgroundImage: PropTypes.string,
