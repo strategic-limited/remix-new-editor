@@ -1,4 +1,4 @@
-import React, {useCallback, useEffect, useRef, useState} from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { observer } from 'mobx-react';
 import videojs from 'video.js';
 import { ClipLoader } from 'react-spinners';
@@ -58,44 +58,15 @@ export default observer(({ options: { type, useAudio }, handleClose }) => {
     if (videoRef.current && useAudio !== undefined && type) {
       player = videojs(videoRef.current, config);
 
-      // setTimeout(() => {
-      //   const recorder = player.record();
-      //   recorder.start();
-      // }, 8000);
-      //
-      // setTimeout(() => {
-      //   const recorder = player.record();
-      //   recorder.stop();
-      // }, 12000);
-
       player.on('deviceReady', () => {
         setShowHiddenButton(true);
       });
 
-      player.on('startRecord', (e) => {
-        // const recorder = player.record();
-        // recorder.pause();
-        // setTimeout(() => {
-        //   recorder.start();
-        // }, 3000);
-      });
-
-      player.recordToggle.on('click', (e) => {
-        // e.preventDefault();
-        // console.log(e);
-        // const recorder = player.record();
-        // recorder.start();
-        // if (recorder.isRecording()) {
-        //   recorder.stop();
-        // }
-        // if (!recorder.isRecording()) {
-        //   sleep();
-        //   console.log("if")
-        //   recorder.stop();
-        // } else {
-        //   console.log("else");
-        //   recorder.stop();
-        // }
+      player.recordToggle.on('click', () => {
+        const recorder = player.record();
+        if (!recorder.isRecording() && !showHiddenButton) {
+          setShowHiddenButton(true);
+        }
       });
 
       player.on('volumechange', () => {
