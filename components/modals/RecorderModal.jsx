@@ -143,7 +143,7 @@ export default observer(({ options: { type, useAudio }, handleClose }) => {
     const recorder = player.record();
     const { title } = document;
     setTime(timeOut / 1000);
-    document.title = `${title} (${timeOut / 1000})`;
+    document.title = `${title} (record ${timeOut / 1000})`;
 
     const interval = setInterval(() => {
       setTime(value => {
@@ -153,7 +153,7 @@ export default observer(({ options: { type, useAudio }, handleClose }) => {
           setShowHiddenButton(false);
           return clearInterval(interval);
         }
-        document.title = `${title} (${value - 1})`;
+        document.title = `${title} (record ${value - 1})`;
         return value - 1;
       });
     }, [1000]);
