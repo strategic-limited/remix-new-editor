@@ -1,24 +1,26 @@
 import React, { Fragment, useState } from 'react';
 import SVGInline from 'react-svg-inline';
 
-import PropTypes from '../../../../lib/PropTypes';
-import { LIBRARY_TABS } from '../../../../lib/constants/library';
-import * as popcornConstants from '../../../../lib/constants/popcorn';
-import { EXTRA_MENU } from '../../../../lib/constants/imageEditor/tuiEditor';
+import DropButton from '../../../media/DropButton';
+import FieldBuilder from '../../../form/FieldBuilder';
+import SetAsDefaultCheckbox from '../../default-settings/SetAsDefaultCheckbox';
 
 import useUIStore from '../../../hooks/useUIStore';
-import useProjectStore from '../../../hooks/useProjectStore';
 import useUserStore from '../../../hooks/useUserStore';
+import useModalStore from '../../../hooks/useModalStore';
+import useProjectStore from '../../../hooks/useProjectStore';
 
-import FieldBuilder from '../../../form/FieldBuilder';
+import { FEATURES } from '../../../../lib/constants/features';
+import { LIBRARY_TABS } from '../../../../lib/constants/library';
+import * as popcornConstants from '../../../../lib/constants/popcorn';
+import { TUI_IMAGE_EDITOR_MODAL } from '../../../../lib/constants/modals';
+import { INITIAL_VALUES } from '../../../../lib/constants/settings/image';
+import { EXTRA_MENU } from '../../../../lib/constants/imageEditor/tuiEditor';
 
 import arrowIcon from '../../../../public/static/images/arrow-red.svg';
 
-import { INITIAL_VALUES } from '../../../../lib/constants/settings/image';
-import { FEATURES } from '../../../../lib/constants/features';
-import useModalStore from '../../../hooks/useModalStore';
-import { TUI_IMAGE_EDITOR_MODAL } from '../../../../lib/constants/modals';
-import DropButton from '../../../media/DropButton';
+import PropTypes from '../../../../lib/PropTypes';
+
 
 const Basic = ({ values, fields, onChange, handleClose }) => {
   const [isLoading, setIsLoading] = useState(false);
@@ -125,6 +127,7 @@ const Basic = ({ values, fields, onChange, handleClose }) => {
           name={popcornConstants.START}
           onChange={onChange}
           className="image-settings__time"
+          element={values}
         />
         <FieldBuilder
           label={fields[popcornConstants.END].label}
@@ -133,6 +136,7 @@ const Basic = ({ values, fields, onChange, handleClose }) => {
           name={popcornConstants.END}
           onChange={onChange}
           className="image-settings__time"
+          element={values}
         />
         <div className="image-settings__btn--block image-settings__btn--transition">
           <p>Transition</p>
@@ -158,7 +162,7 @@ const Basic = ({ values, fields, onChange, handleClose }) => {
           label={fields[popcornConstants.CORNER_RADIUS].label}
           type={fields[popcornConstants.CORNER_RADIUS].type}
           value={
-            values[popcornConstants.CORNER_RADIUS] || fields[popcornConstants.CORNER_RADIUS].default
+            values[popcornConstants.CORNER_RADIUS] ?? fields[popcornConstants.CORNER_RADIUS].default
           }
           name={popcornConstants.CORNER_RADIUS}
           onChange={onChange}
@@ -184,6 +188,15 @@ const Basic = ({ values, fields, onChange, handleClose }) => {
           </div>
         </div>
       </div>
+      <FieldBuilder
+        label={fields[popcornConstants.FILL].label}
+        type={fields[popcornConstants.FILL].type}
+        value={values[popcornConstants.FILL]}
+        name={popcornConstants.FILL}
+        onChange={onChange}
+        floatClassName="image-settings__checkbox"
+      />
+      <SetAsDefaultCheckbox />
     </Fragment>
   );
 };

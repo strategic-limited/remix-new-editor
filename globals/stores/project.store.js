@@ -2,6 +2,7 @@ import { observable, action, computed, reaction, runInAction, toJS } from 'mobx'
 import arrayMove from 'array-move';
 import size from 'lodash/size';
 
+import Router from 'next/router';
 import BaseStore from './base.store';
 import { emitter, emitterActions } from '../../lib/mitt/emitter';
 import blendModeConstants from '../../lib/constants/blendMode';
@@ -11,10 +12,12 @@ import {
   SEQUENCER,
   POPCORN_ELEMENT_TYPES,
   CARET_NAMES,
+  SOCIAL_TYPES,
 } from '../../lib/constants/popcorn';
-import { isLayerFulfilled } from '../../lib/utils/project';
+import { isLayerFulfilled, validateBeforeSave } from '../../lib/utils/project';
 import { NONE_CLASS, ANIMATION_TYPES } from '../../lib/constants/animations';
 import { DEFAULT_OPTIONS } from '../../lib/constants/settings/retarget-settings';
+import { FB_PLUGINS } from '../../lib/constants/settings/social';
 
 import {
   SANTISECOND,
@@ -25,16 +28,20 @@ import {
   DEFAULT_ITEM,
   SOCIALS,
   MAX_DURATION,
+  ALLOWED_SAVE_AS,
 } from '../../lib/constants/project';
 
 import MediaTypeDetector from '../../lib/utils/mediaTypeDetector';
 import { getCustomVarsFromMediaArr } from '../../lib/utils/tokens-helper';
 import { NUMBER_OF_STEPS } from '../../lib/constants/actions';
-import { showInfo } from '../../lib/services/alertService';
+import { showError, showInfo } from '../../lib/services/alertService';
 import {
   FORM_ONE_LG,
   WARNING_OPACITY,
 } from '../../lib/constants/text-info';
+import { radioButton } from '../../lib/constants/windowsLogics';
+import { ACTION_MAKE_COPY, ACTION_WATCH_VIDEO, PRODUCE_TABS } from '../../lib/constants/ui';
+import { ROUTES } from '../../lib/constants/routing';
 import { video360prefix } from '../../lib/constants/settings/video';
 
 const caretNames = Object.values(CARET_NAMES);
@@ -61,6 +68,9 @@ export default class ProjectStore extends BaseStore {
           this.popcorn.on('canplayall', () => {
             this.duration = (this.popcorn.duration() || 30) * SANTISECOND;
             this.isLoaded = true;
+            if (this.retarget && this.retarget.showed) {
+              this.addRetargetForm({ kind: POPCORN_ELEMENT_TYPES.LIST_BUILDER, noUndo: true });
+            }
           });
           this.popcorn.on('elementUpdated', (data) => {
             const { element, options } = data;
@@ -190,6 +200,11 @@ export default class ProjectStore extends BaseStore {
 
   @observable retarget = null;
 
+  @observable pluginDefaults = {
+    [POPCORN_ELEMENT_TYPES.TEXT]: {},
+    [POPCORN_ELEMENT_TYPES.IMAGE]: {},
+  };
+
   getPersonalization = () => getCustomVarsFromMediaArr(this.projectData.media);
 
   generateUid = () => `${Date.now()}/${Math.random()}/${Date.now() * Math.random()}`;
@@ -249,15 +264,17 @@ export default class ProjectStore extends BaseStore {
   };
 
   setElementOptions = async (item) => {
-    const { track } = item || {};
-    const options = {};
+    const { track, type } = item || {};
+    const options = this.pluginDefaults && this.pluginDefaults[type]
+      ? this.pluginDefaults[type].popcornOptions || {} : {};
     options.start = item.start || (Math.ceil(this.time) / SANTISECOND);
     const duration = item.duration || DEFAULT_DURATION;
     options.end = item.end || (options.start + duration);
     options.id = `0.${this.generateUid()}`;
     options.zindex = track && track.order ? MAX_ZINDEX - track.order : MAX_ZINDEX;
     options.opacity = 100;
-    switch (item.type) {
+
+    switch (type) {
       case SEQUENCER: {
         this.isLoadingSequencer = true;
         if (item.is360 && this.userStore.video360Enabled) {
@@ -309,6 +326,10 @@ export default class ProjectStore extends BaseStore {
         }
         break;
       }
+      case POPCORN_ELEMENT_TYPES.IMAGE: {
+        options.src = item.src;
+        break;
+      }
       default:
         break;
     }
@@ -318,8 +339,10 @@ export default class ProjectStore extends BaseStore {
   isElementWithSettings = (type) => !NO_SETTINGS_ELEMENT_TYPES.some(e => e === type);
 
   @action
-  createRetargetForm = () => {
-    this.setUndo();
+  createRetargetForm = (noUndo) => {
+    if (!noUndo) {
+      this.setUndo();
+    }
     const popcornFunctions = window.Popcorn.compositions.retargetForm();
     const manifest = window.Popcorn.manifest.retargetForm;
     let options;
@@ -353,16 +376,18 @@ export default class ProjectStore extends BaseStore {
   };
 
   @action
-  addRetargetForm = ({ kind }) => {
+  addRetargetForm = ({ kind, noUndo }) => {
     if (!this.retarget || (this.retarget && !this.retarget.id)) {
-      this.createRetargetForm();
+      this.createRetargetForm(noUndo);
     }
     this.kindRetarget = kind;
     this.retarget.kindRetarget = this.kindRetarget;
     this.editElement(this.retarget.id);
     this.retarget.start();
     this.retarget.showed = true;
-    this.modified = true;
+    if (!noUndo) {
+      this.modified = true;
+    }
   };
 
   @action
@@ -391,6 +416,22 @@ export default class ProjectStore extends BaseStore {
   releaseKindRetarget = () => {
     this.kindRetarget = null;
   };
+
+  @action
+  updateDefaultsPlugin = (options) => {
+    if (!this.element || !ALLOWED_SAVE_AS.some(type => type === this.element.type)) {
+      return;
+    }
+    const { type } = this.element;
+
+    if (this.pluginDefaults[type].id === this.activeElementId) {
+      this.pluginDefaults[type].popcornOptions = {
+        ...this.pluginDefaults[type].popcornOptions,
+        ...options,
+        id: null,
+      };
+    }
+  }
 
   @action
   findAndUpdate = (elementId, options = {}) => {
@@ -422,6 +463,7 @@ export default class ProjectStore extends BaseStore {
       });
       this.updateElement(elementId, options);
       this.updatePopcorn(elementId, options);
+      this.updateDefaultsPlugin(options);
     }
   };
 
@@ -429,7 +471,7 @@ export default class ProjectStore extends BaseStore {
   updateElement = (elementId, options) => {
     // we need to update the elements, if the user updates the start,
     // end or animation, this is necessary to rerender the elements
-    const { start, end, animation, title, duration, htmlText, loop } = options;
+    const { start, end, animation, title, duration, htmlText, loop, type } = options;
     this.elements = this.elements.map(element => {
       if (element.id === elementId) {
         const newOptions = {};
@@ -453,6 +495,14 @@ export default class ProjectStore extends BaseStore {
         }
         if (htmlText !== undefined) {
           newOptions.htmlText = htmlText;
+        }
+        if (type !== undefined && type !== element.popcornOptions.type) {
+          newOptions.type = type;
+          Object.values(SOCIAL_TYPES).forEach(item => {
+            if (item === type) {
+              newOptions.title = FB_PLUGINS[item].title;
+            }
+          });
         }
         if (size(newOptions) > 0) {
           element.popcornOptions = {
@@ -485,7 +535,8 @@ export default class ProjectStore extends BaseStore {
     const elementId = (element && element.id) || element;
     element = typeof element === 'string' ? this.getElementById(elementId) : element;
 
-    if (options.start !== undefined || options.end !== undefined) {
+    if (options.start !== undefined || options.end !== undefined
+      || Object.values(SOCIAL_TYPES).some(t => t === element.popcornOptions.type)) {
       this.popcorn.removeTrackEvent(elementId);
       element.popcornOptions = { ...element.popcornOptions, ...options };
       this.popcorn[element.type](element.popcornOptions);
@@ -576,7 +627,6 @@ export default class ProjectStore extends BaseStore {
     }
   };
 
-
   generatePopcornObject = () => {
     let popcornObject = {};
     this.projectData.media.forEach((currentMedia) => {
@@ -657,6 +707,28 @@ export default class ProjectStore extends BaseStore {
   };
 
   @action
+  moveFormFields = (oldIndex, newIndex, type) => {
+    this.setUndo();
+    let newElementFields;
+    if (type === POPCORN_ELEMENT_TYPES.LEAD_GENERATOR) {
+      this.projectData.media.forEach((media) => {
+        media.tracks.forEach(track => {
+          track.trackEvents.forEach(elem => {
+            if (elem.type === type) {
+              newElementFields = [...elem.popcornOptions.elements];
+              newElementFields = arrayMove(newElementFields, oldIndex, newIndex);
+            }
+          });
+        });
+      });
+    } else {
+      newElementFields = [...this.retarget.options.elements];
+      newElementFields = arrayMove(newElementFields, oldIndex, newIndex);
+    }
+    this.findAndUpdate(this.activeElementId, { elements: newElementFields });
+  };
+
+  @action
   playPause = () => {
     if (!this.isLoaded) {
       return;
@@ -703,10 +775,9 @@ export default class ProjectStore extends BaseStore {
       this.item.description = result.description;
       this.item.remixedFrom = result.project._id;
       this.remixedFromUrl = `${window.location.protocol}//${this.common.self}/edit?project=${result._id}`;
-      // eslint-disable-next-line no-underscore-dangle
       this.setProjectData(JSON.parse(result.project.data));
       if (result.project && result.project.retargetForm) {
-        this.retarget = this.item.project.retargetForm;
+        this.retarget = this.item.project.retargetForm || result.project.retargetForm;
       }
       if (result.project && result.project.allowedSocials) {
         this.item.allowedSocials = this.item.project.allowedSocials;
@@ -1219,6 +1290,59 @@ export default class ProjectStore extends BaseStore {
   };
 
   @action
+  checkAndSave = async ({
+    changeRadioButton,
+    showProducePanel,
+    closeAllWindows,
+    setInitialView,
+    actionType,
+    afterSave,
+  }) => {
+    try {
+      const errors = validateBeforeSave(this.item);
+      if (errors) {
+        switch (true) {
+          case errors.title: {
+            changeRadioButton(radioButton.BOTTOM);
+            return showProducePanel({ tab: PRODUCE_TABS.SETTINGS });
+          }
+          default: {
+            return showError('The project is not valid.');
+          }
+        }
+      } else {
+        closeAllWindows();
+        const project = await this.save();
+        if (!this.modified) {
+          if (actionType === ACTION_MAKE_COPY) {
+            afterSave(`/edit?remix=${this.item._id}`);
+          }
+          if (actionType === ACTION_WATCH_VIDEO) {
+            afterSave(this.item.url);
+          }
+        }
+        if (project && project._id) {
+          Router.push(
+            {
+              pathname: ROUTES.edit,
+              query: {
+                project: project._id,
+              },
+            },
+            undefined,
+            {
+              shallow: true,
+            },
+          );
+          setInitialView();
+        }
+      }
+    } catch (e) {
+      showError(e.message);
+    }
+  }
+
+  @action
   invalidateFbCache = (url) => this.request(
     '/api/makes/update-fb-cache', {
       method: 'POST',
@@ -1343,6 +1467,21 @@ export default class ProjectStore extends BaseStore {
 
     return currentElement;
   }
+
+  @action
+  setAsDefault = (reset) => {
+    if (!this.element || !ALLOWED_SAVE_AS.some(type => type === this.element.type)) {
+      return;
+    }
+    if (reset) {
+      this.pluginDefaults[this.element.type] = {};
+      return;
+    }
+    this.pluginDefaults[this.element.type] = {
+      id: this.activeElementId,
+      popcornOptions: { ...this.element.popcornOptions, id: null, src: null },
+    };
+  };
 
   getElementById(id) {
     return this.popcornElements.find(element => element.id === id);

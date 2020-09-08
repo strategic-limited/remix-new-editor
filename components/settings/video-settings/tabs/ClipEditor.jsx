@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState, Fragment } from 'react';
 import { observer } from 'mobx-react';
 import SVGInline from 'react-svg-inline';
 
@@ -15,6 +15,7 @@ import FieldBuilder from '../../../form/FieldBuilder';
 
 import videoIcon from '../../../../public/static/images/media/icon-video.svg';
 import audioIcon from '../../../../public/static/images/media/icon-audio-2.svg';
+import fillIcon from '../../../../public/static/images/fill.svg';
 import Is360 from '../components/Is360';
 
 const ClipEditor = observer(({ values, fields, element, onChange }) => {
@@ -33,7 +34,7 @@ const ClipEditor = observer(({ values, fields, element, onChange }) => {
     contentType,
   } = values;
 
-  const { isAudio, isVideo } = useProjectStore();
+  const { isAudio, isVideo, duration: timelineDuration, updateVideoDuration } = useProjectStore();
   const { video360Enabled } = useUserStore();
   const [videoOut, setVideoOut] = useState(end - start + from);
   const [fadeInMax, setFadeInMax] = useState();
@@ -102,22 +103,36 @@ const ClipEditor = observer(({ values, fields, element, onChange }) => {
   }, [volume, mute, element.id]);
 
   const changeFrom = useCallback((field) => {
-    const value = field.from;
+    let value;
+    if (typeof field === 'number') {
+      value = field;
+    } else {
+      value = field.from;
+    }
     if (value < (end - start + from)) {
-      onChange(field);
+      onChange({ from: value });
       onChange({ end: +(end - value + from).toFixed(2) });
     } else {
-      onChange({ from });
-      onChange({ end });
+      onChange({ from: videoOut - 1 });
+      onChange({ end: start + 1 });
     }
   }, [start, end, from]);
 
-  const changeOut = useCallback((field) => {
-    const value = field.out;
-    if (value < duration && value > from) {
-      onChange({ end: +(start + value - from).toFixed(2) });
+  const changeOut = useCallback(async (field) => {
+    let value;
+    if (typeof field === 'number') {
+      value = field;
     } else {
-      onChange({ end });
+      value = field.out;
+    }
+    if (value < duration && value > from) {
+      const newEnd = +(start + value - from).toFixed(2);
+      if (newEnd * 100 > timelineDuration) {
+        await updateVideoDuration(newEnd);
+      }
+      onChange({ end: newEnd });
+    } else {
+      onChange({ end: start + 1 });
     }
   }, [start, end, duration]);
 
@@ -171,7 +186,7 @@ const ClipEditor = observer(({ values, fields, element, onChange }) => {
         />
         <FieldBuilder
           label="Out"
-          type={fields[popcornConstants.END].type}
+          type={fields[popcornConstants.DURATION].type}
           value={videoOut}
           name="out"
           onChange={changeOut}
@@ -181,21 +196,37 @@ const ClipEditor = observer(({ values, fields, element, onChange }) => {
       <div className="video-settings__block">
         <div className="video-settings__block-checkboxes">
           {!isAudio(element) && (
-            <div className="video-settings__block-element">
-              <SVGInline
-                className="video-settings__icon"
-                svg={videoIcon}
-                cleanup={['title']}
-              />
-              <FieldBuilder
-                label={fields[popcornConstants.HIDDEN].label}
-                type={fields[popcornConstants.HIDDEN].type}
-                value={hidden !== undefined
-                  ? !hidden : !fields[popcornConstants.HIDDEN].default}
-                name={popcornConstants.HIDDEN}
-                onChange={changeHidden}
-              />
-            </div>
+            <Fragment>
+              <div className="video-settings__block-element">
+                <SVGInline
+                  className="video-settings__icon"
+                  svg={videoIcon}
+                  cleanup={['title']}
+                />
+                <FieldBuilder
+                  label={fields[popcornConstants.HIDDEN].label}
+                  type={fields[popcornConstants.HIDDEN].type}
+                  value={hidden !== undefined
+                    ? !hidden : !fields[popcornConstants.HIDDEN].default}
+                  name={popcornConstants.HIDDEN}
+                  onChange={changeHidden}
+                />
+              </div>
+              <div className="video-settings__block-element">
+                <SVGInline
+                  className="video-settings__icon"
+                  svg={fillIcon}
+                  cleanup={['title']}
+                />
+                <FieldBuilder
+                  label={fields[popcornConstants.FILL].label}
+                  type={fields[popcornConstants.FILL].type}
+                  value={values[popcornConstants.FILL]}
+                  name={popcornConstants.FILL}
+                  onChange={onChange}
+                />
+              </div>
+            </Fragment>
           )}
           <div className="video-settings__block-element">
             <SVGInline
@@ -249,7 +280,9 @@ const ClipEditor = observer(({ values, fields, element, onChange }) => {
           value={start || fields[popcornConstants.START].default}
           name={popcornConstants.START}
           onChange={onChange}
+          onEnter={onChange}
           className="video-settings__time"
+          element={values}
         />
         <FieldBuilder
           label={fields[popcornConstants.END].label}
@@ -257,7 +290,9 @@ const ClipEditor = observer(({ values, fields, element, onChange }) => {
           value={end}
           name={popcornConstants.END}
           onChange={onChange}
+          onEnter={onChange}
           className="video-settings__time"
+          element={values}
         />
       </div>
 
