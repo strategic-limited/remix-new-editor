@@ -89,7 +89,8 @@
 @import "components/canvas/Canvas";
 @import "components/canvas/SizeSelector";
 
-.flex-end {
-  width: 100%;
-  justify-content: flex-end;
+@font-face {
+  font-family: "Proxima Nova";
+  src: url("/static/fonts/ProximaNova/ProximaNova-Regular.ttf");
+  src: url("/static/fonts/ProximaNova/ProximaNova-Regular.woff");
 }
