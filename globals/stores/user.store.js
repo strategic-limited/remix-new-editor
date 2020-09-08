@@ -137,7 +137,8 @@ export default class UserStore {
   }
 
   @computed
-  get connectEnabled() {
-    return this.isfeatureEnabled(FEATURES.CONNECT);
+  get video360Enabled() {
+    return [FEATURES.OP_360, FEATURES.OWP_360, FEATURES.VIDEO_360]
+      .some(feature => this.isfeatureEnabled(feature));
   }
 }

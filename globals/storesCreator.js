@@ -158,6 +158,7 @@ export async function initCreateStores(isServer, source, req, preloader) {
       mediaProviders: config.mediaProviders,
       helpCrunch: config.helpCrunch,
       scriptStatistic: config.scriptStatistic,
+      vrviewPath: config.vrviewPath,
     };
   }
 
