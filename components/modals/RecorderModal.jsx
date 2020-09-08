@@ -141,15 +141,19 @@ export default observer(({ options: { type, useAudio }, handleClose }) => {
 
   const handleClick = useCallback(() => {
     const recorder = player.record();
+    const { title } = document;
     setTime(timeOut / 1000);
+    document.title = `${title} (${timeOut / 1000})`;
 
     const interval = setInterval(() => {
       setTime(value => {
         if (value < 2) {
+          document.title = title;
           recorder.start();
           setShowHiddenButton(false);
           return clearInterval(interval);
         }
+        document.title = `${title} (${value - 1})`;
         return value - 1;
       });
     }, [1000]);
