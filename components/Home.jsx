@@ -4,6 +4,7 @@ import { useRouter } from 'next/router';
 import Grid from '@material-ui/core/Grid';
 import { useAsync } from 'react-async-hook';
 import classnames from 'classnames';
+import hotkeys from 'hotkeys-js';
 
 import Loader from './common/Loader';
 import Canvas from './Canvas';
@@ -20,8 +21,6 @@ import SettingsEditor from './common/SettingsEditor';
 import Recorder from './common/recorder/Recorder';
 import CallToAction from './media/CallToAction';
 import Giphy from './media/Giphy';
-
-import { twoKeysEvent } from '../lib/utils/twoKeysEvent';
 
 import useProjectStore from './hooks/useProjectStore';
 import useModalStore from './hooks/useModalStore';
@@ -89,16 +88,6 @@ const Home = observer(() => {
     }
   }, [shouldShowTGModal, pathname, project, remix, push]);
 
-  React.useEffect(() => {
-    twoKeysEvent({
-      undo: () => undoRedoAction(true),
-      redo: () => undoRedoAction(false),
-      saveProject: () => checkAndSave({
-        changeRadioButton, showProducePanel, closeAllWindows, setInitialView,
-      }),
-    });
-  }, []);
-
   const asyncHero = useAsync(
     project
       ? projectStore.getOne
@@ -146,7 +135,47 @@ const Home = observer(() => {
     activeElementId,
     checkAndSave,
     undoRedoAction,
+    projectData,
   } = projectStore;
+
+  hotkeys.filter = () => true;
+
+  React.useEffect(() => {
+    hotkeys.unbind('ctrl+s,ctrl+z,ctrl+y,ctrl+c', hotkeys.getScope());
+    hotkeys('ctrl+s,ctrl+z,ctrl+y,ctrl+c', (event, handler) => {
+      event.preventDefault();
+      switch (handler.key) {
+        case 'ctrl+s':
+          event.preventDefault();
+          checkAndSave({
+            changeRadioButton, showProducePanel, closeAllWindows, setInitialView,
+          });
+          break;
+        case 'ctrl+z':
+          undoRedoAction(true);
+          break;
+        case 'ctrl+y':
+          undoRedoAction(false);
+          break;
+        case 'ctrl+c': {
+          if (projectData.media && projectData.media.length && activeElementId) {
+            projectData.media.forEach((media) => {
+              media.tracks.forEach((track) => {
+                track.trackEvents.forEach(trackEvent => {
+                  if (trackEvent.id === activeElementId) {
+                    addElement({ ...trackEvent.popcornOptions, type: trackEvent.type });
+                  }
+                });
+              });
+            });
+          }
+          break;
+        }
+        default: return null;
+      }
+    });
+    hotkeys();
+  }, [activeElementId]);
 
   const currentElement = useMemo(() => {
     if (retarget) {
