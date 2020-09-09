@@ -139,10 +139,11 @@ const Home = observer(() => {
   } = projectStore;
 
   hotkeys.filter = () => true;
+  const keys = ['ctrl+s', 'ctrl+z', 'ctrl+y', 'ctrl+c'];
 
   React.useEffect(() => {
-    hotkeys.unbind('ctrl+s,ctrl+z,ctrl+y,ctrl+c', hotkeys.getScope());
-    hotkeys('ctrl+s,ctrl+z,ctrl+y,ctrl+c', (event, handler) => {
+    hotkeys.unbind(keys.join(), hotkeys.getScope());
+    hotkeys(keys.join(), (event, handler) => {
       event.preventDefault();
       switch (handler.key) {
         case 'ctrl+s':
