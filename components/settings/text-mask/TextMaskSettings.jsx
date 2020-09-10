@@ -13,8 +13,7 @@ const TabMap = {
 
 const TextMaskSettings = observer(({ tab = BASIC, element, update, fields, handleClose }) => {
   const Tab = TabMap[tab];
-console.log('element => ', element)
-console.log('fields => ', fields)
+
   const handleChange = (value, options) => {
     let newOptions = { ...value };
     if (options) {
