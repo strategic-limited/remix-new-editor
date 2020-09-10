@@ -84,9 +84,9 @@ const StylesTab = (options) => {
 
   const handleChangeColor = (rgbColor) => {
     if (Object.keys(rgbColor).join() === BACKGROUND_COLOR && values.backgroundImage) {
-      onChange({ [Object.keys(rgbColor).join()]: rgba2hex(Object.values(rgbColor).join()), backgroundImage: '' });
+      onChange({ [Object.keys(rgbColor).join()]: Object.values(rgbColor).join(), backgroundImage: '' });
     } else {
-      onChange({ [Object.keys(rgbColor).join()]: rgba2hex(Object.values(rgbColor).join()) });
+      onChange({ [Object.keys(rgbColor).join()]: Object.values(rgbColor).join() });
     }
   };
 

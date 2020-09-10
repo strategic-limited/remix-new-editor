@@ -51,7 +51,7 @@ const Advanced = ({ values, fields, onChange }) => {
   };
 
   const handleChangeColor = (rgbColor) => {
-    onChange({ [Object.keys(rgbColor).join()]: rgba2hex(Object.values(rgbColor).join()) });
+    onChange({ [Object.keys(rgbColor).join()]: Object.values(rgbColor).join() });
   };
 
   return (
