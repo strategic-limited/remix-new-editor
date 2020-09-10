@@ -139,26 +139,35 @@ const Home = observer(() => {
   } = projectStore;
 
   hotkeys.filter = () => true;
-  const keys = ['ctrl+s', 'ctrl+z', 'ctrl+y', 'ctrl+c'];
+  const keys = ['ctrl+s', 'ctrl+z', 'ctrl+y', 'ctrl+c', 'command+s', 'command+z', 'command+y', 'command+c'];
 
   React.useEffect(() => {
     hotkeys.unbind(keys.join(), hotkeys.getScope());
     hotkeys(keys.join(), (event, handler) => {
-      event.preventDefault();
       switch (handler.key) {
         case 'ctrl+s':
+        case 'command+s':
           event.preventDefault();
           checkAndSave({
             changeRadioButton, showProducePanel, closeAllWindows, setInitialView,
           });
           break;
         case 'ctrl+z':
+        case 'command+z':
+          event.preventDefault();
           undoRedoAction(true);
           break;
         case 'ctrl+y':
+        case 'command+y':
+          event.preventDefault();
           undoRedoAction(false);
           break;
-        case 'ctrl+c': {
+        case 'ctrl+c':
+        case 'command+c': {
+          if (!event.target.classList.contains('popcorn-element')) {
+            return null;
+          }
+          event.preventDefault();
           if (projectData.media && projectData.media.length && activeElementId) {
             projectData.media.forEach((media) => {
               media.tracks.forEach((track) => {
@@ -175,7 +184,6 @@ const Home = observer(() => {
         default: return null;
       }
     });
-    hotkeys();
   }, [activeElementId]);
 
   const currentElement = useMemo(() => {
