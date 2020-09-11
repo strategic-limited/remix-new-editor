@@ -12,11 +12,11 @@ import {
   SEQUENCER,
   POPCORN_ELEMENT_TYPES,
   CARET_NAMES,
-  SOCIAL_TYPES,
+  SOCIAL_TYPES, ELEMENTS,
 } from '../../lib/constants/popcorn';
 import { isLayerFulfilled, validateBeforeSave } from '../../lib/utils/project';
 import { NONE_CLASS, ANIMATION_TYPES } from '../../lib/constants/animations';
-import { DEFAULT_OPTIONS } from '../../lib/constants/settings/retarget-settings';
+import { DEFAULT_OPTIONS, DEFAULT_OPTIONS_OPTIN } from '../../lib/constants/settings/retarget-settings';
 import { FB_PLUGINS } from '../../lib/constants/settings/social';
 
 import {
@@ -67,7 +67,11 @@ export default class ProjectStore extends BaseStore {
             this.duration = (this.popcorn.duration() || 30) * SANTISECOND;
             this.isLoaded = true;
             if (this.retarget && this.retarget.showed) {
-              this.addRetargetForm({ kind: POPCORN_ELEMENT_TYPES.LIST_BUILDER, noUndo: true });
+              this.addRetargetForm(
+                {
+                  kind: this.retarget.kindRetarget ?? this.retarget.kind, noUndo: true,
+                },
+              );
             }
           });
           this.popcorn.on('elementUpdated', (data) => {
@@ -319,7 +323,7 @@ export default class ProjectStore extends BaseStore {
   isElementWithSettings = (type) => !NO_SETTINGS_ELEMENT_TYPES.some(e => e === type);
 
   @action
-  createRetargetForm = (noUndo) => {
+  createRetargetForm = (kind, noUndo) => {
     if (!noUndo) {
       this.setUndo();
     }
@@ -329,7 +333,9 @@ export default class ProjectStore extends BaseStore {
     if (this.retarget && this.retarget.options) {
       options = { ...this.retarget.options };
     } else {
-      options = { ...DEFAULT_OPTIONS };
+      options = (kind === POPCORN_ELEMENT_TYPES.LIST_BUILDER
+        ? { ...DEFAULT_OPTIONS }
+        : { ...DEFAULT_OPTIONS_OPTIN });
     }
 
     const retargetOptions = {
@@ -357,8 +363,37 @@ export default class ProjectStore extends BaseStore {
 
   @action
   addRetargetForm = ({ kind, noUndo }) => {
+    if (this.retarget && this.retarget.options && this.retarget.id) {
+      if (kind === POPCORN_ELEMENT_TYPES.ADVANCED_OPTIN) {
+        // eslint-disable-next-line no-restricted-syntax,guard-for-in
+        for (const k in this.retarget.options) {
+          if (k === ELEMENTS && JSON.stringify(this.retarget.options.elements)
+            === JSON.stringify(this.retarget.manifest.options.elements.default)) {
+            this.retarget.options[k] = DEFAULT_OPTIONS_OPTIN[k];
+          } else if (this.retarget.options[k] === this.retarget.manifest.options[k].default) {
+            this.retarget.options[k] = DEFAULT_OPTIONS_OPTIN[k]
+              ?? this.retarget.manifest.options[k].default;
+          }
+        }
+      } else {
+        // eslint-disable-next-line no-restricted-syntax,guard-for-in
+        for (const j in this.retarget.options) {
+          if (j === ELEMENTS && JSON.stringify(this.retarget.options[j])
+            === JSON.stringify(DEFAULT_OPTIONS_OPTIN[j])) {
+            this.retarget.options[j] = this.retarget.manifest.options[j].default;
+            // eslint-disable-next-line no-prototype-builtins
+          } else if (DEFAULT_OPTIONS_OPTIN.hasOwnProperty(j)
+            && this.retarget.options[j] === DEFAULT_OPTIONS_OPTIN[j]) {
+            this.retarget.options[j] = this.retarget.manifest.options[j].default
+              ?? DEFAULT_OPTIONS_OPTIN[j];
+          }
+        }
+      }
+      // eslint-disable-next-line no-underscore-dangle
+      this.retarget._update({ ...this.retarget }, { ...this.retarget.options });
+    }
     if (!this.retarget || (this.retarget && !this.retarget.id)) {
-      this.createRetargetForm(noUndo);
+      this.createRetargetForm(kind, noUndo);
     }
     this.kindRetarget = kind;
     this.retarget.kindRetarget = this.kindRetarget;
