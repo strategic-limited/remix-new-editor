@@ -23,7 +23,7 @@ const SettingPanel = observer(() => {
   const { item, updateItem } = useProjectStore();
   let { item: { allowedSocials = [] } } = useProjectStore();
   const { openImageEditor, closeModal } = useModalStore();
-
+  console.log("item", item.playbar);
   const updateSocials = (data) => {
     const socialValue = data[Object.keys(data)[0]];
     const socialKey = Object.keys(data)[0];
