@@ -2,8 +2,6 @@ import React, { useState } from 'react';
 
 import PropTypes from '../../../../lib/PropTypes';
 
-import { rgba2hex } from '../../../../lib/lottie/utils';
-
 import FieldBuilder from '../../../form/FieldBuilder';
 import DropAndEditButton from '../../../media/DropAndEditButton';
 import GoogleFontsLoader from '../../../wizard/editor/GoogleFontsLoader';
