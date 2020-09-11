@@ -23,7 +23,7 @@ const SettingPanel = observer(() => {
   const { item, updateItem } = useProjectStore();
   let { item: { allowedSocials = [] } } = useProjectStore();
   const { openImageEditor, closeModal } = useModalStore();
-  console.log("item", item.playbar);
+
   const updateSocials = (data) => {
     const socialValue = data[Object.keys(data)[0]];
     const socialKey = Object.keys(data)[0];
@@ -97,9 +97,9 @@ const SettingPanel = observer(() => {
         />
         <FieldBuilder
           type="checkbox"
-          name="playbar"
+          name="playBar"
           label="Playbar"
-          value={item.playbar}
+          value={item.playBar}
           onChange={updateItem}
           floatClassName="settings-checkbox settings-checkbox-playbar"
         />
