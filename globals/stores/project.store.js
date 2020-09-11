@@ -1272,7 +1272,6 @@ export default class ProjectStore extends BaseStore {
             playBar: serializedData.playBar,
           },
         });
-      console.log(result);
       const publishedMake = await this.publish(result._id);
       runInAction(() => {
         this.item = { ...this.item, ...result };
