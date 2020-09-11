@@ -21,6 +21,7 @@ import SettingsEditor from './common/SettingsEditor';
 import Recorder from './common/recorder/Recorder';
 import CallToAction from './media/CallToAction';
 import Giphy from './media/Giphy';
+import { twoKeys } from '../lib/constants/keyCodes';
 
 import useProjectStore from './hooks/useProjectStore';
 import useModalStore from './hooks/useModalStore';
@@ -139,31 +140,32 @@ const Home = observer(() => {
   } = projectStore;
 
   hotkeys.filter = () => true;
-  const keys = ['ctrl+s', 'ctrl+z', 'ctrl+y', 'ctrl+c', 'command+s', 'command+z', 'command+y', 'command+c'];
+  const keys = [twoKeys.ctrlS, twoKeys.ctrlZ, twoKeys.ctrlY, twoKeys.ctrlC,
+    twoKeys.commandS, twoKeys.commandZ, twoKeys.commandY, twoKeys.commandC];
 
   React.useEffect(() => {
     hotkeys.unbind(keys.join(), hotkeys.getScope());
     hotkeys(keys.join(), (event, handler) => {
       switch (handler.key) {
-        case 'ctrl+s':
-        case 'command+s':
+        case twoKeys.ctrlS:
+        case twoKeys.commandS:
           event.preventDefault();
           checkAndSave({
             changeRadioButton, showProducePanel, closeAllWindows, setInitialView,
           });
           break;
-        case 'ctrl+z':
-        case 'command+z':
+        case twoKeys.ctrlZ:
+        case twoKeys.commandZ:
           event.preventDefault();
           undoRedoAction(true);
           break;
-        case 'ctrl+y':
-        case 'command+y':
+        case twoKeys.ctrlY:
+        case twoKeys.commandY:
           event.preventDefault();
           undoRedoAction(false);
           break;
-        case 'ctrl+c':
-        case 'command+c': {
+        case twoKeys.ctrlC:
+        case twoKeys.commandC: {
           if (!event.target.classList.contains('popcorn-element')) {
             return null;
           }
@@ -173,7 +175,14 @@ const Home = observer(() => {
               media.tracks.forEach((track) => {
                 track.trackEvents.forEach(trackEvent => {
                   if (trackEvent.id === activeElementId) {
-                    addElement({ ...trackEvent.popcornOptions, type: trackEvent.type });
+                    addElement({
+                      ...trackEvent.popcornOptions,
+                      type: trackEvent.type,
+                      track: null,
+                      blendMode: null,
+                      opacity: null,
+                      id: null,
+                    });
                   }
                 });
               });
