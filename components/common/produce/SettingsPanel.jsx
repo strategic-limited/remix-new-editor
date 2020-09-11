@@ -95,6 +95,14 @@ const SettingPanel = observer(() => {
           label="Background Color"
           className="settings-formcolor"
         />
+        <FieldBuilder
+          type="checkbox"
+          name="playbar"
+          label="Playbar"
+          value={item.playbar}
+          onChange={updateItem}
+          floatClassName="settings-checkbox settings-checkbox-playbar"
+        />
       </div>
       <div className="settings__inputs">
         <FieldBuilder
