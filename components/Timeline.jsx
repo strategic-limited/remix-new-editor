@@ -139,10 +139,12 @@ const Timeline = observer(() => {
           />
         </Grid>
         <Grid
+          item
+          xs={9}
+          ref={ref}
           onMouseDown={handleSetSelectorCoordData}
           onMouseMove={handleMoveSelector}
           onMouseUp={handleResetSelector}
-          item xs={9} ref={ref}
           className="without-side-padding timeline-side"
         >
           { isLoaded && width && <PopcornElements width={width} /> }
