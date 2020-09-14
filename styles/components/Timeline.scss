@@ -435,4 +435,11 @@
     transform: translateX(-50%) rotate(45deg);
   }
 }
+.timeline-selection {
+  background-color: rgba(239, 80, 84, 0.2);
+  border: 1px solid $secondary-color;
+  position: absolute;
+  backface-visibility: visible;
+  z-index: 9999;
+}
 

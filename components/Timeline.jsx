@@ -19,9 +19,16 @@ import rulerIcon from '../public/static/svgImages/common/ruler.svg';
 
 const Timeline = observer(() => {
   const ref = useRef(null);
+
   const projectStore = useProjectStore();
   const uiStore = useUIStore();
+
   const [width, setWidth] = React.useState(0);
+  const [selection, setSelection] = React.useState(false);
+  const [selectionLeft, setSelectionLeft] = React.useState(0);
+  const [selectionTop, setSelectionTop] = React.useState(0);
+  const [selectionHeight, setSelectionHeight] = React.useState(0);
+  const [selectionWidth, setSelectionWidth] = React.useState(0);
 
   const {
     time,
@@ -41,6 +48,29 @@ const Timeline = observer(() => {
       return;
     }
     moveElements(oldIndex, newIndex);
+  };
+
+  const handleSetSelectorCoordData = (event) => {
+    const currentTargetRect = event.currentTarget.getBoundingClientRect();
+
+    setSelectionTop(event.pageY - currentTargetRect.top);
+    setSelectionLeft(event.pageX);
+    setSelection(true);
+  };
+
+  const handleMoveSelector = (event) => {
+    if (selection) {
+      const currentTargetRect = event.currentTarget.getBoundingClientRect();
+
+      setSelectionHeight((event.pageY - currentTargetRect.top) - selectionTop);
+      setSelectionWidth(event.pageX - selectionLeft);
+    }
+  };
+
+  const handleResetSelector = () => {
+    setSelection(false);
+    setSelectionWidth(0);
+    setSelectionHeight(0);
   };
 
   useEffect(() => {
@@ -108,8 +138,23 @@ const Timeline = observer(() => {
             onRemove={(item) => removeLayer(item.id)}
           />
         </Grid>
-        <Grid item xs={9} ref={ref} className="without-side-padding timeline-side">
+        <Grid
+          onMouseDown={handleSetSelectorCoordData}
+          onMouseMove={handleMoveSelector}
+          onMouseUp={handleResetSelector}
+          item xs={9} ref={ref}
+          className="without-side-padding timeline-side"
+        >
           { isLoaded && width && <PopcornElements width={width} /> }
+          <div
+            style={{
+              top: selectionTop,
+              left: selectionLeft,
+              width: selectionWidth,
+              height: selectionHeight,
+            }}
+            className={selection ? 'timeline-selection' : ''}
+          />
         </Grid>
       </Grid>
     </div>
