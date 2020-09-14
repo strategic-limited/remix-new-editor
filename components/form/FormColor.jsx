@@ -9,7 +9,7 @@ import classnames from 'classnames';
 import PropTypes from '../../lib/PropTypes';
 import FormTextField from './FormTextField';
 import { colorToRgbaString, parseRgbaString } from '../../lib/utils/color';
-import {rgba2hex, fade, rgbToHex, hexToRgb} from '../../lib/lottie/utils';
+import { rgba2hex, fade, rgbToHex } from '../../lib/lottie/utils';
 
 const FormColor = ({ label, onChange, value, className, disabled, allowReset, resetText }) => {
   const colorPrimary = 'rgb(235, 80, 84, 1)';
@@ -17,6 +17,7 @@ const FormColor = ({ label, onChange, value, className, disabled, allowReset, re
   const [color, setColor] = useState(value || colorPrimary);
   const open = Boolean(anchorEl);
   const id = open ? 'simple-popover' : undefined;
+  const hexColor = color.includes('#') ? color : rgba2hex(color);
 
   const changeColor = (newColor) => {
     if (newColor) {
@@ -57,9 +58,8 @@ const FormColor = ({ label, onChange, value, className, disabled, allowReset, re
             labelClass="label-left"
             value={(typeof color === 'object'
               ? rgbToHex(color.r, color.g, color.b)
-              : (color.includes('#') ? color : rgba2hex(color)))
-              || value || colorPrimary
-            }
+              : hexColor)
+              || value || colorPrimary}
             onChange={updateColor}
             disabled={disabled}
           />
