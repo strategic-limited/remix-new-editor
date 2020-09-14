@@ -17,7 +17,6 @@ const FormColor = ({ label, onChange, value, className, disabled, allowReset, re
   const [color, setColor] = useState(value || colorPrimary);
   const open = Boolean(anchorEl);
   const id = open ? 'simple-popover' : undefined;
-  const hexColor = color.includes('#') ? color : rgba2hex(color);
 
   const changeColor = (newColor) => {
     if (newColor) {
@@ -58,7 +57,7 @@ const FormColor = ({ label, onChange, value, className, disabled, allowReset, re
             labelClass="label-left"
             value={(typeof color === 'object'
               ? rgbToHex(color.r, color.g, color.b)
-              : hexColor)
+              : rgba2hex(color) || color)
               || value || colorPrimary}
             onChange={updateColor}
             disabled={disabled}
