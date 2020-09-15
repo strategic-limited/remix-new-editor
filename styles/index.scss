@@ -34,6 +34,7 @@
 @import "components/CallToAction";
 @import "components/BlendModeLibrary";
 @import "components/Gif";
+@import "components/TextToSpeech";
 
 
 @import "components/modals/index";
@@ -89,6 +90,12 @@
 
 @import "components/canvas/Canvas";
 @import "components/canvas/SizeSelector";
+
+@font-face {
+  font-family: "Proxima Nova";
+  src: url("/static/fonts/ProximaNova/ProximaNova-Regular.ttf");
+  src: url("/static/fonts/ProximaNova/ProximaNova-Regular.woff");
+}
 
 .flex-end {
   width: 100%;

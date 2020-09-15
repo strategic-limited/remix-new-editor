@@ -6,6 +6,7 @@ import Router from 'next/router';
 import BaseStore from './base.store';
 import { emitter, emitterActions } from '../../lib/mitt/emitter';
 import blendModeConstants from '../../lib/constants/blendMode';
+import { ASSET_TYPES } from '../../lib/constants/media';
 
 import {
   NO_SETTINGS_ELEMENT_TYPES,
@@ -34,7 +35,7 @@ import {
 import MediaTypeDetector from '../../lib/utils/mediaTypeDetector';
 import { getCustomVarsFromMediaArr } from '../../lib/utils/tokens-helper';
 import { NUMBER_OF_STEPS } from '../../lib/constants/actions';
-import { showError, showInfo } from '../../lib/services/alertService';
+import { showConfirmation, showError, showInfo } from '../../lib/services/alertService';
 import {
   FORM_ONE_LG,
   WARNING_OPACITY,
@@ -212,6 +213,8 @@ export default class ProjectStore extends BaseStore {
 
   @observable warning = null;
 
+  @observable success = null;
+
   @action
   undoRedoAction = (undo = true) => {
     const targetData = undo ? this.undoStore : this.redoStore;
@@ -303,6 +306,10 @@ export default class ProjectStore extends BaseStore {
         options.mute = item.volume === 0;
         options.audioFadeIn = 0;
         options.audioFadeOut = 0;
+
+        if (item.kind === ASSET_TYPES.PERSONALIZED_VOICE) {
+          options.templateId = item._id;
+        }
 
         const maxDuration = MAX_DURATION / SANTISECOND;
         if (options.duration * SANTISECOND > MAX_DURATION) {
@@ -780,7 +787,7 @@ export default class ProjectStore extends BaseStore {
         this.retarget = this.item.project.retargetForm || result.project.retargetForm;
       }
       if (result.project && result.project.allowedSocials) {
-        this.item.allowedSocials = this.item.project.allowedSocials;
+        this.item.allowedSocials = result.project.allowedSocials;
       }
     } catch (e) {
       this.item = DEFAULT_ITEM;
@@ -954,6 +961,7 @@ export default class ProjectStore extends BaseStore {
             end: null,
             zindex: null,
             duration: trackEvent.popcornOptions.end - trackEvent.popcornOptions.start,
+            kind: makeTemplate.kind || trackEvent.popcornOptions.kind,
           };
           return this.createNewElement(item);
         });
@@ -1310,7 +1318,7 @@ export default class ProjectStore extends BaseStore {
             return showError('The project is not valid.');
           }
         }
-      } else {
+      } else if (await showConfirmation('Project will be saved')) {
         closeAllWindows();
         const project = await this.save();
         if (!this.modified) {
@@ -1527,6 +1535,11 @@ export default class ProjectStore extends BaseStore {
   @action
   showWarning = (message) => {
     this.warning = message;
+  };
+
+  @action
+  showSuccess = (message) => {
+    this.success = message;
   };
 
   @action
