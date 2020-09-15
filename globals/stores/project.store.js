@@ -12,7 +12,8 @@ import {
   SEQUENCER,
   POPCORN_ELEMENT_TYPES,
   CARET_NAMES,
-  SOCIAL_TYPES, ELEMENTS,
+  SOCIAL_TYPES,
+  ELEMENTS,
 } from '../../lib/constants/popcorn';
 import { isLayerFulfilled, validateBeforeSave } from '../../lib/utils/project';
 import { NONE_CLASS, ANIMATION_TYPES } from '../../lib/constants/animations';
@@ -365,29 +366,32 @@ export default class ProjectStore extends BaseStore {
   addRetargetForm = ({ kind, noUndo }) => {
     if (this.retarget && this.retarget.options && this.retarget.id) {
       if (kind === POPCORN_ELEMENT_TYPES.ADVANCED_OPTIN) {
-        // eslint-disable-next-line no-restricted-syntax,guard-for-in
-        for (const k in this.retarget.options) {
-          if (k === ELEMENTS && JSON.stringify(this.retarget.options.elements)
-            === JSON.stringify(this.retarget.manifest.options.elements.default)) {
-            this.retarget.options[k] = DEFAULT_OPTIONS_OPTIN[k];
-          } else if (this.retarget.options[k] === this.retarget.manifest.options[k].default) {
-            this.retarget.options[k] = DEFAULT_OPTIONS_OPTIN[k]
-              ?? this.retarget.manifest.options[k].default;
+        // eslint-disable-next-line no-unused-vars
+        Object.keys(DEFAULT_OPTIONS_OPTIN).forEach(key => {
+          // eslint-disable-next-line no-prototype-builtins
+          if (this.retarget.options.hasOwnProperty(key)) {
+            if (key !== ELEMENTS && this.retarget.options[key]
+              === this.retarget.manifest.options[key].default) {
+              this.retarget.options[key] = DEFAULT_OPTIONS_OPTIN[key];
+            } else if (key === ELEMENTS && JSON.stringify(this.retarget.options.elements)
+              === JSON.stringify(this.retarget.manifest.options[key].default)) {
+              this.retarget.options[key] = DEFAULT_OPTIONS_OPTIN[key];
+            }
           }
-        }
+        });
       } else {
         // eslint-disable-next-line no-restricted-syntax,guard-for-in
-        for (const j in this.retarget.options) {
-          if (j === ELEMENTS && JSON.stringify(this.retarget.options[j])
-            === JSON.stringify(DEFAULT_OPTIONS_OPTIN[j])) {
-            this.retarget.options[j] = this.retarget.manifest.options[j].default;
-            // eslint-disable-next-line no-prototype-builtins
-          } else if (DEFAULT_OPTIONS_OPTIN.hasOwnProperty(j)
-            && this.retarget.options[j] === DEFAULT_OPTIONS_OPTIN[j]) {
-            this.retarget.options[j] = this.retarget.manifest.options[j].default
-              ?? DEFAULT_OPTIONS_OPTIN[j];
+        Object.keys(DEFAULT_OPTIONS_OPTIN).forEach(key => {
+          // eslint-disable-next-line no-prototype-builtins
+          if (this.retarget.options.hasOwnProperty(key)) {
+            if (key !== ELEMENTS && this.retarget.options[key] === DEFAULT_OPTIONS_OPTIN[key]) {
+              this.retarget.options[key] = this.retarget.manifest.options[key].default;
+            } else if (key === ELEMENTS && JSON.stringify(this.retarget.options.elements)
+              === JSON.stringify(DEFAULT_OPTIONS_OPTIN[key])) {
+              this.retarget.options[key] = this.retarget.manifest.options[key].default;
+            }
           }
-        }
+        });
       }
       // eslint-disable-next-line no-underscore-dangle
       this.retarget._update({ ...this.retarget }, { ...this.retarget.options });
