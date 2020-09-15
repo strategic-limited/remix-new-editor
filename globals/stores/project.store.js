@@ -1368,8 +1368,23 @@ export default class ProjectStore extends BaseStore {
         // we need to recount the fontsize. This is done in the update method.
         this.updatePopcorn(element, { fontDecorations: element.popcornOptions.fontDecorations });
       }
+      if (isCurrentElement && element.popcornOptions.kind === POPCORN_ELEMENT_TYPES.TEXT_MASK) {
+        this.updatePopcorn(element, { newSize: true });
+      }
     });
   };
+  // runTextfill = () => {
+  //   this.popcornElements.forEach(element => {
+  //     const currentTime = this.time / SANTISECOND;
+  //     const isCurrentElement = (element.popcornOptions.start <= currentTime)
+  //       && (currentTime <= element.popcornOptions.end);
+  //     if (isCurrentElement && element.popcornOptions.fontDecorations
+  //       && element.popcornOptions.fontDecorations.responsive) {
+  //       // we need to recount the fontsize. This is done in the update method.
+  //       this.updatePopcorn(element, { fontDecorations: element.popcornOptions.fontDecorations });
+  //     }
+  //   });
+  // };
 
   @computed
   get popcornElements() {

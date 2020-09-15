@@ -11,7 +11,6 @@ import { showInfo } from '../../../../lib/services/alertService';
 import FieldBuilder from '../../../form/FieldBuilder';
 import fonts from '../../../../lib/constants/fonts';
 import {
-  iconAlignmentAdvanced,
   WARNING,
   CONTENT_RESPONSIVE,
 } from '../../../../lib/constants/settings/vrtext-element';
@@ -19,31 +18,20 @@ import {
 const Advanced = ({ values, fields, onChange }) => {
   const {
     fontFamily,
-    fontSize,
-    alignment,
     fontColor,
-    shadow,
-    stroke,
     background,
     shadowColor,
     strokeColor,
     backgroundColor,
     fontDecorations,
   } = values;
-  console.log('Advanced values => ', values)
+console.log('values => ',values);
+  console.log('fields => ',fields);
   const handleChange = (option, fieldName) => {
     if (fieldName && !option.responsive) {
       showInfo(CONTENT_RESPONSIVE, WARNING);
     }
     onChange({ [fields.fontDecorations.name]: { ...fontDecorations, ...option } });
-  };
-
-  const checkboxBoxShadow = (value) => {
-    onChange({ ...value, shadowColor: shadowColor || fields.shadowColor.default });
-  };
-
-  const checkboxStroke = (value) => {
-    onChange({ ...value, strokeColor: strokeColor || fields.strokeColor.default });
   };
 
   const checkboxBackground = (value) => {
@@ -71,18 +59,18 @@ const Advanced = ({ values, fields, onChange }) => {
       <div className="font-color-container">
         <FieldBuilder
           value={backgroundColor || fields.backgroundColor.default}
-          disabled={!values.background}
+          disabled={values.background}
           name={fields.backgroundColor.name}
           {...fields.backgroundColor}
           onChange={handleChangeColor}
           className="font-color-container-input"
         />
-        <FieldBuilder
-          value={background || fields.background.default}
-          name={fields.background.name}
-          {...fields.background}
-          onChange={checkboxBackground}
-        />
+        {/*<FieldBuilder*/}
+        {/*  value={background || fields.background.default}*/}
+        {/*  name={fields.background.name}*/}
+        {/*  {...fields.background}*/}
+        {/*  onChange={checkboxBackground}*/}
+        {/*/>*/}
       </div>
       <div className="font-decoration-section">
         <div className="font-decoration-container">
@@ -107,13 +95,8 @@ Advanced.propTypes = {
       italics: PropTypes.boolean,
       responsive: PropTypes.boolean,
     }),
-    alignment: PropTypes.string,
     fontColor: PropTypes.string,
-    shadow: PropTypes.boolean,
-    stroke: PropTypes.boolean,
     background: PropTypes.boolean,
-    shadowColor: PropTypes.string,
-    strokeColor: PropTypes.string,
     backgroundColor: PropTypes.string,
   }),
   onChange: PropTypes.func.isRequired,
@@ -122,50 +105,20 @@ Advanced.propTypes = {
       name: PropTypes.string,
       default: PropTypes.string,
     }),
-    fontSize: PropTypes.shape({
-      name: PropTypes.string,
-      default: PropTypes.number,
-    }),
     fontDecorations: PropTypes.shape({
       bold: PropTypes.shape({
-        name: PropTypes.string,
-      }),
-      italics: PropTypes.shape({
-        name: PropTypes.string,
-      }),
-      responsive: PropTypes.shape({
         name: PropTypes.string,
       }),
       name: PropTypes.string,
       default: PropTypes.shape(),
     }),
-    alignment: PropTypes.shape({
-      name: PropTypes.string,
-      default: PropTypes.string,
-    }),
     fontColor: PropTypes.shape({
       name: PropTypes.string,
       default: PropTypes.string,
     }),
-    shadow: PropTypes.shape({
-      name: PropTypes.string,
-      default: PropTypes.bool,
-    }),
-    stroke: PropTypes.shape({
-      name: PropTypes.string,
-      default: PropTypes.bool,
-    }),
     background: PropTypes.shape({
       name: PropTypes.string,
       default: PropTypes.bool,
-    }),
-    shadowColor: PropTypes.shape({
-      name: PropTypes.string,
-      default: PropTypes.string,
-    }),
-    strokeColor: PropTypes.shape({
-      name: PropTypes.string,
-      default: PropTypes.string,
     }),
     backgroundColor: PropTypes.shape({
       name: PropTypes.string,
