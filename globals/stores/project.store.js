@@ -1147,7 +1147,7 @@ export default class ProjectStore extends BaseStore {
     thumbnail: this.item.thumbnail,
     source: this.item.source,
     tags: this.item.tags,
-    playBar: this.item.playBar,
+    disabledPlaybar: this.item.disabledPlaybar,
   });
 
   @action
@@ -1269,7 +1269,7 @@ export default class ProjectStore extends BaseStore {
             thumbnail: serializedData.thumbnail,
             remixedFrom: serializedData.source,
             tags: serializedData.tags,
-            playBar: serializedData.playBar,
+            disabledPlaybar: serializedData.disabledPlaybar,
           },
         });
       const publishedMake = await this.publish(result._id);

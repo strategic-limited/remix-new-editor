@@ -97,9 +97,9 @@ const SettingPanel = observer(() => {
         />
         <FieldBuilder
           type="checkbox"
-          name="playBar"
-          label="Playbar"
-          value={item.playBar}
+          name="disabledPlaybar"
+          label="Show playbar"
+          value={item.disabledPlaybar}
           onChange={updateItem}
           floatClassName="settings-checkbox settings-checkbox-playbar"
         />
