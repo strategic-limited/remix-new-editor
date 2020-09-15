@@ -34,10 +34,6 @@ console.log('values => ',values);
     onChange({ [fields.fontDecorations.name]: { ...fontDecorations, ...option } });
   };
 
-  const checkboxBackground = (value) => {
-    onChange({ ...value, backgroundColor: backgroundColor || fields.backgroundColor.default });
-  };
-
   const handleChangeColor = (rgbColor) => {
     onChange({ [Object.keys(rgbColor).join()]: rgba2hex(Object.values(rgbColor).join()) });
   };
@@ -55,25 +51,17 @@ console.log('values => ',values);
             className="font-section__input"
           />
         </div>
-      </div>
-      <div className="font-color-container">
-        <FieldBuilder
-          value={backgroundColor || fields.backgroundColor.default}
-          disabled={values.background}
-          name={fields.backgroundColor.name}
-          {...fields.backgroundColor}
-          onChange={handleChangeColor}
-          className="font-color-container-input"
-        />
-        {/*<FieldBuilder*/}
-        {/*  value={background || fields.background.default}*/}
-        {/*  name={fields.background.name}*/}
-        {/*  {...fields.background}*/}
-        {/*  onChange={checkboxBackground}*/}
-        {/*/>*/}
-      </div>
-      <div className="font-decoration-section">
-        <div className="font-decoration-container">
+        <div className="font-color-section">
+          <FieldBuilder
+            value={backgroundColor || fields.backgroundColor.default}
+            disabled={values.background}
+            name={fields.backgroundColor.name}
+            {...fields.backgroundColor}
+            onChange={handleChangeColor}
+            className="font-color-section__input"
+          />
+        </div>
+        <div className="font-decoration-section">
           <FieldBuilder
             value={fontDecorations ? fontDecorations.bold : fields.fontDecorations.default.bold}
             name={fields.fontDecorations.bold.name}
@@ -92,8 +80,6 @@ Advanced.propTypes = {
     fontSize: PropTypes.number,
     fontDecorations: PropTypes.shape({
       bold: PropTypes.boolean,
-      italics: PropTypes.boolean,
-      responsive: PropTypes.boolean,
     }),
     fontColor: PropTypes.string,
     background: PropTypes.boolean,
