@@ -69,13 +69,6 @@ export default class ProjectStore extends BaseStore {
           this.popcorn.on('canplayall', () => {
             this.duration = (this.popcorn.duration() || 30) * SANTISECOND;
             this.isLoaded = true;
-            if (this.retarget && this.retarget.showed) {
-              this.addRetargetForm(
-                {
-                  kind: this.retarget.kindRetarget ?? this.retarget.kind, noUndo: true,
-                },
-              );
-            }
           });
           this.popcorn.on('elementUpdated', (data) => {
             const { element, options } = data;
@@ -353,7 +346,7 @@ export default class ProjectStore extends BaseStore {
     if (this.retarget && this.retarget.options) {
       options = { ...this.retarget.options };
     } else {
-      options = (kind === POPCORN_ELEMENT_TYPES.LIST_BUILDER
+      options = (kind === POPCORN_ELEMENT_TYPES.RETARGET
         ? { ...DEFAULT_OPTIONS }
         : { ...DEFAULT_OPTIONS_OPTIN });
     }
@@ -418,7 +411,7 @@ export default class ProjectStore extends BaseStore {
       this.retarget._update({ ...this.retarget }, { ...this.retarget.options });
     }
     if (!this.retarget || (this.retarget && !this.retarget.id) || !showed) {
-      this.createRetargetForm(noUndo, kind);
+      this.createRetargetForm(kind, noUndo);
     }
     this.retarget.kind = kind;
     this.editElement(this.retarget.id);
