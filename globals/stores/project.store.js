@@ -336,7 +336,7 @@ export default class ProjectStore extends BaseStore {
   isElementWithSettings = (type) => !NO_SETTINGS_ELEMENT_TYPES.some(e => e === type);
 
   @action
-  createRetargetForm = (kind, noUndo) => {
+  createRetargetForm = (noUndo, kind) => {
     if (!noUndo) {
       this.setUndo();
     }
@@ -411,7 +411,7 @@ export default class ProjectStore extends BaseStore {
       this.retarget._update({ ...this.retarget }, { ...this.retarget.options });
     }
     if (!this.retarget || (this.retarget && !this.retarget.id) || !showed) {
-      this.createRetargetForm(kind, noUndo);
+      this.createRetargetForm(noUndo, kind);
     }
     this.retarget.kind = kind;
     this.editElement(this.retarget.id);
