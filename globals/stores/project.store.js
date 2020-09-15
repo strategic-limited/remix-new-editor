@@ -1707,7 +1707,7 @@ export default class ProjectStore extends BaseStore {
     });
     this.layers.unshift({
       ...DEFAULT_LAYER,
-      id: `${this.layers.length}`,
+      id: `${this.layers[0].id + 1}`,
       defaultName: 'Layer 0',
       blendMode,
       opacity,
