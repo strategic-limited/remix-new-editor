@@ -57,6 +57,11 @@ export default class UserStore {
     && this.currentUser.features[feature].state === STATE.ENABLED);
 
   @computed
+  get leadGeneratorEnabled() {
+    return this.isfeatureEnabled(FEATURES.REVOLUTION_LEAD_GENERATOR);
+  }
+
+  @computed
   get optinCodeEnabled() {
     return this.isfeatureEnabled(FEATURES.OPTIN_CODE);
   }
@@ -112,7 +117,48 @@ export default class UserStore {
   }
 
   @computed
+  get gifsEnabled() {
+    return this.isfeatureEnabled(FEATURES.GIFS);
+  }
+
+  @computed
+  get libraryStickerEnabled() {
+    return this.isfeatureEnabled(FEATURES.STICKER_LIBRARY);
+  }
+
+  @computed
   get googleMapsEnabled() {
-    return this.isfeatureEnabled(FEATURES.GOOGLE_MAPS);
+    return false;
+  }
+
+  @computed
+  get socialFbEnabled() {
+    return this.isfeatureEnabled(FEATURES.SOCIAL_FB_ELEMENT);
+  }
+
+  @computed
+  get textToSpeechStandardEnabled() {
+    return this.isfeatureEnabled(FEATURES.REVOLUTION_TEXT_TO_SPEECH_STANDARD);
+  }
+
+  @computed
+  get textToSpeechNeuralEnabled() {
+    return this.isfeatureEnabled(FEATURES.REVOLUTION_TEXT_TO_SPEECH_NEURAL);
+  }
+
+  @computed
+  get connectEnabled() {
+    return this.isfeatureEnabled(FEATURES.CONNECT);
+  }
+
+  @computed
+  get wrapperFeatureEnabled() {
+    return this.isfeatureEnabled(FEATURES.WRAPPER);
+  }
+
+  @computed
+  get video360Enabled() {
+    return [FEATURES.OP_360, FEATURES.OWP_360, FEATURES.VIDEO_360]
+      .some(feature => this.isfeatureEnabled(feature));
   }
 }

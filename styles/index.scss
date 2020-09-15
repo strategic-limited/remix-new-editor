@@ -34,6 +34,7 @@
 @import "components/CallToAction";
 @import "components/BlendModeLibrary";
 @import "components/Gif";
+@import "components/TextToSpeech";
 
 
 @import "components/modals/index";
@@ -56,6 +57,7 @@
 @import "components/common/UnathorizedView";
 @import "components/common/Guidelines";
 @import "components/common/GuidelinesActivation";
+@import "components/common/PersonalizerActivation";
 @import "components/common/image-settings";
 @import "components/common/form-settings";
 @import "components/common/ThumbnailEditor";
@@ -69,6 +71,7 @@
 @import "components/common/list";
 @import "components/common/skip";
 @import "components/common/projectDataList";
+@import "components/common/pause";
 @import "components/common/text-mask";
 
 @import "components/campaigns/index";
@@ -88,3 +91,14 @@
 
 @import "components/canvas/Canvas";
 @import "components/canvas/SizeSelector";
+
+@font-face {
+  font-family: "Proxima Nova";
+  src: url("/static/fonts/ProximaNova/ProximaNova-Regular.ttf");
+  src: url("/static/fonts/ProximaNova/ProximaNova-Regular.woff");
+}
+
+.flex-end {
+  width: 100%;
+  justify-content: flex-end;
+}

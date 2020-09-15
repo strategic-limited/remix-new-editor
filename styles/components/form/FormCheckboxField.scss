@@ -14,8 +14,16 @@
   }
 }
 
+.layout-container {
+  .MuiCheckbox-colorSecondary {
+    &.Mui-checked:hover, &:hover {
+      background-color: rgba(245, 0, 87, 0.1);
+    }
+  }
+}
+
 .MuiBox-root:not(:first-child) {
-  height: 2.065rem;
+  height: 2.19rem;
 }
 
 .checkbox-element {
@@ -41,12 +49,11 @@
     font-family: $font-primary;
     font-style: normal;
     font-weight: normal;
-    font-size: 0.765rem;
-    line-height: 0.93rem;
+    font-size: $defaultFontSize;
+    line-height: $defaultLineHeight;
     color: $white;
 
     span.MuiButton-label label.MuiInputLabel-root {
-      color: $white;
       text-transform: none;
     }
 

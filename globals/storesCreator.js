@@ -11,7 +11,9 @@ import MediaStore from './stores/media.store';
 import UIStore from './stores/ui.store';
 import PresetStore from './stores/preset.store';
 import MakeStore from './stores/make.store';
+import SocketStore from './stores/socket.store';
 import WhiteLabelManager from '../lib/white-label/manager';
+import { initializeSockets } from './socket-io';
 
 let creator = null;
 let stores = null;
@@ -32,6 +34,7 @@ class Creator {
     cdnHostname: config.s3.cdn,
     clientSecret: null,
     helpCrunch: {},
+    cdnSocialWeb: config.s3.cdnSocialWeb,
   };
 
   clientAuthHeader = null;
@@ -44,10 +47,11 @@ class Creator {
 
   constructor(isServer, source, req) {
     if (isServer) {
-      const getUserHash = (email) => {
+      const getUserHash = (email, isIntercom) => {
         // eslint-disable-next-line global-require
         const crypto = require('crypto');
-        const hmac = crypto.createHmac('sha256', source.common.helpCrunch.applicationSecret);
+        const hmac = crypto.createHmac('sha256', isIntercom ? source.common.intercom.secret
+          : source.common.helpCrunch.applicationSecret);
         hmac.update(email);
         return hmac.digest('hex');
       };
@@ -60,12 +64,13 @@ class Creator {
       );
       if (this.currentUser) {
         this.currentUser.hash = getUserHash(this.currentUser.email);
+        this.currentUser.intercomHash = getUserHash(this.currentUser.email, true);
       }
     }
     Object.assign(this, source);
     this.clientAuthHeader = `Basic ${btoa(`${this.common.clientId}:${this.common.clientSecret}`)}`;
     const accessToken = this.getCookies(AUTH_DATA_CONFIG.accessToken);
-    this.setupNetworkServices(accessToken, isServer);
+    this.setupNetworkServices(accessToken, isServer, this.currentUser);
   }
 
   getCookies(key) {
@@ -78,7 +83,7 @@ class Creator {
     }
   }
 
-  setupNetworkServices(accessToken, isServer) {
+  setupNetworkServices(accessToken, isServer = false, user) {
     const { common } = this;
     if (accessToken) {
       this.authorization = `Bearer ${accessToken}`;
@@ -92,6 +97,7 @@ class Creator {
       () => this.refreshToken(),
     );
     this.assetsRequest = requestCreator(common.assetsPath, this.authorization, isServer, () => {});
+    initializeSockets(this.authorization, user);
   }
 
   async refreshToken() {
@@ -154,12 +160,15 @@ export async function initCreateStores(isServer, source, req, preloader) {
       whiteLabel: config.whiteLabel,
       mediaProviders: config.mediaProviders,
       helpCrunch: config.helpCrunch,
+      scriptStatistic: config.scriptStatistic,
+      vrviewPath: config.vrviewPath,
     };
   }
 
   if (isServer || !creator) {
     creator = new Creator(isServer, source, req);
     const userStore = new UserStore(creator.currentUser, creator.request);
+    const socketStore = new SocketStore();
     const projectStore = new ProjectStore({
       request: creator.request,
       common: creator.common,
@@ -185,6 +194,7 @@ export async function initCreateStores(isServer, source, req, preloader) {
       modalStore: ModalStore(),
       uiStore: new UIStore({ projectStore }),
       userStore,
+      socketStore,
       makeStore: new MakeStore({
         request: creator.request,
         common: creator.common,
@@ -214,6 +224,7 @@ export function init(source) {
     const isServer = false;
     creator = new Creator(false, source);
     const userStore = new UserStore(creator.currentUser, creator.request);
+    const socketStore = new SocketStore();
     const projectStore = new ProjectStore({
       request: creator.request,
       common: creator.common,
@@ -235,6 +246,7 @@ export function init(source) {
         assetsRequest: creator.assetsRequest,
         userStore,
       }),
+      socketStore,
       projectStore,
       uiStore: new UIStore({ projectStore }),
       userStore,

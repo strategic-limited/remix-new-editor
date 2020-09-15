@@ -27,7 +27,7 @@
   .layer {
     padding: 0 0;
     background-color: $layer-color;
-    font-size: $small;
+    font-size: $defaultFontSize;
     border: 1px solid $btn-gray;
     border-bottom: none;
     height: $layer-height;
@@ -45,6 +45,7 @@
     @include reset-button;
     max-width: 100%;
     color: $white;
+    font-size: $smallFontSize;
   }
 }
 
@@ -69,17 +70,29 @@
         align-items: center;
       }
 
+      &.popcorn-social,
+      &.popcorn-pausePlugin-end,
+      &.popcorn-pausePlugin,
+      &.popcorn-loopPlugin,
+      &.popcorn-loopPlugin-end,
       &.popcorn-timeline-icon {
         width: 1rem;
         min-width: 1rem;
         height: auto;
         margin: auto 0.2rem;
       }
+
       &.popcorn-overlay {
         width: 1rem;
         min-width: 1rem;
         height: auto;
         margin: auto 0.2rem;
+      }
+
+      &.popcorn-timeline-icon {
+        path {
+          stroke: none;
+        }
       }
     }
 
@@ -99,11 +112,21 @@
   }
 }
 
+div.popcorn-element-personalized-voice {
+  justify-content: center;
+
+  & + .react-resizable-handle {
+    display: none;
+  }
+}
+
 .popcorn-pausePlugin-element,
 .popcorn-loopPlugin-element,
 .popcorn-skip-element,
 .popcorn-googlemap-element,
-.popcorn-json-transition-element {
+.popcorn-json-transition-element,
+.popcorn-social-element,
+.popcorn-sequencer-element {
   justify-content: space-between;
 }
 
@@ -195,7 +218,7 @@
     border-radius: 5px;
     background-color: $fourth-color;
     border: 0.5px solid $secondary-color;
-    font-size: $small;
+    font-size: $smallFontSize;
 
     &.selected {
       background-color: $secondary-color;
@@ -300,7 +323,7 @@
   border-radius: 4px;
 
   .time-current, .time-total {
-    font-size: $small;
+    font-size: $defaultFontSize;
   }
 
   .time-current {
@@ -328,7 +351,7 @@
     }
 
     input {
-      font-size: $small;
+      font-size: $defaultFontSize;
       padding:0;
       border: none;
     }
@@ -353,6 +376,22 @@
 
     &:hover {
       box-shadow: none;
+    }
+
+    &:before {
+      content: '';
+      width: 2px;
+      height: 12rem;
+      background-color: $red;
+      position: absolute;
+      top: 13px;
+      z-index: 3;
+    }
+  }
+
+  &-hidden .MuiSlider-thumb {
+    &:before {
+      content: none;
     }
   }
 }
