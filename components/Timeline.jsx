@@ -16,7 +16,7 @@ import PlayTime from './common/timeline/PlayTime';
 import PopcornElements from './common/timeline/PopcornElements';
 
 import rulerIcon from '../public/static/svgImages/common/ruler.svg';
-import TimelineSelector from "./common/timeline/TimelineSelector";
+import TimelineSelector from './common/timeline/TimelineSelector';
 
 const Timeline = observer(() => {
   const ref = useRef(null);
@@ -37,7 +37,6 @@ const Timeline = observer(() => {
   const {
     time,
     layers,
-    elements,
     duration,
     isLoaded,
     addLayer,
@@ -70,7 +69,7 @@ const Timeline = observer(() => {
               id: layer.id,
               y: (coords.top - parentCoords.top),
               x: coords.left,
-            }
+            },
           ]);
         } else {
           const item = layersCoord.find(layerCoord => layerCoord.id === layer.id);
@@ -84,10 +83,10 @@ const Timeline = observer(() => {
             id: layer.id,
             y: (coords.top - parentCoords.top),
             x: coords.left,
-          }
+          },
         ]);
       }
-    })
+    });
 
     setSelectionTop(event.pageY - currentTargetRect.top);
     setSelectionLeft(event.pageX);
@@ -102,15 +101,15 @@ const Timeline = observer(() => {
       const parentCoords = timelineParent.getBoundingClientRect();
 
       layersCoord.map((layer) => {
-        if (
-          (layer.x >= selectionLeft && layer.x <= event.pageX) ||
-          (layer.y >= selectionTop && layer.y <= (event.pageY - parentCoords.top))
+        if ((layer.x >= selectionLeft && layer.x <= event.pageX)
+          || (layer.y >= selectionTop && layer.y <= (event.pageY - parentCoords.top))
         ) {
           console.log(layer.id);
-          updateElement(layer.id, {isActive: true})
         } else {
           console.log('not-selected');
         }
+
+        return true;
       });
 
       setSelectionHeight((event.pageY - currentTargetRect.top) - selectionTop);
