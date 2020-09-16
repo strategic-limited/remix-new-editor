@@ -60,7 +60,7 @@ const SettingPanel = observer(() => {
   const handleChangeColor = (rgbColor) => {
     updateItem({ [Object.keys(rgbColor).join()]: rgba2hex(Object.values(rgbColor).join()) });
   };
-  console.log(item.disabledPlaybar);
+
   return (
     <div className="produce-block settings-panel">
       <div className="settings__inputs">
