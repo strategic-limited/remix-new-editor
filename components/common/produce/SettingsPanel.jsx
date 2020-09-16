@@ -60,7 +60,7 @@ const SettingPanel = observer(() => {
   const handleChangeColor = (rgbColor) => {
     updateItem({ [Object.keys(rgbColor).join()]: rgba2hex(Object.values(rgbColor).join()) });
   };
-
+  console.log(item.disabledPlaybar);
   return (
     <div className="produce-block settings-panel">
       <div className="settings__inputs">
@@ -99,8 +99,8 @@ const SettingPanel = observer(() => {
           type="checkbox"
           name="disabledPlaybar"
           label="Show playbar"
-          value={item.disabledPlaybar}
-          onChange={updateItem}
+          value={!item.disabledPlaybar}
+          onChange={() => updateItem({ disabledPlaybar: !item.disabledPlaybar })}
           floatClassName="settings-checkbox settings-checkbox-playbar"
         />
       </div>
