@@ -172,6 +172,7 @@ const PopcornElements = observer(({ width }) => {
       <div
         className={classnames('timeline-grid-item', item.type)}
         key={item.i}
+        id={item.id}
         data-grid={{
           h: 1,
           minH: 1,
