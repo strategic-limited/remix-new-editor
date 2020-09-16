@@ -377,38 +377,39 @@ export default class ProjectStore extends BaseStore {
   };
 
   @action
+  isDefaultRetargetElement = ({ key, currentValue, defaultValue, isAdvancedOptin }) => {
+    let result;
+    if (!isAdvancedOptin) {
+      result = key === ELEMENTS
+        ? JSON.stringify(currentValue) === JSON.stringify(DEFAULT_OPTIONS_OPTIN[key])
+        : currentValue === DEFAULT_OPTIONS_OPTIN[key];
+    } else {
+      result = key === ELEMENTS
+        ? JSON.stringify(currentValue) === JSON.stringify(defaultValue)
+        : currentValue === defaultValue;
+    }
+    return result;
+  }
+
+
+  @action
   addRetargetForm = ({ kind, showed, noUndo }) => {
     if (this.retarget && this.retarget.options && this.retarget.id) {
-      if (kind === POPCORN_ELEMENT_TYPES.ADVANCED_OPTIN) {
-        // eslint-disable-next-line no-unused-vars
-        Object.keys(DEFAULT_OPTIONS_OPTIN).forEach(key => {
-          // eslint-disable-next-line no-prototype-builtins
-          if (this.retarget.options.hasOwnProperty(key)) {
-            if (key !== ELEMENTS && this.retarget.options[key]
-              === this.retarget.manifest.options[key].default) {
-              this.retarget.options[key] = DEFAULT_OPTIONS_OPTIN[key];
-            } else if (key === ELEMENTS && JSON.stringify(this.retarget.options.elements)
-              === JSON.stringify(this.retarget.manifest.options[key].default)) {
-              this.retarget.options[key] = DEFAULT_OPTIONS_OPTIN[key];
-            }
+      const isAdvancedOptin = kind === POPCORN_ELEMENT_TYPES.ADVANCED_OPTIN;
+      Object.keys(DEFAULT_OPTIONS_OPTIN).forEach(key => {
+        const defaultValue = this.retarget.manifest.options[key].default;
+        let currentValue = this.retarget.options[key];
+        // eslint-disable-next-line no-prototype-builtins
+        if (this.retarget.options.hasOwnProperty(key)) {
+          if (this.isDefaultRetargetElement({ key, currentValue, defaultValue, isAdvancedOptin })) {
+            currentValue = isAdvancedOptin ? DEFAULT_OPTIONS_OPTIN[key] : defaultValue;
+            this.retarget.options[key] = currentValue;
           }
-        });
-      } else {
-        // eslint-disable-next-line no-restricted-syntax,guard-for-in
-        Object.keys(DEFAULT_OPTIONS_OPTIN).forEach(key => {
-          // eslint-disable-next-line no-prototype-builtins
-          if (this.retarget.options.hasOwnProperty(key)) {
-            if (key !== ELEMENTS && this.retarget.options[key] === DEFAULT_OPTIONS_OPTIN[key]) {
-              this.retarget.options[key] = this.retarget.manifest.options[key].default;
-            } else if (key === ELEMENTS && JSON.stringify(this.retarget.options.elements)
-              === JSON.stringify(DEFAULT_OPTIONS_OPTIN[key])) {
-              this.retarget.options[key] = this.retarget.manifest.options[key].default;
-            }
-          }
-        });
-      }
+        }
+      });
       // eslint-disable-next-line no-underscore-dangle
       this.retarget._update({ ...this.retarget }, { ...this.retarget.options });
+      this.releaseElement();
     }
     if (!this.retarget || (this.retarget && !this.retarget.id) || !showed) {
       this.createRetargetForm(noUndo, kind);
