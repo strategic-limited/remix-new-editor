@@ -1,19 +1,18 @@
 .text-mask-form {
   .font-color-section {
-    align-items: center;
-    margin-top: 2rem;
+    margin-top: 1rem;
 
     .checkbox-element {
       margin-top: 1.5rem;
     }
   }
 
-  .font-color-section__input {
+  .font-color-section__input, .font-section__input {
     width: 48%;
   }
 
   .font-decoration-section {
-    margin-top: 2rem;
+    margin-top: 1rem;
 
     .checkbox-element {
       button {

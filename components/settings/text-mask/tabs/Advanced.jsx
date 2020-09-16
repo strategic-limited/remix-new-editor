@@ -1,5 +1,4 @@
 import React, { Fragment } from 'react';
-import classnames from 'classnames';
 
 import GoogleFontsLoader from '../../../wizard/editor/GoogleFontsLoader';
 
@@ -18,15 +17,10 @@ import {
 const Advanced = ({ values, fields, onChange }) => {
   const {
     fontFamily,
-    fontColor,
-    background,
-    shadowColor,
-    strokeColor,
     backgroundColor,
     fontDecorations,
   } = values;
-console.log('values => ',values);
-  console.log('fields => ',fields);
+
   const handleChange = (option, fieldName) => {
     if (fieldName && !option.responsive) {
       showInfo(CONTENT_RESPONSIVE, WARNING);
@@ -54,7 +48,6 @@ console.log('values => ',values);
         <div className="font-color-section">
           <FieldBuilder
             value={backgroundColor || fields.backgroundColor.default}
-            disabled={values.background}
             name={fields.backgroundColor.name}
             {...fields.backgroundColor}
             onChange={handleChangeColor}
@@ -77,12 +70,9 @@ console.log('values => ',values);
 Advanced.propTypes = {
   values: PropTypes.shape({
     fontFamily: PropTypes.string,
-    fontSize: PropTypes.number,
     fontDecorations: PropTypes.shape({
       bold: PropTypes.boolean,
     }),
-    fontColor: PropTypes.string,
-    background: PropTypes.boolean,
     backgroundColor: PropTypes.string,
   }),
   onChange: PropTypes.func.isRequired,
@@ -97,14 +87,6 @@ Advanced.propTypes = {
       }),
       name: PropTypes.string,
       default: PropTypes.shape(),
-    }),
-    fontColor: PropTypes.shape({
-      name: PropTypes.string,
-      default: PropTypes.string,
-    }),
-    background: PropTypes.shape({
-      name: PropTypes.string,
-      default: PropTypes.bool,
     }),
     backgroundColor: PropTypes.shape({
       name: PropTypes.string,

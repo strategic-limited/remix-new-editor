@@ -9,3 +9,35 @@
   }
 }
 
+@media screen and (max-width: $xxl) {
+  .text-mask-form {
+    .font-color-section__input, .font-section__input {
+      width: 100%;
+    }
+
+    .font-decoration-section {
+      & > .checkbox-element {
+        display: flex;
+        justify-content: space-between;
+
+        & > .MuiIconButton-root {
+          margin-right: -9px;
+        }
+      }
+    }
+
+    .time-section {
+      flex-direction: column;
+      width: 100%;
+    }
+
+    .input-time-position {
+      width: 100%;
+
+      & + .input-time-position {
+        margin-top: 1rem;
+      }
+    }
+  }
+}
+
