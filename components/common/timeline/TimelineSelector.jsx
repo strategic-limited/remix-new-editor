@@ -5,15 +5,19 @@ const TimelineSelector = (props) => {
   const { selection, left, top, width, height } = props;
 
   return (
-    <div
-      style={{
-        top,
-        left,
-        width,
-        height,
-      }}
-      className={selection ? 'timeline-selection' : ''}
-    />
+    <>
+      {selection && (
+        <div
+          style={{
+            top,
+            left,
+            width,
+            height,
+          }}
+          className={selection ? 'timeline-selection' : ''}
+        />
+      )}
+    </>
   );
 };
 

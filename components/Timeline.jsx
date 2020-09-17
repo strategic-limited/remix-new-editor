@@ -43,6 +43,7 @@ const Timeline = observer(() => {
     updateTime,
     removeLayer,
     moveElements,
+    updateElement,
   } = projectStore;
 
   const { isTimelineOpen, toggleTimeLine } = uiStore;
@@ -55,12 +56,16 @@ const Timeline = observer(() => {
   };
 
   const handleSetSelectorCoordData = (event) => {
+    event.preventDefault();
+
     const currentTargetRect = event.currentTarget.getBoundingClientRect();
     const allLayers = document.querySelectorAll('.react-grid-item');
 
     allLayers.forEach((layer) => {
       const coords = layer.getBoundingClientRect();
       const parentCoords = timelineParent.getBoundingClientRect();
+
+      layersCoord.map((layer) => updateElement(layer.id, { isActive: false }));
 
       if (layersCoord.length >= 1) {
         if (!layersCoord.some((someLayer) => someLayer.id === layer.id)) {
@@ -69,6 +74,8 @@ const Timeline = observer(() => {
               id: layer.id,
               y: (coords.top - parentCoords.top),
               x: coords.left,
+              height: coords.height,
+              width: coords.width,
             },
           ]);
         } else {
@@ -76,6 +83,7 @@ const Timeline = observer(() => {
 
           item.y = (coords.top - parentCoords.top);
           item.x = coords.left;
+          item.width = coords.width;
         }
       } else {
         setLayersCoord([
@@ -83,6 +91,8 @@ const Timeline = observer(() => {
             id: layer.id,
             y: (coords.top - parentCoords.top),
             x: coords.left,
+            height: coords.height,
+            width: coords.width,
           },
         ]);
       }
@@ -94,19 +104,25 @@ const Timeline = observer(() => {
   };
 
   const handleMoveSelector = (event) => {
-    event.preventDefault();
-
     if (selection) {
       const currentTargetRect = event.currentTarget.getBoundingClientRect();
       const parentCoords = timelineParent.getBoundingClientRect();
 
       layersCoord.map((layer) => {
-        if ((layer.x >= selectionLeft && layer.x <= event.pageX)
-          || (layer.y >= selectionTop && layer.y <= (event.pageY - parentCoords.top))
-        ) {
-          console.log(layer.id);
+        const topLayer = layer.y;
+        const bottomLayer = layer.y + layer.height;
+        const startLayer = layer.x;
+        const endLayer = layer.x + layer.width;
+
+        if (((startLayer >= selectionLeft && startLayer <= event.pageX)
+          && (topLayer >= selectionTop && topLayer <= (event.pageY - parentCoords.top)))
+          || ((startLayer >= selectionLeft && startLayer <= event.pageX)
+          && (selectionTop >= topLayer && selectionTop <= bottomLayer))
+          || ((topLayer >= selectionTop && topLayer <= (event.pageY - parentCoords.top)))
+          && (selectionLeft >= startLayer && selectionLeft <= endLayer)) {
+            updateElement(layer.id, { isActive: true });
         } else {
-          console.log('not-selected');
+          updateElement(layer.id, { isActive: false });
         }
 
         return true;
@@ -197,7 +213,13 @@ const Timeline = observer(() => {
           onMouseUp={handleResetSelector}
           className="without-side-padding timeline-side"
         >
-          { isLoaded && width && <PopcornElements width={width} /> }
+          { isLoaded && width &&
+            <PopcornElements
+              onClick={(event) => console.log(event)}
+              onMouseDown={(event) => console.log(event)}
+              width={width}
+            />
+          }
           <TimelineSelector
             selection={selection}
             top={selectionTop}

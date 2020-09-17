@@ -29,6 +29,7 @@ const PopcornElements = observer(({ width }) => {
     layers,
     addElement,
     updateVideoDuration,
+    updateElement,
     projectData,
   } = projectStore;
 
@@ -171,6 +172,14 @@ const PopcornElements = observer(({ width }) => {
     return (
       <div
         className={classnames('timeline-grid-item', item.type)}
+        style={{
+          backgroundColor: item.isActive ? 'rgba(239, 80, 84, 0.2)' : '',
+        }}
+        onClickCapture={(event) => {
+          event.stopPropagation();
+          updateElement(item.id, { isActive: true });
+        }}
+        onMouseDownCapture={(event) => event.stopPropagation()}
         key={item.i}
         id={item.id}
         data-grid={{

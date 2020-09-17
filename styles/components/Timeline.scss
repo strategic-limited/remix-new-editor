@@ -203,6 +203,8 @@
     background-color: $fourth-color;
     border: 0.5px solid $secondary-color;
     font-size: $smallFontSize;
+    cursor: pointer;
+    z-index: 20;
 
     &.selected {
       background-color: $secondary-color;
@@ -262,8 +264,6 @@
         bottom: 0;
         width: 0.2rem;
         background: $fourth-color;
-        border-top: 1px solid $secondary-color;
-        border-bottom: 1px solid $secondary-color;
       }
 
       &:before {
@@ -439,6 +439,6 @@
   background-color: rgba(239, 80, 84, 0.2);
   border: 1px solid $secondary-color;
   position: absolute;
-  z-index: 9999;
+  z-index: 3;
 }
 
