@@ -65,7 +65,7 @@ const Timeline = observer(() => {
       const coords = layer.getBoundingClientRect();
       const parentCoords = timelineParent.getBoundingClientRect();
 
-      layersCoord.map((layer) => updateElement(layer.id, { isActive: false }));
+      layersCoord.map((layerCoord) => updateElement(layerCoord.id, { isActive: false }));
 
       if (layersCoord.length >= 1) {
         if (!layersCoord.some((someLayer) => someLayer.id === layer.id)) {
@@ -118,9 +118,9 @@ const Timeline = observer(() => {
           && (topLayer >= selectionTop && topLayer <= (event.pageY - parentCoords.top)))
           || ((startLayer >= selectionLeft && startLayer <= event.pageX)
           && (selectionTop >= topLayer && selectionTop <= bottomLayer))
-          || ((topLayer >= selectionTop && topLayer <= (event.pageY - parentCoords.top)))
-          && (selectionLeft >= startLayer && selectionLeft <= endLayer)) {
-            updateElement(layer.id, { isActive: true });
+          || ((topLayer >= selectionTop && topLayer <= (event.pageY - parentCoords.top))
+          && (selectionLeft >= startLayer && selectionLeft <= endLayer))) {
+          updateElement(layer.id, { isActive: true });
         } else {
           updateElement(layer.id, { isActive: false });
         }
@@ -213,12 +213,12 @@ const Timeline = observer(() => {
           onMouseUp={handleResetSelector}
           className="without-side-padding timeline-side"
         >
-          { isLoaded && width &&
-            <PopcornElements
-              onClick={(event) => console.log(event)}
-              onMouseDown={(event) => console.log(event)}
-              width={width}
-            />
+          { isLoaded && width
+          && <PopcornElements
+                onClick={(event) => console.log(event)}
+                onMouseDown={(event) => console.log(event)}
+                width={width}
+              />
           }
           <TimelineSelector
             selection={selection}
