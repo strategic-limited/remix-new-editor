@@ -213,13 +213,7 @@ const Timeline = observer(() => {
           onMouseUp={handleResetSelector}
           className="without-side-padding timeline-side"
         >
-          { isLoaded && width
-          && <PopcornElements
-                onClick={(event) => console.log(event)}
-                onMouseDown={(event) => console.log(event)}
-                width={width}
-              />
-          }
+          { isLoaded && width && <PopcornElements width={width}/>}
           <TimelineSelector
             selection={selection}
             top={selectionTop}
