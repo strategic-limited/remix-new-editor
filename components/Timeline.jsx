@@ -31,6 +31,8 @@ const Timeline = observer(() => {
   const [selectionHeight, setSelectionHeight] = React.useState(0);
   const [selectionWidth, setSelectionWidth] = React.useState(0);
   const [layersCoord, setLayersCoord] = React.useState([]);
+  const [isTopRevert, setTopRevert] = React.useState(false);
+  const [isLeftRevert, setLeftRevert] = React.useState(false);
 
   const timelineParent = document.querySelector('.timeline-side');
 
@@ -107,6 +109,8 @@ const Timeline = observer(() => {
     if (selection) {
       const currentTargetRect = event.currentTarget.getBoundingClientRect();
       const parentCoords = timelineParent.getBoundingClientRect();
+      const width = event.pageX - selectionLeft;
+      const height = (event.pageY - currentTargetRect.top) - selectionTop;
 
       layersCoord.map((layer) => {
         const topLayer = layer.y;
@@ -117,6 +121,8 @@ const Timeline = observer(() => {
         if (((startLayer >= selectionLeft && startLayer <= event.pageX)
           && (topLayer >= selectionTop && topLayer <= (event.pageY - parentCoords.top)))
           || ((startLayer >= selectionLeft && startLayer <= event.pageX)
+          && (bottomLayer <= selectionTop && bottomLayer >= (event.pageY - parentCoords.top)))
+          || ((startLayer >= selectionLeft && startLayer <= event.pageX)
           && (selectionTop >= topLayer && selectionTop <= bottomLayer))
           || ((topLayer >= selectionTop && topLayer <= (event.pageY - parentCoords.top))
           && (selectionLeft >= startLayer && selectionLeft <= endLayer))) {
@@ -125,11 +131,30 @@ const Timeline = observer(() => {
           updateElement(layer.id, { isActive: false });
         }
 
+        if (width <= 0) {
+          if (((endLayer <= selectionLeft && endLayer >= event.pageX)
+            && (bottomLayer <= selectionTop && bottomLayer >= (event.pageY - parentCoords.top)))
+            || ((endLayer <= selectionLeft && endLayer >= event.pageX)
+            && (topLayer >= selectionTop && topLayer <= (event.pageY - parentCoords.top)))
+            || ((endLayer <= selectionLeft && endLayer >= event.pageX)
+            && (selectionTop <= bottomLayer && selectionTop >= topLayer))
+            || ((bottomLayer <= selectionTop && bottomLayer >= (event.pageY - parentCoords.top))
+            && (selectionLeft <= endLayer && selectionLeft >= startLayer))) {
+            updateElement(layer.id, { isActive: true });
+          } else {
+            updateElement(layer.id, { isActive: false });
+          }
+        }
+
         return true;
       });
 
-      setSelectionHeight((event.pageY - currentTargetRect.top) - selectionTop);
-      setSelectionWidth(event.pageX - selectionLeft);
+      setTopRevert(height <= 0);
+      setLeftRevert(width <= 0);
+
+      setSelectionHeight(height >= 0 ? height
+        : selectionTop - (event.pageY - currentTargetRect.top));
+      setSelectionWidth(width >= 0 ? width : selectionLeft - event.pageX);
     }
   };
 
@@ -216,6 +241,8 @@ const Timeline = observer(() => {
           { isLoaded && width && <PopcornElements width={width} /> }
           <TimelineSelector
             selection={selection}
+            leftRevert={isLeftRevert}
+            topRevert={isTopRevert}
             top={selectionTop}
             left={selectionLeft}
             width={selectionWidth}

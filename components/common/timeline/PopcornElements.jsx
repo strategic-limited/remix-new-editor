@@ -21,6 +21,7 @@ import TransitionButton from './TransitionButton';
 
 const PopcornElements = observer(({ width }) => {
   const projectStore = useProjectStore();
+  const [prevSelectedItem, setPrevSelectedItem] = React.useState(null);
 
   const {
     duration: cols,
@@ -176,9 +177,18 @@ const PopcornElements = observer(({ width }) => {
           backgroundColor: item.isActive ? 'rgba(239, 80, 84, 0.2)' : '',
         }}
         onClickCapture={(event) => {
-          event.stopPropagation();
-          updateElement(item.id, { isActive: true });
+          if (prevSelectedItem === null) {
+            updateElement(item.id, { isActive: !item.isActive });
+            setPrevSelectedItem(item);
+          } else {
+            updateElement(prevSelectedItem.id, { isActive: false })
+            updateElement(item.id, { isActive: !item.isActive });
+            setPrevSelectedItem(item);
+          }
         }}
+        // We need to fix this.
+        // This temporarily solves the problem of an extra nested click on the child element.
+        // But, it blocks DragNDrop layer. The new library needs to be reviewed
         onMouseDownCapture={(event) => event.stopPropagation()}
         key={item.i}
         id={item.id}
