@@ -126,7 +126,7 @@
       }
     }
     &-font {
-      > div {
+      &-input {
         width: 48%;
       }
     }
@@ -257,5 +257,11 @@
 
   .btn-library {
     width: 100%;
+  }
+
+  .retarget-form {
+    .color-container-font-input {
+      width: 100%;
+    }
   }
 }
