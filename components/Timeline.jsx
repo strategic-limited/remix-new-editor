@@ -109,8 +109,9 @@ const Timeline = observer(() => {
     if (selection) {
       const currentTargetRect = event.currentTarget.getBoundingClientRect();
       const parentCoords = timelineParent.getBoundingClientRect();
-      const width = event.pageX - selectionLeft;
-      const height = (event.pageY - currentTargetRect.top) - selectionTop;
+
+      const boxWidth = event.pageX - selectionLeft;
+      const boxHeight = (event.pageY - currentTargetRect.top) - selectionTop;
 
       layersCoord.map((layer) => {
         const topLayer = layer.y;
@@ -131,7 +132,7 @@ const Timeline = observer(() => {
           updateElement(layer.id, { isActive: false });
         }
 
-        if (width <= 0) {
+        if (boxWidth <= 0) {
           if (((endLayer <= selectionLeft && endLayer >= event.pageX)
             && (bottomLayer <= selectionTop && bottomLayer >= (event.pageY - parentCoords.top)))
             || ((endLayer <= selectionLeft && endLayer >= event.pageX)
@@ -149,12 +150,12 @@ const Timeline = observer(() => {
         return true;
       });
 
-      setTopRevert(height <= 0);
-      setLeftRevert(width <= 0);
+      setTopRevert(boxHeight <= 0);
+      setLeftRevert(boxWidth <= 0);
 
-      setSelectionHeight(height >= 0 ? height
+      setSelectionHeight(boxHeight >= 0 ? boxHeight
         : selectionTop - (event.pageY - currentTargetRect.top));
-      setSelectionWidth(width >= 0 ? width : selectionLeft - event.pageX);
+      setSelectionWidth(boxWidth >= 0 ? boxWidth : selectionLeft - event.pageX);
     }
   };
 

@@ -176,12 +176,12 @@ const PopcornElements = observer(({ width }) => {
         style={{
           backgroundColor: item.isActive ? 'rgba(239, 80, 84, 0.2)' : '',
         }}
-        onClickCapture={(event) => {
+        onClickCapture={() => {
           if (prevSelectedItem === null) {
             updateElement(item.id, { isActive: !item.isActive });
             setPrevSelectedItem(item);
           } else {
-            updateElement(prevSelectedItem.id, { isActive: false })
+            updateElement(prevSelectedItem.id, { isActive: false });
             updateElement(item.id, { isActive: !item.isActive });
             setPrevSelectedItem(item);
           }
