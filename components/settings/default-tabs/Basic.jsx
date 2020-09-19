@@ -8,7 +8,7 @@ import { loadUrl } from '../../../lib/requestCreator';
 import PropTypes from '../../../lib/PropTypes';
 import FieldBuilder from '../../form/FieldBuilder';
 
-const Basic = ({ options, update, fields, containerClass, ...props }) => {
+const Basic = ({ options, type, update, fields, containerClass, ...props }) => {
   const [isDisabled, setIsDisabled] = useState(false);
 
   const onUploaded = async ({ url }) => {
@@ -27,7 +27,7 @@ const Basic = ({ options, update, fields, containerClass, ...props }) => {
 
   // ToDo move dropzone to manifest.
   return (
-    <div className={classnames(`inputs-${options.type}-wrapper`, containerClass)}>
+    <div className={classnames(`inputs-${type}-wrapper`, containerClass)}>
       {fields && Object.keys(fields).map(key => {
         const { label, type, ...fieldProps } = fields[key];
         return (
@@ -60,6 +60,7 @@ Basic.propTypes = {
     duration: PropTypes.number,
     loop: PropTypes.number,
   }),
+  type: PropTypes.string,
   onChange: PropTypes.func.isRequired,
   fields: PropTypes.objectOf(
     PropTypes.shape({
