@@ -6,6 +6,7 @@ import classnames from 'classnames';
 import PropTypes from '../../../lib/PropTypes';
 
 import { showInfo } from '../../../lib/services/alertService';
+import HelpIconComponent from "../HelpIcon";
 
 const ProducePanel = observer(({ items, tab, setActiveTab }) => {
   const onCLick = (action, isActive, errorMessage, url) => {
@@ -36,6 +37,9 @@ const ProducePanel = observer(({ items, tab, setActiveTab }) => {
         className="produce-panel__icon"
         svg={icon}
         cleanup={['title']}
+      />
+      <HelpIconComponent
+        message="Test"
       />
       {label}
     </button>

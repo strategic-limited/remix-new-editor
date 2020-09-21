@@ -1,0 +1,33 @@
+.help-icon {
+  padding: 5px;
+  height: 100%;
+  position: relative;
+  z-index: 10;
+
+  &__icon {
+    width: .5em !important;
+    height: auto !important;
+    color: $secondary-color;
+    vertical-align: top;
+    cursor: pointer;
+    position: relative;
+  }
+
+  &__window {
+    width: 10em;
+    max-width: 20em;
+    min-width: 5em;
+    overflow: auto;
+    padding: .7em;
+    position: absolute;
+    height: auto;
+    color: white !important;
+    background-color: $modal-lightdark-bg;
+    border: 1px solid $secondary-color;
+    border-radius: 5px;
+    top: 0;
+    left: 100%;
+    font-size: 12px;
+    z-index: 80;
+  }
+}
