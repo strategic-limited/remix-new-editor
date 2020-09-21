@@ -21,12 +21,19 @@ import arrowIcon from '../../../../public/static/images/arrow-red.svg';
 
 import PropTypes from '../../../../lib/PropTypes';
 
+import { HINT } from '../../../../lib/constants/text-info';
+
 
 const Basic = ({ values, fields, onChange, handleClose }) => {
   const [isLoading, setIsLoading] = useState(false);
+  const [isEdit, setIsEdit] = useState(false);
   const { setLibraryType, setUpdateElementInLibrary, openAnimation } = useUIStore();
   const { findAndUpdate, element } = useProjectStore();
-  const { currentUser: user, isfeatureEnabled: checkStateFeature } = useUserStore();
+  const {
+    currentUser: user,
+    isfeatureEnabled: checkStateFeature,
+    clickToPhoneCall,
+  } = useUserStore();
   const { openImageEditor, closeModal } = useModalStore();
 
   const backToLibrary = () => {
@@ -42,6 +49,13 @@ const Basic = ({ values, fields, onChange, handleClose }) => {
   const onImageEdited = (image) => {
     findAndUpdate(element.id, { ...INITIAL_VALUES, src: image });
     closeModal(TUI_IMAGE_EDITOR_MODAL);
+  };
+
+  const onFocusHint = () => {
+    setIsEdit(true);
+  };
+  const onBlurHint = () => {
+    setIsEdit(false);
   };
 
   // ToDo add select field "Select the kind of Image you want to add"
@@ -102,6 +116,10 @@ const Basic = ({ values, fields, onChange, handleClose }) => {
         <div className="image-settings__block">
           <div className="image-settings__cell--first">
             <FieldBuilder
+              /* eslint-disable-next-line no-nested-ternary */
+              labelHint={isEdit ? clickToPhoneCall ? HINT.LINK_URL_PHONE : HINT.LINK_URL : ''}
+              onFocus={onFocusHint}
+              onBlur={onBlurHint}
               label={user
               && user.features
               && checkStateFeature(FEATURES.REVOLUTION_CLICK_TO_PHONE_CALL)
