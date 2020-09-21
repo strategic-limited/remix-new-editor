@@ -203,6 +203,14 @@ span.video-settings-slider {
 @media screen and (max-width: $xxl) {
   .video-settings__block {
     flex-direction: column;
+
+    .is-360-wrapper {
+      margin-top: 1rem;
+
+      .is-360 {
+        justify-content: space-between;
+      }
+    }
   }
 
   .video-settings__block-checkboxes {
@@ -228,14 +236,6 @@ span.video-settings-slider {
 
     &:first-child {
       margin-right: 0;
-    }
-  }
-
-  .is-360-wrapper {
-    margin-top: 1rem;
-
-    .is-360 {
-      justify-content: space-between;
     }
   }
 }

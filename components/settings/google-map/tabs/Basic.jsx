@@ -54,7 +54,7 @@ const Basic = ({ values, fields, onChange }) => {
   return (
     <Fragment>
       <div className="map-settings__block">
-        <div>
+        <div className="map-settings__time-wrapper">
           <FieldBuilder
             label={fields[popcornConstants.START].label}
             type={fields[popcornConstants.START].type}
@@ -63,15 +63,15 @@ const Basic = ({ values, fields, onChange }) => {
             onChange={onChange}
             className="map-settings__time"
           />
+          <FieldBuilder
+            label={fields[popcornConstants.END].label}
+            type={fields[popcornConstants.END].type}
+            value={values[popcornConstants.END] || fields[popcornConstants.END].default}
+            name={popcornConstants.END}
+            onChange={onChange}
+            className="map-settings__time"
+          />
         </div>
-        <FieldBuilder
-          label={fields[popcornConstants.END].label}
-          type={fields[popcornConstants.END].type}
-          value={values[popcornConstants.END] || fields[popcornConstants.END].default}
-          name={popcornConstants.END}
-          onChange={onChange}
-          className="map-settings__time"
-        />
         <FieldBuilder
           label={fields[popcornConstants.ZOOM].label}
           type={fields[popcornConstants.ZOOM].type}
