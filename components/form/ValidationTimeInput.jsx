@@ -130,7 +130,7 @@ const ValidationTimeInput = observer(({
         }
         default: {
           if (newValue > currentDuration) {
-            updateVideoDuration(newValue);
+            await updateVideoDuration(newValue);
           }
           if (isStart) {
             if (newValue === end) {
