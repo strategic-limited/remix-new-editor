@@ -4,20 +4,14 @@ import SVGInline from 'react-svg-inline';
 
 import generatorImg from '../../../public/static/images/generator.svg';
 import HelpIconComponent from '../../common/HelpIcon';
+import { mainTooltips } from '../../../lib/constants/tooltips';
 
 export default function InitialModalContent({ accept, decline }) {
   return (
     <>
       <div className="generator-offer__text-box">
         <p className="generator-offer__text">Do you want to use the Template Generator?</p>
-        <HelpIconComponent
-          message={`
-            You can create your template with over
-            400 base-level video and Niche scripts.
-            Select the video of your choice first,
-            followed by the niche scripts and your template is ready.
-          `}
-        />
+        <HelpIconComponent isLeft message={mainTooltips.templateGenerator} />
       </div>
       <SVGInline
         className="generator-img"
