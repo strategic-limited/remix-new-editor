@@ -59,7 +59,7 @@ const Advanced = ({ values, fields, onChange }) => {
             value={fontDecorations ? fontDecorations.bold : fields.fontDecorations.default.bold}
             name={fields.fontDecorations.bold.name}
             {...fields.fontDecorations.bold}
-            onChange={(v) => handleChange(v)}
+            onChange={handleChange}
           />
         </div>
       </div>
