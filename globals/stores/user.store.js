@@ -118,12 +118,12 @@ export default class UserStore {
 
   @computed
   get gifsEnabled() {
-    return this.isfeatureEnabled(FEATURES.GIPHY);
+    return this.isfeatureEnabled(FEATURES.GIFS);
   }
 
   @computed
-  get gifStickerEnabled() {
-    return this.isfeatureEnabled(FEATURES.GIF_STICKERS);
+  get libraryStickerEnabled() {
+    return this.isfeatureEnabled(FEATURES.STICKER_LIBRARY);
   }
 
   @computed
