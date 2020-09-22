@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
 import { ClickOutsideListener } from 'react-click-outside-listener';
 import HelpIcon from '@material-ui/icons/Help';
-import ProducePanel from "./produce/ProducePanel";
-import PropTypes from "../../lib/PropTypes";
+import PropTypes from '../../lib/PropTypes';
 
 const HelpIconComponent = (props) => {
   const { message, noPadding, height, isTop, isLeft, mouseEntered, whiteIcon } = props;
