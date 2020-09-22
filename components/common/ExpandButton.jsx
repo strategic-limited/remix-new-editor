@@ -7,8 +7,8 @@ import useUIStore from '../hooks/useUIStore';
 import useProjectStore from '../hooks/useProjectStore';
 
 import expandIcon from '../../public/static/svgImages/header/expand.svg';
-import HelpIconComponent from "./HelpIcon";
-import {headerTooltips} from "../../lib/constants/tooltips";
+import HelpIconComponent from './HelpIcon';
+import { headerTooltips } from '../../lib/constants/tooltips';
 
 const ExpandButton = observer(() => {
   const {
@@ -36,9 +36,9 @@ const ExpandButton = observer(() => {
         />
         <p>Expand</p>
       </div>
-      <HelpIconComponent noPadding message={headerTooltips.expand}/>
+      <HelpIconComponent noPadding message={headerTooltips.expand} />
     </button>
-);
+  );
 });
 
 export default ExpandButton;

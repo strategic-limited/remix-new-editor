@@ -11,11 +11,10 @@ import useModalStore from '../../hooks/useModalStore';
 import FieldBuilder from '../../form/FieldBuilder';
 import { CROP_RECOMMENDED_RESOLUTION } from '../../../lib/constants/settings/image';
 import { IMAGE_CROPPER_MODAL } from '../../../lib/constants/modals';
-import DropAndEditButton from '../../media/DropAndEditButton';
 import { rgba2hex } from '../../../lib/lottie/utils';
-import HelpIconComponent from "../HelpIcon";
-import {Help} from "@material-ui/icons";
-import {produceTooltips} from "../../../lib/constants/tooltips";
+import { produceTooltips } from '../../../lib/constants/tooltips';
+import DropAndEditButton from '../../media/DropAndEditButton';
+import HelpIconComponent from '../HelpIcon';
 
 const SettingPanel = observer(() => {
   const [isDisabledUpload, setIsDisabledUpload] = useState(false);
@@ -128,7 +127,7 @@ const SettingPanel = observer(() => {
         />
         <div className="settings-allow">
           <div className="settings-allow__label-box">
-            <HelpIconComponent message={produceTooltips.allow}/>
+            <HelpIconComponent message={produceTooltips.allow} />
             <p className="settings-panel-text">Allow</p>
           </div>
           <FieldBuilder

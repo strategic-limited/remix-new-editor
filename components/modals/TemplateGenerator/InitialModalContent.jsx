@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import SVGInline from 'react-svg-inline';
 
 import generatorImg from '../../../public/static/images/generator.svg';
-import HelpIconComponent from "../../common/HelpIcon";
+import HelpIconComponent from '../../common/HelpIcon';
 
 export default function InitialModalContent({ accept, decline }) {
   return (

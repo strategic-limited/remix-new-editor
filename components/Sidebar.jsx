@@ -140,7 +140,7 @@ const Sidebar = observer(() => {
             svg={hamburgerIcon}
             cleanup={['title']}
           />
-          <HelpIconComponent message={headerTooltips.menu}/>
+          <HelpIconComponent message={headerTooltips.menu} />
         </Button>
         <Popper
           open={open}
