@@ -138,6 +138,8 @@ const ValidationTimeInput = observer(({
       switch (type) {
         case POPCORN_ELEMENT_TYPES.PAUSE: {
           const newPauseEnd = newValue + (end - start);
+
+          updateLayerElements(newPauseEnd);
           if (newPauseEnd > currentDuration && newPauseEnd < maxDuration) {
             await updateVideoDuration(newPauseEnd);
             updateStartEnd(element.id, newValue, newPauseEnd);
