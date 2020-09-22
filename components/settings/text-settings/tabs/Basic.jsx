@@ -22,7 +22,7 @@ import { addToken, wrapTokens } from '../../../../lib/utils/tokens-helper';
 
 import PropTypes from '../../../../lib/PropTypes';
 
-import { HINT } from '../../../../lib/constants/text-info';
+import { SHOW_HINT } from '../../../../lib/constants/text-info';
 
 const Basic = observer(({ values, fields, onChange }) => {
   const [positionHorizontal, setPositionHorizontal] = useState();
@@ -231,8 +231,7 @@ const Basic = observer(({ values, fields, onChange }) => {
         <div className="link-url-container">
           <FieldBuilder
             value={urlToRender}
-            /* eslint-disable-next-line no-nested-ternary */
-            labelHint={hint ? clickToPhoneCall ? HINT.LINK_URL_PHONE : HINT.LINK_URL : ''}
+            labelHint={hint ? SHOW_HINT[clickToPhoneCall] : ''}
             {...fields.htmlUrl}
             className="input-url-position"
             onChange={onChange}

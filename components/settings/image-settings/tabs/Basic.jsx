@@ -21,8 +21,7 @@ import arrowIcon from '../../../../public/static/images/arrow-red.svg';
 
 import PropTypes from '../../../../lib/PropTypes';
 
-import { HINT } from '../../../../lib/constants/text-info';
-
+import { SHOW_HINT } from '../../../../lib/constants/text-info';
 
 const Basic = ({ values, fields, onChange, handleClose }) => {
   const [isLoading, setIsLoading] = useState(false);
@@ -112,8 +111,7 @@ const Basic = ({ values, fields, onChange, handleClose }) => {
         <div className="image-settings__block">
           <div className="image-settings__cell--first">
             <FieldBuilder
-              /* eslint-disable-next-line no-nested-ternary */
-              labelHint={hint ? clickToPhoneCall ? HINT.LINK_URL_PHONE : HINT.LINK_URL : ''}
+              labelHint={hint ? SHOW_HINT[clickToPhoneCall] : ''}
               onFocus={onFocusHint}
               onBlur={onBlurHint}
               label={user
