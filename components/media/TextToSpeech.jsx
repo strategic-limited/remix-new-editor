@@ -81,6 +81,19 @@ const TextToSpeech = observer(() => {
     }
   }, [languageSelect]);
 
+  const radioButtonArr = useMemo(() => {
+    const findItem = LANGUAGES.find(
+      language => language.value === languageSelect && language?.pro,
+    );
+    const newArr = engineType.slice();
+    if (findItem?.pro) {
+      newArr[1].disabled = false;
+    } else {
+      newArr[1].disabled = true;
+    }
+    return newArr;
+  }, [languageSelect]);
+
   const onVoiceSelect = v => {
     const item = selectVoices.filter(voice => voice.value === v);
     setVoiceSelect(item[0].value);
@@ -166,7 +179,7 @@ const TextToSpeech = observer(() => {
               onChange={onVoiceSelect}
             />
             <FormRadioButton
-              items={engineType}
+              items={radioButtonArr}
               groupName="groupName"
               value={valueRadio}
               containerClassName="text-to-speech__radio-container"
