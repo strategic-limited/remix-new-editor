@@ -45,30 +45,19 @@ const ProducePanel = observer(({ items, tab, setActiveTab }) => {
   return (
     <div className="produce-block produce-panel">
       {items.map(({ label, action, icon, tooltip, isActive, errorMessage, url }) => (
-        isActive && url ? (
-          /* eslint-disable react/jsx-no-target-blank */
-          <div className="produce-panel__box">
+        <div className="produce-panel__box">
+          {isActive && url ? (
+            /* eslint-disable-next-line react/jsx-no-target-blank */
             <a key={`${label}-href`} href={url} target="_blank">
               {svgButton(label, action, isActive, errorMessage, icon, tooltip, url)}
             </a>
-            <HelpIconComponent
-              noPadding
-              isLeft={label === 'Watch the video'}
-              message={tooltip}
-            />
-          </div>
-          /* eslint-enable */
-        )
-          : (
-            <div className="produce-panel__box">
-              {svgButton(label, action, isActive, errorMessage, icon, tooltip)}
-              <HelpIconComponent
-                noPadding
-                isLeft={label === 'Watch the video'}
-                message={tooltip}
-              />
-            </div>
-          )
+          ) : svgButton(label, action, isActive, errorMessage, icon, tooltip)}
+          <HelpIconComponent
+            isLeft={label === 'Watch the video'}
+            message={tooltip}
+            height={170}
+          />
+        </div>
       ))}
     </div>
   );
