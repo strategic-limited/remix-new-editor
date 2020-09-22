@@ -26,7 +26,7 @@ import { HINT } from '../../../../lib/constants/text-info';
 
 const Basic = ({ values, fields, onChange, handleClose }) => {
   const [isLoading, setIsLoading] = useState(false);
-  const [isEdit, setIsEdit] = useState(false);
+  const [hint, setHint] = useState(false);
   const { setLibraryType, setUpdateElementInLibrary, openAnimation } = useUIStore();
   const { findAndUpdate, element } = useProjectStore();
   const {
@@ -51,12 +51,8 @@ const Basic = ({ values, fields, onChange, handleClose }) => {
     closeModal(TUI_IMAGE_EDITOR_MODAL);
   };
 
-  const onFocusHint = () => {
-    setIsEdit(true);
-  };
-  const onBlurHint = () => {
-    setIsEdit(false);
-  };
+  const onFocusHint = () => setHint(true);
+  const onBlurHint = () => setHint(false);
 
   // ToDo add select field "Select the kind of Image you want to add"
   // ToDo add handle click on buttons "Personalize"
@@ -117,7 +113,7 @@ const Basic = ({ values, fields, onChange, handleClose }) => {
           <div className="image-settings__cell--first">
             <FieldBuilder
               /* eslint-disable-next-line no-nested-ternary */
-              labelHint={isEdit ? clickToPhoneCall ? HINT.LINK_URL_PHONE : HINT.LINK_URL : ''}
+              labelHint={hint ? clickToPhoneCall ? HINT.LINK_URL_PHONE : HINT.LINK_URL : ''}
               onFocus={onFocusHint}
               onBlur={onBlurHint}
               label={user

@@ -27,7 +27,7 @@ import { HINT } from '../../../../lib/constants/text-info';
 const Basic = observer(({ values, fields, onChange }) => {
   const [positionHorizontal, setPositionHorizontal] = useState();
   const [positionVertical, setPositionVertical] = useState();
-  const [isEdit, setIsEdit] = useState(false);
+  const [hint, setHint] = useState(false);
 
   const { openAnimation } = useUIStore();
   const {
@@ -175,12 +175,8 @@ const Basic = observer(({ values, fields, onChange }) => {
     }
   }, [htmlUrl, linkUrl]);
 
-  const onFocusHint = () => {
-    setIsEdit(true);
-  };
-  const onBlurHint = () => {
-    setIsEdit(false);
-  };
+  const onFocusHint = () => setHint(true);
+  const onBlurHint = () => setHint(false);
 
   return (
     <Fragment>
@@ -236,7 +232,7 @@ const Basic = observer(({ values, fields, onChange }) => {
           <FieldBuilder
             value={urlToRender}
             /* eslint-disable-next-line no-nested-ternary */
-            labelHint={isEdit ? clickToPhoneCall ? HINT.LINK_URL_PHONE : HINT.LINK_URL : ''}
+            labelHint={hint ? clickToPhoneCall ? HINT.LINK_URL_PHONE : HINT.LINK_URL : ''}
             {...fields.htmlUrl}
             className="input-url-position"
             onChange={onChange}

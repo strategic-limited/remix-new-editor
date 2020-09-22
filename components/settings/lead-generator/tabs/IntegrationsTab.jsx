@@ -12,17 +12,13 @@ import { BUTTON_DISABLED_HINT as buttonText, HINT } from '../../../../lib/consta
 
 const IntegrationsTab = ({ values, fields, onChange }) => {
   const { item: { project } } = useProjectStore();
-  const [isEdit, setIsEdit] = useState(false);
+  const [hint, setHint] = useState(false);
   const { clickToPhoneCall } = useUserStore();
 
   const { downloadOptinStatistic } = useMakeStore();
 
-  const onFocusHint = () => {
-    setIsEdit(true);
-  };
-  const onBlurHint = () => {
-    setIsEdit(false);
-  };
+  const onFocusHint = () => setHint(true);
+  const onBlurHint = () => setHint(false);
 
   return (
     <div className="intergrations-container">
@@ -44,7 +40,7 @@ const IntegrationsTab = ({ values, fields, onChange }) => {
         {...fields.dialEnabled}
       />
       <FieldBuilder
-        labelHint={isEdit && clickToPhoneCall ? HINT.LINK_URL_PHONE_FORM : ''}
+        labelHint={hint && clickToPhoneCall ? HINT.LINK_URL_PHONE_FORM : ''}
         onFocus={onFocusHint}
         onBlur={onBlurHint}
         value={values.phone ?? fields.phone.default}
