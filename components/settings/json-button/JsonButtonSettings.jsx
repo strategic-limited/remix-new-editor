@@ -97,10 +97,6 @@ JsonButtonSettings.propTypes = {
     id: PropTypes.string.isRequired,
     type: PropTypes.string.isRequired,
     popcornOptions: PropTypes.shape().isRequired,
-    track: PropTypes.oneOfType([
-      PropTypes.string,
-      PropTypes.number,
-    ]).isRequired,
   }).isRequired,
   tab: PropTypes.string.isRequired,
   update: PropTypes.func.isRequired,

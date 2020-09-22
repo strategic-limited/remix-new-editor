@@ -17,6 +17,7 @@ import videoIcon from '../../../../public/static/images/media/icon-video.svg';
 import audioIcon from '../../../../public/static/images/media/icon-audio-2.svg';
 import fillIcon from '../../../../public/static/images/fill.svg';
 import Is360 from '../components/Is360';
+import {SANTISECOND} from "../../../../lib/constants/project";
 
 const ClipEditor = observer(({ values, fields, element, onChange }) => {
   const {
@@ -34,7 +35,7 @@ const ClipEditor = observer(({ values, fields, element, onChange }) => {
     contentType,
   } = values;
 
-  const { isAudio, isVideo, duration: timelineDuration, updateVideoDuration } = useProjectStore();
+  const { isAudio, isVideo, duration: timelineDuration, updateVideoDuration, elements, projectData, updateElementFromTimeline } = useProjectStore();
   const { video360Enabled } = useUserStore();
   const [videoOut, setVideoOut] = useState(end - start + from);
   const [fadeInMax, setFadeInMax] = useState();
@@ -102,6 +103,61 @@ const ClipEditor = observer(({ values, fields, element, onChange }) => {
     }
   }, [volume, mute, element.id]);
 
+  // const updateLayerElements = async (newEnd) => {
+  //   const differenceLength = newEnd - element.popcornOptions.end;
+  //   const elementsForUpdate = [];
+  //   const elementsEnds = [];
+  //   let animationOut = 0;
+  //   let itemStartAfterToVideo = null;
+  //
+  //   const currentLayer = elements.filter(item => item.id === element.id);
+  //
+  //   projectData.media.forEach((media) => {
+  //     media.tracks.map((track) => {
+  //       track.trackEvents.forEach(trackEvent => {
+  //         if (trackEvent.track === currentLayer[0].track) {
+  //           elementsEnds.push(trackEvent.popcornOptions.end);
+  //           if (element.popcornOptions.end <= trackEvent.popcornOptions.start) {
+  //             elementsForUpdate.push(trackEvent);
+  //             if (trackEvent.popcornOptions.animation
+  //               && trackEvent.popcornOptions.animation.out) {
+  //               // eslint-disable-next-line max-len
+  //               animationOut += trackEvent.popcornOptions.animation.out.duration;
+  //             }
+  //           }
+  //         }
+  //       });
+  //       return null;
+  //     });
+  //   });
+  //
+  //   if (elementsForUpdate && elementsForUpdate.length) {
+  //     elementsForUpdate.forEach(item => {
+  //       if (item.popcornOptions.start
+  //         <= itemStartAfterToVideo || !itemStartAfterToVideo) {
+  //         itemStartAfterToVideo = item.popcornOptions.start;
+  //       }
+  //     });
+  //   }
+  //
+  //   if (newEnd > itemStartAfterToVideo) {
+  //     if (duration < (Math.max(...elementsEnds)
+  //       + differenceLength + animationOut) * SANTISECOND) {
+  //       await updateVideoDuration((duration / SANTISECOND) + differenceLength);
+  //     }
+  //
+  //     if (elementsForUpdate && elementsForUpdate.length) {
+  //       elementsForUpdate.forEach(item => (
+  //         updateElementFromTimeline({
+  //           needUpdateStartEnd: true,
+  //           elementId: item.id,
+  //           start: item.popcornOptions.start + differenceLength,
+  //           end: item.popcornOptions.end + differenceLength,
+  //         })));
+  //     }
+  //   }
+  // };
+
   const changeFrom = useCallback((field) => {
     let value;
     if (typeof field === 'number') {
@@ -130,6 +186,7 @@ const ClipEditor = observer(({ values, fields, element, onChange }) => {
       if (newEnd * 100 > timelineDuration) {
         await updateVideoDuration(newEnd);
       }
+      // updateLayerElements(newEnd);
       onChange({ end: newEnd });
     } else {
       onChange({ end: start + 1 });
