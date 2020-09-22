@@ -20,7 +20,7 @@ const GuidelinesActivation = observer(({ marginLeft }) => {
       className="guidelines-activation"
       style={marginLeft && { marginLeft }}
     >
-      <HelpIconComponent message={mainTooltips.guideline} />
+      <HelpIconComponent height={50} message={mainTooltips.guideline} />
       <SVGInline
         svg={guidelinesIcon}
         cleanup={['guidelines']}
