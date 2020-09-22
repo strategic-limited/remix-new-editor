@@ -22,7 +22,6 @@ import useCommonStore from './hooks/useCommonStore';
 import useUIStore from './hooks/useUIStore';
 import Sidebar from './Sidebar';
 
-
 const MenuAppBar = observer(() => {
   const anchorRef = useRef(null);
 
