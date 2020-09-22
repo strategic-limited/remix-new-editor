@@ -3,7 +3,7 @@ import { ClickOutsideListener } from 'react-click-outside-listener';
 import HelpIcon from '@material-ui/icons/Help';
 
 const HelpIconComponent = (props) => {
-  const { message, noPadding, height } = props;
+  const { message, noPadding, height, isTop, isLeft, mouseEntered, whiteIcon } = props;
 
   const [openCloud, setOpenCloud] = useState(false);
 
@@ -20,12 +20,31 @@ const HelpIconComponent = (props) => {
               height: noPadding ? '35px' : `${height}px` || undefined,
             }}
           >
-            <HelpIcon
-              className="help-icon__icon"
-              onClick={handleClickOnIcon}
-            />
+            {mouseEntered ? (
+              <HelpIcon
+                className="help-icon__icon"
+                style={{
+                  color: whiteIcon ? 'white' : '#EF5054',
+                }}
+                onMouseEnter={handleClickOnIcon}
+                onMouseLeave={() => setOpenCloud(false)}
+              />
+            ) : (
+              <HelpIcon
+                className="help-icon__icon"
+                onClick={handleClickOnIcon}
+              />
+            )}
             {openCloud && (
-              <div className="help-icon__window">
+              <div
+                className="help-icon__window"
+                style={{
+                  left: isLeft ? undefined : '100%',
+                  right: isLeft ? '100%' : undefined,
+                  top: isTop ? undefined : 0,
+                  bottom: isTop ? 0 : undefined,
+                }}
+              >
                 {message}
               </div>
             )}

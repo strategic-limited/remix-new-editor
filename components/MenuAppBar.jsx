@@ -118,9 +118,7 @@ const MenuAppBar = observer(() => {
               </button>
             </div>
           </div>
-
           <ExpandButton />
-
           <Menu
             toggleElement={<UserBox />}
             items={USER_MENU_ITEMS(common)}

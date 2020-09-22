@@ -5,16 +5,17 @@
   z-index: 10;
 
   &__icon {
-    width: .5em !important;
+    width: .4em !important;
     height: auto !important;
     color: $secondary-color;
     vertical-align: top;
     cursor: pointer;
     position: relative;
+    opacity: 0.8;
   }
 
   &__window {
-    width: 10em;
+    width: 15em;
     max-width: 20em;
     min-width: 5em;
     overflow: auto;
@@ -25,9 +26,8 @@
     background-color: $modal-lightdark-bg;
     border: 1px solid $secondary-color;
     border-radius: 5px;
-    top: 0;
-    left: 100%;
     font-size: 12px;
     z-index: 80;
+    text-transform: none !important;
   }
 }
