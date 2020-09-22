@@ -46,7 +46,7 @@ const ProducePanel = observer(({ items, tab, setActiveTab }) => {
     <div className="produce-block produce-panel">
       {items.map(({ label, action, icon, tooltip, isActive, errorMessage, url }) => (
         isActive && url ? (
-          /* eslint-disable no-use-before-defined */
+          /* eslint-disable react/jsx-no-target-blank */
           <div className="produce-panel__box">
             <a key={`${label}-href`} href={url} target="_blank">
               {svgButton(label, action, isActive, errorMessage, icon, tooltip, url)}
@@ -58,7 +58,7 @@ const ProducePanel = observer(({ items, tab, setActiveTab }) => {
             />
           </div>
           /* eslint-enable */
-          )
+        )
           : (
             <div className="produce-panel__box">
               {svgButton(label, action, isActive, errorMessage, icon, tooltip)}
