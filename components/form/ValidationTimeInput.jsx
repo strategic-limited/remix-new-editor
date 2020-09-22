@@ -201,8 +201,6 @@ const ValidationTimeInput = observer(({
           break;
         }
         default: {
-          console.log("type", type);
-          debugger;
           if (newValue > currentDuration) {
             await updateVideoDuration(newValue);
           }
