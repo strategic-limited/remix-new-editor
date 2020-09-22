@@ -282,7 +282,7 @@ const ClipEditor = observer(({ values, fields, element, onChange }) => {
           onChange={onChange}
           onEnter={onChange}
           className="video-settings__time"
-          element={values}
+          element={element}
         />
         <FieldBuilder
           label={fields[popcornConstants.END].label}
@@ -292,7 +292,7 @@ const ClipEditor = observer(({ values, fields, element, onChange }) => {
           onChange={onChange}
           onEnter={onChange}
           className="video-settings__time"
-          element={values}
+          element={element}
         />
       </div>
 

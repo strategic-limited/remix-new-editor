@@ -30,7 +30,14 @@ const ValidationTimeInput = observer(({
   value,
   element,
 }) => {
-  const { duration, updateVideoDuration, updateStartEnd } = useProjectStore();
+  const {
+    duration,
+    updateVideoDuration,
+    updateStartEnd,
+    elements,
+    projectData,
+    updateElementFromTimeline,
+  } = useProjectStore();
 
   /* eslint max-len: ["error", { "ignoreComments": true }] */
   // Description:
@@ -62,13 +69,72 @@ const ValidationTimeInput = observer(({
   //    If the new start value is less than 0, then it will be equal to 0.
   //    2.2 If the end is less than the start, we change the beginning and the new value for the start will be: newEnd - 1s. If the new start is less than 0, then it will be equal to 0.
 
+  const updateLayerElements = async (newEnd) => {
+    if (newEnd < element.popcornOptions.end) {
+      return null;
+    }
+    const differenceLength = newEnd - element.popcornOptions.end;
+    const elementsForUpdate = [];
+    const elementsEnds = [];
+    let animationOut = 0;
+    let itemStartAfterToVideo = null;
+
+    const currentLayer = elements.filter(item => item.id === element.id);
+
+    projectData.media.forEach((media) => {
+      media.tracks.map((track) => {
+        track.trackEvents.forEach(trackEvent => {
+          if (trackEvent.track === currentLayer[0].track) {
+            elementsEnds.push(trackEvent.popcornOptions.end);
+            if (element.popcornOptions.end <= trackEvent.popcornOptions.start) {
+              elementsForUpdate.push(trackEvent);
+              if (trackEvent.popcornOptions.animation
+                && trackEvent.popcornOptions.animation.out) {
+                // eslint-disable-next-line max-len
+                animationOut += trackEvent.popcornOptions.animation.out.duration;
+              }
+            }
+          }
+        });
+        return null;
+      });
+    });
+
+    if (elementsForUpdate && elementsForUpdate.length) {
+      elementsForUpdate.forEach(item => {
+        if (item.popcornOptions.start
+          <= itemStartAfterToVideo || !itemStartAfterToVideo) {
+          itemStartAfterToVideo = item.popcornOptions.start;
+        }
+      });
+    }
+
+    if (newEnd > itemStartAfterToVideo) {
+      if (duration < (Math.max(...elementsEnds)
+        + differenceLength + animationOut) * SANTISECOND) {
+        await updateVideoDuration((duration / SANTISECOND) + differenceLength);
+      }
+
+      if (elementsForUpdate && elementsForUpdate.length) {
+        elementsForUpdate.forEach(item => (
+          updateElementFromTimeline({
+            needUpdateStartEnd: true,
+            elementId: item.id,
+            start: item.popcornOptions.start + differenceLength,
+            end: item.popcornOptions.end + differenceLength,
+          })));
+      }
+    }
+  };
+
   const onEdit = useCallback(async (newValue) => {
     if (value !== newValue) {
-      const { type, start, end } = element;
+      const { type, popcornOptions: { start, end } } = element;
       const currentDuration = duration / SANTISECOND;
       const maxDuration = MAX_DURATION / SANTISECOND;
       const isStart = label.toLowerCase() === START;
       const isEnd = label.toLowerCase() === END;
+
       switch (type) {
         case POPCORN_ELEMENT_TYPES.PAUSE: {
           const newPauseEnd = newValue + (end - start);
@@ -92,6 +158,8 @@ const ValidationTimeInput = observer(({
             const elementDuration = end - start;
             const newEnd = +(newValue + elementDuration).toFixed(2);
 
+            updateLayerElements(newEnd);
+
             if (newEnd < currentDuration) {
               updateStartEnd(element.id, newValue, newEnd);
             } else if (newEnd > currentDuration && newEnd < maxDuration) {
@@ -107,13 +175,17 @@ const ValidationTimeInput = observer(({
           }
           if (isEnd) {
             if (newValue > start) {
+              updateLayerElements(newValue);
               if (newValue > maxDuration) {
                 await updateVideoDuration(maxDuration);
                 onChange(maxDuration);
-              } else if (newValue > (start + element.duration)) {
-                onChange(start + element.duration);
-                if ((start + element.duration) > currentDuration) {
-                  await updateVideoDuration(start + element.duration);
+              } else if (newValue > (start + element.popcornOptions.duration)) {
+                onChange(start + element.popcornOptions.duration);
+                if ((start + element.popcornOptions.duration)
+                  > currentDuration) {
+                  await updateVideoDuration(
+                    start + element.popcornOptions.duration,
+                  );
                 }
               } else {
                 onChange(newValue);
@@ -129,6 +201,8 @@ const ValidationTimeInput = observer(({
           break;
         }
         default: {
+          console.log("type", type);
+          debugger;
           if (newValue > currentDuration) {
             await updateVideoDuration(newValue);
           }
@@ -137,6 +211,7 @@ const ValidationTimeInput = observer(({
               updateStartEnd(element.id, newValue, (end - start + newValue));
             } else if (newValue > end) {
               const newEnd = newValue + DEFAULT_DIFFERENCE;
+              updateLayerElements(newEnd);
               if (newEnd > currentDuration) {
                 if (newEnd > maxDuration) {
                   await updateVideoDuration(maxDuration);
@@ -171,13 +246,14 @@ const ValidationTimeInput = observer(({
                 updateStartEnd(element.id, newStart, newValue);
               }
             } else {
+              updateLayerElements(newValue);
               onChange(newValue);
             }
           }
         }
       }
     }
-  }, [element]);
+  }, [element.id]);
 
   return (
     <TimeInput
@@ -210,11 +286,15 @@ ValidationTimeInput.propTypes = {
     PropTypes.number,
     PropTypes.shape(),
   ]),
-  element: PropTypes.oneOfType([
-    PropTypes.string,
-    PropTypes.number,
-    PropTypes.shape(),
-  ]).isRequired,
+  element: PropTypes.shape({
+    id: PropTypes.string.isRequired,
+    type: PropTypes.string.isRequired,
+    popcornOptions: PropTypes.shape().isRequired,
+    track: PropTypes.oneOfType([
+      PropTypes.string,
+      PropTypes.number,
+    ]).isRequired,
+  }).isRequired,
 };
 
 ValidationTimeInput.defaultProps = {
