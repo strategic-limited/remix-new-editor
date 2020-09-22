@@ -251,7 +251,7 @@ const ValidationTimeInput = observer(({
         }
       }
     }
-  }, [element.id]);
+  }, [element]);
 
   return (
     <TimeInput
