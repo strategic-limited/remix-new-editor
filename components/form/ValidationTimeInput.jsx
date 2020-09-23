@@ -129,6 +129,7 @@ const ValidationTimeInput = observer(({
     }
     const differenceLength = newEnd - element.popcornOptions.end;
     const elementsEnds = [];
+    let animationOut = 0;
     const maxDuration = MAX_DURATION / SANTISECOND;
 
     projectData.media.forEach((media) => {
@@ -136,13 +137,20 @@ const ValidationTimeInput = observer(({
         track.trackEvents.forEach(trackEvent => {
           if (trackEvent.track === element.track) {
             elementsEnds.push(trackEvent.popcornOptions.end);
+            if (element.popcornOptions.end <= trackEvent.popcornOptions.start) {
+              if (trackEvent.popcornOptions.animation
+                && trackEvent.popcornOptions.animation.out) {
+                // eslint-disable-next-line max-len
+                animationOut += trackEvent.popcornOptions.animation.out.duration;
+              }
+            }
           }
         });
         return null;
       });
     });
 
-    const lastEnd = Math.max(...elementsEnds) + differenceLength;
+    const lastEnd = Math.max(...elementsEnds) + differenceLength + animationOut;
     if (lastEnd > maxDuration && !elementsEnds) {
       const difference = lastEnd - maxDuration;
       return newEnd - difference;
