@@ -128,7 +128,7 @@ export default class UserStore {
 
   @computed
   get googleMapsEnabled() {
-    return true;
+    return false;
   }
 
   @computed
