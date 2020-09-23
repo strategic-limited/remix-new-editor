@@ -34,8 +34,6 @@ const Timeline = observer(() => {
   const [isTopRevert, setTopRevert] = React.useState(false);
   const [isLeftRevert, setLeftRevert] = React.useState(false);
 
-  const timelineParent = document.querySelector('.timeline-side');
-
   const {
     time,
     layers,
@@ -65,7 +63,7 @@ const Timeline = observer(() => {
 
     allLayers.forEach((layer) => {
       const coords = layer.getBoundingClientRect();
-      const parentCoords = timelineParent.getBoundingClientRect();
+      const parentCoords = ref.current.getBoundingClientRect();
 
       layersCoord.map((layerCoord) => updateElement(layerCoord.id, { isActive: false }));
 
@@ -108,7 +106,7 @@ const Timeline = observer(() => {
   const handleMoveSelector = (event) => {
     if (selection) {
       const currentTargetRect = event.currentTarget.getBoundingClientRect();
-      const parentCoords = timelineParent.getBoundingClientRect();
+      const parentCoords = ref.current.getBoundingClientRect();
 
       const boxWidth = event.pageX - selectionLeft;
       const boxHeight = (event.pageY - currentTargetRect.top) - selectionTop;
