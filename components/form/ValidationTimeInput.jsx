@@ -346,6 +346,9 @@ const ValidationTimeInput = observer(({
                 updateStartEnd(element.id, newValue, newEnd);
               }
             } else {
+              if (newValue !== updateNewStart(newValue)) {
+                newValue = updateNewStart(newValue);
+              }
               onChange(newValue);
             }
           }
@@ -357,12 +360,19 @@ const ValidationTimeInput = observer(({
               }
               updateStartEnd(element.id, newStart, newValue);
             } else if (newValue < start) {
-              const newStart = newValue - DEFAULT_DIFFERENCE;
+              let newStart = newValue - DEFAULT_DIFFERENCE;
               if (newStart < 0) {
-                updateStartEnd(element.id, 0, newValue);
-              } else {
-                updateStartEnd(element.id, newStart, newValue);
+                newStart = 0;
               }
+              if (newValue === 0) {
+                newValue = DEFAULT_DIFFERENCE;
+              }
+              if (newStart !== updateNewStart(newStart)) {
+                newStart = updateNewStart(newStart);
+                newValue = newStart + DEFAULT_DIFFERENCE;
+              }
+
+              updateStartEnd(element.id, newStart, newValue);
             } else {
               newValue = updateNewEnd(newValue);
               updateLayerElements(newValue);
