@@ -304,6 +304,7 @@ export default class ProjectStore extends BaseStore {
         options.mute = item.volume === 0;
         options.audioFadeIn = 0;
         options.audioFadeOut = 0;
+        options.fill = false;
 
         const maxDuration = MAX_DURATION / SANTISECOND;
         if (options.duration * SANTISECOND > MAX_DURATION) {
@@ -325,6 +326,7 @@ export default class ProjectStore extends BaseStore {
       }
       case POPCORN_ELEMENT_TYPES.IMAGE: {
         options.src = item.src;
+        options.fill = false;
         break;
       }
       default:

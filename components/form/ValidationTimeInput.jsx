@@ -219,7 +219,7 @@ const ValidationTimeInput = observer(({
     const minStartForElement = Math.max(...elementsEnds) + animationOut;
 
     if (newStart < minStartForElement) {
-      return minStartForElement + 0.1;
+      return minStartForElement + 0.01;
     } else {
       return newStart;
     }
