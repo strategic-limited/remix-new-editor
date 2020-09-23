@@ -122,7 +122,7 @@ const ClipEditor = observer(({ values, fields, element, onChange }) => {
     let itemStartAfterToVideo = null;
 
     projectData.media.forEach((media) => {
-      media.tracks.map((track) => {
+      media.tracks.forEach((track) => {
         track.trackEvents.forEach(trackEvent => {
           if (trackEvent.track === element.track) {
             elementsEnds.push(trackEvent.popcornOptions.end);
@@ -136,7 +136,6 @@ const ClipEditor = observer(({ values, fields, element, onChange }) => {
             }
           }
         });
-        return null;
       });
     });
 
