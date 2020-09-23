@@ -5,7 +5,7 @@ import classnames from 'classnames';
 import { TEXT_TO_SPEECH_SUCCESS, TEXT_TO_SPEECH_ERROR } from '../../lib/constants/text-info';
 import { ASSET_TYPES } from '../../lib/constants/media';
 import { LIBRARY_TABS } from '../../lib/constants/library';
-import { VOICES, LANGUAGES, engineType } from '../../lib/constants/textToSpeech';
+import { VOICES, LANGUAGES, engineType, LANGUAGES_PRO } from '../../lib/constants/textToSpeech';
 import { addToken, wrapTokens, unwrapTokens } from '../../lib/utils/tokens-helper';
 
 import useUIStore from '../hooks/useUIStore';
@@ -81,16 +81,14 @@ const TextToSpeech = observer(() => {
     }
   }, [languageSelect]);
 
-  const radioButtonArr = useMemo(() => {
-    const findItem = LANGUAGES.find(
-      language => language.value === languageSelect && language?.pro,
-    );
+  const itemsRadio = useMemo(() => {
     const newArr = engineType.slice();
-    if (findItem?.pro) {
-      newArr[1].disabled = false;
-    } else {
-      newArr[1].disabled = true;
-    }
+    newArr[1].disabled = true;
+    LANGUAGES_PRO.forEach(el => {
+      if (el.value === languageSelect) {
+        newArr[1].disabled = false;
+      }
+    });
     return newArr;
   }, [languageSelect]);
 
@@ -179,7 +177,7 @@ const TextToSpeech = observer(() => {
               onChange={onVoiceSelect}
             />
             <FormRadioButton
-              items={radioButtonArr}
+              items={itemsRadio}
               groupName="groupName"
               value={valueRadio}
               containerClassName="text-to-speech__radio-container"
