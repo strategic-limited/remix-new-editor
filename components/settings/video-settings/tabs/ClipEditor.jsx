@@ -180,7 +180,6 @@ const ClipEditor = observer(({ values, fields, element, onChange }) => {
       onChange({ from: value });
       onChange({ end: newEnd });
     } else {
-      console.log(2);
       onChange({ from: videoOut - 1 });
       onChange({ end: start + 1 });
     }

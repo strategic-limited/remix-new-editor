@@ -68,7 +68,7 @@ const ValidationTimeInput = observer(({
   //    If the new start value is less than 0, then it will be equal to 0.
   //    2.2 If the end is less than the start, we change the beginning and the new value for the start will be: newEnd - 1s. If the new start is less than 0, then it will be equal to 0.
 
-  const updateLayerElements = async (newEnd) => {
+  const updateLayerElements = useCallback(async (newEnd) => {
     if (newEnd < element.popcornOptions.end) {
       return null;
     }
@@ -79,7 +79,7 @@ const ValidationTimeInput = observer(({
     let itemStartAfterToVideo = null;
 
     projectData.media.forEach((media) => {
-      media.tracks.map((track) => {
+      media.tracks.forEach((track) => {
         track.trackEvents.forEach(trackEvent => {
           if (trackEvent.track === element.track) {
             elementsEnds.push(trackEvent.popcornOptions.end);
@@ -93,7 +93,6 @@ const ValidationTimeInput = observer(({
             }
           }
         });
-        return null;
       });
     });
 
@@ -122,7 +121,101 @@ const ValidationTimeInput = observer(({
           })));
       }
     }
-  };
+  }, [element]);
+
+  const updateNewEnd = useCallback((newEnd) => {
+    if (newEnd < element.popcornOptions.end) {
+      return newEnd;
+    }
+    const differenceLength = newEnd - element.popcornOptions.end;
+    const elementsEnds = [];
+    const maxDuration = MAX_DURATION / SANTISECOND;
+
+    projectData.media.forEach((media) => {
+      media.tracks.map((track) => {
+        track.trackEvents.forEach(trackEvent => {
+          if (trackEvent.track === element.track) {
+            elementsEnds.push(trackEvent.popcornOptions.end);
+          }
+        });
+        return null;
+      });
+    });
+
+    const lastEnd = Math.max(...elementsEnds) + differenceLength;
+    if (lastEnd > maxDuration && !elementsEnds) {
+      const difference = lastEnd - maxDuration;
+      return newEnd - difference;
+    } else if (lastEnd > maxDuration && elementsEnds && elementsEnds.length) {
+      return maxDuration;
+    } else {
+      return newEnd;
+    }
+  }, [element]);
+
+  const newLastEndOnLayer = useCallback((newEnd) => {
+    const differenceLength = newEnd - element.popcornOptions.end;
+    const elementsEnds = [];
+    let animationOut = 0;
+
+    projectData.media.forEach((media) => {
+      media.tracks.forEach((track) => {
+        track.trackEvents.forEach(trackEvent => {
+          if (trackEvent.track === element.track) {
+            elementsEnds.push(trackEvent.popcornOptions.end);
+            if (element.popcornOptions.end <= trackEvent.popcornOptions.start) {
+              if (trackEvent.popcornOptions.animation
+                && trackEvent.popcornOptions.animation.out) {
+                // eslint-disable-next-line max-len
+                animationOut += trackEvent.popcornOptions.animation.out.duration;
+              }
+            }
+          }
+        });
+      });
+    });
+
+    const lastNewEnd = Math.max(...elementsEnds)
+      + differenceLength + animationOut;
+
+    if (differenceLength > 0) {
+      return lastNewEnd;
+    }
+
+    return 0;
+  }, [element]);
+
+  const updateNewStart = useCallback((newStart) => {
+    // const differenceLength = newEnd - element.popcornOptions.end;
+    const elementsEnds = [];
+    let animationOut = 0;
+
+    projectData.media.forEach((media) => {
+      media.tracks.forEach((track) => {
+        track.trackEvents.forEach(trackEvent => {
+          if (trackEvent.track === element.track) {
+            // eslint-disable-next-line max-len
+            if (element.popcornOptions.start >= trackEvent.popcornOptions.end) {
+              elementsEnds.push(trackEvent.popcornOptions.end);
+              if (trackEvent.popcornOptions.animation
+                && trackEvent.popcornOptions.animation.out) {
+                // eslint-disable-next-line max-len
+                animationOut += trackEvent.popcornOptions.animation.out.duration;
+              }
+            }
+          }
+        });
+      });
+    });
+
+    const minStartForElement = Math.max(...elementsEnds) + animationOut;
+
+    if (newStart < minStartForElement) {
+      return minStartForElement + 0.1;
+    } else {
+      return newStart;
+    }
+  }, [element]);
 
   const onEdit = useCallback(async (newValue) => {
     if (value !== newValue) {
@@ -155,73 +248,101 @@ const ValidationTimeInput = observer(({
         case POPCORN_ELEMENT_TYPES.SEQUENCER: {
           if (isStart) {
             const elementDuration = end - start;
-            const newEnd = +(newValue + elementDuration).toFixed(2);
+            if (newValue < start) {
+              if (newValue !== updateNewStart(newValue)) {
+                newValue = updateNewStart(newValue);
+              }
+            }
+            let newEnd = +(newValue + elementDuration).toFixed(2);
+            newEnd = updateNewEnd(newEnd);
 
             updateLayerElements(newEnd);
 
-            if (newEnd < currentDuration) {
+            if (newLastEndOnLayer(newEnd) < currentDuration) {
               updateStartEnd(element.id, newValue, newEnd);
-            } else if (newEnd > currentDuration && newEnd < maxDuration) {
+            } else if (newLastEndOnLayer(newEnd) > currentDuration
+              && newLastEndOnLayer(newEnd) < maxDuration) {
               await updateVideoDuration(newEnd);
               updateStartEnd(element.id, newValue, newEnd);
             } else {
               await updateVideoDuration(maxDuration);
               const maximumStart = newValue <= maxDuration
                 - START_END_DIFFERENCE
-                ? newValue : maxDuration - START_END_DIFFERENCE;
-              updateStartEnd(element.id, maximumStart, maxDuration);
+                ? newValue : newEnd - START_END_DIFFERENCE;
+              updateStartEnd(element.id, maximumStart, newEnd);
             }
           }
           if (isEnd) {
             if (newValue > start) {
-              updateLayerElements(newValue);
-              if (newValue > maxDuration) {
+              if (newLastEndOnLayer(newValue) > maxDuration) {
                 await updateVideoDuration(maxDuration);
-                onChange(maxDuration);
+                updateLayerElements(updateNewEnd(newValue));
+                onChange(updateNewEnd(newValue));
               } else if (newValue > (start + element.popcornOptions.duration)) {
-                onChange(start + element.popcornOptions.duration);
-                if ((start + element.popcornOptions.duration)
-                  > currentDuration) {
-                  await updateVideoDuration(
-                    start + element.popcornOptions.duration,
-                  );
+                const newEnd = start + element.popcornOptions.duration;
+                // eslint-disable-next-line max-len
+                if ((start + element.popcornOptions.duration) > currentDuration) {
+                  await updateVideoDuration(newEnd);
                 }
+                updateLayerElements(newEnd);
+                onChange(newEnd);
               } else {
+                updateLayerElements(newValue);
                 onChange(newValue);
               }
             } else {
+              const elementDuration = end - start;
               let newStart = start - (end - newValue);
               if (newStart < 0) {
                 newStart = 0;
               }
+              if (newValue < 1) {
+                newValue = 1;
+              }
+
+              if (newStart !== updateNewStart(newStart)) {
+                newStart = updateNewStart(newStart);
+                newValue = +(newStart + elementDuration).toFixed(2);
+              }
+
               updateStartEnd(element.id, newStart, newValue);
             }
           }
           break;
         }
         default: {
-          if (newValue > currentDuration) {
+          if (newValue > currentDuration && newValue < maxDuration) {
             await updateVideoDuration(newValue);
           }
+
           if (isStart) {
             if (newValue === end) {
-              updateStartEnd(element.id, newValue, (end - start + newValue));
-            } else if (newValue > end) {
-              const newEnd = newValue + DEFAULT_DIFFERENCE;
+              let newEnd = end - start + newValue;
+              if (newEnd !== updateNewEnd(newEnd)) {
+                newEnd = updateNewEnd(newEnd);
+                newValue = newEnd - 1;
+              }
               updateLayerElements(newEnd);
+              updateStartEnd(element.id, newValue, newEnd);
+            } else if (newValue > end) {
+              let newEnd = newValue + DEFAULT_DIFFERENCE;
               if (newEnd > currentDuration) {
-                if (newEnd > maxDuration) {
+                if (newLastEndOnLayer(newEnd) > maxDuration) {
                   await updateVideoDuration(maxDuration);
+                  newEnd = updateNewEnd(newEnd);
+                  updateLayerElements(newEnd);
                   updateStartEnd(
                     element.id,
                     maxDuration - DEFAULT_DIFFERENCE,
-                    maxDuration,
+                    newEnd,
                   );
                 } else {
                   await updateVideoDuration(newEnd);
+                  updateLayerElements(newEnd);
                   updateStartEnd(element.id, newValue, newEnd);
                 }
               } else {
+                updateLayerElements(newEnd);
                 updateStartEnd(element.id, newValue, newEnd);
               }
             } else {
@@ -243,6 +364,7 @@ const ValidationTimeInput = observer(({
                 updateStartEnd(element.id, newStart, newValue);
               }
             } else {
+              newValue = updateNewEnd(newValue);
               updateLayerElements(newValue);
               onChange(newValue);
             }
