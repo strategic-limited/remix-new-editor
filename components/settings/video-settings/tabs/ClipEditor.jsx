@@ -175,9 +175,12 @@ const ClipEditor = observer(({ values, fields, element, onChange }) => {
       value = field.from;
     }
     if (value < (end - start + from)) {
+      const newEnd = +(end - value + from).toFixed(2);
+      updateLayerElements(newEnd);
       onChange({ from: value });
-      onChange({ end: +(end - value + from).toFixed(2) });
+      onChange({ end: newEnd });
     } else {
+      console.log(2);
       onChange({ from: videoOut - 1 });
       onChange({ end: start + 1 });
     }
