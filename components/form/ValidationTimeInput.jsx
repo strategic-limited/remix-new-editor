@@ -34,7 +34,6 @@ const ValidationTimeInput = observer(({
     duration,
     updateVideoDuration,
     updateStartEnd,
-    elements,
     projectData,
     updateElementFromTimeline,
   } = useProjectStore();
@@ -79,12 +78,10 @@ const ValidationTimeInput = observer(({
     let animationOut = 0;
     let itemStartAfterToVideo = null;
 
-    const currentLayer = elements.filter(item => item.id === element.id);
-
     projectData.media.forEach((media) => {
       media.tracks.map((track) => {
         track.trackEvents.forEach(trackEvent => {
-          if (trackEvent.track === currentLayer[0].track) {
+          if (trackEvent.track === element.track) {
             elementsEnds.push(trackEvent.popcornOptions.end);
             if (element.popcornOptions.end <= trackEvent.popcornOptions.start) {
               elementsForUpdate.push(trackEvent);
@@ -290,6 +287,10 @@ ValidationTimeInput.propTypes = {
     id: PropTypes.string.isRequired,
     type: PropTypes.string.isRequired,
     popcornOptions: PropTypes.shape().isRequired,
+    track: PropTypes.oneOfType([
+      PropTypes.string,
+      PropTypes.number,
+    ]).isRequired,
   }).isRequired,
 };
 
