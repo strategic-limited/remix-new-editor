@@ -11,12 +11,12 @@ import { BUTTON_DISABLED_HINT as buttonText, HINTS } from '../../../../lib/const
 
 const IntegrationsTab = ({ values, fields, onChange }) => {
   const { item: { project } } = useProjectStore();
-  const [hint, setHint] = useState(false);
+  const [isHint, setIsHint] = useState(false);
 
   const { downloadOptinStatistic } = useMakeStore();
 
-  const onFocusHint = () => setHint(true);
-  const onBlurHint = () => setHint(false);
+  const onFocusHint = () => setIsHint(true);
+  const onBlurHint = () => setIsHint(false);
 
   return (
     <div className="intergrations-container">
@@ -38,7 +38,7 @@ const IntegrationsTab = ({ values, fields, onChange }) => {
         {...fields.dialEnabled}
       />
       <FieldBuilder
-        labelHint={hint ? HINTS.PHONE_FORM : ''}
+        labelHint={isHint ? HINTS.PHONE_FORM : ''}
         onFocus={onFocusHint}
         onBlur={onBlurHint}
         value={values.phone ?? fields.phone.default}

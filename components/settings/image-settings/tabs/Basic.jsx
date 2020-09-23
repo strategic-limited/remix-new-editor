@@ -21,11 +21,11 @@ import arrowIcon from '../../../../public/static/images/arrow-red.svg';
 
 import PropTypes from '../../../../lib/PropTypes';
 
-import { SHOW_HINT } from '../../../../lib/constants/text-info';
+import { HINTS } from '../../../../lib/constants/text-info';
 
 const Basic = ({ values, fields, onChange, handleClose }) => {
   const [isLoading, setIsLoading] = useState(false);
-  const [hint, setHint] = useState(false);
+  const [isHint, setIsHint] = useState(false);
   const { setLibraryType, setUpdateElementInLibrary, openAnimation } = useUIStore();
   const { findAndUpdate, element } = useProjectStore();
   const {
@@ -50,8 +50,9 @@ const Basic = ({ values, fields, onChange, handleClose }) => {
     closeModal(TUI_IMAGE_EDITOR_MODAL);
   };
 
-  const onFocusHint = () => setHint(true);
-  const onBlurHint = () => setHint(false);
+  const onFocusHint = () => setIsHint(true);
+  const onBlurHint = () => setIsHint(false);
+  const setupHint = () => (clickToPhoneCall ? HINTS.LINK_URL_PHONE : HINTS.LINK_URL);
 
   // ToDo add select field "Select the kind of Image you want to add"
   // ToDo add handle click on buttons "Personalize"
@@ -111,7 +112,7 @@ const Basic = ({ values, fields, onChange, handleClose }) => {
         <div className="image-settings__block">
           <div className="image-settings__cell--first">
             <FieldBuilder
-              labelHint={hint ? SHOW_HINT[clickToPhoneCall] : ''}
+              labelHint={isHint ? setupHint() : ''}
               onFocus={onFocusHint}
               onBlur={onBlurHint}
               label={user

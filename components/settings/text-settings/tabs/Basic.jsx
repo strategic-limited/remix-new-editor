@@ -22,12 +22,12 @@ import { addToken, wrapTokens } from '../../../../lib/utils/tokens-helper';
 
 import PropTypes from '../../../../lib/PropTypes';
 
-import { SHOW_HINT } from '../../../../lib/constants/text-info';
+import { HINTS } from '../../../../lib/constants/text-info';
 
 const Basic = observer(({ values, fields, onChange }) => {
   const [positionHorizontal, setPositionHorizontal] = useState();
   const [positionVertical, setPositionVertical] = useState();
-  const [hint, setHint] = useState(false);
+  const [isHint, setIsHint] = useState(false);
 
   const { openAnimation } = useUIStore();
   const {
@@ -175,8 +175,9 @@ const Basic = observer(({ values, fields, onChange }) => {
     }
   }, [htmlUrl, linkUrl]);
 
-  const onFocusHint = () => setHint(true);
-  const onBlurHint = () => setHint(false);
+  const onFocusHint = () => setIsHint(true);
+  const onBlurHint = () => setIsHint(false);
+  const setupHint = () => (clickToPhoneCall ? HINTS.LINK_URL_PHONE : HINTS.LINK_URL);
 
   return (
     <Fragment>
@@ -231,7 +232,7 @@ const Basic = observer(({ values, fields, onChange }) => {
         <div className="link-url-container">
           <FieldBuilder
             value={urlToRender}
-            labelHint={hint ? SHOW_HINT[clickToPhoneCall] : ''}
+            labelHint={isHint ? setupHint() : ''}
             {...fields.htmlUrl}
             className="input-url-position"
             onChange={onChange}
