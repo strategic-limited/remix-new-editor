@@ -1,9 +1,9 @@
-import React, { useState } from 'react';
+import React, { useState, memo } from 'react';
 import { ClickOutsideListener } from 'react-click-outside-listener';
 import HelpIcon from '@material-ui/icons/Help';
 import PropTypes from '../../lib/PropTypes';
 
-const HelpIconComponent = (props) => {
+const HelpIconComponent = memo((props) => {
   const { message, noPadding, height, isTop, isLeft, mouseEntered, whiteIcon } = props;
 
   const [openCloud, setOpenCloud] = useState(false);
@@ -23,16 +23,13 @@ const HelpIconComponent = (props) => {
         >
           {mouseEntered ? (
             <HelpIcon
-              className="help-icon__icon"
-              style={{
-                color: whiteIcon ? 'white' : '#EF5054',
-              }}
+              className={`help-icon__icon help-icon__icon-${whiteIcon ? 'white' : 'red'}`}
               onMouseEnter={handleClickOnIcon}
               onMouseLeave={() => setOpenCloud(false)}
             />
           ) : (
             <HelpIcon
-              className="help-icon__icon"
+              className={`help-icon__icon help-icon__icon-${whiteIcon ? 'white' : 'red'}`}
               onClick={handleClickOnIcon}
             />
           )}
@@ -53,7 +50,7 @@ const HelpIconComponent = (props) => {
       </ClickOutsideListener>
     </div>
   );
-};
+});
 
 HelpIconComponent.propTypes = {
   message: PropTypes.string.isRequired,
