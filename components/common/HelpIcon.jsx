@@ -35,13 +35,10 @@ const HelpIconComponent = memo((props) => {
           )}
           {openCloud && (
             <div
-              className="help-icon__window"
-              style={{
-                left: isLeft ? undefined : '100%',
-                right: isLeft ? '100%' : undefined,
-                top: isTop ? undefined : 0,
-                bottom: isTop ? 0 : undefined,
-              }}
+              className={`
+                help-icon__window help-icon__window-${isLeft ? 'right' : 'left'}
+                help-icon__window-${isTop ? 'bottom' : 'top'}
+              `}
             >
               {message}
             </div>

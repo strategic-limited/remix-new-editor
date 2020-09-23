@@ -37,5 +37,21 @@
     font-size: 12px;
     z-index: 80;
     text-transform: none !important;
+
+    &-left {
+      left: 100%;
+    }
+
+    &-right {
+      right: 100%;
+    }
+
+    &-top {
+      top: 0;
+    }
+
+    &-bottom {
+      bottom: 0;
+    }
   }
 }
