@@ -13,8 +13,8 @@
   }
 
   label.map-settings-zoom-label {
-    line-height: 1.6;
-    margin-bottom: 0;
+    line-height: 1;
+    margin-bottom: 0.45rem;
   }
 }
 
@@ -60,6 +60,12 @@
 .map-settings-slider-block {
   width: 46%;
   margin-left: auto;
+
+  .MuiGrid-container {
+    .MuiGrid-item {
+      padding-bottom: 0;
+    }
+  }
 }
 
 .map-settings-select {

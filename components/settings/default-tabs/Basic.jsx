@@ -60,7 +60,7 @@ Basic.propTypes = {
     duration: PropTypes.number,
     loop: PropTypes.number,
   }),
-  type: PropTypes.string,
+  type: PropTypes.string.isRequired,
   onChange: PropTypes.func.isRequired,
   fields: PropTypes.objectOf(
     PropTypes.shape({
