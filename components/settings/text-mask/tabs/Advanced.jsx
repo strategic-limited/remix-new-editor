@@ -6,26 +6,18 @@ import PropTypes from '../../../../lib/PropTypes';
 
 import { rgba2hex } from '../../../../lib/lottie/utils';
 
-import { showInfo } from '../../../../lib/services/alertService';
 import FieldBuilder from '../../../form/FieldBuilder';
 import fonts from '../../../../lib/constants/fonts';
-import {
-  WARNING,
-  CONTENT_RESPONSIVE,
-} from '../../../../lib/constants/settings/vrtext-element';
 
-const Advanced = ({ values, fields, onChange }) => {
+const Advanced = ({ options, fields, onChange }) => {
   const {
     fontFamily,
     backgroundColor,
     fontDecorations,
-  } = values;
+  } = options;
 
-  const handleChange = (option, fieldName) => {
-    if (fieldName && !option.responsive) {
-      showInfo(CONTENT_RESPONSIVE, WARNING);
-    }
-    onChange({ [fields.fontDecorations.name]: { ...fontDecorations, ...option } });
+  const handleChange = (option) => {
+    onChange({ [fields.fontDecorations.name]: { ...option } });
   };
 
   const handleChangeColor = (rgbColor) => {
@@ -68,7 +60,7 @@ const Advanced = ({ values, fields, onChange }) => {
 };
 
 Advanced.propTypes = {
-  values: PropTypes.shape({
+  options: PropTypes.shape({
     fontFamily: PropTypes.string,
     fontDecorations: PropTypes.shape({
       bold: PropTypes.boolean,

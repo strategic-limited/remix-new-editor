@@ -9,14 +9,22 @@ import PersonalizeButton from '../../../common/personalization/PersonalizeButton
 
 import { addToken, wrapTokens } from '../../../../lib/utils/tokens-helper';
 
-const Basic = observer(({ values, fields, onChange }) => {
+const Basic = observer(({ options, fields, onChange }) => {
   const {
     start,
     end,
     text,
     caretOffset,
     htmlText,
-  } = values;
+  } = options;
+
+  const handleChange = (value, options) => {
+    let newOptions = { ...value };
+    if (options) {
+      newOptions = { ...newOptions, ...options };
+    }
+    onChange(newOptions);
+  };
 
   const onAddTextToken = useCallback((token) => {
     const result = addToken(text, token, caretOffset);
@@ -56,7 +64,7 @@ const Basic = observer(({ values, fields, onChange }) => {
           inputClassName="input-text-area"
           value={textToRender}
           {...fields.htmlText}
-          onChange={onChange}
+          onChange={(field, options) => handleChange(field, options)}
           updateCaret={(value) => onChange({ caretOffset: value })}
         />
       </div>
@@ -66,7 +74,7 @@ const Basic = observer(({ values, fields, onChange }) => {
 });
 
 Basic.propTypes = {
-  values: PropTypes.shape({
+  options: PropTypes.shape({
     start: PropTypes.number,
     end: PropTypes.number,
     htmlText: PropTypes.string,

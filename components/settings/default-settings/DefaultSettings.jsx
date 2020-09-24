@@ -1,5 +1,6 @@
 import * as React from 'react';
 import { observer } from 'mobx-react';
+import classnames from 'classnames';
 
 import PropTypes from '../../../lib/PropTypes';
 import { BASIC } from '../../../lib/constants/popcorn';
@@ -9,15 +10,20 @@ const TabMap = {
   [BASIC]: Basic,
 };
 
-const DefaultSettings = observer(({ tab = BASIC, element, update, fields }) => {
-  const Tab = TabMap[tab];
+const DefaultSettings = observer(({ tab = BASIC, tabs, element, update, fields }) => {
+  const Tab = tabs ? tabs[tab] : TabMap[tab];
   const handleChange = (field) => {
     update(field);
   };
 
   return (
-    <div className="json-animation-form">
-      <Tab options={element.popcornOptions} onChange={handleChange} fields={fields} />
+    <div className={classnames(element.type, 'json-animation-form')}>
+      <Tab
+        options={element.popcornOptions}
+        element={element}
+        onChange={handleChange}
+        fields={fields}
+      />
     </div>
   );
 });
