@@ -82,14 +82,14 @@ const TextToSpeech = observer(() => {
   }, [languageSelect]);
 
   const itemsRadio = useMemo(() => {
-    const newArr = engineType.slice();
-    newArr[1].disabled = true;
+    const modifiedEngineType = engineType.slice();
+    modifiedEngineType[1].disabled = true;
     LANGUAGES_PRO.forEach(el => {
       if (el.value === languageSelect) {
-        newArr[1].disabled = false;
+        modifiedEngineType[1].disabled = false;
       }
     });
-    return newArr;
+    return modifiedEngineType;
   }, [languageSelect]);
 
   const onVoiceSelect = v => {
