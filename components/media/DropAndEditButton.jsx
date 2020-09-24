@@ -43,7 +43,7 @@ const DropAndEditButton = (
     }
 
     if (uploadButtonRef.current) {
-      uploadButtonRef.current.value = ''
+      uploadButtonRef.current.value = '';
     }
 
     const image = acceptedFiles[0];

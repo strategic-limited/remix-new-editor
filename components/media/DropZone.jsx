@@ -42,7 +42,6 @@ DropZone.propTypes = {
 DropZone.defaultProps = {
   isDisabled: false,
   multiple: true,
-  ref: null,
 };
 
 export default DropZone;
