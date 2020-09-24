@@ -11,18 +11,17 @@ const TimelineSelector = (props) => {
       {selection && (
         <div
           style={{
-            top: !topRevert ? top : undefined,
-            left: !leftRevert ? left : undefined,
+            top: !topRevert && top,
+            left: !leftRevert && left,
             right: leftRevert
-              ? ((
+              && ((
                 timelineParent.offsetWidth + timelineParent.getBoundingClientRect().right
-              ) / 2) + timelineParent.getBoundingClientRect().x - left
-              : undefined,
-            bottom: topRevert ? timelineParent.offsetHeight - top : undefined,
+              ) / 2) + timelineParent.getBoundingClientRect().x - left,
+            bottom: topRevert && timelineParent.offsetHeight - top,
             width,
             height,
           }}
-          className={selection ? 'timeline-selection' : ''}
+          className={selection && 'timeline-selection'}
         />
       )}
     </>
