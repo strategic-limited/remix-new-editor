@@ -35,7 +35,7 @@ const ValidationTimeInput = observer(({
     updateVideoDuration,
     updateStartEnd,
     projectData,
-    updateElementFromTimeline,
+    updateLayerElements,
   } = useProjectStore();
 
   /* eslint max-len: ["error", { "ignoreComments": true }] */
@@ -67,61 +67,6 @@ const ValidationTimeInput = observer(({
   //    2.1 If end is equal to start, then new start = newEnd - (oldEnd - oldStart). That is, we keep the duration.
   //    If the new start value is less than 0, then it will be equal to 0.
   //    2.2 If the end is less than the start, we change the beginning and the new value for the start will be: newEnd - 1s. If the new start is less than 0, then it will be equal to 0.
-
-  const updateLayerElements = useCallback(async (newEnd) => {
-    if (newEnd < element.popcornOptions.end) {
-      return null;
-    }
-    const differenceLength = newEnd - element.popcornOptions.end;
-    const elementsForUpdate = [];
-    const elementsEnds = [];
-    let animationOut = 0;
-    let itemStartAfterToVideo = null;
-
-    projectData.media.forEach((media) => {
-      media.tracks.forEach((track) => {
-        track.trackEvents.forEach(trackEvent => {
-          if (trackEvent.track === element.track) {
-            elementsEnds.push(trackEvent.popcornOptions.end);
-            if (element.popcornOptions.end <= trackEvent.popcornOptions.start) {
-              elementsForUpdate.push(trackEvent);
-              if (trackEvent.popcornOptions.animation
-                && trackEvent.popcornOptions.animation.out) {
-                // eslint-disable-next-line max-len
-                animationOut += trackEvent.popcornOptions.animation.out.duration;
-              }
-            }
-          }
-        });
-      });
-    });
-
-    if (elementsForUpdate && elementsForUpdate.length) {
-      elementsForUpdate.forEach(item => {
-        if (item.popcornOptions.start
-          <= itemStartAfterToVideo || !itemStartAfterToVideo) {
-          itemStartAfterToVideo = item.popcornOptions.start;
-        }
-      });
-    }
-
-    if (newEnd > itemStartAfterToVideo) {
-      if (duration < (Math.max(...elementsEnds)
-        + differenceLength + animationOut) * SANTISECOND) {
-        await updateVideoDuration((duration / SANTISECOND) + differenceLength);
-      }
-
-      if (elementsForUpdate && elementsForUpdate.length) {
-        elementsForUpdate.forEach(item => (
-          updateElementFromTimeline({
-            needUpdateStartEnd: true,
-            elementId: item.id,
-            start: item.popcornOptions.start + differenceLength,
-            end: item.popcornOptions.end + differenceLength,
-          })));
-      }
-    }
-  }, [element]);
 
   const updateNewEnd = useCallback((newEnd) => {
     if (newEnd < element.popcornOptions.end) {
@@ -237,7 +182,7 @@ const ValidationTimeInput = observer(({
         case POPCORN_ELEMENT_TYPES.PAUSE: {
           const newPauseEnd = newValue + (end - start);
 
-          updateLayerElements(newPauseEnd);
+          updateLayerElements(newPauseEnd, element);
           if (newPauseEnd > currentDuration && newPauseEnd < maxDuration) {
             await updateVideoDuration(newPauseEnd);
             updateStartEnd(element.id, newValue, newPauseEnd);
@@ -264,7 +209,7 @@ const ValidationTimeInput = observer(({
             let newEnd = +(newValue + elementDuration).toFixed(2);
             newEnd = updateNewEnd(newEnd);
 
-            updateLayerElements(newEnd);
+            updateLayerElements(newEnd, element);
 
             if (newLastEndOnLayer(newEnd) < currentDuration) {
               updateStartEnd(element.id, newValue, newEnd);
@@ -284,7 +229,7 @@ const ValidationTimeInput = observer(({
             if (newValue > start) {
               if (newLastEndOnLayer(newValue) > maxDuration) {
                 await updateVideoDuration(maxDuration);
-                updateLayerElements(updateNewEnd(newValue));
+                updateLayerElements(updateNewEnd(newValue), element);
                 onChange(updateNewEnd(newValue));
               } else if (newValue > (start + element.popcornOptions.duration)) {
                 const newEnd = start + element.popcornOptions.duration;
@@ -292,10 +237,10 @@ const ValidationTimeInput = observer(({
                 if ((start + element.popcornOptions.duration) > currentDuration) {
                   await updateVideoDuration(newEnd);
                 }
-                updateLayerElements(newEnd);
+                updateLayerElements(newEnd, element);
                 onChange(newEnd);
               } else {
-                updateLayerElements(newValue);
+                updateLayerElements(newValue, element);
                 onChange(newValue);
               }
             } else {
@@ -330,7 +275,7 @@ const ValidationTimeInput = observer(({
                 newEnd = updateNewEnd(newEnd);
                 newValue = newEnd - 1;
               }
-              updateLayerElements(newEnd);
+              updateLayerElements(newEnd, element);
               updateStartEnd(element.id, newValue, newEnd);
             } else if (newValue > end) {
               let newEnd = newValue + DEFAULT_DIFFERENCE;
@@ -338,7 +283,7 @@ const ValidationTimeInput = observer(({
                 if (newLastEndOnLayer(newEnd) > maxDuration) {
                   await updateVideoDuration(maxDuration);
                   newEnd = updateNewEnd(newEnd);
-                  updateLayerElements(newEnd);
+                  updateLayerElements(newEnd, element);
                   updateStartEnd(
                     element.id,
                     maxDuration - DEFAULT_DIFFERENCE,
@@ -346,11 +291,11 @@ const ValidationTimeInput = observer(({
                   );
                 } else {
                   await updateVideoDuration(newEnd);
-                  updateLayerElements(newEnd);
+                  updateLayerElements(newEnd, element);
                   updateStartEnd(element.id, newValue, newEnd);
                 }
               } else {
-                updateLayerElements(newEnd);
+                updateLayerElements(newEnd, element);
                 updateStartEnd(element.id, newValue, newEnd);
               }
             } else {
@@ -383,7 +328,7 @@ const ValidationTimeInput = observer(({
               updateStartEnd(element.id, newStart, newValue);
             } else {
               newValue = updateNewEnd(newValue);
-              updateLayerElements(newValue);
+              updateLayerElements(newValue, element);
               onChange(newValue);
             }
           }
