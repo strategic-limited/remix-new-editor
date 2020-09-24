@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useMemo, useState, Fragment } from 'reac
 import { observer } from 'mobx-react';
 import classnames from 'classnames';
 
-import { TEXT_TO_SPEECH_SUCCESS, TEXT_TO_SPEECH_ERROR } from '../../lib/constants/text-info';
+import { TEXT_TO_SPEECH_SUCCESS, TEXT_TO_SPEECH_ERROR, ERROR_TEXT_SYMBOLS } from '../../lib/constants/text-info';
 import { ASSET_TYPES } from '../../lib/constants/media';
 import { LIBRARY_TABS } from '../../lib/constants/library';
 import { VOICES, LANGUAGES, engineType } from '../../lib/constants/textToSpeech';
@@ -11,6 +11,7 @@ import { addToken, wrapTokens, unwrapTokens } from '../../lib/utils/tokens-helpe
 import useUIStore from '../hooks/useUIStore';
 import useMediaStore from '../hooks/useMediaStore';
 import useProjectStore from '../hooks/useProjectStore';
+import useUserStore from '../hooks/useUserStore';
 
 import FormSelect from '../form/FormSelect';
 import FormRadioButton from '../form/FormRadioButton';
@@ -29,6 +30,7 @@ const TextToSpeech = observer(() => {
   const { toggleRightBlock, isTimelineOpen, setLibraryType } = useUIStore();
   const { postTextToSpeech } = useMediaStore();
   const { showSuccess } = useProjectStore();
+  const { getTextSpeechSymbols } = useUserStore();
 
   const [loading, setLoading] = useState(false);
   const [valueTextarea, setValueTextarea] = useState('');
@@ -38,6 +40,7 @@ const TextToSpeech = observer(() => {
   const [selectVoices, setSelectVoices] = useState(VOICES['en-US']);
   const [valueRadio, setValueRadio] = useState(engineType[0].value);
   const [caret, setCaret] = useState();
+  const [symbols, setSymbols] = useState(null);
 
   // toDo: Code commented below should be used for upper(white) input
   // const [valueSelect, setValueSelect] = useState(2);
@@ -52,6 +55,12 @@ const TextToSpeech = observer(() => {
   //   const item = selectItems.filter(item => item.value === v);
   //   setValueSelect(item.value);
   // };
+
+  useEffect(() => {
+    getTextSpeechSymbols()
+      .then(value => setSymbols(value))
+      .catch(() => showError(ERROR_TEXT_SYMBOLS.title));
+  }, []);
 
   const backToLibrary = () => {
     setLibraryType(LIBRARY_TABS.VOICE);
