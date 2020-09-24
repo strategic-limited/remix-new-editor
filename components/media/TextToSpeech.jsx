@@ -26,6 +26,11 @@ import FormTextArea from '../form/FormTextArea';
 // import svgVoice from '../../public/static/svgImages/common/voice.svg';
 // import FormTextField from '../form/FormTextField';
 
+const maxSymbols = {
+  standart: 150,
+  pro: 70,
+};
+
 const TextToSpeech = observer(() => {
   const { toggleRightBlock, isTimelineOpen, setLibraryType } = useUIStore();
   const { postTextToSpeech } = useMediaStore();
@@ -56,11 +61,13 @@ const TextToSpeech = observer(() => {
   //   setValueSelect(item.value);
   // };
 
-  useEffect(() => {
+  const quantify = () => {
     getTextSpeechSymbols()
-      .then(value => setSymbols(value))
+      .then(value => setSymbols(value.toLocaleString('en')))
       .catch(() => showError(ERROR_TEXT_SYMBOLS.title));
-  }, []);
+  };
+
+  useEffect(() => quantify(), []);
 
   const backToLibrary = () => {
     setLibraryType(LIBRARY_TABS.VOICE);
@@ -77,6 +84,7 @@ const TextToSpeech = observer(() => {
       isPersonalizeText ? fallbackValue : null,
     )
       .then(() => showSuccess(TEXT_TO_SPEECH_SUCCESS.title))
+      .then(() => quantify())
       .catch(() => showError(TEXT_TO_SPEECH_ERROR.title))
       .finally(() => setLoading(false));
   };
@@ -188,8 +196,11 @@ const TextToSpeech = observer(() => {
             <div className="text-to-speech__text-wrapper">
               {isPersonalizeText && (
                 <Fragment>
+                  <div className="text-to-speech__head">
+                    <p>Fallback Value</p>
+                    <p>0/150</p>
+                  </div>
                   <FormTextArea
-                    label="Fallback Value"
                     value={fallbackValue}
                     onChange={setFallbackValue}
                     className="text-to-speech__textarea"
@@ -200,7 +211,10 @@ const TextToSpeech = observer(() => {
                   <p className="text-to-speech__info">Required field</p>
                 </Fragment>
               )}
-              <p className="text-to-speech__label">Text</p>
+              <div className="text-to-speech__head">
+                <p>Text</p>
+                <p>0/150</p>
+              </div>
               <FormTokensTextArea
                 inputClassName="text-to-speech__textarea"
                 value={valueTextarea}
@@ -226,6 +240,17 @@ const TextToSpeech = observer(() => {
               </div>
             </div>
           </div>
+        </div>
+        <div className="text-to-speech__notification">
+          <p>
+            The number of characters remaining is
+            <span>{` ${symbols || '"not known"'}`}</span>
+            .
+          </p>
+          <p>
+            Each time you watch your video in the player,
+            the number of available symbols will decrease.
+          </p>
         </div>
       </div>
       <CloseButton onClick={() => toggleRightBlock(false)} />
