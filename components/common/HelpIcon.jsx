@@ -18,7 +18,7 @@ const HelpIconComponent = memo((props) => {
       <ClickOutsideListener onClickOutside={() => setOpenCloud(false)}>
         <div
           style={{
-            height: noPadding ? '35px' : `${height}px` || undefined,
+            height: noPadding ? '35px' : `${height}px`,
           }}
         >
           {mouseEntered ? (
