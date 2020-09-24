@@ -1,4 +1,4 @@
-import React, { Fragment, useState } from 'react';
+import React, { Fragment, useState, useMemo } from 'react';
 import SVGInline from 'react-svg-inline';
 
 import DropButton from '../../../media/DropButton';
@@ -50,9 +50,7 @@ const Basic = ({ values, fields, onChange, handleClose }) => {
     closeModal(TUI_IMAGE_EDITOR_MODAL);
   };
 
-  const onFocusHint = () => setIsHint(true);
-  const onBlurHint = () => setIsHint(false);
-  const setupHint = () => (clickToPhoneCall ? HINTS.LINK_URL_PHONE : HINTS.LINK_URL);
+  const hint = useMemo(() => (clickToPhoneCall ? HINTS.LINK_URL_PHONE : HINTS.LINK_URL));
 
   // ToDo add select field "Select the kind of Image you want to add"
   // ToDo add handle click on buttons "Personalize"
@@ -112,9 +110,9 @@ const Basic = ({ values, fields, onChange, handleClose }) => {
         <div className="image-settings__block">
           <div className="image-settings__cell--first">
             <FieldBuilder
-              labelHint={isHint ? setupHint() : ''}
-              onFocus={onFocusHint}
-              onBlur={onBlurHint}
+              labelHint={isHint ? hint : ''}
+              onFocus={() => setIsHint(true)}
+              onBlur={() => setIsHint(false)}
               label={user
               && user.features
               && checkStateFeature(FEATURES.REVOLUTION_CLICK_TO_PHONE_CALL)

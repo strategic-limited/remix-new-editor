@@ -175,9 +175,7 @@ const Basic = observer(({ values, fields, onChange }) => {
     }
   }, [htmlUrl, linkUrl]);
 
-  const onFocusHint = () => setIsHint(true);
-  const onBlurHint = () => setIsHint(false);
-  const setupHint = () => (clickToPhoneCall ? HINTS.LINK_URL_PHONE : HINTS.LINK_URL);
+  const hint = useMemo(() => (clickToPhoneCall ? HINTS.LINK_URL_PHONE : HINTS.LINK_URL));
 
   return (
     <Fragment>
@@ -232,12 +230,12 @@ const Basic = observer(({ values, fields, onChange }) => {
         <div className="link-url-container">
           <FieldBuilder
             value={urlToRender}
-            labelHint={isHint ? setupHint() : ''}
+            labelHint={isHint ? hint : ''}
             {...fields.htmlUrl}
             className="input-url-position"
             onChange={onChange}
-            onFocus={onFocusHint}
-            onBlur={onBlurHint}
+            onFocus={() => setIsHint(true)}
+            onBlur={() => setIsHint(false)}
             label={user
             && user.features
             && checkStateFeature(FEATURES.REVOLUTION_CLICK_TO_PHONE_CALL)

@@ -15,9 +15,6 @@ const IntegrationsTab = ({ values, fields, onChange }) => {
 
   const { downloadOptinStatistic } = useMakeStore();
 
-  const onFocusHint = () => setIsHint(true);
-  const onBlurHint = () => setIsHint(false);
-
   return (
     <div className="intergrations-container">
       <FieldBuilder
@@ -39,8 +36,8 @@ const IntegrationsTab = ({ values, fields, onChange }) => {
       />
       <FieldBuilder
         labelHint={isHint ? HINTS.PHONE_FORM : ''}
-        onFocus={onFocusHint}
-        onBlur={onBlurHint}
+        onFocus={() => setIsHint(true)}
+        onBlur={() => setIsHint(false)}
         value={values.phone ?? fields.phone.default}
         onChange={onChange}
         disabled={!values.dialEnabled}
