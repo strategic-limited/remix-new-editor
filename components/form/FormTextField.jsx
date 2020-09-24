@@ -59,7 +59,7 @@ const FormTextField = React.forwardRef(({
           </InputLabel>
         )
       }
-      {labelHint && (<span className="label-input-hint">{labelHint}</span>)}
+      {labelHint && <span className="label-input-hint">{labelHint}</span>}
       { type !== 'text' && (
         mask
           ? (
