@@ -18,6 +18,7 @@ import { TYPES } from '../../lib/constants/validator';
 import { ALL_VIDEO } from '../../lib/constants/formats';
 import config from '../../config/config';
 import { showError } from '../../lib/services/alertService';
+import { engineType, LANGUAGES } from '../../lib/constants/textToSpeech';
 
 import Tabs from '../common/library/Tabs';
 import ProviderList from '../common/library/ProviderList';
@@ -35,6 +36,7 @@ import DropPasteInput from './DropPasteInput';
 import withModal from '../hoc/withValidation';
 import Is360 from '../settings/video-settings/components/Is360';
 import HelpIconComponent from '../common/HelpIcon';
+import LibraryVoiceFilter from '../common/library/LibraryVoiceFilter';
 
 const Library = observer((props) => {
   const { checkValue, setError } = props;
@@ -89,6 +91,12 @@ const Library = observer((props) => {
 
   const inputRef = useRef();
   // =============== STATE ===============
+
+  // ============ VOICE FILTER ===========
+  const [voiceSelect, setVoiceSelect] = useState();
+  const [languageSelect, setLanguageSelect] = useState(LANGUAGES[0].value);
+  const [valueRadio, setValueRadio] = useState(engineType[0].value);
+  // ============ VOICE FILTER ===========
 
   useEffect(() => () => {
     if (updateElementInLibrary) {
@@ -182,11 +190,25 @@ const Library = observer((props) => {
       setActiveBtn(source);
     }
 
+    // const [voiceSelect, setVoiceSelect] = useState();
+    // const [languageSelect, setLanguageSelect] = useState(LANGUAGES[0].value);
+    // const [valueRadio, setValueRadio] = useState(engineType[0].value);
+
     let filter;
     if (source === LIBRARY_KEYS.PERSONALIZED_VOICE) {
-      filter = { 'extra.fallbackValue': { $exists: true } };
+      filter = {
+        'extra.fallbackValue': { $exists: true },
+        'extra.language': languageSelect,
+        'extra.voice': voiceSelect,
+        'extra.engine': valueRadio,
+      };
     } else if (source === LIBRARY_KEYS.VOICE) {
-      filter = { _id: { $nin: uploaded } };
+      filter = {
+        _id: { $nin: uploaded },
+        'extra.language': languageSelect,
+        'extra.voice': voiceSelect,
+        'extra.engine': valueRadio,
+      };
     } else {
       filter = { _id: { $nin: uploaded } };
     }
@@ -528,6 +550,17 @@ const Library = observer((props) => {
               )
             }
             </div>
+            {(activeTab === LIBRARY_KEYS.PERSONALIZED_VOICE || activeTab === LIBRARY_KEYS.VOICE)
+            && (
+              <LibraryVoiceFilter
+                languageSelect={languageSelect}
+                setLanguageSelect={setLanguageSelect}
+                voiceSelect={voiceSelect}
+                setVoiceSelect={setVoiceSelect}
+                valueRadio={valueRadio}
+                setValueRadio={setValueRadio}
+              />
+            )}
           </div>
         </div>
 

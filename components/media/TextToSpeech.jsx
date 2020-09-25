@@ -5,7 +5,7 @@ import classnames from 'classnames';
 import { TEXT_TO_SPEECH_SUCCESS, TEXT_TO_SPEECH_ERROR } from '../../lib/constants/text-info';
 import { ASSET_TYPES } from '../../lib/constants/media';
 import { LIBRARY_TABS } from '../../lib/constants/library';
-import { VOICES, LANGUAGES, engineType, LANGUAGES_PRO } from '../../lib/constants/textToSpeech';
+import { VOICES, LANGUAGES, engineType, LANGUAGES_PRO, ENGINE_TYPE_VALUES, LANGUAGES_VALUES } from '../../lib/constants/textToSpeech';
 import { addToken, wrapTokens, unwrapTokens } from '../../lib/utils/tokens-helper';
 
 import useUIStore from '../hooks/useUIStore';
@@ -35,7 +35,7 @@ const TextToSpeech = observer(() => {
   const [fallbackValue, setFallbackValue] = useState('');
   const [voiceSelect, setVoiceSelect] = useState();
   const [languageSelect, setLanguageSelect] = useState(LANGUAGES[0].value);
-  const [selectVoices, setSelectVoices] = useState(VOICES['en-US']);
+  const [selectVoices, setSelectVoices] = useState(VOICES[LANGUAGES_VALUES.ENUS_STANDART]);
   const [valueRadio, setValueRadio] = useState(engineType[0].value);
   const [caret, setCaret] = useState();
 
@@ -74,12 +74,21 @@ const TextToSpeech = observer(() => {
 
   useEffect(() => {
     const item = LANGUAGES.filter(language => language.value === languageSelect);
-    const currentVoice = VOICES[item[0].value];
+    let currentVoice;
+    if (item[0].value === LANGUAGES_VALUES.ENUS && valueRadio === ENGINE_TYPE_VALUES.STANDART) {
+      currentVoice = VOICES[LANGUAGES_VALUES.ENUS_STANDART];
+    } else if (item[0].value === LANGUAGES_VALUES.ENUS
+      && valueRadio === ENGINE_TYPE_VALUES.NEURAL) {
+      currentVoice = VOICES[LANGUAGES_VALUES.ENUS_NEURAL];
+    } else {
+      currentVoice = VOICES[item[0].value];
+    }
+
     if (currentVoice.length) {
       setSelectVoices(currentVoice);
       setVoiceSelect(currentVoice[0].value);
     }
-  }, [languageSelect]);
+  }, [languageSelect, valueRadio]);
 
   const itemsRadio = useMemo(() => {
     const modifiedEngineType = engineType.slice();

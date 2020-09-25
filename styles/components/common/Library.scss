@@ -489,6 +489,19 @@ button.library__tab {
   }
 }
 
+.library-voice-filter {
+  margin-top: 1rem;
+
+  &__block {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  &__cell {
+    width: 48%;
+  }
+}
+
 @media screen and (max-width: 1450px) {
   .library__body {
     padding-left: 1rem;
