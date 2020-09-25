@@ -24,7 +24,7 @@
   &__button {
     @include reset-button();
     display: block;
-    // todo
+    // TODO: to normalize scroll
     width: calc(100% - 12px);
     font-size: $defaultFontSize;
     color: $white;
