@@ -3,7 +3,7 @@ import lottie from 'lottie-web';
 import classnames from 'classnames';
 
 import { POPCORN_ELEMENT_TYPES } from '../../../lib/constants/popcorn';
-import { TIME } from "../../../lib/constants/forms";
+import { TIME } from '../../../lib/constants/forms';
 import { loadUrl } from '../../../lib/requestCreator';
 
 import PropTypes from '../../../lib/PropTypes';
