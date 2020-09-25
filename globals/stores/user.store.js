@@ -1,4 +1,4 @@
-import {observable, computed, action} from 'mobx';
+import { observable, computed, action } from 'mobx';
 
 import { STATE, FEATURES } from '../../lib/constants/features';
 
