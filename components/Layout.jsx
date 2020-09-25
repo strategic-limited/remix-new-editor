@@ -49,10 +49,11 @@ class Layout extends Component {
       PopcornProxy.init(window);
     }
     const { children } = this.props;
+    const { common: { whiteLabelManager } } = this.stores;
     return (
       <ThemeProvider theme={this.theme}>
         <Provider {...this.stores}>
-          {this.stores.common.whiteLabelManager.domain === 'videoremix.io'
+          {whiteLabelManager.domain === 'videoremix.io'
           && this.stores.common.scriptStatistic && (
             <>
               <noscript dangerouslySetInnerHTML={{
@@ -68,19 +69,26 @@ class Layout extends Component {
               />
             </>
           )}
-          <div className="layout-container">
+          <div className={`theme-${whiteLabelManager.key} layout-container`}>
             <Head>
               <title>{DEFAULT_TITLE}</title>
               <link
                 rel="shortcut icon"
                 href={
-                  this.stores.common.whiteLabelManager.shouldOverride
-                    ? `//cdn.vidcloud.io/wl/${this.stores.common.whiteLabelManager.domain}/resources/vc_favicon`
+                  whiteLabelManager.shouldOverride
+                    ? `//cdn.vidcloud.io/wl/${whiteLabelManager.domain}/resources/vc_favicon`
                     : '//cdn.vidcloud.io/resources/revolution/favicon.png'
                 }
               />
+              {whiteLabelManager.shouldOverride
+              && (
+                <style dangerouslySetInnerHTML={
+                  { __html: whiteLabelManager.css }
+                }
+                />
+              )}
               {/* Google Tag Manager */}
-              {this.stores.common.whiteLabelManager.domain === 'videoremix.io'
+              {whiteLabelManager.domain === 'videoremix.io'
               && this.stores.common.scriptStatistic && (
                 <>
                   <script dangerouslySetInnerHTML={{
@@ -123,11 +131,11 @@ class Layout extends Component {
             </Head>
             {this.hasPermissions ? (
               <div>
-                <Header {...this.props} />
-                <div {...this.props} className="main">
-                  <ModalContainer />
+                <Header {...this.props} className={`theme-${whiteLabelManager.key}`} />
+                <div {...this.props} className={`main theme-${whiteLabelManager.key}`}>
+                  <ModalContainer classNameWL={`theme-${whiteLabelManager.key}`} />
                   {children}
-                  {this.stores.userStore.currentUser && this.stores.common.whiteLabelManager && this.stores.common.whiteLabelManager.domain === 'videoremix.io'
+                  {this.stores.userStore.currentUser && whiteLabelManager && whiteLabelManager.domain === 'videoremix.io'
                     ? (
                       <HelpCrunch
                         userStore={this.stores.userStore}
@@ -135,7 +143,7 @@ class Layout extends Component {
                         applicationSecret={this.stores.common.helpCrunch.applicationSecret}
                       />
                     ) : null}
-                  {this.stores.userStore.currentUser && this.stores.common.whiteLabelManager && this.stores.common.whiteLabelManager.domain === 'videoremix.io'
+                  {this.stores.userStore.currentUser && whiteLabelManager && whiteLabelManager.domain === 'videoremix.io'
                     ? (
                       <Intercom
                         appID={this.stores.common.intercom.appId}
