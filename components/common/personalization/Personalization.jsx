@@ -4,14 +4,15 @@ import SVGInline from 'react-svg-inline';
 
 import PropTypes from '../../../lib/PropTypes';
 
-import { tokenModes, INPUT_PLACEHOLDER, CUSTOM } from '../../../lib/constants/tokens';
+import { ASSET_TYPES } from '../../../lib/constants/media';
+import { tokenModes, tokenKeys, INPUT_PLACEHOLDER, CUSTOM } from '../../../lib/constants/tokens';
 import FormTextField from '../../form/FormTextField';
 
 import svgCogWheel from '../../../public/static/images/cogwheel.svg';
 import { formatToken } from '../../../lib/utils/tokens-helper';
 
 
-const Personalization = ({ closeModal, tokenList, onAdd }) => {
+const Personalization = ({ closeModal, tokenList, onAdd, elementType }) => {
   const [token, setToken] = useState(tokenList[0]);
   const [customToken, setCustomToken] = useState(CUSTOM);
   const [tokenState, setTokenState] = useState(tokenModes.plain);
@@ -102,36 +103,44 @@ const Personalization = ({ closeModal, tokenList, onAdd }) => {
                     />
                   )
               }
+
               <div className="personalization__item__right">
                 {
-                  Object.keys(tokenModes).map((item) => (
-                    <div
-                      key={tokenModes[item]}
-                      className={classnames('personalization__item__container', { 'item-fallback': item === 'fallbackValue' })}
-                    >
-                      <button
-                        type="button"
-                        className={classnames('personalization__item', { 'personalization__item-active': tokenState === tokenModes[item] })}
-                        onClick={() => setTokenState(tokenModes[item])}
+                  Object.keys(tokenModes).map((item) => {
+                    if ((item === tokenKeys.FALLBACKVALUE || item === tokenKeys.UPPERCASE)
+                      && elementType === ASSET_TYPES.PERSONALIZED_VOICE) {
+                      return null;
+                    }
+                    return (
+                      <div
+                        key={tokenModes[item]}
+                        className={classnames('personalization__item__container', { 'item-fallback': item === 'fallbackValue' })}
                       >
-                        {tokenModes[item]}
-                      </button>
-                      {item === 'fallbackValue'
-                      && (
-                        <input
-                          className="personalization__input"
-                          type="text"
-                          disabled={disabled}
-                          ref={inputRef}
-                          placeholder={INPUT_PLACEHOLDER}
-                          value={fallbackValue}
-                          onChange={(e) => { setFallbackValue(e.target.value); }}
-                        />
-                      )}
-                    </div>
-                  ))
+                        <button
+                          type="button"
+                          className={classnames('personalization__item', { 'personalization__item-active': tokenState === tokenModes[item] })}
+                          onClick={() => setTokenState(tokenModes[item])}
+                        >
+                          {tokenModes[item]}
+                        </button>
+                        {item === 'fallbackValue'
+                        && (
+                          <input
+                            className="personalization__input"
+                            type="text"
+                            disabled={disabled}
+                            ref={inputRef}
+                            placeholder={INPUT_PLACEHOLDER}
+                            value={fallbackValue}
+                            onChange={(e) => { setFallbackValue(e.target.value); }}
+                          />
+                        )}
+                      </div>
+                    );
+                  })
                 }
               </div>
+
             </div>
             <button className="personalization__add" type="button" onClick={addToken}>+ add</button>
           </div>
@@ -145,6 +154,7 @@ Personalization.propTypes = {
   closeModal: PropTypes.func.isRequired,
   onAdd: PropTypes.func.isRequired,
   tokenList: PropTypes.arrayOf(PropTypes.string),
+  elementType: PropTypes.string,
 };
 
 export default Personalization;

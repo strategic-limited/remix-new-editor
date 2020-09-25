@@ -255,7 +255,7 @@ const TextToSpeech = observer(() => {
               radioClassName="text-to-speech__radio"
               onChange={setValueRadio}
             />
-            <PersonalizeButton onAdd={onAddTextToken} text="Personalize Voice" disabled={disabledPersonalizedVoice} />
+            <PersonalizeButton onAdd={onAddTextToken} text="Personalize Voice" disabled={disabledPersonalizedVoice} elementType={ASSET_TYPES.PERSONALIZED_VOICE} />
           </div>
           <div className="text-to-speech__right">
             <div className="text-to-speech__text-wrapper">

@@ -17,6 +17,7 @@ const PersonalizationModal = observer(({ handleClose, options: { elementType, on
       closeModal={handleClose}
       tokenList={tokensArr}
       onAdd={onAdd}
+      elementType={elementType}
     />
   );
 });
