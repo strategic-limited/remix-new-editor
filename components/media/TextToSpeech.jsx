@@ -153,7 +153,7 @@ const TextToSpeech = observer(() => {
   }, [symbols, isPersonalizeText]);
 
   const textValueAreaLength = useMemo(() => (
-    getValueLength(fallbackValue)
+    getValueLength(valueTextarea)
   ), [valueTextarea]);
 
   const fallbackValueLength = useMemo(() => (
