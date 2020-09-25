@@ -27,8 +27,8 @@ import FormTextArea from '../form/FormTextArea';
 // import FormTextField from '../form/FormTextField';
 
 const maxSymbols = {
-  standart: 150,
-  pro: 70,
+  text: 150,
+  personalized: 70,
 };
 
 const TextToSpeech = observer(() => {
@@ -63,11 +63,11 @@ const TextToSpeech = observer(() => {
 
   const quantify = () => {
     getTextSpeechSymbols()
-      .then(value => setSymbols(value.toLocaleString('en')))
+      .then(value => setSymbols(+value))
       .catch(() => showError(ERROR_TEXT_SYMBOLS.title));
   };
 
-  useEffect(() => quantify(), []);
+  const getValueLength = (value) => unwrapTokens(value).replace(/{{\w+}}/g, '').length;
 
   const backToLibrary = () => {
     setLibraryType(LIBRARY_TABS.VOICE);
@@ -89,6 +89,8 @@ const TextToSpeech = observer(() => {
       .finally(() => setLoading(false));
   };
 
+  useEffect(() => quantify(), []);
+
   useEffect(() => {
     const item = LANGUAGES.filter(language => language.value === languageSelect);
     const currentVoice = VOICES[item[0].value];
@@ -108,16 +110,6 @@ const TextToSpeech = observer(() => {
     setLanguageSelect(item[0].value);
   };
 
-  const onAddTextToken = useCallback((token) => {
-    const result = addToken(unwrapTokens(valueTextarea), token, caret);
-    setValueTextarea(wrapTokens(result));
-  }, [valueTextarea, caret]);
-
-  const handleChange = useCallback((text, data) => {
-    setValueTextarea(text);
-    setCaret(data.caretOffset);
-  }, []);
-
   const isPersonalizeText = useMemo(() => valueTextarea && unwrapTokens(valueTextarea).indexOf('{{') !== -1, [valueTextarea]);
 
   const isDisabledButton = useMemo(() => {
@@ -127,6 +119,79 @@ const TextToSpeech = observer(() => {
       return !valueTextarea;
     }
   }, [valueTextarea, fallbackValue, isPersonalizeText]);
+
+  const maxTextSymbols = useMemo(() => {
+    if (symbols) {
+      if (isPersonalizeText) {
+        if (symbols > maxSymbols.personalized) {
+          return maxSymbols.personalized;
+        } else {
+          return symbols;
+        }
+      }
+
+      if (symbols > maxSymbols.text) {
+        return maxSymbols.text;
+      } else {
+        return symbols;
+      }
+    } else {
+      return 0;
+    }
+  }, [symbols, isPersonalizeText]);
+
+  const maxFallbackSymbols = useMemo(() => {
+    if (symbols && isPersonalizeText) {
+      if (symbols > maxSymbols.text) {
+        return maxSymbols.text;
+      } else {
+        return symbols;
+      }
+    } else {
+      return 0;
+    }
+  }, [symbols, isPersonalizeText]);
+
+  const textValueAreaLength = useMemo(() => (
+    getValueLength(fallbackValue)
+  ), [valueTextarea]);
+
+  const fallbackValueLength = useMemo(() => (
+    getValueLength(fallbackValue)
+  ), [fallbackValue]);
+
+  const handleChange = useCallback(async (text, data) => {
+    if (getValueLength(text) <= maxTextSymbols) {
+      setValueTextarea(text);
+      setCaret(data.caretOffset);
+    } else {
+      const length = text.length - getValueLength(text) + maxTextSymbols;
+      await setValueTextarea(text);
+      setValueTextarea(text.slice(0, length));
+    }
+  }, [maxTextSymbols]);
+
+  const handleChangeFallback = useCallback(async (text) => {
+    if (getValueLength(text) <= maxFallbackSymbols) {
+      setFallbackValue(text);
+    } else {
+      const length = text.length - getValueLength(text) + maxFallbackSymbols;
+      await setFallbackValue(text);
+      setFallbackValue(text.slice(0, length));
+    }
+  }, [maxFallbackSymbols]);
+
+  const disabledPersonalizedVoice = useMemo(() => (
+    getValueLength(valueTextarea) + 1 >= maxTextSymbols
+  ), [valueTextarea, maxTextSymbols]);
+
+  const onAddTextToken = useCallback((token) => {
+    if (disabledPersonalizedVoice) {
+      return;
+    }
+    const result = addToken(unwrapTokens(valueTextarea), token, caret);
+    setValueTextarea(wrapTokens(result));
+  }, [valueTextarea, caret, maxTextSymbols]);
 
   return (
     <div className={classnames('text-to-speech', { 'big-window': !isTimelineOpen })}>
@@ -190,7 +255,7 @@ const TextToSpeech = observer(() => {
               radioClassName="text-to-speech__radio"
               onChange={setValueRadio}
             />
-            <PersonalizeButton onAdd={onAddTextToken} text="Personalize Voice" />
+            <PersonalizeButton onAdd={onAddTextToken} text="Personalize Voice" disabled={disabledPersonalizedVoice} />
           </div>
           <div className="text-to-speech__right">
             <div className="text-to-speech__text-wrapper">
@@ -198,11 +263,11 @@ const TextToSpeech = observer(() => {
                 <Fragment>
                   <div className="text-to-speech__head">
                     <p>Fallback Value</p>
-                    <p>0/150</p>
+                    <p>{`${fallbackValueLength} / ${maxFallbackSymbols}`}</p>
                   </div>
                   <FormTextArea
                     value={fallbackValue}
-                    onChange={setFallbackValue}
+                    onChange={handleChangeFallback}
                     className="text-to-speech__textarea"
                     inputClassName="text-to-speech__textarea-input"
                     rows={6}
@@ -213,7 +278,7 @@ const TextToSpeech = observer(() => {
               )}
               <div className="text-to-speech__head">
                 <p>Text</p>
-                <p>0/150</p>
+                <p>{`${textValueAreaLength} / ${maxTextSymbols}`}</p>
               </div>
               <FormTokensTextArea
                 inputClassName="text-to-speech__textarea"
@@ -244,7 +309,7 @@ const TextToSpeech = observer(() => {
         <div className="text-to-speech__notification">
           <p>
             The number of characters remaining is
-            <span>{` ${symbols || '"not known"'}`}</span>
+            <span>{` ${symbols ? symbols.toLocaleString('en') : '"not known"'}`}</span>
             .
           </p>
           <p>
