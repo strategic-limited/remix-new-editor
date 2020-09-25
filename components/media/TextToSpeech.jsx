@@ -83,12 +83,8 @@ const TextToSpeech = observer(() => {
 
   const itemsRadio = useMemo(() => {
     const modifiedEngineType = engineType.slice();
-    modifiedEngineType[1].disabled = true;
-    LANGUAGES_PRO.forEach(el => {
-      if (el.value === languageSelect) {
-        modifiedEngineType[1].disabled = false;
-      }
-    });
+    // eslint-disable-next-line max-len
+    modifiedEngineType[1].disabled = !LANGUAGES_PRO.some(({ value: language }) => language === languageSelect);
     return modifiedEngineType;
   }, [languageSelect]);
 
