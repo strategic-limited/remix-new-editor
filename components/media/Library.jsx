@@ -182,6 +182,15 @@ const Library = observer((props) => {
       setActiveBtn(source);
     }
 
+    let filter;
+    if (source === LIBRARY_KEYS.PERSONALIZED_VOICE) {
+      filter = { 'extra.fallbackValue': { $exists: true } };
+    } else if (source === LIBRARY_KEYS.VOICE) {
+      filter = { _id: { $nin: uploaded } };
+    } else {
+      filter = { _id: { $nin: uploaded } };
+    }
+
     try {
       const data = await getAssets({
         providerName: source,
@@ -189,8 +198,7 @@ const Library = observer((props) => {
           ? LIBRARY_KEYS.PERSONALIZED_VOICE : activeTab,
         page: currentPage,
         query: queryStr,
-        filter: source === LIBRARY_KEYS.PERSONALIZED_VOICE
-          ? { 'extra.fallbackValue': { $exists: true } } : { _id: { $nin: uploaded } },
+        filter,
       });
 
       if (data) {

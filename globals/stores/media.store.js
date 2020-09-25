@@ -40,6 +40,14 @@ export default class Media extends BaseStore {
   };
 
   getAssets = async ({ providerName, assetType, perPage: customPerPage, page = 1, query = '', filter }) => {
+
+    // filter = {
+    //   'extra.language': 'en-US',
+    //   'extra.voice': 'Matthew',
+    //   'extra.engine': 'standard',
+    //   kind: 'voice',
+    // };
+
     const provider = this.getProvider(providerName, ASSET_TYPES[assetType] || assetType);
 
     try {
