@@ -3,6 +3,7 @@ import lottie from 'lottie-web';
 import classnames from 'classnames';
 
 import { POPCORN_ELEMENT_TYPES } from '../../../lib/constants/popcorn';
+import { TIME } from "../../../lib/constants/forms";
 import { loadUrl } from '../../../lib/requestCreator';
 
 import PropTypes from '../../../lib/PropTypes';
@@ -36,6 +37,7 @@ const Basic = ({ options, update, fields, containerClass, ...props }) => {
             {...props}
             label={label}
             type={type}
+            className={type === TIME && 'input-time-container'}
             value={options[key] || fields[key].default}
             key={key}
             name={key}
