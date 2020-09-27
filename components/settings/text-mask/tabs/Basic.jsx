@@ -18,14 +18,6 @@ const Basic = observer(({ options, fields, onChange }) => {
     htmlText,
   } = options;
 
-  const handleChange = (value, options) => {
-    let newOptions = { ...value };
-    if (options) {
-      newOptions = { ...newOptions, ...options };
-    }
-    onChange(newOptions);
-  };
-
   const onAddTextToken = useCallback((token) => {
     const result = addToken(text, token, caretOffset);
     onChange({ text: result, htmlText: wrapTokens(result) });
@@ -64,7 +56,7 @@ const Basic = observer(({ options, fields, onChange }) => {
           inputClassName="input-text-area"
           value={textToRender}
           {...fields.htmlText}
-          onChange={(field, options) => handleChange(field, options)}
+          onChange={(field, options) => onChange({...field, ...options})}
           updateCaret={(value) => onChange({ caretOffset: value })}
         />
       </div>
