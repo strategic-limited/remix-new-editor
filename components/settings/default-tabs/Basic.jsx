@@ -44,7 +44,7 @@ const Basic = ({ options, update, fields, element, containerClass, ...props }) =
             startUpload={() => processUpload(true)}
             endUpload={() => processUpload(false)}
             isDisabled={isDisabled}
-            element={options}
+            element={element}
           />
         );
       })}
@@ -56,10 +56,12 @@ Basic.propTypes = {
   element: PropTypes.shape({
     id: PropTypes.string.isRequired,
     type: PropTypes.string.isRequired,
-    popcornOptions: PropTypes.shape({
-      url: PropTypes.string,
-    }),
-  }),
+    popcornOptions: PropTypes.shape().isRequired,
+    track: PropTypes.oneOfType([
+      PropTypes.string,
+      PropTypes.number,
+    ]).isRequired,
+  }).isRequired,
   options: PropTypes.shape({
     type: PropTypes.string,
     start: PropTypes.number,
