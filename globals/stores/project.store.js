@@ -38,12 +38,12 @@ import { NUMBER_OF_STEPS } from '../../lib/constants/actions';
 import { showConfirmation, showError, showInfo } from '../../lib/services/alertService';
 import {
   FORM_ONE_LG,
-  WARNING_OPACITY,
+  WARNING_OPACITY, WARNINGS,
 } from '../../lib/constants/text-info';
 import { radioButton } from '../../lib/constants/windowsLogics';
 import { ACTION_MAKE_COPY, ACTION_WATCH_VIDEO, PRODUCE_TABS } from '../../lib/constants/ui';
 import { ROUTES } from '../../lib/constants/routing';
-import { video360prefix } from '../../lib/constants/settings/video';
+import { video360prefix, REGEX_MAP } from '../../lib/constants/settings/video';
 
 const caretNames = Object.values(CARET_NAMES);
 
@@ -276,9 +276,15 @@ export default class ProjectStore extends BaseStore {
         this.isLoadingSequencer = true;
         if (item.is360 && this.userStore.video360Enabled) {
           if (item.extra && item.extra.source && item.extra.source.length) {
-            item.extra.source[0] = `${video360prefix}${item.extra.source[0]}`;
-          } else {
+            if (REGEX_MAP.Adaptive.test(item.extra.source[0])) {
+              item.extra.source[0] = `${video360prefix}${item.extra.source[0]}`;
+            } else {
+              this.warning = WARNINGS.wrongFormat360;
+            }
+          } else if (REGEX_MAP.Adaptive.test(item.url)) {
             item.url = `${video360prefix}${item.url}`;
+          } else {
+            this.warning = WARNINGS.wrongFormat360;
           }
         }
         const source = (item.extra && item.extra.source) || [item.url];
