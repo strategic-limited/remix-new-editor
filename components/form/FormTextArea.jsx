@@ -36,7 +36,7 @@ const FormTextArea = (props) => {
 
   return (
     <div className={classnames('container-textarea', className)}>
-      <div className={classnames(textClassName, { 'tokens-textarea-head': label || symbolsCount !== undefined })}>
+      <div className={classnames(textClassName, { 'container-textarea-head': label || symbolsCount !== undefined })}>
         {label && <p>{label}</p>}
         {maxTextSymbols !== undefined && showSymbolsCount ? (<p>{`${symbolsCount} / ${maxTextSymbols}`}</p>) : null}
         {!maxTextSymbols && showSymbolsCount ? (<p>{symbolsCount}</p>) : null}

@@ -65,6 +65,13 @@ const TextToSpeech = observer(() => {
 
   const getValueLength = (value) => unwrapTokens(value).replace(/{{\w+}}/g, '').length;
 
+  const maxCount = (value) => {
+    if (!symbols) {
+      return 0;
+    }
+    return symbols > value ? value : symbols;
+  };
+
   const backToLibrary = () => {
     setLibraryType(LIBRARY_TABS.VOICE);
   };
@@ -124,36 +131,13 @@ const TextToSpeech = observer(() => {
   }, [valueTextarea, fallbackValue, isPersonalizeText]);
 
   const maxTextSymbols = useMemo(() => {
-    if (symbols) {
-      if (isPersonalizeText) {
-        if (symbols > maxSymbols.personalized) {
-          return maxSymbols.personalized;
-        } else {
-          return symbols;
-        }
-      }
-
-      if (symbols > maxSymbols.text) {
-        return maxSymbols.text;
-      } else {
-        return symbols;
-      }
-    } else {
-      return 0;
-    }
+    const value = isPersonalizeText ? maxSymbols.personalized : maxSymbols.text;
+    return maxCount(value);
   }, [symbols, isPersonalizeText]);
 
-  const maxFallbackSymbols = useMemo(() => {
-    if (symbols && isPersonalizeText) {
-      if (symbols > maxSymbols.text) {
-        return maxSymbols.text;
-      } else {
-        return symbols;
-      }
-    } else {
-      return 0;
-    }
-  }, [symbols, isPersonalizeText]);
+  const maxFallbackSymbols = useMemo(() => (
+    maxCount(maxSymbols.text)
+  ), [symbols]);
 
   const textValueAreaLength = useMemo(() => (
     getValueLength(valueTextarea)
