@@ -78,8 +78,6 @@ const LibraryVoiceFilter = ({ languageSelect, setLanguageSelect, voiceSelect, se
         items={itemsRadio}
         groupName="groupName"
         value={valueRadio}
-        containerClassName="text-to-speech__radio-container"
-        radioClassName="text-to-speech__radio"
         onChange={setValueRadio}
       />
     </div>
