@@ -7,13 +7,22 @@ import {
   LANGUAGES,
   LANGUAGES_PRO,
   LANGUAGES_VALUES,
-  VOICES
+  VOICES,
 } from '../../../lib/constants/textToSpeech';
 
 import FormSelect from '../../form/FormSelect';
 import FormRadioButton from '../../form/FormRadioButton';
 
-const LibraryVoiceFilter = ({ languageSelect, setLanguageSelect, voiceSelect, setVoiceSelect, valueRadio, setValueRadio }) => {
+const LibraryVoiceFilter = (props) => {
+  const {
+    languageSelect,
+    setLanguageSelect,
+    voiceSelect,
+    setVoiceSelect,
+    valueRadio,
+    setValueRadio,
+  } = props;
+
   const [selectVoices, setSelectVoices] = useState(VOICES[LANGUAGES_VALUES.ENUS_STANDART]);
 
   useEffect(() => {
