@@ -17,7 +17,7 @@ const DefaultSettings = observer(({ tab = BASIC, tabs, element, update, fields }
   };
 
   return (
-    <div className={classnames(element.type, "json-animation-form")}>
+    <div className={classnames(element.type, 'json-animation-form')}>
       <Tab
         options={element.popcornOptions}
         element={element}
