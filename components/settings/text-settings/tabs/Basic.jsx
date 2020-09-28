@@ -27,7 +27,6 @@ import { HINTS } from '../../../../lib/constants/text-info';
 const Basic = observer(({ values, fields, onChange }) => {
   const [positionHorizontal, setPositionHorizontal] = useState();
   const [positionVertical, setPositionVertical] = useState();
-  const [isHint, setIsHint] = useState(false);
 
   const { openAnimation } = useUIStore();
   const {
@@ -230,12 +229,10 @@ const Basic = observer(({ values, fields, onChange }) => {
         <div className="link-url-container">
           <FieldBuilder
             value={urlToRender}
-            labelHint={isHint ? hint : ''}
+            labelHint={hint}
             {...fields.htmlUrl}
             className="input-url-position"
             onChange={onChange}
-            onFocus={() => setIsHint(true)}
-            onBlur={() => setIsHint(false)}
             label={user
             && user.features
             && checkStateFeature(FEATURES.REVOLUTION_CLICK_TO_PHONE_CALL)

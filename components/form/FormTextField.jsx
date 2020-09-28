@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import FormGroup from '@material-ui/core/FormGroup';
 import InputLabel from '@material-ui/core/InputLabel';
 import TextField from '@material-ui/core/TextField';
@@ -26,10 +26,12 @@ const FormTextField = React.forwardRef(({
   rowsMin,
   rowsMax,
   readOnly,
-  onFocus,
   labelHint,
 }, ref) => {
   const conditionalProps = {};
+
+  const [isHint, setIsHint] = useState(false);
+
 
   const InputProps = {
     ...(readOnly ? { readOnly } : {}),
@@ -47,6 +49,12 @@ const FormTextField = React.forwardRef(({
     onChange(v);
   };
 
+  const handleShowHint = () => {
+    if (labelHint) {
+      setIsHint((prevIsHint) => !prevIsHint);
+    }
+  };
+
   return (
     <FormGroup
       className={classnames(className)}
@@ -59,7 +67,7 @@ const FormTextField = React.forwardRef(({
           </InputLabel>
         )
       }
-      {labelHint && <span className="label-input-hint">{labelHint}</span>}
+      {labelHint && isHint && <span className="label-input-hint">{labelHint}</span>}
       { type !== 'text' && (
         mask
           ? (
@@ -93,8 +101,8 @@ const FormTextField = React.forwardRef(({
               {...conditionalProps}
               multiline={multiline}
               InputProps={InputProps}
-              onFocus={onFocus}
-              onBlur={onBlur}
+              onFocus={handleShowHint}
+              onBlur={handleShowHint}
             />
           ))}
       {type === 'text' && (

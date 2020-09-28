@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import classnames from 'classnames';
 
 import PropTypes from '../../../../lib/PropTypes';
@@ -11,7 +11,6 @@ import { BUTTON_DISABLED_HINT as buttonText, HINTS } from '../../../../lib/const
 
 const IntegrationsTab = ({ values, fields, onChange }) => {
   const { item: { project } } = useProjectStore();
-  const [isHint, setIsHint] = useState(false);
 
   const { downloadOptinStatistic } = useMakeStore();
 
@@ -35,9 +34,7 @@ const IntegrationsTab = ({ values, fields, onChange }) => {
         {...fields.dialEnabled}
       />
       <FieldBuilder
-        labelHint={isHint ? HINTS.PHONE_FORM : ''}
-        onFocus={() => setIsHint(true)}
-        onBlur={() => setIsHint(false)}
+        labelHint={HINTS.PHONE_FORM}
         value={values.phone ?? fields.phone.default}
         onChange={onChange}
         disabled={!values.dialEnabled}

@@ -25,7 +25,6 @@ import { HINTS } from '../../../../lib/constants/text-info';
 
 const Basic = ({ values, fields, onChange, handleClose }) => {
   const [isLoading, setIsLoading] = useState(false);
-  const [isHint, setIsHint] = useState(false);
   const { setLibraryType, setUpdateElementInLibrary, openAnimation } = useUIStore();
   const { findAndUpdate, element } = useProjectStore();
   const {
@@ -110,9 +109,7 @@ const Basic = ({ values, fields, onChange, handleClose }) => {
         <div className="image-settings__block">
           <div className="image-settings__cell--first">
             <FieldBuilder
-              labelHint={isHint ? hint : ''}
-              onFocus={() => setIsHint(true)}
-              onBlur={() => setIsHint(false)}
+              labelHint={hint}
               label={user
               && user.features
               && checkStateFeature(FEATURES.REVOLUTION_CLICK_TO_PHONE_CALL)
