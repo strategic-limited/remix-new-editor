@@ -7,6 +7,7 @@ import { ASSET_TYPES } from '../../lib/constants/media';
 import { LIBRARY_TABS } from '../../lib/constants/library';
 import { VOICES, LANGUAGES, engineType, LANGUAGES_PRO } from '../../lib/constants/textToSpeech';
 import { addToken, wrapTokens, unwrapTokens } from '../../lib/utils/tokens-helper';
+import { tokenModes } from '../../lib/constants/tokens';
 
 import useUIStore from '../hooks/useUIStore';
 import useMediaStore from '../hooks/useMediaStore';
@@ -262,7 +263,15 @@ const TextToSpeech = observer(() => {
               radioClassName="text-to-speech__radio"
               onChange={setValueRadio}
             />
-            <PersonalizeButton onAdd={onAddTextToken} text="Personalize Voice" disabled={disabledPersonalizedVoice} elementType={ASSET_TYPES.PERSONALIZED_VOICE} />
+            <PersonalizeButton
+              onAdd={onAddTextToken}
+              text="Personalize Voice"
+              disabled={disabledPersonalizedVoice}
+              elementType={ASSET_TYPES.PERSONALIZED_VOICE}
+              tokenModes={{
+                plain: tokenModes.plain,
+              }}
+            />
           </div>
           <div className="text-to-speech__right">
             <div className="text-to-speech__text-wrapper">

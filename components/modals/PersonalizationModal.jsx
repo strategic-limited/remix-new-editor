@@ -8,7 +8,12 @@ import Personalization from '../common/personalization/Personalization';
 import { POPCORN_ELEMENT_TYPES } from '../../lib/constants/popcorn';
 import { tokens, imgTokens } from '../../lib/constants/tokens';
 
-const PersonalizationModal = observer(({ handleClose, options: { elementType, onAdd } }) => {
+const PersonalizationModal = observer((props) => {
+  const {
+    handleClose,
+    options: { elementType, onAdd, tokenModes },
+  } = props;
+
   const tokensArr = elementType && elementType === POPCORN_ELEMENT_TYPES.IMAGE
     ? imgTokens
     : tokens;
@@ -18,6 +23,7 @@ const PersonalizationModal = observer(({ handleClose, options: { elementType, on
       tokenList={tokensArr}
       onAdd={onAdd}
       elementType={elementType}
+      tokenModes={tokenModes}
     />
   );
 });
@@ -26,6 +32,11 @@ PersonalizationModal.propTypes = {
   handleClose: PropTypes.func.isRequired,
   onAdd: PropTypes.func.isRequired,
   elementType: PropTypes.string,
+  tokenModes: PropTypes.shape({
+    plain: PropTypes.string,
+    fallbackValue: PropTypes.string,
+    uppercase: PropTypes.string,
+  }),
 };
 
 export default PersonalizationModal;

@@ -7,11 +7,11 @@ import PropTypes from '../../../lib/PropTypes';
 
 import { PERSONALIZATION_MODAL } from '../../../lib/constants/modals';
 
-const PersonalizeButton = ({ elementType, onAdd, text, className, disabled }) => {
+const PersonalizeButton = ({ elementType, onAdd, text, className, disabled, tokenModes }) => {
   const { openModal } = useModalStore();
 
   const openPersonalize = () => {
-    openModal(PERSONALIZATION_MODAL, { elementType, onAdd });
+    openModal(PERSONALIZATION_MODAL, { elementType, onAdd, tokenModes });
   };
 
   return (
@@ -33,6 +33,11 @@ PersonalizeButton.propTypes = {
   text: PropTypes.string,
   className: PropTypes.string,
   disabled: PropTypes.bool,
+  tokenModes: PropTypes.shape({
+    plain: PropTypes.string,
+    fallbackValue: PropTypes.string,
+    uppercase: PropTypes.string,
+  }),
 };
 
 PersonalizeButton.defaultProps = {
