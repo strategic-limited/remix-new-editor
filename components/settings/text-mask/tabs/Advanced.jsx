@@ -4,8 +4,6 @@ import GoogleFontsLoader from '../../../wizard/editor/GoogleFontsLoader';
 
 import PropTypes from '../../../../lib/PropTypes';
 
-import { rgba2hex } from '../../../../lib/lottie/utils';
-
 import FieldBuilder from '../../../form/FieldBuilder';
 import fonts from '../../../../lib/constants/fonts';
 
@@ -21,7 +19,7 @@ const Advanced = ({ options, fields, onChange }) => {
   };
 
   const handleChangeColor = (rgbColor) => {
-    onChange({ [Object.keys(rgbColor).join()]: rgba2hex(Object.values(rgbColor).join()) });
+    onChange({ [Object.keys(rgbColor).join()]: Object.values(rgbColor).join() });
   };
 
   return (

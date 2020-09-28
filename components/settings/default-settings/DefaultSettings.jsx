@@ -11,7 +11,7 @@ const TabMap = {
 };
 
 const DefaultSettings = observer(({ tab = BASIC, tabs, element, update, fields }) => {
-  const Tab = tabs ? tabs[tab] : TabMap[tab];
+  const Tab = tabs && Object.keys(tabs).length ? tabs[tab] : TabMap[tab];
   const handleChange = (field) => {
     update(field);
   };
@@ -30,7 +30,8 @@ const DefaultSettings = observer(({ tab = BASIC, tabs, element, update, fields }
 
 DefaultSettings.propTypes = {
   element: PropTypes.shape({
-    id: PropTypes.string,
+    id: PropTypes.string.isRequired,
+    type: PropTypes.string.isRequired,
     popcornOptions: PropTypes.shape({
       url: PropTypes.string,
     }),
