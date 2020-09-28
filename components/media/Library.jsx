@@ -18,7 +18,6 @@ import { TYPES } from '../../lib/constants/validator';
 import { ALL_VIDEO } from '../../lib/constants/formats';
 import config from '../../config/config';
 import { showError } from '../../lib/services/alertService';
-import { engineType, LANGUAGES } from '../../lib/constants/textToSpeech';
 
 import Tabs from '../common/library/Tabs';
 import ProviderList from '../common/library/ProviderList';
