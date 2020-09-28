@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import TextField from '@material-ui/core/TextField';
 import classnames from 'classnames';
 
@@ -17,13 +17,30 @@ const FormTextArea = (props) => {
     rows,
     variant,
     inputRef,
+    maxTextSymbols,
+    showSymbolsCount,
   } = props;
-  const onEdit = ({ target: { value: v } }) => {
-    onChange(v);
+
+  const [symbolsCount, setSymbolsCount] = useState(0);
+
+  const onEdit = async ({ target: { value: v } }) => {
+    if ((maxTextSymbols && v.length <= maxTextSymbols) || !maxTextSymbols) {
+      setSymbolsCount(v.length);
+      onChange(v);
+    } else {
+      setSymbolsCount(maxTextSymbols);
+      await onChange(v);
+      onChange(v.slice(0, maxTextSymbols));
+    }
   };
+
   return (
     <div className={classnames('container-textarea', className)}>
-      {text && label && <p className={classnames('text-area-label', textClassName)}>{label}</p>}
+      <div className={classnames(textClassName, { 'tokens-textarea-head': label || symbolsCount !== undefined })}>
+        {label && <p>{label}</p>}
+        {maxTextSymbols !== undefined && showSymbolsCount ? (<p>{`${symbolsCount} / ${maxTextSymbols}`}</p>) : null}
+        {!maxTextSymbols && showSymbolsCount ? (<p>{symbolsCount}</p>) : null}
+      </div>
       <TextField
         id={label}
         className={classnames(inputClassName, 'text-area')}
@@ -51,6 +68,8 @@ FormTextArea.propTypes = {
   variant: PropTypes.string,
   value: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
   inputRef: PropTypes.shape({}),
+  maxTextSymbols: PropTypes.number,
+  showSymbolsCount: PropTypes.bool,
 };
 FormTextArea.defaultProps = {
   label: '',

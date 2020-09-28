@@ -11,6 +11,10 @@
   background: $light-twinlight;
   transition: 0.3s all;
 
+  .personalize-container {
+    margin-left: 0;
+  }
+
   &__notification {
     margin-top: 1.5rem;
 
@@ -33,20 +37,6 @@
     &.btn-open-library {
       background: none;
       border: 1px solid $secondary-color;
-    }
-  }
-
-  &__head {
-    margin-bottom: 1rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    font-size: $defaultFontSize;
-    line-height: $defaultLineHeight;
-
-    p {
-      margin: 0;
     }
   }
 

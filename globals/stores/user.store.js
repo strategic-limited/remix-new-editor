@@ -36,7 +36,7 @@ export default class UserStore {
   getTextSpeechSymbols = async () => {
     let user;
     try {
-      user = await this.request('/api/users/me?serialized=true&getVoice=true', {
+      user = await this.request('/api/users/me?getVoice=true', {
         method: 'GET',
         headers: {
           'on-behalf': this.currentUser.id,
