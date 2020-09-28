@@ -10,7 +10,7 @@ import arrowIcon from '../../../public/static/svgImages/common/arrow-back.svg';
 
 import AnimatedWindow from '../AnimatedWindow';
 import HelpIconComponent from '../HelpIcon';
-import {TOOLBARS} from "../../../lib/constants/ui";
+import { TOOLBARS } from '../../../lib/constants/ui';
 
 const Toolbar = observer(({ items }) => {
   let mediaTooltipTime;
