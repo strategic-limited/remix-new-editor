@@ -32,7 +32,6 @@ const FormTextField = React.forwardRef(({
 
   const [isHint, setIsHint] = useState(false);
 
-
   const InputProps = {
     ...(readOnly ? { readOnly } : {}),
   };
