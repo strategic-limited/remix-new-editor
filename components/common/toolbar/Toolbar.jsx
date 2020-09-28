@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { observer } from 'mobx-react';
 import SVGInline from 'react-svg-inline';
 import classnames from 'classnames';
@@ -39,17 +39,17 @@ const Toolbar = observer(({ items }) => {
     switch (tabId) {
       case TOOLBARS.MEDIA:
         mediaTooltipTime = setTimeout(
-          () => setToolbarItem(tabId, { isHover: true }), 1000
+          () => setToolbarItem(tabId, { isHover: true }), 1000,
         );
         break;
       case TOOLBARS.PRODUCE:
         produceTooltipTime = setTimeout(
-          () => setToolbarItem(tabId, { isHover: true }), 1000
+          () => setToolbarItem(tabId, { isHover: true }), 1000,
         );
         break;
       case TOOLBARS.ELEMENTS:
         elementsTooltipTime = setTimeout(
-          () => setToolbarItem(tabId, { isHover: true }), 1000
+          () => setToolbarItem(tabId, { isHover: true }), 1000,
         );
         break;
       default: break;
@@ -72,7 +72,7 @@ const Toolbar = observer(({ items }) => {
         break;
       default: break;
     }
-  }
+  };
 
   return (
     <div className={classnames('toolbar-container', { 'big-window': !isTimelineOpen })}>

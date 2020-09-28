@@ -17,14 +17,14 @@ const HelpIconComponent = memo((props) => {
     setOpenCloud(!openCloud);
   };
 
-  const messageCloud = (message) => (
+  const messageCloud = (msg) => (
     <div
       className={`
                 help-icon__window help-icon__window-${isLeft ? 'right' : 'left'}
                 help-icon__window-${isTop ? 'bottom' : 'top'}
               `}
     >
-      {message}
+      {msg}
     </div>
   );
 
@@ -71,6 +71,8 @@ HelpIconComponent.propTypes = {
   isLeft: PropTypes.bool,
   mouseEntered: PropTypes.bool,
   whiteIcon: PropTypes.bool,
+  noIcon: PropTypes.bool,
+  onParentMouseEntered: PropTypes.bool,
 };
 
 export default HelpIconComponent;

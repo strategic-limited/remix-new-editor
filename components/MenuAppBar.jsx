@@ -84,7 +84,7 @@ const MenuAppBar = observer(() => {
               onMouseEnter={() => handleOpenUndoTooltip()}
               onMouseLeave={() => {
                 clearTimeout(undoTooltipTime);
-                setUndoTooltip(false)
+                setUndoTooltip(false);
               }}
             >
               <SVGInline
@@ -114,7 +114,7 @@ const MenuAppBar = observer(() => {
               onMouseEnter={() => handleOpenRedoTooltip()}
               onMouseLeave={() => {
                 clearTimeout(redoTooltipTime);
-                setRedoTooltip(false)
+                setRedoTooltip(false);
               }}
             >
               <SVGInline
@@ -144,7 +144,7 @@ const MenuAppBar = observer(() => {
               onMouseEnter={() => handleOpenSaveTooltip()}
               onMouseLeave={() => {
                 clearTimeout(saveTooltipTime);
-                setSaveTooltip(false)
+                setSaveTooltip(false);
               }}
             >
               <SVGInline
