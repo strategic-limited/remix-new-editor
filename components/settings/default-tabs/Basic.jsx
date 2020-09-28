@@ -37,7 +37,6 @@ const Basic = ({ options, update, fields, containerClass, ...props }) => {
             {...props}
             label={label}
             type={type}
-            className={type === TIME && 'input-time-container'}
             value={options[key] || fields[key].default}
             key={key}
             name={key}
