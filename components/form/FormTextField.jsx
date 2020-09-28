@@ -157,7 +157,6 @@ FormTextField.defaultProps = {
   className: '',
   readOnly: false,
   onBlur: () => {},
-  onFocus: () => {},
   labelHint: '',
 };
 

@@ -97,8 +97,6 @@ FormTokensTextArea.propTypes = {
   caretName: PropTypes.string,
   disabled: PropTypes.bool,
   labelHint: PropTypes.string,
-  onBlur: PropTypes.func,
-  onFocus: PropTypes.func,
 };
 
 FormTokensTextArea.defaultProps = {
