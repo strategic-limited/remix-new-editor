@@ -1,4 +1,4 @@
-import React, { useRef, useCallback } from 'react';
+import React, { useRef, useCallback, useState } from 'react';
 import { observer } from 'mobx-react';
 import classnames from 'classnames';
 import SVGInline from 'react-svg-inline';
@@ -23,7 +23,15 @@ import useUIStore from './hooks/useUIStore';
 import Sidebar from './Sidebar';
 
 const MenuAppBar = observer(() => {
+  let undoTooltipTime;
+  let redoTooltipTime;
+  let saveTooltipTime;
+
   const anchorRef = useRef(null);
+
+  const [redoTooltip, setRedoTooltip] = useState(false);
+  const [undoTooltip, setUndoTooltip] = useState(false);
+  const [saveTooltip, setSaveTooltip] = useState(false);
 
   const {
     modified,
@@ -44,6 +52,18 @@ const MenuAppBar = observer(() => {
     checkAndSave({ changeRadioButton, showProducePanel, closeAllWindows, setInitialView });
   }, [setInitialView, showProducePanel]);
 
+  const handleOpenRedoTooltip = () => {
+    redoTooltipTime = setTimeout(() => setRedoTooltip(true), 1000);
+  };
+
+  const handleOpenUndoTooltip = () => {
+    undoTooltipTime = setTimeout(() => setUndoTooltip(true), 1000);
+  };
+
+  const handleOpenSaveTooltip = () => {
+    saveTooltipTime = setTimeout(() => setSaveTooltip(true), 1000);
+  };
+
   return (
     <div className="container-header" ref={anchorRef}>
       <AppBar position="static" className="app-bar">
@@ -59,8 +79,14 @@ const MenuAppBar = observer(() => {
           {/* </div> */}
 
           <div className="container-menu__actions">
-            <HelpIconComponent noPadding message={headerTooltips.undo} />
-            <div>
+            <div
+              className="container-menu__actions__item"
+              onMouseEnter={() => handleOpenUndoTooltip()}
+              onMouseLeave={() => {
+                clearTimeout(undoTooltipTime);
+                setUndoTooltip(false)
+              }}
+            >
               <SVGInline
                 className={classnames('icon icon-button', { active: canUndo })}
                 classSuffix=""
@@ -77,9 +103,20 @@ const MenuAppBar = observer(() => {
               >
                 undo
               </button>
+              <HelpIconComponent
+                noIcon
+                message={headerTooltips.undo}
+                onParentMouseEntered={undoTooltip}
+              />
             </div>
-            <HelpIconComponent noPadding message={headerTooltips.redo} />
-            <div>
+            <div
+              className="container-menu__actions__item"
+              onMouseEnter={() => handleOpenRedoTooltip()}
+              onMouseLeave={() => {
+                clearTimeout(redoTooltipTime);
+                setRedoTooltip(false)
+              }}
+            >
               <SVGInline
                 className={classnames('icon icon-button', { active: canRedo })}
                 classSuffix=""
@@ -96,9 +133,20 @@ const MenuAppBar = observer(() => {
               >
                 redo
               </button>
+              <HelpIconComponent
+                noIcon
+                message={headerTooltips.redo}
+                onParentMouseEntered={redoTooltip}
+              />
             </div>
-            <HelpIconComponent noPadding message={headerTooltips.save} />
-            <div>
+            <div
+              className="container-menu__actions__item"
+              onMouseEnter={() => handleOpenSaveTooltip()}
+              onMouseLeave={() => {
+                clearTimeout(saveTooltipTime);
+                setSaveTooltip(false)
+              }}
+            >
               <SVGInline
                 className={`icon icon-button ${modified ? 'active-save' : ''}`}
                 classSuffix=""
@@ -115,6 +163,11 @@ const MenuAppBar = observer(() => {
               >
                 save
               </button>
+              <HelpIconComponent
+                noIcon
+                message={headerTooltips.save}
+                onParentMouseEntered={saveTooltip}
+              />
             </div>
           </div>
           <ExpandButton />

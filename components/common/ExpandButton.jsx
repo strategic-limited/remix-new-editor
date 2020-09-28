@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { observer } from 'mobx-react';
 import classnames from 'classnames';
 import SVGInline from 'react-svg-inline';
@@ -11,6 +11,10 @@ import HelpIconComponent from './HelpIcon';
 import { headerTooltips } from '../../lib/constants/tooltips';
 
 const ExpandButton = observer(() => {
+  let expandTooltipTime;
+
+  const [expandTooltip, setExpandTooltip] = useState(false);
+
   const {
     closeAllWindows,
     isExpand,
@@ -23,10 +27,21 @@ const ExpandButton = observer(() => {
     releaseElement();
   };
 
+  const handleOpenExpandTooltip = () => {
+    expandTooltipTime = setTimeout(() => setExpandTooltip(true), 1000);
+  };
+
+  const handleCloseExpandTooltip = () => {
+    clearTimeout(expandTooltipTime);
+    setExpandTooltip(false);
+  };
+
   return (
     <button
       className={classnames('expandButton', { 'expandButton-active': isExpand })}
       onClick={onCLick}
+      onMouseEnter={() => handleOpenExpandTooltip()}
+      onMouseLeave={() => handleCloseExpandTooltip()}
     >
       <div className="expandButton-content">
         <SVGInline
@@ -36,7 +51,11 @@ const ExpandButton = observer(() => {
         />
         <p>Expand</p>
       </div>
-      <HelpIconComponent noPadding message={headerTooltips.expand} />
+      <HelpIconComponent
+        noIcon
+        message={headerTooltips.expand}
+        onParentMouseEntered={expandTooltip}
+      />
     </button>
   );
 });

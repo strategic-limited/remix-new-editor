@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { observer } from 'mobx-react';
 import SVGInline from 'react-svg-inline';
 import classnames from 'classnames';
@@ -10,8 +10,13 @@ import arrowIcon from '../../../public/static/svgImages/common/arrow-back.svg';
 
 import AnimatedWindow from '../AnimatedWindow';
 import HelpIconComponent from '../HelpIcon';
+import {TOOLBARS} from "../../../lib/constants/ui";
 
 const Toolbar = observer(({ items }) => {
+  let mediaTooltipTime;
+  let elementsTooltipTime;
+  let produceTooltipTime;
+
   const { toolbarItem: { id, options }, setToolbarItem, isExpand, isTimelineOpen } = useUIStore();
 
   React.useEffect(() => {
@@ -30,6 +35,45 @@ const Toolbar = observer(({ items }) => {
     setToolbarItem(label);
   };
 
+  const handleOpenTooltip = (tabId) => {
+    switch (tabId) {
+      case TOOLBARS.MEDIA:
+        mediaTooltipTime = setTimeout(
+          () => setToolbarItem(tabId, { isHover: true }), 1000
+        );
+        break;
+      case TOOLBARS.PRODUCE:
+        produceTooltipTime = setTimeout(
+          () => setToolbarItem(tabId, { isHover: true }), 1000
+        );
+        break;
+      case TOOLBARS.ELEMENTS:
+        elementsTooltipTime = setTimeout(
+          () => setToolbarItem(tabId, { isHover: true }), 1000
+        );
+        break;
+      default: break;
+    }
+  };
+
+  const handleCloseTooltip = (tabId) => {
+    switch (tabId) {
+      case TOOLBARS.MEDIA:
+        clearTimeout(mediaTooltipTime);
+        setToolbarItem(tabId, { isHover: false });
+        break;
+      case TOOLBARS.PRODUCE:
+        clearTimeout(produceTooltipTime);
+        setToolbarItem(tabId, { isHover: false });
+        break;
+      case TOOLBARS.ELEMENTS:
+        clearTimeout(elementsTooltipTime);
+        setToolbarItem(tabId, { isHover: false });
+        break;
+      default: break;
+    }
+  }
+
   return (
     <div className={classnames('toolbar-container', { 'big-window': !isTimelineOpen })}>
       <div className="toolbar-tabs">
@@ -39,12 +83,18 @@ const Toolbar = observer(({ items }) => {
             key={label}
             onClick={() => onClick(tabId, func)}
             type="button"
+            onMouseEnter={() => handleOpenTooltip(tabId)}
+            onMouseLeave={() => handleCloseTooltip(tabId)}
           >
-            <div className="toolbar-tab-box">
+            <div>
               <SVGInline className="toolbar-tab-icon" classSuffix="-inline" svg={icon} cleanup={['title']} />
               <span className="toolbar-tab-title">{label}</span>
             </div>
-            <HelpIconComponent message={tooltip} />
+            <HelpIconComponent
+              noIcon
+              onParentMouseEntered={id === tabId && options.isHover}
+              message={tooltip}
+            />
             {isExpand && (
               <AnimatedWindow
                 isOpen={isExpand}

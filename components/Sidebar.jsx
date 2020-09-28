@@ -31,8 +31,11 @@ import { headerTooltips } from '../lib/constants/tooltips';
 import HelpIconComponent from './common/HelpIcon';
 
 const Sidebar = observer(() => {
+  let tooltipMenuOpenTime;
+
   const anchorRef = React.useRef(null);
   const [open, setOpen] = React.useState(false);
+  const [menuTooltip, setMenuTooltip] = React.useState(false);
 
   const {
     modified,
@@ -102,6 +105,15 @@ const Sidebar = observer(() => {
     }
   };
 
+  const handleOpenTooltip = () => {
+    tooltipMenuOpenTime = setTimeout(() => setMenuTooltip(true), 1000);
+  };
+
+  const handleCloseTooltip = () => {
+    clearTimeout(tooltipMenuOpenTime);
+    setMenuTooltip(false);
+  };
+
   const menuButton = buttonItem => (
     buttonItem.display !== false
     && (
@@ -133,6 +145,8 @@ const Sidebar = observer(() => {
           aria-controls={open ? 'menu-list-grow' : undefined}
           aria-haspopup="true"
           onClick={() => { setOpen(!open); }}
+          onMouseEnter={() => handleOpenTooltip()}
+          onMouseLeave={() => handleCloseTooltip()}
         >
           <SVGInline
             className="icon icon-button"
@@ -140,7 +154,11 @@ const Sidebar = observer(() => {
             svg={hamburgerIcon}
             cleanup={['title']}
           />
-          <HelpIconComponent message={headerTooltips.menu} />
+          <HelpIconComponent
+            noIcon
+            message={headerTooltips.menu}
+            onParentMouseEntered={menuTooltip}
+          />
         </Button>
         <Popper
           open={open}

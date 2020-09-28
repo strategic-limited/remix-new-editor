@@ -25,6 +25,7 @@
     justify-content: space-between;
     align-items: center;
     min-height: unset;
+    position: relative;
 
     .user-menu {
       background-color: #3E3E51;
@@ -205,6 +206,10 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+
+      &__item {
+        position: relative;
+      }
     }
 
     &__button-text {

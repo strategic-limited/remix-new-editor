@@ -4,7 +4,11 @@ import HelpIcon from '@material-ui/icons/Help';
 import PropTypes from '../../lib/PropTypes';
 
 const HelpIconComponent = memo((props) => {
-  const { message, noPadding, height, isTop, isLeft, mouseEntered, whiteIcon } = props;
+  const {
+    message, noPadding, height,
+    isTop, isLeft, mouseEntered,
+    whiteIcon, noIcon, onParentMouseEntered,
+  } = props;
 
   const [openCloud, setOpenCloud] = useState(false);
 
@@ -13,39 +17,49 @@ const HelpIconComponent = memo((props) => {
     setOpenCloud(!openCloud);
   };
 
-  return (
-    <div className="help-icon" style={{ padding: noPadding ? 0 : undefined }}>
-      <ClickOutsideListener onClickOutside={() => setOpenCloud(false)}>
-        <div
-          style={{
-            height: noPadding ? '35px' : `${height}px`,
-          }}
-        >
-          {mouseEntered ? (
-            <HelpIcon
-              className={`help-icon__icon help-icon__icon-${whiteIcon ? 'white' : 'red'}`}
-              onMouseEnter={handleClickOnIcon}
-              onMouseLeave={() => setOpenCloud(false)}
-            />
-          ) : (
-            <HelpIcon
-              className={`help-icon__icon help-icon__icon-${whiteIcon ? 'white' : 'red'}`}
-              onClick={handleClickOnIcon}
-            />
-          )}
-          {openCloud && (
-            <div
-              className={`
+  const messageCloud = (message) => (
+    <div
+      className={`
                 help-icon__window help-icon__window-${isLeft ? 'right' : 'left'}
                 help-icon__window-${isTop ? 'bottom' : 'top'}
               `}
-            >
-              {message}
-            </div>
-          )}
-        </div>
-      </ClickOutsideListener>
+    >
+      {message}
     </div>
+  );
+
+  return (
+    <>
+      {!noIcon ? (
+        <div className="help-icon" style={{ padding: noPadding ? 0 : undefined }}>
+          <ClickOutsideListener onClickOutside={() => setOpenCloud(false)}>
+            <div
+              style={{
+                height: noPadding ? '35px' : `${height}px`,
+              }}
+            >
+              {mouseEntered ? (
+                <HelpIcon
+                  className={`help-icon__icon help-icon__icon-${whiteIcon ? 'white' : 'red'}`}
+                  onMouseEnter={handleClickOnIcon}
+                  onMouseLeave={() => setOpenCloud(false)}
+                />
+              ) : (
+                <HelpIcon
+                  className={`help-icon__icon help-icon__icon-${whiteIcon ? 'white' : 'red'}`}
+                  onClick={handleClickOnIcon}
+                />
+              )}
+              {openCloud && messageCloud(message)}
+            </div>
+          </ClickOutsideListener>
+        </div>
+      ) : (
+        <>
+          {onParentMouseEntered && messageCloud(message)}
+        </>
+      )}
+    </>
   );
 });
 
