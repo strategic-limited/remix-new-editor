@@ -38,7 +38,8 @@ import { NUMBER_OF_STEPS } from '../../lib/constants/actions';
 import { showConfirmation, showError, showInfo } from '../../lib/services/alertService';
 import {
   FORM_ONE_LG,
-  WARNING_OPACITY, WARNINGS,
+  WARNING_OPACITY,
+  WARNINGS,
 } from '../../lib/constants/text-info';
 import { radioButton } from '../../lib/constants/windowsLogics';
 import { ACTION_MAKE_COPY, ACTION_WATCH_VIDEO, PRODUCE_TABS } from '../../lib/constants/ui';
