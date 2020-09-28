@@ -23,10 +23,18 @@ const LibraryVoiceFilter = (props) => {
     setValueRadio,
   } = props;
 
+  const [isDisabledInput, setIsDisabledInput] = useState(true);
+
+  const languagesList = [
+    { label: 'All', value: null },
+    ...LANGUAGES,
+  ];
+
   const [selectVoices, setSelectVoices] = useState(VOICES[LANGUAGES_VALUES.ENUS_STANDART]);
 
   useEffect(() => {
-    const item = LANGUAGES.filter(language => language.value === languageSelect);
+    const item = languagesList.filter(language => language.value === languageSelect);
+
     let currentVoice;
     if (item[0].value === LANGUAGES_VALUES.ENUS && valueRadio === ENGINE_TYPE_VALUES.STANDART) {
       currentVoice = VOICES[LANGUAGES_VALUES.ENUS_STANDART];
@@ -37,14 +45,19 @@ const LibraryVoiceFilter = (props) => {
       currentVoice = VOICES[item[0].value];
     }
 
-    if (currentVoice.length) {
+    if (currentVoice && currentVoice.length) {
+      setIsDisabledInput(false);
       setSelectVoices(currentVoice);
       setVoiceSelect(currentVoice[0].value);
+      setValueRadio(engineType[0].value);
+    } else {
+      setValueRadio(null);
+      setIsDisabledInput(true);
     }
-  }, [languageSelect, valueRadio]);
+  }, [languageSelect]);
 
   const onLanguageSelect = v => {
-    const item = LANGUAGES.filter(language => language.value === v);
+    const item = languagesList.filter(language => language.value === v);
     setLanguageSelect(item[0].value);
   };
 
@@ -55,8 +68,19 @@ const LibraryVoiceFilter = (props) => {
 
   const itemsRadio = useMemo(() => {
     const modifiedEngineType = engineType.slice();
-    // eslint-disable-next-line max-len
-    modifiedEngineType[1].disabled = !LANGUAGES_PRO.some(({ value: language }) => language === languageSelect);
+
+    if (languageSelect) {
+      modifiedEngineType.forEach(item => {
+        item.disabled = false;
+      });
+      // eslint-disable-next-line max-len
+      modifiedEngineType[1].disabled = !LANGUAGES_PRO.some(({ value: language }) => language === languageSelect);
+    } else {
+      modifiedEngineType.forEach(item => {
+        item.disabled = true;
+      });
+    }
+
     return modifiedEngineType;
   }, [languageSelect]);
 
@@ -66,7 +90,7 @@ const LibraryVoiceFilter = (props) => {
         <div className="library-voice-filter__cell">
           <FormSelect
             label="Language"
-            items={LANGUAGES}
+            items={languagesList}
             className="text-to-speech__select"
             value={languageSelect}
             onChange={onLanguageSelect}
@@ -79,16 +103,19 @@ const LibraryVoiceFilter = (props) => {
             className="text-to-speech__select"
             value={voiceSelect}
             onChange={onVoiceSelect}
+            disabled={isDisabledInput}
           />
         </div>
       </div>
 
-      <FormRadioButton
-        items={itemsRadio}
-        groupName="groupName"
-        value={valueRadio}
-        onChange={setValueRadio}
-      />
+      <div className="library-voice-filter__types">
+        <FormRadioButton
+          items={itemsRadio}
+          groupName="groupName"
+          value={valueRadio}
+          onChange={setValueRadio}
+        />
+      </div>
     </div>
   );
 };

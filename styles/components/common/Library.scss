@@ -500,6 +500,75 @@ button.library__tab {
   &__cell {
     width: 48%;
   }
+
+  &__types {
+    width: 100%;
+
+    label {
+      width: 48%;
+      justify-content: space-between;
+    }
+
+    .MuiFormControlLabel-label.Mui-disabled {
+      color: $btn-gray-disabled;
+    }
+
+    .MuiFormControl-root {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .MuiFormGroup-root {
+      flex-direction: row;
+      justify-content: space-between;
+    }
+
+    .MuiRadio-root {
+      margin-right: -9px;
+    }
+
+    .MuiIconButton-label {
+      &:hover {
+        .radio-button-icon {
+          border-color: $secondary-color;
+        }
+      }
+    }
+
+    .MuiFormControlLabel-label {
+      font-size: .875em;
+    }
+
+    .radio-button-icon {
+      width: 1.07rem;
+      height: 1.07rem;
+      background-color: #131319;
+      display: inline-block;
+      border: 0.055rem solid $border-grey;
+      border-radius: 0.175rem;
+
+      &:after {
+        content: "";
+        width: 0.205rem;
+        height: 0.205rem;
+        display: inline-block;
+        border-radius: 50%;
+        background-color: #ffffff;
+        z-index: 1;
+        position: absolute;
+        top: 1rem;
+        left: 1rem;
+      }
+
+      &.icon-svg-checked {
+        border-color: $secondary-color;
+
+        &:after {
+          background-color: $secondary-color;
+        }
+      }
+    }
+  }
 }
 
 @media screen and (max-width: 1450px) {

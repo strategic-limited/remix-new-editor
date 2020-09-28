@@ -87,13 +87,26 @@ const TextToSpeech = observer(() => {
     if (currentVoice.length) {
       setSelectVoices(currentVoice);
       setVoiceSelect(currentVoice[0].value);
+      console.log(engineType[0].value);
+      setValueRadio(engineType[0].value);
     }
-  }, [languageSelect, valueRadio]);
+  }, [languageSelect]);
 
   const itemsRadio = useMemo(() => {
     const modifiedEngineType = engineType.slice();
-    // eslint-disable-next-line max-len
-    modifiedEngineType[1].disabled = !LANGUAGES_PRO.some(({ value: language }) => language === languageSelect);
+
+    if (languageSelect) {
+      modifiedEngineType.forEach(item => {
+        item.disabled = false;
+      });
+      // eslint-disable-next-line max-len
+      modifiedEngineType[1].disabled = !LANGUAGES_PRO.some(({ value: language }) => language === languageSelect);
+    } else {
+      modifiedEngineType.forEach(item => {
+        item.disabled = true;
+      });
+    }
+
     return modifiedEngineType;
   }, [languageSelect]);
 

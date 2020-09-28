@@ -94,8 +94,8 @@ const Library = observer((props) => {
 
   // ============ VOICE FILTER ===========
   const [voiceSelect, setVoiceSelect] = useState();
-  const [languageSelect, setLanguageSelect] = useState(LANGUAGES[0].value);
-  const [valueRadio, setValueRadio] = useState(engineType[0].value);
+  const [languageSelect, setLanguageSelect] = useState(null);
+  const [valueRadio, setValueRadio] = useState(null);
   // ============ VOICE FILTER ===========
 
   useEffect(() => () => {
@@ -189,10 +189,6 @@ const Library = observer((props) => {
       source = LIBRARY_KEYS.USER;
       setActiveBtn(source);
     }
-
-    // const [voiceSelect, setVoiceSelect] = useState();
-    // const [languageSelect, setLanguageSelect] = useState(LANGUAGES[0].value);
-    // const [valueRadio, setValueRadio] = useState(engineType[0].value);
 
     let filter;
     if (source === LIBRARY_KEYS.PERSONALIZED_VOICE) {
