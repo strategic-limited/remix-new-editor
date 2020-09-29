@@ -19,7 +19,7 @@ import PropTypes from '../lib/PropTypes';
 import Intercom from './common/Intercom';
 import HelpCrunch from './common/HelpCrunch';
 
-import { DEFAULT_TITLE } from '../lib/constants/project';
+import { DEFAULT_TITLE, DOMAIN_VIDEOREMIX } from '../lib/constants/project';
 
 @observer
 class Layout extends Component {
@@ -53,7 +53,7 @@ class Layout extends Component {
     return (
       <ThemeProvider theme={this.theme}>
         <Provider {...this.stores}>
-          {whiteLabelManager.domain === 'videoremix.io'
+          {whiteLabelManager.domain === DOMAIN_VIDEOREMIX
           && this.stores.common.scriptStatistic && (
             <>
               <noscript dangerouslySetInnerHTML={{
@@ -88,7 +88,7 @@ class Layout extends Component {
                 />
               )}
               {/* Google Tag Manager */}
-              {whiteLabelManager.domain === 'videoremix.io'
+              {whiteLabelManager.domain === DOMAIN_VIDEOREMIX
               && this.stores.common.scriptStatistic && (
                 <>
                   <script dangerouslySetInnerHTML={{
@@ -135,7 +135,7 @@ class Layout extends Component {
                 <div {...this.props} className={`main theme-${whiteLabelManager.key}`}>
                   <ModalContainer classNameWL={`theme-${whiteLabelManager.key}`} />
                   {children}
-                  {this.stores.userStore.currentUser && whiteLabelManager && whiteLabelManager.domain === 'videoremix.io'
+                  {this.stores.userStore.currentUser && whiteLabelManager && whiteLabelManager.domain === DOMAIN_VIDEOREMIX
                     ? (
                       <HelpCrunch
                         userStore={this.stores.userStore}
@@ -143,7 +143,7 @@ class Layout extends Component {
                         applicationSecret={this.stores.common.helpCrunch.applicationSecret}
                       />
                     ) : null}
-                  {this.stores.userStore.currentUser && whiteLabelManager && whiteLabelManager.domain === 'videoremix.io'
+                  {this.stores.userStore.currentUser && whiteLabelManager && whiteLabelManager.domain === DOMAIN_VIDEOREMIX
                     ? (
                       <Intercom
                         appID={this.stores.common.intercom.appId}
@@ -155,7 +155,7 @@ class Layout extends Component {
                             Date.parse(this.stores.userStore.currentUser.createdAt) / 1000,
                           ).toString(),
                         }}
-                        domain="videoremix.io"
+                        domain={DOMAIN_VIDEOREMIX}
                       />
                     ) : null}
                 </div>
