@@ -92,7 +92,7 @@ const Library = observer((props) => {
   // =============== STATE ===============
 
   // ============ VOICE FILTER ===========
-  const [voiceSelect, setVoiceSelect] = useState();
+  const [voiceSelect, setVoiceSelect] = useState(null);
   const [languageSelect, setLanguageSelect] = useState(null);
   const [valueRadio, setValueRadio] = useState(null);
   // ============ VOICE FILTER ===========
@@ -554,6 +554,7 @@ const Library = observer((props) => {
                 setVoiceSelect={setVoiceSelect}
                 valueRadio={valueRadio}
                 setValueRadio={setValueRadio}
+                fetchItems={fetchItems}
               />
             )}
           </div>

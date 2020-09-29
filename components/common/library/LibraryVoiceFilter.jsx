@@ -21,6 +21,7 @@ const LibraryVoiceFilter = (props) => {
     setVoiceSelect,
     valueRadio,
     setValueRadio,
+    fetchItems,
   } = props;
 
   const [isDisabledInput, setIsDisabledInput] = useState(true);
@@ -36,7 +37,8 @@ const LibraryVoiceFilter = (props) => {
     const item = languagesList.filter(language => language.value === languageSelect);
 
     let currentVoice;
-    if (item[0].value === LANGUAGES_VALUES.ENUS && valueRadio === ENGINE_TYPE_VALUES.STANDART) {
+    if (item[0].value === LANGUAGES_VALUES.ENUS
+      && (valueRadio === ENGINE_TYPE_VALUES.STANDART || !valueRadio)) {
       currentVoice = VOICES[LANGUAGES_VALUES.ENUS_STANDART];
     } else if (item[0].value === LANGUAGES_VALUES.ENUS
       && valueRadio === ENGINE_TYPE_VALUES.NEURAL) {
@@ -116,6 +118,8 @@ const LibraryVoiceFilter = (props) => {
           onChange={setValueRadio}
         />
       </div>
+
+      <button className="library-voice-filter__btn" onClick={fetchItems}>Filter</button>
     </div>
   );
 };
@@ -127,6 +131,7 @@ LibraryVoiceFilter.propTypes = {
   setLanguageSelect: PropTypes.func.isRequired,
   setVoiceSelect: PropTypes.func.isRequired,
   setValueRadio: PropTypes.func.isRequired,
+  fetchItems: PropTypes.func.isRequired,
 };
 
 export default LibraryVoiceFilter;
