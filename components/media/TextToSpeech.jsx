@@ -143,12 +143,12 @@ const TextToSpeech = observer(() => {
     getValueLength(valueTextarea)
   ), [valueTextarea]);
 
-  const handleChange = useCallback(async (text, data) => {
+  const handleChange = useCallback((text, data) => {
     setValueTextarea(text);
     setCaret(data.caretOffset);
   }, [maxTextSymbols]);
 
-  const handleChangeFallback = useCallback(async (text) => {
+  const handleChangeFallback = useCallback((text) => {
     setFallbackValue(text);
   }, [maxFallbackSymbols]);
 
@@ -249,7 +249,6 @@ const TextToSpeech = observer(() => {
                     rows={6}
                     text
                     maxTextSymbols={maxFallbackSymbols}
-                    showSymbolsCount
                   />
                   <p className="text-to-speech__info">Required field</p>
                 </Fragment>

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import TextField from '@material-ui/core/TextField';
 import classnames from 'classnames';
 
@@ -18,7 +18,6 @@ const FormTextArea = (props) => {
     variant,
     inputRef,
     maxTextSymbols,
-    showSymbolsCount,
   } = props;
 
   const [symbolsCount, setSymbolsCount] = useState(0);
@@ -34,12 +33,15 @@ const FormTextArea = (props) => {
     }
   };
 
+  const counter = useMemo(() => (
+    maxTextSymbols !== undefined ? (<p>{`${symbolsCount} / ${maxTextSymbols}`}</p>) : null
+  ), [maxTextSymbols, symbolsCount]);
+
   return (
     <div className={classnames('container-textarea', className)}>
       <div className={classnames(textClassName, { 'container-textarea-head': label || symbolsCount !== undefined })}>
         {label && <p>{label}</p>}
-        {maxTextSymbols !== undefined && showSymbolsCount ? (<p>{`${symbolsCount} / ${maxTextSymbols}`}</p>) : null}
-        {!maxTextSymbols && showSymbolsCount ? (<p>{symbolsCount}</p>) : null}
+        {counter}
       </div>
       <TextField
         id={label}
@@ -69,7 +71,6 @@ FormTextArea.propTypes = {
   value: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
   inputRef: PropTypes.shape({}),
   maxTextSymbols: PropTypes.number,
-  showSymbolsCount: PropTypes.bool,
 };
 FormTextArea.defaultProps = {
   label: '',
