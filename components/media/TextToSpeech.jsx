@@ -118,7 +118,6 @@ const TextToSpeech = observer(() => {
       setSelectVoices(currentVoice);
       setVoiceSelect(currentVoice[0].value);
     }
-    changeAndPlay(languageSelect, currentVoice[0].value, valueRadio);
   }, [languageSelect]);
 
   const itemsRadio = useMemo(() => {
@@ -137,6 +136,8 @@ const TextToSpeech = observer(() => {
   const onLanguageSelect = v => {
     const item = LANGUAGES.filter(language => language.value === v);
     setLanguageSelect(item[0].value);
+    const currentVoice = VOICES[item[0].value][0].value;
+    changeAndPlay(item[0].value, currentVoice, valueRadio);
   };
 
   const onRadioSelect = v => {
@@ -219,7 +220,7 @@ const TextToSpeech = observer(() => {
               onChange={onVoiceSelect}
             />
             {isDisplayingControls && (
-              <div className="text-to-speech__buttons">
+              <div className="text-to-speech__controls">
                 <button className="text-to-speech__button" onClick={changePlaying}>
                   <SVGInline
                     className="library__item-icon"
