@@ -78,6 +78,11 @@ const TextToSpeech = observer(() => {
     }
   };
 
+  const changeFallBackValue = (value) => {
+    // eslint-disable-next-line no-control-regex
+    setFallbackValue(value.replace(/[^\x00-\x7F]/ig, ''));
+  };
+
   // toDo: Code commented below should be used for upper(white) input
   // const [valueSelect, setValueSelect] = useState(2);
   // const selectItems = [
@@ -260,7 +265,7 @@ const TextToSpeech = observer(() => {
                   <FormTextArea
                     label="Fallback Value"
                     value={fallbackValue}
-                    onChange={setFallbackValue}
+                    onChange={changeFallBackValue}
                     className="text-to-speech__textarea"
                     inputClassName="text-to-speech__textarea-input"
                     rows={6}
