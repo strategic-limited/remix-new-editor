@@ -54,6 +54,7 @@ const LibraryVoiceFilter = (props) => {
       setValueRadio(engineType[0].value);
     } else {
       setValueRadio(null);
+      setVoiceSelect(null);
       setIsDisabledInput(true);
     }
   }, [languageSelect]);

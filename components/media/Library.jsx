@@ -190,20 +190,16 @@ const Library = observer((props) => {
     }
 
     let filter;
-    if (source === LIBRARY_KEYS.PERSONALIZED_VOICE) {
-      filter = {
-        'extra.fallbackValue': { $exists: true },
-        'extra.language': languageSelect,
-        'extra.voice': voiceSelect,
-        'extra.engine': valueRadio,
-      };
-    } else if (source === LIBRARY_KEYS.VOICE) {
-      filter = {
-        _id: { $nin: uploaded },
-        'extra.language': languageSelect,
-        'extra.voice': voiceSelect,
-        'extra.engine': valueRadio,
-      };
+
+    if (activeTab === LIBRARY_KEYS.VOICE) {
+      filter = source === LIBRARY_KEYS.PERSONALIZED_VOICE
+        ? { 'extra.fallbackValue': { $exists: true } }
+        : { _id: { $nin: uploaded } };
+      if (languageSelect) {
+        filter['extra.language'] = languageSelect;
+        filter['extra.voice'] = voiceSelect;
+        filter['extra.engine'] = valueRadio;
+      }
     } else {
       filter = { _id: { $nin: uploaded } };
     }
