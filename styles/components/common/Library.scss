@@ -228,6 +228,11 @@ button.library__tab {
   }
 }
 
+.library__open-window {
+  @include reset-button;
+  width: auto;
+}
+
 .library__add {
   @include reset-button;
   height: $defaultHeightBtn;
