@@ -69,9 +69,9 @@ const MenuAppBar = observer(() => {
           <div className="container-menu__actions">
             <div
               className="container-menu__actions__item"
-              onMouseEnter={() => undoTooltipTime = setTimeout(
-                () => setUndoTooltip(true), 1000
-              )}
+              onMouseEnter={() => (undoTooltipTime = setTimeout(
+                () => setUndoTooltip(true), 1000,
+              ))}
               onMouseLeave={() => {
                 clearTimeout(undoTooltipTime);
                 setUndoTooltip(false);
@@ -101,9 +101,9 @@ const MenuAppBar = observer(() => {
             </div>
             <div
               className="container-menu__actions__item"
-              onMouseEnter={() => redoTooltipTime = setTimeout(
-                () => setRedoTooltip(true), 1000
-              )}
+              onMouseEnter={() => (redoTooltipTime = setTimeout(
+                () => setRedoTooltip(true), 1000,
+              ))}
               onMouseLeave={() => {
                 clearTimeout(redoTooltipTime);
                 setRedoTooltip(false);
@@ -133,9 +133,9 @@ const MenuAppBar = observer(() => {
             </div>
             <div
               className="container-menu__actions__item"
-              onMouseEnter={() => saveTooltipTime = setTimeout(
-                () => setSaveTooltip(true), 1000
-              )}
+              onMouseEnter={() => (saveTooltipTime = setTimeout(
+                () => setSaveTooltip(true), 1000,
+              ))}
               onMouseLeave={() => {
                 clearTimeout(saveTooltipTime);
                 setSaveTooltip(false);

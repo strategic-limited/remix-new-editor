@@ -8,7 +8,7 @@ const HelpIconComponent = memo((props) => {
     message, noPadding, height,
     isTop, isLeft, mouseEntered,
     whiteIcon, noIcon, onParentMouseEntered,
-    isBottom
+    isBottom,
   } = props;
 
   const [openCloud, setOpenCloud] = useState(false);
@@ -75,6 +75,7 @@ HelpIconComponent.propTypes = {
   whiteIcon: PropTypes.bool,
   noIcon: PropTypes.bool,
   onParentMouseEntered: PropTypes.bool,
+  isBottom: PropTypes.bool,
 };
 
 export default HelpIconComponent;
