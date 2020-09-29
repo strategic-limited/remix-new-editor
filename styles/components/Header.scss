@@ -192,6 +192,7 @@
       &.active,
       &.active-save {
         color: $secondary-color;
+        pointer-events: all;
          // svg styles
         .redo-0,
         .undo-0,
@@ -218,6 +219,11 @@
       font-size: $smallFontSize;
       line-height: 1;
       padding-top: 7px !important;
+      pointer-events: none;
+
+      &.active {
+        pointer-events: all;
+      }
     }
   }
 }

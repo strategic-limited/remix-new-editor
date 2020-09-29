@@ -52,18 +52,6 @@ const MenuAppBar = observer(() => {
     checkAndSave({ changeRadioButton, showProducePanel, closeAllWindows, setInitialView });
   }, [setInitialView, showProducePanel]);
 
-  const handleOpenRedoTooltip = () => {
-    redoTooltipTime = setTimeout(() => setRedoTooltip(true), 1000);
-  };
-
-  const handleOpenUndoTooltip = () => {
-    undoTooltipTime = setTimeout(() => setUndoTooltip(true), 1000);
-  };
-
-  const handleOpenSaveTooltip = () => {
-    saveTooltipTime = setTimeout(() => setSaveTooltip(true), 1000);
-  };
-
   return (
     <div className="container-header" ref={anchorRef}>
       <AppBar position="static" className="app-bar">
@@ -81,7 +69,9 @@ const MenuAppBar = observer(() => {
           <div className="container-menu__actions">
             <div
               className="container-menu__actions__item"
-              onMouseEnter={() => handleOpenUndoTooltip()}
+              onMouseEnter={() => undoTooltipTime = setTimeout(
+                () => setUndoTooltip(true), 1000
+              )}
               onMouseLeave={() => {
                 clearTimeout(undoTooltipTime);
                 setUndoTooltip(false);
@@ -111,7 +101,9 @@ const MenuAppBar = observer(() => {
             </div>
             <div
               className="container-menu__actions__item"
-              onMouseEnter={() => handleOpenRedoTooltip()}
+              onMouseEnter={() => redoTooltipTime = setTimeout(
+                () => setRedoTooltip(true), 1000
+              )}
               onMouseLeave={() => {
                 clearTimeout(redoTooltipTime);
                 setRedoTooltip(false);
@@ -141,7 +133,9 @@ const MenuAppBar = observer(() => {
             </div>
             <div
               className="container-menu__actions__item"
-              onMouseEnter={() => handleOpenSaveTooltip()}
+              onMouseEnter={() => saveTooltipTime = setTimeout(
+                () => setSaveTooltip(true), 1000
+              )}
               onMouseLeave={() => {
                 clearTimeout(saveTooltipTime);
                 setSaveTooltip(false);

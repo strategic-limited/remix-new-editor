@@ -32,6 +32,7 @@ const Toolbar = observer(({ items }) => {
 
   const onClick = (label, func) => {
     func();
+    handleCloseTooltip(label);
     setToolbarItem(label);
   };
 
@@ -83,8 +84,8 @@ const Toolbar = observer(({ items }) => {
             key={label}
             onClick={() => onClick(tabId, func)}
             type="button"
-            onMouseEnter={() => handleOpenTooltip(tabId)}
-            onMouseLeave={() => handleCloseTooltip(tabId)}
+            onMouseEnter={() => isExpand && handleOpenTooltip(tabId)}
+            onMouseOut={() => isExpand && handleCloseTooltip(tabId)}
           >
             <div>
               <SVGInline className="toolbar-tab-icon" classSuffix="-inline" svg={icon} cleanup={['title']} />

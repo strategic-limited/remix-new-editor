@@ -459,7 +459,7 @@ const Library = observer((props) => {
                       isDisabledUpload ? <LibrarySpinner /> : `Add ${tabItems[activeTab].label}`
                     }
                   </label>
-                  <HelpIconComponent message={tabItems[activeTab].tooltip} />
+                  <HelpIconComponent isLeft message={tabItems[activeTab].tooltip} />
                 </div>
               ) : (
                 // todo Open Voice Modal

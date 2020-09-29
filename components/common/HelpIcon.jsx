@@ -8,6 +8,7 @@ const HelpIconComponent = memo((props) => {
     message, noPadding, height,
     isTop, isLeft, mouseEntered,
     whiteIcon, noIcon, onParentMouseEntered,
+    isBottom
   } = props;
 
   const [openCloud, setOpenCloud] = useState(false);
@@ -21,7 +22,8 @@ const HelpIconComponent = memo((props) => {
     <div
       className={`
                 help-icon__window help-icon__window-${isLeft ? 'right' : 'left'}
-                help-icon__window-${isTop ? 'bottom' : 'top'}
+                help-icon__window-${isTop ? 'top' : 'normal'}
+                help-icon__window-${isBottom && 'bottom'}
               `}
     >
       {msg}
