@@ -50,7 +50,6 @@ const Basic = observer(({ options, fields, onChange }) => {
         />
       </div>
       <div className="text-section">
-        <span className="text-settings-label">Text</span>
         <FieldBuilder
           className="input-textarea-container"
           inputClassName="input-text-area"

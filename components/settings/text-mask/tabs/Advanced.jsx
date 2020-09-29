@@ -46,7 +46,7 @@ const Advanced = ({ options, fields, onChange }) => {
         </div>
         <div className="font-decoration-section">
           <FieldBuilder
-            value={fontDecorations ? fontDecorations.bold : fields.fontDecorations.default.bold}
+            value={fontDecorations && fontDecorations.bold ? fontDecorations.bold : fields.fontDecorations.default.bold}
             name={fields.fontDecorations.bold.name}
             {...fields.fontDecorations.bold}
             onChange={handleChange}
