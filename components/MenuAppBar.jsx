@@ -52,6 +52,24 @@ const MenuAppBar = observer(() => {
     checkAndSave({ changeRadioButton, showProducePanel, closeAllWindows, setInitialView });
   }, [setInitialView, showProducePanel]);
 
+  const handleUndoMouseEntered = () => {
+    undoTooltipTime = setTimeout(
+      () => setUndoTooltip(true), 1000,
+    );
+  };
+
+  const handleRedoMouseEntered = () => {
+    redoTooltipTime = setTimeout(
+      () => setRedoTooltip(true), 1000,
+    );
+  };
+
+  const handleSaveMouseEntered = () => {
+    saveTooltipTime = setTimeout(
+      () => setSaveTooltip(true), 1000,
+    );
+  };
+
   return (
     <div className="container-header" ref={anchorRef}>
       <AppBar position="static" className="app-bar">
@@ -69,9 +87,7 @@ const MenuAppBar = observer(() => {
           <div className="container-menu__actions">
             <div
               className="container-menu__actions__item"
-              onMouseEnter={() => (undoTooltipTime = setTimeout(
-                () => setUndoTooltip(true), 1000,
-              ))}
+              onMouseEnter={() => handleUndoMouseEntered()}
               onMouseLeave={() => {
                 clearTimeout(undoTooltipTime);
                 setUndoTooltip(false);
@@ -101,9 +117,7 @@ const MenuAppBar = observer(() => {
             </div>
             <div
               className="container-menu__actions__item"
-              onMouseEnter={() => (redoTooltipTime = setTimeout(
-                () => setRedoTooltip(true), 1000,
-              ))}
+              onMouseEnter={() => handleRedoMouseEntered()}
               onMouseLeave={() => {
                 clearTimeout(redoTooltipTime);
                 setRedoTooltip(false);
@@ -133,9 +147,7 @@ const MenuAppBar = observer(() => {
             </div>
             <div
               className="container-menu__actions__item"
-              onMouseEnter={() => (saveTooltipTime = setTimeout(
-                () => setSaveTooltip(true), 1000,
-              ))}
+              onMouseEnter={() => handleSaveMouseEntered()}
               onMouseLeave={() => {
                 clearTimeout(saveTooltipTime);
                 setSaveTooltip(false);
