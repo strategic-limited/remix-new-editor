@@ -1,11 +1,13 @@
 import React, { useCallback, useEffect, useMemo, useState, Fragment } from 'react';
 import { observer } from 'mobx-react';
 import classnames from 'classnames';
+import SVGInline from 'react-svg-inline';
+import AudioPlayer from 'react-audio-player';
 
 import { TEXT_TO_SPEECH_SUCCESS, TEXT_TO_SPEECH_ERROR } from '../../lib/constants/text-info';
 import { ASSET_TYPES } from '../../lib/constants/media';
 import { LIBRARY_TABS } from '../../lib/constants/library';
-import { VOICES, LANGUAGES, engineType, LANGUAGES_PRO } from '../../lib/constants/textToSpeech';
+import { VOICES, LANGUAGES, engineType, LANGUAGES_PRO, PREVIEW } from '../../lib/constants/textToSpeech';
 import { addToken, wrapTokens, unwrapTokens } from '../../lib/utils/tokens-helper';
 
 import useUIStore from '../hooks/useUIStore';
@@ -20,6 +22,12 @@ import { LibrarySpinner } from './Loader';
 import PersonalizeButton from '../common/personalization/PersonalizeButton';
 import FormTokensTextArea from '../form/FormTokensTextArea';
 import FormTextArea from '../form/FormTextArea';
+
+import playIcon from '../../public/static/svgImages/common/play.svg';
+import stopIcon from '../../public/static/svgImages/common/stop.svg';
+import soundOnIcon from '../../public/static/svgImages/common/soundOn.svg';
+import soundOffIcon from '../../public/static/svgImages/common/soundOff.svg';
+
 // import SVGInline from 'react-svg-inline';
 // import trashIcon from '../../public/static/svgImages/common/trash.svg';
 // import svgVoice from '../../public/static/svgImages/common/voice.svg';
@@ -38,6 +46,37 @@ const TextToSpeech = observer(() => {
   const [selectVoices, setSelectVoices] = useState(VOICES['en-US']);
   const [valueRadio, setValueRadio] = useState(engineType[0].value);
   const [caret, setCaret] = useState();
+
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [isMute, setIsMute] = useState(false);
+  const [isActivePreview, setIsActivePreview] = useState(false);
+  const [previewUrl, setPreviewUrl] = useState(null);
+  const [isDisplayingControls, setIsDisplayingControls] = useState(true);
+
+  const isPlayingIcon = useMemo(() => (isPlaying ? stopIcon : playIcon), [isPlaying]);
+  const isMuteIcon = useMemo(() => (isMute ? soundOffIcon : soundOnIcon), [isMute]);
+
+  const changePlaying = () => {
+    setIsPlaying(value => {
+      setIsActivePreview(!value);
+      return !value;
+    });
+  };
+
+  const changeAndPlay = async (language, voice, radio) => {
+    const url = PREVIEW[language][voice][radio];
+    setPreviewUrl(url);
+    if (url) {
+      await setIsActivePreview(false);
+      setIsActivePreview(true);
+      setIsPlaying(true);
+      if (!isDisplayingControls) {
+        setIsDisplayingControls(true);
+      }
+    } else {
+      setIsDisplayingControls(false);
+    }
+  };
 
   // toDo: Code commented below should be used for upper(white) input
   // const [valueSelect, setValueSelect] = useState(2);
@@ -79,6 +118,7 @@ const TextToSpeech = observer(() => {
       setSelectVoices(currentVoice);
       setVoiceSelect(currentVoice[0].value);
     }
+    changeAndPlay(languageSelect, currentVoice[0].value, valueRadio);
   }, [languageSelect]);
 
   const itemsRadio = useMemo(() => {
@@ -91,11 +131,17 @@ const TextToSpeech = observer(() => {
   const onVoiceSelect = v => {
     const item = selectVoices.filter(voice => voice.value === v);
     setVoiceSelect(item[0].value);
+    changeAndPlay(languageSelect, item[0].value, valueRadio);
   };
 
   const onLanguageSelect = v => {
     const item = LANGUAGES.filter(language => language.value === v);
     setLanguageSelect(item[0].value);
+  };
+
+  const onRadioSelect = v => {
+    setValueRadio(v);
+    changeAndPlay(languageSelect, voiceSelect, v);
   };
 
   const onAddTextToken = useCallback((token) => {
@@ -172,13 +218,37 @@ const TextToSpeech = observer(() => {
               value={voiceSelect}
               onChange={onVoiceSelect}
             />
+            {isDisplayingControls && (
+              <div className="text-to-speech__buttons">
+                <button className="text-to-speech__button" onClick={changePlaying}>
+                  <SVGInline
+                    className="library__item-icon"
+                    svg={isPlayingIcon}
+                  />
+                </button>
+                <button className="text-to-speech__button" onClick={() => setIsMute(v => !v)}>
+                  <SVGInline
+                    className="library__item-icon"
+                    svg={isMuteIcon}
+                  />
+                </button>
+                {isActivePreview && (
+                  <AudioPlayer
+                    src={previewUrl}
+                    muted={isMute}
+                    onEnded={() => changePlaying(false)}
+                    autoPlay
+                  />
+                )}
+              </div>
+            )}
             <FormRadioButton
               items={itemsRadio}
               groupName="groupName"
               value={valueRadio}
               containerClassName="text-to-speech__radio-container"
               radioClassName="text-to-speech__radio"
-              onChange={setValueRadio}
+              onChange={onRadioSelect}
             />
             <PersonalizeButton onAdd={onAddTextToken} text="Personalize Voice" />
           </div>
