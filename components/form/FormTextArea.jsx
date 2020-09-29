@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import TextField from '@material-ui/core/TextField';
 import classnames from 'classnames';
 
+import { VALIDATION_ENG_LANGUAGE } from '../../lib/constants/regExps';
 import PropTypes from '../../lib/PropTypes';
 
 const FormTextArea = (props) => {
@@ -25,8 +26,7 @@ const FormTextArea = (props) => {
 
   const onEdit = async ({ target: { value: v } }) => {
     if (engLanguage) {
-      // eslint-disable-next-line no-control-regex
-      v = v.replace(/[^\x00-\x7F]/ig, '');
+      v = v.replace(VALIDATION_ENG_LANGUAGE, '');
     }
 
     if ((maxTextSymbols && v.length <= maxTextSymbols) || !maxTextSymbols) {
@@ -34,7 +34,6 @@ const FormTextArea = (props) => {
       onChange(v);
     } else {
       setSymbolsCount(maxTextSymbols);
-      await onChange(v);
       onChange(v.slice(0, maxTextSymbols));
     }
   };
