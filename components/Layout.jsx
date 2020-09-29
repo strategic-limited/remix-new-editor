@@ -135,7 +135,8 @@ class Layout extends Component {
                 <div {...this.props} className={`main theme-${whiteLabelManager.key}`}>
                   <ModalContainer classNameWL={`theme-${whiteLabelManager.key}`} />
                   {children}
-                  {this.stores.userStore.currentUser && whiteLabelManager && whiteLabelManager.domain === DOMAIN_VIDEOREMIX
+                  {this.stores.userStore.currentUser
+                  && whiteLabelManager && whiteLabelManager.domain === DOMAIN_VIDEOREMIX
                     ? (
                       <HelpCrunch
                         userStore={this.stores.userStore}
@@ -143,7 +144,8 @@ class Layout extends Component {
                         applicationSecret={this.stores.common.helpCrunch.applicationSecret}
                       />
                     ) : null}
-                  {this.stores.userStore.currentUser && whiteLabelManager && whiteLabelManager.domain === DOMAIN_VIDEOREMIX
+                  {this.stores.userStore.currentUser
+                  && whiteLabelManager && whiteLabelManager.domain === DOMAIN_VIDEOREMIX
                     ? (
                       <Intercom
                         appID={this.stores.common.intercom.appId}
