@@ -82,11 +82,6 @@ const TextToSpeech = observer(() => {
     }
   };
 
-  const changeFallBackValue = (value) => {
-    // eslint-disable-next-line no-control-regex
-    setFallbackValue(value.replace(/[^\x00-\x7F]/ig, ''));
-  };
-
   // toDo: Code commented below should be used for upper(white) input
   // const [valueSelect, setValueSelect] = useState(2);
   // const selectItems = [
@@ -325,6 +320,7 @@ const TextToSpeech = observer(() => {
                     rows={6}
                     text
                     maxTextSymbols={maxFallbackSymbols}
+                    engLanguage
                   />
                   <p className="text-to-speech__info">Required field</p>
                 </Fragment>

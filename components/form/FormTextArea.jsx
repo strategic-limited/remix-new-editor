@@ -18,11 +18,17 @@ const FormTextArea = (props) => {
     variant,
     inputRef,
     maxTextSymbols,
+    engLanguage,
   } = props;
 
   const [symbolsCount, setSymbolsCount] = useState(0);
 
   const onEdit = async ({ target: { value: v } }) => {
+    if (engLanguage) {
+      // eslint-disable-next-line no-control-regex
+      v = v.replace(/[^\x00-\x7F]/ig, '');
+    }
+
     if ((maxTextSymbols && v.length <= maxTextSymbols) || !maxTextSymbols) {
       setSymbolsCount(v.length);
       onChange(v);
@@ -71,6 +77,7 @@ FormTextArea.propTypes = {
   value: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
   inputRef: PropTypes.shape({}),
   maxTextSymbols: PropTypes.number,
+  engLanguage: PropTypes.bool,
 };
 FormTextArea.defaultProps = {
   label: '',
