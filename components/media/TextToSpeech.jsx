@@ -44,10 +44,10 @@ const TextToSpeech = observer(() => {
   const [loading, setLoading] = useState(false);
   const [valueTextarea, setValueTextarea] = useState('');
   const [fallbackValue, setFallbackValue] = useState('');
-  const [voiceSelect, setVoiceSelect] = useState();
-  const [languageSelect, setLanguageSelect] = useState(LANGUAGES[0].value);
+  const [voice, setVoice] = useState();
+  const [language, setLanguage] = useState(LANGUAGES[0].value);
   const [selectVoices, setSelectVoices] = useState(VOICES['en-US']);
-  const [valueRadio, setValueRadio] = useState(engineType[0].value);
+  const [voiceType, setVoiceType] = useState(engineType[0].value);
   const [caret, setCaret] = useState();
   const [symbols, setSymbols] = useState(null);
 
@@ -67,8 +67,8 @@ const TextToSpeech = observer(() => {
     });
   };
 
-  const changeAndPlay = async (language, voice, radio) => {
-    const url = PREVIEW[language][voice][radio];
+  const changeAndPlay = async (languageItem, voiceItem, voiceTypeItem) => {
+    const url = PREVIEW[languageItem][voiceItem][voiceTypeItem];
     setPreviewUrl(url);
     if (url) {
       await setIsActivePreview(false);
@@ -118,10 +118,10 @@ const TextToSpeech = observer(() => {
   const getVoice = () => {
     setLoading(true);
     postTextToSpeech(
-      valueRadio,
-      languageSelect,
+      voiceType,
+      language,
       isPersonalizeText ? unwrapTokens(valueTextarea) : valueTextarea,
-      voiceSelect,
+      voice,
       isPersonalizeText ? ASSET_TYPES.PERSONALIZED_VOICE : ASSET_TYPES.VOICE,
       isPersonalizeText ? fallbackValue : null,
     )
@@ -134,37 +134,42 @@ const TextToSpeech = observer(() => {
   useEffect(() => quantify(), []);
 
   useEffect(() => {
-    const item = LANGUAGES.filter(language => language.value === languageSelect);
-    const currentVoice = VOICES[item[0].value];
+    const item = LANGUAGES.find(languageItem => languageItem.value === language).value;
+    const currentVoice = VOICES[item];
     if (currentVoice.length) {
       setSelectVoices(currentVoice);
-      setVoiceSelect(currentVoice[0].value);
+      setVoice(currentVoice[0].value);
+
+      if (!previewUrl) {
+        setPreviewUrl(PREVIEW[language][currentVoice[0].value][voiceType]);
+      }
     }
-  }, [languageSelect]);
+  }, [language]);
 
   const itemsRadio = useMemo(() => {
     const modifiedEngineType = engineType.slice();
-    // eslint-disable-next-line max-len
-    modifiedEngineType[1].disabled = !LANGUAGES_PRO.some(({ value: language }) => language === languageSelect);
+    modifiedEngineType[1].disabled = !LANGUAGES_PRO.some(({ value: languageItem }) => (
+      languageItem === language
+    ));
     return modifiedEngineType;
-  }, [languageSelect]);
+  }, [language]);
 
   const onVoiceSelect = v => {
-    const item = selectVoices.filter(voice => voice.value === v);
-    setVoiceSelect(item[0].value);
-    changeAndPlay(languageSelect, item[0].value, valueRadio);
+    const item = selectVoices.find(voiceItem => voiceItem.value === v).value;
+    setVoice(item);
+    changeAndPlay(language, item, voiceType);
   };
 
   const onLanguageSelect = v => {
-    const item = LANGUAGES.filter(language => language.value === v);
-    setLanguageSelect(item[0].value);
-    const currentVoice = VOICES[item[0].value][0].value;
-    changeAndPlay(item[0].value, currentVoice, valueRadio);
+    const item = LANGUAGES.find(languageItem => languageItem.value === v).value;
+    setLanguage(item);
+    const currentVoice = VOICES[item][0].value;
+    changeAndPlay(item, currentVoice, voiceType);
   };
 
   const onRadioSelect = v => {
-    setValueRadio(v);
-    changeAndPlay(languageSelect, voiceSelect, v);
+    setVoiceType(v);
+    changeAndPlay(language, voice, v);
   };
 
   const isPersonalizeText = useMemo(() => valueTextarea && unwrapTokens(valueTextarea).indexOf('{{') !== -1, [valueTextarea]);
@@ -255,14 +260,14 @@ const TextToSpeech = observer(() => {
               label="Language"
               items={LANGUAGES}
               className="text-to-speech__select"
-              value={languageSelect}
+              value={language}
               onChange={onLanguageSelect}
             />
             <FormSelect
               label="Voice"
               items={selectVoices}
               className="text-to-speech__select"
-              value={voiceSelect}
+              value={voice}
               onChange={onVoiceSelect}
             />
             {isDisplayingControls && (
@@ -292,7 +297,7 @@ const TextToSpeech = observer(() => {
             <FormRadioButton
               items={itemsRadio}
               groupName="groupName"
-              value={valueRadio}
+              value={voiceType}
               containerClassName="text-to-speech__radio-container"
               radioClassName="text-to-speech__radio"
               onChange={onRadioSelect}
