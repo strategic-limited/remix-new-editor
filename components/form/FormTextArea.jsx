@@ -22,13 +22,12 @@ const FormTextArea = (props) => {
 
   const [symbolsCount, setSymbolsCount] = useState(0);
 
-  const onEdit = async ({ target: { value: v } }) => {
+  const onEdit = ({ target: { value: v } }) => {
     if ((maxTextSymbols && v.length <= maxTextSymbols) || !maxTextSymbols) {
       setSymbolsCount(v.length);
       onChange(v);
     } else {
       setSymbolsCount(maxTextSymbols);
-      await onChange(v);
       onChange(v.slice(0, maxTextSymbols));
     }
   };
