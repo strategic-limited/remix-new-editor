@@ -87,7 +87,6 @@ const TextToSpeech = observer(() => {
     if (currentVoice.length) {
       setSelectVoices(currentVoice);
       setVoiceSelect(currentVoice[0].value);
-      console.log(engineType[0].value);
       setValueRadio(engineType[0].value);
     }
   }, [languageSelect]);
@@ -99,8 +98,9 @@ const TextToSpeech = observer(() => {
       modifiedEngineType.forEach(item => {
         item.disabled = false;
       });
-      // eslint-disable-next-line max-len
-      modifiedEngineType[1].disabled = !LANGUAGES_PRO.some(({ value: language }) => language === languageSelect);
+      modifiedEngineType[1].disabled = !LANGUAGES_PRO.some(({ value: language }) => (
+        language === languageSelect
+      ));
     } else {
       modifiedEngineType.forEach(item => {
         item.disabled = true;

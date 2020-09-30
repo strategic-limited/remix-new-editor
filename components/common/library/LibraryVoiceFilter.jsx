@@ -8,19 +8,20 @@ import {
   LANGUAGES_PRO,
   LANGUAGES_VALUES,
   VOICES,
+  DEFAULT_VOICES,
 } from '../../../lib/constants/textToSpeech';
 
 import FormSelect from '../../form/FormSelect';
 import FormRadioButton from '../../form/FormRadioButton';
 
-const LibraryVoiceFilter = (props) => {
+const LibraryVoiceFilter = React.memo((props) => {
   const {
-    languageSelect,
-    setLanguageSelect,
-    voiceSelect,
-    setVoiceSelect,
-    valueRadio,
-    setValueRadio,
+    language,
+    setLanguage,
+    voice,
+    setVoice,
+    voiceType,
+    setVoiceType,
     fetchItems,
   } = props;
 
@@ -34,50 +35,43 @@ const LibraryVoiceFilter = (props) => {
   const [selectVoices, setSelectVoices] = useState(VOICES[LANGUAGES_VALUES.ENUS_STANDART]);
 
   useEffect(() => {
-    const item = languagesList.filter(language => language.value === languageSelect);
+    const item = languagesList.find(languageItem => languageItem.value === language).value;
+    const currentVoiceType = voiceType || ENGINE_TYPE_VALUES.STANDART;
+    const currentVoice = item === LANGUAGES_VALUES.ENUS
+      ? DEFAULT_VOICES[currentVoiceType] : VOICES[item];
 
-    let currentVoice;
-    if (item[0].value === LANGUAGES_VALUES.ENUS
-      && (valueRadio === ENGINE_TYPE_VALUES.STANDART || !valueRadio)) {
-      currentVoice = VOICES[LANGUAGES_VALUES.ENUS_STANDART];
-    } else if (item[0].value === LANGUAGES_VALUES.ENUS
-      && valueRadio === ENGINE_TYPE_VALUES.NEURAL) {
-      currentVoice = VOICES[LANGUAGES_VALUES.ENUS_NEURAL];
-    } else {
-      currentVoice = VOICES[item[0].value];
-    }
-
-    if (currentVoice && currentVoice.length) {
+    if (currentVoice) {
       setIsDisabledInput(false);
       setSelectVoices(currentVoice);
-      setVoiceSelect(currentVoice[0].value);
-      setValueRadio(engineType[0].value);
+      setVoice(currentVoice[0].value);
+      setVoiceType(ENGINE_TYPE_VALUES.STANDART);
     } else {
-      setValueRadio(null);
-      setVoiceSelect(null);
+      setVoiceType(null);
+      setVoice(null);
       setIsDisabledInput(true);
     }
-  }, [languageSelect]);
+  }, [language]);
 
   const onLanguageSelect = v => {
-    const item = languagesList.filter(language => language.value === v);
-    setLanguageSelect(item[0].value);
+    const item = languagesList.find(languageItem => languageItem.value === v).value;
+    setLanguage(item);
   };
 
   const onVoiceSelect = v => {
-    const item = selectVoices.filter(voice => voice.value === v);
-    setVoiceSelect(item[0].value);
+    const item = selectVoices.find(voiceItem => voiceItem.value === v).value;
+    setVoice(item);
   };
 
   const itemsRadio = useMemo(() => {
     const modifiedEngineType = engineType.slice();
 
-    if (languageSelect) {
+    if (language) {
       modifiedEngineType.forEach(item => {
         item.disabled = false;
       });
-      // eslint-disable-next-line max-len
-      modifiedEngineType[1].disabled = !LANGUAGES_PRO.some(({ value: language }) => language === languageSelect);
+      modifiedEngineType[1].disabled = !LANGUAGES_PRO.some(({ value: languageItem }) => (
+        languageItem === language
+      ));
     } else {
       modifiedEngineType.forEach(item => {
         item.disabled = true;
@@ -85,7 +79,7 @@ const LibraryVoiceFilter = (props) => {
     }
 
     return modifiedEngineType;
-  }, [languageSelect]);
+  }, [language]);
 
   return (
     <div className="library-voice-filter">
@@ -95,7 +89,7 @@ const LibraryVoiceFilter = (props) => {
             label="Language"
             items={languagesList}
             className="text-to-speech__select"
-            value={languageSelect}
+            value={language}
             onChange={onLanguageSelect}
           />
         </div>
@@ -104,7 +98,7 @@ const LibraryVoiceFilter = (props) => {
             label="Voice"
             items={selectVoices}
             className="text-to-speech__select"
-            value={voiceSelect}
+            value={voice}
             onChange={onVoiceSelect}
             disabled={isDisabledInput}
           />
@@ -115,23 +109,23 @@ const LibraryVoiceFilter = (props) => {
         <FormRadioButton
           items={itemsRadio}
           groupName="groupName"
-          value={valueRadio}
-          onChange={setValueRadio}
+          value={voiceType}
+          onChange={setVoiceType}
         />
       </div>
 
       <button className="library-voice-filter__btn" onClick={fetchItems}>Filter</button>
     </div>
   );
-};
+});
 
 LibraryVoiceFilter.propTypes = {
-  languageSelect: PropTypes.string.isRequired,
-  voiceSelect: PropTypes.string.isRequired,
-  valueRadio: PropTypes.string.isRequired,
-  setLanguageSelect: PropTypes.func.isRequired,
-  setVoiceSelect: PropTypes.func.isRequired,
-  setValueRadio: PropTypes.func.isRequired,
+  language: PropTypes.string,
+  voice: PropTypes.string,
+  voiceType: PropTypes.string,
+  setLanguage: PropTypes.func.isRequired,
+  setVoice: PropTypes.func.isRequired,
+  setVoiceType: PropTypes.func.isRequired,
   fetchItems: PropTypes.func.isRequired,
 };
 

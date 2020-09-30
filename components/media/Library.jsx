@@ -94,9 +94,9 @@ const Library = observer((props) => {
   // =============== STATE ===============
 
   // ============ VOICE FILTER ===========
-  const [voiceSelect, setVoiceSelect] = useState(null);
-  const [languageSelect, setLanguageSelect] = useState(null);
-  const [valueRadio, setValueRadio] = useState(null);
+  const [voice, setVoice] = useState(null);
+  const [language, setLanguage] = useState(null);
+  const [voiceType, setVoiceType] = useState(null);
   // ============ VOICE FILTER ===========
 
   useEffect(() => () => {
@@ -197,10 +197,10 @@ const Library = observer((props) => {
       filter = source === LIBRARY_KEYS.PERSONALIZED_VOICE
         ? { 'extra.fallbackValue': { $exists: true } }
         : { _id: { $nin: uploaded } };
-      if (languageSelect) {
-        filter['extra.language'] = languageSelect;
-        filter['extra.voice'] = voiceSelect;
-        filter['extra.engine'] = valueRadio;
+      if (language) {
+        filter['extra.language'] = language;
+        filter['extra.voice'] = voice;
+        filter['extra.engine'] = voiceType;
       }
     } else {
       filter = { _id: { $nin: uploaded } };
@@ -555,12 +555,12 @@ const Library = observer((props) => {
             {(activeTab === LIBRARY_KEYS.PERSONALIZED_VOICE || activeTab === LIBRARY_KEYS.VOICE)
             && (
               <LibraryVoiceFilter
-                languageSelect={languageSelect}
-                setLanguageSelect={setLanguageSelect}
-                voiceSelect={voiceSelect}
-                setVoiceSelect={setVoiceSelect}
-                valueRadio={valueRadio}
-                setValueRadio={setValueRadio}
+                language={language}
+                setLanguage={setLanguage}
+                voice={voice}
+                setVoice={setVoice}
+                voiceType={voiceType}
+                setVoiceType={setVoiceType}
                 fetchItems={fetchItems}
               />
             )}
