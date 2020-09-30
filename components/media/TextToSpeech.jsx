@@ -17,6 +17,7 @@ import {
   DEFAULT_VOICES,
   maxSymbols,
   PREVIEW,
+  VOICES_PRO,
 } from '../../lib/constants/textToSpeech';
 import { addToken, wrapTokens, unwrapTokens } from '../../lib/utils/tokens-helper';
 import { tokenModes } from '../../lib/constants/tokens';
@@ -150,10 +151,10 @@ const TextToSpeech = observer(() => {
       ? DEFAULT_VOICES[currentVoiceType] : VOICES[item];
 
     if (currentVoice) {
+      setSelectVoices(currentVoice);
       setVoiceType(ENGINE_TYPE_VALUES.STANDART);
-      if (!previewUrl) {
-        setPreviewUrl(PREVIEW[language][currentVoice[0].value][voiceType]);
-      }
+      setVoice(currentVoice[0].value);
+      setPreviewUrl(PREVIEW[language][currentVoice[0].value][voiceType]);
     }
   }, [language]);
 
@@ -165,7 +166,6 @@ const TextToSpeech = observer(() => {
 
     if (currentVoice) {
       setSelectVoices(currentVoice);
-      setVoice(currentVoice[0].value);
     }
   }, [voiceType]);
 
@@ -197,13 +197,22 @@ const TextToSpeech = observer(() => {
   const onLanguageSelect = v => {
     const item = LANGUAGES.find(languageItem => languageItem.value === v).value;
     setLanguage(item);
-    const currentVoice = VOICES[item][0].value;
-    changeAndPlay(item, currentVoice, voiceType);
+    const currentVoice = item === LANGUAGES_VALUES.ENUS
+      ? DEFAULT_VOICES[voiceType] : VOICES[item];
+    changeAndPlay(item, currentVoice[0].value, ENGINE_TYPE_VALUES.STANDART);
   };
 
   const onRadioSelect = v => {
+    const voices = language === LANGUAGES_VALUES.ENUS
+      ? DEFAULT_VOICES[voiceType] : VOICES[language];
+    let currentVoice = voices[0].value;
+    if (v === ENGINE_TYPE_VALUES.STANDART && voice === VOICES_PRO[0].value) {
+      setVoice(currentVoice);
+    } else {
+      currentVoice = voice;
+    }
     setVoiceType(v);
-    changeAndPlay(language, voice, v);
+    changeAndPlay(language, currentVoice, v);
   };
 
   const isPersonalizeText = useMemo(() => valueTextarea && unwrapTokens(valueTextarea).indexOf('{{') !== -1, [valueTextarea]);
