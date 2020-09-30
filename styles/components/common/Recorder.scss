@@ -65,6 +65,17 @@
       background: $modal-header-bg;
       border-radius: 7px;
       overflow: hidden;
+
+      &:hover {
+        color: $secondary-color;
+        border: 1px solid $secondary-color;
+
+        svg {
+          path {
+              stroke: $secondary-color;
+          }
+        }
+      }
     }
   }
 
