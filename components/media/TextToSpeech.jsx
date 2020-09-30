@@ -7,7 +7,17 @@ import AudioPlayer from 'react-audio-player';
 import { TEXT_TO_SPEECH_SUCCESS, TEXT_TO_SPEECH_ERROR, ERROR_TEXT_SYMBOLS } from '../../lib/constants/text-info';
 import { ASSET_TYPES } from '../../lib/constants/media';
 import { LIBRARY_TABS } from '../../lib/constants/library';
-import { VOICES, LANGUAGES, engineType, LANGUAGES_PRO, maxSymbols, PREVIEW } from '../../lib/constants/textToSpeech';
+import {
+  VOICES,
+  LANGUAGES,
+  engineType,
+  LANGUAGES_PRO,
+  ENGINE_TYPE_VALUES,
+  LANGUAGES_VALUES,
+  DEFAULT_VOICES,
+  maxSymbols,
+  PREVIEW,
+} from '../../lib/constants/textToSpeech';
 import { addToken, wrapTokens, unwrapTokens } from '../../lib/utils/tokens-helper';
 import { tokenModes } from '../../lib/constants/tokens';
 
@@ -46,7 +56,7 @@ const TextToSpeech = observer(() => {
   const [fallbackValue, setFallbackValue] = useState('');
   const [voice, setVoice] = useState();
   const [language, setLanguage] = useState(LANGUAGES[0].value);
-  const [selectVoices, setSelectVoices] = useState(VOICES['en-US']);
+  const [selectVoices, setSelectVoices] = useState(VOICES[LANGUAGES_VALUES.ENUS_STANDART]);
   const [voiceType, setVoiceType] = useState(engineType[0].value);
   const [caret, setCaret] = useState();
   const [symbols, setSymbols] = useState(null);
@@ -135,22 +145,46 @@ const TextToSpeech = observer(() => {
 
   useEffect(() => {
     const item = LANGUAGES.find(languageItem => languageItem.value === language).value;
-    const currentVoice = VOICES[item];
-    if (currentVoice.length) {
-      setSelectVoices(currentVoice);
-      setVoice(currentVoice[0].value);
+    const currentVoiceType = voiceType || ENGINE_TYPE_VALUES.STANDART;
+    const currentVoice = item === LANGUAGES_VALUES.ENUS
+      ? DEFAULT_VOICES[currentVoiceType] : VOICES[item];
 
+    if (currentVoice) {
+      setVoiceType(ENGINE_TYPE_VALUES.STANDART);
       if (!previewUrl) {
         setPreviewUrl(PREVIEW[language][currentVoice[0].value][voiceType]);
       }
     }
   }, [language]);
 
+  useEffect(() => {
+    const item = LANGUAGES.find(languageItem => languageItem.value === language).value;
+    const currentVoiceType = voiceType || ENGINE_TYPE_VALUES.STANDART;
+    const currentVoice = item === LANGUAGES_VALUES.ENUS
+      ? DEFAULT_VOICES[currentVoiceType] : VOICES[item];
+
+    if (currentVoice) {
+      setSelectVoices(currentVoice);
+      setVoice(currentVoice[0].value);
+    }
+  }, [voiceType]);
+
   const itemsRadio = useMemo(() => {
     const modifiedEngineType = engineType.slice();
-    modifiedEngineType[1].disabled = !LANGUAGES_PRO.some(({ value: languageItem }) => (
-      languageItem === language
-    ));
+
+    if (language) {
+      modifiedEngineType.forEach(item => {
+        item.disabled = false;
+      });
+      modifiedEngineType[1].disabled = !LANGUAGES_PRO.some(({ value: languageItem }) => (
+        languageItem === language
+      ));
+    } else {
+      modifiedEngineType.forEach(item => {
+        item.disabled = true;
+      });
+    }
+
     return modifiedEngineType;
   }, [language]);
 

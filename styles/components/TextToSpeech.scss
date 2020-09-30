@@ -179,7 +179,7 @@
     }
 
     .MuiRadio-root {
-      padding-right: 0;
+      margin-right: -9px;
     }
   }
 
@@ -275,4 +275,8 @@
       flex-direction: column;
     }
   }
+}
+
+.select-element-disabled {
+  opacity: 0.5;
 }
