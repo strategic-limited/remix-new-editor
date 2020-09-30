@@ -12,6 +12,7 @@ import {
 } from '../../lib/utils/tokens-helper';
 import { ENTER_KEY } from '../../lib/constants/keyCodes';
 import { MULTILINE } from '../../lib/constants/forms';
+import { VALIDATION_ENG_LANGUAGE } from '../../lib/constants/regExps';
 
 
 const FormTokensTextArea = observer((props) => {
@@ -29,6 +30,7 @@ const FormTokensTextArea = observer((props) => {
     disabled,
     maxTextSymbols,
     symbolsCount,
+    engLanguage,
   } = props;
 
   const onEdit = async (e) => {
@@ -38,7 +40,15 @@ const FormTokensTextArea = observer((props) => {
     v = wrapTokens(v);
     const caretOffset = catchCaretCharacterOffsetWithin(e);
     if ((maxTextSymbols && textLength <= maxTextSymbols) || !maxTextSymbols) {
-      onChange(v, { [caretName]: caretOffset, [additionalFieldName]: text });
+      const tester = v.match(VALIDATION_ENG_LANGUAGE);
+      if (tester && tester.length && engLanguage) {
+        await onChange(v, { [caretName]: caretOffset, [additionalFieldName]: text });
+        onChange(
+          v.slice(0, v.length - 1),
+          { [caretName]: caretOffset, [additionalFieldName]: text });
+      } else {
+        onChange(v, { [caretName]: caretOffset, [additionalFieldName]: text });
+      }
     } else {
       const length = v.length - textLength + maxTextSymbols;
       await onChange(v, { [caretName]: caretOffset, [additionalFieldName]: text });
@@ -99,6 +109,7 @@ FormTokensTextArea.propTypes = {
   disabled: PropTypes.bool,
   maxTextSymbols: PropTypes.number,
   symbolsCount: PropTypes.number,
+  engLanguage: PropTypes.bool,
 };
 
 export default FormTokensTextArea;

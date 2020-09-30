@@ -384,6 +384,7 @@ const TextToSpeech = observer(() => {
                 updateCaret={(value) => setCaret(value.caretOffset)}
                 maxTextSymbols={maxTextSymbols}
                 symbolsCount={textValueAreaLength}
+                engLanguage
               />
             </div>
             <div className="text-to-speech__loader-btn-group-wrapper">
