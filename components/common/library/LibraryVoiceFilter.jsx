@@ -41,9 +41,6 @@ const LibraryVoiceFilter = React.memo((props) => {
       ? DEFAULT_VOICES[currentVoiceType] : VOICES[item];
 
     if (currentVoice) {
-      setIsDisabledInput(false);
-      setSelectVoices(currentVoice);
-      setVoice(currentVoice[0].value);
       setVoiceType(ENGINE_TYPE_VALUES.STANDART);
     } else {
       setVoiceType(null);
@@ -51,6 +48,19 @@ const LibraryVoiceFilter = React.memo((props) => {
       setIsDisabledInput(true);
     }
   }, [language]);
+
+  useEffect(() => {
+    const item = languagesList.find(languageItem => languageItem.value === language).value;
+    const currentVoiceType = voiceType || ENGINE_TYPE_VALUES.STANDART;
+    const currentVoice = item === LANGUAGES_VALUES.ENUS
+      ? DEFAULT_VOICES[currentVoiceType] : VOICES[item];
+
+    if (currentVoice) {
+      setIsDisabledInput(false);
+      setSelectVoices(currentVoice);
+      setVoice(currentVoice[0].value);
+    }
+  }, [voiceType]);
 
   const onLanguageSelect = v => {
     const item = languagesList.find(languageItem => languageItem.value === v).value;
