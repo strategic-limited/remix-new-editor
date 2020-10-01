@@ -62,13 +62,13 @@ const MenuAppBar = observer(() => {
 
   const handleTooltipMouseEntered = (type) => {
     tooltipTime = setTimeout(
-      () => setTooltip({...tooltip, [type]: true }), 1000,
+      () => setTooltip({ ...tooltip, [type]: true }), 1000,
     );
   };
 
   const handleTooltipMouseLeave = (type) => {
     clearTimeout(tooltipTime);
-    setTooltip({...tooltip, [type]: false });
+    setTooltip({ ...tooltip, [type]: false });
   };
 
   return (
