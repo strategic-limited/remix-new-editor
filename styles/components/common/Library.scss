@@ -711,6 +711,22 @@ button.library__tab {
   }
 }
 
+@media screen and (max-width: $xl) {
+  .library-voice-filter__cell {
+    width: 100%;
+
+    &:first-of-type {
+      margin-bottom: 1rem;
+    }
+  }
+
+  .library-voice-filter__types {
+    label {
+      width: 100%;
+    }
+  }
+}
+
 @media screen and (max-width: $lg) {
   .library__row-second {
     max-height: 50rem;
