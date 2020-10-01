@@ -57,7 +57,7 @@ const TextToSpeech = observer(() => {
   const [fallbackValue, setFallbackValue] = useState('');
   const [voice, setVoice] = useState();
   const [language, setLanguage] = useState(LANGUAGES[0].value);
-  const [selectVoices, setSelectVoices] = useState(VOICES[LANGUAGES_VALUES.ENUS_STANDART]);
+  const [selectedVoices, setSelectedVoices] = useState(VOICES[LANGUAGES_VALUES.ENUS_STANDART]);
   const [voiceType, setVoiceType] = useState(engineType[0].value);
   const [caret, setCaret] = useState();
   const [symbols, setSymbols] = useState(null);
@@ -151,7 +151,7 @@ const TextToSpeech = observer(() => {
       ? DEFAULT_VOICES[currentVoiceType] : VOICES[item];
 
     if (currentVoice) {
-      setSelectVoices(currentVoice);
+      setSelectedVoices(currentVoice);
       setVoiceType(ENGINE_TYPE_VALUES.STANDART);
       setVoice(currentVoice[0].value);
       setPreviewUrl(PREVIEW[language][currentVoice[0].value][voiceType]);
@@ -165,7 +165,7 @@ const TextToSpeech = observer(() => {
       ? DEFAULT_VOICES[currentVoiceType] : VOICES[item];
 
     if (currentVoice) {
-      setSelectVoices(currentVoice);
+      setSelectedVoices(currentVoice);
     }
   }, [voiceType]);
 
@@ -189,7 +189,7 @@ const TextToSpeech = observer(() => {
   }, [language]);
 
   const onVoiceSelect = v => {
-    const item = selectVoices.find(voiceItem => voiceItem.value === v).value;
+    const item = selectedVoices.find(voiceItem => voiceItem.value === v).value;
     setVoice(item);
     changeAndPlay(language, item, voiceType);
   };
@@ -308,7 +308,7 @@ const TextToSpeech = observer(() => {
             />
             <FormSelect
               label="Voice"
-              items={selectVoices}
+              items={selectedVoices}
               className="text-to-speech__select"
               value={voice}
               onChange={onVoiceSelect}
