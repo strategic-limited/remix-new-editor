@@ -24,7 +24,7 @@ const FormTextArea = (props) => {
 
   const [symbolsCount, setSymbolsCount] = useState(0);
 
-  const onEdit = async ({ target: { value: v } }) => {
+  const onEdit = ({ target: { value: v } }) => {
     if (engLanguage) {
       v = v.replace(VALIDATION_ENG_LANGUAGE, '');
     }

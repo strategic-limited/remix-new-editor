@@ -82,7 +82,6 @@ const TextToSpeech = observer(() => {
     const url = PREVIEW[languageItem][voiceItem][voiceTypeItem];
     setPreviewUrl(url);
     if (url) {
-      await setIsActivePreview(false);
       setIsActivePreview(true);
       setIsPlaying(true);
       if (!isDisplayingControls) {
