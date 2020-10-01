@@ -7,7 +7,7 @@ import { AppBar, Toolbar } from '@material-ui/core';
 import Menu from './common/Menu';
 import UserBox from './common/user/UserBox';
 import ExpandButton from './common/ExpandButton';
-import { USER_MENU_ITEMS } from '../lib/constants/ui';
+import { HEADER_ACTIONS, USER_MENU_ITEMS } from '../lib/constants/ui';
 import { headerTooltips } from '../lib/constants/tooltips';
 import HelpIconComponent from './common/HelpIcon';
 
@@ -23,15 +23,21 @@ import useUIStore from './hooks/useUIStore';
 import Sidebar from './Sidebar';
 
 const MenuAppBar = observer(() => {
-  let undoTooltipTime;
-  let redoTooltipTime;
-  let saveTooltipTime;
+  let tooltipTime;
+
+  const {
+    REDO,
+    UNDO,
+    SAVE,
+  } = HEADER_ACTIONS;
 
   const anchorRef = useRef(null);
 
-  const [redoTooltip, setRedoTooltip] = useState(false);
-  const [undoTooltip, setUndoTooltip] = useState(false);
-  const [saveTooltip, setSaveTooltip] = useState(false);
+  const [tooltip, setTooltip] = useState({
+    [REDO]: false,
+    [UNDO]: false,
+    [SAVE]: false,
+  });
 
   const {
     modified,
@@ -40,7 +46,9 @@ const MenuAppBar = observer(() => {
     canRedo,
     checkAndSave,
   } = useProjectStore();
+
   const common = useCommonStore();
+
   const {
     showProducePanel,
     setInitialView,
@@ -52,22 +60,15 @@ const MenuAppBar = observer(() => {
     checkAndSave({ changeRadioButton, showProducePanel, closeAllWindows, setInitialView });
   }, [setInitialView, showProducePanel]);
 
-  const handleUndoMouseEntered = () => {
-    undoTooltipTime = setTimeout(
-      () => setUndoTooltip(true), 1000,
+  const handleTooltipMouseEntered = (type) => {
+    tooltipTime = setTimeout(
+      () => setTooltip({...tooltip, [type]: true }), 1000,
     );
   };
 
-  const handleRedoMouseEntered = () => {
-    redoTooltipTime = setTimeout(
-      () => setRedoTooltip(true), 1000,
-    );
-  };
-
-  const handleSaveMouseEntered = () => {
-    saveTooltipTime = setTimeout(
-      () => setSaveTooltip(true), 1000,
-    );
+  const handleTooltipMouseLeave = (type) => {
+    clearTimeout(tooltipTime);
+    setTooltip({...tooltip, [type]: false });
   };
 
   return (
@@ -87,11 +88,8 @@ const MenuAppBar = observer(() => {
           <div className="container-menu__actions">
             <div
               className="container-menu__actions__item"
-              onMouseEnter={() => handleUndoMouseEntered()}
-              onMouseLeave={() => {
-                clearTimeout(undoTooltipTime);
-                setUndoTooltip(false);
-              }}
+              onMouseEnter={() => handleTooltipMouseEntered(UNDO)}
+              onMouseLeave={() => handleTooltipMouseLeave(UNDO)}
             >
               <SVGInline
                 className={classnames('icon icon-button', { active: canUndo })}
@@ -107,21 +105,18 @@ const MenuAppBar = observer(() => {
                 disabled={!canUndo}
                 onClick={() => undoRedoAction(true)}
               >
-                undo
+                {UNDO}
               </button>
               <HelpIconComponent
                 noIcon
                 message={headerTooltips.undo}
-                onParentMouseEntered={undoTooltip}
+                onParentMouseEntered={tooltip.undo}
               />
             </div>
             <div
               className="container-menu__actions__item"
-              onMouseEnter={() => handleRedoMouseEntered()}
-              onMouseLeave={() => {
-                clearTimeout(redoTooltipTime);
-                setRedoTooltip(false);
-              }}
+              onMouseEnter={() => handleTooltipMouseEntered(REDO)}
+              onMouseLeave={() => handleTooltipMouseLeave(REDO)}
             >
               <SVGInline
                 className={classnames('icon icon-button', { active: canRedo })}
@@ -137,21 +132,18 @@ const MenuAppBar = observer(() => {
                 disabled={!canRedo}
                 onClick={() => undoRedoAction(false)}
               >
-                redo
+                {REDO}
               </button>
               <HelpIconComponent
                 noIcon
                 message={headerTooltips.redo}
-                onParentMouseEntered={redoTooltip}
+                onParentMouseEntered={tooltip.redo}
               />
             </div>
             <div
               className="container-menu__actions__item"
-              onMouseEnter={() => handleSaveMouseEntered()}
-              onMouseLeave={() => {
-                clearTimeout(saveTooltipTime);
-                setSaveTooltip(false);
-              }}
+              onMouseEnter={() => handleTooltipMouseEntered(SAVE)}
+              onMouseLeave={() => handleTooltipMouseLeave(SAVE)}
             >
               <SVGInline
                 className={`icon icon-button ${modified ? 'active-save' : ''}`}
@@ -167,12 +159,12 @@ const MenuAppBar = observer(() => {
                 onClick={saveProject}
                 disabled={!modified}
               >
-                save
+                {SAVE}
               </button>
               <HelpIconComponent
                 noIcon
                 message={headerTooltips.save}
-                onParentMouseEntered={saveTooltip}
+                onParentMouseEntered={tooltip.save}
               />
             </div>
           </div>

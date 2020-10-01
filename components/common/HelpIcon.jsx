@@ -5,9 +5,15 @@ import PropTypes from '../../lib/PropTypes';
 
 const HelpIconComponent = memo((props) => {
   const {
-    message, noPadding, height,
-    isTop, isLeft, mouseEntered,
-    whiteIcon, noIcon, onParentMouseEntered,
+    message,
+    noPadding,
+    height,
+    isTop,
+    isLeft,
+    mouseEntered,
+    whiteIcon,
+    noIcon,
+    onParentMouseEntered,
     isBottom,
   } = props;
 

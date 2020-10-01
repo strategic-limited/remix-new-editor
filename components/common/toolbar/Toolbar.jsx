@@ -13,9 +13,7 @@ import HelpIconComponent from '../HelpIcon';
 import { TOOLBARS } from '../../../lib/constants/ui';
 
 const Toolbar = observer(({ items }) => {
-  let mediaTooltipTime;
-  let elementsTooltipTime;
-  let produceTooltipTime;
+  let tooltipTime;
 
   const { toolbarItem: { id, options }, setToolbarItem, isExpand, isTimelineOpen } = useUIStore();
 
@@ -37,42 +35,14 @@ const Toolbar = observer(({ items }) => {
   };
 
   const handleOpenTooltip = (tabId) => {
-    switch (tabId) {
-      case TOOLBARS.MEDIA:
-        mediaTooltipTime = setTimeout(
-          () => setToolbarItem(tabId, { isHover: true }), 1000,
-        );
-        break;
-      case TOOLBARS.PRODUCE:
-        produceTooltipTime = setTimeout(
-          () => setToolbarItem(tabId, { isHover: true }), 1000,
-        );
-        break;
-      case TOOLBARS.ELEMENTS:
-        elementsTooltipTime = setTimeout(
-          () => setToolbarItem(tabId, { isHover: true }), 1000,
-        );
-        break;
-      default: break;
-    }
+    tooltipTime = setTimeout(
+      () => setToolbarItem(tabId, { isHover: true }), 1000,
+    );
   };
 
   const handleCloseTooltip = (tabId) => {
-    switch (tabId) {
-      case TOOLBARS.MEDIA:
-        clearTimeout(mediaTooltipTime);
-        setToolbarItem(tabId, { isHover: false });
-        break;
-      case TOOLBARS.PRODUCE:
-        clearTimeout(produceTooltipTime);
-        setToolbarItem(tabId, { isHover: false });
-        break;
-      case TOOLBARS.ELEMENTS:
-        clearTimeout(elementsTooltipTime);
-        setToolbarItem(tabId, { isHover: false });
-        break;
-      default: break;
-    }
+    clearTimeout(tooltipTime);
+    setToolbarItem(tabId, { isHover: false });
   };
 
   return (

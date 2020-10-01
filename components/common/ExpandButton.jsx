@@ -40,8 +40,8 @@ const ExpandButton = observer(() => {
     <button
       className={classnames('expandButton', { 'expandButton-active': isExpand })}
       onClick={onCLick}
-      onMouseEnter={() => handleOpenExpandTooltip()}
-      onMouseLeave={() => handleCloseExpandTooltip()}
+      onMouseEnter={handleOpenExpandTooltip}
+      onMouseLeave={handleCloseExpandTooltip}
     >
       <div className="expandButton-content">
         <SVGInline

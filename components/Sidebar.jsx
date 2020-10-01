@@ -145,8 +145,8 @@ const Sidebar = observer(() => {
           aria-controls={open ? 'menu-list-grow' : undefined}
           aria-haspopup="true"
           onClick={() => { setOpen(!open); }}
-          onMouseEnter={() => handleOpenTooltip()}
-          onMouseLeave={() => handleCloseTooltip()}
+          onMouseEnter={handleOpenTooltip}
+          onMouseLeave={handleCloseTooltip}
         >
           <SVGInline
             className="icon icon-button"
