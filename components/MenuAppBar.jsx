@@ -1,4 +1,4 @@
-import React, { useRef, useCallback, useState } from 'react';
+import React, { useRef, useCallback } from 'react';
 import { observer } from 'mobx-react';
 import classnames from 'classnames';
 import SVGInline from 'react-svg-inline';
@@ -7,9 +7,9 @@ import { AppBar, Toolbar } from '@material-ui/core';
 import Menu from './common/Menu';
 import UserBox from './common/user/UserBox';
 import ExpandButton from './common/ExpandButton';
+import TimeoutTooltip from './common/TimeoutTooltip';
 import { HEADER_ACTIONS, USER_MENU_ITEMS } from '../lib/constants/ui';
 import { headerTooltips } from '../lib/constants/tooltips';
-import HelpIconComponent from './common/HelpIcon';
 
 // import logoIcon from '../public/static/svgImages/header/logo.svg';
 import redoIcon from '../public/static/svgImages/header/redo.svg';
@@ -22,22 +22,14 @@ import useCommonStore from './hooks/useCommonStore';
 import useUIStore from './hooks/useUIStore';
 import Sidebar from './Sidebar';
 
+const {
+  REDO,
+  UNDO,
+  SAVE,
+} = HEADER_ACTIONS;
+
 const MenuAppBar = observer(() => {
-  let tooltipTime;
-
-  const {
-    REDO,
-    UNDO,
-    SAVE,
-  } = HEADER_ACTIONS;
-
   const anchorRef = useRef(null);
-
-  const [tooltip, setTooltip] = useState({
-    [REDO]: false,
-    [UNDO]: false,
-    [SAVE]: false,
-  });
 
   const {
     modified,
@@ -60,17 +52,6 @@ const MenuAppBar = observer(() => {
     checkAndSave({ changeRadioButton, showProducePanel, closeAllWindows, setInitialView });
   }, [setInitialView, showProducePanel]);
 
-  const handleTooltipMouseEntered = (type) => {
-    tooltipTime = setTimeout(
-      () => setTooltip({ ...tooltip, [type]: true }), 1000,
-    );
-  };
-
-  const handleTooltipMouseLeave = (type) => {
-    clearTimeout(tooltipTime);
-    setTooltip({ ...tooltip, [type]: false });
-  };
-
   return (
     <div className="container-header" ref={anchorRef}>
       <AppBar position="static" className="app-bar">
@@ -86,86 +67,65 @@ const MenuAppBar = observer(() => {
           {/* </div> */}
 
           <div className="container-menu__actions">
-            <div
-              className="container-menu__actions__item"
-              onMouseEnter={() => handleTooltipMouseEntered(UNDO)}
-              onMouseLeave={() => handleTooltipMouseLeave(UNDO)}
-            >
-              <SVGInline
-                className={classnames('icon icon-button', { active: canUndo })}
-                classSuffix=""
-                svg={undoIcon}
-                cleanup={['title']}
-                component="button"
-                disabled={!canUndo}
-                onClick={() => undoRedoAction(true)}
-              />
-              <button
-                className={classnames('icon-button container-menu__button-text', { active: canUndo })}
-                disabled={!canUndo}
-                onClick={() => undoRedoAction(true)}
-              >
-                {UNDO}
-              </button>
-              <HelpIconComponent
-                noIcon
-                message={headerTooltips.undo}
-                onParentMouseEntered={tooltip.undo}
-              />
+            <div className="container-menu__actions__item">
+              <TimeoutTooltip message={headerTooltips.undo}>
+                <SVGInline
+                  className={classnames('icon icon-button', { active: canUndo })}
+                  classSuffix=""
+                  svg={undoIcon}
+                  cleanup={['title']}
+                  component="button"
+                  disabled={!canUndo}
+                  onClick={() => undoRedoAction(true)}
+                />
+                <button
+                  className={classnames('icon-button container-menu__button-text', { active: canUndo })}
+                  disabled={!canUndo}
+                  onClick={() => undoRedoAction(true)}
+                >
+                  {UNDO}
+                </button>
+              </TimeoutTooltip>
             </div>
-            <div
-              className="container-menu__actions__item"
-              onMouseEnter={() => handleTooltipMouseEntered(REDO)}
-              onMouseLeave={() => handleTooltipMouseLeave(REDO)}
-            >
-              <SVGInline
-                className={classnames('icon icon-button', { active: canRedo })}
-                classSuffix=""
-                svg={redoIcon}
-                cleanup={['title']}
-                component="button"
-                disabled={!canRedo}
-                onClick={() => undoRedoAction(false)}
-              />
-              <button
-                className={classnames('icon-button container-menu__button-text', { active: canRedo })}
-                disabled={!canRedo}
-                onClick={() => undoRedoAction(false)}
-              >
-                {REDO}
-              </button>
-              <HelpIconComponent
-                noIcon
-                message={headerTooltips.redo}
-                onParentMouseEntered={tooltip.redo}
-              />
+            <div className="container-menu__actions__item">
+              <TimeoutTooltip message={headerTooltips.redo}>
+                <SVGInline
+                  className={classnames('icon icon-button', { active: canRedo })}
+                  classSuffix=""
+                  svg={redoIcon}
+                  cleanup={['title']}
+                  component="button"
+                  disabled={!canRedo}
+                  onClick={() => undoRedoAction(false)}
+                />
+                <button
+                  className={classnames('icon-button container-menu__button-text', { active: canRedo })}
+                  disabled={!canRedo}
+                  onClick={() => undoRedoAction(false)}
+                >
+                  {REDO}
+                </button>
+              </TimeoutTooltip>
             </div>
-            <div
-              className="container-menu__actions__item"
-              onMouseEnter={() => handleTooltipMouseEntered(SAVE)}
-              onMouseLeave={() => handleTooltipMouseLeave(SAVE)}
-            >
-              <SVGInline
-                className={`icon icon-button ${modified ? 'active-save' : ''}`}
-                classSuffix=""
-                svg={saveIcon}
-                cleanup={['title']}
-                component="button"
-                onClick={saveProject}
-                disabled={!modified}
-              />
-              <button
-                className={`icon-button container-menu__button-text ${modified ? 'active-save' : ''}`}
-                onClick={saveProject}
-                disabled={!modified}
-              >
-                {SAVE}
-              </button>
-              <HelpIconComponent
-                noIcon
-                message={headerTooltips.save}
-                onParentMouseEntered={tooltip.save}
-              />
+            <div className="container-menu__actions__item">
+              <TimeoutTooltip message={headerTooltips.save}>
+                <SVGInline
+                  className={`icon icon-button ${modified ? 'active-save' : ''}`}
+                  classSuffix=""
+                  svg={saveIcon}
+                  cleanup={['title']}
+                  component="button"
+                  onClick={saveProject}
+                  disabled={!modified}
+                />
+                <button
+                  className={`icon-button container-menu__button-text ${modified ? 'active-save' : ''}`}
+                  onClick={saveProject}
+                  disabled={!modified}
+                >
+                  {SAVE}
+                </button>
+              </TimeoutTooltip>
             </div>
           </div>
           <ExpandButton />
