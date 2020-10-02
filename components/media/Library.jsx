@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect, Fragment } from 'react';
 import { useDropzone } from 'react-dropzone';
 import { observer } from 'mobx-react';
 import classnames from 'classnames';
+import workerClient from 'ffmpeg-webworker';
 
 import { CircleLoader } from 'react-spinners';
 import {
@@ -297,6 +298,14 @@ const Library = observer((props) => {
     if (files.length) {
       setIsDisabledUpload(true);
       Promise.all(files.map(async data => {
+        // convert webm here
+        console.log(data);
+        const [, extension] = data.type.split('/');
+        if (extension === 'webm') {
+          const convertedFile = await convertWebmToMp4(data);
+          console.log(convertedFile);
+        }
+
         const asset = await uploadMedia({ data });
 
         const fileExtension = asset.url.match(/\.[0-9a-z]{1,5}$/)[0];
@@ -431,6 +440,22 @@ const Library = observer((props) => {
       })
       .catch(e => showError(`Error while deleting items, ${e.message}`));
   };
+
+  const convertWebmToMp4 = (file) => new Promise((resolve) => {
+    const [name] = file.name.split('.');
+    workerClient.inputFile = file;
+    workerClient.runCommand(`-s 640x480 ${name}.mp4`);
+
+    workerClient.on('onReady', () => console.log('ffmpeg ready'));
+    workerClient.on('onStdout', msg => {
+      console.info(msg);
+    });
+    workerClient.on('onFileReceived', msg => console.log(msg));
+    workerClient.on('onDone', data => {
+      console.info(data);
+      resolve(data);
+    });
+  });
 
   const renderSidebar = React.useCallback(() => {
     switch (activeTab) {
