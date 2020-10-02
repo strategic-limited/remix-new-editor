@@ -510,11 +510,8 @@ const Library = observer((props) => {
                 </div>
               ) : (
                 // todo Open Voice Modal
-                <button className="library__add-file library__open-window" onClick={openVoiceWindow}>
-                  <input id="add-file" />
-                  <label htmlFor="add-file" className="library__add">
-                    Add Voice
-                  </label>
+                <button className="library__add" onClick={openVoiceWindow}>
+                  Add Voice
                 </button>
               )
             }
