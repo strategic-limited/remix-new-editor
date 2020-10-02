@@ -7,9 +7,9 @@ import FieldBuilder from '../../../form/FieldBuilder';
 
 import PersonalizeButton from '../../../common/personalization/PersonalizeButton';
 
-import { addToken, wrapTokens } from '../../../../lib/utils/tokens-helper';
+import { addToken, wrapTokens, wrapSvgTokens } from '../../../../lib/utils/tokens-helper';
 
-const Basic = observer(({ options, fields, onChange }) => {
+const Basic = observer(({ options, element, fields, onChange }) => {
   const {
     start,
     end,
@@ -20,7 +20,7 @@ const Basic = observer(({ options, fields, onChange }) => {
 
   const onAddTextToken = useCallback((token) => {
     const result = addToken(text, token, caretOffset);
-    onChange({ text: result, htmlText: wrapTokens(result) });
+    onChange({ text: result, htmlText: wrapSvgTokens(result) });
   }, [text, caretOffset, onChange]);
 
   const textToRender = useMemo(() => {
@@ -39,12 +39,14 @@ const Basic = observer(({ options, fields, onChange }) => {
         <FieldBuilder
           value={start || fields.start.default}
           {...fields.start}
+          element={element}
           className="input-time-position"
           onChange={onChange}
         />
         <FieldBuilder
           value={end || fields.end.default}
           {...fields.end}
+          element={element}
           className="input-time-position"
           onChange={onChange}
         />
@@ -55,7 +57,7 @@ const Basic = observer(({ options, fields, onChange }) => {
           inputClassName="input-text-area"
           value={textToRender}
           {...fields.htmlText}
-          onChange={(field, options) => onChange({...field, ...options})}
+          onChange={onChange}
           updateCaret={(value) => onChange({ caretOffset: value })}
         />
       </div>

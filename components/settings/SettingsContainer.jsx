@@ -5,10 +5,6 @@ import PropTypes from '../../lib/PropTypes';
 import useProjectStore from '../hooks/useProjectStore';
 import { SETTINGS_COMPONENTS } from '../../lib/constants/settings';
 
-import textMaskBasic from './text-mask/tabs/Basic';
-import textMaskAdvanced from './text-mask/tabs/Advanced';
-import { ADVANCED, BASIC, POPCORN_ELEMENT_TYPES } from '../../lib/constants/popcorn';
-
 const SettingsContainer = observer(({ tab, handleClose, element }) => {
   const { activeElementId, findAndUpdate, form, findElement } = useProjectStore();
   const { type } = element;
@@ -43,21 +39,9 @@ const SettingsContainer = observer(({ tab, handleClose, element }) => {
     },
     [tab, form]);
 
-  const tabs = useMemo(() => {
-    switch (element.type) {
-      case POPCORN_ELEMENT_TYPES.TEXT_MASK:
-        return {
-          [BASIC]: textMaskBasic,
-          [ADVANCED]: textMaskAdvanced,
-        };
-      default: return {}
-    }
-  }, [element]);
-
   return (
     <SettingsComponent
       tab={tab}
-      tabs={tabs}
       fields={fields}
       element={element}
       update={updateElement}

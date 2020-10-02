@@ -6,6 +6,7 @@ import PropTypes from '../../../../lib/PropTypes';
 
 import FieldBuilder from '../../../form/FieldBuilder';
 import fonts from '../../../../lib/constants/fonts';
+import { rgba2hex } from '../../../../lib/lottie/utils';
 
 const Advanced = ({ options, fields, onChange }) => {
   const {
@@ -19,7 +20,9 @@ const Advanced = ({ options, fields, onChange }) => {
   };
 
   const handleChangeColor = (rgbColor) => {
-    onChange({ [Object.keys(rgbColor).join()]: Object.values(rgbColor).join() });
+    onChange({
+      [Object.keys(rgbColor).join()]: rgba2hex(Object.values(rgbColor).join()),
+    });
   };
 
   return (
@@ -42,11 +45,12 @@ const Advanced = ({ options, fields, onChange }) => {
             {...fields.backgroundColor}
             onChange={handleChangeColor}
             className="font-color-section__input"
+            disableAlpha
           />
         </div>
         <div className="font-decoration-section">
           <FieldBuilder
-            value={fontDecorations && fontDecorations.bold ? fontDecorations.bold : fields.fontDecorations.default.bold}
+            value={fontDecorations?.bold ?? fields.fontDecorations.default.bold}
             name={fields.fontDecorations.bold.name}
             {...fields.fontDecorations.bold}
             onChange={handleChange}

@@ -4,16 +4,17 @@ import classnames from 'classnames';
 
 import PropTypes from '../../../lib/PropTypes';
 import { BASIC } from '../../../lib/constants/popcorn';
-import Basic from '../default-tabs/Basic';
+import { TABS_BY_ELEMENT_TYPE } from '../../../lib/constants/settings';
 
-const TabMap = {
-  [BASIC]: Basic,
-};
+const DefaultSettings = observer(({ tab = BASIC, element, update, fields }) => {
+  const Tab = TABS_BY_ELEMENT_TYPE[element.type][tab];
 
-const DefaultSettings = observer(({ tab = BASIC, tabs, element, update, fields }) => {
-  const Tab = tabs && Object.keys(tabs).length ? tabs[tab] : TabMap[tab];
-  const handleChange = (field) => {
-    update(field);
+  const handleChange = (value, options) => {
+    let newOptions = { ...value };
+    if (options) {
+      newOptions = { ...newOptions, ...options };
+    }
+    update(newOptions);
   };
 
   return (
@@ -21,7 +22,7 @@ const DefaultSettings = observer(({ tab = BASIC, tabs, element, update, fields }
       <Tab
         options={element.popcornOptions}
         element={element}
-        onChange={handleChange}
+        onChange={(field, options) => handleChange(field, options)}
         fields={fields}
       />
     </div>
