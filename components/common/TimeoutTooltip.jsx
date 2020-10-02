@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import HelpIconComponent from './HelpIcon';
 import PropTypes from 'prop-types';
+import HelpIconComponent from './HelpIcon';
 
 const TimeoutTooltip = ({ children, message }) => {
   let tooltipTime;
@@ -36,7 +36,7 @@ const TimeoutTooltip = ({ children, message }) => {
 TimeoutTooltip.propTypes = {
   children: PropTypes.oneOfType([
     PropTypes.arrayOf(PropTypes.node),
-    PropTypes.node
+    PropTypes.node,
   ]).isRequired,
   message: PropTypes.string.isRequired,
 };
