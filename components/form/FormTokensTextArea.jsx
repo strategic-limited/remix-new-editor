@@ -23,13 +23,11 @@ const FormTokensTextArea = observer((props) => {
     className,
     caretName,
     updateCaret,
-    // textClassName,
+    textClassName,
     inputClassName,
     additionalFieldName,
     disabled,
     labelHint,
-    // maxTextSymbols,
-    // symbolsCount,
   } = props;
 
   const [isHint, setIsHint] = useState(false);
@@ -69,16 +67,8 @@ const FormTokensTextArea = observer((props) => {
 
   return (
     <div className={classnames('container-tokens-textarea', className)}>
-      {label && <p>{label}</p>}
+      {label && <p className={classnames('text-area-label', textClassName)}>{label}</p>}
       {labelHint && isHint && <span className="label-input-hint">{labelHint}</span>}
-      {/* eslint-disable-next-line max-len */}
-      {/*<div className={classnames(textClassName, { 'tokens-textarea-head': label || symbolsCount !== undefined })}>*/}
-      {/*  {label && <p>{label}</p>}*/}
-      {/*  {labelHint && isHint && <span className="label-input-hint">{labelHint}</span>}*/}
-      {/* eslint-disable-next-line max-len */}
-      {/*  {maxTextSymbols !== undefined && symbolsCount !== undefined ? (<p>{`${symbolsCount} / ${maxTextSymbols}`}</p>) : null}*/}
-      {/*  {!maxTextSymbols && symbolsCount !== undefined ? (<p>{symbolsCount}</p>) : null}*/}
-      {/*</div>*/}
       <ContentEditable
         className={classnames(inputClassName, 'text-area', variant)}
         tagName="pre"
@@ -112,8 +102,6 @@ FormTokensTextArea.propTypes = {
 
 FormTokensTextArea.defaultProps = {
   labelHint: '',
-  maxTextSymbols: PropTypes.number,
-  symbolsCount: PropTypes.number,
 };
 
 export default FormTokensTextArea;
