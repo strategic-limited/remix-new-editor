@@ -15,6 +15,7 @@ import { LIBRARY_KEYS, libraryProviders, perPage } from '../../lib/constants/lib
 import { FEATURES } from '../../lib/constants/features';
 import MediaTypeDetector from '../../lib/utils/mediaTypeDetector';
 import config from '../../config/config';
+import SoundstripeProvider from "../../lib/utils/media/SoundstripeProvider";
 
 export default class Media extends BaseStore {
   @observable providersConfiguration = null;
@@ -432,6 +433,7 @@ export default class Media extends BaseStore {
     const providersInfo = { ...this.defaultProvidersInfo };
 
     providersInfo[LIBRARY_KEYS.REMOTE] = this.providersConfiguration[LIBRARY_KEYS.REMOTE];
+    providersInfo[LIBRARY_KEYS.SOUNDSTRIPE] = this.providersConfiguration[LIBRARY_KEYS.SOUNDSTRIPE];
 
     return providersInfo;
   }
@@ -545,6 +547,13 @@ export default class Media extends BaseStore {
         [ASSET_TYPES.VIDEO]: new RemoteMediaProvider(
           REMOTE_ASSET_TYPES.VIDEOS,
           this.providersConfiguration[LIBRARY_KEYS.REMOTE],
+          this.assetsRequest,
+        ),
+      },
+      [LIBRARY_KEYS.SOUNDSTRIPE]: {
+        [ASSET_TYPES.AUDIO]: new SoundstripeProvider(
+          REMOTE_ASSET_TYPES.AUDIOS,
+          this.providersConfiguration[LIBRARY_KEYS.SOUNDSTRIPE],
           this.assetsRequest,
         ),
       },

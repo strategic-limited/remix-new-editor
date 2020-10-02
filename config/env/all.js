@@ -98,6 +98,11 @@ module.exports = {
   linkedinAppId: process.env.LINKEDIN_APP_ID || '77dc93kxh13kfc',
   vrviewPath: process.env.VRVIEW_PATH || 'https://cdn.videoremix.io/external/vrview/dist/vrview.min.js',
   mediaProviders: {
+    SOUNDSTRIPE: {
+      apiUrl: process.env.SOUNDSTRIPE_API_URL || 'https://api.soundstripe.com',
+      apiKey: process.env.SOUNDSTRIPE_API_KEY || 'test',
+      audiosApiPath: 'audios',
+    },
     PEXELS: {
       apiUrl: process.env.PEXELS_API_URL || 'https://api.pexels.com',
       apiKey: process.env.PEXELS_API_KEY || '563492ad6f917000010000016536fdd8a2cd46b7be0af6abf04caf86',
