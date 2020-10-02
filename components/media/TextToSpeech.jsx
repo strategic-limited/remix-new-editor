@@ -21,6 +21,7 @@ import {
 } from '../../lib/constants/textToSpeech';
 import { addToken, wrapTokens, unwrapTokens } from '../../lib/utils/tokens-helper';
 import { tokenModes } from '../../lib/constants/tokens';
+import { VALIDATION_ENG_LANGUAGE } from '../../lib/constants/regExps';
 
 import useUIStore from '../hooks/useUIStore';
 import useMediaStore from '../hooks/useMediaStore';
@@ -78,7 +79,7 @@ const TextToSpeech = observer(() => {
     });
   };
 
-  const changeAndPlay = async (languageItem, voiceItem, voiceTypeItem) => {
+  const changeAndPlay = (languageItem, voiceItem, voiceTypeItem) => {
     const url = PREVIEW[languageItem][voiceItem][voiceTypeItem];
     setPreviewUrl(url);
     if (url) {
@@ -320,7 +321,7 @@ const TextToSpeech = observer(() => {
                     svg={isPlayingIcon}
                   />
                 </button>
-                <button className="text-to-speech__button" onClick={() => setIsMute(v => !v)}>
+                <button className="text-to-speech__button" onClick={() => setIsMute(!isMute)}>
                   <SVGInline
                     className="library__item-icon"
                     svg={isMuteIcon}
@@ -367,7 +368,7 @@ const TextToSpeech = observer(() => {
                     rows={6}
                     text
                     maxTextSymbols={maxFallbackSymbols}
-                    engLanguage
+                    languageValidator={VALIDATION_ENG_LANGUAGE}
                   />
                   <p className="text-to-speech__info">Required field</p>
                 </Fragment>
@@ -383,7 +384,7 @@ const TextToSpeech = observer(() => {
                 updateCaret={(value) => setCaret(value.caretOffset)}
                 maxTextSymbols={maxTextSymbols}
                 symbolsCount={textValueAreaLength}
-                engLanguage
+                languageValidator={VALIDATION_ENG_LANGUAGE}
               />
             </div>
             <div className="text-to-speech__loader-btn-group-wrapper">

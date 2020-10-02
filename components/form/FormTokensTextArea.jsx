@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useReducer } from 'react';
 import classnames from 'classnames';
 import { observer } from 'mobx-react';
 import ContentEditable from 'react-contenteditable';
@@ -12,8 +12,6 @@ import {
 } from '../../lib/utils/tokens-helper';
 import { ENTER_KEY } from '../../lib/constants/keyCodes';
 import { MULTILINE } from '../../lib/constants/forms';
-import { VALIDATION_ENG_LANGUAGE } from '../../lib/constants/regExps';
-
 
 const FormTokensTextArea = observer((props) => {
   const {
@@ -30,28 +28,23 @@ const FormTokensTextArea = observer((props) => {
     disabled,
     maxTextSymbols,
     symbolsCount,
-    engLanguage,
+    languageValidator,
   } = props;
 
-  const onEdit = async (e) => {
+  // eslint-disable-next-line no-unused-vars
+  const [ignored, forceUpdate] = useReducer(x => x + 1, 0);
+
+  const onEdit = (e) => {
     let { target: { value: v } } = e;
     const text = unwrapTokens(v);
     const textLength = text.replace(/{{\w+}}/g, '').length;
     v = wrapTokens(v);
     const caretOffset = catchCaretCharacterOffsetWithin(e);
     if ((maxTextSymbols && textLength <= maxTextSymbols) || !maxTextSymbols) {
-      const tester = v.match(VALIDATION_ENG_LANGUAGE);
-      if (tester && tester.length && engLanguage) {
-        await onChange(v, { [caretName]: caretOffset, [additionalFieldName]: text });
-        onChange(
-          v.slice(0, v.length - 1),
-          { [caretName]: caretOffset, [additionalFieldName]: text });
-      } else {
-        onChange(v, { [caretName]: caretOffset, [additionalFieldName]: text });
-      }
+      onChange(v, { [caretName]: caretOffset, [additionalFieldName]: text });
     } else {
       const length = v.length - textLength + maxTextSymbols;
-      await onChange(v, { [caretName]: caretOffset, [additionalFieldName]: text });
+      forceUpdate();
       onChange(v.slice(0, length), { [caretName]: caretOffset, [additionalFieldName]: text });
     }
   };
@@ -70,6 +63,9 @@ const FormTokensTextArea = observer((props) => {
   };
 
   const onKeyPress = (e) => {
+    if (languageValidator && e.key.match(languageValidator)) {
+      e.preventDefault();
+    }
     if (variant !== MULTILINE && e.which === ENTER_KEY) {
       e.preventDefault();
     }
@@ -109,7 +105,7 @@ FormTokensTextArea.propTypes = {
   disabled: PropTypes.bool,
   maxTextSymbols: PropTypes.number,
   symbolsCount: PropTypes.number,
-  engLanguage: PropTypes.bool,
+  languageValidator: PropTypes.bool,
 };
 
 export default FormTokensTextArea;

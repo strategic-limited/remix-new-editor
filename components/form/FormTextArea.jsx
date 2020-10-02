@@ -2,7 +2,6 @@ import React, { useMemo, useState } from 'react';
 import TextField from '@material-ui/core/TextField';
 import classnames from 'classnames';
 
-import { VALIDATION_ENG_LANGUAGE } from '../../lib/constants/regExps';
 import PropTypes from '../../lib/PropTypes';
 
 const FormTextArea = (props) => {
@@ -19,14 +18,14 @@ const FormTextArea = (props) => {
     variant,
     inputRef,
     maxTextSymbols,
-    engLanguage,
+    languageValidator,
   } = props;
 
   const [symbolsCount, setSymbolsCount] = useState(0);
 
   const onEdit = ({ target: { value: v } }) => {
-    if (engLanguage) {
-      v = v.replace(VALIDATION_ENG_LANGUAGE, '');
+    if (languageValidator) {
+      v = v.replace(languageValidator, '');
     }
 
     if ((maxTextSymbols && v.length <= maxTextSymbols) || !maxTextSymbols) {
@@ -76,7 +75,7 @@ FormTextArea.propTypes = {
   value: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
   inputRef: PropTypes.shape({}),
   maxTextSymbols: PropTypes.number,
-  engLanguage: PropTypes.bool,
+  languageValidator: PropTypes.string,
 };
 FormTextArea.defaultProps = {
   label: '',
