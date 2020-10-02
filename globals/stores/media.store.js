@@ -9,13 +9,13 @@ import PixabayProvider from '../../lib/utils/media/PixabayProvider';
 import UnsplashProvider from '../../lib/utils/media/UnsplashProvider';
 import DropmockProvider from '../../lib/utils/media/DropmockProvider';
 import RemoteMediaProvider from '../../lib/utils/media/RemoteMediaProvider';
+import SoundstripeProvider from '../../lib/utils/media/SoundstripeProvider';
 
 import { ASSET_TYPES, REMOTE_ASSET_TYPES } from '../../lib/constants/media';
 import { LIBRARY_KEYS, libraryProviders, perPage } from '../../lib/constants/library';
 import { FEATURES } from '../../lib/constants/features';
 import MediaTypeDetector from '../../lib/utils/mediaTypeDetector';
 import config from '../../config/config';
-import SoundstripeProvider from "../../lib/utils/media/SoundstripeProvider";
 
 export default class Media extends BaseStore {
   @observable providersConfiguration = null;
