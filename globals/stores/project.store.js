@@ -6,6 +6,7 @@ import Router from 'next/router';
 import BaseStore from './base.store';
 import { emitter, emitterActions } from '../../lib/mitt/emitter';
 import blendModeConstants from '../../lib/constants/blendMode';
+import { ASSET_TYPES } from '../../lib/constants/media';
 
 import {
   NO_SETTINGS_ELEMENT_TYPES,
@@ -39,11 +40,12 @@ import { showConfirmation, showError, showInfo } from '../../lib/services/alertS
 import {
   FORM_ONE_LG,
   WARNING_OPACITY,
+  WARNINGS,
 } from '../../lib/constants/text-info';
 import { radioButton } from '../../lib/constants/windowsLogics';
 import { ACTION_MAKE_COPY, ACTION_WATCH_VIDEO, PRODUCE_TABS } from '../../lib/constants/ui';
 import { ROUTES } from '../../lib/constants/routing';
-import { video360prefix } from '../../lib/constants/settings/video';
+import { video360prefix, REGEX_MAP } from '../../lib/constants/settings/video';
 
 const caretNames = Object.values(CARET_NAMES);
 
@@ -213,6 +215,8 @@ export default class ProjectStore extends BaseStore {
 
   @observable warning = null;
 
+  @observable success = null;
+
   @action
   undoRedoAction = (undo = true) => {
     const targetData = undo ? this.undoStore : this.redoStore;
@@ -276,9 +280,15 @@ export default class ProjectStore extends BaseStore {
         this.isLoadingSequencer = true;
         if (item.is360 && this.userStore.video360Enabled) {
           if (item.extra && item.extra.source && item.extra.source.length) {
-            item.extra.source[0] = `${video360prefix}${item.extra.source[0]}`;
-          } else {
+            if (REGEX_MAP.Adaptive.test(item.extra.source[0])) {
+              item.extra.source[0] = `${video360prefix}${item.extra.source[0]}`;
+            } else {
+              this.warning = WARNINGS.wrongFormat360;
+            }
+          } else if (REGEX_MAP.Adaptive.test(item.url)) {
             item.url = `${video360prefix}${item.url}`;
+          } else {
+            this.warning = WARNINGS.wrongFormat360;
           }
         }
         const source = (item.extra && item.extra.source) || [item.url];
@@ -305,6 +315,10 @@ export default class ProjectStore extends BaseStore {
         options.audioFadeIn = 0;
         options.audioFadeOut = 0;
         options.fill = false;
+
+        if (item.kind === ASSET_TYPES.PERSONALIZED_VOICE) {
+          options.templateId = item._id;
+        }
 
         const maxDuration = MAX_DURATION / SANTISECOND;
         if (options.duration * SANTISECOND > MAX_DURATION) {
@@ -346,7 +360,7 @@ export default class ProjectStore extends BaseStore {
     const manifest = window.Popcorn.manifest.retargetForm;
     let options;
     if (this.retarget && this.retarget.options) {
-      options = { ...this.retarget.options };
+      options = { ...this.retarget.options, ...DEFAULT_OPTIONS };
     } else {
       options = (kind === POPCORN_ELEMENT_TYPES.RETARGET
         ? { ...DEFAULT_OPTIONS }
@@ -399,7 +413,8 @@ export default class ProjectStore extends BaseStore {
     if (this.retarget && this.retarget.options && this.retarget.id) {
       const isAdvancedOptin = kind === POPCORN_ELEMENT_TYPES.ADVANCED_OPTIN;
       Object.keys(DEFAULT_OPTIONS_OPTIN).forEach(key => {
-        const defaultValue = this.retarget.manifest.options[key].default;
+        const defaultValue = this.retarget.manifest.options[key].default
+          ?? this.retarget.options[key];
         let currentValue = this.retarget.options[key];
         // eslint-disable-next-line no-prototype-builtins
         if (this.retarget.options.hasOwnProperty(key)) {
@@ -600,7 +615,7 @@ export default class ProjectStore extends BaseStore {
       [type]: {
         type: animationName,
         // The animated class has a default speed of 1s
-        duration: durationOut,
+        duration: animationName === NONE_CLASS ? 0 : durationOut,
       },
     };
 
@@ -987,6 +1002,7 @@ export default class ProjectStore extends BaseStore {
         return track.trackEvents.map((trackEvent) => {
           const item = {
             ...trackEvent.popcornOptions,
+            type: trackEvent.type,
             track: null,
             start: null,
             end: null,
@@ -1186,6 +1202,7 @@ export default class ProjectStore extends BaseStore {
     thumbnail: this.item.thumbnail,
     source: this.item.source,
     tags: this.item.tags,
+    disabledPlaybar: this.item.disabledPlaybar,
   });
 
   @action
@@ -1307,6 +1324,7 @@ export default class ProjectStore extends BaseStore {
             thumbnail: serializedData.thumbnail,
             remixedFrom: serializedData.source,
             tags: serializedData.tags,
+            disabledPlaybar: serializedData.disabledPlaybar,
           },
         });
       const publishedMake = await this.publish(result._id);
@@ -1569,6 +1587,11 @@ export default class ProjectStore extends BaseStore {
   };
 
   @action
+  showSuccess = (message) => {
+    this.success = message;
+  };
+
+  @action
   setLayerStyle = (layerId, style) => {
     const { name, value } = style;
 
@@ -1779,16 +1802,21 @@ export default class ProjectStore extends BaseStore {
     if (newEnd < element.popcornOptions.end) {
       return null;
     }
-    const differenceLength = newEnd - element.popcornOptions.end;
+    const elementAnimationOut = element.popcornOptions.animation?.out?.duration || 0;
+    const differenceLength = +((newEnd - element.popcornOptions.end).toFixed(2));
     const elementsForUpdate = [];
     const elementsEnds = [];
     let animationOut = 0;
     let itemStartAfterToVideo = null;
+    let animationOutInLastItem = 0;
 
-    this.projectData.media.forEach((media) => {
-      media.tracks.forEach((track) => {
+    this.projectData.media.forEach(media => {
+      media.tracks.forEach(track => {
         track.trackEvents.forEach(trackEvent => {
           if (trackEvent.track === element.track) {
+            if (trackEvent.popcornOptions.end > Math.max(...elementsEnds)) {
+              animationOutInLastItem = trackEvent.popcornOptions.animation?.out?.duration || 0;
+            }
             elementsEnds.push(trackEvent.popcornOptions.end);
             if (element.popcornOptions.end <= trackEvent.popcornOptions.start) {
               elementsForUpdate.push(trackEvent);
@@ -1812,10 +1840,12 @@ export default class ProjectStore extends BaseStore {
       });
     }
 
-    if (newEnd > itemStartAfterToVideo) {
+    if (newEnd + elementAnimationOut > itemStartAfterToVideo) {
       if (this.duration < (Math.max(...elementsEnds)
         + differenceLength + animationOut) * SANTISECOND) {
-        await this.updateVideoDuration((this.duration / SANTISECOND) + differenceLength);
+        await this.updateVideoDuration(
+          Math.max(...elementsEnds) + animationOutInLastItem + differenceLength,
+        );
       }
 
       if (elementsForUpdate && elementsForUpdate.length) {

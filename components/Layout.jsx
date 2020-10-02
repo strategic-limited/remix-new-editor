@@ -40,8 +40,9 @@ class Layout extends Component {
     const data = init(props.creator);
     this.stores = data.stores;
 
-    const { userStore: { hasPermissions } } = this.stores;
+    const { userStore: { hasPermissions, currentUser } } = this.stores;
     this.hasPermissions = hasPermissions;
+    this.currentUser = currentUser;
   }
 
   render() {
@@ -150,11 +151,11 @@ class Layout extends Component {
                       <Intercom
                         appID={this.stores.common.intercom.appId}
                         user={{
-                          email: this.stores.userStore.currentUser.email,
-                          fullName: this.stores.userStore.currentUser.fullName,
-                          hash: this.stores.userStore.currentUser.intercomHash,
+                          email: this.currentUser.email,
+                          fullName: this.currentUser.fullName,
+                          hash: this.currentUser.intercomHash,
                           createdAt: Math.floor(
-                            Date.parse(this.stores.userStore.currentUser.createdAt) / 1000,
+                            Date.parse(this.currentUser.createdAt) / 1000,
                           ).toString(),
                         }}
                         domain={DOMAIN_VIDEOREMIX}
