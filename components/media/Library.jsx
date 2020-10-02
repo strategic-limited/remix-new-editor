@@ -509,10 +509,11 @@ const Library = observer((props) => {
                   <HelpIconComponent message={tabItems[activeTab].tooltip} />
                 </div>
               ) : (
-                // todo Open Voice Modal
-                <button className="library__add" onClick={openVoiceWindow}>
-                  Add Voice
-                </button>
+                <div className="library__add-file">
+                  <button className="library__add" onClick={openVoiceWindow}>
+                    Add Voice
+                  </button>
+                </div>
               )
             }
             {showed360
