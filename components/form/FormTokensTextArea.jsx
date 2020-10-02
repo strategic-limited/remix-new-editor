@@ -23,30 +23,23 @@ const FormTokensTextArea = observer((props) => {
     className,
     caretName,
     updateCaret,
-    textClassName,
+    // textClassName,
     inputClassName,
     additionalFieldName,
     disabled,
     labelHint,
-    maxTextSymbols,
-    symbolsCount,
+    // maxTextSymbols,
+    // symbolsCount,
   } = props;
 
   const [isHint, setIsHint] = useState(false);
 
-  const onEdit = async (e) => {
+  const onEdit = (e) => {
     let { target: { value: v } } = e;
     const text = unwrapTokens(v);
-    const textLength = text.replace(/{{\w+}}/g, '').length;
     v = wrapTokens(v);
     const caretOffset = catchCaretCharacterOffsetWithin(e);
-    if ((maxTextSymbols && textLength <= maxTextSymbols) || !maxTextSymbols) {
-      onChange(v, { [caretName]: caretOffset, [additionalFieldName]: text });
-    } else {
-      const length = v.length - textLength + maxTextSymbols;
-      await onChange(v, { [caretName]: caretOffset, [additionalFieldName]: text });
-      onChange(v.slice(0, length), { [caretName]: caretOffset, [additionalFieldName]: text });
-    }
+    onChange(v, { [caretName]: caretOffset, [additionalFieldName]: text });
   };
 
   const pasteData = (e) => {
@@ -76,12 +69,16 @@ const FormTokensTextArea = observer((props) => {
 
   return (
     <div className={classnames('container-tokens-textarea', className)}>
-      <div className={classnames(textClassName, { 'tokens-textarea-head': label || symbolsCount !== undefined })}>
-        {label && <p>{label}</p>}
-        {labelHint && isHint && <span className="label-input-hint">{labelHint}</span>}
-        {maxTextSymbols !== undefined && symbolsCount !== undefined ? (<p>{`${symbolsCount} / ${maxTextSymbols}`}</p>) : null}
-        {!maxTextSymbols && symbolsCount !== undefined ? (<p>{symbolsCount}</p>) : null}
-      </div>
+      {label && <p>{label}</p>}
+      {labelHint && isHint && <span className="label-input-hint">{labelHint}</span>}
+      {/* eslint-disable-next-line max-len */}
+      {/*<div className={classnames(textClassName, { 'tokens-textarea-head': label || symbolsCount !== undefined })}>*/}
+      {/*  {label && <p>{label}</p>}*/}
+      {/*  {labelHint && isHint && <span className="label-input-hint">{labelHint}</span>}*/}
+      {/* eslint-disable-next-line max-len */}
+      {/*  {maxTextSymbols !== undefined && symbolsCount !== undefined ? (<p>{`${symbolsCount} / ${maxTextSymbols}`}</p>) : null}*/}
+      {/*  {!maxTextSymbols && symbolsCount !== undefined ? (<p>{symbolsCount}</p>) : null}*/}
+      {/*</div>*/}
       <ContentEditable
         className={classnames(inputClassName, 'text-area', variant)}
         tagName="pre"
