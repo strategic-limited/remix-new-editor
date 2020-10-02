@@ -11,6 +11,14 @@
   background: $light-twinlight;
   transition: 0.3s all;
 
+  &__notification {
+    margin-top: 1.5rem;
+
+    span {
+      color: $secondary-color;
+    }
+  }
+
   button {
     font-size: $defaultFontSize;
   }
@@ -153,7 +161,7 @@
     }
 
     .MuiRadio-root {
-      padding-right: 0;
+      margin-right: -9px;
     }
   }
 
@@ -249,4 +257,8 @@
       flex-direction: column;
     }
   }
+}
+
+.select-element-disabled {
+  opacity: 0.5;
 }

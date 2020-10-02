@@ -6,7 +6,7 @@ import PropTypes from '../../../../lib/PropTypes';
 import { ASSET_TYPES } from '../../../../lib/constants/media';
 
 import * as popcornConstants from '../../../../lib/constants/popcorn';
-import { regexpVideo360, video360prefix } from '../../../../lib/constants/settings/video';
+import { regexpVideo360, video360prefix, REGEX_MAP } from '../../../../lib/constants/settings/video';
 
 import useProjectStore from '../../../hooks/useProjectStore';
 import useUserStore from '../../../hooks/useUserStore';
@@ -34,6 +34,7 @@ const ClipEditor = observer(({ values, fields, element, onChange }) => {
     audioFadeOut,
     source,
     contentType,
+    kind,
   } = values;
 
   const {
@@ -49,12 +50,14 @@ const ClipEditor = observer(({ values, fields, element, onChange }) => {
   const [fadeInMax, setFadeInMax] = useState();
   const [fadeOutMax, setFadeOutMax] = useState();
 
-  const is360 = React.useMemo(() => source && source.length
-    && regexpVideo360.test(source[0]), [source]);
+  const src = React.useMemo(() => (source && typeof source === 'string' ? source : source[0]),
+    [source]);
+
+  const is360 = React.useMemo(() => regexpVideo360.test(src), [src]);
 
   const is360allowed = React.useMemo(() => isVideo({ popcornOptions: { contentType } })
-    && video360Enabled,
-  [contentType, video360Enabled]);
+    && video360Enabled && (is360 || REGEX_MAP.Adaptive.test(src)),
+  [contentType, video360Enabled, is360, src]);
 
   const itemVolume = useMemo(() => {
     if (mute) {
@@ -232,6 +235,10 @@ const ClipEditor = observer(({ values, fields, element, onChange }) => {
     }
   }, [audioFadeIn, audioFadeOut, end]);
 
+  const isVoice = useMemo(() => (
+    kind && (kind === ASSET_TYPES.VOICE || kind === ASSET_TYPES.PERSONALIZED_VOICE)
+  ), [kind]);
+
   return (
     <div className="video-settings-container">
       {/* ToDo implement in next PR */}
@@ -254,14 +261,16 @@ const ClipEditor = observer(({ values, fields, element, onChange }) => {
               onChange={changeFrom}
               className="video-settings-input"
             />
-            <FieldBuilder
-              label="Out"
-              type={fields[popcornConstants.DURATION].type}
-              value={videoOut}
-              name="out"
-              onChange={changeOut}
-              className="video-settings-input"
-            />
+            {kind !== ASSET_TYPES.PERSONALIZED_VOICE && (
+              <FieldBuilder
+                label="Out"
+                type={fields[popcornConstants.DURATION].type}
+                value={videoOut}
+                name="out"
+                onChange={changeOut}
+                className="video-settings-input"
+              />
+            )}
           </div>
         )
       }
@@ -343,6 +352,7 @@ const ClipEditor = observer(({ values, fields, element, onChange }) => {
         value={title || fields[popcornConstants.TITLE].default}
         name={popcornConstants.TITLE}
         onChange={onChange}
+        readOnly={isVoice}
       />
 
       <div className="video-settings__timer">

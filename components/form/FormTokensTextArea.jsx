@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import classnames from 'classnames';
 import { observer } from 'mobx-react';
 import ContentEditable from 'react-contenteditable';
@@ -27,14 +27,26 @@ const FormTokensTextArea = observer((props) => {
     inputClassName,
     additionalFieldName,
     disabled,
+    labelHint,
+    maxTextSymbols,
+    symbolsCount,
   } = props;
 
-  const onEdit = (e) => {
+  const [isHint, setIsHint] = useState(false);
+
+  const onEdit = async (e) => {
     let { target: { value: v } } = e;
     const text = unwrapTokens(v);
+    const textLength = text.replace(/{{\w+}}/g, '').length;
     v = wrapTokens(v);
     const caretOffset = catchCaretCharacterOffsetWithin(e);
-    onChange(v, { [caretName]: caretOffset, [additionalFieldName]: text });
+    if ((maxTextSymbols && textLength <= maxTextSymbols) || !maxTextSymbols) {
+      onChange(v, { [caretName]: caretOffset, [additionalFieldName]: text });
+    } else {
+      const length = v.length - textLength + maxTextSymbols;
+      await onChange(v, { [caretName]: caretOffset, [additionalFieldName]: text });
+      onChange(v.slice(0, length), { [caretName]: caretOffset, [additionalFieldName]: text });
+    }
   };
 
   const pasteData = (e) => {
@@ -56,9 +68,20 @@ const FormTokensTextArea = observer((props) => {
     }
   };
 
+  const handleShowHint = () => {
+    if (labelHint) {
+      setIsHint((prevIsHint) => !prevIsHint);
+    }
+  };
+
   return (
     <div className={classnames('container-tokens-textarea', className)}>
-      {label && <p className={classnames('text-area-label', textClassName)}>{label}</p>}
+      <div className={classnames(textClassName, { 'tokens-textarea-head': label || symbolsCount !== undefined })}>
+        {label && <p>{label}</p>}
+        {labelHint && isHint && <span className="label-input-hint">{labelHint}</span>}
+        {maxTextSymbols !== undefined && symbolsCount !== undefined ? (<p>{`${symbolsCount} / ${maxTextSymbols}`}</p>) : null}
+        {!maxTextSymbols && symbolsCount !== undefined ? (<p>{symbolsCount}</p>) : null}
+      </div>
       <ContentEditable
         className={classnames(inputClassName, 'text-area', variant)}
         tagName="pre"
@@ -66,12 +89,15 @@ const FormTokensTextArea = observer((props) => {
         onChange={onEdit}
         onClick={onClick}
         onPaste={pasteData}
+        onFocus={handleShowHint}
+        onBlur={handleShowHint}
         onKeyPress={onKeyPress}
         disabled={disabled}
       />
     </div>
   );
 });
+
 FormTokensTextArea.propTypes = {
   label: PropTypes.string,
   value: PropTypes.string,
@@ -84,6 +110,13 @@ FormTokensTextArea.propTypes = {
   updateCaret: PropTypes.func.isRequired,
   caretName: PropTypes.string,
   disabled: PropTypes.bool,
+  labelHint: PropTypes.string,
+};
+
+FormTokensTextArea.defaultProps = {
+  labelHint: '',
+  maxTextSymbols: PropTypes.number,
+  symbolsCount: PropTypes.number,
 };
 
 export default FormTokensTextArea;
