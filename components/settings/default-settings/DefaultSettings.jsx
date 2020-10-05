@@ -9,12 +9,8 @@ import { TABS_BY_ELEMENT_TYPE } from '../../../lib/constants/settings';
 const DefaultSettings = observer(({ tab = BASIC, element, update, fields }) => {
   const Tab = TABS_BY_ELEMENT_TYPE[element.type][tab];
 
-  const handleChange = (value, options) => {
-    let newOptions = { ...value };
-    if (options) {
-      newOptions = { ...newOptions, ...options };
-    }
-    update(newOptions);
+  const handleChange = (value = {}, options = {}) => {
+    update({ ...value, ...options });
   };
 
   return (
@@ -22,7 +18,7 @@ const DefaultSettings = observer(({ tab = BASIC, element, update, fields }) => {
       <Tab
         options={element.popcornOptions}
         element={element}
-        onChange={(field, options) => handleChange(field, options)}
+        onChange={handleChange}
         fields={fields}
       />
     </div>
