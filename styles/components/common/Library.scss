@@ -229,14 +229,10 @@ button.library__tab {
   }
 }
 
-.library__open-window {
-  @include reset-button;
-  width: auto;
-}
-
 .library__add {
   @include reset-button;
   height: $defaultHeightBtn;
+  width: 100%;
   padding: 0 0.5rem;
   border: 1px solid $secondary-color;
   border-radius: 4px;
@@ -607,8 +603,7 @@ button.library__tab {
     flex-direction: column;
 
     &>div:first-child,
-    &>div:last-child,
-    .library__add {
+    &>div:last-child {
       width: 100%;
     }
 
@@ -755,6 +750,29 @@ button.library__tab {
 
   .library__item {
     width: calc(50% - 0.64em);
+  }
+
+  .library__add-file__container {
+    flex-direction: column;
+  }
+
+  .library__add-file, .is-360-wrapper {
+    width: 100%;
+  }
+
+  .library__add {
+    margin-bottom: .5rem;
+  }
+
+  .is-360-wrapper {
+    .is-360 {
+      display: flex;
+      justify-content: space-between;
+    }
+  }
+
+  .hint-360 {
+    text-align: left;
   }
 }
 

@@ -1,4 +1,4 @@
-import React, { useReducer } from 'react';
+import React, { useReducer, useState } from 'react';
 import classnames from 'classnames';
 import { observer } from 'mobx-react';
 import ContentEditable from 'react-contenteditable';
@@ -26,11 +26,15 @@ const FormTokensTextArea = observer((props) => {
     inputClassName,
     additionalFieldName,
     disabled,
+    labelHint,
     maxTextSymbols,
     symbolsCount,
     languageValidator,
   } = props;
 
+  const [isHint, setIsHint] = useState(false);
+
+  const onEdit = async (e) => {
   // eslint-disable-next-line no-unused-vars
   const [ignored, forceUpdate] = useReducer(x => x + 1, 0);
 
@@ -71,10 +75,17 @@ const FormTokensTextArea = observer((props) => {
     }
   };
 
+  const handleShowHint = () => {
+    if (labelHint) {
+      setIsHint((prevIsHint) => !prevIsHint);
+    }
+  };
+
   return (
     <div className={classnames('container-tokens-textarea', className)}>
       <div className={classnames(textClassName, { 'tokens-textarea-head': label || symbolsCount !== undefined })}>
         {label && <p>{label}</p>}
+        {labelHint && isHint && <span className="label-input-hint">{labelHint}</span>}
         {maxTextSymbols !== undefined && symbolsCount !== undefined ? (<p>{`${symbolsCount} / ${maxTextSymbols}`}</p>) : null}
         {!maxTextSymbols && symbolsCount !== undefined ? (<p>{symbolsCount}</p>) : null}
       </div>
@@ -85,12 +96,15 @@ const FormTokensTextArea = observer((props) => {
         onChange={onEdit}
         onClick={onClick}
         onPaste={pasteData}
+        onFocus={handleShowHint}
+        onBlur={handleShowHint}
         onKeyPress={onKeyPress}
         disabled={disabled}
       />
     </div>
   );
 });
+
 FormTokensTextArea.propTypes = {
   label: PropTypes.string,
   value: PropTypes.string,
@@ -103,9 +117,14 @@ FormTokensTextArea.propTypes = {
   updateCaret: PropTypes.func.isRequired,
   caretName: PropTypes.string,
   disabled: PropTypes.bool,
+  labelHint: PropTypes.string,
   maxTextSymbols: PropTypes.number,
   symbolsCount: PropTypes.number,
   languageValidator: PropTypes.bool,
+};
+
+FormTokensTextArea.defaultProps = {
+  labelHint: '',
 };
 
 export default FormTokensTextArea;
