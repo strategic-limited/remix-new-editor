@@ -34,7 +34,6 @@ const FormTokensTextArea = observer((props) => {
 
   const [isHint, setIsHint] = useState(false);
 
-  const onEdit = async (e) => {
   // eslint-disable-next-line no-unused-vars
   const [ignored, forceUpdate] = useReducer(x => x + 1, 0);
 
