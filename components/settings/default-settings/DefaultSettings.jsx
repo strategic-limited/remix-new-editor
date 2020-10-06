@@ -1,13 +1,20 @@
-import * as React from 'react';
+import React, { useMemo } from 'react';
 import { observer } from 'mobx-react';
 import classnames from 'classnames';
 
 import PropTypes from '../../../lib/PropTypes';
 import { BASIC } from '../../../lib/constants/popcorn';
-import { TABS_BY_ELEMENT_TYPE } from '../../../lib/constants/settings';
+import Basic from '../default-tabs/Basic';
+import { CUSTOM_ELEMENT_TABS } from '../../../lib/constants/settings';
+
+const TabMap = {
+  [BASIC]: Basic,
+};
 
 const DefaultSettings = observer(({ tab = BASIC, element, update, fields }) => {
-  const Tab = TABS_BY_ELEMENT_TYPE[element.type][tab];
+  const Tab = useMemo(() => (CUSTOM_ELEMENT_TABS[element.type]
+    ? CUSTOM_ELEMENT_TABS[element.type][tab]
+    : TabMap[tab]), [element.type][tab]);
 
   const handleChange = (value = {}, options = {}) => {
     update({ ...value, ...options });
