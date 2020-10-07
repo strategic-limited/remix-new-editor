@@ -23,8 +23,8 @@ WaveSurfer.microphone = MicrophonePlugin;
 
 const EXTENSIONS_MAP = {
   [RECORDER_TYPES.AUDIO]: 'mp3',
-  [RECORDER_TYPES.CAMERA]: 'webm',
-  [RECORDER_TYPES.SCREEN]: 'webm',
+  [RECORDER_TYPES.CAMERA]: 'mp4',
+  [RECORDER_TYPES.SCREEN]: 'mp4',
 };
 
 const timeOut = 3000;
