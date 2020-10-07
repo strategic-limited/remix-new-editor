@@ -1,0 +1,44 @@
+import React from 'react';
+import PropTypes from 'prop-types';
+
+import VideoPlayer from '../media/VideoGallery/VideoPlayer';
+import { ASSET_TYPES } from "../../lib/constants/media";
+
+const PreviewMediaModal = ({ handleClose, options, volume, mute }) => {
+  const handleUseVideo = () => {
+    options.onSelect({ ...options.item, volume, mute });
+    handleClose();
+  };
+
+  return (
+    <div className="preview-media-modal">
+      {options.item.kind === ASSET_TYPES.IMAGE ? (
+        <div className="preview-image-container">
+          <img className="preview-image" src={options.item.url} alt='Preview image'/>
+        </div>
+      ) : (
+        <VideoPlayer
+          url={options.item.url}
+          containerClassName="preview-video-player-container"
+          videoClassName="preview-video-player"
+        />
+      )}
+      <div className="preview-video-buttons-container">
+        <button className="preview-video-button" onClick={handleUseVideo}>Use</button>
+        <button className="preview-video-button" onClick={handleClose}>Cancel</button>
+      </div>
+    </div>
+  );
+};
+
+PreviewMediaModal.propTypes = {
+  options: PropTypes.shape({
+    item: PropTypes.object.isRequired,
+    onSelect: PropTypes.func.isRequired,
+  }),
+  volume: PropTypes.number.isRequired,
+  mute: PropTypes.bool.isRequired,
+  handleClose: PropTypes.func.isRequired,
+};
+
+export default PreviewMediaModal;

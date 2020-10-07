@@ -2,12 +2,12 @@ import React from 'react';
 import PropTypes from 'prop-types';
 
 const VideoPlayer = (props) => {
-  const { url, autoPlay, controls, loop, muted } = props;
+  const { url, autoPlay, controls, loop, muted, containerClassName, videoClassName } = props;
 
   return (
-    <div className="video-player-container">
+    <div className={containerClassName || 'video-player-container'}>
       <video
-        className="video-player"
+        className={videoClassName || 'video-player'}
         preload="true"
         autoPlay={autoPlay}
         muted={muted}
@@ -22,6 +22,8 @@ const VideoPlayer = (props) => {
 
 VideoPlayer.propTypes = {
   url: PropTypes.string.isRequired,
+  containerClassName: PropTypes.string,
+  videoClassName: PropTypes.string,
   controls: PropTypes.bool,
   autoPlay: PropTypes.bool,
   muted: PropTypes.bool,

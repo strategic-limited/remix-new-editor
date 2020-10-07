@@ -13,6 +13,16 @@ const ModalContainer = observer(() => {
 
   const modalsToShow = modals.filter(m => modalIds.has(m.id));
 
+  const [modalClass, setModalClass] = React.useState('modal-container__content');
+
+  React.useMemo(() => {
+    if (options.item) {
+      options.item.kind
+        ? setModalClass('modal-container__media-content')
+        : setModalClass('modal-container__content');
+    }
+  }, [options.item]);
+
   return modalsToShow.map(({
     id,
     className,
@@ -28,7 +38,6 @@ const ModalContainer = observer(() => {
     };
 
     const updateModalHeader = (newHeaderProps) => updateHeader(id, newHeaderProps);
-
     const updateModalClassName = (newHeaderProps) => updateClassName(id, newHeaderProps);
 
     return (
@@ -43,7 +52,9 @@ const ModalContainer = observer(() => {
         {...props}
       >
         <SettingsHeader {...headerProps} />
-        <DialogContent className={classnames('modal-container__content', className)}>
+        <DialogContent className={
+          classnames(modalClass, className)
+        }>
           <ModalComponent
             options={options}
             handleClose={close}
