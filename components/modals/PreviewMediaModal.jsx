@@ -2,7 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 
 import VideoPlayer from '../media/VideoGallery/VideoPlayer';
-import { ASSET_TYPES } from "../../lib/constants/media";
+import { ASSET_TYPES } from '../../lib/constants/media';
 
 const PreviewMediaModal = ({ handleClose, options, volume, mute }) => {
   const handleUseVideo = () => {
@@ -14,7 +14,7 @@ const PreviewMediaModal = ({ handleClose, options, volume, mute }) => {
     <div className="preview-media-modal">
       {options.item.kind === ASSET_TYPES.IMAGE ? (
         <div className="preview-image-container">
-          <img className="preview-image" src={options.item.url} alt='Preview image'/>
+          <img className="preview-image" src={options.item.url} alt={`preview-${options.item.kind}`} />
         </div>
       ) : (
         <VideoPlayer

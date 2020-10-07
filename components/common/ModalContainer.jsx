@@ -17,7 +17,7 @@ const ModalContainer = observer(() => {
 
   React.useMemo(() => {
     if (options.item) {
-      options.item.kind
+      options.item.kind === 'image' || 'video'
         ? setModalClass('modal-container__media-content')
         : setModalClass('modal-container__content');
     }
@@ -52,9 +52,7 @@ const ModalContainer = observer(() => {
         {...props}
       >
         <SettingsHeader {...headerProps} />
-        <DialogContent className={
-          classnames(modalClass, className)
-        }>
+        <DialogContent className={classnames(modalClass, className)}>
           <ModalComponent
             options={options}
             handleClose={close}
