@@ -327,8 +327,7 @@ const Library = observer((props) => {
         const [, extension] = data.type.split('/');
         if (extension === 'webm') {
           const convertedFile = await convertWebmToMp4(data);
-          convertedFile.forEach( file => downloadBlob(file.data, `${file.name.split('.')[0]}.mp4`, 'video/mp4'))
-          // downloadBlob(convertedFile[0].data, `${convertedFile[0].name.split('.')[0]}.mp4`, 'video/mp4');
+          convertedFile.forEach(file => downloadBlob(file.data, `${file.name.split('.')[0]}.mp4`, 'video/mp4'));
         }
 
         const asset = await uploadMedia({ data });
