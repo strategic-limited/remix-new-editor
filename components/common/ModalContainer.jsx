@@ -6,6 +6,7 @@ import DialogContent from '@material-ui/core/DialogContent';
 
 import useModalStore from '../hooks/useModalStore';
 import SettingsHeader from '../settings/SettingsHeader';
+import { ASSET_TYPES } from '../../lib/constants/media';
 
 const ModalContainer = observer(() => {
   const modalStore = useModalStore();
@@ -17,9 +18,11 @@ const ModalContainer = observer(() => {
 
   React.useMemo(() => {
     if (options.item) {
-      options.item.kind === 'image' || 'video'
-        ? setModalClass('modal-container__media-content')
-        : setModalClass('modal-container__content');
+      if (options.item.kind === ASSET_TYPES.IMAGE || ASSET_TYPES.VIDEO) {
+        setModalClass('modal-container__media-content');
+      } else {
+        setModalClass('modal-container__content');
+      }
     }
   }, [options.item]);
 
