@@ -109,6 +109,7 @@ export default observer(({ options: { type, useAudio }, handleClose }) => {
     if (!player) {
       return;
     }
+    console.log(player.record());
     player.record().saveAs({
       [type === RECORDER_TYPES.AUDIO
         ? RECORDER_TYPES.AUDIO : RECORDER_TYPES.CAMERA]: `${type}.${EXTENSIONS_MAP[type]}`,

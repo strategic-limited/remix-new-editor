@@ -328,8 +328,9 @@ const Library = observer((props) => {
         // toDo: uncomment code below to convert webm to mp4
         // const [, extension] = data.type.split('/');
         // if (extension === 'webm') {
-        //   const convertedFile = await convertWebmToMp4(data);
-        //   convertedFile.forEach(file => downloadBlob(file.data, `${file.name.split('.')[0]}.mp4`, 'video/mp4'));
+        // const convertedFile = await convertWebmToMp4(data);
+        // eslint-disable-next-line max-len
+        // convertedFile.forEach(file => downloadBlob(file.data, `${file.name.split('.')[0]}.mp4`, 'video/mp4'));
         // }
 
         const asset = await uploadMedia({ data });
