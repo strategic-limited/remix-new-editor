@@ -29,6 +29,7 @@ export default class UIStore {
           this.toggleRightBlock(false);
           this.secondaryWindowType = null;
         }
+        this.isCanvas = true;
       },
     );
   }
@@ -45,6 +46,8 @@ export default class UIStore {
   @observable isExpand = true;
 
   @observable prevStateProduce = false;
+
+  @observable isCanvas = true;
 
   @action
   closeAllWindows = () => {
@@ -105,8 +108,18 @@ export default class UIStore {
   };
 
   @action
+  setRecorder = (type) => {
+    this.toggleRightBlock();
+    this.secondaryWindowType = type;
+    this.toggleIsCanvas(true);
+  };
+
+  @action
   setLibraryType = (type) => {
     this.toggleRightBlock();
+    this.toggleLeftBlock(false);
+    this.toggleTimeLine(false);
+    this.toggleIsCanvas(false);
     this.secondaryWindowType = type;
   };
 
@@ -196,6 +209,11 @@ export default class UIStore {
       this.secondaryWindowType = null;
       this.prevStateProduce = true;
     }
+  };
+
+  @action
+  toggleIsCanvas = (value = true) => {
+    this.isCanvas = value;
   };
 
   @computed

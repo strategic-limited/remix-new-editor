@@ -37,13 +37,20 @@ const Canvas = observer(() => {
     isExpand,
     radioButtonBottom,
     isTimelineOpen,
+    isCanvas,
   } = uiStore;
 
   const [style, setStyle] = React.useState({});
   const [fontSize, setFontSize] = React.useState(DEFAULT_FONT_SIZE);
   const [windowWidth, windowHeight] = useWindowSize();
 
-  const aspectRatio = useMemo(() => width / height, [width, height]);
+  const aspectRatio = useMemo(() => {
+    if (!isCanvas) {
+      return 0;
+    } else {
+      return width / height;
+    }
+  }, [width, height, isCanvas]);
 
   const ref = useRef(null);
   const wrapper = useRef(null);

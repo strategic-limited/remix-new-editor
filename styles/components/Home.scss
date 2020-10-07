@@ -7,6 +7,11 @@
     min-width: 105px;
     z-index: 10;
   }
+  .controls-block-library {
+    max-width: 100%;
+    flex-basis: 100%;
+    transition: flex-basis 1s ease-out;
+  }
 }
 .home {
   display: flex;
