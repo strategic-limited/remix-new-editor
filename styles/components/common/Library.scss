@@ -357,7 +357,7 @@ button.library__tab {
   display: flex;
   flex-wrap: wrap;
   align-content: flex-start;
-  overflow: visible;
+  overflow-x: hidden;
 
   @import "/library/AudioLibrary";
 }
