@@ -3,8 +3,7 @@ import { useDropzone } from 'react-dropzone';
 import { observer } from 'mobx-react';
 import classnames from 'classnames';
 
-// toDo: uncomment code below to convert webm to mp4 (line 99 , 327, 470)
-// import workerClient from 'ffmpeg-webworker';
+import workerClient from 'ffmpeg-webworker';
 
 import { CircleLoader } from 'react-spinners';
 import {
@@ -96,29 +95,29 @@ const Library = observer((props) => {
   const inputRef = useRef();
   // =============== STATE ===============
 
-  // ============= FOR CONVERTING WEBM TO MP4
-  // toDo: uncomment code below  (line 327)
-  // const downloadURL = (data, fileName) => {
-  //   const a = document.createElement('a');
-  //   a.href = data;
-  //   a.download = fileName;
-  //   document.body.appendChild(a);
-  //   a.style.display = 'none';
-  //   a.click();
-  //   a.remove();
-  // };
-  //
-  // const downloadBlob = (data, fileName, mimeType) => {
-  //   const blob = new Blob([data], {
-  //     type: mimeType,
-  //   });
-  //
-  //   const url = window.URL.createObjectURL(blob);
-  //
-  //   downloadURL(url, fileName);
-  //
-  //   setTimeout(() => window.URL.revokeObjectURL(url), 1000);
-  // };
+
+  const downloadURL = (data, fileName) => {
+    const a = document.createElement('a');
+    a.href = data;
+    a.download = fileName;
+    document.body.appendChild(a);
+    a.style.display = 'none';
+    a.click();
+    a.remove();
+  };
+
+  const downloadBlob = (data, fileName, mimeType) => {
+    console.log('DATA:', data);
+    const blob = new Blob([data], {
+      type: mimeType,
+    });
+    console.log('BLOB: ', blob);
+    const url = window.URL.createObjectURL(blob);
+
+    downloadURL(url, fileName);
+
+    setTimeout(() => window.URL.revokeObjectURL(url), 1000);
+  };
 
 
   // ============ VOICE FILTER ===========
@@ -325,13 +324,12 @@ const Library = observer((props) => {
     if (files.length) {
       setIsDisabledUpload(true);
       Promise.all(files.map(async data => {
-        // toDo: uncomment code below to convert webm to mp4
-        // const [, extension] = data.type.split('/');
-        // if (extension === 'webm') {
-        // const convertedFile = await convertWebmToMp4(data);
-        // eslint-disable-next-line max-len
-        // convertedFile.forEach(file => downloadBlob(file.data, `${file.name.split('.')[0]}.mp4`, 'video/mp4'));
-        // }
+        console.log(data)
+        const [, extension] = data.type.split('/');
+        if (extension === 'webm') {
+          const convertedFile = await convertWebmToMp4(data);
+          convertedFile.forEach(file => downloadBlob(file.data, `${file.name.split('.')[0]}.mp4`, 'video/mp4'));
+        }
 
         const asset = await uploadMedia({ data });
 
@@ -468,22 +466,22 @@ const Library = observer((props) => {
       .catch(e => showError(`Error while deleting items, ${e.message}`));
   };
 
-  // const convertWebmToMp4 = (file) => new Promise((resolve) => {
-  //   const [name] = file.name.split('.');
-  //   console.log(workerClient.worker);
-  //   workerClient.inputFile = file;
-  //   workerClient.runCommand(`-q:a 0 -strict -2 -vcodec libx264 ${name}.mp4`, 536870912);
-  //
-  //   workerClient.on('onReady', () => console.log('ffmpeg ready'));
-  //   workerClient.on('onStdout', msg => {
-  //     console.info(msg);
-  //   });
-  //   workerClient.on('onFileReceived', msg => console.log(msg));
-  //   workerClient.on('onDone', data => {
-  //     console.info(data);
-  //     resolve(data);
-  //   });
-  // });
+  const convertWebmToMp4 = (file) => new Promise((resolve) => {
+    console.log('File: ', file);
+    const [name] = file.name.split('.');
+    workerClient.inputFile = file;
+    workerClient.runCommand(`-q:a 0 -strict -2 -vcodec libx264 ${name}.mp4`, 536870912);
+
+    workerClient.on('onReady', () => console.log('ffmpeg ready'));
+    workerClient.on('onStdout', msg => {
+      console.info(msg);
+    });
+    workerClient.on('onFileReceived', msg => console.log(msg));
+    workerClient.on('onDone', data => {
+      console.info(data);
+      resolve(data);
+    });
+  });
 
   const renderSidebar = React.useCallback(() => {
     switch (activeTab) {
