@@ -56,6 +56,7 @@ export default class UIStore {
     this.checkboxLeft = false;
     this.checkboxRight = false;
     this.toggleIsExpand(true);
+    this.toggleVisibleCanvas(true);
     this.toggleTimeLine();
   };
 

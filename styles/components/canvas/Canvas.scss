@@ -23,6 +23,7 @@
   }
 }
 
+// leave animation fot test. If will be regress need to delete animation
 @keyframes fade_in_show {
   0% {
     opacity: 0;
@@ -33,8 +34,3 @@
     transform: scale(1)
   }
 }
-
-.hidden {
-  display: none;
-}
-
