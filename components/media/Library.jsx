@@ -324,7 +324,6 @@ const Library = observer((props) => {
     if (files.length) {
       setIsDisabledUpload(true);
       Promise.all(files.map(async data => {
-        console.log(data)
         const [, extension] = data.type.split('/');
         if (extension === 'webm') {
           const convertedFile = await convertWebmToMp4(data);

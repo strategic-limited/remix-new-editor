@@ -57,7 +57,7 @@ export default observer(({ options: { type, useAudio }, handleClose }) => {
     // const [name] = file.name.split('.');
     console.log(file);
     workerClient.inputFile = file;
-    workerClient.runCommand('-c:v copy -c:a copy -map 0:v:0 -map 1:a:0 -shortest new_source.mp4', 536870912);
+    workerClient.runCommand('-c:v copy -c:a copy -map 0:v:0 -map 1:a:0 -shortest new_source.mp4');
 
     workerClient.on('onReady', () => console.log('ffmpeg ready'));
     workerClient.on('onStdout', msg => {
@@ -80,6 +80,7 @@ export default observer(({ options: { type, useAudio }, handleClose }) => {
     a.remove();
   };
 
+  // eslint-disable-next-line no-unused-vars
   const downloadBlob = (data, fileName, mimeType) => {
     console.log('DATA:', data);
     const blob = new Blob([data], {
