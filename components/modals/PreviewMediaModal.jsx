@@ -36,9 +36,9 @@ PreviewMediaModal.propTypes = {
     item: PropTypes.object.isRequired,
     onSelect: PropTypes.func.isRequired,
   }),
-  volume: PropTypes.number.isRequired,
-  mute: PropTypes.bool.isRequired,
   handleClose: PropTypes.func.isRequired,
+  volume: PropTypes.number,
+  mute: PropTypes.bool,
 };
 
 export default PreviewMediaModal;
