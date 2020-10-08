@@ -37,7 +37,7 @@ const Canvas = observer(() => {
     isExpand,
     radioButtonBottom,
     isTimelineOpen,
-    isCanvas,
+    isCanvasPresent,
   } = uiStore;
 
   const [style, setStyle] = React.useState({});
@@ -45,12 +45,12 @@ const Canvas = observer(() => {
   const [windowWidth, windowHeight] = useWindowSize();
 
   const aspectRatio = useMemo(() => {
-    if (!isCanvas) {
+    if (!isCanvasPresent) {
       return 0;
     } else {
       return width / height;
     }
-  }, [width, height, isCanvas]);
+  }, [width, height, isCanvasPresent]);
 
   const ref = useRef(null);
   const wrapper = useRef(null);

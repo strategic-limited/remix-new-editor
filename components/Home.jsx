@@ -136,7 +136,7 @@ const Home = observer(() => {
     closeAllWindows,
     setInitialView,
     setRecorder,
-    isCanvas,
+    isCanvasPresent,
   } = uiStore;
 
   const {
@@ -367,7 +367,7 @@ const Home = observer(() => {
           { isLoading ? <div className="hover-loading" /> : null }
           <Loader isLoading={isLoading} />
           <Grid container className="controls">
-            <Grid item xs={toolsWidth} className={classnames('controls-block', { 'controls-block-library': !isCanvas })}>
+            <Grid item xs={toolsWidth} className={classnames('controls-block', { 'controls-block-library': !isCanvasPresent })}>
               <Grid container>
 
                 <Grid item xs={radioButtonBottom ? 12 : 6} style={{ maxWidth: radioButtonBottom ? '100%' : '23.3em', flexBasis: !radioButtonBottom && 'auto' }}>
@@ -386,7 +386,7 @@ const Home = observer(() => {
 
               </Grid>
             </Grid>
-            <Grid className={classnames({ hidden: !isCanvas })} item xs={canvasWidth}>
+            <Grid className={classnames({ hidden: !isCanvasPresent })} item xs={canvasWidth}>
               <Canvas />
             </Grid>
           </Grid>
