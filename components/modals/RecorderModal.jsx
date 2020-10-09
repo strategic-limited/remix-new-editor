@@ -12,6 +12,7 @@ import 'recordrtc';
 import 'videojs-wavesurfer-dealiased/dist/videojs.wavesurfer.min';
 import 'videojs-record-dealiased/dist/videojs.record.min';
 import 'videojs-record-dealiased/dist/plugins/videojs.record.ts-ebml.min';
+import 'videojs-record-dealiased/dist/plugins/videojs.record.ffmpegjs.min';
 import 'videojs-record-dealiased/dist/plugins/videojs.record.lamejs';
 
 import useMediaStore from '../hooks/useMediaStore';
@@ -27,8 +28,8 @@ WaveSurfer.microphone = MicrophonePlugin;
 
 const EXTENSIONS_MAP = {
   [RECORDER_TYPES.AUDIO]: 'mp3',
-  [RECORDER_TYPES.CAMERA]: 'webm',
-  [RECORDER_TYPES.SCREEN]: 'webm',
+  [RECORDER_TYPES.CAMERA]: 'mp4',
+  [RECORDER_TYPES.SCREEN]: 'mp4',
 };
 
 const timeOut = 3000;
@@ -142,6 +143,8 @@ export default observer(({ options: { type, useAudio }, handleClose }) => {
       player.on('deviceError', () => {
         showError(`Recording device error, code ${player.deviceErrorCode}`);
       });
+      player.on('startConvert', function() {    console.log('started converting!');});
+      player.on('finishConvert', () => { console.log('finished converting: ', player.convertedData)});
     }
   }, [videoRef, useAudio, type, config]);
 
