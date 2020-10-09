@@ -117,7 +117,9 @@ const LibraryContent = observer((props) => {
           }
           <button
             className="library__item-add"
-            onClick={() => openModal(PREVIEW_MEDIA_MODAL, { item, activeTab, onSelect, volume, mute: false })}
+            onClick={() => openModal(
+              PREVIEW_MEDIA_MODAL, { item, activeTab, onSelect, volume, mute: false }
+            )}
           >
             Preview
           </button>
