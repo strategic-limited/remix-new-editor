@@ -5,9 +5,9 @@ const VideoPlayer = (props) => {
   const { url, autoPlay, controls, loop, muted, containerClassName, videoClassName } = props;
 
   return (
-    <div className={containerClassName || 'video-player-container'}>
+    <div className={containerClassName}>
       <video
-        className={videoClassName || 'video-player'}
+        className={videoClassName}
         preload="true"
         autoPlay={autoPlay}
         muted={muted}
@@ -31,6 +31,8 @@ VideoPlayer.propTypes = {
 };
 
 VideoPlayer.defaultProps = {
+  videoClassName: 'video-player',
+  containerClassName: 'video-player-container',
   controls: true,
   autoPlay: true,
   muted: false,
