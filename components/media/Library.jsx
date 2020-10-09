@@ -37,6 +37,7 @@ import withModal from '../hoc/withValidation';
 import Is360 from '../settings/video-settings/components/Is360';
 import HelpIconComponent from '../common/HelpIcon';
 import LibraryVoiceFilter from '../common/library/LibraryVoiceFilter';
+import FormTextField from '../form/FormTextField';
 
 const Library = observer((props) => {
   const { checkValue, setError } = props;
@@ -69,9 +70,13 @@ const Library = observer((props) => {
     defaultProvidersInfo,
   } = useMediaStore();
 
-  const { video360Enabled } = userStore;
+  const { video360Enabled, isSuperAdmin } = userStore;
 
   // =============== STATE ===============
+  const [isDropMock, setDropMock] = useState(false);
+  const [dropMockKey, setDropMockKey] = useState();
+  const [preKeyDropMock, setPreKeyDropMock] = useState();
+
   const [query, setQuery] = useState('');
 
   const [activeBtn, setActiveBtn] = useState(LIBRARY_KEYS.USER);
@@ -121,6 +126,14 @@ const Library = observer((props) => {
     }
   }, [isLoading, setActiveTab]);
 
+  const isRenderContent = React.useMemo(() => {
+    if ((isDropMock && preKeyDropMock) || !isDropMock) {
+      return true;
+    } else if (isDropMock && !preKeyDropMock) {
+      return false;
+    }
+  }, [isDropMock, preKeyDropMock]);
+
   useEffect(() => {
     async function fetchData() {
       await fetchItems({ source: activeBtn, queryStr: '' });
@@ -156,7 +169,16 @@ const Library = observer((props) => {
     }
   }, [activeTab, activeBtn, userStore]);
 
-  const handleButtonClick = React.useCallback((element) => {
+  const handleButtonClick = React.useCallback(async (element) => {
+    if (element === LIBRARY_KEYS.DROPMOCK) {
+      setDropMock(true);
+      if (isSuperAdmin) {
+        setDropMockKey(listProviders.DROPMOCK.apiKey);
+        await onKeyEnter(listProviders.DROPMOCK.apiKey);
+      }
+    } else {
+      setDropMock(false);
+    }
     if (!isLoading) {
       setActiveBtn(element);
     }
@@ -178,7 +200,9 @@ const Library = observer((props) => {
     if (isLoading) {
       return;
     }
-
+    if (isDropMock && !dropMockKey) {
+      return;
+    }
     setIsLoading(true);
     if (!isScrolling) {
       setIsInitialLoading(true);
@@ -362,6 +386,12 @@ const Library = observer((props) => {
     }
   };
 
+  const onKeyEnter = async (key) => {
+    listProviders.DROPMOCK.apiKey = key || dropMockKey;
+    setPreKeyDropMock(key || dropMockKey);
+    await fetchItems({ source: activeBtn });
+  };
+
   const { getInputProps } = useDropzone({
     accept: mediaConstants.ACCEPTED_MEDIA_TYPES,
     onDrop,
@@ -540,6 +570,14 @@ const Library = observer((props) => {
                 )
             }
             </div>
+            {isDropMock && (
+            <FormTextField
+              value={dropMockKey}
+              onEnter={onKeyEnter}
+              onChange={setDropMockKey}
+              placeholder="Enter your DropMock Fusion key here and press return"
+            />
+            )}
             <div className="library__block">
               {
               activeBtn !== LIBRARY_KEYS.DROPMOCK && (
@@ -584,7 +622,7 @@ const Library = observer((props) => {
 
         <div className="library__row library__row-second">
           {renderSidebar()}
-          {isInitialLoading
+          { isInitialLoading
             ? (
               <div className="library__items">
                 <CircleLoader
@@ -595,7 +633,7 @@ const Library = observer((props) => {
                 />
               </div>
             )
-            : (
+            : (isRenderContent && (
               <LibraryContent
                 activeItem={activeItem}
                 items={items}
@@ -611,7 +649,7 @@ const Library = observer((props) => {
                 type={activeTab}
                 volume={volume}
               />
-            )}
+            ))}
         </div>
       </div>
 
