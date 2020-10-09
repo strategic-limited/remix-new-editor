@@ -1,5 +1,7 @@
 import requestCreator from '../../lib/requestCreator';
 
+import { perPage as defaultPerPage } from '../../lib/constants/library';
+
 export default class BaseStore {
   currentUser = null;
 
@@ -17,7 +19,7 @@ export default class BaseStore {
     this.currentUser = currentUser;
   }
 
-  getList = ({ page = 1, query = '', perPage, params, path, orderBy, filter }) => {
+  getList = ({ page = 1, query = '', perPage = defaultPerPage, params, path, orderBy, filter }) => {
     const urlParams = new URLSearchParams({
       page,
       perPage,
@@ -43,5 +45,19 @@ export default class BaseStore {
           'on-behalf': this.currentUser.id,
         },
       });
+  }
+
+  getAndUpdateList = async (props = {}) => {
+    const { list, perPage, get = this.getList, getProps = {} } = props;
+    list.updateOption('isLoading', true);
+    const response = await get({ ...list, ...getProps });
+    const items = list.page === 1 ? response : [...list.items, ...response];
+    const hasMoreData = response.length === (perPage || defaultPerPage);
+    list.updateOptions({
+      items,
+      hasMoreData,
+      page: list.page + 1,
+      isLoading: false,
+    });
   }
 }

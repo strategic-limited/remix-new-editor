@@ -11,10 +11,17 @@ import DropmockProvider from '../../lib/utils/media/DropmockProvider';
 import RemoteMediaProvider from '../../lib/utils/media/RemoteMediaProvider';
 
 import { ASSET_TYPES, REMOTE_ASSET_TYPES } from '../../lib/constants/media';
-import { LIBRARY_KEYS, libraryProviders, perPage } from '../../lib/constants/library';
+import {
+  LIBRARY_KEYS,
+  LIBRARY_TABS,
+  libraryProviders,
+  perPage,
+  tabItems,
+} from '../../lib/constants/library';
 import { FEATURES } from '../../lib/constants/features';
 import MediaTypeDetector from '../../lib/utils/mediaTypeDetector';
 import config from '../../config/config';
+// import List from '../../lib/utils/List';
 
 export default class Media extends BaseStore {
   @observable providersConfiguration = null;
@@ -31,6 +38,19 @@ export default class Media extends BaseStore {
 
   @observable mediaTypeDetector;
 
+//   // media tabs
+//   @observable videos = new List();
+//
+//   @observable images = new List();
+//
+//   @observable audio = new List();
+//
+//   //todo update it
+//   @observable voices = new List({ route: '' });
+// //todo update it
+//   @observable templates = new List({ route: '' });
+
+
   getProvider = (providerName, assetType) => {
     try {
       return this.providers[providerName][assetType];
@@ -39,9 +59,13 @@ export default class Media extends BaseStore {
     }
   };
 
+  getActiveList = (name) => {
+    const tabSettings = tabItems[name];
+    return (tabSettings && this[tabSettings.listName]) || {};
+  };
+
   getAssets = async ({ providerName, assetType, perPage: customPerPage, page = 1, query = '', filter }) => {
     const provider = this.getProvider(providerName, ASSET_TYPES[assetType] || assetType);
-
     try {
       const data = await provider.getAssets({
         page,
@@ -52,7 +76,7 @@ export default class Media extends BaseStore {
           'on-behalf': this.currentUser.id,
         },
       });
-      return data;
+      return data || [];
     } catch (e) {
       console.error(e);
     }

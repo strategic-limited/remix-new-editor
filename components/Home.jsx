@@ -9,7 +9,7 @@ import hotkeys from 'hotkeys-js';
 import Loader from './common/Loader';
 import Canvas from './Canvas';
 import Timeline from './Timeline';
-import Library from './media/Library';
+import Library from './media/tabs/Library';
 import BlendModeLibrary from './media/BlendModeLibrary';
 import Stickers from './media/Stickers';
 import LowerThirds from './media/LowerThirds';

@@ -349,7 +349,7 @@ button.library__tab {
 }
 
 .library__items {
-  @include tiny-scrollbar;
+  //@include tiny-scrollbar;
   display: flex;
   flex-wrap: wrap;
   align-content: flex-start;

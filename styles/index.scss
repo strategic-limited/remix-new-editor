@@ -103,3 +103,7 @@
   width: 100%;
   justify-content: flex-end;
 }
+
+.scrollable {
+  @include tiny-scrollbar;
+}
