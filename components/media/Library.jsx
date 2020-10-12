@@ -126,7 +126,7 @@ const Library = observer((props) => {
     }
   }, [isLoading, setActiveTab]);
 
-  const isRenderContent = React.useMemo(
+  const activeDropMockTab = React.useMemo(
     () => !!((isDropMockTab && preKeyDropMock) || !isDropMockTab), [isDropMockTab, preKeyDropMock]);
 
   useEffect(() => {
@@ -628,7 +628,7 @@ const Library = observer((props) => {
                 />
               </div>
             )
-            : (isRenderContent && (
+            : (activeDropMockTab && (
               <LibraryContent
                 activeItem={activeItem}
                 items={items}
