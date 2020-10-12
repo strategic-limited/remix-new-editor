@@ -15,7 +15,6 @@ import HelpIconComponent from '../HelpIcon';
 const Toolbar = observer(({ items }) => {
   let tooltipTime;
 
-  const { toolbarItem: { id, options }, setToolbarItem, isExpand, isTimelineOpen } = useUIStore();
   const {
     toolbarItem: {
       id, options,
