@@ -14,6 +14,7 @@ const ProviderList = observer((props) => {
     userContentTitle,
     handleButtonClick,
     activeTab,
+    disabled,
   } = props;
 
   return (
@@ -31,6 +32,7 @@ const ProviderList = observer((props) => {
           list && Object.keys(list).map(element => (
             <button
               type="button"
+              disabled={disabled}
               key={list[element].name}
               className={classnames(
                 'library__btn-item',
@@ -68,6 +70,7 @@ ProviderList.propTypes = {
   userContentTitle: PropTypes.string.isRequired,
   handleButtonClick: PropTypes.func.isRequired,
   activeTab: PropTypes.string,
+  disabled: PropTypes.bool,
 };
 
 export default ProviderList;

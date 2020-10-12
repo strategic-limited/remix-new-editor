@@ -582,34 +582,34 @@ const Library = observer((props) => {
 
         <div className="library__row library__row-second">
           {renderSidebar()}
-          {isInitialLoading
-            ? (
-              <div className="library__items">
-                <CircleLoader
-                  size={100}
-                  css={{ margin: 'auto' }}
-                  loading
-                  color={LOADING_COLOR}
-                />
-              </div>
-            )
-            : (
-              <LibraryContent
-                activeItem={activeItem}
-                items={items}
-                onSelect={onSelect}
-                activeBtn={activeBtn}
-                activeTab={activeTab}
-                onDelete={onDelete}
-                onPlay={onPlay}
-                fetchItems={fetchItems}
-                isDisabledUpload={isDisabledUpload}
-                onDrop={onDrop}
-                hasMore={hasMore}
-                type={activeTab}
-                volume={volume}
-              />
-            )}
+          {/*{isInitialLoading*/}
+            {/*? (*/}
+              {/*<div className="library__items">*/}
+                {/*<CircleLoader*/}
+                  {/*size={100}*/}
+                  {/*css={{ margin: 'auto' }}*/}
+                  {/*loading*/}
+                  {/*color={LOADING_COLOR}*/}
+                {/*/>*/}
+              {/*</div>*/}
+            {/*)*/}
+            {/*: (*/}
+              {/*<LibraryContent*/}
+                {/*activeItem={activeItem}*/}
+                {/*items={items}*/}
+                {/*onSelect={onSelect}*/}
+                {/*activeBtn={activeBtn}*/}
+                {/*activeTab={activeTab}*/}
+                {/*onDelete={onDelete}*/}
+                {/*onPlay={onPlay}*/}
+                {/*fetchItems={fetchItems}*/}
+                {/*isDisabledUpload={isDisabledUpload}*/}
+                {/*onDrop={onDrop}*/}
+                {/*hasMore={hasMore}*/}
+                {/*type={activeTab}*/}
+                {/*volume={volume}*/}
+              {/*/>*/}
+            {/*)}*/}
         </div>
       </div>
 

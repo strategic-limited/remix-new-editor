@@ -41,6 +41,8 @@ import LibraryVoiceFilter from '../../common/library/LibraryVoiceFilter';
 import List from './List';
 import useList from '../../../lib/utils/useList';
 import ImageElement from '../../common/libraryElements/ImageElement';
+import Sidebar from '../sidebars/Sidebar';
+import SearchInput from './SearchInput';
 
 const Library = React.memo((props) => {
   const { checkValue, setError } = props;
@@ -82,7 +84,22 @@ const Library = React.memo((props) => {
 
   const itemsClassName = React.useMemo(() => `library__items--${activeTab.toLowerCase()}`, [activeTab]);
 
-  useEffect(() => { dispatchList({ type: 'SET_CONTENT', value: 'video' }); }, []);
+  const searchLabel = React.useMemo(() => tabItems[activeTab].search.label, [activeTab]);
+  const searchSubLabel = React.useMemo(() => tabItems[activeTab].search.subLabel, [activeTab]);
+
+  useEffect(() => {
+    dispatchList({ type: 'SET_CONTENT', value: activeTab });
+    dispatchList({ type: 'SET_SOURCE', value: LIBRARY_KEYS.USER });
+    dispatchList({ type: 'SET_LOADING', value: false });
+  }, []);
+
+  useEffect(() => {
+    dispatchList({ type: 'SET_INITIAL' });
+    dispatchList({ type: 'SET_CONTENT', value: activeTab });
+    dispatchList({ type: 'SET_INITIAL_SOURCE', value: list.source || LIBRARY_KEYS.USER });
+    dispatchList({ type: 'SET_LOADING', value: false });
+  }, [activeTab]);
+
 
   // todo update providerName
   const getData = React.useCallback(async () => {
@@ -91,16 +108,15 @@ const Library = React.memo((props) => {
     }
     dispatchList({ type: 'SET_LOADING', value: true });
     const data = await getAssets({
-      providerName: LIBRARY_KEYS.USER,
+      providerName: list.source,
       assetType: activeTab,
       page: list.page,
       query: list.query,
       // filter: list.filter,
-    });
-    dispatchList({ type: 'ADD_ITEMS', value: data || [] });
+    }) || [];
+    dispatchList({ type: 'ADD_ITEMS', value: data });
     dispatchList({ type: 'INCREASE_PAGE' });
-    // dispatchList({ type: 'SET_HAS_MORE', value: data.length === perPage });
-    dispatchList({ type: 'SET_HAS_MORE', value: true });
+    dispatchList({ type: 'SET_HAS_MORE', value: data.length === perPage });
     dispatchList({ type: 'SET_LOADING', value: false });
   },
   [list, getAssets],
@@ -524,6 +540,11 @@ const Library = React.memo((props) => {
   //   openSecondaryModal(WINDOW_TYPES.TEXT_TO_SPEECH);
   // };
 
+  // todo check scroll
+  // todo add dropzone
+  // todo add logic
+  // todo set volume
+
   return (
     <div className={classnames('library', className, { 'big-window': !isTimelineOpen })}>
       <Tabs setActiveTab={setActiveTab} activeTab={activeTab} />
@@ -597,19 +618,29 @@ const Library = React.memo((props) => {
       {/* </div> */}
       {/* </div> */}
       <div className="library__body">
+        <div className="library__row library__row-first">
+          <div className="library__block-wrapper">
+            <div className="library__block">
+              <SearchInput
+                label={searchLabel}
+                subLabel={searchSubLabel}
+                updateQuery={(q) => {
+                  dispatchList({ action: 'SET_QUERY', value: q });
+                }}
+              />
+            </div>
+          </div>
+        </div>
         <div className="library__row library__row-second scrollable">
+          <Sidebar
+            isLoading={list.isLoading}
+            activeTab={activeTab}
+            updateSource={(source) => {
+              dispatchList({ type: 'SET_INITIAL_SOURCE', value: source });
+              dispatchList({ type: 'SET_LOADING', value: false });
+            }}
+          />
           <List list={list} get={getData} className={`library__items ${itemsClassName}`} />
-          {/* <InfiniteScroll */}
-          {/* pageStart={1} */}
-          {/* loadMore={getData} */}
-          {/* hasMore={list.hasMoreData} */}
-          {/* loader={<LibrarySpinner />} */}
-          {/* useWindow={false} */}
-          {/* > */}
-          {/* {list.items.map((item, idx) => ( */}
-          {/* <ImageElement item={item} key={idx} /> */}
-          {/* ))} */}
-          {/* </InfiniteScroll> */}
         </div>
       </div>
 
