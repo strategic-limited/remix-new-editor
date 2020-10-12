@@ -73,7 +73,7 @@ const Library = observer((props) => {
   const { video360Enabled, isSuperAdmin } = userStore;
 
   // =============== STATE ===============
-  const [isDropMock, setDropMock] = useState(false);
+  const [isDropMockTab, setDropMockTab] = useState(false);
   const [dropMockKey, setDropMockKey] = useState();
   const [preKeyDropMock, setPreKeyDropMock] = useState();
 
@@ -126,13 +126,8 @@ const Library = observer((props) => {
     }
   }, [isLoading, setActiveTab]);
 
-  const isRenderContent = React.useMemo(() => {
-    if ((isDropMock && preKeyDropMock) || !isDropMock) {
-      return true;
-    } else if (isDropMock && !preKeyDropMock) {
-      return false;
-    }
-  }, [isDropMock, preKeyDropMock]);
+  const isRenderContent = React.useMemo(
+    () => !!((isDropMockTab && preKeyDropMock) || !isDropMockTab), [isDropMockTab, preKeyDropMock]);
 
   useEffect(() => {
     async function fetchData() {
@@ -171,13 +166,13 @@ const Library = observer((props) => {
 
   const handleButtonClick = React.useCallback(async (element) => {
     if (element === LIBRARY_KEYS.DROPMOCK) {
-      setDropMock(true);
+      setDropMockTab(true);
       if (isSuperAdmin) {
         setDropMockKey(listProviders.DROPMOCK.apiKey);
         await onKeyEnter(listProviders.DROPMOCK.apiKey);
       }
     } else {
-      setDropMock(false);
+      setDropMockTab(false);
     }
     if (!isLoading) {
       setActiveBtn(element);
@@ -200,7 +195,7 @@ const Library = observer((props) => {
     if (isLoading) {
       return;
     }
-    if (isDropMock && !dropMockKey) {
+    if (isDropMockTab && !dropMockKey) {
       return;
     }
     setIsLoading(true);
@@ -570,7 +565,7 @@ const Library = observer((props) => {
                 )
             }
             </div>
-            {isDropMock && (
+            {isDropMockTab && (
             <FormTextField
               value={dropMockKey}
               onEnter={onKeyEnter}
