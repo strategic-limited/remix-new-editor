@@ -6,25 +6,12 @@ import DialogContent from '@material-ui/core/DialogContent';
 
 import useModalStore from '../hooks/useModalStore';
 import SettingsHeader from '../settings/SettingsHeader';
-import { ASSET_TYPES } from '../../lib/constants/media';
 
 const ModalContainer = observer(() => {
   const modalStore = useModalStore();
   const { modalIds, modals, closeModal, updateHeader, updateClassName, options } = modalStore;
 
   const modalsToShow = modals.filter(m => modalIds.has(m.id));
-
-  const [modalClass, setModalClass] = React.useState('modal-container__content');
-
-  React.useMemo(() => {
-    if (options.item) {
-      if (options.item.kind === ASSET_TYPES.IMAGE || ASSET_TYPES.VIDEO) {
-        setModalClass('modal-container__media-content');
-      } else {
-        setModalClass('modal-container__content');
-      }
-    }
-  }, [options.item]);
 
   return modalsToShow.map(({
     id,
@@ -55,7 +42,7 @@ const ModalContainer = observer(() => {
         {...props}
       >
         <SettingsHeader {...headerProps} />
-        <DialogContent className={classnames(modalClass, className)}>
+        <DialogContent className={classnames('modal-container__content', className)}>
           <ModalComponent
             options={options}
             handleClose={close}
