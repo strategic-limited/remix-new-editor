@@ -16,7 +16,6 @@ label.settings-panel-text {
 
 .settings-input-box {
   display: flex;
-  justify-content: center;
   align-items: center;
   margin-bottom: 1.4rem;
 }
@@ -35,6 +34,7 @@ label.settings-panel-text {
   justify-content: space-between;
   flex-direction: row !important;
   align-items: center;
+  width: 100%;
 
   label,
   p {
