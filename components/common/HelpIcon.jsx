@@ -31,12 +31,12 @@ const HelpIconComponent = memo((props) => {
     setOpenCloud(!openCloud);
   };
 
-  const handleTooltipMouseEnter = () => {
+  const handleTooltipMouseEnter = (event) => {
     event.stopPropagation();
     tooltipTime = setTimeout(
       () => setOpenCloud(true), 1000,
     );
-  }
+  };
 
   const handleTooltipMouseLeave = () => {
     clearTimeout(tooltipTime);

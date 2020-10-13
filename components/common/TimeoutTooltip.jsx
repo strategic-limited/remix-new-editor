@@ -14,7 +14,6 @@ const TimeoutTooltip = (props) => {
     isTop,
     isTimeline,
     isProduce,
-    withIcon,
   } = props;
 
   const [tooltip, setTooltip] = useState(false);
