@@ -68,9 +68,9 @@ const Basic = ({ values, fields, onChange, element }) => {
 
   const zoomMaxValue = useMemo(() => {
     if (values.type === GOOGLE_MAP_VALUES.STREETVIEW) {
-      return fields.zoom.maxStreetViewValue;
+      return fields?.zoom?.maxStreetViewValue;
     } else {
-      return fields.zoom.maxValue;
+      return fields?.zoom?.maxValue;
     }
   }, [values.type]);
 
