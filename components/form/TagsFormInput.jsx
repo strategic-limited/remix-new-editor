@@ -15,6 +15,7 @@ const TagsFormInput = ({ value = [], onChange, className, placeholder, label, la
         {isTooltip && (
           <HelpIconComponent
             isInput
+            mouseEntered
             message={tooltipMessage}
           />
         )}

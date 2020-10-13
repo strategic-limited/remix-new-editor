@@ -4,6 +4,8 @@ import HelpIcon from '@material-ui/icons/Help';
 import PropTypes from '../../lib/PropTypes';
 
 const HelpIconComponent = memo((props) => {
+  let tooltipTime;
+
   const {
     message,
     noPadding,
@@ -27,6 +29,18 @@ const HelpIconComponent = memo((props) => {
   const handleClickOnIcon = (event) => {
     event.stopPropagation();
     setOpenCloud(!openCloud);
+  };
+
+  const handleTooltipMouseEnter = () => {
+    event.stopPropagation();
+    tooltipTime = setTimeout(
+      () => setOpenCloud(true), 1000,
+    );
+  }
+
+  const handleTooltipMouseLeave = () => {
+    clearTimeout(tooltipTime);
+    setOpenCloud(false);
   };
 
   const messageCloud = (msg) => (
@@ -59,8 +73,8 @@ const HelpIconComponent = memo((props) => {
               {mouseEntered ? (
                 <HelpIcon
                   className={`help-icon__icon help-icon__icon-${whiteIcon ? 'white' : 'gray'}`}
-                  onMouseEnter={handleClickOnIcon}
-                  onMouseLeave={() => setOpenCloud(false)}
+                  onMouseEnter={handleTooltipMouseEnter}
+                  onMouseLeave={handleTooltipMouseLeave}
                 />
               ) : (
                 <HelpIcon

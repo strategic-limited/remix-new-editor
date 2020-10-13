@@ -123,6 +123,7 @@ const SettingPanel = observer(() => {
             <p className="settings-panel-text">Allow</p>
             <HelpIconComponent
               isText
+              mouseEntered
               padding="0 1.56rem 0 0"
               message={produceTooltips.allow}
             />
@@ -186,6 +187,7 @@ const SettingPanel = observer(() => {
               />
               <HelpIconComponent
                 height={45}
+                mouseEntered
                 isText
                 message={produceTooltips.thumbnailUpload}
                 padding="0 2.18rem 0 0"
