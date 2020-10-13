@@ -53,7 +53,7 @@ const HelpIconComponent = memo((props) => {
               className={isInput && 'help-icon__input'}
               style={{
                 height: noPadding ? '35px' : `${height}px`,
-                padding: padding,
+                padding,
               }}
             >
               {mouseEntered ? (

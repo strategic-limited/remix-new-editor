@@ -2,8 +2,19 @@ import React, { useState } from 'react';
 import PropTypes from 'prop-types';
 import HelpIconComponent from './HelpIcon';
 
-const TimeoutTooltip = ({ children, message, className, isLeft, isBottom, isTop, isTimeline, isProduce }) => {
+const TimeoutTooltip = (props) => {
   let tooltipTime;
+
+  const {
+    children,
+    message,
+    className,
+    isLeft,
+    isBottom,
+    isTop,
+    isTimeline,
+    isProduce,
+  } = props;
 
   const [tooltip, setTooltip] = useState(false);
 

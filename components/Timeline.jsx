@@ -14,11 +14,10 @@ import PlayButton from './common/timeline/PlayButton';
 import PlusButton from './common/timeline/PlusButton';
 import PlayTime from './common/timeline/PlayTime';
 import PopcornElements from './common/timeline/PopcornElements';
-import HelpIconComponent from './common/HelpIcon';
+import TimeoutTooltip from './common/TimeoutTooltip';
 
 import rulerIcon from '../public/static/svgImages/common/ruler.svg';
 import { mainTooltips } from '../lib/constants/tooltips';
-import TimeoutTooltip from "./common/TimeoutTooltip";
 
 const Timeline = observer(() => {
   const ref = useRef(null);
