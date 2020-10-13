@@ -15,6 +15,11 @@ const HelpIconComponent = memo((props) => {
     noIcon,
     onParentMouseEntered,
     isBottom,
+    isTimeline,
+    isText,
+    padding,
+    isInput,
+    isProduce,
   } = props;
 
   const [openCloud, setOpenCloud] = useState(false);
@@ -27,10 +32,13 @@ const HelpIconComponent = memo((props) => {
   const messageCloud = (msg) => (
     <div
       className={`
-                help-icon__window help-icon__window-${isLeft ? 'right' : 'left'}
-                help-icon__window-${isTop ? 'top' : 'normal'}
-                help-icon__window-${isBottom && 'bottom'}
-              `}
+        help-icon__window help-icon__window-${isLeft ? 'right' : 'left'}
+        help-icon__window help-icon__window-${isTimeline && 'timeline'}
+        help-icon__window-${isTop ? 'top' : 'normal'}
+        ${isBottom && 'help-icon__window-bottom'}
+        ${isText && 'help-icon__window-text'}
+        ${isProduce && 'help-icon__window-produce'}
+      `}
     >
       {msg}
     </div>
@@ -42,19 +50,21 @@ const HelpIconComponent = memo((props) => {
         <div className="help-icon" style={{ padding: noPadding ? 0 : undefined }}>
           <ClickOutsideListener onClickOutside={() => setOpenCloud(false)}>
             <div
+              className={isInput && 'help-icon__input'}
               style={{
                 height: noPadding ? '35px' : `${height}px`,
+                padding,
               }}
             >
               {mouseEntered ? (
                 <HelpIcon
-                  className={`help-icon__icon help-icon__icon-${whiteIcon ? 'white' : 'red'}`}
+                  className={`help-icon__icon help-icon__icon-${whiteIcon ? 'white' : 'gray'}`}
                   onMouseEnter={handleClickOnIcon}
                   onMouseLeave={() => setOpenCloud(false)}
                 />
               ) : (
                 <HelpIcon
-                  className={`help-icon__icon help-icon__icon-${whiteIcon ? 'white' : 'red'}`}
+                  className={`help-icon__icon help-icon__icon-${whiteIcon ? 'white' : 'gray'}`}
                   onClick={handleClickOnIcon}
                 />
               )}
@@ -82,6 +92,11 @@ HelpIconComponent.propTypes = {
   noIcon: PropTypes.bool,
   onParentMouseEntered: PropTypes.bool,
   isBottom: PropTypes.bool,
+  isTimeline: PropTypes.bool,
+  isText: PropTypes.bool,
+  padding: PropTypes.string,
+  isInput: PropTypes.bool,
+  isProduce: PropTypes.bool,
 };
 
 export default HelpIconComponent;
