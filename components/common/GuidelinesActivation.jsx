@@ -10,7 +10,7 @@ import FieldBuilder from '../form/FieldBuilder';
 
 import guidelinesIcon from '../../public/static/svgImages/guidlines.svg';
 import { mainTooltips } from '../../lib/constants/tooltips';
-import TimeoutTooltip from "./TimeoutTooltip";
+import TimeoutTooltip from './TimeoutTooltip';
 
 const GuidelinesActivation = observer(({ marginLeft }) => {
   const { hasGuidLines, setGuideLines } = useUIStore();
