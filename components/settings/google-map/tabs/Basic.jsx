@@ -52,27 +52,25 @@ const Basic = ({ values, fields, onChange, element }) => {
   }, [values[popcornConstants.TRANSITION]]);
 
   const zoomValue = useMemo(() => {
-    if (values.type === GOOGLE_MAP_VALUES.STREETVIEW && values.zoom === undefined) {
-      onChange({ zoom: GOOGLE_MAP_CONSTANTS.DEFAULT_STREETVIEW_ZOOM_VALUE });
-      return GOOGLE_MAP_CONSTANTS.DEFAULT_STREETVIEW_ZOOM_VALUE;
-    } else if (values.type === GOOGLE_MAP_VALUES.STREETVIEW
-      && values.zoom > GOOGLE_MAP_CONSTANTS.MAX_STREETVIEW_ZOOM_VALUE) {
-      onChange({ zoom: GOOGLE_MAP_CONSTANTS.MAX_STREETVIEW_ZOOM_VALUE });
-      return GOOGLE_MAP_CONSTANTS.MAX_STREETVIEW_ZOOM_VALUE;
-    } else if (values.type !== GOOGLE_MAP_VALUES.STREETVIEW && values.zoom === undefined) {
-      return fields.zoom.default;
-    } else {
+    const zoomIsExist = values.zoom !== undefined;
+    if (values.type !== GOOGLE_MAP_VALUES.STREETVIEW) {
+      return zoomIsExist ? values.zoom : fields.zoom.default;
+    }
+    if (zoomIsExist && values.zoom <= GOOGLE_MAP_CONSTANTS.MAX_STREETVIEW_ZOOM_VALUE) {
       return values.zoom;
     }
+
+    const zValue = zoomIsExist
+      ? GOOGLE_MAP_CONSTANTS.MAX_STREETVIEW_ZOOM_VALUE
+      : GOOGLE_MAP_CONSTANTS.DEFAULT_STREETVIEW_ZOOM_VALUE;
+    onChange({ zoom: zValue, type: GOOGLE_MAP_VALUES.STREETVIEW });
+    return zValue;
   }, [values.zoom, values.type]);
 
-  const zoomMaxValue = useMemo(() => {
-    if (values.type === GOOGLE_MAP_VALUES.STREETVIEW) {
-      return fields?.zoom?.maxStreetViewValue;
-    } else {
-      return fields?.zoom?.maxValue;
-    }
-  }, [values.type]);
+  const zoomMaxValue = useMemo(() => (
+    values.type === GOOGLE_MAP_VALUES.STREETVIEW
+      ? fields.zoom.maxStreetViewValue : fields.zoom.maxValue
+  ), [values.type]);
 
   return (
     <Fragment>
