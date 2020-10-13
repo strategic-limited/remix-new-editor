@@ -5,7 +5,6 @@ import SVGInline from 'react-svg-inline';
 import generatorImg from '../../../public/static/images/generator.svg';
 import HelpIconComponent from '../../common/HelpIcon';
 import { mainTooltips } from '../../../lib/constants/tooltips';
-import TimeoutTooltip from "../../common/TimeoutTooltip";
 
 export default function InitialModalContent({ accept, decline }) {
   return (
