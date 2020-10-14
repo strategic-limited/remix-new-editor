@@ -6,6 +6,7 @@ import DialogContent from '@material-ui/core/DialogContent';
 
 import useModalStore from '../hooks/useModalStore';
 import SettingsHeader from '../settings/SettingsHeader';
+import { ASSET_TYPES } from '../../lib/constants/media';
 
 const ModalContainer = observer(() => {
   const modalStore = useModalStore();
@@ -34,7 +35,7 @@ const ModalContainer = observer(() => {
       <Dialog
         key={id}
         fullWidth={false}
-        // maxWidth={maxWidth}
+        maxWidth={options.activeTab === ASSET_TYPES.IMAGE.toUpperCase() ? 'xl' : 'sm'}
         open
         onClose={close}
         aria-labelledby="max-width-dialog-title"
