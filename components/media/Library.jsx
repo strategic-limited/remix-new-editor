@@ -325,6 +325,7 @@ const Library = observer((props) => {
       setIsDisabledUpload(true);
       Promise.all(files.map(async data => {
         const [, extension] = data.type.split('/');
+        console.log('DATA: ', data);
         if (extension === 'webm') {
           const convertedFile = await convertWebmToMp4(data);
           convertedFile.forEach(file => downloadBlob(file.data, `${file.name.split('.')[0]}.mp4`, 'video/mp4'));
@@ -469,8 +470,8 @@ const Library = observer((props) => {
     console.log('File: ', file);
     const [name] = file.name.split('.');
     workerClient.inputFile = file;
-    workerClient.runCommand(`-q:a 0 -strict -2 -vcodec libx264 ${name}.mp4`, 536870912);
-
+    workerClient.runCommand(`-s 640x480 -codec:v libx264 -bf 1 -b:v 1M -mbd 2 -g 300 -flags cgop -acodec aac ${name}.mp4`, 536870912);'-s 640x480 -codec:v libx264 -bf 1 -b:v 1M -mbd 2 -g 300 -flags cgop -acodec copy video.avi'
+//-b:v 2M libx264
     workerClient.on('onReady', () => console.log('ffmpeg ready'));
     workerClient.on('onStdout', msg => {
       console.info(msg);

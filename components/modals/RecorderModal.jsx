@@ -5,8 +5,6 @@ import { ClipLoader } from 'react-spinners';
 import WaveSurfer from 'wavesurfer.js';
 import MicrophonePlugin from 'wavesurfer.js/dist/plugin/wavesurfer.microphone';
 import getBlobDuration from 'get-blob-duration';
-import workerClient from 'ffmpeg-webworker';
-
 
 import 'recordrtc';
 import 'videojs-wavesurfer-dealiased/dist/videojs.wavesurfer.min';
@@ -22,21 +20,18 @@ import { LIBRARY_TABS } from '../../lib/constants/library';
 import { RECORDER_TYPES, RECORDER_VIDEOJS_CONFIG } from '../../lib/constants/recorder';
 import { showError } from '../../lib/services/alertService';
 
-// const ffmpeg = require('ffmpeg.js/ffmpeg-mp4.js');
-
 WaveSurfer.microphone = MicrophonePlugin;
 
 const EXTENSIONS_MAP = {
-  [RECORDER_TYPES.AUDIO]: 'mp3',
-  [RECORDER_TYPES.CAMERA]: 'mp4',
-  [RECORDER_TYPES.SCREEN]: 'mp4',
+  [RECORDER_TYPES.AUDIO]: 'aac',
+  [RECORDER_TYPES.CAMERA]: 'webm',
+  [RECORDER_TYPES.SCREEN]: 'webm',
 };
 
 const timeOut = 3000;
 
 export default observer(({ options: { type, useAudio }, handleClose }) => {
   const mute = useRef(false);
-
   const {
     uploadMedia,
     storeAsset,
@@ -52,51 +47,6 @@ export default observer(({ options: { type, useAudio }, handleClose }) => {
   const [isLoading, setIsLoading] = useState(false);
   const playerRef = React.useRef(null);
   const videoRef = React.useRef(null);
-  //= ===================
-
-  const convertWebmToMp4 = (file) => new Promise((resolve) => {
-    // const [name] = file.name.split('.');
-    console.log(file);
-    workerClient.inputFile = file;
-    workerClient.runCommand('-c:v copy -c:a copy -map 0:v:0 -map 1:a:0 -shortest new_source.mp4');
-
-    workerClient.on('onReady', () => console.log('ffmpeg ready'));
-    workerClient.on('onStdout', msg => {
-      console.info(msg);
-    });
-    workerClient.on('onFileReceived', msg => console.log(msg));
-    workerClient.on('onDone', data => {
-      console.info(data);
-      resolve(data);
-    });
-  });
-
-  const downloadURL = (data, fileName) => {
-    const a = document.createElement('a');
-    a.href = data;
-    a.download = fileName;
-    document.body.appendChild(a);
-    a.style.display = 'none';
-    a.click();
-    a.remove();
-  };
-
-  // eslint-disable-next-line no-unused-vars
-  const downloadBlob = (data, fileName, mimeType) => {
-    console.log('DATA:', data);
-    const blob = new Blob([data], {
-      type: mimeType,
-    });
-    console.log('BLOB: ', blob);
-    const url = window.URL.createObjectURL(blob);
-
-    downloadURL(url, fileName);
-
-    setTimeout(() => window.URL.revokeObjectURL(url), 1000);
-  };
-
-  //= ===================
-
   let { current: player } = playerRef;
 
   const config = React.useMemo(
@@ -132,7 +82,7 @@ export default observer(({ options: { type, useAudio }, handleClose }) => {
         if (mute.current) {
           player.volume(0);
         }
-        setSaveOptionsVisible(true);
+        // setSaveOptionsVisible(true);
       });
 
       player.on('error', (element, error) => {
@@ -143,8 +93,13 @@ export default observer(({ options: { type, useAudio }, handleClose }) => {
       player.on('deviceError', () => {
         showError(`Recording device error, code ${player.deviceErrorCode}`);
       });
-      player.on('startConvert', function() {    console.log('started converting!');});
-      player.on('finishConvert', () => { console.log('finished converting: ', player.convertedData)});
+      player.on('startConvert', () => {
+        console.log('started converting!');
+      });
+      player.on('finishConvert', () => {
+        setSaveOptionsVisible(true);
+        console.log('finished converting: ', player.convertedData);
+      });
     }
   }, [videoRef, useAudio, type, config]);
 
@@ -160,7 +115,6 @@ export default observer(({ options: { type, useAudio }, handleClose }) => {
     if (!player) {
       return;
     }
-    console.log(player.record());
     player.record().saveAs({
       [type === RECORDER_TYPES.AUDIO
         ? RECORDER_TYPES.AUDIO : RECORDER_TYPES.CAMERA]: `${type}.${EXTENSIONS_MAP[type]}`,
@@ -192,16 +146,14 @@ export default observer(({ options: { type, useAudio }, handleClose }) => {
   }, [player]);
 
   const handleConvertAndDownload = React.useCallback(async () => {
-    if (!player.recordedData) {
-      return;
+    if (!player.convertedData) {
+
     }
-
-    console.log('P_RECORDED DATA:', player.recordedData);
-    console.log('PLAYER_RECORD:', player.record());
-    console.log('PLAYER:', player);
-
-    const convertedFile = await convertWebmToMp4(player.recordedData);
-    console.log(convertedFile);
+    // toDo: IMPLEMENT INEGRATION WITH AWS (LAMBDA FFMPEG basic logic - ready), set up for prod!
+    // console.log('P_RECORDED DATA:', player.recordedData);
+    // console.log('PLAYER_RECORD:', player.record());
+    // console.log('PLAYER:', player);
+    // console.log('DURATION:', player.convertedData);
   }, [player]);
 
   const handleClick = useCallback(() => {
