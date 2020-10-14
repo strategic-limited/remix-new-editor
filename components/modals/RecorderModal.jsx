@@ -147,7 +147,7 @@ export default observer(({ options: { type, useAudio }, handleClose }) => {
 
   const handleConvertAndDownload = React.useCallback(async () => {
     if (!player.convertedData) {
-
+      return;
     }
     // toDo: IMPLEMENT INEGRATION WITH AWS (LAMBDA FFMPEG basic logic - ready), set up for prod!
     // console.log('P_RECORDED DATA:', player.recordedData);
