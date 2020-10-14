@@ -45,6 +45,7 @@ const SearchInput = ({ label, subLabel, updateQuery }) => {
 SearchInput.propTypes = {
   label: PropTypes.string,
   subLabel: PropTypes.string,
+  defaultValue: PropTypes.string,
   updateQuery: PropTypes.func.isRequired,
 };
 

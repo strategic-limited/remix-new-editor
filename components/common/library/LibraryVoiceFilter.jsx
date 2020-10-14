@@ -13,17 +13,17 @@ import {
 
 import FormSelect from '../../form/FormSelect';
 import FormRadioButton from '../../form/FormRadioButton';
+import { LIBRARY_KEYS } from '../../../lib/constants/library';
 
 const LibraryVoiceFilter = React.memo((props) => {
   const {
-    language,
-    setLanguage,
-    voice,
-    setVoice,
-    voiceType,
-    setVoiceType,
-    fetchItems,
+    setFilter,
+    source,
   } = props;
+
+  const [language, setLanguage] = useState(null);
+  const [voice, setVoice] = useState(null);
+  const [voiceType, setVoiceType] = useState(null);
 
   const [isDisabledInput, setIsDisabledInput] = useState(true);
 
@@ -31,6 +31,21 @@ const LibraryVoiceFilter = React.memo((props) => {
     { label: 'All', value: null },
     ...LANGUAGES,
   ];
+
+  const isPersonalize = React.useMemo(() => source === LIBRARY_KEYS.PERSONALIZED_VOICE, [source]);
+
+  const updateFilter = React.useCallback(() => {
+    const filter = {};
+    if (isPersonalize) {
+      filter['extra.fallbackValue'] = { $exists: true };
+    }
+    if (language) {
+      filter['extra.language'] = language;
+      filter['extra.voice'] = voice;
+      filter['extra.engine'] = voiceType;
+    }
+    setFilter(filter);
+  }, [isPersonalize, language, voice, voiceType]);
 
   const [selectedVoices, setSelectedVoices] = useState(VOICES[LANGUAGES_VALUES.ENUS_STANDART]);
 
@@ -92,51 +107,46 @@ const LibraryVoiceFilter = React.memo((props) => {
   }, [language]);
 
   return (
-    <div className="library-voice-filter">
-      <div className="library-voice-filter__block">
-        <div className="library-voice-filter__cell">
-          <FormSelect
-            label="Language"
-            items={languagesList}
-            className="text-to-speech__select"
-            value={language}
-            onChange={onLanguageSelect}
-          />
-        </div>
-        <div className="library-voice-filter__cell">
-          <FormSelect
-            label="Voice"
-            items={selectedVoices}
-            className="text-to-speech__select"
-            value={voice}
-            onChange={onVoiceSelect}
-            disabled={isDisabledInput}
-          />
-        </div>
-      </div>
+        <div className="library-voice-filter">
+          <div className="library-voice-filter__block">
+            <div className="library-voice-filter__cell">
+              <FormSelect
+                label="Language"
+                items={languagesList}
+                className="text-to-speech__select"
+                value={language}
+                onChange={onLanguageSelect}
+              />
+            </div>
+            <div className="library-voice-filter__cell">
+              <FormSelect
+                label="Voice"
+                items={selectedVoices}
+                className="text-to-speech__select"
+                value={voice}
+                onChange={onVoiceSelect}
+                disabled={isDisabledInput}
+              />
+            </div>
+          </div>
 
-      <div className="library-voice-filter__types">
-        <FormRadioButton
-          items={itemsRadio}
-          groupName="groupName"
-          value={voiceType}
-          onChange={setVoiceType}
-        />
-      </div>
+          <div className="library-voice-filter__types">
+            <FormRadioButton
+              items={itemsRadio}
+              groupName="groupName"
+              value={voiceType}
+              onChange={setVoiceType}
+            />
+          </div>
 
-      <button className="library-voice-filter__btn" onClick={fetchItems}>Filter</button>
-    </div>
+          <button className="library-voice-filter__btn" onClick={updateFilter}>Filter</button>
+        </div>
   );
 });
 
 LibraryVoiceFilter.propTypes = {
-  language: PropTypes.string,
-  voice: PropTypes.string,
-  voiceType: PropTypes.string,
-  setLanguage: PropTypes.func.isRequired,
-  setVoice: PropTypes.func.isRequired,
-  setVoiceType: PropTypes.func.isRequired,
-  fetchItems: PropTypes.func.isRequired,
+  setFilter: PropTypes.func.isRequired,
+  source: PropTypes.string.isRequired,
 };
 
 export default LibraryVoiceFilter;

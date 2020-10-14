@@ -106,7 +106,7 @@ const Library = observer((props) => {
       setUpdateElementInLibrary();
     }
     if (libraryItemsForDelete.length) {
-      bulkDeleteItems(true);
+      bulkDeleteItems();
     }
   }, []);
 
@@ -538,33 +538,7 @@ const Library = observer((props) => {
                 )
             }
             </div>
-            <div className="library__block">
-              {
-              activeBtn !== LIBRARY_KEYS.DROPMOCK && (
-                <Fragment>
-                  <input
-                    className="library__search"
-                    type="text"
-                    value={query}
-                    ref={inputRef}
-                    onChange={e => setQuery(e.target.value)}
-                    onKeyDown={handleSearch}
-                  />
-                  {!query && (
-                    <button
-                      className="library__placeholder"
-                      onClick={handleSetFocus}
-                    >
-                      <div>
-                        {tabItems[activeTab].search.label}
-                        <span>{tabItems[activeTab].search.subLabel}</span>
-                      </div>
-                    </button>
-                  )}
-                </Fragment>
-              )
-            }
-            </div>
+            <div className="library__block" />
             {(activeTab === LIBRARY_KEYS.PERSONALIZED_VOICE || activeTab === LIBRARY_KEYS.VOICE)
             && (
               <LibraryVoiceFilter
@@ -582,34 +556,34 @@ const Library = observer((props) => {
 
         <div className="library__row library__row-second">
           {renderSidebar()}
-          {/*{isInitialLoading*/}
-            {/*? (*/}
-              {/*<div className="library__items">*/}
-                {/*<CircleLoader*/}
-                  {/*size={100}*/}
-                  {/*css={{ margin: 'auto' }}*/}
-                  {/*loading*/}
-                  {/*color={LOADING_COLOR}*/}
-                {/*/>*/}
-              {/*</div>*/}
-            {/*)*/}
-            {/*: (*/}
-              {/*<LibraryContent*/}
-                {/*activeItem={activeItem}*/}
-                {/*items={items}*/}
-                {/*onSelect={onSelect}*/}
-                {/*activeBtn={activeBtn}*/}
-                {/*activeTab={activeTab}*/}
-                {/*onDelete={onDelete}*/}
-                {/*onPlay={onPlay}*/}
-                {/*fetchItems={fetchItems}*/}
-                {/*isDisabledUpload={isDisabledUpload}*/}
-                {/*onDrop={onDrop}*/}
-                {/*hasMore={hasMore}*/}
-                {/*type={activeTab}*/}
-                {/*volume={volume}*/}
-              {/*/>*/}
-            {/*)}*/}
+          {/* {isInitialLoading */}
+          {/* ? ( */}
+          {/* <div className="library__items"> */}
+          {/* <CircleLoader */}
+          {/* size={100} */}
+          {/* css={{ margin: 'auto' }} */}
+          {/* loading */}
+          {/* color={LOADING_COLOR} */}
+          {/* /> */}
+          {/* </div> */}
+          {/* ) */}
+          {/* : ( */}
+          {/* <LibraryContent */}
+          {/* activeItem={activeItem} */}
+          {/* items={items} */}
+          {/* onSelect={onSelect} */}
+          {/* activeBtn={activeBtn} */}
+          {/* activeTab={activeTab} */}
+          {/* onDelete={onDelete} */}
+          {/* onPlay={onPlay} */}
+          {/* fetchItems={fetchItems} */}
+          {/* isDisabledUpload={isDisabledUpload} */}
+          {/* onDrop={onDrop} */}
+          {/* hasMore={hasMore} */}
+          {/* type={activeTab} */}
+          {/* volume={volume} */}
+          {/* /> */}
+          {/* )} */}
         </div>
       </div>
 

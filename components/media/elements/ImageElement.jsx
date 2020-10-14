@@ -3,13 +3,16 @@ import classnames from 'classnames';
 
 import PropTypes from '../../../lib/PropTypes';
 
-const ImageElement = ({ handleSelect, item, className }) => {
+const ImageElement = ({ handleSelect, item, className, renderedActions }) => {
   return (
     <div
       key={item._id || item.url}
       className="library__item"
     >
       <img src={item.preview || item.url} alt={item.title} />
+      <div className="library__item-actions">
+        {renderedActions}
+      </div>
     </div>
   );
 };

@@ -43,6 +43,25 @@ import useList from '../../../lib/utils/useList';
 import ImageElement from '../../common/libraryElements/ImageElement';
 import Sidebar from '../sidebars/Sidebar';
 import SearchInput from './SearchInput';
+import Filter from '../filters/Filter';
+import { CONTENT, SOURCES_WITHOUT_SEARCH } from '../../../lib/constants/lists';
+
+const initialSettings = {
+  volume: 72,
+};
+
+const settingsReduser = (state, action) => {
+  if (!action) {
+    return state;
+  }
+  switch (action.type) {
+    case 'SET_VOLUME': {
+      return { ...state, volume: action.value };
+    }
+    default:
+      return state;
+  }
+};
 
 const Library = React.memo((props) => {
   const { checkValue, setError } = props;
@@ -68,9 +87,9 @@ const Library = React.memo((props) => {
     // uploadMedia,
     // storeAsset,
     // getAssets,
-    // deleteAsset,
-    // libraryItemsForDelete,
-    // setLibraryItemsForDelete,
+    deleteAsset,
+    libraryItemsForDelete,
+    setLibraryItemsForDelete,
     // videoProvidersInfo,
     // imageProvidersInfo,
     // audioProvidersInfo,
@@ -78,7 +97,15 @@ const Library = React.memo((props) => {
     // defaultProvidersInfo,
   } = useMediaStore();
 
+  const {
+    updateElementInLibrary,
+    setUpdateElementInLibrary,
+    openSettings,
+  } = uiStore;
+
   const [list, dispatchList] = useList();
+
+  const [settings, dispatchSettings] = React.useReducer((state, action) => settingsReduser(state, action), initialSettings);
 
   const className = React.useMemo(() => `library-${activeTab.toLowerCase()}`, [activeTab]);
 
@@ -87,6 +114,11 @@ const Library = React.memo((props) => {
   const searchLabel = React.useMemo(() => tabItems[activeTab].search.label, [activeTab]);
   const searchSubLabel = React.useMemo(() => tabItems[activeTab].search.subLabel, [activeTab]);
 
+  const bulkDeleteItems = () => {
+    deleteAsset()
+      .catch(e => showError(`Error while deleting items, ${e.message}`));
+  };
+
   useEffect(() => {
     dispatchList({ type: 'SET_CONTENT', value: activeTab });
     dispatchList({ type: 'SET_SOURCE', value: LIBRARY_KEYS.USER });
@@ -94,14 +126,27 @@ const Library = React.memo((props) => {
   }, []);
 
   useEffect(() => {
+    const q = list.query;
     dispatchList({ type: 'SET_INITIAL' });
     dispatchList({ type: 'SET_CONTENT', value: activeTab });
-    dispatchList({ type: 'SET_INITIAL_SOURCE', value: list.source || LIBRARY_KEYS.USER });
+    dispatchList({ type: 'SET_INITIAL_SOURCE', value: LIBRARY_KEYS.USER });
+    dispatchList({ type: 'SET_QUERY', value: q || '' });
     dispatchList({ type: 'SET_LOADING', value: false });
+    if (libraryItemsForDelete.length) {
+      bulkDeleteItems();
+    }
   }, [activeTab]);
 
+  useEffect(() => () => {
+    if (updateElementInLibrary) {
+      setUpdateElementInLibrary();
+    }
+    if (libraryItemsForDelete.length) {
+      bulkDeleteItems(true);
+    }
+  }, []);
 
-  // todo update providerName
+
   const getData = React.useCallback(async () => {
     if (list.isLoading) {
       return;
@@ -112,7 +157,7 @@ const Library = React.memo((props) => {
       assetType: activeTab,
       page: list.page,
       query: list.query,
-      // filter: list.filter,
+      filter: { ...list.filter },
     }) || [];
     dispatchList({ type: 'ADD_ITEMS', value: data });
     dispatchList({ type: 'INCREASE_PAGE' });
@@ -210,11 +255,45 @@ const Library = React.memo((props) => {
   //   }
   // }, [activeTab, activeBtn, userStore]);
 
-  const handleButtonClick = React.useCallback((element) => {
-    if (!isLoading) {
-      setActiveBtn(element);
+  const onSelect = async (item) => {
+    if (list.isLoading) {
+      return;
     }
-  }, [isLoading]);
+    item.src = item.src || item.url;
+    item.type = MEDIA_TYPES[activeTab];
+    if (activeTab === LIBRARY_TABS.VOICE) {
+      item.type = MEDIA_TYPES.AUDIO;
+    } else {
+      item.type = MEDIA_TYPES[activeTab];
+    }
+
+    if (item.kind === ASSET_TYPES.PERSONALIZED_VOICE) {
+      projectStore.showWarning(TEXT_TO_SPEECH_WARNING.title);
+    }
+
+    if (updateElementInLibrary && activeTab === LIBRARY_TABS.IMAGE) {
+      projectStore.findAndUpdate(updateElementInLibrary, item);
+      openSettings();
+      setUpdateElementInLibrary();
+    } else {
+      setIsLoading(true);
+      setIsInitialLoading(true);
+      try {
+        await projectStore.addElement(item);
+      } catch (e) {
+        setError(e.message);
+      } finally {
+        setIsLoading(false);
+        setIsInitialLoading(false);
+      }
+    }
+  };
+
+  const onDelete = (asset) => {
+    const newArr = list.items.filter(item => item._id !== asset._id);
+    setLibraryItemsForDelete(asset._id);
+    dispatchList({ type: 'SET_ITEMS', value: newArr });
+  };
 
   // useEffect(() => {
   //   if (activeBtn || activeTab) {
@@ -544,6 +623,26 @@ const Library = React.memo((props) => {
   // todo add dropzone
   // todo add logic
   // todo set volume
+  // todo check empty search
+
+  const togglePlay = React.useCallback((item) => {
+    dispatchList({
+      type: 'SET_ACTIVE_ITEM',
+      value: (list.activeItem && item) && item._id === list.activeItem._id ? null : item,
+    });
+    // setActiveItem(item);
+  });
+
+  const actions = React.useMemo(() => {
+    const functions = { select: { action: onSelect } };
+    if (list.source === LIBRARY_KEYS.USER || activeTab === LIBRARY_TABS.VOICE) {
+      functions.remove = { action: onDelete };
+    }
+    if (activeTab === LIBRARY_TABS.AUDIO) {
+      functions.playPause = { action: togglePlay };
+    }
+    return functions;
+  }, [list, activeTab]);
 
   return (
     <div className={classnames('library', className, { 'big-window': !isTimelineOpen })}>
@@ -621,26 +720,47 @@ const Library = React.memo((props) => {
         <div className="library__row library__row-first">
           <div className="library__block-wrapper">
             <div className="library__block">
-              <SearchInput
-                label={searchLabel}
-                subLabel={searchSubLabel}
-                updateQuery={(q) => {
-                  dispatchList({ action: 'SET_QUERY', value: q });
-                }}
-              />
+              { list.allowedSearch ? (
+                <SearchInput
+                  label={searchLabel}
+                  subLabel={searchSubLabel}
+                  updateQuery={(q) => {
+                    dispatchList({ type: 'SET_QUERY', value: q });
+                    dispatchList({ type: 'SET_LOADING', value: false });
+                  }}
+                />
+              ) : null }
             </div>
+            <div className="library__block" />
+            <Filter
+              activeTab={activeTab}
+              isLoading={isLoading}
+              source={list.source}
+              setFilter={(filter) => {
+                dispatchList({ type: 'SET_FILTER', value: filter });
+                dispatchList({ type: 'SET_LOADING', value: false });
+              }}
+            />
           </div>
         </div>
         <div className="library__row library__row-second scrollable">
           <Sidebar
             isLoading={list.isLoading}
+            activeItem={list.activeItem}
             activeTab={activeTab}
             updateSource={(source) => {
               dispatchList({ type: 'SET_INITIAL_SOURCE', value: source });
               dispatchList({ type: 'SET_LOADING', value: false });
             }}
+            settings={settings}
+            updateSettings={dispatchSettings}
           />
-          <List list={list} get={getData} className={`library__items ${itemsClassName}`} />
+          <List
+            list={list}
+            get={getData}
+            className={`library__items ${itemsClassName}`}
+            actions={actions}
+          />
         </div>
       </div>
 

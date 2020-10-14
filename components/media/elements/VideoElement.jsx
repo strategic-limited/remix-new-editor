@@ -3,7 +3,7 @@ import classnames from 'classnames';
 
 import PropTypes from '../../../lib/PropTypes';
 
-const VideoElement = ({ handleSelect, item, className }) => {
+const VideoElement = ({ handleSelect, item, className, renderedActions }) => {
   const url = item.data || item.preview || item.url;
 
   return (
@@ -13,7 +13,7 @@ const VideoElement = ({ handleSelect, item, className }) => {
     >
       <video src={item.preview || item.url}><track /></video>
       <div className="library__item-actions">
-        {/*{renderActions(item)}*/}
+        {renderedActions}
       </div>
     </div>
   );
