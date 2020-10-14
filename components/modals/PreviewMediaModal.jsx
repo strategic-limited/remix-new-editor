@@ -23,7 +23,7 @@ const PreviewMediaModal = ({ handleClose, options }) => {
     <div className="preview-media-modal">
       {activeTab.toLowerCase() === ASSET_TYPES.IMAGE ? (
         <div className="preview-image-container">
-          <img className="preview-image" src={item.url} alt={`preview-${item.kind}`} />
+          <img className="preview-image" src={item.url} alt={`preview-${activeTab.toLowerCase()}`} />
         </div>
       ) : (
         <>
