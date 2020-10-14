@@ -2,6 +2,7 @@ import React, { useRef } from 'react';
 import classnames from 'classnames';
 
 import { ASSET_TYPES, IMAGE_FORMATS } from '../../lib/constants/media';
+import { produceTooltips } from '../../lib/constants/tooltips';
 import { showError } from '../../lib/services/alertService';
 import PropTypes from '../../lib/PropTypes';
 
@@ -11,8 +12,7 @@ import { CROP_RECOMMENDED_RESOLUTION } from '../../lib/constants/settings/image'
 import DropZone from './DropZone';
 import useModalStore from '../hooks/useModalStore';
 import DropzoneArea from './DropzoneArea';
-import HelpIconComponent from "../common/HelpIcon";
-import {produceTooltips} from "../../lib/constants/tooltips";
+import HelpIconComponent from '../common/HelpIcon';
 
 const DropAndEditButton = (
   {
