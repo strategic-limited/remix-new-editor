@@ -147,6 +147,7 @@ const Library = observer((props) => {
     async function fetchData() {
       await fetchItems({ source: activeBtn, queryStr: '' });
     }
+
     setQuery('');
     if (activeItem) {
       setActiveItem(null);
@@ -470,8 +471,8 @@ const Library = observer((props) => {
     console.log('File: ', file);
     const [name] = file.name.split('.');
     workerClient.inputFile = file;
-    workerClient.runCommand(`-s 640x480 -codec:v libx264 -bf 1 -b:v 1M -mbd 2 -g 300 -flags cgop -acodec aac ${name}.mp4`, 536870912);'-s 640x480 -codec:v libx264 -bf 1 -b:v 1M -mbd 2 -g 300 -flags cgop -acodec copy video.avi'
-//-b:v 2M libx264
+    workerClient.runCommand(`-s 640x480 -codec:v libx264 -bf 1 -b:v 1M -mbd 2 -g 300 -flags cgop -acodec aac ${name}.mp4`, 536870912);
+
     workerClient.on('onReady', () => console.log('ffmpeg ready'));
     workerClient.on('onStdout', msg => {
       console.info(msg);
@@ -510,16 +511,17 @@ const Library = observer((props) => {
           </div>
         );
       }
-      default: return (
-        <ProviderList
-          activeItem={activeBtn}
-          title={Object.keys(tabItems).length ? tabItems[activeTab].find : ''}
-          userContentTitle={tabItems[activeTab].label}
-          handleButtonClick={handleButtonClick}
-          list={listProviders}
-          activeTab={activeTab}
-        />
-      );
+      default:
+        return (
+          <ProviderList
+            activeItem={activeBtn}
+            title={Object.keys(tabItems).length ? tabItems[activeTab].find : ''}
+            userContentTitle={tabItems[activeTab].label}
+            handleButtonClick={handleButtonClick}
+            list={listProviders}
+            activeTab={activeTab}
+          />
+        );
     }
   }, [activeTab, activeBtn, volume, activeItem, listProviders, isLoading]);
 
@@ -574,34 +576,34 @@ const Library = observer((props) => {
                     onEnter={onEnter}
                   />
                 )
-            }
+              }
             </div>
             <div className="library__block">
               {
-              activeBtn !== LIBRARY_KEYS.DROPMOCK && (
-                <Fragment>
-                  <input
-                    className="library__search"
-                    type="text"
-                    value={query}
-                    ref={inputRef}
-                    onChange={e => setQuery(e.target.value)}
-                    onKeyDown={handleSearch}
-                  />
-                  {!query && (
-                    <button
-                      className="library__placeholder"
-                      onClick={handleSetFocus}
-                    >
-                      <div>
-                        {tabItems[activeTab].search.label}
-                        <span>{tabItems[activeTab].search.subLabel}</span>
-                      </div>
-                    </button>
-                  )}
-                </Fragment>
-              )
-            }
+                activeBtn !== LIBRARY_KEYS.DROPMOCK && (
+                  <Fragment>
+                    <input
+                      className="library__search"
+                      type="text"
+                      value={query}
+                      ref={inputRef}
+                      onChange={e => setQuery(e.target.value)}
+                      onKeyDown={handleSearch}
+                    />
+                    {!query && (
+                      <button
+                        className="library__placeholder"
+                        onClick={handleSetFocus}
+                      >
+                        <div>
+                          {tabItems[activeTab].search.label}
+                          <span>{tabItems[activeTab].search.subLabel}</span>
+                        </div>
+                      </button>
+                    )}
+                  </Fragment>
+                )
+              }
             </div>
             {(activeTab === LIBRARY_KEYS.PERSONALIZED_VOICE || activeTab === LIBRARY_KEYS.VOICE)
             && (
