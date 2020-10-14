@@ -184,13 +184,7 @@ const SettingPanel = observer(() => {
                 startUpload={() => setIsDisabledUpload(true)}
                 endUpload={() => setIsDisabledUpload(false)}
                 needSaveAsset={false}
-              />
-              <HelpIconComponent
-                height={45}
-                mouseEntered
-                isText
-                message={produceTooltips.thumbnailUpload}
-                padding="0 2.18rem 0 0"
+                tooltipMessage={produceTooltips.thumbnailUpload}
               />
             </div>
             <p className="settings__row-text-2">

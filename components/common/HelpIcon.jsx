@@ -22,6 +22,7 @@ const HelpIconComponent = memo((props) => {
     padding,
     isInput,
     isProduce,
+    isLibrary,
   } = props;
 
   const [openCloud, setOpenCloud] = useState(false);
@@ -46,9 +47,10 @@ const HelpIconComponent = memo((props) => {
   const messageCloud = (msg) => (
     <div
       className={`
-        help-icon__window help-icon__window-${isLeft ? 'right' : 'left'}
+        ${!isLibrary && `help-icon__window help-icon__window-${isLeft ? 'right' : 'left'}`}
         help-icon__window help-icon__window-${isTimeline && 'timeline'}
         help-icon__window-${isTop ? 'top' : 'normal'}
+        ${isLibrary && 'help-icon__window-library'}
         ${isBottom && 'help-icon__window-bottom'}
         ${isText && 'help-icon__window-text'}
         ${isProduce && 'help-icon__window-produce'}
@@ -111,6 +113,7 @@ HelpIconComponent.propTypes = {
   padding: PropTypes.string,
   isInput: PropTypes.bool,
   isProduce: PropTypes.bool,
+  isLibrary: PropTypes.bool,
 };
 
 export default HelpIconComponent;
