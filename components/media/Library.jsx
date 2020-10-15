@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { useDropzone } from 'react-dropzone';
+// import { useDropzone } from 'react-dropzone';
 import { observer } from 'mobx-react';
 import classnames from 'classnames';
 
@@ -13,7 +13,7 @@ import {
   LIBRARY_KEYS,
 } from '../../lib/constants/library';
 import { LOADING_COLOR, WINDOW_TYPES } from '../../lib/constants/ui';
-import mediaConstants, { ASSET_TYPES } from '../../lib/constants/media';
+import { ASSET_TYPES } from '../../lib/constants/media';
 import { MEDIA_TYPES } from '../../lib/constants/popcorn';
 import { URL_RULE } from '../../lib/constants/regExps';
 import { TYPES } from '../../lib/constants/validator';
