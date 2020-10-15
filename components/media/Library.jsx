@@ -15,8 +15,8 @@ import {
 import { LOADING_COLOR, WINDOW_TYPES } from '../../lib/constants/ui';
 import { ASSET_TYPES } from '../../lib/constants/media';
 import { MEDIA_TYPES } from '../../lib/constants/popcorn';
-import { URL_RULE } from '../../lib/constants/regExps';
-import { TYPES } from '../../lib/constants/validator';
+// import { URL_RULE } from '../../lib/constants/regExps';
+// import { TYPES } from '../../lib/constants/validator';
 // import { ALL_VIDEO } from '../../lib/constants/formats';
 import config from '../../config/config';
 import { showError } from '../../lib/services/alertService';
@@ -42,7 +42,7 @@ import Is360 from '../settings/video-settings/components/Is360';
 
 
 const Library = observer((props) => {
-  const { checkValue, setError } = props;
+  // const { checkValue, setError } = props;
   const uiStore = useUIStore();
   const projectStore = useProjectStore();
   const userStore = useUserStore();
@@ -224,9 +224,9 @@ const Library = observer((props) => {
         ? { 'extra.fallbackValue': { $exists: true } }
         : { _id: { $nin: uploaded } };
       if (language) {
-        filter['extra.language'] = language;
-        filter['extra.voice'] = voice;
-        filter['extra.engine'] = voiceType;
+        // filter['extra.language'] = language;
+        // filter['extra.voice'] = voice;
+        // filter['extra.engine'] = voiceType;
       }
     } else {
       filter = { _id: { $nin: uploaded } };
