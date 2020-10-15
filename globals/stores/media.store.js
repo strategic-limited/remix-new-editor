@@ -9,6 +9,7 @@ import PixabayProvider from '../../lib/utils/media/PixabayProvider';
 import UnsplashProvider from '../../lib/utils/media/UnsplashProvider';
 import DropmockProvider from '../../lib/utils/media/DropmockProvider';
 import RemoteMediaProvider from '../../lib/utils/media/RemoteMediaProvider';
+import TxtVideoProvider from '../../lib/utils/media/TxtVideoProvider';
 
 import { ASSET_TYPES, REMOTE_ASSET_TYPES } from '../../lib/constants/media';
 import { LIBRARY_KEYS, libraryProviders, perPage } from '../../lib/constants/library';
@@ -294,6 +295,24 @@ export default class Media extends BaseStore {
     }
   };
 
+  @action
+  checkToken = async (activeBtn) => {
+    const { apiKey, apiUrl, videosApiPath, apiToken } = this.providersConfiguration[activeBtn];
+    const xhr = new XMLHttpRequest();
+    xhr.open('GET', `${apiUrl}/${videosApiPath}`, false);
+    if (activeBtn === LIBRARY_KEYS.DROPMOCK) {
+      xhr.setRequestHeader('key', apiKey);
+      xhr.setRequestHeader('Content-Type', 'application/json');
+    } else {
+      xhr.setRequestHeader('key', apiToken);
+      xhr.setRequestHeader('token', apiKey);
+      xhr.setRequestHeader('Content-Type', 'application/json');
+    }
+    xhr.send();
+
+    return xhr.status === 200;
+  }
+
   uploadMedia = async ({ data, isCrop, preview }) => {
     let asset;
     try {
@@ -403,6 +422,9 @@ export default class Media extends BaseStore {
     }
     if (this.userStore.isfeatureEnabled(FEATURES.PEXELS_VIDEO_INTEGRATION)) {
       providersInfo[LIBRARY_KEYS.PEXELS] = this.providersConfiguration[LIBRARY_KEYS.PEXELS];
+    }
+    if (/* this.userStore.isfeatureEnabled(FEATURES.TXTVIDEO_INTEGRATION) */ true) {
+      providersInfo[LIBRARY_KEYS.TXTVIDEO] = this.providersConfiguration[LIBRARY_KEYS.TXTVIDEO];
     }
 
     return providersInfo;
@@ -546,6 +568,12 @@ export default class Media extends BaseStore {
           REMOTE_ASSET_TYPES.VIDEOS,
           this.providersConfiguration[LIBRARY_KEYS.REMOTE],
           this.assetsRequest,
+        ),
+      },
+      [LIBRARY_KEYS.TXTVIDEO]: {
+        [ASSET_TYPES.VIDEO]: new TxtVideoProvider(
+          ASSET_TYPES.VIDEO,
+          this.providersConfiguration[LIBRARY_KEYS.TXTVIDEO],
         ),
       },
     };

@@ -1,6 +1,7 @@
-import { observable, computed, action } from 'mobx';
+import { action, computed, observable } from 'mobx';
 
-import { STATE, FEATURES } from '../../lib/constants/features';
+import { FEATURES, STATE } from '../../lib/constants/features';
+import { LIBRARY_KEYS } from '../../lib/constants/library';
 
 export default class UserStore {
   @observable currentUser = null;
@@ -43,6 +44,47 @@ export default class UserStore {
         },
       });
       return user.ttsAmountOfAvailableCharacters;
+    } catch (e) {
+      console.log(e);
+      throw e;
+    }
+  };
+
+  @action
+  getUserKey = (activeBtn) => {
+    const { txtVideoKey, dropMockKey } = this.currentUser;
+    return (activeBtn === LIBRARY_KEYS.DROPMOCK)
+      ? dropMockKey
+      : txtVideoKey;
+  };
+
+  @action
+  updateUserKeys = async (activeBnt, key) => {
+    // const query = { _id: this.currentUser.id };
+    // const fragment = { dropMockKey: key };
+    try {
+      const user = await this.request(`/api/users?_id=${this.currentUser.id}`,
+        {
+          method: 'GET',
+          headers: {
+            'on-behalf': this.currentUser.id,
+          },
+        },
+      );
+      //
+      //
+      // let user;
+      //
+      //
+      //   user = await this.request('/api/users',
+      //     {
+      //       method: 'PUT',
+      //       headers: {
+      //         'on-behalf': this.currentUser.id,
+      //       },
+      //     });
+      console.log(user);
+      return user;
     } catch (e) {
       console.log(e);
       throw e;

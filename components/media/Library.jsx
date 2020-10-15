@@ -9,6 +9,7 @@ import {
   perPage,
   LIBRARY_TABS,
   LIBRARY_KEYS,
+  resourcesWithValidation,
 } from '../../lib/constants/library';
 import { LOADING_COLOR, WINDOW_TYPES } from '../../lib/constants/ui';
 import mediaConstants, { ASSET_TYPES } from '../../lib/constants/media';
@@ -68,14 +69,17 @@ const Library = observer((props) => {
     audioProvidersInfo,
     voiceProvidersInfo,
     defaultProvidersInfo,
+    checkToken,
   } = useMediaStore();
 
-  const { video360Enabled, isSuperAdmin } = userStore;
+  const { video360Enabled, isSuperAdmin, getUserKey, updateUserKeys } = userStore;
 
   // =============== STATE ===============
-  const [isDropMockTab, setDropMockTab] = useState(false);
-  const [dropMockKey, setDropMockKey] = useState();
-  const [preKeyDropMock, setPreKeyDropMock] = useState();
+  // eslint-disable-next-line max-len
+  const [userValidationKey, setUserValidationKey] = useState();
+  const [preKeySecure, setPreKeySecure] = useState();
+
+  console.log('activeTab: ', userValidationKey);
 
   const [query, setQuery] = useState('');
 
@@ -126,9 +130,6 @@ const Library = observer((props) => {
     }
   }, [isLoading, setActiveTab]);
 
-  const activeDropMockTab = React.useMemo(
-    () => !!((isDropMockTab && preKeyDropMock) || !isDropMockTab), [isDropMockTab, preKeyDropMock]);
-
   useEffect(() => {
     async function fetchData() {
       await fetchItems({ source: activeBtn, queryStr: '' });
@@ -164,16 +165,34 @@ const Library = observer((props) => {
     }
   }, [activeTab, activeBtn, userStore]);
 
-  const handleButtonClick = React.useCallback(async (element) => {
-    if (element === LIBRARY_KEYS.DROPMOCK) {
-      setDropMockTab(true);
-      if (isSuperAdmin) {
-        setDropMockKey(listProviders.DROPMOCK.apiKey);
-        await onKeyEnter(listProviders.DROPMOCK.apiKey);
+  const needValidation = React.useMemo(
+    () => resourcesWithValidation.some(el => el === activeBtn) && activeTab === LIBRARY_TABS.VIDEO,
+    [activeTab, activeBtn]);
+
+  const activeSecureTab = React.useMemo(
+    () => !!((needValidation && preKeySecure) || !needValidation),
+    [needValidation, preKeySecure]);
+
+  useEffect(() => {
+    if (needValidation) {
+      // if (isSuperAdmin) {
+      //   setUserValidationKey(listProviders[activeBtn].apiKey);
+      //   onKeyEnter(listProviders[activeBtn].apiKey);
+      // } else {
+      // const validationKey = getUserKey(activeBtn);
+      const validationKey = '';// delete this after uncomment code above
+
+      if (validationKey) {
+        setUserValidationKey(validationKey);
+        onKeyEnter(validationKey);
+      } else {
+        setUserValidationKey('');
       }
-    } else {
-      setDropMockTab(false);
+      // }
     }
+  }, [needValidation, activeBtn]);
+
+  const handleButtonClick = React.useCallback(async (element) => {
     if (!isLoading) {
       setActiveBtn(element);
     }
@@ -195,7 +214,7 @@ const Library = observer((props) => {
     if (isLoading) {
       return;
     }
-    if (isDropMockTab && !dropMockKey) {
+    if (needValidation && !userValidationKey) {
       return;
     }
     setIsLoading(true);
@@ -381,10 +400,24 @@ const Library = observer((props) => {
     }
   };
 
-  const onKeyEnter = async (key) => {
-    listProviders.DROPMOCK.apiKey = key || dropMockKey;
-    setPreKeyDropMock(key || dropMockKey);
+  const onKeyEnter = async (key = '') => {
+    listProviders[activeBtn].apiKey = key || userValidationKey;
+    setPreKeySecure(key || userValidationKey);
     await fetchItems({ source: activeBtn });
+  };
+
+  const verifyKey = async (key = '') => {
+    let result;
+    listProviders[activeBtn].apiKey = key || userValidationKey;
+    setPreKeySecure(key || userValidationKey);
+    await fetchItems({ source: activeBtn });
+    console.log(await checkToken(activeBtn))
+    if (await checkToken(activeBtn)) {
+      console.log(1);
+
+      result = await updateUserKeys(activeBtn, key || userValidationKey);
+      console.log(result);
+    }
   };
 
   const { getInputProps } = useDropzone({
@@ -565,17 +598,28 @@ const Library = observer((props) => {
                 )
             }
             </div>
-            {isDropMockTab && (
-            <FormTextField
-              value={dropMockKey}
-              onEnter={onKeyEnter}
-              onChange={setDropMockKey}
-              placeholder="Enter your DropMock Fusion key here and press return"
-            />
+            {needValidation && (
+            <div>
+              <FormTextField
+                value={userValidationKey}
+                onEnter={onKeyEnter}
+                onChange={setUserValidationKey}
+                placeholder="Enter your DropMock Fusion key here and press return"
+              />
+              <button
+                className="library-voice-filter__btn"
+                onClick={async () => {
+                  // await onKeyEnter(userValidationKey);
+                  await verifyKey(userValidationKey);
+                }}
+              >
+              verify
+              </button>
+            </div>
             )}
             <div className="library__block">
               {
-              activeBtn !== LIBRARY_KEYS.DROPMOCK && (
+                !needValidation && (
                 <Fragment>
                   <input
                     className="library__search"
@@ -597,7 +641,7 @@ const Library = observer((props) => {
                     </button>
                   )}
                 </Fragment>
-              )
+                )
             }
             </div>
             {(activeTab === LIBRARY_KEYS.PERSONALIZED_VOICE || activeTab === LIBRARY_KEYS.VOICE)
@@ -628,7 +672,7 @@ const Library = observer((props) => {
                 />
               </div>
             )
-            : (activeDropMockTab && (
+            : (activeSecureTab && (
               <LibraryContent
                 activeItem={activeItem}
                 items={items}
