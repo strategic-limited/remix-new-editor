@@ -59,6 +59,7 @@ export default class UserStore {
   };
 
   @action
+    // eslint-disable-next-line no-unused-vars
   updateUserKeys = async (activeBnt, key) => {
     // const query = { _id: this.currentUser.id };
     // const fragment = { dropMockKey: key };

@@ -72,6 +72,7 @@ const Library = observer((props) => {
     checkToken,
   } = useMediaStore();
 
+  // eslint-disable-next-line no-unused-vars
   const { video360Enabled, isSuperAdmin, getUserKey, updateUserKeys } = userStore;
 
   // =============== STATE ===============
@@ -411,7 +412,7 @@ const Library = observer((props) => {
     listProviders[activeBtn].apiKey = key || userValidationKey;
     setPreKeySecure(key || userValidationKey);
     await fetchItems({ source: activeBtn });
-    console.log(await checkToken(activeBtn))
+    console.log(await checkToken(activeBtn));
     if (await checkToken(activeBtn)) {
       console.log(1);
 
