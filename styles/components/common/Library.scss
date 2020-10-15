@@ -228,10 +228,10 @@ button.library__tab {
   max-width: 100%;
 }
 
-.library__add-file__container {
+.library__title-container {
   display: flex;
   flex-direction: row;
-  justify-content: space-between;
+  justify-content: center;
   margin-bottom: 1rem;
   width: 100%;
 }
@@ -254,25 +254,48 @@ button.library__tab {
   @include reset-button;
   height: $defaultHeightBtn;
   padding: 0 0.5rem;
-  border: 1px solid $secondary-color;
   border-radius: 4px;
+  font-size: 18px;
 }
 
 .library__block-search {
   position: relative;
 }
 
+.library__search-box {
+  width: 18rem;
+  height: 2rem;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
 .library__search {
   width: 100%;
+  height: auto;
   display: block;
   background: none;
-  border: none;
   outline: none;
-  border-bottom: 1px solid $secondary-color;
-  padding: 0.3rem 0;
+  border: 1px solid $panel-dark;
+  padding: .5em;
+  border-radius: 5px;
+  position: relative;
+
+  &::placeholder {
+    color: $white;
+  }
 
   &:focus ~ .library__placeholder {
     display: none;
+  }
+
+  &-icon-box {
+    position: absolute;
+    left: 85%;
+    border-left: 1px solid $panel-dark;
+    padding-left: .5em;
+    color: $secondary-color;
   }
 }
 

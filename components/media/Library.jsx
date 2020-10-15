@@ -35,9 +35,10 @@ import DropPasteInput from './DropPasteInput';
 
 import withModal from '../hoc/withValidation';
 import Is360 from '../settings/video-settings/components/Is360';
-import HelpIconComponent from '../common/HelpIcon';
 import LibraryVoiceFilter from '../common/library/LibraryVoiceFilter';
 import FormTextField from '../form/FormTextField';
+
+import SearchIcon from '@material-ui/icons/Search';
 
 const Library = observer((props) => {
   const { checkValue, setError } = props;
@@ -511,28 +512,29 @@ const Library = observer((props) => {
     openSecondaryModal(WINDOW_TYPES.TEXT_TO_SPEECH);
   };
 
+  const getCurrentTab = () => {
+    if (activeTab === LIBRARY_TABS.AUDIO) {
+      return tabItems[activeTab].label.toLowerCase();
+    } else {
+      return tabItems[activeTab].label.slice(0, -1).toLowerCase();
+    }
+  };
+
   return (
     <div className={classnames('library', `library-${activeTab.toLowerCase()}`, { 'big-window': !isTimelineOpen })}>
       <Tabs setActiveTab={updateActiveTab} activeTab={activeTab} />
       <div className="library__body">
         <div className="library__row library__row-first">
-          <div className="library__add-file__container">
+          <div className="library__add-title-container">
             {
               activeTab !== LIBRARY_TABS.VOICE ? (
-                <div className="library__add-file">
-                  <input
-                    {...getInputProps()}
-                    id="add-file"
-                    disabled={isDisabledUpload}
-                    ref={addFileInputRef}
-                  />
-                  <label htmlFor="add-file" className="library__add">
-                    {
-                      isDisabledUpload ? <LibrarySpinner /> : `Add ${tabItems[activeTab].label}`
-                    }
-                  </label>
-                  <HelpIconComponent message={tabItems[activeTab].tooltip} />
-                </div>
+                <span className="library__add">
+                  {
+                    isDisabledUpload
+                      ? <LibrarySpinner />
+                      : `Choose your ${getCurrentTab()}`
+                  }
+                </span>
               ) : (
                 // todo Open Voice Modal
                 <button className="library__add-file library__open-window" onClick={openVoiceWindow}>
@@ -543,8 +545,27 @@ const Library = observer((props) => {
                 </button>
               )
             }
-            {showed360
-            && (
+          </div>
+          <div className="library__block">
+            {activeBtn !== LIBRARY_KEYS.DROPMOCK && (
+              <div className="library__search-box">
+                <input
+                  className="library__search"
+                  type="text"
+                  value={query}
+                  ref={inputRef}
+                  onChange={e => setQuery(e.target.value)}
+                  onKeyDown={handleSearch}
+                  placeholder="Search.."
+                />
+                <div className="library__search-icon-box">
+                  <SearchIcon />
+                </div>
+              </div>
+            )}
+          </div>
+          <div className="library__block-wrapper">
+            {showed360 && (
               <Is360
                 value={is360}
                 onChange={() => set360(!is360)}
@@ -552,8 +573,6 @@ const Library = observer((props) => {
                 showHint
               />
             )}
-          </div>
-          <div className="library__block-wrapper">
             <div className="library__block">
               {
                 isVideoTab && (
@@ -573,33 +592,6 @@ const Library = observer((props) => {
               placeholder="Enter your DropMock Fusion key here and press return"
             />
             )}
-            <div className="library__block">
-              {
-              activeBtn !== LIBRARY_KEYS.DROPMOCK && (
-                <Fragment>
-                  <input
-                    className="library__search"
-                    type="text"
-                    value={query}
-                    ref={inputRef}
-                    onChange={e => setQuery(e.target.value)}
-                    onKeyDown={handleSearch}
-                  />
-                  {!query && (
-                    <button
-                      className="library__placeholder"
-                      onClick={handleSetFocus}
-                    >
-                      <div>
-                        {tabItems[activeTab].search.label}
-                        <span>{tabItems[activeTab].search.subLabel}</span>
-                      </div>
-                    </button>
-                  )}
-                </Fragment>
-              )
-            }
-            </div>
             {(activeTab === LIBRARY_KEYS.PERSONALIZED_VOICE || activeTab === LIBRARY_KEYS.VOICE)
             && (
               <LibraryVoiceFilter
