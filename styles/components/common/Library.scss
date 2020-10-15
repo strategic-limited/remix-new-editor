@@ -296,6 +296,10 @@ button.library__tab {
     border-left: 1px solid $panel-dark;
     padding-left: .5em;
     color: $secondary-color;
+
+    &:hover {
+      cursor: pointer;
+    }
   }
 }
 

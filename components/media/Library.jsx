@@ -1,7 +1,9 @@
-import React, { useState, useRef, useEffect, Fragment } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { useDropzone } from 'react-dropzone';
 import { observer } from 'mobx-react';
 import classnames from 'classnames';
+
+import SearchIcon from '@material-ui/icons/Search';
 
 import { CircleLoader } from 'react-spinners';
 import {
@@ -38,7 +40,6 @@ import Is360 from '../settings/video-settings/components/Is360';
 import LibraryVoiceFilter from '../common/library/LibraryVoiceFilter';
 import FormTextField from '../form/FormTextField';
 
-import SearchIcon from '@material-ui/icons/Search';
 
 const Library = observer((props) => {
   const { checkValue, setError } = props;
@@ -388,11 +389,11 @@ const Library = observer((props) => {
     await fetchItems({ source: activeBtn });
   };
 
-  const { getInputProps } = useDropzone({
-    accept: mediaConstants.ACCEPTED_MEDIA_TYPES,
-    onDrop,
-    disabled: false,
-  });
+  // const { getInputProps } = useDropzone({
+  //   accept: mediaConstants.ACCEPTED_MEDIA_TYPES,
+  //   onDrop,
+  //   disabled: false,
+  // });
 
   // === Drag and Drop ===
 
@@ -402,11 +403,11 @@ const Library = observer((props) => {
     }
   };
 
-  const handleSetFocus = () => {
-    if (inputRef.current) {
-      inputRef.current.focus();
-    }
-  };
+  // const handleSetFocus = () => {
+  //   if (inputRef.current) {
+  //     inputRef.current.focus();
+  //   }
+  // };
 
   const onSelect = async (item) => {
     if (isLoading) {
