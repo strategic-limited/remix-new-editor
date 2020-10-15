@@ -1,16 +1,20 @@
-import React from 'react';
-import PropTypes from 'prop-types';
+import React, { useEffect } from 'react';
+import PropTypes from '../../lib/PropTypes';
 
 import VideoPlayer from '../media/VideoGallery/VideoPlayer';
 import { ASSET_TYPES } from '../../lib/constants/media';
 
-const PreviewMediaModal = ({ handleClose, options }) => {
+const PreviewMediaModal = ({ handleClose, options, setMaxWidth }) => {
   const { item, volume, mute, activeTab } = options;
 
   const handleUseVideo = () => {
     options.onSelect({ ...item, volume, mute });
     handleClose();
   };
+
+  useEffect(() => {
+    setMaxWidth(activeTab.toLowerCase() === ASSET_TYPES.IMAGE ? 'xl' : 'sm');
+  }, []);
 
   const getTitle = () => {
     if (item.tags) {
@@ -59,6 +63,7 @@ PreviewMediaModal.propTypes = {
     mute: PropTypes.bool,
   }),
   handleClose: PropTypes.func.isRequired,
+  setMaxWidth: PropTypes.func,
 };
 
 export default PreviewMediaModal;

@@ -6,17 +6,25 @@ import DialogContent from '@material-ui/core/DialogContent';
 
 import useModalStore from '../hooks/useModalStore';
 import SettingsHeader from '../settings/SettingsHeader';
-import { ASSET_TYPES } from '../../lib/constants/media';
 
 const ModalContainer = observer(() => {
   const modalStore = useModalStore();
-  const { modalIds, modals, closeModal, updateHeader, updateClassName, options } = modalStore;
+  const {
+    modalIds,
+    modals,
+    closeModal,
+    updateHeader,
+    updateClassName,
+    updateMaxWidth,
+    options,
+  } = modalStore;
 
   const modalsToShow = modals.filter(m => modalIds.has(m.id));
 
   return modalsToShow.map(({
     id,
     className,
+    maxWidth,
     renderer: ModalComponent,
     header: headerProps,
     ...props
@@ -30,12 +38,13 @@ const ModalContainer = observer(() => {
 
     const updateModalHeader = (newHeaderProps) => updateHeader(id, newHeaderProps);
     const updateModalClassName = (newHeaderProps) => updateClassName(id, newHeaderProps);
+    const updateModalMaxWidth = (newWidthProps) => updateMaxWidth(id, newWidthProps);
 
     return (
       <Dialog
         key={id}
         fullWidth={false}
-        maxWidth={options.activeTab === ASSET_TYPES.IMAGE.toUpperCase() ? 'xl' : 'sm'}
+        maxWidth={maxWidth || 'sm'}
         open
         onClose={close}
         aria-labelledby="max-width-dialog-title"
@@ -49,6 +58,7 @@ const ModalContainer = observer(() => {
             handleClose={close}
             setHeader={updateModalHeader}
             setClassName={updateModalClassName}
+            setMaxWidth={updateModalMaxWidth}
           />
         </DialogContent>
       </Dialog>
