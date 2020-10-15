@@ -5,7 +5,6 @@
   transform: translateX(-50%);
   display: flex;
   flex-direction: column;
-  max-width: 31.75rem;
   height: $toolbarHeight - 5vh;
   background: $light-twinlight;
   box-sizing: border-box;
@@ -164,14 +163,31 @@ a.library__block--title {
 
 button.library__tab {
   @include reset-button;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  padding: 1rem;
   flex: 1;
-  height: 2.1rem;
-  text-transform: uppercase;
-  background: $modal-lightdark-bg;
+  font-size: 12px;
+  color: $panel-dark;
+  border-bottom: 5px solid $panel-dark;
+  transition: all ease-out 250ms;
 
   &-active {
-    background: $scrollbarColor;
-    color: $secondary-color;
+    color: $white;
+    border-bottom: 5px solid $secondary-color;
+    transition: all ease-out 250ms;
+  }
+}
+
+.tab-icon {
+  @include reset-button;
+  width: 1.6em;
+  margin-bottom: 5px;
+
+  &-active {
+    color: $secondary-color !important;
   }
 }
 
