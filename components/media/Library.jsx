@@ -42,7 +42,7 @@ import Is360 from '../settings/video-settings/components/Is360';
 
 
 const Library = observer((props) => {
-  // const { checkValue, setError } = props;
+  const { setError } = props;
   const uiStore = useUIStore();
   const projectStore = useProjectStore();
   const userStore = useUserStore();
@@ -223,11 +223,11 @@ const Library = observer((props) => {
       filter = source === LIBRARY_KEYS.PERSONALIZED_VOICE
         ? { 'extra.fallbackValue': { $exists: true } }
         : { _id: { $nin: uploaded } };
-      if (language) {
-        // filter['extra.language'] = language;
-        // filter['extra.voice'] = voice;
-        // filter['extra.engine'] = voiceType;
-      }
+      // if (language) {
+      //   filter['extra.language'] = language;
+      //   filter['extra.voice'] = voice;
+      //   filter['extra.engine'] = voiceType;
+      // }
     } else {
       filter = { _id: { $nin: uploaded } };
     }
