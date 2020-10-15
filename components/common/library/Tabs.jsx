@@ -1,9 +1,9 @@
 import React from 'react';
 import classnames from 'classnames';
+import SVGInline from 'react-svg-inline';
 
 import PropTypes from '../../../lib/PropTypes';
 import { tabItems } from '../../../lib/constants/library';
-import SVGInline from 'react-svg-inline';
 
 const Tabs = ({ setActiveTab, activeTab }) => (
   <div className="library__tabs">
