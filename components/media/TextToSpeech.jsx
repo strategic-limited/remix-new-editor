@@ -48,7 +48,7 @@ import soundOffIcon from '../../public/static/svgImages/common/soundOff.svg';
 // import FormTextField from '../form/FormTextField';
 
 const TextToSpeech = observer(() => {
-  const { toggleRightBlock, isTimelineOpen, setLibraryType } = useUIStore();
+  const { toggleRightBlock, isTimelineOpen, setLibraryType, toggleVisibleCanvas } = useUIStore();
   const { postTextToSpeech } = useMediaStore();
   const { showSuccess } = useProjectStore();
   const { getTextSpeechSymbols, textToSpeechNeuralEnabled } = useUserStore();
@@ -262,6 +262,11 @@ const TextToSpeech = observer(() => {
     setValueTextarea(wrapTokens(result));
   }, [valueTextarea, caret, maxTextSymbols]);
 
+  const closeWindow = () => {
+    toggleRightBlock(false);
+    toggleVisibleCanvas(true);
+  };
+
   return (
     <div className={classnames('text-to-speech', { 'big-window': !isTimelineOpen })}>
       <div className="text-to-speech__title-wrapper">
@@ -424,7 +429,7 @@ const TextToSpeech = observer(() => {
           )}
         </div>
       </div>
-      <CloseButton onClick={() => toggleRightBlock(false)} />
+      <CloseButton onClick={closeWindow} />
     </div>
   );
 });
