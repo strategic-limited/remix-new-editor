@@ -549,95 +549,93 @@ const Library = observer((props) => {
           </div>
           <div className="library__block">
             {activeBtn !== LIBRARY_KEYS.DROPMOCK && (
-              <div className="library__search-box">
-                <input
-                  className="library__search"
-                  type="text"
-                  value={query}
-                  ref={inputRef}
-                  onChange={e => setQuery(e.target.value)}
-                  onKeyDown={handleSearch}
-                  placeholder="Search.."
-                />
-                <div className="library__search-icon-box">
-                  <SearchIcon />
-                </div>
-              </div>
-            )}
-          </div>
-          <div className="library__block-wrapper">
-            {showed360 && (
-              <Is360
-                value={is360}
-                onChange={() => set360(!is360)}
-                className="flex-end is-360"
-                showHint
-              />
-            )}
-            <div className="library__block">
-              {
-                isVideoTab && (
-                  <DropPasteInput
-                    onDrop={onDrop}
-                    accept={[ALL_VIDEO]}
-                    onEnter={onEnter}
+              <>
+                {renderSidebar()}
+                <div className="library__search-box">
+                  <input
+                    className="library__search"
+                    type="text"
+                    value={query}
+                    ref={inputRef}
+                    onChange={e => setQuery(e.target.value)}
+                    onKeyDown={handleSearch}
+                    placeholder="Search.."
                   />
-                )
-            }
-            </div>
-            {isDropMockTab && (
-            <FormTextField
-              value={dropMockKey}
-              onEnter={onKeyEnter}
-              onChange={setDropMockKey}
-              placeholder="Enter your DropMock Fusion key here and press return"
-            />
-            )}
-            {(activeTab === LIBRARY_KEYS.PERSONALIZED_VOICE || activeTab === LIBRARY_KEYS.VOICE)
-            && (
-              <LibraryVoiceFilter
-                language={language}
-                setLanguage={setLanguage}
-                voice={voice}
-                setVoice={setVoice}
-                voiceType={voiceType}
-                setVoiceType={setVoiceType}
-                fetchItems={fetchItems}
-              />
+                  <div className="library__search-icon-box">
+                    <SearchIcon />
+                  </div>
+                </div>
+                {showed360 && (
+                  <Is360
+                    value={is360}
+                    onChange={() => set360(!is360)}
+                    className="flex-end is-360"
+                    showHint
+                  />
+                )}
+              </>
             )}
           </div>
+          {/*<div className="library__block-wrapper">*/}
+          {/*  <div className="library__block">*/}
+          {/*    {isVideoTab && (*/}
+          {/*      <DropPasteInput*/}
+          {/*        onDrop={onDrop}*/}
+          {/*        accept={[ALL_VIDEO]}*/}
+          {/*        onEnter={onEnter}*/}
+          {/*      />*/}
+          {/*    )}*/}
+          {/*  </div>*/}
+          {/*  {isDropMockTab && (*/}
+          {/*    <FormTextField*/}
+          {/*      value={dropMockKey}*/}
+          {/*      onEnter={onKeyEnter}*/}
+          {/*      onChange={setDropMockKey}*/}
+          {/*      placeholder="Enter your DropMock Fusion key here and press return"*/}
+          {/*    />*/}
+          {/*  )}*/}
+          {/*  {(activeTab === LIBRARY_KEYS.PERSONALIZED_VOICE || activeTab === LIBRARY_KEYS.VOICE)*/}
+          {/*  && (*/}
+          {/*    <LibraryVoiceFilter*/}
+          {/*      language={language}*/}
+          {/*      setLanguage={setLanguage}*/}
+          {/*      voice={voice}*/}
+          {/*      setVoice={setVoice}*/}
+          {/*      voiceType={voiceType}*/}
+          {/*      setVoiceType={setVoiceType}*/}
+          {/*      fetchItems={fetchItems}*/}
+          {/*    />*/}
+          {/*  )}*/}
+          {/*</div>*/}
         </div>
 
         <div className="library__row library__row-second">
-          {renderSidebar()}
-          { isInitialLoading
-            ? (
-              <div className="library__items">
-                <CircleLoader
-                  size={100}
-                  css={{ margin: 'auto' }}
-                  loading
-                  color={LOADING_COLOR}
-                />
-              </div>
-            )
-            : (activeDropMockTab && (
-              <LibraryContent
-                activeItem={activeItem}
-                items={items}
-                onSelect={onSelect}
-                activeBtn={activeBtn}
-                activeTab={activeTab}
-                onDelete={onDelete}
-                onPlay={onPlay}
-                fetchItems={fetchItems}
-                isDisabledUpload={isDisabledUpload}
-                onDrop={onDrop}
-                hasMore={hasMore}
-                type={activeTab}
-                volume={volume}
+          {isInitialLoading ? (
+            <div className="library__items">
+              <CircleLoader
+                size={100}
+                css={{ margin: 'auto' }}
+                loading
+                color={LOADING_COLOR}
               />
-            ))}
+            </div>
+          ) : (activeDropMockTab && (
+            <LibraryContent
+              activeItem={activeItem}
+              items={items}
+              onSelect={onSelect}
+              activeBtn={activeBtn}
+              activeTab={activeTab}
+              onDelete={onDelete}
+              onPlay={onPlay}
+              fetchItems={fetchItems}
+              isDisabledUpload={isDisabledUpload}
+              onDrop={onDrop}
+              hasMore={hasMore}
+              type={activeTab}
+              volume={volume}
+            />
+          ))}
         </div>
       </div>
 

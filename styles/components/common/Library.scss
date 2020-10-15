@@ -99,8 +99,10 @@
 
 .library__block {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   position: relative;
+  align-items: center;
+  justify-content: space-between;
 
   p {
     margin-bottom: 0;
@@ -734,7 +736,7 @@ button.library__tab {
   }
 
   .hint-360 {
-    text-align: left;
+    text-align: right;
   }
 }
 
@@ -804,7 +806,7 @@ button.library__tab {
   }
 
   .hint-360 {
-    text-align: left;
+    text-align: right;
   }
 }
 
