@@ -17,7 +17,7 @@ import { ASSET_TYPES } from '../../lib/constants/media';
 import { MEDIA_TYPES } from '../../lib/constants/popcorn';
 import { URL_RULE } from '../../lib/constants/regExps';
 import { TYPES } from '../../lib/constants/validator';
-import { ALL_VIDEO } from '../../lib/constants/formats';
+// import { ALL_VIDEO } from '../../lib/constants/formats';
 import config from '../../config/config';
 import { showError } from '../../lib/services/alertService';
 
@@ -33,12 +33,12 @@ import useUserStore from '../hooks/useUserStore';
 import useMediaStore from '../hooks/useMediaStore';
 import useProjectStore from '../hooks/useProjectStore';
 import AudioControls from '../common/library/AudioControls';
-import DropPasteInput from './DropPasteInput';
+// import DropPasteInput from './DropPasteInput';
 
 import withModal from '../hoc/withValidation';
 import Is360 from '../settings/video-settings/components/Is360';
-import LibraryVoiceFilter from '../common/library/LibraryVoiceFilter';
-import FormTextField from '../form/FormTextField';
+// import LibraryVoiceFilter from '../common/library/LibraryVoiceFilter';
+// import FormTextField from '../form/FormTextField';
 
 
 const Library = observer((props) => {
@@ -103,9 +103,9 @@ const Library = observer((props) => {
   // =============== STATE ===============
 
   // ============ VOICE FILTER ===========
-  const [voice, setVoice] = useState(null);
-  const [language, setLanguage] = useState(null);
-  const [voiceType, setVoiceType] = useState(null);
+  // const [voice, setVoice] = useState(null);
+  // const [language, setLanguage] = useState(null);
+  // const [voiceType, setVoiceType] = useState(null);
   // ============ VOICE FILTER ===========
 
   useEffect(() => () => {
@@ -373,15 +373,15 @@ const Library = observer((props) => {
     }
   };
 
-  const onEnter = (url) => {
-    if (url && !URL_RULE.test(url)) {
-      url = `${window.location.protocol}//${url}`;
-    }
-    const err = checkValue(url, { type: TYPES.URL, isRequired: true });
-    if (!err) {
-      return onSelect({ url, is360 });
-    }
-  };
+  // const onEnter = (url) => {
+  //   if (url && !URL_RULE.test(url)) {
+  //     url = `${window.location.protocol}//${url}`;
+  //   }
+  //   const err = checkValue(url, { type: TYPES.URL, isRequired: true });
+  //   if (!err) {
+  //     return onSelect({ url, is360 });
+  //   }
+  // };
 
   const onKeyEnter = async (key) => {
     listProviders.DROPMOCK.apiKey = key || dropMockKey;
@@ -576,37 +576,6 @@ const Library = observer((props) => {
               </>
             )}
           </div>
-          {/*<div className="library__block-wrapper">*/}
-          {/*  <div className="library__block">*/}
-          {/*    {isVideoTab && (*/}
-          {/*      <DropPasteInput*/}
-          {/*        onDrop={onDrop}*/}
-          {/*        accept={[ALL_VIDEO]}*/}
-          {/*        onEnter={onEnter}*/}
-          {/*      />*/}
-          {/*    )}*/}
-          {/*  </div>*/}
-          {/*  {isDropMockTab && (*/}
-          {/*    <FormTextField*/}
-          {/*      value={dropMockKey}*/}
-          {/*      onEnter={onKeyEnter}*/}
-          {/*      onChange={setDropMockKey}*/}
-          {/*      placeholder="Enter your DropMock Fusion key here and press return"*/}
-          {/*    />*/}
-          {/*  )}*/}
-          {/*  {(activeTab === LIBRARY_KEYS.PERSONALIZED_VOICE || activeTab === LIBRARY_KEYS.VOICE)*/}
-          {/*  && (*/}
-          {/*    <LibraryVoiceFilter*/}
-          {/*      language={language}*/}
-          {/*      setLanguage={setLanguage}*/}
-          {/*      voice={voice}*/}
-          {/*      setVoice={setVoice}*/}
-          {/*      voiceType={voiceType}*/}
-          {/*      setVoiceType={setVoiceType}*/}
-          {/*      fetchItems={fetchItems}*/}
-          {/*    />*/}
-          {/*  )}*/}
-          {/*</div>*/}
         </div>
 
         <div className="library__row library__row-second">
@@ -638,7 +607,6 @@ const Library = observer((props) => {
           ))}
         </div>
       </div>
-
       <CloseButton onClick={() => toggleRightBlock(false)} />
     </div>
   );
