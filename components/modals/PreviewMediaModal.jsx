@@ -13,10 +13,14 @@ const PreviewMediaModal = ({ handleClose, options }) => {
   };
 
   const getTitle = () => {
-    const [tag] = Array.isArray(item.tags) ? item.tags : item.tags.split(',');
-    const newTag = tag !== undefined ? tag : 'Video';
+    if (item.tags) {
+      const [tag] = Array.isArray(item.tags) ? item.tags : item.tags.split(',');
+      const newTag = tag || 'Video';
 
-    return `${newTag[0].toUpperCase() + newTag.slice(1)} by ${item.user}`;
+      return `${newTag[0].toUpperCase() + newTag.slice(1)} by ${item.user}`;
+    } else {
+      return item.title;
+    }
   };
 
   return (
