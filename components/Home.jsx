@@ -377,7 +377,7 @@ const Home = observer(() => {
                   <Grid
                     item
                     xs={radioButtonBottom ? false : 6}
-                    className={classnames('home__center', {'home__center-clip-editor' : secondaryWindowType === WINDOW_TYPES.SETTING})}
+                    className={classnames('home__center', { 'home__center-clip-editor': secondaryWindowType === WINDOW_TYPES.SETTING })}
                     style={{ flex: 1, maxWidth: 'none' }}
                   >
                     <AnimatedWindow isOpen={checkboxRight}>
