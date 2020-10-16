@@ -325,44 +325,52 @@ const TextToSpeech = observer(() => {
                 PRO
               </button>
             )}
-            <FormSelect
-              label="Language"
-              items={LANGUAGES}
-              className="text-to-speech__select"
-              selectClassName="text-to-speech__select-list"
-              value={language}
-              onChange={onLanguageSelect}
-            />
-            <FormSelect
-              label="Voice"
-              items={selectedVoices}
-              className="text-to-speech__select"
-              selectClassName="text-to-speech__select-list"
-              value={voice}
-              onChange={onVoiceSelect}
-            />
+
+            <div className="text-to-speech__slider">
+              <div className="text-to-speech__slider-block">
+                <div className="text-to-speech__image"></div>
+                {isDisplayingControls && (
+                  <div className="text-to-speech__controls">
+                    <button
+                      className={classnames('text-to-speech__button', { 'text-to-speech__button-active': isPlaying })}
+                      onClick={changePlaying}
+                    />
+                    {isActivePreview && (
+                      <AudioPlayer
+                        src={previewUrl}
+                        muted={isMute}
+                        onEnded={() => changePlaying(false)}
+                        autoPlay
+                      />
+                    )}
+                  </div>
+                )}
+              </div>
+            </div>
+
+            <div className="text-to-speech__select-block">
+              <FormSelect
+                label="Language"
+                items={LANGUAGES}
+                className="text-to-speech__select"
+                selectClassName="text-to-speech__select-list"
+                value={language}
+                onChange={onLanguageSelect}
+              />
+              <FormSelect
+                label="Voice"
+                items={selectedVoices}
+                className="text-to-speech__select"
+                selectClassName="text-to-speech__select-list"
+                value={voice}
+                onChange={onVoiceSelect}
+              />
+            </div>
           </div>
 
           <div className="text-to-speech__options">
             <div className="text-to-speech__left">
-              {isDisplayingControls && (
-                <div className="text-to-speech__controls">
-                  <button className="text-to-speech__button" onClick={changePlaying}>
-                    <SVGInline
-                      className="library__item-icon"
-                      svg={isPlayingIcon}
-                    />
-                  </button>
-                  {isActivePreview && (
-                    <AudioPlayer
-                      src={previewUrl}
-                      muted={isMute}
-                      onEnded={() => changePlaying(false)}
-                      autoPlay
-                    />
-                  )}
-                </div>
-              )}
+
               <PersonalizeButton
                 onAdd={onAddTextToken}
                 text="Personalize Voice"
