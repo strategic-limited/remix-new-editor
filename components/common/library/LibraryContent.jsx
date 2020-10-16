@@ -7,8 +7,8 @@ import { useDropzone } from 'react-dropzone';
 
 import AudioPreview from './AudioPreview';
 import PropTypes from '../../../lib/PropTypes';
-import { LIBRARY_KEYS, LIBRARY_TABS } from '../../../lib/constants/library';
-import mediaConstants from '../../../lib/constants/media';
+import {LIBRARY_KEYS, LIBRARY_TABS, tabItems} from '../../../lib/constants/library';
+import mediaConstants, {ASSET_TYPES} from '../../../lib/constants/media';
 
 import trashIcon from '../../../public/static/svgImages/trash.svg';
 import addIcon from '../../../public/static/svgImages/add-white.svg';
@@ -157,6 +157,13 @@ const LibraryContent = observer((props) => {
               {Element(item)}
               <div className="library__item-actions">
                 {renderActions(item)}
+              </div>
+              <div className="library__item-info">
+                <SVGInline
+                  className="library__item-icon"
+                  svg={tabItems[activeTab].icon}
+                />
+                <span>Test preview</span>
               </div>
             </div>
           )) : null

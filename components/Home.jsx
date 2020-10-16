@@ -368,21 +368,23 @@ const Home = observer(() => {
           <Grid container className="controls">
             <Grid item xs={toolsWidth} className="controls-block">
               <Grid container>
-
                 <Grid item xs={radioButtonBottom ? 12 : 6} style={{ maxWidth: radioButtonBottom ? '100%' : '23.3em', flexBasis: !radioButtonBottom && 'auto' }}>
                   <Toolbar
                     items={toolbarContent}
                   />
                 </Grid>
-
                 {checkboxRight && !radioButtonBottom && (
-                  <Grid item xs={radioButtonBottom ? false : 6} className="home__center" style={{ flex: 1, maxWidth: 'none' }}>
+                  <Grid
+                    item
+                    xs={radioButtonBottom ? false : 6}
+                    className={classnames('home__center', {'home__center-clip-editor' : secondaryWindowType === WINDOW_TYPES.SETTING})}
+                    style={{ flex: 1, maxWidth: 'none' }}
+                  >
                     <AnimatedWindow isOpen={checkboxRight}>
                       {SecondaryWindow}
                     </AnimatedWindow>
                   </Grid>
                 )}
-
               </Grid>
             </Grid>
             <Grid item xs={canvasWidth}>

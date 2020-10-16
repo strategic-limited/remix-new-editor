@@ -234,7 +234,7 @@ button.library__tab {
     }
 
     .library__items {
-      width: 65%;
+      width: 100%;
     }
 
     .library__audio-toolbar {
@@ -422,17 +422,19 @@ button.library__tab {
   flex-wrap: wrap;
   align-content: flex-start;
   overflow-x: hidden;
+  justify-content: space-between;
 
   @import "/library/AudioLibrary";
 }
 
 .library__item {
-  width: calc(33.33% - 0.64em);
+  width: calc(17% + 0.13em);
+  height: 10rem;
   position: relative;
   overflow: hidden;
-  background-color: $block-dark;
-  margin-right: 0.64em;
-  margin-bottom: 0.64em;
+  margin: 0 2em 2em 0;
+  border-radius: 15px;
+  border: 2px solid $media-library-color;
 
   &:before {
     content:'';
@@ -441,7 +443,7 @@ button.library__tab {
   }
 
   &-drop {
-    background: $scrollbarColor;
+    border: 2px dashed $media-library-color;
     cursor: pointer;
     outline: none;
     display: flex;
@@ -454,6 +456,29 @@ button.library__tab {
     .library__item-plus {
       transform: scale(1.1);
     }
+  }
+
+  &-info {
+    background-color: black;
+    opacity: 0.8;
+    width: 100%;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    position: absolute;
+    bottom: 0;
+    padding: .5em 0 .5em 0;
+
+    span {
+      font-size: 12px;
+      width: 70%;
+      text-align: center;
+    }
+  }
+
+  &-icon {
+    width: 1rem !important;
+    margin-left: 2em;
   }
 
   &-disabled {
@@ -695,7 +720,7 @@ button.library__tab {
   }
 
   .library__item {
-    width: calc(25% - 0.64em);
+    width: calc(15% + 1em);
   }
 
   .library__btn-container {
@@ -712,7 +737,8 @@ button.library__tab {
 
 @media screen and (max-width: 1450px) {
   .library__item {
-    width: calc(33.33% - 0.64em);
+    width: 15%;
+    height: 35%;
   }
 
   .library__block {
@@ -784,7 +810,8 @@ button.library__tab {
   }
 
   .library__item {
-    width: calc(50% - 0.64em);
+    width: 19%;
+    height: calc(22% - 0.64em);
   }
 
   .library__add-file__container {
@@ -809,6 +836,7 @@ button.library__tab {
 
 @media screen and (max-width: $md) {
   .library__item {
-    width: 100%;
+    width: calc(28% + 1rem);
+    height: auto;
   }
 }
