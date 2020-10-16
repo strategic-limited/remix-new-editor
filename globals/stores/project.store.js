@@ -854,6 +854,7 @@ export default class ProjectStore extends BaseStore {
     }
   };
 
+  @observable
   @action
   addElement = (item) => {
     this.setUndo();
@@ -1701,10 +1702,45 @@ export default class ProjectStore extends BaseStore {
       return showInfo(FORM_ONE_LG.text, FORM_ONE_LG.title);
     }
 
+    // find the first layer to add an element with the same type
+    let newTrack = null;
+    let currentTrack = null;
+    if (Object.values(ASSET_TYPES).some(el => el === item.kind) && this.elements.length) {
+      let end = null;
+      this.projectData.media.forEach(media => {
+        media.tracks.forEach(track => {
+          track.trackEvents.forEach(trackEvent => {
+            if (trackEvent.popcornOptions.kind === item.kind
+              || (trackEvent.popcornOptions.kind === ASSET_TYPES.AUDIO
+              && item.kind === ASSET_TYPES.VOICE)) {
+              newTrack = trackEvent.track;
+            }
+          });
+        });
+      });
+      this.projectData.media.forEach(media => {
+        media.tracks.forEach(track => {
+          if (track.id === newTrack) {
+            track.trackEvents.forEach(trackEvent => {
+              if (!end || end < trackEvent.popcornOptions.end) {
+                if (trackEvent.popcornOptions.kind === ASSET_TYPES.PERSONALIZED_VOICE
+                  && trackEvent.popcornOptions.duration < 1) {
+                  end = trackEvent.popcornOptions.start + 1;
+                } else {
+                  end = trackEvent.popcornOptions.end;
+                }
+                item.start = end + 0.01;
+                currentTrack = track;
+              }
+            });
+          }
+        });
+      });
+    }
+
     const options = await this.setElementOptions(item);
 
-    // get first track
-    let track = item.track || this.layers[0];
+    let track = currentTrack || (item.track || this.layers[0]);
 
     const layerElements = this.elements.filter(element => element.track === track.id);
     if (isLayerFulfilled(options, layerElements)) {
@@ -1747,6 +1783,7 @@ export default class ProjectStore extends BaseStore {
     } else {
       this.releaseElement();
     }
+    return element;
   };
 
   // analog for addLayer

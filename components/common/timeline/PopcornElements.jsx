@@ -11,7 +11,7 @@ import { selectItem } from '../../../lib/mitt/emitter';
 
 import useProjectStore from '../../hooks/useProjectStore';
 
-import { SANTISECOND, FRACTIONAL_NUMBER } from '../../../lib/constants/project';
+import { SANTISECOND } from '../../../lib/constants/project';
 import { MIN_DURATION, POPCORN_ELEMENT_TYPES, SEQUENCER } from '../../../lib/constants/popcorn';
 import { NONE_CLASS } from '../../../lib/constants/animations';
 import { DEFAULT_SETTINGS } from '../../../lib/constants/settings';
@@ -138,8 +138,8 @@ const PopcornElements = observer(({ width }) => {
 
     let { popcornOptions: { end } } = element;
 
-    if (kind === ASSET_TYPES.PERSONALIZED_VOICE) {
-      end = start + (cols / FRACTIONAL_NUMBER > 1 ? cols / FRACTIONAL_NUMBER : 1);
+    if (kind === ASSET_TYPES.PERSONALIZED_VOICE && duration < 1) {
+      end = start + 1;
     }
 
     const layer = layers.find(item => item.id === element.track);

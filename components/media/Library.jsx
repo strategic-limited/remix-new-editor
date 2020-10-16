@@ -30,6 +30,7 @@ import useUIStore from '../hooks/useUIStore';
 import useUserStore from '../hooks/useUserStore';
 import useMediaStore from '../hooks/useMediaStore';
 import useProjectStore from '../hooks/useProjectStore';
+import useMultiSelectStore from '../hooks/useMultiSelectStore';
 import AudioControls from '../common/library/AudioControls';
 import DropPasteInput from './DropPasteInput';
 
@@ -43,6 +44,15 @@ const Library = observer((props) => {
   const uiStore = useUIStore();
   const projectStore = useProjectStore();
   const userStore = useUserStore();
+  const multiSelectStore = useMultiSelectStore();
+
+  const {
+    addSelectedElement,
+    deleteSelectedElement,
+    isItemPresent,
+    clearItemSelectedCollections,
+    addAllSelectedItems,
+  } = multiSelectStore;
 
   const {
     secondaryWindowType: activeTab,
@@ -382,6 +392,16 @@ const Library = observer((props) => {
     }
   };
 
+  // todo use this function when the new library with styles will be implemented
+  // eslint-disable-next-line no-unused-vars
+  const toogleSelectItem = (item) => {
+    if (isItemPresent(item)) {
+      deleteSelectedElement(item);
+    } else {
+      addSelectedElement(item);
+    }
+  };
+
   const onSelect = async (item) => {
     if (isLoading) {
       return;
@@ -419,6 +439,22 @@ const Library = observer((props) => {
 
   const onPlay = (item) => {
     setActiveItem(item);
+  };
+
+  // todo use this function when the new library with styles will be implemented
+  // eslint-disable-next-line no-unused-vars
+  const addSelectedElements = async () => {
+    setIsLoading(true);
+    setIsInitialLoading(true);
+    try {
+      await addAllSelectedItems();
+    } catch (e) {
+      setError(e.message);
+    } finally {
+      setIsLoading(false);
+      setIsInitialLoading(false);
+      clearItemSelectedCollections();
+    }
   };
 
   const onDelete = (id) => {
