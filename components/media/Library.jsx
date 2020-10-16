@@ -186,7 +186,7 @@ const Library = observer((props) => {
         }
       }
     }
-  }, [needValidation, activeBtn]);
+  }, [needValidation, activeBtn, userValidationKey]);
 
   const handleButtonClick = React.useCallback(async (element) => {
     if (!isLoading) {
