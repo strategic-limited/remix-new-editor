@@ -31,12 +31,24 @@
 
   &__button {
     @include reset-button;
-    width: 1.3rem;
-    height: 1.3rem;
+    width: 1.625rem;
+    height: 1.625rem;
+    background: $secondary-color;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 
     .library__item-icon {
-      width: 100%;
-      height: 100%;
+      width: 10px;
+      height: 11px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      svg {
+        width: 100%;
+      }
     }
   }
 
@@ -55,7 +67,6 @@
 
   label, &__label {
     margin: 0;
-    margin-bottom: 1rem;
     font-size: $defaultFontSize;
     line-height: $defaultLineHeight;
   }
@@ -93,10 +104,29 @@
     align-items: center;
   }
 
-  &__content {
+  &__body {
     @include tiny-scrollbar;
+    display: flex;
+    justify-content: space-between;
     height: 100%;
-    padding: 1rem 2.62rem 1rem 1rem;
+    padding: 0 2.62rem 1rem 1rem;
+    margin-top: 4rem;
+  }
+
+  &__creator {
+    width: 54.8%;
+    border: 2px solid #575773;
+    padding: 1.875rem 1.5rem;
+    border-radius: 0.75rem;
+  }
+
+  &__library {
+    width: 31%;
+  }
+
+  &__control {
+    display: flex;
+    align-items: center;
   }
 
   &__input-wrapper {
@@ -134,21 +164,26 @@
   }
 
   &__select {
-    width: 100%;
     text-align: left;
 
-    & + & {
-      margin-top: 1rem;
+    .MuiBox-root {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
     }
 
     .select-label-top {
-      margin-bottom: 1rem;
+      margin-right: 1.18rem;
       font-size: $defaultFontSize;
     }
 
     .select-element {
       min-width: 0;
     }
+  }
+
+  &__select-list {
+    width: 10rem;
   }
 
   &__text-wrapper {
@@ -173,12 +208,26 @@
   }
 
   &__radio {
-    label {
-      justify-content: space-between;
+    @include reset-button;
+    width: 3.25rem;
+    min-width: 3.25rem;
+    height: 2.18rem;
+    border: 1px solid #575773;
+    border-radius: 5px;
+    font-weight: bold;
+    font-size: $defaultFontSize;
+    color: #575773;
+    line-height: 1;
+    transition: 0.3s all;
+
+    &-active {
+      border-color: $secondary-color;
+      color: $secondary-color;
     }
 
-    .MuiRadio-root {
-      margin-right: -9px;
+    &-disabled {
+      opacity: 0.5;
+      cursor: auto;
     }
   }
 
@@ -253,27 +302,27 @@
     line-height: 1;
   }
 
-  @media screen and (max-width: 1200px) {
-    &__options {
-      flex-direction: column;
-    }
-
-    &__right, &__left {
-      width: 100%;
-    }
-
-    &__right {
-      margin-top: 1rem;
-    }
-
-    &__loader, &__btn-group {
-      width: 100%;
-    }
-
-    &__loader-btn-group-wrapper {
-      flex-direction: column;
-    }
-  }
+  //@media screen and (max-width: 1200px) {
+  //  &__options {
+  //    flex-direction: column;
+  //  }
+  //
+  //  &__right, &__left {
+  //    width: 100%;
+  //  }
+  //
+  //  &__right {
+  //    margin-top: 1rem;
+  //  }
+  //
+  //  &__loader, &__btn-group {
+  //    width: 100%;
+  //  }
+  //
+  //  &__loader-btn-group-wrapper {
+  //    flex-direction: column;
+  //  }
+  //}
 }
 
 .select-element-disabled {
