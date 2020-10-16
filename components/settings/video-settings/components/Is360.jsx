@@ -1,5 +1,6 @@
 import React from 'react';
 import SVGInline from 'react-svg-inline';
+import classnames from 'classnames';
 
 import PropTypes from '../../../../lib/PropTypes';
 import FormCheckboxField from '../../../form/FormCheckboxField';
@@ -15,7 +16,7 @@ const Is360 = React.memo(({ value, onChange, className, showHint }) => (
         floatClassName={className}
       />
       <SVGInline
-        className="icon-360"
+        className={classnames('icon-360', { 'icon-360-active': value })}
         classSuffix=""
         svg={VRIcon}
         cleanup={['title']}

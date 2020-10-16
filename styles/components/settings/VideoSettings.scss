@@ -40,6 +40,12 @@
 
 .icon-360 {
   width: 3em;
+
+  &-active {
+    svg path {
+      fill: $secondary-color;
+    }
+  }
 }
 
 .video-settings__inputs {
