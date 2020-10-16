@@ -72,15 +72,11 @@ const Library = observer((props) => {
     checkToken,
   } = useMediaStore();
 
-  // eslint-disable-next-line no-unused-vars
   const { video360Enabled, isSuperAdmin, getUserKey, updateUserKeys } = userStore;
 
   // =============== STATE ===============
-  // eslint-disable-next-line max-len
   const [userValidationKey, setUserValidationKey] = useState();
   const [preKeySecure, setPreKeySecure] = useState();
-
-  console.log('activeTab: ', userValidationKey);
 
   const [query, setQuery] = useState('');
 
@@ -176,20 +172,19 @@ const Library = observer((props) => {
 
   useEffect(() => {
     if (needValidation) {
-      // if (isSuperAdmin) {
-      //   setUserValidationKey(listProviders[activeBtn].apiKey);
-      //   onKeyEnter(listProviders[activeBtn].apiKey);
-      // } else {
-      // const validationKey = getUserKey(activeBtn);
-      const validationKey = '';// delete this after uncomment code above
-
-      if (validationKey) {
-        setUserValidationKey(validationKey);
-        onKeyEnter(validationKey);
+      if (isSuperAdmin) {
+        setUserValidationKey(listProviders[activeBtn].apiKey);
+        onKeyEnter(listProviders[activeBtn].apiKey);
       } else {
-        setUserValidationKey('');
+        const validationKey = getUserKey(activeBtn);
+
+        if (validationKey) {
+          setUserValidationKey(validationKey);
+          onKeyEnter(validationKey);
+        } else {
+          setUserValidationKey('');
+        }
       }
-      // }
     }
   }, [needValidation, activeBtn]);
 
@@ -408,16 +403,11 @@ const Library = observer((props) => {
   };
 
   const verifyKey = async (key = '') => {
-    let result;
     listProviders[activeBtn].apiKey = key || userValidationKey;
     setPreKeySecure(key || userValidationKey);
-    await fetchItems({ source: activeBtn });
-    console.log(await checkToken(activeBtn));
     if (await checkToken(activeBtn)) {
-      console.log(1);
-
-      result = await updateUserKeys(activeBtn, key || userValidationKey);
-      console.log(result);
+      await fetchItems({ source: activeBtn });
+      await updateUserKeys(activeBtn, key || userValidationKey);
     }
   };
 

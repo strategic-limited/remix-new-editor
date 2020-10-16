@@ -59,33 +59,18 @@ export default class UserStore {
   };
 
   @action
-    // eslint-disable-next-line no-unused-vars
   updateUserKeys = async (activeBnt, key) => {
-    // const query = { _id: this.currentUser.id };
-    // const fragment = { dropMockKey: key };
+    const fragment = { [activeBnt === LIBRARY_KEYS.DROPMOCK ? 'dropMockKey' : 'txtVideoKey']: key };
     try {
-      const user = await this.request(`/api/users?_id=${this.currentUser.id}`,
+      await this.request(`/api/users/${this.currentUser.id}/update-user-key`,
         {
-          method: 'GET',
+          method: 'PATCH',
           headers: {
             'on-behalf': this.currentUser.id,
           },
+          body: fragment,
         },
       );
-      //
-      //
-      // let user;
-      //
-      //
-      //   user = await this.request('/api/users',
-      //     {
-      //       method: 'PUT',
-      //       headers: {
-      //         'on-behalf': this.currentUser.id,
-      //       },
-      //     });
-      console.log(user);
-      return user;
     } catch (e) {
       console.log(e);
       throw e;

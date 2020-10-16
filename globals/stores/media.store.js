@@ -16,6 +16,7 @@ import { LIBRARY_KEYS, libraryProviders, perPage } from '../../lib/constants/lib
 import { FEATURES } from '../../lib/constants/features';
 import MediaTypeDetector from '../../lib/utils/mediaTypeDetector';
 import config from '../../config/config';
+import requestCreator from '../../lib/requestCreator';
 
 export default class Media extends BaseStore {
   @observable providersConfiguration = null;
@@ -297,20 +298,21 @@ export default class Media extends BaseStore {
 
   @action
   checkToken = async (activeBtn) => {
+    let result;
     const { apiKey, apiUrl, videosApiPath, apiToken } = this.providersConfiguration[activeBtn];
-    const xhr = new XMLHttpRequest();
-    xhr.open('GET', `${apiUrl}/${videosApiPath}`, false);
-    if (activeBtn === LIBRARY_KEYS.DROPMOCK) {
-      xhr.setRequestHeader('key', apiKey);
-      xhr.setRequestHeader('Content-Type', 'application/json');
-    } else {
-      xhr.setRequestHeader('key', apiToken);
-      xhr.setRequestHeader('token', apiKey);
-      xhr.setRequestHeader('Content-Type', 'application/json');
+    const request = requestCreator(`${apiUrl}`);
+    try {
+      result = await request(videosApiPath, {
+        method: 'GET',
+        headers: activeBtn === LIBRARY_KEYS.DROPMOCK
+          ? { key: apiKey, 'Content-Type': 'application/json' }
+          : { key: apiToken, token: apiKey, 'Content-Type': 'application/json' },
+      });
+    } catch (e) {
+      console.error(e);
     }
-    xhr.send();
 
-    return xhr.status === 200;
+    return result;
   }
 
   uploadMedia = async ({ data, isCrop, preview }) => {
