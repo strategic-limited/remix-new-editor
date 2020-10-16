@@ -190,6 +190,7 @@ button.library__tab {
   color: $panel-dark;
   border-bottom: 5px solid $panel-dark;
   transition: all ease-out 250ms;
+  min-height: 6.5em;
 
   &-active {
     color: $white;
@@ -202,6 +203,16 @@ button.library__tab {
   @include reset-button;
   width: 1.6em;
   margin-bottom: 5px;
+
+  svg path {
+    stroke: $panel-dark;
+  }
+
+  &-active {
+    svg path {
+      stroke: $white !important;
+    }
+  }
 }
 
 .library__row {
