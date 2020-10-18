@@ -6,7 +6,6 @@ import AudioPlayer from 'react-audio-player';
 
 import { TEXT_TO_SPEECH_SUCCESS, TEXT_TO_SPEECH_ERROR, ERROR_TEXT_SYMBOLS } from '../../lib/constants/text-info';
 import { ASSET_TYPES } from '../../lib/constants/media';
-import { LIBRARY_TABS } from '../../lib/constants/library';
 import {
   VOICES,
   LANGUAGES,
@@ -36,16 +35,15 @@ import PersonalizeButton from '../common/personalization/PersonalizeButton';
 import FormTokensTextArea from '../form/FormTokensTextArea';
 import FormTextArea from '../form/FormTextArea';
 
-import playIcon from '../../public/static/svgImages/common/play-simple.svg';
-import stopIcon from '../../public/static/svgImages/common/stop.svg';
-
-// import SVGInline from 'react-svg-inline';
 // import trashIcon from '../../public/static/svgImages/common/trash.svg';
+import playIcon from '../../public/static/svgImages/common/play.svg';
+import textSpeechIcon from '../../public/static/svgImages/common/textspeech.svg';
+import arrowIcon from '../../public/static/svgImages/common/arrow-back.svg';
 // import svgVoice from '../../public/static/svgImages/common/voice.svg';
 // import FormTextField from '../form/FormTextField';
 
 const TextToSpeech = observer(() => {
-  const { toggleRightBlock, isTimelineOpen, setLibraryType, toggleVisibleCanvas } = useUIStore();
+  const { toggleRightBlock, isTimelineOpen, toggleVisibleCanvas } = useUIStore();
   const { postTextToSpeech } = useMediaStore();
   const { showSuccess } = useProjectStore();
   const { getTextSpeechSymbols, textToSpeechNeuralEnabled } = useUserStore();
@@ -67,7 +65,6 @@ const TextToSpeech = observer(() => {
   const [previewUrl, setPreviewUrl] = useState(null);
   const [isDisplayingControls, setIsDisplayingControls] = useState(true);
 
-  const isPlayingIcon = useMemo(() => (isPlaying ? stopIcon : playIcon), [isPlaying]);
   // const isMuteIcon = useMemo(() => (isMute ? soundOffIcon : soundOnIcon), [isMute]);
 
   const changePlaying = () => {
@@ -118,10 +115,6 @@ const TextToSpeech = observer(() => {
       return 0;
     }
     return symbols > value ? value : symbols;
-  };
-
-  const backToLibrary = () => {
-    setLibraryType(LIBRARY_TABS.VOICE);
   };
 
   const getVoice = () => {
@@ -272,6 +265,34 @@ const TextToSpeech = observer(() => {
     !(LANGUAGES_PRO.some(({ value }) => value === language))
   ), [language]);
 
+  const currentVoiceImage = useMemo(() => {
+    const currentVoices = language === LANGUAGES_VALUES.ENUS
+      ? DEFAULT_VOICES[voiceType] : VOICES[language];
+    const curentObj = currentVoices.find(item => item.value === voice);
+    if (curentObj) {
+      return curentObj.img;
+    }
+  }, [language, voice]);
+
+  const sliderClick = (direction) => {
+    const currentVoices = language === LANGUAGES_VALUES.ENUS
+      ? DEFAULT_VOICES[voiceType] : VOICES[language];
+    const curentObj = currentVoices.find(item => item.value === voice);
+    const currentIndex = currentVoices.indexOf(curentObj);
+
+    let item;
+    if (direction === 'left') {
+      item = currentIndex === 0
+        ? currentVoices[currentVoices.length - 1].value : currentVoices[currentIndex - 1].value;
+    } else {
+      item = currentIndex === currentVoices.length - 1
+        ? currentVoices[0].value : currentVoices[currentIndex + 1].value;
+    }
+    setVoice(item);
+    changeAndPlay(language, item, voiceType);
+  };
+
+
   return (
     <div className={classnames('text-to-speech', { 'big-window': !isTimelineOpen })}>
       <div className="text-to-speech__title-wrapper">
@@ -326,27 +347,7 @@ const TextToSpeech = observer(() => {
               </button>
             )}
 
-            <div className="text-to-speech__slider">
-              <div className="text-to-speech__slider-block">
-                <div className="text-to-speech__image"></div>
-                {isDisplayingControls && (
-                  <div className="text-to-speech__controls">
-                    <button
-                      className={classnames('text-to-speech__button', { 'text-to-speech__button-active': isPlaying })}
-                      onClick={changePlaying}
-                    />
-                    {isActivePreview && (
-                      <AudioPlayer
-                        src={previewUrl}
-                        muted={isMute}
-                        onEnded={() => changePlaying(false)}
-                        autoPlay
-                      />
-                    )}
-                  </div>
-                )}
-              </div>
-            </div>
+            <div className="text-to-speech__clear-block" />
 
             <div className="text-to-speech__select-block">
               <FormSelect
@@ -368,9 +369,63 @@ const TextToSpeech = observer(() => {
             </div>
           </div>
 
-          <div className="text-to-speech__options">
-            <div className="text-to-speech__left">
+          {isPersonalizeText && (
+            <Fragment>
+              <FormTextArea
+                label="Fallback Value"
+                value={fallbackValue}
+                onChange={handleChangeFallback}
+                className="text-to-speech__textarea"
+                inputClassName="text-to-speech__textarea-input"
+                rows={6}
+                text
+                maxTextSymbols={maxFallbackSymbols}
+                languageValidator={VALIDATION_ENG_LANGUAGE}
+              />
+              <p className="text-to-speech__info">Required field</p>
+            </Fragment>
+          )}
 
+          <FormTokensTextArea
+            label="Text"
+            inputClassName="text-to-speech__textarea"
+            value={valueTextarea}
+            onChange={handleChange}
+            additionalFieldName="text"
+            caretName="caretOffset"
+            variant="multiline"
+            updateCaret={(value) => setCaret(value.caretOffset)}
+            maxTextSymbols={maxTextSymbols}
+            symbolsCount={textValueAreaLength}
+            languageValidator={VALIDATION_ENG_LANGUAGE}
+          />
+
+          <div className="text-to-speech__footer">
+            <div className="text-to-speech__notification">
+              {symbols !== undefined && (
+                <div className="text-to-speech__notification-top">
+                  <p>
+                    The number of characters remaining is
+                    <span>{` ${symbols.toLocaleString('en')}`}</span>
+                    .
+                  </p>
+                  <div className="text-to-speech__icon">
+                    <SVGInline
+                      svg={textSpeechIcon}
+                      cleanup={['title']}
+                    />
+                  </div>
+                </div>
+              )}
+              {isPersonalizeText && (
+                <p className="text-to-speech__notification-bottom">
+                  Each time you watch your video in the player,
+                  the number of available symbols will decrease.
+                </p>
+              )}
+            </div>
+
+            <div className="text-to-speech__buttons">
               <PersonalizeButton
                 onAdd={onAddTextToken}
                 text="Personalize Voice"
@@ -380,70 +435,55 @@ const TextToSpeech = observer(() => {
                   plain: tokenModes.plain,
                 }}
               />
-            </div>
-            <div className="text-to-speech__right">
-              <div className="text-to-speech__text-wrapper">
-                {isPersonalizeText && (
-                  <Fragment>
-                    <FormTextArea
-                      label="Fallback Value"
-                      value={fallbackValue}
-                      onChange={handleChangeFallback}
-                      className="text-to-speech__textarea"
-                      inputClassName="text-to-speech__textarea-input"
-                      rows={6}
-                      text
-                      maxTextSymbols={maxFallbackSymbols}
-                      languageValidator={VALIDATION_ENG_LANGUAGE}
-                    />
-                    <p className="text-to-speech__info">Required field</p>
-                  </Fragment>
+              <button
+                onClick={getVoice}
+                className={classnames('btn-speech-get', { 'btn-custom-disabled': isDisabledButton || loading })}
+                disabled={isDisabledButton}
+              >
+                {loading ? <LibrarySpinner /> : (
+                  <SVGInline
+                    svg={playIcon}
+                    cleanup={['title']}
+                  />
                 )}
-                <FormTokensTextArea
-                  label="Text"
-                  inputClassName="text-to-speech__textarea"
-                  value={valueTextarea}
-                  onChange={handleChange}
-                  additionalFieldName="text"
-                  caretName="caretOffset"
-                  variant="multiline"
-                  updateCaret={(value) => setCaret(value.caretOffset)}
-                  maxTextSymbols={maxTextSymbols}
-                  symbolsCount={textValueAreaLength}
-                  languageValidator={VALIDATION_ENG_LANGUAGE}
-                />
-              </div>
-              <div className="text-to-speech__loader-btn-group-wrapper">
-                <div className="text-to-speech__loader" />
-                <div className="text-to-speech__btn-group">
-                  <button
-                    onClick={getVoice}
-                    className={classnames('btn-custom btn-speech-get', { 'btn-custom-disabled': isDisabledButton || loading })}
-                    disabled={isDisabledButton}
-                  >
-                    {loading ? <LibrarySpinner /> : <span>GET VOICE</span>}
-                  </button>
-
-                  <button className="btn-custom btn-open-library" onClick={backToLibrary}>Open Library</button>
-                </div>
-              </div>
+              </button>
             </div>
           </div>
-          <div className="text-to-speech__notification">
-            {symbols !== undefined && (
-              <p>
-                The number of characters remaining is
-                <span>{` ${symbols.toLocaleString('en')}`}</span>
-                .
-              </p>
-            )}
-            {isPersonalizeText && (
-              <p>
-                Each time you watch your video in the player,
-                the number of available symbols will decrease.
-              </p>
-            )}
+        </div>
+
+        <div className={classnames('text-to-speech__slider', { 'text-to-speech__slider-enum': !textToSpeechNeuralEnabled })}>
+          <button className="text-to-speech__slider-left" onClick={() => sliderClick('left')}>
+            <SVGInline
+              svg={arrowIcon}
+              cleanup={['title']}
+            />
+          </button>
+          <button className="text-to-speech__slider-right" onClick={sliderClick}>
+            <SVGInline
+              svg={arrowIcon}
+              cleanup={['title']}
+            />
+          </button>
+          <p className="text-to-speech__voice-name">{voice}</p>
+          <div className="text-to-speech__image">
+            <img src={currentVoiceImage} alt="img" />
           </div>
+          {isDisplayingControls && (
+            <div className="text-to-speech__controls">
+              <button
+                className={classnames('text-to-speech__button', { 'text-to-speech__button-active': isPlaying })}
+                onClick={changePlaying}
+              />
+              {isActivePreview && (
+                <AudioPlayer
+                  src={previewUrl}
+                  muted={isMute}
+                  onEnded={() => changePlaying(false)}
+                  autoPlay
+                />
+              )}
+            </div>
+          )}
         </div>
 
         <div className="text-to-speech__library" />
