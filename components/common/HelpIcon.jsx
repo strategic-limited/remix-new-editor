@@ -1,7 +1,8 @@
 import React, { useState, memo } from 'react';
 import { ClickOutsideListener } from 'react-click-outside-listener';
-import HelpIcon from '@material-ui/icons/Help';
+import SVGInline from 'react-svg-inline';
 import PropTypes from '../../lib/PropTypes';
+import helpIcon from '../../public/static/svgImages/common/help-icon.svg';
 
 const HelpIconComponent = memo((props) => {
   let tooltipTime;
@@ -13,7 +14,6 @@ const HelpIconComponent = memo((props) => {
     isTop,
     isLeft,
     mouseEntered,
-    whiteIcon,
     noIcon,
     onParentMouseEntered,
     isBottom,
@@ -73,15 +73,17 @@ const HelpIconComponent = memo((props) => {
               }}
             >
               {mouseEntered ? (
-                <HelpIcon
-                  className={`help-icon__icon help-icon__icon-${whiteIcon ? 'white' : 'gray'}`}
+                <SVGInline
+                  className="help-icon__icon"
                   onMouseEnter={handleTooltipMouseEnter}
                   onMouseLeave={handleTooltipMouseLeave}
+                  svg={helpIcon}
                 />
               ) : (
-                <HelpIcon
-                  className={`help-icon__icon help-icon__icon-${whiteIcon ? 'white' : 'gray'}`}
+                <SVGInline
+                  className="help-icon__icon"
                   onClick={handleClickOnIcon}
+                  svg={helpIcon}
                 />
               )}
               {openCloud && messageCloud(message)}
@@ -104,7 +106,6 @@ HelpIconComponent.propTypes = {
   isTop: PropTypes.bool,
   isLeft: PropTypes.bool,
   mouseEntered: PropTypes.bool,
-  whiteIcon: PropTypes.bool,
   noIcon: PropTypes.bool,
   onParentMouseEntered: PropTypes.bool,
   isBottom: PropTypes.bool,

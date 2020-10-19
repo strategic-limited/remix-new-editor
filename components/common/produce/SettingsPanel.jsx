@@ -115,6 +115,7 @@ const SettingPanel = observer(() => {
           label="Tags"
           className="settings-input"
           titleClass="settings-panel-text"
+          tooltipHeight={20}
           tooltipMessage={produceTooltips.tags}
           isTooltip
         />
@@ -125,6 +126,7 @@ const SettingPanel = observer(() => {
               isText
               mouseEntered
               padding="0 1.56rem 0 0"
+              height={25}
               message={produceTooltips.allow}
             />
           </div>
