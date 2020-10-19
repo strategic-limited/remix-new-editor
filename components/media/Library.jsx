@@ -32,7 +32,7 @@ import useUIStore from '../hooks/useUIStore';
 import useUserStore from '../hooks/useUserStore';
 import useMediaStore from '../hooks/useMediaStore';
 import useProjectStore from '../hooks/useProjectStore';
-import AudioControls from '../common/library/AudioControls';
+// import AudioControls from '../common/library/AudioControls';
 // import DropPasteInput from './DropPasteInput';
 
 import withModal from '../hoc/withValidation';
@@ -94,7 +94,7 @@ const Library = observer((props) => {
   const [items, setItems] = useState([]);
   const [uploadedItems, setUploadedItems] = useState([]);
 
-  const [volume, setVolume] = useState(72);
+  // const [volume, setVolume] = useState(72);
   const [activeItem, setActiveItem] = useState(null);
 
   const inputRef = useRef();
@@ -473,12 +473,12 @@ const Library = observer((props) => {
     switch (activeTab) {
       case LIBRARY_TABS.AUDIO:
       case LIBRARY_TABS.VOICE: {
-        let audioActiveItem = '';
-        if (activeTab === LIBRARY_TABS.VOICE && activeBtn === LIBRARY_KEYS.USER) {
-          audioActiveItem = LIBRARY_TABS.VOICE;
-        } else {
-          audioActiveItem = activeBtn;
-        }
+        // let audioActiveItem = '';
+        // if (activeTab === LIBRARY_TABS.VOICE && activeBtn === LIBRARY_KEYS.USER) {
+        //   audioActiveItem = LIBRARY_TABS.VOICE;
+        // } else {
+        //   audioActiveItem = activeBtn;
+        // }
         return false;
       }
       default: return (
