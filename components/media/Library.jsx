@@ -177,7 +177,6 @@ const Library = observer((props) => {
   useEffect(() => {
     if (needValidation) {
       if (isSuperAdmin) {
-        setUserValidationKey(listProviders[activeBtn].apiKey);
         onKeyEnter(listProviders[activeBtn].apiKey);
       } else {
         const validationKey = getUserKey(activeBtn);
