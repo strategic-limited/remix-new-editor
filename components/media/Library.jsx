@@ -560,7 +560,7 @@ const Library = observer((props) => {
                     ref={inputRef}
                     onChange={e => setQuery(e.target.value)}
                     onKeyDown={handleSearch}
-                    placeholder="Search.."
+                    placeholder="search .."
                   />
                   <div className="library__search-icon-box">
                     <SearchIcon />
