@@ -34,13 +34,11 @@ import { LibrarySpinner } from './Loader';
 import PersonalizeButton from '../common/personalization/PersonalizeButton';
 import FormTokensTextArea from '../form/FormTokensTextArea';
 import FormTextArea from '../form/FormTextArea';
+import TextToSpeechLibrary from '../common/textToSpeech/TextToSpeechLibrary';
 
-// import trashIcon from '../../public/static/svgImages/common/trash.svg';
 import playIcon from '../../public/static/svgImages/common/play.svg';
 import textSpeechIcon from '../../public/static/svgImages/common/textspeech.svg';
 import arrowIcon from '../../public/static/svgImages/common/arrow-back.svg';
-// import svgVoice from '../../public/static/svgImages/common/voice.svg';
-// import FormTextField from '../form/FormTextField';
 
 const TextToSpeech = observer(() => {
   const { toggleRightBlock, isTimelineOpen, toggleVisibleCanvas } = useUIStore();
@@ -59,13 +57,9 @@ const TextToSpeech = observer(() => {
   const [symbols, setSymbols] = useState();
 
   const [isPlaying, setIsPlaying] = useState(false);
-  // eslint-disable-next-line no-unused-vars
-  const [isMute, setIsMute] = useState(false);
   const [isActivePreview, setIsActivePreview] = useState(false);
   const [previewUrl, setPreviewUrl] = useState(null);
   const [isDisplayingControls, setIsDisplayingControls] = useState(true);
-
-  // const isMuteIcon = useMemo(() => (isMute ? soundOffIcon : soundOnIcon), [isMute]);
 
   const changePlaying = () => {
     setIsPlaying(value => {
@@ -245,8 +239,8 @@ const TextToSpeech = observer(() => {
     if (!symbols) {
       return true;
     }
-    return getValueLength(valueTextarea) >= maxTextSymbols;
-  }, [valueTextarea, maxTextSymbols, symbols]);
+    return getValueLength(valueTextarea) >= maxSymbols.personalized;
+  }, [valueTextarea, symbols]);
 
   const onAddTextToken = useCallback((token) => {
     if (disabledPersonalizedVoice) {
@@ -353,7 +347,7 @@ const TextToSpeech = observer(() => {
               <FormSelect
                 label="Language"
                 items={LANGUAGES}
-                className="text-to-speech__select"
+                className="text-to-speech__selection"
                 selectClassName="text-to-speech__select-list"
                 value={language}
                 onChange={onLanguageSelect}
@@ -361,7 +355,7 @@ const TextToSpeech = observer(() => {
               <FormSelect
                 label="Voice"
                 items={selectedVoices}
-                className="text-to-speech__select"
+                className="text-to-speech__selection"
                 selectClassName="text-to-speech__select-list"
                 value={voice}
                 onChange={onVoiceSelect}
@@ -477,7 +471,6 @@ const TextToSpeech = observer(() => {
               {isActivePreview && (
                 <AudioPlayer
                   src={previewUrl}
-                  muted={isMute}
                   onEnded={() => changePlaying(false)}
                   autoPlay
                 />
@@ -486,7 +479,7 @@ const TextToSpeech = observer(() => {
           )}
         </div>
 
-        <div className="text-to-speech__library" />
+        <TextToSpeechLibrary />
       </div>
       <CloseButton onClick={closeWindow} />
     </div>

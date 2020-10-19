@@ -265,6 +265,9 @@ export default class UIStore {
   @action
   setSecondaryWindowType = (type) => {
     this.secondaryWindowType = type;
+    if (!this.isCanvasPresent) {
+      this.toggleVisibleCanvas();
+    }
   }
 
   @action
