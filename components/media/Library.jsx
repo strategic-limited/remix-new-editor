@@ -479,22 +479,7 @@ const Library = observer((props) => {
         } else {
           audioActiveItem = activeBtn;
         }
-        return (
-          <div className="library__audio-toolbar">
-            <ProviderList
-              activeItem={audioActiveItem}
-              title={Object.keys(tabItems).length ? tabItems[activeTab].find : ''}
-              userContentTitle={tabItems[activeTab].label}
-              handleButtonClick={handleButtonClick}
-              list={listProviders}
-            />
-            <AudioControls
-              selected={audioActiveItem}
-              volume={volume}
-              setVolume={setVolume}
-            />
-          </div>
-        );
+        return false;
       }
       default: return (
         <ProviderList
@@ -547,11 +532,27 @@ const Library = observer((props) => {
               )
             }
           </div>
-          <div className="library__block">
+          <div
+            className={classnames(
+              'library__block',
+              {
+                'library__block-no360': !showed360,
+                'library__block-music': activeTab.toLowerCase() === ASSET_TYPES.AUDIO,
+              },
+            )}
+          >
             {activeBtn !== LIBRARY_KEYS.DROPMOCK && (
               <>
                 {renderSidebar()}
-                <div className="library__search-box">
+                <div
+                  className={classnames(
+                    'library__search-box',
+                    {
+                      'library__search-box-no360': !showed360,
+                      'library__search-box-music': activeTab.toLowerCase() === ASSET_TYPES.AUDIO,
+                    },
+                  )}
+                >
                   <input
                     className="library__search"
                     type="text"
@@ -577,7 +578,6 @@ const Library = observer((props) => {
             )}
           </div>
         </div>
-
         <div className="library__row library__row-second">
           {isInitialLoading ? (
             <div className="library__items">
@@ -611,6 +611,4 @@ const Library = observer((props) => {
     </div>
   );
 });
-
-
 export default withModal(Library);

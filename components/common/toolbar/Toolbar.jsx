@@ -7,12 +7,23 @@ import PropTypes from '../../../lib/PropTypes';
 import useUIStore from '../../hooks/useUIStore';
 
 import arrowIcon from '../../../public/static/svgImages/common/arrow-back.svg';
+import { TOOLBARS } from '../../../lib/constants/ui';
 
 import AnimatedWindow from '../AnimatedWindow';
 import HelpIconComponent from '../HelpIcon';
 
 const Toolbar = observer(({ items }) => {
-  const { toolbarItem: { id, options }, setToolbarItem, isExpand, isTimelineOpen } = useUIStore();
+  let tooltipTime;
+
+  const {
+    toolbarItem: {
+      id, options,
+    },
+    setToolbarItem,
+    isExpand,
+    isTimelineOpen,
+    toggleVisibleCanvas,
+  } = useUIStore();
 
   React.useEffect(() => {
     if (items && items.length && !id) {
@@ -26,8 +37,23 @@ const Toolbar = observer(({ items }) => {
   } = items.find(i => i.id === id) || {};
 
   const onClick = (label, func) => {
+    if (label !== TOOLBARS.MEDIA) {
+      toggleVisibleCanvas(true);
+    }
     func();
+    handleCloseTooltip(label);
     setToolbarItem(label);
+  };
+
+  const handleOpenTooltip = (tabId) => {
+    tooltipTime = setTimeout(
+      () => setToolbarItem(tabId, { isHover: true }), 1000,
+    );
+  };
+
+  const handleCloseTooltip = (tabId) => {
+    clearTimeout(tooltipTime);
+    setToolbarItem(tabId, { isHover: false });
   };
 
   return (
@@ -39,12 +65,18 @@ const Toolbar = observer(({ items }) => {
             key={label}
             onClick={() => onClick(tabId, func)}
             type="button"
+            onMouseEnter={() => isExpand && handleOpenTooltip(tabId)}
+            onMouseLeave={() => isExpand && handleCloseTooltip(tabId)}
           >
-            <div className="toolbar-tab-box">
+            <div>
               <SVGInline className="toolbar-tab-icon" classSuffix="-inline" svg={icon} cleanup={['title']} />
               <span className="toolbar-tab-title">{label}</span>
             </div>
-            <HelpIconComponent message={tooltip} />
+            <HelpIconComponent
+              noIcon
+              onParentMouseEntered={id === tabId && options.isHover}
+              message={tooltip}
+            />
             {isExpand && (
               <AnimatedWindow
                 isOpen={isExpand}

@@ -1,8 +1,6 @@
 &--audio,
 &--voice {
   .library__item {
-    width: calc(50% - 0.64em);
-
     &-delete {
       position: absolute;
       width: 1.5rem;
@@ -17,7 +15,7 @@
       background: $modal-dark-bg;
 
       .library__item-icon * {
-        stroke: $secondary-color !important;
+        stroke: $secondary-color;
       }
     }
 

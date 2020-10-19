@@ -106,17 +106,17 @@ const LibraryContent = observer((props) => {
             activeBtn === LIBRARY_KEYS.USER && !isDisabledUpload && !isDragActive && (
               <button className="library__item-delete" onClick={() => onDelete(item._id)}>
                 <SVGInline
-                  className="library__item-icon"
+                  className="library__item-trash"
                   svg={trashIcon}
                 />
               </button>
             )
           }
-          <button className="library__item-add" onClick={() => onSelect(item)}>
-            <SVGInline
-              className="library__item-icon"
-              svg={addIcon}
-            />
+          <button className="library__item-preview">
+            Preview
+          </button>
+          <button className="library__item-use" onClick={() => onSelect(item)}>
+            Use
           </button>
         </React.Fragment>
       );

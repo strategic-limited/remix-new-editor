@@ -7,6 +7,10 @@
     min-width: 105px;
     z-index: 10;
   }
+  .controls-block-library {
+    max-width: 100%;
+    flex-basis: 100%;
+  }
 }
 .home {
   display: flex;
@@ -33,6 +37,10 @@
     left: 0;
     right: 0;
   }
+
+  .hidden {
+    display: none;
+  }
 }
 
 .disabled {
@@ -40,8 +48,8 @@
 }
 
 .home__center {
-  position: absolute;
-  padding: 1.3rem 6rem 0.5rem 7rem;
+  position: relative;
+  padding: 1.3rem 0 0.5rem 1rem;
   width: 100%;
 
   &-clip-editor {
