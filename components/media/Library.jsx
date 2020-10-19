@@ -2,8 +2,10 @@ import React, { useState, useRef, useEffect, Fragment } from 'react';
 import { useDropzone } from 'react-dropzone';
 import { observer } from 'mobx-react';
 import classnames from 'classnames';
+import Bb from 'bluebird';
 
 import { CircleLoader } from 'react-spinners';
+import SVGInline from 'react-svg-inline';
 import {
   tabItems,
   perPage,
@@ -39,6 +41,7 @@ import Is360 from '../settings/video-settings/components/Is360';
 import HelpIconComponent from '../common/HelpIcon';
 import LibraryVoiceFilter from '../common/library/LibraryVoiceFilter';
 import FormTextField from '../form/FormTextField';
+import doubleArrowIcon from '../../public/static/svgImages/common/arrow-down.svg';
 
 const Library = observer((props) => {
   const { checkValue, setError } = props;
@@ -75,6 +78,7 @@ const Library = observer((props) => {
   const { video360Enabled, isSuperAdmin, getUserKey, updateUserKeys } = userStore;
 
   // =============== STATE ===============
+  const [isValidationInputHidden, setValidationInputHidden] = useState(true);
   const [userValidationKey, setUserValidationKey] = useState();
   const [preKeySecure, setPreKeySecure] = useState();
 
@@ -182,11 +186,12 @@ const Library = observer((props) => {
           setUserValidationKey(validationKey);
           onKeyEnter(validationKey);
         } else {
+          setValidationInputHidden(false);
           setUserValidationKey('');
         }
       }
     }
-  }, [needValidation, activeBtn, userValidationKey]);
+  }, [needValidation, activeBtn]);
 
   const handleButtonClick = React.useCallback(async (element) => {
     if (!isLoading) {
@@ -406,8 +411,15 @@ const Library = observer((props) => {
     listProviders[activeBtn].apiKey = key || userValidationKey;
     setPreKeySecure(key || userValidationKey);
     if (await checkToken(activeBtn)) {
-      await fetchItems({ source: activeBtn });
-      await updateUserKeys(activeBtn, key || userValidationKey);
+      await Bb.all([
+        fetchItems({ source: activeBtn }),
+        updateUserKeys(activeBtn, key || userValidationKey),
+      ]);
+      setValidationInputHidden(true);
+    } else {
+      await showError(`WRONG CREDENTIALS: ${activeBtn === LIBRARY_KEYS.DROPMOCK
+        ? 'Looks like Your DropMock Fusion key is invalid'
+        : 'Looks like Your TxtVideo key is invalid'}`);
     }
   };
 
@@ -589,24 +601,32 @@ const Library = observer((props) => {
                 )
             }
             </div>
-            {needValidation && (
-            <div>
-              <FormTextField
-                value={userValidationKey}
-                onEnter={onKeyEnter}
-                onChange={setUserValidationKey}
-                placeholder="Enter your DropMock Fusion key here and press return"
-              />
-              <button
-                className="library-voice-filter__btn"
-                onClick={async () => {
-                  // await onKeyEnter(userValidationKey);
-                  await verifyKey(userValidationKey);
-                }}
-              >
-              verify
-              </button>
-            </div>
+            {needValidation
+            && (isValidationInputHidden
+              ? (
+                <SVGInline
+                  className="verify-key-button"
+                  svg={doubleArrowIcon}
+                  component="button"
+                  onClick={() => setValidationInputHidden(false)}
+                />
+              )
+              : (
+                <div>
+                  <FormTextField
+                    value={userValidationKey}
+                    onEnter={onKeyEnter}
+                    onChange={setUserValidationKey}
+                    placeholder="Enter your DropMock Fusion key here and press return"
+                  />
+                  <button
+                    className="library-voice-filter__btn"
+                    onClick={() => verifyKey(userValidationKey)}
+                  >
+                      verify
+                  </button>
+                </div>
+              )
             )}
             <div className="library__block">
               {

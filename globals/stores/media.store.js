@@ -425,7 +425,7 @@ export default class Media extends BaseStore {
     if (this.userStore.isfeatureEnabled(FEATURES.PEXELS_VIDEO_INTEGRATION)) {
       providersInfo[LIBRARY_KEYS.PEXELS] = this.providersConfiguration[LIBRARY_KEYS.PEXELS];
     }
-    if (/* this.userStore.isfeatureEnabled(FEATURES.TXTVIDEO_INTEGRATION) */ true) {
+    if (this.userStore.isfeatureEnabled(FEATURES.TXTVIDEO_INTEGRATION)) {
       providersInfo[LIBRARY_KEYS.TXTVIDEO] = this.providersConfiguration[LIBRARY_KEYS.TXTVIDEO];
     }
 
