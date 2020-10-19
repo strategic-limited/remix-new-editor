@@ -14,6 +14,7 @@ import trashIcon from '../../../public/static/svgImages/trash.svg';
 import plusIcon from '../../../public/static/svgImages/plus-circle.svg';
 import playIcon from '../../../public/static/svgImages/common/play-no-border.svg';
 import stopIcon from '../../../public/static/svgImages/common/stop-no-border.svg';
+import selectIcon from '../../../public/static/images/media/icon-select.svg';
 
 const LibraryContent = observer((props) => {
   const {
@@ -101,16 +102,24 @@ const LibraryContent = observer((props) => {
       }
       default: return (
         <React.Fragment>
-          {
-            activeBtn === LIBRARY_KEYS.USER && !isDisabledUpload && !isDragActive && (
-              <button className="library__item-delete" onClick={() => onDelete(item._id)}>
-                <SVGInline
-                  className="library__item-trash"
-                  svg={trashIcon}
-                />
-              </button>
-            )
-          }
+          <div className="library__item-top">
+            <button className="library__item-select">
+              <SVGInline
+                className="library__item-top-icon"
+                svg={selectIcon}
+              />
+            </button>
+            {
+              activeBtn === LIBRARY_KEYS.USER && !isDisabledUpload && !isDragActive && (
+                <button className="library__item-delete" onClick={() => onDelete(item._id)}>
+                  <SVGInline
+                    className="library__item-top-icon"
+                    svg={trashIcon}
+                  />
+                </button>
+              )
+            }
+          </div>
           <button className="library__item-preview">
             Preview
           </button>

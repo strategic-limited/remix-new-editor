@@ -491,6 +491,17 @@ button.library__tab {
     transition: 0.3s all;
   }
 
+  &-top {
+    width: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-direction: row;
+  }
+
   &-drag {
     .library__item-plus {
       transform: scale(1.1);
@@ -574,12 +585,26 @@ button.library__tab {
 }
 
 .library__item-delete {
-  @extend .library__item-preview;
-  border: 1px solid $white;
+  @extend .library__item-use;
+  max-width: 2.5em !important;
+  width: 2em !important;
+  height: 1.8rem;
+  background-color: $secondary-color;
+  border: none;
 }
 
-.library__item-trash {
-  width: 13px;
+.library__item-select {
+  @extend .library__item-delete;
+  background-color: $black;
+}
+
+.library__item-top-icon {
+  width: 14px;
+  height: auto;
+
+  &-svg {
+    width: 14px;
+  }
 }
 
 .library__item-plus {
