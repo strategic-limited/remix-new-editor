@@ -11,7 +11,6 @@ import { LIBRARY_KEYS, LIBRARY_TABS, tabItems } from '../../../lib/constants/lib
 import mediaConstants from '../../../lib/constants/media';
 
 import trashIcon from '../../../public/static/svgImages/trash.svg';
-import addIcon from '../../../public/static/svgImages/add-white.svg';
 import plusIcon from '../../../public/static/svgImages/plus-circle.svg';
 import playIcon from '../../../public/static/svgImages/common/play-no-border.svg';
 import stopIcon from '../../../public/static/svgImages/common/stop-no-border.svg';

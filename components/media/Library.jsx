@@ -492,7 +492,7 @@ const Library = observer((props) => {
         />
       );
     }
-  }, [activeTab, activeBtn, volume, activeItem, listProviders, isLoading]);
+  }, [activeTab, activeBtn, activeItem, listProviders, isLoading]);
 
   const openVoiceWindow = () => {
     openSecondaryModal(WINDOW_TYPES.TEXT_TO_SPEECH);
@@ -602,7 +602,6 @@ const Library = observer((props) => {
               onDrop={onDrop}
               hasMore={hasMore}
               type={activeTab}
-              volume={volume}
             />
           ))}
         </div>
