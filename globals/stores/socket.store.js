@@ -5,8 +5,12 @@ export default class SocketStore {
   @observable countVoiceRes = 0;
 
   @action
-  setCountVoice = () => {
-    this.countVoiceRes += 1;
+  setCountVoice = (value) => {
+    if (value === undefined) {
+      this.countVoiceRes += 1;
+    } else {
+      this.countVoiceRes = value;
+    }
   };
 
   @action

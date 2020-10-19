@@ -27,7 +27,7 @@ const TextToSpeechLibrary = observer(() => {
   } = useMediaStore();
 
   const { showWarning, addElement } = useProjectStore();
-  const { countVoiceRes } = useSocketStore();
+  const { countVoiceRes, setCountVoice } = useSocketStore();
 
   // ============ VOICE FILTER ===========
   const [voice, setVoice] = useState(null);
@@ -36,6 +36,7 @@ const TextToSpeechLibrary = observer(() => {
   const [activeTab, setActiveTab] = useState(LIBRARY_KEYS.VOICE);
   // ============ VOICE FILTER ===========
 
+  const [isShowRefreshBtn, setIsShowRefreshBtn] = useState(false);
   const [activeItem, setActiveItem] = useState(null);
   const [items, setItems] = useState([]);
   const [pageNumber, setPageNumber] = useState(1);
@@ -43,8 +44,12 @@ const TextToSpeechLibrary = observer(() => {
   const [isLoading, setIsLoading] = useState(false);
   const [uploadedItems, setUploadedItems] = useState([]);
 
+  useEffect(() => setCountVoice(0), []);
+
   useEffect(() => {
-    console.log(countVoiceRes);
+    if (countVoiceRes) {
+      setIsShowRefreshBtn(true);
+    }
   }, [countVoiceRes]);
 
   useEffect(() => () => {
@@ -57,10 +62,12 @@ const TextToSpeechLibrary = observer(() => {
   }, []);
 
   useEffect(() => {
-    if (libraryItemsForDelete.length) {
-      bulkDeleteItems();
-    } else {
-      fetchItems({ source: activeTab });
+    if (activeTab) {
+      if (libraryItemsForDelete.length) {
+        bulkDeleteItems();
+      } else {
+        fetchItems({ source: activeTab });
+      }
     }
   }, [activeTab]);
 
@@ -172,14 +179,26 @@ const TextToSpeechLibrary = observer(() => {
     }
   }, [isLoading]);
 
+  const refresh = async () => {
+    setIsShowRefreshBtn(false);
+    await setVoice(null);
+    await setLanguage(null);
+    await setVoiceType(null);
+    await setActiveTab(null);
+    setActiveTab(LIBRARY_KEYS.VOICE);
+  };
+
   return (
     <div className="text-to-speech__library">
       <div className="text-to-speech__tabs">
         <ProviderList
-          activeItem={activeTab}
+          activeItem={activeTab || LIBRARY_KEYS.VOICE}
           handleButtonClick={handleButtonClick}
           list={voiceProvidersInfo}
         />
+        {isShowRefreshBtn && (
+          <button className="text-to-speech__refresh" onClick={refresh}>Refresh</button>
+        )}
       </div>
 
       <LibraryVoiceFilter

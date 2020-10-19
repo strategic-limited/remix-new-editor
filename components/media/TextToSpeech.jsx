@@ -154,25 +154,6 @@ const TextToSpeech = observer(() => {
     }
   }, [voiceType]);
 
-  // const itemsRadio = useMemo(() => {
-  //   const modifiedEngineType = engineType.slice();
-  //
-  //   if (language) {
-  //     modifiedEngineType.forEach(item => {
-  //       item.disabled = false;
-  //     });
-  //     modifiedEngineType[1].disabled = !LANGUAGES_PRO.some(({ value: languageItem }) => (
-  //       languageItem === language
-  //     ));
-  //   } else {
-  //     modifiedEngineType.forEach(item => {
-  //       item.disabled = true;
-  //     });
-  //   }
-  //
-  //   return modifiedEngineType;
-  // }, [language]);
-
   const onVoiceSelect = v => {
     const item = selectedVoices.find(voiceItem => voiceItem.value === v).value;
     setVoice(item);
