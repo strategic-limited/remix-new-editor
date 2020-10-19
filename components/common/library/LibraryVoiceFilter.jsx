@@ -45,7 +45,13 @@ const LibraryVoiceFilter = React.memo((props) => {
       ? DEFAULT_VOICES[currentVoiceType] : VOICES[item];
 
     if (currentVoice) {
-      setVoiceType(ENGINE_TYPE_VALUES.STANDART);
+      if (voiceType !== ENGINE_TYPE_VALUES.STANDART) {
+        setVoiceType(ENGINE_TYPE_VALUES.STANDART);
+      } else {
+        setIsDisabledInput(false);
+        setSelectedVoices(currentVoice);
+        setVoice(currentVoice[0].value);
+      }
     } else {
       setVoiceType(null);
       setVoice(null);

@@ -102,8 +102,7 @@ const TextToSpeechLibrary = observer(() => {
     try {
       const data = await getAssets({
         providerName: source,
-        assetType: source === LIBRARY_KEYS.PERSONALIZED_VOICE
-          ? LIBRARY_KEYS.PERSONALIZED_VOICE : activeTab,
+        assetType: source,
         page: currentPage,
         filter,
       });
