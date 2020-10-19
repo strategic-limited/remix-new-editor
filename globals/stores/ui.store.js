@@ -106,6 +106,24 @@ export default class UIStore {
   setListBuilder = () => {
     this.toggleRightBlock();
     this.secondaryWindowType = WINDOW_TYPES.SETTING;
+    if (!this.isCanvasPresent) {
+      this.toggleVisibleCanvas();
+    }
+  };
+
+  @action
+  closeRightOpenCanvas = () => {
+    this.toggleRightBlock(false);
+    if (!this.isCanvasPresent) {
+      this.toggleVisibleCanvas();
+    }
+  };
+
+  @action
+  setRecorder = (type) => {
+    this.toggleRightBlock();
+    this.secondaryWindowType = type;
+    this.toggleVisibleCanvas(true);
   };
 
   @action
@@ -123,6 +141,9 @@ export default class UIStore {
   @action
   openToolbarElement = (type) => {
     this.secondaryWindowType = type;
+    if (!this.isCanvasPresent) {
+      this.toggleVisibleCanvas();
+    }
   };
 
   @action

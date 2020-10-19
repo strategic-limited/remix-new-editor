@@ -46,7 +46,7 @@ const Home = observer(() => {
   const { pathname, query: { project, remix }, push } = useRouter();
   const projectStore = useProjectStore();
   const userStore = useUserStore();
-  const { subscribeToSocketEvent, unsubscribeToSocketEvent } = useSocketStore();
+  const { subscribeToSocketEvent, unsubscribeToSocketEvent, setCountVoice } = useSocketStore();
 
   const {
     optinCodeEnabled,
@@ -75,7 +75,10 @@ const Home = observer(() => {
   const { openModal, closeModal } = useModalStore();
   const [shouldShowTGModal, setShouldShowTGModal] = useState(templateGeneratorEnabled);
 
-  const socketHandler = () => openModal(ASSET_TYPES.VOICE);
+  const socketHandler = () => {
+    openModal(ASSET_TYPES.VOICE);
+    setCountVoice();
+  };
 
   useEffect(() => {
     subscribeToSocketEvent('text-to-speech-ready', socketHandler);
@@ -135,7 +138,9 @@ const Home = observer(() => {
     showProducePanel,
     closeAllWindows,
     setInitialView,
+    setRecorder,
     isCanvasPresent,
+    closeRightOpenCanvas,
   } = uiStore;
 
   const {
@@ -304,6 +309,8 @@ const Home = observer(() => {
         openToolbarElement,
         openGif,
         openSticker,
+        setRecorder,
+        closeRightOpenCanvas,
       },
       project: {
         allowedSocials,

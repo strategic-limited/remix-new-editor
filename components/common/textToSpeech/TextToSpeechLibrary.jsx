@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { observer } from 'mobx-react';
 
 import { LIBRARY_KEYS, perPage } from '../../../lib/constants/library';
 import ProviderList from '../library/ProviderList';
@@ -8,12 +9,13 @@ import { TEXT_TO_SPEECH_WARNING } from '../../../lib/constants/text-info';
 
 import useMediaStore from '../../hooks/useMediaStore';
 import useProjectStore from '../../hooks/useProjectStore';
+import useSocketStore from '../../hooks/useSocketStore';
 
 import LibraryVoiceFilter from '../library/LibraryVoiceFilter';
 import TextToSpeechContent from './TextToSpeechContent';
 import { showError } from '../../../lib/services/alertService';
 
-const TextToSpeechLibrary = () => {
+const TextToSpeechLibrary = observer(() => {
   const {
     voiceProvidersInfo,
     libraryItemsForDelete,
@@ -25,6 +27,7 @@ const TextToSpeechLibrary = () => {
   } = useMediaStore();
 
   const { showWarning, addElement } = useProjectStore();
+  const { countVoiceRes } = useSocketStore();
 
   // ============ VOICE FILTER ===========
   const [voice, setVoice] = useState(null);
@@ -39,6 +42,10 @@ const TextToSpeechLibrary = () => {
   const [hasMore, setHasMore] = useState(true);
   const [isLoading, setIsLoading] = useState(false);
   const [uploadedItems, setUploadedItems] = useState([]);
+
+  useEffect(() => {
+    console.log(countVoiceRes);
+  }, [countVoiceRes]);
 
   useEffect(() => () => {
     if (updateElementInLibrary) {
@@ -197,6 +204,6 @@ const TextToSpeechLibrary = () => {
       />
     </div>
   );
-};
+});
 
 export default TextToSpeechLibrary;

@@ -159,7 +159,7 @@
 
   &__creator {
     @include tiny-scrollbar;
-    width: 65.5%;
+    width: 62%;
     border: 2px solid #575773;
     padding: 1.875rem 1.5rem;
     border-radius: 0.75rem;
@@ -169,7 +169,7 @@
   &__library {
     display: flex;
     flex-direction: column;
-    width: 32%;
+    width: 36%;
     margin-top: 1rem;
 
     p {

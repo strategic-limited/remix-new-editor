@@ -1,7 +1,14 @@
-import { action } from 'mobx';
+import { action, observable } from 'mobx';
 import { socket } from '../socket-io';
 
 export default class SocketStore {
+  @observable countVoiceRes = 0;
+
+  @action
+  setCountVoice = () => {
+    this.countVoiceRes += 1;
+  };
+
   @action
   subscribeToSocketEvent = (eventType, handler) => {
     socket.instance.on(eventType, (event) => handler(event));
