@@ -175,19 +175,19 @@ const Library = observer((props) => {
     [needValidation, preKeySecure]);
 
   useEffect(() => {
+    let validationKey = getUserKey(activeBtn);
     if (needValidation) {
       if (isSuperAdmin) {
+        setUserValidationKey(listProviders[activeBtn].apiKey);
         onKeyEnter(listProviders[activeBtn].apiKey);
+      } else if (validationKey) {
+        setValidationInputHidden(true);
+        validationKey = getUserKey(activeBtn);
+        setUserValidationKey(validationKey);
+        onKeyEnter(validationKey);
       } else {
-        const validationKey = getUserKey(activeBtn);
-
-        if (validationKey) {
-          setUserValidationKey(validationKey);
-          onKeyEnter(validationKey);
-        } else {
-          setValidationInputHidden(false);
-          setUserValidationKey('');
-        }
+        setValidationInputHidden(false);
+        setUserValidationKey('');
       }
     }
   }, [needValidation, activeBtn]);
@@ -212,9 +212,6 @@ const Library = observer((props) => {
     let currentPage = 0;
     let uploaded = [];
     if (isLoading) {
-      return;
-    }
-    if (needValidation && !userValidationKey) {
       return;
     }
     setIsLoading(true);
