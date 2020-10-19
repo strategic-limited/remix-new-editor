@@ -52,7 +52,6 @@ export default class UserStore {
 
   @action
   getUserKey = (activeBtn) => {
-    console.log(this.currentUser)
     const { txtVideoKey, dropMockKey } = this.currentUser;
     return (activeBtn === LIBRARY_KEYS.DROPMOCK)
       ? dropMockKey
