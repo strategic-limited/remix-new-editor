@@ -56,6 +56,7 @@ const Library = observer((props) => {
     toggleRightBlock,
     isTimelineOpen,
     openSecondaryModal,
+    toggleVisibleCanvas,
   } = uiStore;
 
   const {
@@ -454,6 +455,11 @@ const Library = observer((props) => {
     setItems(newArr);
   };
 
+  const closeLibrary = () => {
+    toggleRightBlock(false);
+    toggleVisibleCanvas(true);
+  };
+
   const bulkDeleteItems = (unmount, searchText) => {
     deleteAsset()
       .then(() => {
@@ -606,7 +612,7 @@ const Library = observer((props) => {
           ))}
         </div>
       </div>
-      <CloseButton onClick={() => toggleRightBlock(false)} />
+      <CloseButton onClick={closeLibrary} />
     </div>
   );
 });

@@ -9,6 +9,8 @@ import AudioPreview from './AudioPreview';
 import PropTypes from '../../../lib/PropTypes';
 import { LIBRARY_KEYS, LIBRARY_TABS, tabItems } from '../../../lib/constants/library';
 import mediaConstants from '../../../lib/constants/media';
+import { PREVIEW_MEDIA_MODAL } from '../../../lib/constants/modals';
+import useModalStore from '../../hooks/useModalStore';
 
 import trashIcon from '../../../public/static/svgImages/trash.svg';
 import plusIcon from '../../../public/static/svgImages/plus-circle.svg';
@@ -32,6 +34,8 @@ const LibraryContent = observer((props) => {
     volume,
     activeItem,
   } = props;
+
+  const { openModal } = useModalStore();
 
   const { getRootProps, getInputProps, isDragActive } = useDropzone({
     accept: mediaConstants.ACCEPTED_MEDIA_TYPES,
@@ -120,7 +124,12 @@ const LibraryContent = observer((props) => {
               )
             }
           </div>
-          <button className="library__item-preview">
+          <button
+            className="library__item-preview"
+            onClick={() => openModal(
+              PREVIEW_MEDIA_MODAL, { item, activeTab, onSelect, volume, mute: false },
+            )}
+          >
             Preview
           </button>
           <button className="library__item-use" onClick={() => onSelect(item)}>
