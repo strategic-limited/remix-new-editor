@@ -19,10 +19,15 @@
 
     .elements-scroll-up,
     .elements-scroll-bottom {
+      width: 12px;
       position: absolute;
       top: -25px;
       left: 50%;
       transform: translateX(-50%) rotate(90deg);
+
+      path {
+        fill: #9292B5;
+      }
 
       &:hover path {
         fill: $secondary-color;
