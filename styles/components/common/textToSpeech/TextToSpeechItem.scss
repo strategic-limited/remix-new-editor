@@ -2,13 +2,20 @@
   display: flex;
   flex-direction: column;
   width: 42.3%;
-  height: 8.625rem;
+  //height: 8.625rem;
   border: 2px solid $border-color;
   background: rgba(19, 19, 21, 0.7);
   border-radius: 10px;
   position: relative;
   margin-right: 7.7%;
   margin-bottom: 7.7%;
+  position: relative;
+
+  &:before {
+    content: "";
+    display: block;
+    padding-top: 57.5%;
+  }
 
   p {
     margin: 0;
@@ -91,11 +98,14 @@
 }
 
 .text-to-speech__library-body {
+  width: 100%;
   display: flex;
   justify-content: center;
   align-items: center;
-  flex: 1;
-  position: relative;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
 
   img {
     max-width: 100%;
@@ -105,8 +115,8 @@
 
 .text-to-speech__library-play {
   @include reset-button;
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 2rem;
+  height: 2rem;
   border: 1px solid $secondary-color;
   border-radius: 50%;
   display: block;
@@ -123,7 +133,7 @@
     width: 0;
     height: 0;
     border-style: solid;
-    border-width: 9px 0 9px 16px;
+    border-width: 7.5px 0 7.5px 14px;
     border-color: transparent transparent transparent #ffffff;
     transition: 0.3s all;
     margin-left: 2px;
@@ -131,8 +141,8 @@
 
   &-active:after {
     border: none;
-    width: 18px;
-    height: 18px;
+    width: 15px;
+    height: 15px;
     background: #fff;
     margin-left: 0;
   }
@@ -172,5 +182,12 @@
   svg {
     width: 100%;
     height: 100%;
+  }
+}
+
+@media screen and (max-width: 1300px) {
+  .text-to-speech__library-item {
+    width: 100%;
+    margin-left: 0;
   }
 }

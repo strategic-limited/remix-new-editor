@@ -27,7 +27,11 @@ const TextToSpeechContent = (props) => {
             />
           )) : null
       }
-      { hasMore && <Waypoint bottomOffset="3%" onEnter={uploadNewItems} /> }
+      { hasMore && (
+        <Waypoint bottomOffset="3%" onEnter={uploadNewItems}>
+          <span className="list-waypoint" />
+        </Waypoint>
+      )}
     </div>
   );
 };

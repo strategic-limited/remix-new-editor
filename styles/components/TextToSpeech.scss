@@ -10,16 +10,6 @@
   background: $light-twinlight;
   transition: 0.3s all;
 
-  &__refresh {
-    @include reset-button;
-    border: 1px solid $secondary-color;
-    font-size: $smallFontSize;
-    color: $secondary-color;
-    padding: 3px 10px;
-    border-radius: 5px;
-    margin-bottom: 1rem;
-  }
-
   .select__control {
     border-color: $border-color;
     background: $light-twinlight;
@@ -283,11 +273,14 @@
   &__select-block {
     display: flex;
     align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
     flex: 1;
   }
 
   &__selection {
     width: 48%;
+    min-width: 11.875rem;
     text-align: left;
     margin-bottom: 1rem;
 
@@ -529,27 +522,27 @@
     }
   }
 
-  //@media screen and (max-width: 1200px) {
-  //  &__options {
-  //    flex-direction: column;
-  //  }
-  //
-  //  &__right, &__left {
-  //    width: 100%;
-  //  }
-  //
-  //  &__right {
-  //    margin-top: 1rem;
-  //  }
-  //
-  //  &__loader, &__btn-group {
-  //    width: 100%;
-  //  }
-  //
-  //  &__loader-btn-group-wrapper {
-  //    flex-direction: column;
-  //  }
-  //}
+  @media screen and (max-width: 1450px) {
+    &__footer {
+      flex-direction: column;
+      margin-top: 1rem;
+    }
+
+    &__notification {
+      order: 1;
+      margin-top: 1rem;
+    }
+  }
+
+  @media screen and (max-width: 1100px) {
+    &__select-block {
+      justify-content: flex-start;
+    }
+
+    &__selection:last-of-type {
+      margin-left: 0;
+    }
+  }
 }
 
 .select-element-disabled {

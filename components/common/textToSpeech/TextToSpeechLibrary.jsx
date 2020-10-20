@@ -1,15 +1,16 @@
 import React, { useEffect, useState } from 'react';
 import { observer } from 'mobx-react';
+import { CircleLoader } from 'react-spinners';
 
 import { LIBRARY_KEYS, perPage } from '../../../lib/constants/library';
 import ProviderList from '../library/ProviderList';
 import { MEDIA_TYPES } from '../../../lib/constants/popcorn';
 import { ASSET_TYPES } from '../../../lib/constants/media';
 import { TEXT_TO_SPEECH_WARNING } from '../../../lib/constants/text-info';
+import { LOADING_COLOR } from '../../../lib/constants/ui';
 
 import useMediaStore from '../../hooks/useMediaStore';
 import useProjectStore from '../../hooks/useProjectStore';
-import useSocketStore from '../../hooks/useSocketStore';
 
 import LibraryVoiceFilter from '../library/LibraryVoiceFilter';
 import TextToSpeechContent from './TextToSpeechContent';
@@ -27,7 +28,6 @@ const TextToSpeechLibrary = observer(() => {
   } = useMediaStore();
 
   const { showWarning, addElement } = useProjectStore();
-  const { countVoiceRes, setCountVoice } = useSocketStore();
 
   // ============ VOICE FILTER ===========
   const [voice, setVoice] = useState(null);
@@ -36,21 +36,13 @@ const TextToSpeechLibrary = observer(() => {
   const [activeTab, setActiveTab] = useState(LIBRARY_KEYS.VOICE);
   // ============ VOICE FILTER ===========
 
-  const [isShowRefreshBtn, setIsShowRefreshBtn] = useState(false);
   const [activeItem, setActiveItem] = useState(null);
   const [items, setItems] = useState([]);
   const [pageNumber, setPageNumber] = useState(1);
   const [hasMore, setHasMore] = useState(true);
   const [isLoading, setIsLoading] = useState(false);
+  const [isInitialLoading, setIsInitialLoading] = useState(true);
   const [uploadedItems, setUploadedItems] = useState([]);
-
-  useEffect(() => setCountVoice(0), []);
-
-  useEffect(() => {
-    if (countVoiceRes) {
-      setIsShowRefreshBtn(true);
-    }
-  }, [countVoiceRes]);
 
   useEffect(() => () => {
     if (updateElementInLibrary) {
@@ -80,6 +72,7 @@ const TextToSpeechLibrary = observer(() => {
 
     setIsLoading(true);
     if (!isScrolling) {
+      setIsInitialLoading(true);
       setPageNumber(1);
       setUploadedItems([]);
       currentPage = 1;
@@ -123,6 +116,7 @@ const TextToSpeechLibrary = observer(() => {
       showError('An error occurred while loading items');
     } finally {
       setIsLoading(false);
+      setIsInitialLoading(false);
     }
   };
 
@@ -138,12 +132,14 @@ const TextToSpeechLibrary = observer(() => {
     }
 
     setIsLoading(true);
+    setIsInitialLoading(true);
     try {
       await addElement(item);
     } catch (e) {
       showError(e.message);
     } finally {
       setIsLoading(false);
+      setIsInitialLoading(false);
     }
   };
 
@@ -178,15 +174,6 @@ const TextToSpeechLibrary = observer(() => {
     }
   }, [isLoading]);
 
-  const refresh = async () => {
-    setIsShowRefreshBtn(false);
-    await setVoice(null);
-    await setLanguage(null);
-    await setVoiceType(null);
-    await setActiveTab(null);
-    setActiveTab(LIBRARY_KEYS.VOICE);
-  };
-
   return (
     <div className="text-to-speech__library">
       <div className="text-to-speech__tabs">
@@ -195,9 +182,6 @@ const TextToSpeechLibrary = observer(() => {
           handleButtonClick={handleButtonClick}
           list={voiceProvidersInfo}
         />
-        {isShowRefreshBtn && (
-          <button className="text-to-speech__refresh" onClick={refresh}>Refresh</button>
-        )}
       </div>
 
       <LibraryVoiceFilter
@@ -208,18 +192,28 @@ const TextToSpeechLibrary = observer(() => {
         voiceType={voiceType}
         setVoiceType={setVoiceType}
         fetchItems={fetchItems}
+        disabled={isInitialLoading}
       />
 
-      <TextToSpeechContent
-        activeItem={activeItem}
-        items={items}
-        onSelect={onSelect}
-        activeTab={activeTab}
-        onDelete={onDelete}
-        onPlay={onPlay}
-        fetchItems={fetchItems}
-        hasMore={hasMore}
-      />
+      {isInitialLoading ? (
+        <CircleLoader
+          size={100}
+          css={{ margin: 'auto' }}
+          loading
+          color={LOADING_COLOR}
+        />
+      ) : (
+        <TextToSpeechContent
+          activeItem={activeItem}
+          items={items}
+          onSelect={onSelect}
+          activeTab={activeTab}
+          onDelete={onDelete}
+          onPlay={onPlay}
+          fetchItems={fetchItems}
+          hasMore={hasMore}
+        />
+      )}
     </div>
   );
 });
