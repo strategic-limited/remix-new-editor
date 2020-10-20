@@ -1,6 +1,6 @@
-import * as React from 'react';
+import React, { useRef } from 'react';
 import { observer } from 'mobx-react';
-import { Container, Row } from 'reactstrap';
+import { Row } from 'reactstrap';
 import SVGInline from 'react-svg-inline';
 
 import PropTypes from '../../../lib/PropTypes';
@@ -11,6 +11,8 @@ import AnimatedWindow from '../AnimatedWindow';
 import CloseButton from '../CloseButton';
 
 const ElementsPanel = observer(({ items }) => {
+  const containerRef = useRef();
+
   const {
     checkboxLeft,
     toggleRightBlock,
@@ -33,9 +35,21 @@ const ElementsPanel = observer(({ items }) => {
     action();
   };
 
+  const scroll = (action) => {
+    if (containerRef) {
+      if (action === 'bottom') {
+        containerRef.current.scrollBy(0, 100);
+      } else {
+        containerRef.current.scrollBy(0, -100);
+      }
+    }
+  };
+
   return (
     <AnimatedWindow isOpen={checkboxLeft}>
-      <Container className="elements-panel-container">
+      <div className="elements-panel-container" ref={containerRef}>
+        <CloseButton className="elements-scroll-up" onClick={() => scroll()} />
+        <CloseButton className="elements-scroll-bottom" onClick={() => scroll('bottom')} />
         <Row className="elements-panel-inner-row">
           {items.map(({ label, icon, action, disabled }) => {
             if (disabled) {
@@ -62,7 +76,7 @@ const ElementsPanel = observer(({ items }) => {
           })}
         </Row>
         <CloseButton onClick={() => toggleLeftBlock(false)} />
-      </Container>
+      </div>
     </AnimatedWindow>
   );
 });

@@ -16,6 +16,24 @@
       right: 0;
       transform: translateY(-50%);
     }
+
+    .elements-scroll-up,
+    .elements-scroll-bottom {
+      position: absolute;
+      top: -25px;
+      left: 50%;
+      transform: translateX(-50%) rotate(90deg);
+
+      &:hover path {
+        fill: $secondary-color;
+      }
+    }
+
+    .elements-scroll-bottom {
+      top: auto;
+      bottom: -25px;
+      transform: translateX(-50%) rotate(-90deg);
+    }
   }
 
   &-inner-row {
