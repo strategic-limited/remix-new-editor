@@ -154,14 +154,14 @@ const TextToSpeech = observer(() => {
     }
   }, [voiceType]);
 
-  const onVoiceSelect = v => {
-    const item = selectedVoices.find(voiceItem => voiceItem.value === v).value;
+  const onVoiceSelect = value => {
+    const item = selectedVoices.find(voiceItem => voiceItem.value === value).value;
     setVoice(item);
     changeAndPlay(language, item, voiceType);
   };
 
-  const onLanguageSelect = v => {
-    const item = LANGUAGES.find(languageItem => languageItem.value === v).value;
+  const onLanguageSelect = value => {
+    const item = LANGUAGES.find(languageItem => languageItem.value === value).value;
     setLanguage(item);
     const currentVoice = item === LANGUAGES_VALUES.ENUS
       ? DEFAULT_VOICES[voiceType] : VOICES[item];
@@ -169,19 +169,19 @@ const TextToSpeech = observer(() => {
   };
 
   const onRadioSelect = () => {
-    const v = voiceType === ENGINE_TYPE_VALUES.STANDART
+    const voiceEngine = voiceType === ENGINE_TYPE_VALUES.STANDART
       ? ENGINE_TYPE_VALUES.NEURAL : ENGINE_TYPE_VALUES.STANDART;
 
     const voices = language === LANGUAGES_VALUES.ENUS
       ? DEFAULT_VOICES[voiceType] : VOICES[language];
     let currentVoice = voices[0].value;
-    if (v === ENGINE_TYPE_VALUES.STANDART && voice === VOICES_PRO[0].value) {
+    if (voiceEngine === ENGINE_TYPE_VALUES.STANDART && voice === VOICES_PRO[0].value) {
       setVoice(currentVoice);
     } else {
       currentVoice = voice;
     }
-    setVoiceType(v);
-    changeAndPlay(language, currentVoice, v);
+    setVoiceType(voiceEngine);
+    changeAndPlay(language, currentVoice, voiceEngine);
   };
 
   const isPersonalizeText = useMemo(() => valueTextarea && unwrapTokens(valueTextarea).indexOf('{{') !== -1, [valueTextarea]);
@@ -243,17 +243,17 @@ const TextToSpeech = observer(() => {
   const currentVoiceImage = useMemo(() => {
     const currentVoices = language === LANGUAGES_VALUES.ENUS
       ? DEFAULT_VOICES[voiceType] : VOICES[language];
-    const curentObj = currentVoices.find(item => item.value === voice);
-    if (curentObj) {
-      return curentObj.img;
+    const currentVoice = currentVoices.find(item => item.value === voice);
+    if (currentVoice) {
+      return currentVoice.img;
     }
   }, [language, voice]);
 
   const sliderClick = (direction) => {
     const currentVoices = language === LANGUAGES_VALUES.ENUS
       ? DEFAULT_VOICES[voiceType] : VOICES[language];
-    const curentObj = currentVoices.find(item => item.value === voice);
-    const currentIndex = currentVoices.indexOf(curentObj);
+    const currentVoice = currentVoices.find(item => item.value === voice);
+    const currentIndex = currentVoices.indexOf(currentVoice);
 
     let item;
     if (direction === 'left') {

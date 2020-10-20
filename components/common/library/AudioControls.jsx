@@ -3,7 +3,7 @@ import { observer } from 'mobx-react';
 
 import FormSliderVertical from '../../form/FormSliderVertical';
 
-const AudioControls = observer(({ selected, volume = 100, setVolume }) => {
+const AudioControls = observer(({ selected, volume, setVolume }) => {
   const track = React.useMemo(() => {
     if (selected) {
       return selected.title;
@@ -35,5 +35,9 @@ const AudioControls = observer(({ selected, volume = 100, setVolume }) => {
 });
 
 AudioControls.propTypes = {};
+
+AudioControls.defaultProps = {
+  volume: 100,
+};
 
 export default AudioControls;

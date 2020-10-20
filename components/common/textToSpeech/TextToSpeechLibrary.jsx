@@ -212,6 +212,7 @@ const TextToSpeechLibrary = observer(() => {
           onPlay={onPlay}
           fetchItems={fetchItems}
           hasMore={hasMore}
+          isLoading={isLoading}
         />
       )}
     </div>

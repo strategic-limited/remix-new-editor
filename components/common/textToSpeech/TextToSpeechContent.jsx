@@ -6,7 +6,7 @@ import PropTypes from '../../../lib/PropTypes';
 import TextToSpeechItem from './TextToSpeechItem';
 
 const TextToSpeechContent = (props) => {
-  const { fetchItems, hasMore, items, activeItem, onPlay, onSelect, onDelete } = props;
+  const { fetchItems, hasMore, items, activeItem, onPlay, onSelect, onDelete, isLoading } = props;
 
   const uploadNewItems = () => {
     fetchItems({ isScrolling: true });
@@ -27,7 +27,7 @@ const TextToSpeechContent = (props) => {
             />
           )) : null
       }
-      { hasMore && (
+      { hasMore && !isLoading && (
         <Waypoint bottomOffset="3%" onEnter={uploadNewItems}>
           <span className="list-waypoint" />
         </Waypoint>
@@ -49,6 +49,7 @@ TextToSpeechContent.propTypes = {
   onSelect: PropTypes.func.isRequired,
   onDelete: PropTypes.func.isRequired,
   hasMore: PropTypes.bool.isRequired,
+  isLoading: PropTypes.bool,
   activeItem: PropTypes.shape(),
   onPlay: PropTypes.func.isRequired,
 };

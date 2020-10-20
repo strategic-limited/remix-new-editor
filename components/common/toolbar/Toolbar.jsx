@@ -17,7 +17,8 @@ const Toolbar = observer(({ items }) => {
 
   const {
     toolbarItem: {
-      id, options,
+      id,
+      options,
     },
     setToolbarItem,
     isExpand,
