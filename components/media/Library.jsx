@@ -167,7 +167,8 @@ const Library = observer((props) => {
   }, [activeTab, activeBtn, userStore]);
 
   const needValidation = React.useMemo(
-    () => resourcesWithValidation.some(el => el === activeBtn) && activeTab === LIBRARY_TABS.VIDEO,
+    () => resourcesWithValidation.some(element => element === activeBtn)
+      && activeTab === LIBRARY_TABS.VIDEO,
     [activeTab, activeBtn]);
 
   const activeSecureTab = React.useMemo(
@@ -613,7 +614,7 @@ const Library = observer((props) => {
                     value={userValidationKey}
                     onEnter={onKeyEnter}
                     onChange={setUserValidationKey}
-                    placeholder="Enter your DropMock Fusion key here and press return"
+                    placeholder={`Enter your ${activeBtn === LIBRARY_KEYS.DROPMOCK ? 'DropMock Fusion' : 'TxtVideo'} key here and press return`}
                   />
                   <button
                     className="library-voice-filter__btn"

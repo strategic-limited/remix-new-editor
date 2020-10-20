@@ -309,7 +309,7 @@ export default class Media extends BaseStore {
           : { key: apiToken, token: apiKey, 'Content-Type': 'application/json' },
       });
     } catch (e) {
-      console.error(e);
+      throw (e);
     }
 
     return result;
