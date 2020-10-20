@@ -1,7 +1,8 @@
 .elements-panel {
   &-container {
-    @include tiny-scrollbar;
+    @include tiny-scrollbar($thumbWidth: 0);
 
+    scroll-behavior: smooth;
     height: 100%;
     max-height: 100%;
     width: 260px;
@@ -12,6 +13,7 @@
 
     .close-button {
       top: 50%;
+      right: 0;
       transform: translateY(-50%);
     }
   }
