@@ -172,6 +172,9 @@ const LibraryContent = observer((props) => {
                   svg={tabItems[activeTab].icon}
                 />
                 <span>Test preview</span>
+                {activeTab === LIBRARY_TABS.VIDEO && (
+                  <p className="library__item-videotime">0:45</p>
+                )}
               </div>
             </div>
           )) : null
