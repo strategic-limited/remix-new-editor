@@ -140,6 +140,32 @@ const LibraryContent = observer((props) => {
     }
   }, [activeBtn, activeTab, isDisabledUpload, isDragActive, onDelete, onSelect]);
 
+  const getTitle = (item) => {
+    if (item.photographer) {
+      return `Photo by ${item.photographer}`;
+    }
+
+    if (item.tags) {
+      const [tag] = Array.isArray(item.tags) ? item.tags : item.tags.split(',');
+      const newTag = tag || 'Video';
+
+      return `${newTag[0].toUpperCase() + newTag.slice(1)} by ${item.user}`;
+    } else {
+      return item.title || 'Untitled video';
+    }
+  };
+
+  const getTime = (time) => {
+    if (!time) {
+      return;
+    }
+
+    const minutes = Math.floor(time / 60);
+    const seconds = time % 60;
+
+    return `${minutes}:${seconds < 10 ? `0${seconds}` : seconds}`;
+  };
+
   return (
     <div className={classnames('library__items', `library__items--${activeTab.toLowerCase()}`)}>
       {
@@ -184,9 +210,11 @@ const LibraryContent = observer((props) => {
                   className="library__item-icon"
                   svg={tabItems[activeTab].icon}
                 />
-                <span>Test preview</span>
-                {activeTab === LIBRARY_TABS.VIDEO && (
-                  <p className="library__item-videotime">0:45</p>
+                <span>{item.name || getTitle(item)}</span>
+                {activeTab === LIBRARY_TABS.VIDEO ? (
+                  <p className="library__item-videotime">{getTime(item.duration)}</p>
+                ) : (
+                  <div />
                 )}
               </div>
             </div>

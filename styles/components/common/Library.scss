@@ -69,7 +69,8 @@
         flex-direction: row;
         margin-top: 0.4rem;
         padding: 3px 0;
-        max-width: 100%;
+        width: 22rem;
+        min-width: 22rem;
         margin-bottom: 1rem;
       }
 
@@ -196,7 +197,7 @@ button.library__tab {
   flex: 1;
   font-size: 12px;
   color: $media-library-color;
-  border-bottom: 5px solid $media-library-color;
+  border-bottom: 5px solid $block-dark;
   transition: all ease-out 250ms;
   min-height: 6.5em;
 
@@ -291,46 +292,20 @@ button.library__tab {
 }
 
 .library__search-box {
-  width: 18rem;
+  width: 25rem;
   height: 2rem;
   position: relative;
   display: flex;
   justify-content: center;
   align-items: center;
 
+  &-dummy {
+    width: 15rem;
+  }
+
   &-music {
     margin-left: unset !important;
     margin-top: 10px;
-  }
-
-  @media screen and (max-width: $lg) {
-    &-no360 {
-      margin-left: unset;
-    }
-  }
-
-  @media screen and (min-width: $xl) {
-    &-no360 {
-      margin-left: calc(10% + 3.5rem);
-    }
-  }
-
-  @media screen and (min-width: $xxl) {
-    &-no360 {
-      margin-left: calc(18%);
-    }
-  }
-
-  @media screen and (min-width: $mock) {
-    &-no360 {
-      margin-left: calc(27%);
-    }
-  }
-
-  @media screen and (min-width: $xxxl) {
-    &-no360 {
-      margin-left: calc(34%);
-    }
   }
 }
 
@@ -351,9 +326,9 @@ button.library__tab {
 
   &-icon-box {
     position: absolute;
-    left: 85%;
+    left: 86%;
     border-left: 1px solid $panel-dark;
-    padding-left: .5em;
+    padding-left: 1em;
     color: $secondary-color;
 
     &:hover {
@@ -391,7 +366,8 @@ button.library__tab {
     flex-direction: row;
     margin-top: 0.4rem;
     padding: 3px 0;
-    max-width: 100%;
+    min-width: 22rem;
+    width: 22rem;
     margin-bottom: 1rem;
   }
 
@@ -405,15 +381,23 @@ button.library__tab {
     border: none;
     background: none;
     outline: none !important;
+
+    svg path {
+      fill: #9292B5;
+    }
+
+    p {
+      color: $media-library-color;
+    }
   }
 
   &-active {
     svg path {
-      fill: $secondary-color;
+      fill: $white;
     }
 
     p {
-      color: $secondary-color;
+      color: $white;
     }
   }
 
@@ -533,6 +517,9 @@ button.library__tab {
       font-size: 12px;
       width: 70%;
       text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
   }
 
@@ -623,7 +610,7 @@ button.library__tab {
 }
 
 .library__item-plus {
-  width: 20%;
+  width: 15%;
   transition: 0.3s all;
   margin: .75rem 0 .75rem 0;
 }
@@ -816,8 +803,8 @@ button.library__tab {
   }
 
   .library__btn-container {
-    max-width: 100%;
     margin-bottom: 1rem;
+    min-width: 22rem;
   }
 
   .library__audio-controls {
@@ -829,7 +816,7 @@ button.library__tab {
 
 @media screen and (max-width: 1450px) {
   .library__item {
-    width: 15%;
+    width: 20%;
     height: 7rem;
 
     &-drop-text {

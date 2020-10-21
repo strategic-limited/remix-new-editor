@@ -558,7 +558,6 @@ const Library = observer((props) => {
             className={classnames(
               'library__block',
               {
-                'library__block-no360': !showed360,
                 'library__block-music': activeTab.toLowerCase() === ASSET_TYPES.AUDIO,
               },
             )}
@@ -570,7 +569,6 @@ const Library = observer((props) => {
                   className={classnames(
                     'library__search-box',
                     {
-                      'library__search-box-no360': !showed360,
                       'library__search-box-music': activeTab.toLowerCase() === ASSET_TYPES.AUDIO,
                     },
                   )}
@@ -588,14 +586,14 @@ const Library = observer((props) => {
                     <SearchIcon />
                   </div>
                 </div>
-                {showed360 && (
+                {showed360 ? (
                   <Is360
                     value={is360}
                     onChange={() => set360(!is360)}
                     className="flex-end is-360"
                     showHint
                   />
-                )}
+                ) : activeTab.toLowerCase() !== ASSET_TYPES.AUDIO && <div className="library__search-box-dummy" />}
               </>
             )}
           </div>
