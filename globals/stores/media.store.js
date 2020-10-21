@@ -128,8 +128,9 @@ export default class Media extends BaseStore {
   };
 
   saveTextToSpeech = async (props) => {
-    const { engine, language, text, voice, url } = props;
-    const path = '/api/users/me/media-assets/save-voilce';
+    const { engine, language, text, voice, url, isPersonalizeText, fallbackValue } = props;
+    const path = isPersonalizeText ? '/api/users/me/media-assets/save-template-voice'
+      : '/api/users/me/media-assets/save-voice';
     const body = {
       engine,
       language,
@@ -137,9 +138,12 @@ export default class Media extends BaseStore {
       url,
       text,
     };
+    if (isPersonalizeText) {
+      body.fallbackValue = fallbackValue;
+    }
 
     try {
-      await this.request(
+      const result = await this.request(
         path, {
           method: 'POST',
           body,
@@ -147,14 +151,15 @@ export default class Media extends BaseStore {
             'on-behalf': this.currentUser.id,
           },
         });
+      return result;
     } catch (e) {
       console.error(e);
       throw e;
     }
   };
 
-  getTemporaryTextToSpeech = async (engine, language, text, voice) => {
-    let url;
+  getTemporaryTextToSpeech = async (props) => {
+    const { engine, language, text, voice } = props;
     const body = {};
     body.text = text;
     body.language = language;
@@ -186,7 +191,7 @@ export default class Media extends BaseStore {
           console.error(e);
         });
       }
-      return blob;
+      return { blob, audio };
     } catch (err) {
       console.log(err);
     }
@@ -194,7 +199,7 @@ export default class Media extends BaseStore {
 
   saveTemporaryTextToSpeech = async (data) => {
     let body;
-    let headers = { 'on-behalf': this.currentUser.id };
+    const headers = { 'on-behalf': this.currentUser.id };
 
     if (typeof data === 'string') {
       body = { [data.includes('data:') ? 'dataUri' : 'srcUrl']: data };
