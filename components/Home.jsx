@@ -112,11 +112,8 @@ const Home = observer(() => {
   );
 
   const {
-    setLibraryType,
-    openLowerThird,
     changeRadioButton,
     secondaryWindowType,
-    openStickers,
     setSecondaryWindowType,
     checkboxRight,
     radioButtonBottom,
@@ -129,13 +126,9 @@ const Home = observer(() => {
     openTextToSpeech,
     toggleRightBlock,
     openUploadTransition,
-    openToolbarElement,
-    openGif,
-    openSticker,
     showProducePanel,
     closeAllWindows,
     setInitialView,
-    setRecorder,
     isCanvasPresent,
     closeRightOpenCanvas,
   } = uiStore;
@@ -290,9 +283,6 @@ const Home = observer(() => {
       actions: {
         openModal,
         closeModal,
-        setLibraryType,
-        openStickers,
-        openLowerThird,
         changeRadioButton,
         addElement,
         addRetargetForm,
@@ -303,10 +293,6 @@ const Home = observer(() => {
         openTextToSpeech,
         toggleRightBlock,
         openUploadTransition,
-        openToolbarElement,
-        openGif,
-        openSticker,
-        setRecorder,
         closeRightOpenCanvas,
       },
       project: {
@@ -343,7 +329,6 @@ const Home = observer(() => {
   }, [
     openModal,
     closeModal,
-    setLibraryType,
     changeRadioButton,
     addElement,
     optinCodeEnabled,
