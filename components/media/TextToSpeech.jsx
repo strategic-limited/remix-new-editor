@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState, Fragment } from 'react';
+import React, { useCallback, useEffect, useMemo, useState, Fragment, useRef } from 'react';
 import { observer } from 'mobx-react';
 import classnames from 'classnames';
 import SVGInline from 'react-svg-inline';
@@ -49,7 +49,7 @@ import soundOffIcon from '../../public/static/svgImages/common/soundOff.svg';
 
 const TextToSpeech = observer(() => {
   const { toggleRightBlock, isTimelineOpen, setLibraryType } = useUIStore();
-  const { postTextToSpeech } = useMediaStore();
+  const { postTextToSpeech, getTemporaryTextToSpeech, saveTemporaryTextToSpeech, saveTextToSpeech } = useMediaStore();
   const { showSuccess } = useProjectStore();
   const { getTextSpeechSymbols, textToSpeechNeuralEnabled } = useUserStore();
 
@@ -68,6 +68,7 @@ const TextToSpeech = observer(() => {
   const [isActivePreview, setIsActivePreview] = useState(false);
   const [previewUrl, setPreviewUrl] = useState(null);
   const [isDisplayingControls, setIsDisplayingControls] = useState(true);
+  const [audioFile, setAudioFile] = useState(null);
 
   const isPlayingIcon = useMemo(() => (isPlaying ? stopIcon : playIcon), [isPlaying]);
   const isMuteIcon = useMemo(() => (isMute ? soundOffIcon : soundOnIcon), [isMute]);
@@ -78,6 +79,8 @@ const TextToSpeech = observer(() => {
       return !value;
     });
   };
+
+  const allowedSave = useMemo(() => !!audioFile, [audioFile]);
 
   const changeAndPlay = (languageItem, voiceItem, voiceTypeItem) => {
     const url = PREVIEW[languageItem][voiceItem][voiceTypeItem];
@@ -141,8 +144,45 @@ const TextToSpeech = observer(() => {
       .then(() => quantify())
       .finally(() => setLoading(false));
   };
+  const getVoice2 = () => {
+    setLoading(true);
+    getTemporaryTextToSpeech(
+      voiceType,
+      language,
+      isPersonalizeText ? unwrapTokens(valueTextarea) : valueTextarea,
+      voice,
+      isPersonalizeText ? ASSET_TYPES.PERSONALIZED_VOICE : ASSET_TYPES.VOICE,
+      isPersonalizeText ? fallbackValue : null,
+    )
+      .then((result) => {
+        setAudioFile(result);
+      })
+      .catch((e) => showError((e && e.message) || e))
+      .then(() => quantify())
+      .finally(() => setLoading(false));
+  };
+
+  const saveVoice = () => {
+    // todo update it for personalize voice
+    setLoading(true);
+    saveTemporaryTextToSpeech(audioFile)
+      .then((result) => {
+        setAudioFile(null);
+        return saveTextToSpeech({
+          engine: voiceType,
+          language,
+          voice,
+          url: result.url,
+          text: valueTextarea,
+        });
+      })
+      .catch((e) => showError((e && (e.message || e.error)) || e))
+      .then(() => quantify())
+      .finally(() => setLoading(false));
+  };
 
   useEffect(() => quantify(), []);
+
 
   useEffect(() => {
     const item = LANGUAGES.find(languageItem => languageItem.value === language).value;
@@ -168,6 +208,10 @@ const TextToSpeech = observer(() => {
       setSelectedVoices(currentVoice);
     }
   }, [voiceType]);
+
+  useEffect(() => {
+    setAudioFile(null);
+  }, [voiceType, language, voice, valueTextarea]);
 
   const itemsRadio = useMemo(() => {
     const modifiedEngineType = engineType.slice();
@@ -396,11 +440,11 @@ const TextToSpeech = observer(() => {
               <div className="text-to-speech__loader" />
               <div className="text-to-speech__btn-group">
                 <button
-                  onClick={getVoice}
+                  onClick={allowedSave ? saveVoice : getVoice2}
                   className={classnames('btn-custom btn-speech-get', { 'btn-custom-disabled': isDisabledButton || loading })}
-                  disabled={isDisabledButton}
+                  // disabled={isDisabledButton}
                 >
-                  {loading ? <LibrarySpinner /> : <span>GET VOICE</span>}
+                  {loading ? <LibrarySpinner /> : <span>{allowedSave ? 'SAVE' : 'PLAY'}</span>}
                 </button>
 
                 <button className="btn-custom btn-open-library" onClick={backToLibrary}>Open Library</button>
