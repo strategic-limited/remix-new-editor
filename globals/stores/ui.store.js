@@ -243,6 +243,9 @@ export default class UIStore {
     this.radioButtonTop = true;
     this.radioButtonBottom = false;
     this.setLibraryType(type);
+    if (!this.isCanvasPresent) {
+      this.toggleVisibleCanvas();
+    }
   };
 
   @action
