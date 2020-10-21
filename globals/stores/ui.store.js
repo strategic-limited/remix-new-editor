@@ -206,9 +206,9 @@ export default class UIStore {
     if (this.isExpand) {
       return 11;
     } else if (!this.checkboxRight && this.checkboxLeft && !this.radioButtonBottom) {
-      return 9;
+      return 7;
     } else if ((this.checkboxRight && this.checkboxLeft) || this.radioButtonBottom) {
-      return 5;
+      return 3;
     } else {
       return 5;
     }
@@ -223,9 +223,9 @@ export default class UIStore {
     if (this.isExpand) {
       return 1;
     } else if (!this.checkboxRight && this.checkboxLeft && !this.radioButtonBottom) {
-      return 3;
+      return 5;
     } else if ((this.checkboxRight && this.checkboxLeft) || this.radioButtonBottom) {
-      return 7;
+      return 9;
     } else {
       return 7;
     }

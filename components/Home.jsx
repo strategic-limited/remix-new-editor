@@ -122,8 +122,6 @@ const Home = observer(() => {
     radioButtonBottom,
     openMediaButton,
     isTimelineOpen,
-    canvasWidth,
-    toolsWidth,
     setListBuilder,
     openCTA,
     openSecondaryModal,
@@ -363,30 +361,32 @@ const Home = observer(() => {
         <div className={classnames('home', { disabled: isLoading })}>
           { isLoading ? <div className="hover-loading" /> : null }
           <Loader isLoading={isLoading} />
-          <Grid container className="controls">
-            <Grid item xs={toolsWidth} className="controls-block">
-              <Grid container>
 
-                <Grid item xs={radioButtonBottom ? 12 : 6} style={{ maxWidth: radioButtonBottom ? '100%' : '23.3em', flexBasis: !radioButtonBottom && 'auto' }}>
+          <Grid container className="controls">
+            <div className="controls-block">
+              <div style={{ display: 'flex' }}>
+
+                <div style={{ maxWidth: '34.3em', flexBasis: !radioButtonBottom && 'auto' }}>
                   <Toolbar
                     items={toolbarContent}
                   />
-                </Grid>
+                </div>
 
                 {checkboxRight && !radioButtonBottom && (
-                  <Grid item xs={radioButtonBottom ? false : 6} className="home__center" style={{ flex: 1, maxWidth: 'none' }}>
+                  <div className="home__center" style={{ flex: 1, maxWidth: 'none' }}>
                     <AnimatedWindow isOpen={checkboxRight}>
                       {SecondaryWindow}
                     </AnimatedWindow>
-                  </Grid>
+                  </div>
                 )}
 
-              </Grid>
-            </Grid>
-            <Grid item xs={canvasWidth}>
+              </div>
+            </div>
+            <div style={{ flex: 1 }}>
               <Canvas />
-            </Grid>
+            </div>
           </Grid>
+
           <SizeSelector sizes={CANVAS_SIZES} onChange={updateItem} active={{ width, height }} />
           <Grid container className={classnames('timeline', { 'timeline-open': isTimelineOpen })}>
             <Timeline />

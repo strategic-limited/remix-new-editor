@@ -35,22 +35,9 @@ const ElementsPanel = observer(({ items }) => {
     action();
   };
 
-  const scroll = (action) => {
-    if (containerRef) {
-      if (action === 'bottom') {
-        containerRef.current.scrollBy(0, 100);
-      } else {
-        containerRef.current.scrollBy(0, -100);
-      }
-    }
-  };
-
   return (
     <AnimatedWindow isOpen={checkboxLeft}>
       <div className="elements-panel-container" ref={containerRef}>
-        <CloseButton className="elements-scroll-up" onClick={() => scroll()} />
-        <CloseButton className="elements-scroll-bottom" onClick={() => scroll('bottom')} />
-
         <Row className="elements-panel-inner-row">
           {items.map(({ label, icon, action, disabled }) => {
             if (disabled) {
