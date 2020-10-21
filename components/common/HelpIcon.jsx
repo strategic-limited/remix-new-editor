@@ -74,8 +74,8 @@ const HelpIconComponent = memo((props) => {
             {mouseEntered ? (
               <SVGInline
                 className="help-icon__icon"
-                onMouseOver={handleTooltipMouseEnter}
-                onMouseOut={handleTooltipMouseLeave}
+                onMouseEnter={handleTooltipMouseEnter}
+                onMouseLeave={handleTooltipMouseLeave}
                 svg={helpIcon}
               />
             ) : (
