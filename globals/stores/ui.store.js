@@ -120,30 +120,9 @@ export default class UIStore {
   };
 
   @action
-  setRecorder = (type) => {
-    this.toggleRightBlock();
-    this.secondaryWindowType = type;
-    this.toggleVisibleCanvas(true);
-  };
-
-  @action
   setLibraryType = (type) => {
     this.toggleRightBlock();
     this.secondaryWindowType = type;
-  };
-
-  @action
-  openStickers = (type) => {
-    this.toggleRightBlock();
-    this.secondaryWindowType = type;
-  };
-
-  @action
-  openToolbarElement = (type) => {
-    this.secondaryWindowType = type;
-    if (!this.isCanvasPresent) {
-      this.toggleVisibleCanvas();
-    }
   };
 
   @action
@@ -152,12 +131,6 @@ export default class UIStore {
     this.toggleLeftBlock(false);
     this.toggleTimeLine(false);
     this.toggleVisibleCanvas(false);
-  };
-
-  @action
-  openLowerThird = (tab = WINDOW_TYPES.LOWER_THIRDS) => {
-    this.toggleRightBlock();
-    this.secondaryWindowType = tab;
   };
 
   @action
@@ -285,6 +258,7 @@ export default class UIStore {
 
   @action
   setSecondaryWindowType = (type) => {
+    this.toggleRightBlock();
     this.secondaryWindowType = type;
     if (!this.isCanvasPresent) {
       this.toggleVisibleCanvas();
@@ -295,15 +269,5 @@ export default class UIStore {
   setInitialView = () => {
     this.projectStore.releaseElement();
     this.setToolbarItem(TOOLBARS.ELEMENTS);
-  };
-
-  @action
-  openGif = (type) => {
-    this.setSecondaryWindowType(type);
-  };
-
-  @action
-  openSticker = (type) => {
-    this.setSecondaryWindowType(type);
   };
 }
