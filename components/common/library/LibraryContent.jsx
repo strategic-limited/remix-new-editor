@@ -13,7 +13,7 @@ import { PREVIEW_MEDIA_MODAL } from '../../../lib/constants/modals';
 import useModalStore from '../../hooks/useModalStore';
 
 import trashIcon from '../../../public/static/svgImages/trash.svg';
-import plusIcon from '../../../public/static/svgImages/plus-circle.svg';
+import plusIcon from '../../../public/static/images/media/drop-plus.svg';
 import playIcon from '../../../public/static/svgImages/common/play-no-border.svg';
 import stopIcon from '../../../public/static/svgImages/common/stop-no-border.svg';
 import selectIcon from '../../../public/static/images/media/icon-select.svg';
@@ -155,11 +155,15 @@ const LibraryContent = observer((props) => {
             )}
           >
             <input {...getInputProps()} disabled={isDisabledUpload} />
-            <SVGInline
-              className="library__item-plus"
-              svg={plusIcon}
-              cleanup={['plus']}
-            />
+            <div className="library__item-drop-box">
+              <p className="library__item-drop-text">Drag n drop here from</p>
+              <SVGInline
+                className="library__item-plus"
+                svg={plusIcon}
+                cleanup={['plus']}
+              />
+              <p className="library__item-drop-text">your computer, or ..</p>
+            </div>
           </div>
         )
       }

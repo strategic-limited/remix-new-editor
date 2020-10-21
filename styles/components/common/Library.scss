@@ -487,6 +487,20 @@ button.library__tab {
     transition: 0.3s all;
   }
 
+  &-drop-box {
+    width: 100%;
+    height: 100%;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+  }
+
+  &-drop-text {
+    margin: 0 !important;
+  }
+
   &-top {
     width: 100%;
     position: absolute;
@@ -609,12 +623,9 @@ button.library__tab {
 }
 
 .library__item-plus {
-  width: 25%;
+  width: 20%;
   transition: 0.3s all;
-
-  & svg path {
-    fill: $secondary-color !important;
-  }
+  margin: .75rem 0 .75rem 0;
 }
 
 .library__audio-controls {
@@ -819,7 +830,11 @@ button.library__tab {
 @media screen and (max-width: 1450px) {
   .library__item {
     width: 15%;
-    height: 35%;
+    height: 50%;
+
+    &-drop-text {
+      font-size: 12px;
+    }
   }
 
   .library__block {

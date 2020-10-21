@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-// import { useDropzone } from 'react-dropzone';
+import { useDropzone } from 'react-dropzone';
 import { observer } from 'mobx-react';
 import classnames from 'classnames';
 
@@ -13,10 +13,10 @@ import {
   LIBRARY_KEYS,
 } from '../../lib/constants/library';
 import { LOADING_COLOR, WINDOW_TYPES } from '../../lib/constants/ui';
-import { ASSET_TYPES } from '../../lib/constants/media';
+import mediaConstants, { ASSET_TYPES } from '../../lib/constants/media';
 import { MEDIA_TYPES } from '../../lib/constants/popcorn';
-// import { URL_RULE } from '../../lib/constants/regExps';
-// import { TYPES } from '../../lib/constants/validator';
+import { URL_RULE } from '../../lib/constants/regExps';
+import { TYPES } from '../../lib/constants/validator';
 // import { ALL_VIDEO } from '../../lib/constants/formats';
 import config from '../../config/config';
 import { showError } from '../../lib/services/alertService';
@@ -32,7 +32,7 @@ import useUIStore from '../hooks/useUIStore';
 import useUserStore from '../hooks/useUserStore';
 import useMediaStore from '../hooks/useMediaStore';
 import useProjectStore from '../hooks/useProjectStore';
-// import AudioControls from '../common/library/AudioControls';
+import AudioControls from '../common/library/AudioControls';
 // import DropPasteInput from './DropPasteInput';
 
 import withModal from '../hoc/withValidation';
@@ -95,7 +95,7 @@ const Library = observer((props) => {
   const [items, setItems] = useState([]);
   const [uploadedItems, setUploadedItems] = useState([]);
 
-  // const [volume, setVolume] = useState(72);
+  const [volume, setVolume] = useState(72);
   const [activeItem, setActiveItem] = useState(null);
 
   const inputRef = useRef();
@@ -479,13 +479,29 @@ const Library = observer((props) => {
     switch (activeTab) {
       case LIBRARY_TABS.AUDIO:
       case LIBRARY_TABS.VOICE: {
-        // let audioActiveItem = '';
-        // if (activeTab === LIBRARY_TABS.VOICE && activeBtn === LIBRARY_KEYS.USER) {
-        //   audioActiveItem = LIBRARY_TABS.VOICE;
-        // } else {
-        //   audioActiveItem = activeBtn;
-        // }
-        return false;
+        let audioActiveItem = '';
+        if (activeTab === LIBRARY_TABS.VOICE && activeBtn === LIBRARY_KEYS.USER) {
+          audioActiveItem = LIBRARY_TABS.VOICE;
+        } else {
+          audioActiveItem = activeBtn;
+        }
+        // TODO: Delete style after media library rebranding
+        return (
+          <div style={{ display: 'none' }} className="library__audio-toolbar">
+            <ProviderList
+              activeItem={audioActiveItem}
+              title={Object.keys(tabItems).length ? tabItems[activeTab].find : ''}
+              userContentTitle={tabItems[activeTab].label}
+              handleButtonClick={handleButtonClick}
+              list={listProviders}
+            />
+            <AudioControls
+              selected={audioActiveItem}
+              volume={volume}
+              setVolume={setVolume}
+            />
+          </div>
+        );
       }
       default: return (
         <ProviderList
@@ -498,7 +514,7 @@ const Library = observer((props) => {
         />
       );
     }
-  }, [activeTab, activeBtn, activeItem, listProviders, isLoading]);
+  }, [activeTab, activeBtn, activeItem, listProviders, isLoading, volume]);
 
   const openVoiceWindow = () => {
     openSecondaryModal(WINDOW_TYPES.TEXT_TO_SPEECH);
@@ -616,4 +632,5 @@ const Library = observer((props) => {
     </div>
   );
 });
+
 export default withModal(Library);
