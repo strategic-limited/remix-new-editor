@@ -830,7 +830,7 @@ button.library__tab {
 @media screen and (max-width: 1450px) {
   .library__item {
     width: 15%;
-    height: 50%;
+    height: 7rem;
 
     &-drop-text {
       font-size: 12px;
@@ -922,8 +922,8 @@ button.library__tab {
   }
 
   .library__item {
-    width: 19%;
-    height: calc(22% - 0.64em);
+    width: 26%;
+    height: 7rem;
   }
 
   .library__add-file__container {
