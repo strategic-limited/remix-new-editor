@@ -52,7 +52,7 @@ const Menu = observer((
       ) : null}
       <span className="menu__item-title">{buttonItem.title}</span>
       {buttonItem.isTooltip && (
-        <HelpIconComponent height={25} mouseEntered message={buttonItem.tooltip} />
+        <HelpIconComponent mouseEntered height={25} message={buttonItem.tooltip} />
       )}
     </button>
   );

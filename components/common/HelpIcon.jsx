@@ -1,6 +1,6 @@
 import React, { useState, memo } from 'react';
-import { ClickOutsideListener } from 'react-click-outside-listener';
 import SVGInline from 'react-svg-inline';
+
 import PropTypes from '../../lib/PropTypes';
 import helpIcon from '../../public/static/svgImages/common/help-icon.svg';
 
@@ -64,31 +64,29 @@ const HelpIconComponent = memo((props) => {
     <>
       {!noIcon ? (
         <div className="help-icon" style={{ padding: noPadding ? 0 : undefined }}>
-          <ClickOutsideListener onClickOutside={() => setOpenCloud(false)}>
-            <div
-              className={isInput && 'help-icon__input'}
-              style={{
-                height: noPadding ? '35px' : `${height}px`,
-                padding,
-              }}
-            >
-              {mouseEntered ? (
-                <SVGInline
-                  className="help-icon__icon"
-                  onMouseEnter={handleTooltipMouseEnter}
-                  onMouseLeave={handleTooltipMouseLeave}
-                  svg={helpIcon}
-                />
-              ) : (
-                <SVGInline
-                  className="help-icon__icon"
-                  onClick={handleClickOnIcon}
-                  svg={helpIcon}
-                />
-              )}
-              {openCloud && messageCloud(message)}
-            </div>
-          </ClickOutsideListener>
+          <div
+            className={isInput && 'help-icon__input'}
+            style={{
+              height: noPadding ? '35px' : `${height}px`,
+              padding,
+            }}
+          >
+            {mouseEntered ? (
+              <SVGInline
+                className="help-icon__icon"
+                onMouseOver={handleTooltipMouseEnter}
+                onMouseOut={handleTooltipMouseLeave}
+                svg={helpIcon}
+              />
+            ) : (
+              <SVGInline
+                className="help-icon__icon"
+                onClick={handleClickOnIcon}
+                svg={helpIcon}
+              />
+            )}
+            {openCloud && messageCloud(message)}
+          </div>
         </div>
       ) : (
         <>
