@@ -53,7 +53,6 @@ const FormTextArea = (props) => {
         value={value || ''}
         placeholder={placeholder}
         onChange={onEdit}
-        label={!text && label}
         multiline
         rows={rows}
         variant={variant}
