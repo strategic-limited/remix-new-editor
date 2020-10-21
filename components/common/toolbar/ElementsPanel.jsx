@@ -50,6 +50,7 @@ const ElementsPanel = observer(({ items }) => {
       <div className="elements-panel-container" ref={containerRef}>
         <CloseButton className="elements-scroll-up" onClick={() => scroll()} />
         <CloseButton className="elements-scroll-bottom" onClick={() => scroll('bottom')} />
+
         <Row className="elements-panel-inner-row">
           {items.map(({ label, icon, action, disabled }) => {
             if (disabled) {
