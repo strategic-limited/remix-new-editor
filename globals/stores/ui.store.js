@@ -29,6 +29,7 @@ export default class UIStore {
           this.toggleRightBlock(false);
           this.secondaryWindowType = null;
         }
+        this.isCanvasPresent = true;
       },
     );
   }
@@ -46,6 +47,8 @@ export default class UIStore {
 
   @observable prevStateProduce = false;
 
+  @observable isCanvasPresent = true;
+
   @action
   closeAllWindows = () => {
     this.radioButtonTop = false;
@@ -53,6 +56,7 @@ export default class UIStore {
     this.checkboxLeft = false;
     this.checkboxRight = false;
     this.toggleIsExpand(true);
+    this.toggleVisibleCanvas(true);
     this.toggleTimeLine();
   };
 
@@ -102,6 +106,24 @@ export default class UIStore {
   setListBuilder = () => {
     this.toggleRightBlock();
     this.secondaryWindowType = WINDOW_TYPES.SETTING;
+    if (!this.isCanvasPresent) {
+      this.toggleVisibleCanvas();
+    }
+  };
+
+  @action
+  closeRightOpenCanvas = () => {
+    this.toggleRightBlock(false);
+    if (!this.isCanvasPresent) {
+      this.toggleVisibleCanvas();
+    }
+  };
+
+  @action
+  setRecorder = (type) => {
+    this.toggleRightBlock();
+    this.secondaryWindowType = type;
+    this.toggleVisibleCanvas(true);
   };
 
   @action
@@ -119,11 +141,17 @@ export default class UIStore {
   @action
   openToolbarElement = (type) => {
     this.secondaryWindowType = type;
+    if (!this.isCanvasPresent) {
+      this.toggleVisibleCanvas();
+    }
   };
 
   @action
-  openSecondaryModal = (type) => {
+  openTextToSpeech = (type) => {
     this.secondaryWindowType = type;
+    this.toggleLeftBlock(false);
+    this.toggleTimeLine(false);
+    this.toggleVisibleCanvas(false);
   };
 
   @action
@@ -198,6 +226,11 @@ export default class UIStore {
     }
   };
 
+  @action
+  toggleVisibleCanvas = (value = true) => {
+    this.isCanvasPresent = value;
+  };
+
   @computed
   get canvasWidth() {
     if (this.checkboxRight && !this.checkboxLeft) {
@@ -253,6 +286,9 @@ export default class UIStore {
   @action
   setSecondaryWindowType = (type) => {
     this.secondaryWindowType = type;
+    if (!this.isCanvasPresent) {
+      this.toggleVisibleCanvas();
+    }
   }
 
   @action
