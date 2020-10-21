@@ -180,8 +180,8 @@ export default class Media extends BaseStore {
       const uInt8Array = new Uint8Array(audioStream);
       const arrayBuffer = uInt8Array.buffer;
       const blob = new Blob([arrayBuffer], { type: 'audio/mpeg' });
-      const url1 = URL.createObjectURL(blob);
-      const audio = new Audio(url1);
+      const url = URL.createObjectURL(blob);
+      const audio = new Audio(url);
       audio.load();
       const promise = audio.play();
       if (promise) {

@@ -24,7 +24,6 @@ import { VALIDATION_ENG_LANGUAGE } from '../../lib/constants/regExps';
 
 import useUIStore from '../hooks/useUIStore';
 import useMediaStore from '../hooks/useMediaStore';
-import useProjectStore from '../hooks/useProjectStore';
 import useUserStore from '../hooks/useUserStore';
 
 import FormSelect from '../form/FormSelect';
@@ -46,7 +45,6 @@ import { LIBRARY_KEYS } from '../../lib/constants/library';
 const TextToSpeech = observer(() => {
   const { toggleRightBlock, isTimelineOpen, toggleVisibleCanvas } = useUIStore();
   const { getTemporaryTextToSpeech, saveTemporaryTextToSpeech, saveTextToSpeech } = useMediaStore();
-  const { showSuccess } = useProjectStore();
   const { getTextSpeechSymbols, textToSpeechNeuralEnabled } = useUserStore();
 
   const [loading, setLoading] = useState(false);
@@ -101,20 +99,6 @@ const TextToSpeech = observer(() => {
     }
   };
 
-  // toDo: Code commented below should be used for upper(white) input
-  // const [valueSelect, setValueSelect] = useState(2);
-  // const selectItems = [
-  //   { label: 'First item', value: 1 },
-  //   { label: 'Second item', value: 2 },
-  //   { label: 'New item', value: 3 },
-  // ];
-  // const [valueInput, setValueInput] = useState(null)
-  //
-  // const onChange = v => {
-  //   const item = selectItems.filter(item => item.value === v);
-  //   setValueSelect(item.value);
-  // };
-
   const quantify = () => {
     getTextSpeechSymbols()
       .then(value => setSymbols(+value))
@@ -129,22 +113,6 @@ const TextToSpeech = observer(() => {
     }
     return symbols > value ? value : symbols;
   };
-
-  // const getVoice = () => {
-  //   setLoading(true);
-  //   postTextToSpeech(
-  //     voiceType,
-  //     language,
-  //     isPersonalizeText ? unwrapTokens(valueTextarea) : valueTextarea,
-  //     voice,
-  //     isPersonalizeText ? ASSET_TYPES.PERSONALIZED_VOICE : ASSET_TYPES.VOICE,
-  //     isPersonalizeText ? fallbackValue : null,
-  //   )
-  //     .then(() => showSuccess(TEXT_TO_SPEECH_SUCCESS.title))
-  //     .catch(() => showError(TEXT_TO_SPEECH_ERROR.title))
-  //     .then(() => quantify())
-  //     .finally(() => setLoading(false));
-  // };
 
   const playVoice = React.useCallback(() => {
     if (audio) {
