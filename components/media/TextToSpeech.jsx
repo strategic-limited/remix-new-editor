@@ -13,7 +13,6 @@ import {
   LANGUAGES_PRO,
   ENGINE_TYPE_VALUES,
   LANGUAGES_VALUES,
-  DEFAULT_VOICES,
   maxSymbols,
   PREVIEW,
   VOICES_PRO,
@@ -129,25 +128,33 @@ const TextToSpeech = observer(() => {
 
   useEffect(() => quantify(), []);
 
+  const currentVoiceArray = (lan, currentVoiceType) => {
+    const isLanguageWithPro = LANGUAGES_PRO.some(item => item.value === lan);
+    if (isLanguageWithPro) {
+      return VOICES[`${lan}-${currentVoiceType}`];
+    } else {
+      return VOICES[lan];
+    }
+  };
+
   useEffect(() => {
     const item = LANGUAGES.find(languageItem => languageItem.value === language).value;
     const currentVoiceType = voiceType || ENGINE_TYPE_VALUES.STANDART;
-    const currentVoice = item === LANGUAGES_VALUES.ENUS
-      ? DEFAULT_VOICES[currentVoiceType] : VOICES[item];
+    currentVoiceArray(item, currentVoiceType);
+    const currentVoice = currentVoiceArray(item, currentVoiceType);
 
     if (currentVoice) {
       setSelectedVoices(currentVoice);
       setVoiceType(ENGINE_TYPE_VALUES.STANDART);
       setVoice(currentVoice[0].value);
-      setPreviewUrl(PREVIEW[language][currentVoice[0].value][voiceType]);
+      setPreviewUrl(PREVIEW[language][currentVoice[0].value][ENGINE_TYPE_VALUES.STANDART]);
     }
   }, [language]);
 
   useEffect(() => {
     const item = LANGUAGES.find(languageItem => languageItem.value === language).value;
     const currentVoiceType = voiceType || ENGINE_TYPE_VALUES.STANDART;
-    const currentVoice = item === LANGUAGES_VALUES.ENUS
-      ? DEFAULT_VOICES[currentVoiceType] : VOICES[item];
+    const currentVoice = currentVoiceArray(item, currentVoiceType);
 
     if (currentVoice) {
       setSelectedVoices(currentVoice);
@@ -163,8 +170,7 @@ const TextToSpeech = observer(() => {
   const onLanguageSelect = value => {
     const item = LANGUAGES.find(languageItem => languageItem.value === value).value;
     setLanguage(item);
-    const currentVoice = item === LANGUAGES_VALUES.ENUS
-      ? DEFAULT_VOICES[voiceType] : VOICES[item];
+    const currentVoice = currentVoiceArray(item, voiceType);
     changeAndPlay(item, currentVoice[0].value, ENGINE_TYPE_VALUES.STANDART);
   };
 
@@ -172,10 +178,10 @@ const TextToSpeech = observer(() => {
     const voiceEngine = voiceType === ENGINE_TYPE_VALUES.STANDART
       ? ENGINE_TYPE_VALUES.NEURAL : ENGINE_TYPE_VALUES.STANDART;
 
-    const voices = language === LANGUAGES_VALUES.ENUS
-      ? DEFAULT_VOICES[voiceType] : VOICES[language];
+    const voices = currentVoiceArray(language, voiceType);
     let currentVoice = voices[0].value;
-    if (voiceEngine === ENGINE_TYPE_VALUES.STANDART && voice === VOICES_PRO[0].value) {
+    if (voiceEngine === ENGINE_TYPE_VALUES.STANDART
+      && VOICES_PRO.some(item => item.value === voice)) {
       setVoice(currentVoice);
     } else {
       currentVoice = voice;
@@ -241,8 +247,7 @@ const TextToSpeech = observer(() => {
   ), [language]);
 
   const currentVoiceImage = useMemo(() => {
-    const currentVoices = language === LANGUAGES_VALUES.ENUS
-      ? DEFAULT_VOICES[voiceType] : VOICES[language];
+    const currentVoices = currentVoiceArray(language, voiceType);
     const currentVoice = currentVoices.find(item => item.value === voice);
     if (currentVoice) {
       return currentVoice.img;
@@ -250,8 +255,7 @@ const TextToSpeech = observer(() => {
   }, [language, voice]);
 
   const sliderClick = (direction) => {
-    const currentVoices = language === LANGUAGES_VALUES.ENUS
-      ? DEFAULT_VOICES[voiceType] : VOICES[language];
+    const currentVoices = currentVoiceArray(language, voiceType);
     const currentVoice = currentVoices.find(item => item.value === voice);
     const currentIndex = currentVoices.indexOf(currentVoice);
 
