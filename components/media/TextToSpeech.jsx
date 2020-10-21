@@ -15,7 +15,6 @@ import {
   LANGUAGES_VALUES,
   maxSymbols,
   PREVIEW,
-  VOICES_PRO,
 } from '../../lib/constants/textToSpeech';
 import { addToken, wrapTokens, unwrapTokens } from '../../lib/utils/tokens-helper';
 import { tokenModes } from '../../lib/constants/tokens';
@@ -178,10 +177,9 @@ const TextToSpeech = observer(() => {
     const voiceEngine = voiceType === ENGINE_TYPE_VALUES.STANDART
       ? ENGINE_TYPE_VALUES.NEURAL : ENGINE_TYPE_VALUES.STANDART;
 
-    const voices = currentVoiceArray(language, voiceType);
+    const voices = currentVoiceArray(language, voiceEngine);
     let currentVoice = voices[0].value;
-    if (voiceEngine === ENGINE_TYPE_VALUES.STANDART
-      && VOICES_PRO.some(item => item.value === voice)) {
+    if (!voices.some(item => item.value === voice)) {
       setVoice(currentVoice);
     } else {
       currentVoice = voice;
