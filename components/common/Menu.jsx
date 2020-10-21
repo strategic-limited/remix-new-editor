@@ -51,8 +51,8 @@ const Menu = observer((
         />
       ) : null}
       <span className="menu__item-title">{buttonItem.title}</span>
-      {buttonItem.title !== 'Sign Out' && (
-        <HelpIconComponent whiteIcon isLeft mouseEntered message={buttonItem.tooltip} />
+      {buttonItem.isTooltip && (
+        <HelpIconComponent height={25} mouseEntered message={buttonItem.tooltip} />
       )}
     </button>
   );
