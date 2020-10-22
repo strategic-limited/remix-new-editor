@@ -130,6 +130,7 @@ const TextToSpeech = observer(() => {
   const currentVoiceArray = (lan, currentVoiceType) => {
     const isLanguageWithPro = LANGUAGES_PRO.some(item => item.value === lan);
     if (isLanguageWithPro) {
+      console.log(`${lan}-${currentVoiceType}`);
       return VOICES[`${lan}-${currentVoiceType}`];
     } else {
       return VOICES[lan];
@@ -170,6 +171,7 @@ const TextToSpeech = observer(() => {
     const item = LANGUAGES.find(languageItem => languageItem.value === value).value;
     setLanguage(item);
     const currentVoice = currentVoiceArray(item, voiceType);
+
     changeAndPlay(item, currentVoice[0].value, ENGINE_TYPE_VALUES.STANDART);
   };
 
