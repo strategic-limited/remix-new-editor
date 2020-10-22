@@ -98,10 +98,17 @@ module.exports = {
   linkedinAppId: process.env.LINKEDIN_APP_ID || '77dc93kxh13kfc',
   vrviewPath: process.env.VRVIEW_PATH || 'https://cdn.videoremix.io/external/vrview/dist/vrview.min.js',
   mediaProviders: {
-    SOUNDSTRIPE: {
-      apiUrl: process.env.SOUNDSTRIPE_API_URL || 'https://api.soundstripe.com',
-      apiKey: process.env.SOUNDSTRIPE_API_KEY || 'test',
-      audiosApiPath: 'audios',
+    AUDIOBLOCKS: {
+      apiUrl: process.env.AUDIOBLOCKS_API_URL || 'https://api.audioblocks.com',
+      apiKey: process.env.AUDIOBLOCKS_API_KEY || 'test_bd9739da09cb189371f03e96eebcc61b66ae84f6cf1077b6affd324ed75',
+      apiToken: process.env.AUDIOBLOCKS_API_TOKEN || 'test_df630de4640cea16bc3f9523618a06d7236dbdb29ec335024627ac6d464',
+      audiosApiPath: '/api/v1/stock-items/search',
+      dateStarted: 'October 21, 2020',
+    },
+    FREESOUND: {
+      apiUrl: process.env.FREESOUND_API_URL || 'https://freesound.org',
+      apiKey: process.env.FREESOUND_API_KEY || '0dc4lRxsqTJivBSAKDf7o9FL4U2bPHRPbhCd5ZQW',
+      audiosApiPath: '/apiv2/search/text/',
     },
     PEXELS: {
       apiUrl: process.env.PEXELS_API_URL || 'https://api.pexels.com',

@@ -9,7 +9,8 @@ import PixabayProvider from '../../lib/utils/media/PixabayProvider';
 import UnsplashProvider from '../../lib/utils/media/UnsplashProvider';
 import DropmockProvider from '../../lib/utils/media/DropmockProvider';
 import RemoteMediaProvider from '../../lib/utils/media/RemoteMediaProvider';
-import SoundstripeProvider from '../../lib/utils/media/SoundstripeProvider';
+import FreesoundProvider from '../../lib/utils/media/FreesoundProvider';
+import AudioblocksProvider from '../../lib/utils/media/AudioblocksProvider';
 
 import { ASSET_TYPES, REMOTE_ASSET_TYPES } from '../../lib/constants/media';
 import { LIBRARY_KEYS, libraryProviders, perPage } from '../../lib/constants/library';
@@ -433,8 +434,12 @@ export default class Media extends BaseStore {
     const providersInfo = { ...this.defaultProvidersInfo };
 
     providersInfo[LIBRARY_KEYS.REMOTE] = this.providersConfiguration[LIBRARY_KEYS.REMOTE];
-    providersInfo[LIBRARY_KEYS.SOUNDSTRIPE] = this.providersConfiguration[LIBRARY_KEYS.SOUNDSTRIPE];
-
+    if (true /*this.userStore.isfeatureEnabled(FEATURES.PEXELS_INTEGRATION)*/) {
+      providersInfo[LIBRARY_KEYS.FREESOUND] = this.providersConfiguration[LIBRARY_KEYS.FREESOUND];
+    }
+    if (true /*this.userStore.isfeatureEnabled(FEATURES.PEXELS_INTEGRATION)*/) {
+      providersInfo[LIBRARY_KEYS.AUDIOBLOCKS] = this.providersConfiguration[LIBRARY_KEYS.AUDIOBLOCKS];
+    }
     return providersInfo;
   }
 
@@ -550,11 +555,16 @@ export default class Media extends BaseStore {
           this.assetsRequest,
         ),
       },
-      [LIBRARY_KEYS.SOUNDSTRIPE]: {
-        [ASSET_TYPES.AUDIO]: new SoundstripeProvider(
-          REMOTE_ASSET_TYPES.AUDIOS,
-          this.providersConfiguration[LIBRARY_KEYS.SOUNDSTRIPE],
-          this.assetsRequest,
+      [LIBRARY_KEYS.FREESOUND]: {
+        [ASSET_TYPES.AUDIO]: new FreesoundProvider(
+          ASSET_TYPES.AUDIO,
+          this.providersConfiguration[LIBRARY_KEYS.FREESOUND],
+        ),
+      },
+      [LIBRARY_KEYS.AUDIOBLOCKS]: {
+        [ASSET_TYPES.AUDIO]: new AudioblocksProvider(
+          ASSET_TYPES.AUDIO,
+          this.providersConfiguration[LIBRARY_KEYS.AUDIOBLOCKS],
         ),
       },
     };
