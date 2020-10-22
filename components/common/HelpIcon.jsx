@@ -1,64 +1,56 @@
-import React, { useState, memo } from 'react';
+import React, { memo } from 'react';
+import Tooltip from '@material-ui/core/Tooltip';
+import { createMuiTheme, MuiThemeProvider } from '@material-ui/core/styles';
 import SVGInline from 'react-svg-inline';
 
 import PropTypes from '../../lib/PropTypes';
 import helpIcon from '../../public/static/svgImages/common/help-icon.svg';
 
-const HelpIconComponent = memo((props) => {
-  let tooltipTime;
+const blackCloud = createMuiTheme({
+  overrides: {
+    MuiTooltip: {
+      tooltip: {
+        backgroundColor: 'rgba(0, 0, 0, 0.8)',
+        padding: '.5em',
+        fontSize: '12px',
+        fontFamily: 'Proxima Nova',
+      },
+      arrow: {
+        color: 'rgba(0, 0, 0, 0.8)',
+      }
+    },
+  },
+});
 
+const TooltipProvider = (props) => {
+  const { children } = props;
+
+  return (
+    <MuiThemeProvider theme={blackCloud}>
+      <Tooltip
+        { ...props }
+        enterDelay={1000}
+        leaveDelay={1}
+        arrow
+      >
+        {children}
+      </Tooltip>
+    </MuiThemeProvider>
+  )
+};
+
+const HelpIconComponent = memo((props) => {
   const {
     message,
-    noPadding,
-    height,
-    isTop,
-    isLeft,
-    mouseEntered,
+    children,
     noIcon,
-    onParentMouseEntered,
-    isBottom,
-    isTimeline,
-    isText,
+    mouseEntered,
+    placement,
+    height,
+    noPadding,
     padding,
     isInput,
-    isProduce,
-    isLibrary,
   } = props;
-
-  const [openCloud, setOpenCloud] = useState(false);
-
-  const handleClickOnIcon = (event) => {
-    event.stopPropagation();
-    setOpenCloud(!openCloud);
-  };
-
-  const handleTooltipMouseEnter = (event) => {
-    event.stopPropagation();
-    tooltipTime = setTimeout(
-      () => setOpenCloud(true), 1000,
-    );
-  };
-
-  const handleTooltipMouseLeave = () => {
-    clearTimeout(tooltipTime);
-    setOpenCloud(false);
-  };
-
-  const messageCloud = (msg) => (
-    <div
-      className={`
-        ${!isLibrary && `help-icon__window help-icon__window-${isLeft ? 'right' : 'left'}`}
-        help-icon__window help-icon__window-${isTimeline && 'timeline'}
-        help-icon__window-${isTop ? 'top' : 'normal'}
-        ${isLibrary && 'help-icon__window-library'}
-        ${isBottom && 'help-icon__window-bottom'}
-        ${isText && 'help-icon__window-text'}
-        ${isProduce && 'help-icon__window-produce'}
-      `}
-    >
-      {msg}
-    </div>
-  );
 
   return (
     <>
@@ -71,27 +63,26 @@ const HelpIconComponent = memo((props) => {
               padding,
             }}
           >
-            {mouseEntered ? (
-              <SVGInline
-                className="help-icon__icon"
-                onMouseEnter={handleTooltipMouseEnter}
-                onMouseLeave={handleTooltipMouseLeave}
-                svg={helpIcon}
-              />
-            ) : (
-              <SVGInline
-                className="help-icon__icon"
-                onClick={handleClickOnIcon}
-                svg={helpIcon}
-              />
+            {mouseEntered && (
+              <TooltipProvider
+                placement={placement}
+                title={message}
+              >
+                <SVGInline
+                  className="help-icon__icon"
+                  svg={helpIcon}
+                />
+              </TooltipProvider>
             )}
-            {openCloud && messageCloud(message)}
           </div>
         </div>
       ) : (
-        <>
-          {onParentMouseEntered && messageCloud(message)}
-        </>
+        <TooltipProvider
+          placement={placement}
+          title={message}
+        >
+          {children}
+        </TooltipProvider>
       )}
     </>
   );
@@ -113,6 +104,10 @@ HelpIconComponent.propTypes = {
   isInput: PropTypes.bool,
   isProduce: PropTypes.bool,
   isLibrary: PropTypes.bool,
+};
+
+HelpIconComponent.defaultProps = {
+  placement: 'bottom',
 };
 
 export default HelpIconComponent;
