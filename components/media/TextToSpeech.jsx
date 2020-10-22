@@ -34,7 +34,7 @@ import FormTokensTextArea from '../form/FormTokensTextArea';
 import FormTextArea from '../form/FormTextArea';
 import TextToSpeechLibrary from '../common/textToSpeech/TextToSpeechLibrary';
 
-import playIcon from '../../public/static/svgImages/common/play.svg';
+import playIcon from '../../public/static/svgImages/common/play-2.svg';
 import textSpeechIcon from '../../public/static/svgImages/common/textspeech.svg';
 import arrowIcon from '../../public/static/svgImages/common/arrow-back.svg';
 
