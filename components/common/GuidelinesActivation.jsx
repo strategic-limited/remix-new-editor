@@ -26,7 +26,7 @@ const GuidelinesActivation = observer(({ marginLeft }) => {
       >
         <SVGInline
           svg={guidelinesIcon}
-          className='guidelines-icon'
+          className="guidelines-icon"
           cleanup={['guidelines']}
         />
       </HelpIconComponent>

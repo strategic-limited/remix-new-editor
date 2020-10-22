@@ -17,18 +17,18 @@ const blackCloud = createMuiTheme({
       },
       arrow: {
         color: 'rgba(0, 0, 0, 0.8)',
-      }
+      },
     },
   },
 });
 
-const TooltipProvider = (props) => {
+const TooltipProvider = memo((props) => {
   const { children } = props;
 
   return (
     <MuiThemeProvider theme={blackCloud}>
       <Tooltip
-        { ...props }
+        {...props}
         enterDelay={1000}
         leaveDelay={1}
         arrow
@@ -36,8 +36,8 @@ const TooltipProvider = (props) => {
         {children}
       </Tooltip>
     </MuiThemeProvider>
-  )
-};
+  );
+});
 
 const HelpIconComponent = memo((props) => {
   const {
@@ -88,22 +88,20 @@ const HelpIconComponent = memo((props) => {
   );
 });
 
+TooltipProvider.propTypes = {
+  children: PropTypes.element.isRequired,
+};
+
 HelpIconComponent.propTypes = {
   message: PropTypes.string.isRequired,
   noPadding: PropTypes.bool,
   height: PropTypes.number,
-  isTop: PropTypes.bool,
-  isLeft: PropTypes.bool,
   mouseEntered: PropTypes.bool,
   noIcon: PropTypes.bool,
-  onParentMouseEntered: PropTypes.bool,
-  isBottom: PropTypes.bool,
-  isTimeline: PropTypes.bool,
-  isText: PropTypes.bool,
   padding: PropTypes.string,
   isInput: PropTypes.bool,
-  isProduce: PropTypes.bool,
-  isLibrary: PropTypes.bool,
+  children: PropTypes.element,
+  placement: PropTypes.string,
 };
 
 HelpIconComponent.defaultProps = {

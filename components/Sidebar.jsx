@@ -28,8 +28,7 @@ import useUserStore from './hooks/useUserStore';
 
 import { showInfo } from '../lib/services/alertService';
 import { headerTooltips } from '../lib/constants/tooltips';
-import TimeoutTooltip from './common/TimeoutTooltip';
-import HelpIconComponent from "./common/HelpIcon";
+import HelpIconComponent from './common/HelpIcon';
 
 const Sidebar = observer(() => {
   const anchorRef = React.useRef(null);

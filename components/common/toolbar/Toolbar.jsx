@@ -52,7 +52,7 @@ const Toolbar = observer(({ items }) => {
             noIcon
             onParentMouseEntered={id === tabId && options.isHover}
             message={tooltip}
-            placement='right'
+            placement="right"
           >
             <button
               className="toolbar-tab"

@@ -62,7 +62,7 @@ const Timeline = observer(() => {
         <Grid xs={2} item>
           <Grid container alignItems="center" className="timeline__btns">
             {isLoaded && <PlayButton /> }
-            <HelpIconComponent placement='top-right' noIcon message={mainTooltips.timeline}>
+            <HelpIconComponent placement="top-right" noIcon message={mainTooltips.timeline}>
               <div>
                 <PlusButton
                   onClick={() => addLayer()}
