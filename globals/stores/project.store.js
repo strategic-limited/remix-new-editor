@@ -200,6 +200,8 @@ export default class ProjectStore extends BaseStore {
 
   @observable showedRetarget = false;
 
+  @observable prevMultiselectElement;
+
   @observable pluginDefaults = {
     [POPCORN_ELEMENT_TYPES.TEXT]: {},
     [POPCORN_ELEMENT_TYPES.IMAGE]: {},
@@ -294,20 +296,22 @@ export default class ProjectStore extends BaseStore {
         const source = (item.extra && item.extra.source) || [item.url];
         const fileDuration = (item.extra && item.extra.duration) || null;
         let fileMeta;
-        try {
-          fileMeta = await this.mediaTypeDetector.getMetadata(source[0], null, fileDuration,
-            this.userStore.video360Enabled);
-        } catch (e) {
-          // if there is no error, then loading will hide, after adding the item to the popcorn
-          this.isLoadingSequencer = false;
-          throw e;
+        if (!item.duration) {
+          try {
+            fileMeta = await this.mediaTypeDetector.getMetadata(source[0], null, fileDuration,
+              this.userStore.video360Enabled);
+          } catch (e) {
+            // if there is no error, then loading will hide, after adding the item to the popcorn
+            this.isLoadingSequencer = false;
+            throw e;
+          }
         }
-        options.end = options.start + fileMeta.duration;
+        options.end = options.start + (fileMeta?.duration ?? item.duration);
         options.source = source;
-        options.title = fileMeta.title;
-        options.duration = fileMeta.duration;
+        options.title = fileMeta?.title ?? item.title;
+        options.duration = fileMeta?.duration ?? item.duration;
         options.from = 0;
-        options.contentType = fileMeta.contentType;
+        options.contentType = fileMeta?.contentType ?? item.contentType;
         options.in = options.start;
         options.out = options.end;
         options.volume = item.volume !== undefined ? item.volume : 100;
@@ -1703,44 +1707,19 @@ export default class ProjectStore extends BaseStore {
     }
 
     // find the first layer to add an element with the same type
-    let newTrack = null;
-    let currentTrack = null;
-    if (Object.values(ASSET_TYPES).some(el => el === item.kind) && this.elements.length) {
-      let end = null;
-      this.projectData.media.forEach(media => {
-        media.tracks.forEach(track => {
-          track.trackEvents.forEach(trackEvent => {
-            if (trackEvent.popcornOptions.kind === item.kind
-              || (trackEvent.popcornOptions.kind === ASSET_TYPES.AUDIO
-              && item.kind === ASSET_TYPES.VOICE)) {
-              newTrack = trackEvent.track;
-            }
-          });
-        });
-      });
-      this.projectData.media.forEach(media => {
-        media.tracks.forEach(track => {
-          if (track.id === newTrack) {
-            track.trackEvents.forEach(trackEvent => {
-              if (!end || end < trackEvent.popcornOptions.end) {
-                if (trackEvent.popcornOptions.kind === ASSET_TYPES.PERSONALIZED_VOICE
-                  && trackEvent.popcornOptions.duration < 1) {
-                  end = trackEvent.popcornOptions.start + 1;
-                } else {
-                  end = trackEvent.popcornOptions.end;
-                }
-                item.start = end + 0.01;
-                currentTrack = track;
-              }
-            });
-          }
-        });
-      });
+    // let trackId = null;
+    // console.log(this.prevMultiselectElement);
+
+    const findElement = this.elements.find(el => el.popcornOptions.kind === item.kind);
+    if (this.elements.length && findElement) {
+      console.log(findElement);
+      await this.findFirstTrackWithItem(item, findElement.track);
     }
 
     const options = await this.setElementOptions(item);
 
-    let track = currentTrack || (item.track || this.layers[0]);
+
+    let track = item.track || this.layers[0];
 
     const layerElements = this.elements.filter(element => element.track === track.id);
     if (isLayerFulfilled(options, layerElements)) {
@@ -1783,8 +1762,53 @@ export default class ProjectStore extends BaseStore {
     } else {
       this.releaseElement();
     }
-    return element;
   };
+
+  // to check first track with the item kind
+  findFirstTrackWithItem = (item, trackId) => {
+    let lastElementEnd;
+    this.projectData.media.forEach(media => {
+      media.tracks.forEach(track => {
+        if (track.id === trackId) {
+          item.track = track;
+          track.trackEvents.forEach(trackEvent => {
+            if (!lastElementEnd || lastElementEnd < trackEvent.popcornOptions.end) {
+              if (trackEvent.popcornOptions.kind === ASSET_TYPES.PERSONALIZED_VOICE
+                && trackEvent.popcornOptions.duration < 1) {
+                lastElementEnd = trackEvent.popcornOptions.start + 1;
+              } else {
+                lastElementEnd = trackEvent.popcornOptions.end;
+              }
+            }
+          });
+          item.start = lastElementEnd + 0.01;
+        }
+      });
+    });
+  }
+
+  // setTrackForItem = ({ track: trackId, item }) => {
+  //   let lastElementEnd;
+  //   let newTrack;
+  //   this.projectData.media.forEach(media => {
+  //     media.tracks.forEach(track => {
+  //       if (track.id === trackId) {
+  //         track.trackEvents.forEach(trackEvent => {
+  //           if (!lastElementEnd || lastElementEnd < trackEvent.popcornOptions.end) {
+  //             if (trackEvent.popcornOptions.kind === ASSET_TYPES.PERSONALIZED_VOICE
+  //               && trackEvent.popcornOptions.duration < 1) {
+  //               lastElementEnd = trackEvent.popcornOptions.start + 1;
+  //             } else {
+  //               lastElementEnd = trackEvent.popcornOptions.end;
+  //             }
+  //           }
+  //           newTrack = track;
+  //         });
+  //       }
+  //     });
+  //   });
+  //   return { newTrack, lastElementEnd };
+  // }
 
   // analog for addLayer
   @action

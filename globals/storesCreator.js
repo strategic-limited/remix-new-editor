@@ -210,7 +210,7 @@ export async function initCreateStores(isServer, source, req, preloader) {
         isServer,
         currentUser: creator.currentUser,
       }),
-      multiSelectStore: new MultiselectStore({ projectStore }),
+      multiSelectStore: new MultiselectStore({ projectStore, userStore }),
     };
   }
   if (preloader) {
@@ -266,7 +266,7 @@ export function init(source) {
         isServer,
         currentUser: creator.currentUser,
       }),
-      multiSelectStore: new MultiselectStore({ projectStore }),
+      multiSelectStore: new MultiselectStore({ projectStore, userStore }),
     };
   }
   initializeSockets(creator.authorization, creator.currentUser, creator.hostname);

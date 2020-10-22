@@ -50,7 +50,7 @@ const Library = observer((props) => {
     addSelectedElement,
     deleteSelectedElement,
     isItemPresent,
-    clearItemSelectedCollections,
+    clearAllSelectedItems,
     addAllSelectedItems,
   } = multiSelectStore;
 
@@ -453,10 +453,11 @@ const Library = observer((props) => {
     } finally {
       setIsLoading(false);
       setIsInitialLoading(false);
-      clearItemSelectedCollections();
+      clearAllSelectedItems();
     }
   };
 
+  // eslint-disable-next-line no-unused-vars
   const onDelete = (id) => {
     const newArr = items.filter(item => item._id !== id);
     setLibraryItemsForDelete(id);
@@ -633,10 +634,10 @@ const Library = observer((props) => {
               <LibraryContent
                 activeItem={activeItem}
                 items={items}
-                onSelect={onSelect}
+                onSelect={toogleSelectItem}
                 activeBtn={activeBtn}
                 activeTab={activeTab}
-                onDelete={onDelete}
+                onDelete={addSelectedElements}
                 onPlay={onPlay}
                 fetchItems={fetchItems}
                 isDisabledUpload={isDisabledUpload}

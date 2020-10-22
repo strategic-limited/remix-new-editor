@@ -1,10 +1,21 @@
 import { action, observable } from 'mobx';
-import { MEDIA_TYPES } from '../../lib/constants/popcorn';
+import { Promise } from 'bluebird';
+import { MEDIA_TYPES, SEQUENCER } from '../../lib/constants/popcorn';
 import { ASSET_TYPES } from '../../lib/constants/media';
+
+// const Bb = require('bluebird');
 
 export default class MultiselectStore {
   constructor(props) {
     this.projectStore = props.projectStore;
+    this.userStore = props.userStore;
+    this.maps = {
+      [ASSET_TYPES.IMAGE]: this.selectedImages,
+      [ASSET_TYPES.VIDEO]: this.selectedVideos,
+      [ASSET_TYPES.AUDIO]: this.selectedAudios,
+      [ASSET_TYPES.VOICE]: this.selectedAudios,
+      [ASSET_TYPES.PERSONALIZED_VOICE]: this.selectedPersonalizedVoice,
+    };
   }
 
   @observable selectedImages = new Map();
@@ -15,50 +26,23 @@ export default class MultiselectStore {
 
   @observable selectedPersonalizedVoice = new Map();
 
+
   @action
   addSelectedElement = (item) => {
-    switch (item.kind) {
-      case ASSET_TYPES.IMAGE:
-        this.selectedImages.set(item._id, item);
-        break;
-      case ASSET_TYPES.VIDEO:
-        this.selectedVideos.set(item._id, item);
-        break;
-      case ASSET_TYPES.AUDIO:
-        this.selectedAudios.set(item._id, item);
-        break;
-      case ASSET_TYPES.VOICE:
-        this.selectedAudios.set(item._id, item);
-        break;
-      case ASSET_TYPES.PERSONALIZED_VOICE:
-        this.selectedPersonalizedVoice.set(item._id, item);
-        break;
-      default:
-        break;
+    const currentMap = this.maps[item.kind];
+    if (!currentMap) {
+      return;
     }
+    currentMap.set(item._id, item);
   }
 
   @action
   deleteSelectedElement = (item) => {
-    switch (item.kind) {
-      case ASSET_TYPES.IMAGE:
-        this.selectedImages.delete(item._id);
-        break;
-      case ASSET_TYPES.VIDEO:
-        this.selectedVideos.delete(item._id);
-        break;
-      case ASSET_TYPES.AUDIO:
-        this.selectedAudios.delete(item._id);
-        break;
-      case ASSET_TYPES.VOICE:
-        this.selectedAudios.delete(item._id);
-        break;
-      case ASSET_TYPES.PERSONALIZED_VOICE:
-        this.selectedPersonalizedVoice.delete(item._id);
-        break;
-      default:
-        break;
+    const currentMap = this.maps[item.kind];
+    if (!currentMap) {
+      return;
     }
+    currentMap.delete(item._id);
   }
 
   @action
@@ -71,30 +55,46 @@ export default class MultiselectStore {
 
   @action
   isItemPresent = (item) => {
-    switch (item.kind) {
-      case ASSET_TYPES.IMAGE:
-        return this.selectedImages.has(item._id);
-      case ASSET_TYPES.VIDEO:
-        return this.selectedVideos.has(item._id);
-      case ASSET_TYPES.AUDIO:
-        return this.selectedAudios.has(item._id);
-      case ASSET_TYPES.VOICE:
-        return this.selectedAudios.has(item._id);
-      case ASSET_TYPES.PERSONALIZED_VOICE:
-        return this.selectedPersonalizedVoice.has(item._id);
-      default:
-        break;
+    const currentMap = this.maps[item.kind];
+    if (!currentMap) {
+      return;
     }
+    currentMap.has(item._id);
   };
 
-  addItemOneByOne = async (selectedCollection) => {
-    // eslint-disable-next-line no-restricted-syntax
-    for (const item of selectedCollection.values()) {
+  toArray = (collection) => {
+    const arr = [];
+    collection.forEach(value => {
+      arr.push(value);
+    });
+    return arr;
+  }
+
+  addItemOneByOne = (selectedCollection) => {
+    let end;
+    Promise.map(selectedCollection.values(), (async item => {
       item.src = item.src || item.url;
       item.type = MEDIA_TYPES[item.kind.toUpperCase()];
-      // eslint-disable-next-line no-await-in-loop
-      await this.projectStore.addElement(item);
-    }
+      let fileMeta;
+      if (item.type === SEQUENCER && !item.duration) {
+        const source = (item.extra && item.extra.source) || [item.url];
+        const fileDuration = (item.extra && item.extra.duration) || null;
+        try {
+          fileMeta = await this.projectStore
+            .mediaTypeDetector
+            .getMetadata(source[0], null, fileDuration,
+              this.userStore.video360Enabled);
+        } catch (e) {
+          console.error(e);
+        }
+      }
+      item.duration = item.duration || fileMeta?.duration || 5;
+      if (end) {
+        item.start = end + 0.01;
+      }
+      end = (item?.start || 0) + item.duration;
+      return this.projectStore.addElement(item);
+    })).catch(e => console.error(e));
   }
 
   @action
