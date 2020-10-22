@@ -15,6 +15,7 @@ const MediaModalContent = observer(({ inWindow, useVideo, setHeader }) => {
   const mediaStore = useMediaStore();
   const provider = mediaStore.providersList.USER;
   const remoteProvider = mediaStore.providersList.REMOTE;
+  const pexelsProvider = mediaStore.providersList.PEXELS;
   const assetType = ASSET_TYPES.VIDEO;
   const [page, setPage] = useState(1);
   const [query, setQuery] = useState('');
@@ -53,13 +54,21 @@ const MediaModalContent = observer(({ inWindow, useVideo, setHeader }) => {
             query,
             providerName: provider,
           });
-        } else {
+        } else if (activeTab === 0) {
           results = await mediaStore.getAssets({
             assetType,
             page,
             perPage,
             query,
             providerName: remoteProvider,
+          });
+        } else {
+          results = await mediaStore.getAssets({
+            assetType,
+            page,
+            perPage,
+            query,
+            providerName: pexelsProvider,
           });
         }
         const hasNextPage = results.length === perPage;
