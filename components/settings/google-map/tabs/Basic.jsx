@@ -80,6 +80,8 @@ const Basic = ({ values, fields, onChange, element }) => {
         left: 0,
         width: 100,
         height: 100,
+        stopMove: true,
+        stopResize: true,
       });
     } else {
       onChange({
@@ -88,6 +90,8 @@ const Basic = ({ values, fields, onChange, element }) => {
         left: 15,
         width: 70,
         height: 70,
+        stopMove: false,
+        stopResize: false,
       });
     }
   };
