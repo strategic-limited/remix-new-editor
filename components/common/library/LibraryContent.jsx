@@ -151,7 +151,7 @@ const LibraryContent = observer((props) => {
 
       return `${newTag[0].toUpperCase() + newTag.slice(1)} by ${item.user}`;
     } else {
-      return item.title || 'Untitled video';
+      return item.title || `Untitled ${activeTab.toLowerCase()}`;
     }
   };
 
