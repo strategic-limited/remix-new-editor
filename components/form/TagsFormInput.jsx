@@ -17,31 +17,31 @@ const TagsFormInput = ({
   tooltipMessage,
   tooltipHeight,
 }) => (
-    <div className={classnames('tags-input-block', className)}>
-      {label && (
-        <>
-          <p className={classnames('tags-input-title', labelClassName)}>
-            {label}
-          </p>
-          {isTooltip && (
-            <HelpIconComponent
-              isInput
-              mouseEntered
-              message={tooltipMessage}
-              height={tooltipHeight}
-            />
-          )}
-        </>
-      )}
-      <TagsInput
-        value={value}
-        onChange={onChange}
-        placeholder={placeholder}
-        addOnBlur
-        disabled={disabled}
-        onlyUnique
-      />
-    </div>
+  <div className={classnames('tags-input-block', className)}>
+    {label && (
+      <>
+        <p className={classnames('tags-input-title', labelClassName)}>
+          {label}
+        </p>
+        {isTooltip && (
+          <HelpIconComponent
+            isInput
+            mouseEntered
+            message={tooltipMessage}
+            height={tooltipHeight}
+          />
+        )}
+      </>
+    )}
+    <TagsInput
+      value={value}
+      onChange={onChange}
+      placeholder={placeholder}
+      addOnBlur
+      disabled={disabled}
+      onlyUnique
+    />
+  </div>
 );
 
 TagsFormInput.propTypes = {

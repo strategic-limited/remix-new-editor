@@ -44,50 +44,5 @@
     z-index: 80;
     text-transform: none !important;
     white-space: pre-wrap;
-
-    &-left {
-      left: 100%;
-    }
-
-    &-right {
-      right: 100%;
-    }
-
-    &-library {
-      right: 100%;
-
-      @media (min-width: 1367px) {
-        right: unset;
-        left: 100%;
-      }
-    }
-
-    &-normal {
-      top: 0;
-    }
-
-    &-top {
-      bottom: 0;
-    }
-
-    &-timeline {
-      bottom: 3em;
-      left: 0;
-    }
-
-    &-text {
-      left: 30%;
-    }
-
-    &-produce {
-      left: -5em;
-      bottom: 35%;
-      top: unset;
-    }
-
-    &-bottom {
-      top: unset;
-      left: -100px;
-    }
   }
 }
