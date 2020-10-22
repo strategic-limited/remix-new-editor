@@ -162,7 +162,7 @@
 }
 
 .library__block--title {
-  text-align: center;
+  text-align: left;
   color: $white;
   width: 100%;
   padding-bottom: 1rem;
@@ -557,6 +557,11 @@ button.library__tab {
   }
 }
 
+.library__item-audio-top {
+  @extend .library__item-top;
+  height: 1.2rem;
+}
+
 .library__item-actions {
   opacity: 0;
   width: 100%;
@@ -602,7 +607,19 @@ button.library__tab {
 
 .library__item-select {
   @extend .library__item-delete;
-  background-color: $black;
+  background-color: $black !important;
+}
+
+.library__item-audio-select {
+  @extend .library__item-select;
+  position: relative !important;
+  left: 8% !important;
+  top: 1rem;
+}
+
+.library__item-audio-delete {
+  @extend .library__item-audio-select;
+  left: 2.2em !important;
 }
 
 .library__item-top-icon {
@@ -786,7 +803,7 @@ button.library__tab {
     }
 
     .library__block--title {
-      text-align: center;
+      text-align: left;
       padding-bottom: 1rem;
     }
 

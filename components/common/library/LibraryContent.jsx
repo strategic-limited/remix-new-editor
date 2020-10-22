@@ -76,12 +76,24 @@ const LibraryContent = observer((props) => {
         return (
           <React.Fragment>
             { (activeBtn === LIBRARY_KEYS.USER || activeTab === LIBRARY_TABS.VOICE) && (
-              <button className="library__item-delete" onClick={() => onDelete(item._id)}>
-                <SVGInline
-                  className="library__item-icon"
-                  svg={trashIcon}
-                />
-              </button>
+              <div className="library__item-audio-top">
+                <button className="library__item-audio-select">
+                  <SVGInline
+                    className="library__item-top-icon"
+                    svg={selectIcon}
+                  />
+                </button>
+                {
+                  activeBtn === LIBRARY_KEYS.USER && !isDisabledUpload && !isDragActive && (
+                    <button className="library__item-audio-delete" onClick={() => onDelete(item._id)}>
+                      <SVGInline
+                        className="library__item-top-icon"
+                        svg={trashIcon}
+                      />
+                    </button>
+                  )
+                }
+              </div>
             )}
             {isActive ? (
               <button className="library__item-play" onClick={() => onPlay(null)}>
@@ -91,16 +103,13 @@ const LibraryContent = observer((props) => {
                 />
               </button>
             ) : (
-              <button className="library__item-play" onClick={() => onPlay(item)}>
+              <button className="library__item-play" onClick={() => onSelect({ ...item, volume, mute: false })}>
                 <SVGInline
                   className="library__item-icon"
                   svg={playIcon}
                 />
               </button>
             )}
-            <button className="library__item-use" onClick={() => onSelect({ ...item, volume, mute: false })}>
-              use
-            </button>
           </React.Fragment>
         );
       }

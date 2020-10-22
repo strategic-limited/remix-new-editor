@@ -562,9 +562,9 @@ const Library = observer((props) => {
               },
             )}
           >
+            {renderSidebar()}
             {activeBtn !== LIBRARY_KEYS.DROPMOCK && (
               <>
-                {renderSidebar()}
                 <div
                   className={classnames(
                     'library__search-box',
