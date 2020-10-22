@@ -50,13 +50,6 @@
 .home__center {
   position: relative;
   padding: 1.3rem 0 0.5rem 1rem;
-  width: 100%;
-
-  &-clip-editor {
-    @extend .home__center;
-    position: relative;
-    padding:  1.3rem 0 0.5rem 0;
-  }
 }
 
 div.big-window {
