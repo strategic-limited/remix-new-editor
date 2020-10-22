@@ -34,8 +34,7 @@ import FormTextArea from '../form/FormTextArea';
 import TextToSpeechLibrary from '../common/textToSpeech/TextToSpeechLibrary';
 
 import playIcon from '../../public/static/svgImages/common/play-2.svg';
-// todo update icon
-import saveIcon from '../../public/static/svgImages/header/save.svg';
+import saveIcon from '../../public/static/svgImages/header/save-2.svg';
 import textSpeechIcon from '../../public/static/svgImages/common/textspeech.svg';
 import arrowIcon from '../../public/static/svgImages/common/arrow-back.svg';
 import { LIBRARY_KEYS } from '../../lib/constants/library';
