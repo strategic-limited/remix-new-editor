@@ -14,6 +14,8 @@ const blackCloud = createMuiTheme({
         padding: '.5em',
         fontSize: '12px',
         fontFamily: 'Proxima Nova',
+        whiteSpace: 'pre-wrap',
+        textAlign: 'center',
       },
       arrow: {
         color: 'rgba(0, 0, 0, 0.8)',
