@@ -5,7 +5,6 @@
   transform: translateX(-50%);
   display: flex;
   flex-direction: column;
-  max-width: 31.75rem;
   height: $toolbarHeight - 5vh;
   background: $light-twinlight;
   box-sizing: border-box;
@@ -773,6 +772,22 @@ button.library__tab {
 
   .hint-360 {
     text-align: left;
+  }
+}
+
+.verify-key-button {
+  @include reset-button;
+  width: 14.83px;
+  height: 19.13px;
+
+  svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  path {
+    fill: #575773;
+    stroke: none;
   }
 }
 

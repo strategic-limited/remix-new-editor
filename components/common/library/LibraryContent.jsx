@@ -9,9 +9,10 @@ import AudioPreview from './AudioPreview';
 import PropTypes from '../../../lib/PropTypes';
 import { LIBRARY_KEYS, LIBRARY_TABS } from '../../../lib/constants/library';
 import mediaConstants from '../../../lib/constants/media';
+import { PREVIEW_MEDIA_MODAL } from '../../../lib/constants/modals';
+import useModalStore from '../../hooks/useModalStore';
 
 import trashIcon from '../../../public/static/svgImages/trash.svg';
-import addIcon from '../../../public/static/svgImages/add-white.svg';
 import plusIcon from '../../../public/static/svgImages/plus-circle.svg';
 import playIcon from '../../../public/static/svgImages/common/play-no-border.svg';
 import stopIcon from '../../../public/static/svgImages/common/stop-no-border.svg';
@@ -32,6 +33,8 @@ const LibraryContent = observer((props) => {
     volume,
     activeItem,
   } = props;
+
+  const { openModal } = useModalStore();
 
   const { getRootProps, getInputProps, isDragActive } = useDropzone({
     accept: mediaConstants.ACCEPTED_MEDIA_TYPES,
@@ -112,11 +115,13 @@ const LibraryContent = observer((props) => {
               </button>
             )
           }
-          <button className="library__item-add" onClick={() => onSelect(item)}>
-            <SVGInline
-              className="library__item-icon"
-              svg={addIcon}
-            />
+          <button
+            className="library__item-add"
+            onClick={() => openModal(
+              PREVIEW_MEDIA_MODAL, { item, activeTab, onSelect, volume, mute: false },
+            )}
+          >
+            Preview
           </button>
         </React.Fragment>
       );
