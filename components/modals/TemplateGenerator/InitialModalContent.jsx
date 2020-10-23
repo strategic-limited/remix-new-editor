@@ -1,37 +1,68 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import SVGInline from 'react-svg-inline';
+import ErrorIcon from '@material-ui/icons/Error';
 
 import generatorImg from '../../../public/static/images/generator.svg';
 import HelpIconComponent from '../../common/HelpIcon';
 import { mainTooltips } from '../../../lib/constants/tooltips';
+import { WARNINGS } from "../../../lib/constants/text-info";
 
 export default function InitialModalContent({ accept, decline }) {
+  const [isWarningClosed, setWarning] = React.useState(false);
+
+  const isSafari = /constructor/i.test(window.HTMLElement) || (
+    (p) => {
+      return p.toString() === "[object SafariRemoteNotification]";
+    })(!window['safari'] || (typeof window['safari'] !== 'undefined' && window['safari'].pushNotification));
+
   return (
     <>
-      <div className="generator-offer__text-box">
-        <p className="generator-offer__text">Do you want to use the Template Generator?</p>
-        <HelpIconComponent mouseEntered isBottom message={mainTooltips.templateGenerator} />
-      </div>
-      <SVGInline
-        className="generator-img"
-        svg={generatorImg}
-        cleanup={['title']}
-      />
-      <div className="generator-offer__btns">
-        <button
-          className="generator-offer__btn generator-offer__yes"
-          onClick={accept}
-        >
+      { (!isSafari || isWarningClosed) ? (
+        <>
+          <div className="generator-offer__text-box">
+            <p className="generator-offer__text">Do you want to use the Template Generator?</p>
+            <HelpIconComponent mouseEntered isBottom message={mainTooltips.templateGenerator} />
+          </div>
+          <SVGInline
+            className="generator-img"
+            svg={generatorImg}
+            cleanup={['title']}
+          />
+          <div className="generator-offer__btns">
+          <button
+            className="generator-offer__btn generator-offer__yes"
+            onClick={accept}
+          >
           Yes
-        </button>
-        <button
-          className="generator-offer__btn generator-offer__no"
-          onClick={decline}
-        >
+          </button>
+          <button
+            className="generator-offer__btn generator-offer__no"
+            onClick={decline}
+          >
           No, thanks
-        </button>
-      </div>
+          </button>
+          </div>
+        </>
+      ) : (
+        <>
+          <div className="generator-offer__warning">
+            <ErrorIcon className="generator-offer__warning-icon" />
+            <span className="generator-offer__warning-text">
+              We recommend using
+              <a href="https://www.google.com/chrome/" className="generator-offer__warning-link">Google Chrome</a>
+              browser for the best experience.
+            </span>
+            <p className="generator-offer__warning-small-text">{WARNINGS.safariExpected}</p>
+          </div>
+          <button
+            className="generator-offer__btn generator-offer__yes"
+            onClick={() => setWarning(true)}
+          >
+            Accept
+          </button>
+        </>
+      )}
     </>
   );
 }
