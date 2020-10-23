@@ -392,14 +392,14 @@ const Library = observer((props) => {
     }
   };
 
-  // todo use this function when the new library with styles will be implemented
   // eslint-disable-next-line no-unused-vars
   const toogleSelectItem = (item) => {
     if (isItemPresent(item)) {
       deleteSelectedElement(item);
     } else {
+      item.src = item.src || item.url;
       item.type = MEDIA_TYPES[activeTab];
-      item.kind = activeTab;
+      item.kind = activeTab.toLowerCase();
       item.is360 = is360;
       addSelectedElement(item);
     }
@@ -445,7 +445,6 @@ const Library = observer((props) => {
     setActiveItem(item);
   };
 
-  // todo use this function when the new library with styles will be implemented
   // eslint-disable-next-line no-unused-vars
   const addSelectedElements = async () => {
     setIsLoading(true);
@@ -638,10 +637,10 @@ const Library = observer((props) => {
               <LibraryContent
                 activeItem={activeItem}
                 items={items}
-                onSelect={toogleSelectItem}
+                onSelect={onSelect}
                 activeBtn={activeBtn}
                 activeTab={activeTab}
-                onDelete={addSelectedElements}
+                onDelete={onDelete}
                 onPlay={onPlay}
                 fetchItems={fetchItems}
                 isDisabledUpload={isDisabledUpload}

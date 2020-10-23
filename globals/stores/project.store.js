@@ -1696,7 +1696,9 @@ export default class ProjectStore extends BaseStore {
   findLayerForType = (kind) => {
     // we add images on the new layer
     if (kind === ASSET_TYPES.IMAGE) {
-      this.createNewLayer();
+      if (this.layers.length > 1 || this.elements.length) {
+        this.createNewLayer();
+      }
       const [track] = this.layers;
       return { track, end: 0 };
     }
@@ -1704,13 +1706,19 @@ export default class ProjectStore extends BaseStore {
     if (findElement) {
       const currentTrack = (findElement.track && findElement.track.id) || findElement.track;
       const track = this.layers.find(element => element.id === currentTrack);
-      // todo check it after saving
-      const layerElements = this.elements.filter((element) => element.track === currentTrack);
-      const sortedElements = layerElements.sort((a, b) => b.popcornOptions.end - a.popcornOptions.end);
+      let layerElements;
+      if (this.elements) {
+        layerElements = this.elements.filter((element) => element.track === currentTrack);
+      }
+      const sortedElements = layerElements
+        .sort((a, b) => b.popcornOptions.end - a.popcornOptions.end);
       const lastElement = sortedElements[0];
       return { track, end: lastElement.popcornOptions.end };
     }
-    this.createNewLayer();
+    // add video or audio to the new layer if the first is present or full
+    if (this.layers.length > 1 || this.elements.length) {
+      this.createNewLayer();
+    }
     const [track] = this.layers;
     return { track, end: 0 };
   };
@@ -1793,52 +1801,6 @@ export default class ProjectStore extends BaseStore {
       this.duration = Math.ceil(end * SANTISECOND);
     }
   };
-
-  // to check first track with the item kind
-  findFirstTrackWithItem = (item, trackId) => {
-    let lastElementEnd;
-    this.projectData.media.forEach(media => {
-      media.tracks.forEach(track => {
-        if (track.id === trackId) {
-          item.track = track;
-          track.trackEvents.forEach(trackEvent => {
-            if (!lastElementEnd || lastElementEnd < trackEvent.popcornOptions.end) {
-              if (trackEvent.popcornOptions.kind === ASSET_TYPES.PERSONALIZED_VOICE
-                && trackEvent.popcornOptions.duration < 1) {
-                lastElementEnd = trackEvent.popcornOptions.start + 1;
-              } else {
-                lastElementEnd = trackEvent.popcornOptions.end;
-              }
-            }
-          });
-          item.start = lastElementEnd + 0.01;
-        }
-      });
-    });
-  }
-
-  // setTrackForItem = ({ track: trackId, item }) => {
-  //   let lastElementEnd;
-  //   let newTrack;
-  //   this.projectData.media.forEach(media => {
-  //     media.tracks.forEach(track => {
-  //       if (track.id === trackId) {
-  //         track.trackEvents.forEach(trackEvent => {
-  //           if (!lastElementEnd || lastElementEnd < trackEvent.popcornOptions.end) {
-  //             if (trackEvent.popcornOptions.kind === ASSET_TYPES.PERSONALIZED_VOICE
-  //               && trackEvent.popcornOptions.duration < 1) {
-  //               lastElementEnd = trackEvent.popcornOptions.start + 1;
-  //             } else {
-  //               lastElementEnd = trackEvent.popcornOptions.end;
-  //             }
-  //           }
-  //           newTrack = track;
-  //         });
-  //       }
-  //     });
-  //   });
-  //   return { newTrack, lastElementEnd };
-  // }
 
   // analog for addLayer
   @action
