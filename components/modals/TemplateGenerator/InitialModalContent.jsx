@@ -6,15 +6,14 @@ import ErrorIcon from '@material-ui/icons/Error';
 import generatorImg from '../../../public/static/images/generator.svg';
 import HelpIconComponent from '../../common/HelpIcon';
 import { mainTooltips } from '../../../lib/constants/tooltips';
-import { WARNINGS } from "../../../lib/constants/text-info";
+import { WARNINGS } from '../../../lib/constants/text-info';
 
 export default function InitialModalContent({ accept, decline }) {
   const [isWarningClosed, setWarning] = React.useState(false);
 
   const isSafari = /constructor/i.test(window.HTMLElement) || (
-    (p) => {
-      return p.toString() === "[object SafariRemoteNotification]";
-    })(!window['safari'] || (typeof window['safari'] !== 'undefined' && window['safari'].pushNotification));
+    (p) => { return p.toString() === '[object SafariRemoteNotification]'; })
+  (!window.safari || (typeof window.safari !== 'undefined' && window.safari.pushNotification));
 
   return (
     <>
@@ -30,18 +29,18 @@ export default function InitialModalContent({ accept, decline }) {
             cleanup={['title']}
           />
           <div className="generator-offer__btns">
-          <button
-            className="generator-offer__btn generator-offer__yes"
-            onClick={accept}
-          >
-          Yes
-          </button>
-          <button
-            className="generator-offer__btn generator-offer__no"
-            onClick={decline}
-          >
-          No, thanks
-          </button>
+            <button
+              className="generator-offer__btn generator-offer__yes"
+              onClick={accept}
+            >
+              Yes
+            </button>
+            <button
+              className="generator-offer__btn generator-offer__no"
+              onClick={decline}
+            >
+              No, thanks
+            </button>
           </div>
         </>
       ) : (
