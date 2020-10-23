@@ -1,24 +1,23 @@
-import React, { useState, useRef, useEffect, Fragment } from 'react';
-import { useDropzone } from 'react-dropzone';
+import React, { useState, useRef, useEffect } from 'react';
+// import { useDropzone } from 'react-dropzone';
 import { observer } from 'mobx-react';
 import classnames from 'classnames';
-import Bb from 'bluebird';
+
+import SearchIcon from '@material-ui/icons/Search';
 
 import { CircleLoader } from 'react-spinners';
-import SVGInline from 'react-svg-inline';
 import {
   tabItems,
   perPage,
   LIBRARY_TABS,
   LIBRARY_KEYS,
-  resourcesWithValidation,
 } from '../../lib/constants/library';
 import { LOADING_COLOR, WINDOW_TYPES } from '../../lib/constants/ui';
-import mediaConstants, { ASSET_TYPES } from '../../lib/constants/media';
+import { ASSET_TYPES } from '../../lib/constants/media';
 import { MEDIA_TYPES } from '../../lib/constants/popcorn';
-import { URL_RULE } from '../../lib/constants/regExps';
-import { TYPES } from '../../lib/constants/validator';
-import { ALL_VIDEO } from '../../lib/constants/formats';
+// import { URL_RULE } from '../../lib/constants/regExps';
+// import { TYPES } from '../../lib/constants/validator';
+// import { ALL_VIDEO } from '../../lib/constants/formats';
 import config from '../../config/config';
 import { showError } from '../../lib/services/alertService';
 
@@ -34,17 +33,16 @@ import useUserStore from '../hooks/useUserStore';
 import useMediaStore from '../hooks/useMediaStore';
 import useProjectStore from '../hooks/useProjectStore';
 import AudioControls from '../common/library/AudioControls';
-import DropPasteInput from './DropPasteInput';
+// import DropPasteInput from './DropPasteInput';
 
 import withModal from '../hoc/withValidation';
 import Is360 from '../settings/video-settings/components/Is360';
-import HelpIconComponent from '../common/HelpIcon';
-import LibraryVoiceFilter from '../common/library/LibraryVoiceFilter';
-import FormTextField from '../form/FormTextField';
-import doubleArrowIcon from '../../public/static/svgImages/common/arrow-down.svg';
+// import LibraryVoiceFilter from '../common/library/LibraryVoiceFilter';
+// import FormTextField from '../form/FormTextField';
+
 
 const Library = observer((props) => {
-  const { checkValue, setError } = props;
+  const { setError } = props;
   const uiStore = useUIStore();
   const projectStore = useProjectStore();
   const userStore = useUserStore();
@@ -73,15 +71,14 @@ const Library = observer((props) => {
     audioProvidersInfo,
     voiceProvidersInfo,
     defaultProvidersInfo,
-    checkToken,
   } = useMediaStore();
 
-  const { video360Enabled, isSuperAdmin, getUserKey, updateUserKeys } = userStore;
+  const { video360Enabled, isSuperAdmin } = userStore;
 
   // =============== STATE ===============
-  const [isValidationInputHidden, setValidationInputHidden] = useState(true);
-  const [userValidationKey, setUserValidationKey] = useState();
-  const [preKeySecure, setPreKeySecure] = useState();
+  const [isDropMockTab, setDropMockTab] = useState(false);
+  const [dropMockKey, setDropMockKey] = useState();
+  const [preKeyDropMock, setPreKeyDropMock] = useState();
 
   const [query, setQuery] = useState('');
 
@@ -107,9 +104,9 @@ const Library = observer((props) => {
   // =============== STATE ===============
 
   // ============ VOICE FILTER ===========
-  const [voice, setVoice] = useState(null);
-  const [language, setLanguage] = useState(null);
-  const [voiceType, setVoiceType] = useState(null);
+  // const [voice, setVoice] = useState(null);
+  // const [language, setLanguage] = useState(null);
+  // const [voiceType, setVoiceType] = useState(null);
   // ============ VOICE FILTER ===========
 
   useEffect(() => () => {
@@ -131,6 +128,9 @@ const Library = observer((props) => {
       setActiveTab(tab);
     }
   }, [isLoading, setActiveTab]);
+
+  const activeDropMockTab = React.useMemo(
+    () => !!((isDropMockTab && preKeyDropMock) || !isDropMockTab), [isDropMockTab, preKeyDropMock]);
 
   useEffect(() => {
     async function fetchData() {
@@ -167,34 +167,16 @@ const Library = observer((props) => {
     }
   }, [activeTab, activeBtn, userStore]);
 
-  const needValidation = React.useMemo(
-    () => resourcesWithValidation.some(element => element === activeBtn)
-      && activeTab === LIBRARY_TABS.VIDEO,
-    [activeTab, activeBtn]);
-
-  const activeSecureTab = React.useMemo(
-    () => !!((needValidation && preKeySecure) || !needValidation),
-    [needValidation, preKeySecure]);
-
-  useEffect(() => {
-    let validationKey = getUserKey(activeBtn);
-    if (needValidation) {
-      if (isSuperAdmin) {
-        setUserValidationKey(listProviders[activeBtn].apiKey);
-        onKeyEnter(listProviders[activeBtn].apiKey);
-      } else if (validationKey) {
-        setValidationInputHidden(true);
-        validationKey = getUserKey(activeBtn);
-        setUserValidationKey(validationKey);
-        onKeyEnter(validationKey);
-      } else {
-        setValidationInputHidden(false);
-        setUserValidationKey('');
-      }
-    }
-  }, [needValidation, activeBtn]);
-
   const handleButtonClick = React.useCallback(async (element) => {
+    if (element === LIBRARY_KEYS.DROPMOCK) {
+      setDropMockTab(true);
+      if (isSuperAdmin) {
+        setDropMockKey(listProviders.DROPMOCK.apiKey);
+        await onKeyEnter(listProviders.DROPMOCK.apiKey);
+      }
+    } else {
+      setDropMockTab(false);
+    }
     if (!isLoading) {
       setActiveBtn(element);
     }
@@ -214,6 +196,9 @@ const Library = observer((props) => {
     let currentPage = 0;
     let uploaded = [];
     if (isLoading) {
+      return;
+    }
+    if (isDropMockTab && !dropMockKey) {
       return;
     }
     setIsLoading(true);
@@ -239,11 +224,11 @@ const Library = observer((props) => {
       filter = source === LIBRARY_KEYS.PERSONALIZED_VOICE
         ? { 'extra.fallbackValue': { $exists: true } }
         : { _id: { $nin: uploaded } };
-      if (language) {
-        filter['extra.language'] = language;
-        filter['extra.voice'] = voice;
-        filter['extra.engine'] = voiceType;
-      }
+      // if (language) {
+      //   filter['extra.language'] = language;
+      //   filter['extra.voice'] = voice;
+      //   filter['extra.engine'] = voiceType;
+      // }
     } else {
       filter = { _id: { $nin: uploaded } };
     }
@@ -389,43 +374,27 @@ const Library = observer((props) => {
     }
   };
 
-  const onEnter = (url) => {
-    if (url && !URL_RULE.test(url)) {
-      url = `${window.location.protocol}//${url}`;
-    }
-    const err = checkValue(url, { type: TYPES.URL, isRequired: true });
-    if (!err) {
-      return onSelect({ url, is360 });
-    }
-  };
+  // const onEnter = (url) => {
+  //   if (url && !URL_RULE.test(url)) {
+  //     url = `${window.location.protocol}//${url}`;
+  //   }
+  //   const err = checkValue(url, { type: TYPES.URL, isRequired: true });
+  //   if (!err) {
+  //     return onSelect({ url, is360 });
+  //   }
+  // };
 
-  const onKeyEnter = async (key = '') => {
-    listProviders[activeBtn].apiKey = key || userValidationKey;
-    setPreKeySecure(key || userValidationKey);
+  const onKeyEnter = async (key) => {
+    listProviders.DROPMOCK.apiKey = key || dropMockKey;
+    setPreKeyDropMock(key || dropMockKey);
     await fetchItems({ source: activeBtn });
   };
 
-  const verifyKey = async (key = '') => {
-    listProviders[activeBtn].apiKey = key || userValidationKey;
-    setPreKeySecure(key || userValidationKey);
-    if (await checkToken(activeBtn)) {
-      await Bb.all([
-        fetchItems({ source: activeBtn }),
-        updateUserKeys(activeBtn, key || userValidationKey),
-      ]);
-      setValidationInputHidden(true);
-    } else {
-      await showError(`WRONG CREDENTIALS: ${activeBtn === LIBRARY_KEYS.DROPMOCK
-        ? 'Looks like Your DropMock Fusion key is invalid'
-        : 'Looks like Your TxtVideo key is invalid'}`);
-    }
-  };
-
-  const { getInputProps } = useDropzone({
-    accept: mediaConstants.ACCEPTED_MEDIA_TYPES,
-    onDrop,
-    disabled: false,
-  });
+  // const { getInputProps } = useDropzone({
+  //   accept: mediaConstants.ACCEPTED_MEDIA_TYPES,
+  //   onDrop,
+  //   disabled: false,
+  // });
 
   // === Drag and Drop ===
 
@@ -435,11 +404,11 @@ const Library = observer((props) => {
     }
   };
 
-  const handleSetFocus = () => {
-    if (inputRef.current) {
-      inputRef.current.focus();
-    }
-  };
+  // const handleSetFocus = () => {
+  //   if (inputRef.current) {
+  //     inputRef.current.focus();
+  //   }
+  // };
 
   const onSelect = async (item) => {
     if (isLoading) {
@@ -516,8 +485,9 @@ const Library = observer((props) => {
         } else {
           audioActiveItem = activeBtn;
         }
+        // TODO: Delete style after media library rebranding
         return (
-          <div className="library__audio-toolbar">
+          <div style={{ display: 'none' }} className="library__audio-toolbar">
             <ProviderList
               activeItem={audioActiveItem}
               title={Object.keys(tabItems).length ? tabItems[activeTab].find : ''}
@@ -544,10 +514,18 @@ const Library = observer((props) => {
         />
       );
     }
-  }, [activeTab, activeBtn, volume, activeItem, listProviders, isLoading]);
+  }, [activeTab, activeBtn, activeItem, listProviders, isLoading, volume]);
 
   const openVoiceWindow = () => {
     openSecondaryModal(WINDOW_TYPES.TEXT_TO_SPEECH);
+  };
+
+  const getCurrentTab = () => {
+    if (activeTab === LIBRARY_TABS.AUDIO) {
+      return tabItems[activeTab].label.toLowerCase();
+    } else {
+      return tabItems[activeTab].label.slice(0, -1).toLowerCase();
+    }
   };
 
   return (
@@ -555,84 +533,46 @@ const Library = observer((props) => {
       <Tabs setActiveTab={updateActiveTab} activeTab={activeTab} />
       <div className="library__body">
         <div className="library__row library__row-first">
-          <div className="library__add-file__container">
+          <div className="library__add-title-container">
             {
               activeTab !== LIBRARY_TABS.VOICE ? (
-                <div className="library__add-file">
-                  <input
-                    {...getInputProps()}
-                    id="add-file"
-                    disabled={isDisabledUpload}
-                    ref={addFileInputRef}
-                  />
-                  <label htmlFor="add-file" className="library__add">
-                    {
-                      isDisabledUpload ? <LibrarySpinner /> : `Add ${tabItems[activeTab].label}`
-                    }
-                  </label>
-                  <HelpIconComponent isLeft message={tabItems[activeTab].tooltip} />
-                </div>
+                <span className="library__add">
+                  {
+                    isDisabledUpload
+                      ? <LibrarySpinner />
+                      : `Choose your ${getCurrentTab()}`
+                  }
+                </span>
               ) : (
-                <div className="library__add-file">
-                  <button className="library__add" onClick={openVoiceWindow}>
+                // todo Open Voice Modal
+                <button className="library__add-file library__open-window" onClick={openVoiceWindow}>
+                  <input id="add-file" />
+                  <label htmlFor="add-file" className="library__add">
                     Add Voice
-                  </button>
-                </div>
+                  </label>
+                </button>
               )
             }
-            {showed360
-            && (
-              <Is360
-                value={is360}
-                onChange={() => set360(!is360)}
-                className="flex-end is-360"
-                showHint
-              />
-            )}
           </div>
-          <div className="library__block-wrapper">
-            <div className="library__block">
+          <div
+            className={classnames(
+              'library__block',
               {
-                isVideoTab && (
-                  <DropPasteInput
-                    onDrop={onDrop}
-                    accept={[ALL_VIDEO]}
-                    onEnter={onEnter}
-                  />
-                )
-            }
-            </div>
-            {needValidation
-            && (isValidationInputHidden
-              ? (
-                <SVGInline
-                  className="verify-key-button"
-                  svg={doubleArrowIcon}
-                  component="button"
-                  onClick={() => setValidationInputHidden(false)}
-                />
-              )
-              : (
-                <div>
-                  <FormTextField
-                    value={userValidationKey}
-                    onEnter={onKeyEnter}
-                    onChange={setUserValidationKey}
-                    placeholder={`Enter your ${activeBtn === LIBRARY_KEYS.DROPMOCK ? 'DropMock Fusion' : 'TxtVideo'} key here and press return`}
-                  />
-                  <button
-                    className="library-voice-filter__btn"
-                    onClick={() => verifyKey(userValidationKey)}
-                  >
-                      verify
-                  </button>
-                </div>
-              )
+                'library__block-music': activeTab.toLowerCase() === ASSET_TYPES.AUDIO,
+              },
             )}
-            <div className="library__block">
-              {
-                !needValidation && (
-                <Fragment>
+          >
+            {renderSidebar()}
+            {activeBtn !== LIBRARY_KEYS.DROPMOCK && (
+              <>
+                <div
+                  className={classnames(
+                    'library__search-box',
+                    {
+                      'library__search-box-music': activeTab.toLowerCase() === ASSET_TYPES.AUDIO,
+                    },
+                  )}
+                >
                   <input
                     className="library__search"
                     type="text"
@@ -640,74 +580,54 @@ const Library = observer((props) => {
                     ref={inputRef}
                     onChange={e => setQuery(e.target.value)}
                     onKeyDown={handleSearch}
+                    placeholder="search ..."
                   />
-                  {!query && (
-                    <button
-                      className="library__placeholder"
-                      onClick={handleSetFocus}
-                    >
-                      <div>
-                        {tabItems[activeTab].search.label}
-                        <span>{tabItems[activeTab].search.subLabel}</span>
-                      </div>
-                    </button>
-                  )}
-                </Fragment>
-                )
-            }
-            </div>
-            {(activeTab === LIBRARY_KEYS.PERSONALIZED_VOICE || activeTab === LIBRARY_KEYS.VOICE)
-            && (
-              <LibraryVoiceFilter
-                language={language}
-                setLanguage={setLanguage}
-                voice={voice}
-                setVoice={setVoice}
-                voiceType={voiceType}
-                setVoiceType={setVoiceType}
-                fetchItems={fetchItems}
-              />
+                  <div className="library__search-icon-box">
+                    <SearchIcon />
+                  </div>
+                </div>
+                {showed360 ? (
+                  <Is360
+                    value={is360}
+                    onChange={() => set360(!is360)}
+                    className="flex-end is-360"
+                    showHint
+                  />
+                ) : activeTab.toLowerCase() !== ASSET_TYPES.AUDIO && <div className="library__search-box-dummy" />}
+              </>
             )}
           </div>
         </div>
-
         <div className="library__row library__row-second">
-          {renderSidebar()}
-          { isInitialLoading
-            ? (
-              <div className="library__items">
-                <CircleLoader
-                  size={100}
-                  css={{ margin: 'auto' }}
-                  loading
-                  color={LOADING_COLOR}
-                />
-              </div>
-            )
-            : (activeSecureTab && (
-              <LibraryContent
-                activeItem={activeItem}
-                items={items}
-                onSelect={onSelect}
-                activeBtn={activeBtn}
-                activeTab={activeTab}
-                onDelete={onDelete}
-                onPlay={onPlay}
-                fetchItems={fetchItems}
-                isDisabledUpload={isDisabledUpload}
-                onDrop={onDrop}
-                hasMore={hasMore}
-                type={activeTab}
-                volume={volume}
+          {isInitialLoading ? (
+            <div className="library__items">
+              <CircleLoader
+                size={100}
+                css={{ margin: 'auto' }}
+                loading
+                color={LOADING_COLOR}
               />
-            ))}
+            </div>
+          ) : (activeDropMockTab && (
+            <LibraryContent
+              activeItem={activeItem}
+              items={items}
+              onSelect={onSelect}
+              activeBtn={activeBtn}
+              activeTab={activeTab}
+              onDelete={onDelete}
+              onPlay={onPlay}
+              fetchItems={fetchItems}
+              isDisabledUpload={isDisabledUpload}
+              onDrop={onDrop}
+              hasMore={hasMore}
+              type={activeTab}
+            />
+          ))}
         </div>
       </div>
-
       <CloseButton onClick={closeLibrary} />
     </div>
   );
 });
-
-
 export default withModal(Library);
