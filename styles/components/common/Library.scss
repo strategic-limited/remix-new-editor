@@ -452,11 +452,11 @@ button.library__tab {
 }
 
 .library__item {
-  width: calc(17% + 0.13em);
+  width: 17%;
   height: 10rem;
   position: relative;
   overflow: hidden;
-  margin: 0 2em 2em 1em;
+  margin: 0 2% 2% 1em;
   border-radius: 15px;
   border: 2px solid $media-library-color;
 
