@@ -1,6 +1,7 @@
 import { observable, action, computed, reaction, runInAction, toJS } from 'mobx';
 import arrayMove from 'array-move';
 import size from 'lodash/size';
+import Bb from 'bluebird';
 
 import Router from 'next/router';
 import BaseStore from './base.store';
@@ -295,8 +296,8 @@ export default class ProjectStore extends BaseStore {
         }
         const source = (item.extra && item.extra.source) || [item.url];
         const fileDuration = (item.extra && item.extra.duration) || null;
-        let fileMeta;
-        if (!item.duration) {
+        let { fileMeta } = item;
+        if (!fileMeta) {
           try {
             fileMeta = await this.mediaTypeDetector.getMetadata(source[0], null, fileDuration,
               this.userStore.video360Enabled);
@@ -1691,6 +1692,29 @@ export default class ProjectStore extends BaseStore {
     }
   };
 
+  @observable
+  findLayerForType = (kind) => {
+    // we add images on the new layer
+    if (kind === ASSET_TYPES.IMAGE) {
+      this.createNewLayer();
+      const [track] = this.layers;
+      return { track, end: 0 };
+    }
+    const findElement = this.elements.find(element => element.popcornOptions.kind === kind);
+    if (findElement) {
+      const currentTrack = (findElement.track && findElement.track.id) || findElement.track;
+      const track = this.layers.find(element => element.id === currentTrack);
+      // todo check it after saving
+      const layerElements = this.elements.filter((element) => element.track === currentTrack);
+      const sortedElements = layerElements.sort((a, b) => b.popcornOptions.end - a.popcornOptions.end);
+      const lastElement = sortedElements[0];
+      return { track, end: lastElement.popcornOptions.end };
+    }
+    this.createNewLayer();
+    const [track] = this.layers;
+    return { track, end: 0 };
+  };
+
   // untraceable methods for undo redo
   // analog for addElement
   @action
@@ -1706,19 +1730,9 @@ export default class ProjectStore extends BaseStore {
       return showInfo(FORM_ONE_LG.text, FORM_ONE_LG.title);
     }
 
-    // find the first layer to add an element with the same type
-    // let trackId = null;
-    // console.log(this.prevMultiselectElement);
-
-    const findElement = this.elements.find(el => el.popcornOptions.kind === item.kind);
-    if (this.elements.length && findElement) {
-      console.log(findElement);
-      await this.findFirstTrackWithItem(item, findElement.track);
-    }
-
     const options = await this.setElementOptions(item);
 
-
+    // get first track
     let track = item.track || this.layers[0];
 
     const layerElements = this.elements.filter(element => element.track === track.id);
@@ -1761,6 +1775,22 @@ export default class ProjectStore extends BaseStore {
       this.editElement(element.id);
     } else {
       this.releaseElement();
+    }
+  };
+
+  @observable
+  @action
+  createNewElements = async (elements, end) => {
+    this.setUndo();
+    await this.updateEnd(end);
+    return Bb.all(elements.map(item => this.createNewElement(item)));
+  }
+
+  updateEnd = (end) => {
+    if (end > this.duration / SANTISECOND) {
+      this.recompressProject(end, false);
+      this.setPopcorn(this.popcorn.target);
+      this.duration = Math.ceil(end * SANTISECOND);
     }
   };
 

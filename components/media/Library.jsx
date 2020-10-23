@@ -398,6 +398,9 @@ const Library = observer((props) => {
     if (isItemPresent(item)) {
       deleteSelectedElement(item);
     } else {
+      item.type = MEDIA_TYPES[activeTab];
+      item.kind = activeTab;
+      item.is360 = is360;
       addSelectedElement(item);
     }
   };
@@ -409,6 +412,7 @@ const Library = observer((props) => {
     item.src = item.src || item.url;
     item.is360 = is360;
     item.type = MEDIA_TYPES[activeTab];
+    item.kind = activeTab;
     if (activeTab === LIBRARY_TABS.VOICE) {
       item.type = MEDIA_TYPES.AUDIO;
     } else {
