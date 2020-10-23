@@ -18,7 +18,6 @@ import {
 } from '../../lib/constants/textToSpeech';
 import { addToken, wrapTokens, unwrapTokens } from '../../lib/utils/tokens-helper';
 import { tokenModes } from '../../lib/constants/tokens';
-import { VALIDATION_ENG_LANGUAGE } from '../../lib/constants/regExps';
 
 import useUIStore from '../hooks/useUIStore';
 import useMediaStore from '../hooks/useMediaStore';
@@ -33,8 +32,8 @@ import FormTokensTextArea from '../form/FormTokensTextArea';
 import FormTextArea from '../form/FormTextArea';
 import TextToSpeechLibrary from '../common/textToSpeech/TextToSpeechLibrary';
 
-import playIcon from '../../public/static/svgImages/common/play-2.svg';
-import saveIcon from '../../public/static/svgImages/header/save-2.svg';
+import playIcon from '../../public/static/svgImages/voice/play-voice.svg';
+import saveIcon from '../../public/static/svgImages/voice/save-voice.svg';
 import textSpeechIcon from '../../public/static/svgImages/common/textspeech.svg';
 import arrowIcon from '../../public/static/svgImages/common/arrow-back.svg';
 import { LIBRARY_KEYS } from '../../lib/constants/library';
@@ -405,7 +404,6 @@ const TextToSpeech = observer(() => {
                 rows={6}
                 text
                 maxTextSymbols={maxFallbackSymbols}
-                languageValidator={VALIDATION_ENG_LANGUAGE}
               />
               <p className="text-to-speech__info">Required field</p>
             </Fragment>
@@ -422,7 +420,6 @@ const TextToSpeech = observer(() => {
             updateCaret={(value) => setCaret(value.caretOffset)}
             maxTextSymbols={maxTextSymbols}
             symbolsCount={textValueAreaLength}
-            languageValidator={VALIDATION_ENG_LANGUAGE}
           />
 
           <div className="text-to-speech__footer">

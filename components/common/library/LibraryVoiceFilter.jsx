@@ -39,12 +39,12 @@ const LibraryVoiceFilter = React.memo((props) => {
 
   const { textToSpeechNeuralEnabled } = useUserStore();
 
-  const currentVoiceArray = (lan, currentVoiceType) => {
-    const isLanguageWithPro = LANGUAGES_PRO.some(item => item.value === lan);
+  const currentVoiceArray = (currentLanguage, currentVoiceType) => {
+    const isLanguageWithPro = LANGUAGES_PRO.some(item => item.value === currentLanguage);
     if (isLanguageWithPro) {
-      return VOICES[`${lan}-${currentVoiceType}`];
+      return VOICES[`${currentLanguage}-${currentVoiceType}`];
     } else {
-      return VOICES[lan];
+      return VOICES[currentLanguage];
     }
   };
 
