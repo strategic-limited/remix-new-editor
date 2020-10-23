@@ -2,13 +2,16 @@ import React, { useState, useRef, useEffect, Fragment } from 'react';
 import { useDropzone } from 'react-dropzone';
 import { observer } from 'mobx-react';
 import classnames from 'classnames';
+import Bb from 'bluebird';
 
 import { CircleLoader } from 'react-spinners';
+import SVGInline from 'react-svg-inline';
 import {
   tabItems,
   perPage,
   LIBRARY_TABS,
   LIBRARY_KEYS,
+  resourcesWithValidation,
 } from '../../lib/constants/library';
 import { LOADING_COLOR, WINDOW_TYPES } from '../../lib/constants/ui';
 import mediaConstants, { ASSET_TYPES } from '../../lib/constants/media';
@@ -37,6 +40,8 @@ import withModal from '../hoc/withValidation';
 import Is360 from '../settings/video-settings/components/Is360';
 import HelpIconComponent from '../common/HelpIcon';
 import LibraryVoiceFilter from '../common/library/LibraryVoiceFilter';
+import FormTextField from '../form/FormTextField';
+import doubleArrowIcon from '../../public/static/svgImages/common/arrow-down.svg';
 
 const Library = observer((props) => {
   const { checkValue, setError } = props;
@@ -67,11 +72,16 @@ const Library = observer((props) => {
     audioProvidersInfo,
     voiceProvidersInfo,
     defaultProvidersInfo,
+    checkToken,
   } = useMediaStore();
 
-  const { video360Enabled } = userStore;
+  const { video360Enabled, isSuperAdmin, getUserKey, updateUserKeys } = userStore;
 
   // =============== STATE ===============
+  const [isValidationInputHidden, setValidationInputHidden] = useState(true);
+  const [userValidationKey, setUserValidationKey] = useState();
+  const [preKeySecure, setPreKeySecure] = useState();
+
   const [query, setQuery] = useState('');
 
   const [activeBtn, setActiveBtn] = useState(LIBRARY_KEYS.USER);
@@ -91,6 +101,8 @@ const Library = observer((props) => {
   const [activeItem, setActiveItem] = useState(null);
 
   const inputRef = useRef();
+  const addFileInputRef = useRef();
+
   // =============== STATE ===============
 
   // ============ VOICE FILTER ===========
@@ -109,6 +121,9 @@ const Library = observer((props) => {
   }, []);
 
   const isVideoTab = React.useMemo(() => activeTab === LIBRARY_TABS.VIDEO, [activeTab]);
+
+  const showed360 = React.useMemo(() => video360Enabled && isVideoTab,
+    [video360Enabled, isVideoTab]);
 
   const updateActiveTab = React.useCallback((tab) => {
     if (!isLoading) {
@@ -151,13 +166,40 @@ const Library = observer((props) => {
     }
   }, [activeTab, activeBtn, userStore]);
 
-  const handleButtonClick = React.useCallback((element) => {
+  const needValidation = React.useMemo(
+    () => resourcesWithValidation.some(element => element === activeBtn)
+      && activeTab === LIBRARY_TABS.VIDEO,
+    [activeTab, activeBtn]);
+
+  const activeSecureTab = React.useMemo(
+    () => !!((needValidation && preKeySecure) || !needValidation),
+    [needValidation, preKeySecure]);
+
+  useEffect(() => {
+    let validationKey = getUserKey(activeBtn);
+    if (needValidation) {
+      if (isSuperAdmin) {
+        setUserValidationKey(listProviders[activeBtn].apiKey);
+        onKeyEnter(listProviders[activeBtn].apiKey);
+      } else if (validationKey) {
+        setValidationInputHidden(true);
+        validationKey = getUserKey(activeBtn);
+        setUserValidationKey(validationKey);
+        onKeyEnter(validationKey);
+      } else {
+        setValidationInputHidden(false);
+        setUserValidationKey('');
+      }
+    }
+  }, [needValidation, activeBtn]);
+
+  const handleButtonClick = React.useCallback(async (element) => {
     if (!isLoading) {
       setActiveBtn(element);
     }
   }, [isLoading]);
 
-  React.useEffect(() => {
+  useEffect(() => {
     if (activeBtn || activeTab) {
       if (libraryItemsForDelete.length) {
         bulkDeleteItems();
@@ -173,7 +215,6 @@ const Library = observer((props) => {
     if (isLoading) {
       return;
     }
-
     setIsLoading(true);
     if (!isScrolling) {
       setIsInitialLoading(true);
@@ -241,6 +282,10 @@ const Library = observer((props) => {
     const wrongFormat = [];
     const wrongSize = [];
     const files = [];
+
+    if (addFileInputRef.current) {
+      addFileInputRef.current.value = '';
+    }
 
     acceptedFiles.forEach(file => {
       const validFormat = Object.keys(tabItems).some(item => tabItems[item]
@@ -353,11 +398,34 @@ const Library = observer((props) => {
     }
   };
 
+  const onKeyEnter = async (key = '') => {
+    listProviders[activeBtn].apiKey = key || userValidationKey;
+    setPreKeySecure(key || userValidationKey);
+    await fetchItems({ source: activeBtn });
+  };
+
+  const verifyKey = async (key = '') => {
+    listProviders[activeBtn].apiKey = key || userValidationKey;
+    setPreKeySecure(key || userValidationKey);
+    if (await checkToken(activeBtn)) {
+      await Bb.all([
+        fetchItems({ source: activeBtn }),
+        updateUserKeys(activeBtn, key || userValidationKey),
+      ]);
+      setValidationInputHidden(true);
+    } else {
+      await showError(`WRONG CREDENTIALS: ${activeBtn === LIBRARY_KEYS.DROPMOCK
+        ? 'Looks like Your DropMock Fusion key is invalid'
+        : 'Looks like Your TxtVideo key is invalid'}`);
+    }
+  };
+
   const { getInputProps } = useDropzone({
     accept: mediaConstants.ACCEPTED_MEDIA_TYPES,
     onDrop,
     disabled: false,
   });
+
   // === Drag and Drop ===
 
   const handleSearch = (e) => {
@@ -485,25 +553,28 @@ const Library = observer((props) => {
             {
               activeTab !== LIBRARY_TABS.VOICE ? (
                 <div className="library__add-file">
-                  <input id="add-file" {...getInputProps()} disabled={isDisabledUpload} />
+                  <input
+                    {...getInputProps()}
+                    id="add-file"
+                    disabled={isDisabledUpload}
+                    ref={addFileInputRef}
+                  />
                   <label htmlFor="add-file" className="library__add">
                     {
                       isDisabledUpload ? <LibrarySpinner /> : `Add ${tabItems[activeTab].label}`
                     }
                   </label>
-                  <HelpIconComponent message={tabItems[activeTab].tooltip} />
+                  <HelpIconComponent mouseEntered isLibrary message={tabItems[activeTab].tooltip} />
                 </div>
               ) : (
-                // todo Open Voice Modal
-                <button className="library__add-file library__open-window" onClick={openVoiceWindow}>
-                  <input id="add-file" />
-                  <label htmlFor="add-file" className="library__add">
+                <div className="library__add-file">
+                  <button className="library__add" onClick={openVoiceWindow}>
                     Add Voice
-                  </label>
-                </button>
+                  </button>
+                </div>
               )
             }
-            {video360Enabled && isVideoTab
+            {showed360
             && (
               <Is360
                 value={is360}
@@ -525,9 +596,36 @@ const Library = observer((props) => {
                 )
             }
             </div>
+            {needValidation
+            && (isValidationInputHidden
+              ? (
+                <SVGInline
+                  className="verify-key-button"
+                  svg={doubleArrowIcon}
+                  component="button"
+                  onClick={() => setValidationInputHidden(false)}
+                />
+              )
+              : (
+                <div>
+                  <FormTextField
+                    value={userValidationKey}
+                    onEnter={onKeyEnter}
+                    onChange={setUserValidationKey}
+                    placeholder={`Enter your ${activeBtn === LIBRARY_KEYS.DROPMOCK ? 'DropMock Fusion' : 'TxtVideo'} key here and press return`}
+                  />
+                  <button
+                    className="library-voice-filter__btn"
+                    onClick={() => verifyKey(userValidationKey)}
+                  >
+                      verify
+                  </button>
+                </div>
+              )
+            )}
             <div className="library__block">
               {
-              activeBtn !== LIBRARY_KEYS.DROPMOCK && (
+                !needValidation && (
                 <Fragment>
                   <input
                     className="library__search"
@@ -549,7 +647,7 @@ const Library = observer((props) => {
                     </button>
                   )}
                 </Fragment>
-              )
+                )
             }
             </div>
             {(activeTab === LIBRARY_KEYS.PERSONALIZED_VOICE || activeTab === LIBRARY_KEYS.VOICE)
@@ -569,7 +667,7 @@ const Library = observer((props) => {
 
         <div className="library__row library__row-second">
           {renderSidebar()}
-          {isInitialLoading
+          { isInitialLoading
             ? (
               <div className="library__items">
                 <CircleLoader
@@ -580,7 +678,7 @@ const Library = observer((props) => {
                 />
               </div>
             )
-            : (
+            : (activeSecureTab && (
               <LibraryContent
                 activeItem={activeItem}
                 items={items}
@@ -596,7 +694,7 @@ const Library = observer((props) => {
                 type={activeTab}
                 volume={volume}
               />
-            )}
+            ))}
         </div>
       </div>
 

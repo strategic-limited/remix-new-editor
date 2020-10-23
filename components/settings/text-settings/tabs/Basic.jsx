@@ -22,19 +22,25 @@ import { addToken, wrapTokens } from '../../../../lib/utils/tokens-helper';
 
 import PropTypes from '../../../../lib/PropTypes';
 
+import { HINTS } from '../../../../lib/constants/text-info';
+
 const Basic = observer(({ values, fields, element, onChange }) => {
   const [positionHorizontal, setPositionHorizontal] = useState();
   const [positionVertical, setPositionVertical] = useState();
 
   const { openAnimation } = useUIStore();
-  const { currentUser: user, isfeatureEnabled: checkStateFeature } = useUserStore();
+  const {
+    currentUser: user,
+    isfeatureEnabled: checkStateFeature,
+    clickToPhoneCall,
+  } = useUserStore();
 
   const {
     start,
     end,
     text,
     caretOffset,
-    urlCaretOffset,
+    // urlCaretOffset,
     htmlText,
     linkUrl,
     htmlUrl,
@@ -55,10 +61,10 @@ const Basic = observer(({ values, fields, element, onChange }) => {
     onChange({ text: result, htmlText: wrapTokens(result) });
   }, [text, caretOffset, onChange]);
 
-  const onAddUrlToken = useCallback((token) => {
-    const result = addToken(linkUrl, token, urlCaretOffset);
-    onChange({ linkUrl: result, htmlUrl: wrapTokens(result) });
-  }, [linkUrl, urlCaretOffset, onChange]);
+  // const onAddUrlToken = useCallback((token) => {
+  //   const result = addToken(linkUrl, token, urlCaretOffset);
+  //   onChange({ linkUrl: result, htmlUrl: wrapTokens(result) });
+  // }, [linkUrl, urlCaretOffset, onChange]);
 
   useEffect(() => {
     if (width) {
@@ -168,6 +174,8 @@ const Basic = observer(({ values, fields, element, onChange }) => {
     }
   }, [htmlUrl, linkUrl]);
 
+  const hint = useMemo(() => (clickToPhoneCall ? HINTS.LINK_URL_PHONE : HINTS.LINK_URL));
+
   return (
     <Fragment>
       <div className="text-container">
@@ -223,6 +231,7 @@ const Basic = observer(({ values, fields, element, onChange }) => {
         <div className="link-url-container">
           <FieldBuilder
             value={urlToRender}
+            labelHint={hint}
             {...fields.htmlUrl}
             className="input-url-position"
             onChange={onChange}
@@ -232,7 +241,7 @@ const Basic = observer(({ values, fields, element, onChange }) => {
               ? LABEL_CLICK_TO_PHONE : fields.htmlUrl.label}
             updateCaret={(value) => onChange({ urlCaretOffset: value })}
           />
-          <PersonalizeButton onAdd={onAddUrlToken} />
+          {/* <PersonalizeButton onAdd={onAddUrlToken} /> */}
         </div>
         <div className="email-link-container">
           <FieldBuilder
