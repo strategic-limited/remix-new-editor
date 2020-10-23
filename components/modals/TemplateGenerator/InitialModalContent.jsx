@@ -12,7 +12,7 @@ export default function InitialModalContent({ accept, decline }) {
   const [isWarningClosed, setWarning] = React.useState(false);
 
   const isSafari = /constructor/i.test(window.HTMLElement) || (
-    (p) => { return p.toString() === '[object SafariRemoteNotification]'; })
+    (p) => p.toString() === '[object SafariRemoteNotification]')
   (!window.safari || (typeof window.safari !== 'undefined' && window.safari.pushNotification));
 
   return (
