@@ -57,7 +57,7 @@ const LibraryContent = observer((props) => {
         return (
           <AudioPreview
             item={item}
-            volume={volume}
+            volume={100}
             isActive={activeItem && activeItem.url === item.url}
           />
         );
@@ -103,7 +103,7 @@ const LibraryContent = observer((props) => {
                 />
               </button>
             ) : (
-              <button className="library__item-play" onClick={() => onSelect({ ...item, volume, mute: false })}>
+              <button className="library__item-play" onClick={() => onPlay(item)}>
                 <SVGInline
                   className="library__item-icon"
                   svg={playIcon}

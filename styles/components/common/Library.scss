@@ -851,6 +851,13 @@ button.library__tab {
   }
 }
 
+@media screen and (max-width: 1230px) {
+  .library__btn-container {
+    min-width: 14rem;
+    width: 14rem;
+  }
+}
+
 @media screen and (max-width: $xl) {
   .library-voice-filter__cell {
     width: 100%;
@@ -858,11 +865,6 @@ button.library__tab {
     &:first-of-type {
       margin-bottom: 1rem;
     }
-  }
-
-  .library__btn-container {
-    min-width: 14rem;
-    width: 14rem;
   }
 
   .library-voice-filter__types {
