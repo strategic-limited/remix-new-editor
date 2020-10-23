@@ -26,7 +26,6 @@ const TagsFormInput = ({
         {isTooltip && (
           <HelpIconComponent
             isInput
-            mouseEntered
             message={tooltipMessage}
             height={tooltipHeight}
           />

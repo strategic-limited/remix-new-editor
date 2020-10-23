@@ -32,7 +32,7 @@ const TooltipProvider = memo((props) => {
       <Tooltip
         {...props}
         enterDelay={1000}
-        leaveDelay={1}
+        leaveDelay={100}
         arrow
       >
         {children}
@@ -46,7 +46,6 @@ const HelpIconComponent = memo((props) => {
     message,
     children,
     noIcon,
-    mouseEntered,
     placement,
     height,
     noPadding,
@@ -65,17 +64,15 @@ const HelpIconComponent = memo((props) => {
               padding,
             }}
           >
-            {mouseEntered && (
-              <TooltipProvider
-                placement={placement}
-                title={message}
-              >
-                <SVGInline
-                  className="help-icon__icon"
-                  svg={helpIcon}
-                />
-              </TooltipProvider>
-            )}
+            <TooltipProvider
+              placement={placement}
+              title={message}
+            >
+              <SVGInline
+                className="help-icon__icon"
+                svg={helpIcon}
+              />
+            </TooltipProvider>
           </div>
         </div>
       ) : (
@@ -98,7 +95,6 @@ HelpIconComponent.propTypes = {
   message: PropTypes.string.isRequired,
   noPadding: PropTypes.bool,
   height: PropTypes.number,
-  mouseEntered: PropTypes.bool,
   noIcon: PropTypes.bool,
   padding: PropTypes.string,
   isInput: PropTypes.bool,

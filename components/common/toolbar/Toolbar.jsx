@@ -50,7 +50,6 @@ const Toolbar = observer(({ items }) => {
         {items.map(({ label, icon, id: tabId, func, tooltip }) => (
           <HelpIconComponent
             noIcon
-            onParentMouseEntered={id === tabId && options.isHover}
             message={tooltip}
             placement="right"
           >
