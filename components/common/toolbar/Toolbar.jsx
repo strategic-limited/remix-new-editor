@@ -23,6 +23,7 @@ const Toolbar = observer(({ items }) => {
     isExpand,
     isTimelineOpen,
     toggleVisibleCanvas,
+    toggleRightBlock,
   } = useUIStore();
 
   React.useEffect(() => {
@@ -38,6 +39,7 @@ const Toolbar = observer(({ items }) => {
 
   const onClick = (label, func) => {
     if (label !== TOOLBARS.MEDIA) {
+      toggleRightBlock(false);
       toggleVisibleCanvas(true);
     }
     func();

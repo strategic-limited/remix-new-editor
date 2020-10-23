@@ -49,8 +49,9 @@
 
 .home__center {
   position: relative;
-  padding: 0.5rem;
-  padding-top: 1.3rem;
+  padding: 1.3rem 0 0.5rem 1rem;
+  flex: 1 !important;
+  max-width: none !important;
 }
 
 div.big-window {
