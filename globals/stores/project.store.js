@@ -203,6 +203,8 @@ export default class ProjectStore extends BaseStore {
 
   @observable prevMultiselectElement;
 
+  @observable isFirstTrackFull;
+
   @observable pluginDefaults = {
     [POPCORN_ELEMENT_TYPES.TEXT]: {},
     [POPCORN_ELEMENT_TYPES.IMAGE]: {},
@@ -1699,10 +1701,12 @@ export default class ProjectStore extends BaseStore {
   findLayerForType = (kind) => {
     // we add images on the new layer
     if (kind === ASSET_TYPES.IMAGE) {
-      if (this.layers.length > 1 || this.elements.length) {
+      // to check if the first track is empty
+      if (this.layers.length > 1 || this.isFirstTrackFull) {
         this.createNewLayer();
       }
       const [track] = this.layers;
+      this.isFirstTrackFull = true;
       return { track, end: 0 };
     }
     const findElement = this.elements.find(element => element.popcornOptions.kind === kind);
@@ -1719,10 +1723,11 @@ export default class ProjectStore extends BaseStore {
       return { track, end: lastElement.popcornOptions.end };
     }
     // add video or audio to the new layer if the first is present or full
-    if (this.layers.length > 1 || this.elements.length) {
+    if (this.layers.length > 1 || this.isFirstTrackFull) {
       this.createNewLayer();
     }
     const [track] = this.layers;
+    this.isFirstTrackFull = true;
     return { track, end: 0 };
   };
 
@@ -1794,6 +1799,7 @@ export default class ProjectStore extends BaseStore {
   createNewElements = async (elements, end) => {
     this.setUndo();
     await this.updateEnd(end);
+    this.isFirstTrackFull = false;
     return Bb.all(elements.map(item => this.createNewElement(item)));
   }
 

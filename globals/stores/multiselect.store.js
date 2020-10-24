@@ -22,7 +22,9 @@ export default class MultiselectStore {
 
   @observable selectedAudios = new Map();
 
-  @observable selectedPersonalizedVoice = new Map();
+  @observable emptyCollections = true;
+
+  @observable arrayOfSelectedId = [];
 
   setOptions = async (item, type) => {
     switch (type) {
@@ -58,7 +60,13 @@ export default class MultiselectStore {
       return;
     }
     currentMap.set(item._id || item.id || item.source, item);
+    this.emptyCollections = this.isCollectionsEmpty();
+    this.addToArrayId(item._id);
   };
+
+  addToArrayId = (id) => this.arrayOfSelectedId.push(id);
+
+  deleteFromArrayId = (id) => (this.arrayOfSelectedId.filter(item => item !== id));
 
   @action
   getElementsWithNewOptions = (kind, end = 0, track) => {
@@ -95,6 +103,18 @@ export default class MultiselectStore {
       return;
     }
     currentMap.delete(item._id || item.id || item.source);
+    this.emptyCollections = this.isCollectionsEmpty();
+    this.arrayOfSelectedId = this.deleteFromArrayId(item._id || item.id || item.source);
+  };
+
+  @action
+  isCollectionsEmpty = () => {
+    if (this.selectedImages.size
+      || this.selectedAudios.size
+      || this.selectedVideos.size) {
+      return false;
+    }
+    return true;
   };
 
   @action
@@ -102,7 +122,8 @@ export default class MultiselectStore {
     this.selectedImages.clear();
     this.selectedVideos.clear();
     this.selectedAudios.clear();
-    this.selectedPersonalizedVoice.clear();
+    this.arrayOfSelectedId = [];
+    this.emptyCollections = true;
   };
 
   @action
@@ -112,7 +133,7 @@ export default class MultiselectStore {
     if (!currentMap) {
       return;
     }
-    currentMap.has(item._id || item.id || item.source);
+    return currentMap.has(item._id || item.id || item.source);
   };
 
   toArray = (collection) => {
@@ -135,7 +156,7 @@ export default class MultiselectStore {
     }
     if (this.selectedAudios.size) {
       promises = promises.concat(Bb
-        .map(this.selectedVideos.values(), (item) => this.setOptions(item,
+        .map(this.selectedAudios.values(), (item) => this.setOptions(item,
           POPCORN_ELEMENT_TYPES.SEQUENCER)));
     }
     try {

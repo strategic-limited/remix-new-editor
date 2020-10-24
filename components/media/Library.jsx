@@ -55,6 +55,8 @@ const Library = observer((props) => {
     isItemPresent,
     clearAllSelectedItems,
     addAllSelectedItems,
+    emptyCollections,
+    arrayOfSelectedId,
   } = multiSelectStore;
 
   const {
@@ -129,6 +131,22 @@ const Library = observer((props) => {
   }, []);
 
   const isVideoTab = React.useMemo(() => activeTab === LIBRARY_TABS.VIDEO, [activeTab]);
+
+  const itemsWithSelect = React.useMemo(() => {
+    if (arrayOfSelectedId) {
+      const newArr = items.map(item => {
+        if (isItemPresent(item)) {
+          item.selected = true;
+        } else {
+          item.selected = false;
+        }
+        return item;
+      });
+      return newArr;
+    } else {
+      return items;
+    }
+  }, [arrayOfSelectedId.length][items]);
 
   const showed360 = React.useMemo(() => video360Enabled && isVideoTab,
     [video360Enabled, isVideoTab]);
@@ -567,7 +585,7 @@ const Library = observer((props) => {
       return tabItems[activeTab].label.slice(0, -1).toLowerCase();
     }
   };
-
+  console.log('render');
   return (
     <div className={classnames('library', `library-${activeTab.toLowerCase()}`, { 'big-window': !isTimelineOpen })}>
       <Tabs setActiveTab={updateActiveTab} activeTab={activeTab} />
@@ -605,26 +623,35 @@ const Library = observer((props) => {
             {renderSidebar()}
             {activeBtn !== LIBRARY_KEYS.DROPMOCK && (
               <>
-                <div
-                  className={classnames(
-                    'library__search-box',
-                    {
-                      'library__search-box-music': activeTab.toLowerCase() === ASSET_TYPES.AUDIO,
-                    },
-                  )}
-                >
-                  <input
-                    className="library__search"
-                    type="text"
-                    value={query}
-                    ref={inputRef}
-                    onChange={e => setQuery(e.target.value)}
-                    onKeyDown={handleSearch}
-                    placeholder="search ..."
-                  />
-                  <div className="library__search-icon-box">
-                    <SearchIcon />
+                <div className="library__search-container">
+                  <div
+                    className={classnames(
+                      'library__search-box',
+                      {
+                        'library__search-box-music': activeTab.toLowerCase() === ASSET_TYPES.AUDIO,
+                      },
+                    )}
+                  >
+                    <input
+                      className="library__search"
+                      type="text"
+                      value={query}
+                      ref={inputRef}
+                      onChange={e => setQuery(e.target.value)}
+                      onKeyDown={handleSearch}
+                      placeholder="search ..."
+                    />
+                    <div className="library__search-icon-box">
+                      <SearchIcon />
+                    </div>
                   </div>
+                  <button
+                    className={classnames('btn-add', { 'btn-add-disabled': emptyCollections })}
+                    onClick={addAllSelectedItems}
+                    disabled={emptyCollections}
+                  >
+                    Add to timeline
+                  </button>
                 </div>
                 {showed360 ? (
                   <Is360
@@ -651,7 +678,9 @@ const Library = observer((props) => {
           ) : (activeDropMockTab && (
             <LibraryContent
               activeItem={activeItem}
-              items={items}
+              items={itemsWithSelect}
+              onToggleSelect={toogleSelectItem}
+              addToTimeLine={addSelectedElement}
               onSelect={onSelect}
               activeBtn={activeBtn}
               activeTab={activeTab}
