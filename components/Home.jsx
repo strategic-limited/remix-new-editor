@@ -369,15 +369,15 @@ const Home = observer(() => {
           { isLoading ? <div className="hover-loading" /> : null }
           <Loader isLoading={isLoading} />
           <Grid container className="controls">
-            <Grid item xs={toolsWidth} className={classnames('controls-block', { 'controls-block-library': !isCanvasPresent })}>
-              <Grid container>
-                <Grid item xs={radioButtonBottom ? 12 : 6} style={{ maxWidth: radioButtonBottom ? '100%' : '23.3em', flexBasis: !radioButtonBottom && 'auto' }}>
+            <div className={classnames('controls-block', { 'controls-block-library': !isCanvasPresent })} style={{width: radioButtonBottom ? '70%' : 'auto'}}>
+              <div className="controls-block__sidebar">
+                <div className="controls-block__toolbar">
                   <Toolbar
                     items={toolbarContent}
                   />
-                </Grid>
+                </div>
                 {checkboxRight && !radioButtonBottom && (
-                  <Grid
+                  <div
                     item
                     xs={radioButtonBottom ? false : 6}
                     className="home__center"
@@ -385,13 +385,13 @@ const Home = observer(() => {
                     <AnimatedWindow isOpen={checkboxRight}>
                       {SecondaryWindow}
                     </AnimatedWindow>
-                  </Grid>
+                  </div>
                 )}
-              </Grid>
-            </Grid>
-            <Grid className={classnames({ hidden: !isCanvasPresent })} item xs={canvasWidth}>
+              </div>
+            </div>
+            <div className={classnames('controls__canvas', { hidden: !isCanvasPresent })}>
               <Canvas />
-            </Grid>
+            </div>
           </Grid>
           <SizeSelector sizes={CANVAS_SIZES} onChange={updateItem} active={{ width, height }} />
           <Grid container className={classnames('timeline', { 'timeline-open': isTimelineOpen })}>
