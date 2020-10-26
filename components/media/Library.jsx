@@ -58,7 +58,7 @@ const Library = observer((props) => {
     openSettings,
     toggleRightBlock,
     isTimelineOpen,
-    openSecondaryModal,
+    // openSecondaryModal,
     toggleVisibleCanvas,
   } = uiStore;
 
@@ -536,9 +536,9 @@ const Library = observer((props) => {
     }
   }, [activeTab, activeBtn, volume, activeItem, listProviders, isLoading]);
 
-  const openVoiceWindow = () => {
-    openTextToSpeech(WINDOW_TYPES.TEXT_TO_SPEECH);
-  };
+  // const openVoiceWindow = () => {
+  //   openTextToSpeech(WINDOW_TYPES.TEXT_TO_SPEECH);
+  // };
 
   const getCurrentTab = () => {
     if (activeTab === LIBRARY_TABS.AUDIO) {
@@ -565,7 +565,7 @@ const Library = observer((props) => {
                 </span>
               ) : (
                 // todo Open Voice Modal
-                <button className="library__add-file library__open-window" onClick={openVoiceWindow}>
+                <button className="library__add-file library__open-window">
                   <input id="add-file" />
                   <label htmlFor="add-file" className="library__add">
                     Add Voice
