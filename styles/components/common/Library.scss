@@ -217,13 +217,6 @@ button.library__tab {
   }
 }
 
-  &-active {
-    svg path {
-      stroke: $white !important;
-    }
-  }
-}
-
 .library__row {
   display: flex;
 

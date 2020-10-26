@@ -2,9 +2,6 @@ import React, { useState, useRef, useEffect } from 'react';
 // import { useDropzone } from 'react-dropzone';
 import { observer } from 'mobx-react';
 import classnames from 'classnames';
-import Bb from 'bluebird';
-import SearchIcon from '@material-ui/icons/Search';
-
 import SearchIcon from '@material-ui/icons/Search';
 
 import { CircleLoader } from 'react-spinners';
