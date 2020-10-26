@@ -55,7 +55,6 @@
   }
 
   &__warning {
-    margin-bottom: 2.5rem;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -74,6 +73,7 @@
     }
 
     &-small-text {
+      margin-top: 2.5rem;
       font-size: 14px;
     }
 
