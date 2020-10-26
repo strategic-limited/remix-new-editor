@@ -34,7 +34,7 @@ import useUIStore from '../hooks/useUIStore';
 import useUserStore from '../hooks/useUserStore';
 import useMediaStore from '../hooks/useMediaStore';
 import useProjectStore from '../hooks/useProjectStore';
-import AudioControls from '../common/library/AudioControls';
+// import AudioControls from '../common/library/AudioControls';
 // import DropPasteInput from './DropPasteInput';
 
 import withModal from '../hoc/withValidation';
