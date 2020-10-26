@@ -130,6 +130,7 @@ const Home = observer(() => {
     setInitialView,
     isCanvasPresent,
     closeRightOpenCanvas,
+    toggleLeftBlock,
   } = uiStore;
 
   const {
@@ -294,6 +295,7 @@ const Home = observer(() => {
         toggleRightBlock,
         openUploadTransition,
         closeRightOpenCanvas,
+        toggleLeftBlock,
       },
       project: {
         allowedSocials,
@@ -357,7 +359,7 @@ const Home = observer(() => {
           <Grid container className="controls">
             <div className={classnames('controls-block', { 'controls-block-library': !isCanvasPresent })} style={{ width: radioButtonBottom ? '70%' : 'auto' }}>
               <div className="controls-block__sidebar">
-                <div className="controls-block__toolbar" style={{ maxWidth: radioButtonBottom ? 'auto' : '34.3em' }}>
+                <div className={classnames('controls-block__toolbar', { 'controls-block__toolbar-produce': radioButtonBottom })}>
                   <Toolbar
                     items={toolbarContent}
                   />

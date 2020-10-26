@@ -227,6 +227,7 @@ export default class UIStore {
 
   @action
   setSecondaryWindowType = (type) => {
+    this.toggleLeftBlock(false);
     this.toggleRightBlock();
     this.secondaryWindowType = type;
     if (!this.isCanvasPresent) {

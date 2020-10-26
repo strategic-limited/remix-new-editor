@@ -14,6 +14,15 @@
     display: flex;
   }
 
+  .controls-block__toolbar {
+    max-width: 34.3em;
+
+    &-produce {
+      max-width: 100%;
+      width: 100%;
+    }
+  }
+
   .controls-block-library {
     max-width: 100%;
     flex-basis: 100%;
