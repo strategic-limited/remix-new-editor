@@ -357,7 +357,7 @@ const Home = observer(() => {
           <Grid container className="controls">
             <div className={classnames('controls-block', { 'controls-block-library': !isCanvasPresent })} style={{ width: radioButtonBottom ? '70%' : 'auto' }}>
               <div className="controls-block__sidebar">
-                <div className="controls-block__toolbar">
+                <div className="controls-block__toolbar" style={{ maxWidth: radioButtonBottom ? 'auto' : '34.3em' }}>
                   <Toolbar
                     items={toolbarContent}
                   />
