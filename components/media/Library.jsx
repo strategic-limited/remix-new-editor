@@ -2,6 +2,8 @@ import React, { useState, useRef, useEffect } from 'react';
 // import { useDropzone } from 'react-dropzone';
 import { observer } from 'mobx-react';
 import classnames from 'classnames';
+import Bb from 'bluebird';
+import SearchIcon from '@material-ui/icons/Search';
 
 import SearchIcon from '@material-ui/icons/Search';
 
@@ -540,7 +542,6 @@ const Library = observer((props) => {
         } else {
           audioActiveItem = activeBtn;
         }
-        // TODO: Delete style after media library rebranding
         return (
           <div style={{ display: 'none' }} className="library__audio-toolbar">
             <ProviderList

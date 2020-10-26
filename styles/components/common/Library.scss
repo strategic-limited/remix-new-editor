@@ -217,6 +217,13 @@ button.library__tab {
   }
 }
 
+  &-active {
+    svg path {
+      stroke: $white !important;
+    }
+  }
+}
+
 .library__row {
   display: flex;
 
@@ -237,7 +244,7 @@ button.library__tab {
     }
 
     .library__items {
-      width: 100%;
+      width: 65%;
     }
 
     .library__audio-toolbar {
@@ -1004,6 +1011,10 @@ button.library__tab {
     @include w100;
   }
   .library__search-container {
+    @include w100;
+    margin-bottom: 25px;
+  }
+  .library__search-box {
     @include w100;
     margin-bottom: 25px;
   }
