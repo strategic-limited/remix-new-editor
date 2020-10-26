@@ -2,18 +2,20 @@ import React, { useState, useRef, useEffect } from 'react';
 // import { useDropzone } from 'react-dropzone';
 import { observer } from 'mobx-react';
 import classnames from 'classnames';
-
+import Bb from 'bluebird';
 import SearchIcon from '@material-ui/icons/Search';
 
 import { CircleLoader } from 'react-spinners';
+import SVGInline from 'react-svg-inline';
 import {
   tabItems,
   perPage,
   LIBRARY_TABS,
   LIBRARY_KEYS,
+  resourcesWithValidation,
 } from '../../lib/constants/library';
 import { LOADING_COLOR, WINDOW_TYPES } from '../../lib/constants/ui';
-import { ASSET_TYPES } from '../../lib/constants/media';
+import mediaConstants, { ASSET_TYPES } from '../../lib/constants/media';
 import { MEDIA_TYPES } from '../../lib/constants/popcorn';
 // import { URL_RULE } from '../../lib/constants/regExps';
 // import { TYPES } from '../../lib/constants/validator';
@@ -42,7 +44,7 @@ import Is360 from '../settings/video-settings/components/Is360';
 
 
 const Library = observer((props) => {
-  const { setError } = props;
+  const { checkValue, setError } = props;
   const uiStore = useUIStore();
   const projectStore = useProjectStore();
   const userStore = useUserStore();
@@ -71,14 +73,15 @@ const Library = observer((props) => {
     audioProvidersInfo,
     voiceProvidersInfo,
     defaultProvidersInfo,
+    checkToken,
   } = useMediaStore();
 
-  const { video360Enabled, isSuperAdmin } = userStore;
+  const { video360Enabled, isSuperAdmin, getUserKey, updateUserKeys } = userStore;
 
   // =============== STATE ===============
-  const [isDropMockTab, setDropMockTab] = useState(false);
-  const [dropMockKey, setDropMockKey] = useState();
-  const [preKeyDropMock, setPreKeyDropMock] = useState();
+  const [isValidationInputHidden, setValidationInputHidden] = useState(true);
+  const [userValidationKey, setUserValidationKey] = useState();
+  const [preKeySecure, setPreKeySecure] = useState();
 
   const [query, setQuery] = useState('');
 
@@ -129,9 +132,6 @@ const Library = observer((props) => {
     }
   }, [isLoading, setActiveTab]);
 
-  const activeDropMockTab = React.useMemo(
-    () => !!((isDropMockTab && preKeyDropMock) || !isDropMockTab), [isDropMockTab, preKeyDropMock]);
-
   useEffect(() => {
     async function fetchData() {
       await fetchItems({ source: activeBtn, queryStr: '' });
@@ -167,16 +167,34 @@ const Library = observer((props) => {
     }
   }, [activeTab, activeBtn, userStore]);
 
-  const handleButtonClick = React.useCallback(async (element) => {
-    if (element === LIBRARY_KEYS.DROPMOCK) {
-      setDropMockTab(true);
+  const needValidation = React.useMemo(
+    () => resourcesWithValidation.some(element => element === activeBtn)
+      && activeTab === LIBRARY_TABS.VIDEO,
+    [activeTab, activeBtn]);
+
+  const activeSecureTab = React.useMemo(
+    () => !!((needValidation && preKeySecure) || !needValidation),
+    [needValidation, preKeySecure]);
+
+  useEffect(() => {
+    let validationKey = getUserKey(activeBtn);
+    if (needValidation) {
       if (isSuperAdmin) {
-        setDropMockKey(listProviders.DROPMOCK.apiKey);
-        await onKeyEnter(listProviders.DROPMOCK.apiKey);
+        setUserValidationKey(listProviders[activeBtn].apiKey);
+        onKeyEnter(listProviders[activeBtn].apiKey);
+      } else if (validationKey) {
+        setValidationInputHidden(true);
+        validationKey = getUserKey(activeBtn);
+        setUserValidationKey(validationKey);
+        onKeyEnter(validationKey);
+      } else {
+        setValidationInputHidden(false);
+        setUserValidationKey('');
       }
-    } else {
-      setDropMockTab(false);
     }
+  }, [needValidation, activeBtn]);
+
+  const handleButtonClick = React.useCallback(async (element) => {
     if (!isLoading) {
       setActiveBtn(element);
     }
@@ -196,9 +214,6 @@ const Library = observer((props) => {
     let currentPage = 0;
     let uploaded = [];
     if (isLoading) {
-      return;
-    }
-    if (isDropMockTab && !dropMockKey) {
       return;
     }
     setIsLoading(true);
@@ -224,11 +239,6 @@ const Library = observer((props) => {
       filter = source === LIBRARY_KEYS.PERSONALIZED_VOICE
         ? { 'extra.fallbackValue': { $exists: true } }
         : { _id: { $nin: uploaded } };
-      // if (language) {
-      //   filter['extra.language'] = language;
-      //   filter['extra.voice'] = voice;
-      //   filter['extra.engine'] = voiceType;
-      // }
     } else {
       filter = { _id: { $nin: uploaded } };
     }
@@ -374,27 +384,43 @@ const Library = observer((props) => {
     }
   };
 
-  // const onEnter = (url) => {
-  //   if (url && !URL_RULE.test(url)) {
-  //     url = `${window.location.protocol}//${url}`;
-  //   }
-  //   const err = checkValue(url, { type: TYPES.URL, isRequired: true });
-  //   if (!err) {
-  //     return onSelect({ url, is360 });
-  //   }
-  // };
+  const onEnter = (url) => {
+    if (url && !URL_RULE.test(url)) {
+      url = `${window.location.protocol}//${url}`;
+    }
+    const err = checkValue(url, { type: TYPES.URL, isRequired: true });
+    if (!err) {
+      return onSelect({ url, is360 });
+    }
+  };
 
-  const onKeyEnter = async (key) => {
-    listProviders.DROPMOCK.apiKey = key || dropMockKey;
-    setPreKeyDropMock(key || dropMockKey);
+  const onKeyEnter = async (key = '') => {
+    listProviders[activeBtn].apiKey = key || userValidationKey;
+    setPreKeySecure(key || userValidationKey);
     await fetchItems({ source: activeBtn });
   };
 
-  // const { getInputProps } = useDropzone({
-  //   accept: mediaConstants.ACCEPTED_MEDIA_TYPES,
-  //   onDrop,
-  //   disabled: false,
-  // });
+  const verifyKey = async (key = '') => {
+    listProviders[activeBtn].apiKey = key || userValidationKey;
+    setPreKeySecure(key || userValidationKey);
+    if (await checkToken(activeBtn)) {
+      await Bb.all([
+        fetchItems({ source: activeBtn }),
+        updateUserKeys(activeBtn, key || userValidationKey),
+      ]);
+      setValidationInputHidden(true);
+    } else {
+      await showError(`WRONG CREDENTIALS: ${activeBtn === LIBRARY_KEYS.DROPMOCK
+        ? 'Looks like Your DropMock Fusion key is invalid'
+        : 'Looks like Your TxtVideo key is invalid'}`);
+    }
+  };
+
+  const { getInputProps } = useDropzone({
+    accept: mediaConstants.ACCEPTED_MEDIA_TYPES,
+    onDrop,
+    disabled: false,
+  });
 
   // === Drag and Drop ===
 
@@ -404,11 +430,11 @@ const Library = observer((props) => {
     }
   };
 
-  // const handleSetFocus = () => {
-  //   if (inputRef.current) {
-  //     inputRef.current.focus();
-  //   }
-  // };
+  const handleSetFocus = () => {
+    if (inputRef.current) {
+      inputRef.current.focus();
+    }
+  };
 
   const onSelect = async (item) => {
     if (isLoading) {
@@ -485,7 +511,6 @@ const Library = observer((props) => {
         } else {
           audioActiveItem = activeBtn;
         }
-        // TODO: Delete style after media library rebranding
         return (
           <div style={{ display: 'none' }} className="library__audio-toolbar">
             <ProviderList
@@ -514,7 +539,7 @@ const Library = observer((props) => {
         />
       );
     }
-  }, [activeTab, activeBtn, activeItem, listProviders, isLoading, volume]);
+  }, [activeTab, activeBtn, volume, activeItem, listProviders, isLoading]);
 
   const openVoiceWindow = () => {
     openSecondaryModal(WINDOW_TYPES.TEXT_TO_SPEECH);
@@ -554,6 +579,33 @@ const Library = observer((props) => {
               )
             }
           </div>
+          {needValidation
+          && (isValidationInputHidden
+              ? (
+                <SVGInline
+                  className="verify-key-button"
+                  svg={doubleArrowIcon}
+                  component="button"
+                  onClick={() => setValidationInputHidden(false)}
+                />
+              )
+              : (
+                <div>
+                  <FormTextField
+                    value={userValidationKey}
+                    onEnter={onKeyEnter}
+                    onChange={setUserValidationKey}
+                    placeholder={`Enter your ${activeBtn === LIBRARY_KEYS.DROPMOCK ? 'DropMock Fusion' : 'TxtVideo'} key here and press return`}
+                  />
+                  <button
+                    className="library-voice-filter__btn"
+                    onClick={() => verifyKey(userValidationKey)}
+                  >
+                    verify
+                  </button>
+                </div>
+              )
+          )}
           <div
             className={classnames(
               'library__block',
@@ -563,7 +615,7 @@ const Library = observer((props) => {
             )}
           >
             {renderSidebar()}
-            {activeBtn !== LIBRARY_KEYS.DROPMOCK && (
+            {!needValidation && (
               <>
                 <div
                   className={classnames(

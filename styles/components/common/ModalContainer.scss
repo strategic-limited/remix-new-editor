@@ -19,6 +19,14 @@ div.modal-container__media-content {
   background: inherit;
 }
 
+.email-campaign-modal {
+  @include tiny-scrollbar;
+}
+
+.tui-image-editor-modal {
+  @include tiny-scrollbar;
+}
+
 .header-tabs__title {
   line-height: 1;
   padding: 1rem;
