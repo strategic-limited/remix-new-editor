@@ -674,7 +674,7 @@ const Library = observer((props) => {
               activeItem={activeItem}
               items={itemsWithSelect}
               onToggleSelect={toogleSelectItem}
-              addToTimeLine={addSelectedElement}
+              addToTimeLine={addSelectedElements}
               onSelect={onSelect}
               activeBtn={activeBtn}
               activeTab={activeTab}
