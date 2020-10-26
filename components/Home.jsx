@@ -129,7 +129,6 @@ const Home = observer(() => {
     closeAllWindows,
     setInitialView,
     isCanvasPresent,
-    closeRightOpenCanvas,
     toggleLeftBlock,
   } = uiStore;
 
@@ -294,7 +293,6 @@ const Home = observer(() => {
         openTextToSpeech,
         toggleRightBlock,
         openUploadTransition,
-        closeRightOpenCanvas,
         toggleLeftBlock,
       },
       project: {

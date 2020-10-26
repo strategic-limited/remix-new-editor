@@ -123,6 +123,7 @@ export default class UIStore {
 
   @action
   setListBuilder = () => {
+    this.toggleLeftBlock(false);
     this.toggleRightBlock();
     this.secondaryWindowType = WINDOW_TYPES.SETTING;
   };
