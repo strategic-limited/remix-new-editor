@@ -357,7 +357,7 @@ const Home = observer(() => {
           { isLoading ? <div className="hover-loading" /> : null }
           <Loader isLoading={isLoading} />
           <Grid container className="controls">
-            <div className={classnames('controls-block', { 'controls-block-library': !isCanvasPresent })} style={{ width: radioButtonBottom ? '70%' : 'auto' }}>
+            <div className={classnames('controls-block', { 'controls-block-library': !isCanvasPresent })} style={{ width: radioButtonBottom ? '60%' : 'auto' }}>
               <div className="controls-block__sidebar">
                 <div className={classnames('controls-block__toolbar', { 'controls-block__toolbar-produce': radioButtonBottom })}>
                   <Toolbar
@@ -375,7 +375,7 @@ const Home = observer(() => {
                 )}
               </div>
             </div>
-            <div className={classnames('controls__canvas', { hidden: !isCanvasPresent })} style={{ width: '30%' }}>
+            <div className={classnames('controls__canvas', { hidden: !isCanvasPresent })} style={{ width: '40%' }}>
               <Canvas />
             </div>
           </Grid>
