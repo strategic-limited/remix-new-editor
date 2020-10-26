@@ -24,7 +24,7 @@ export default class MultiselectStore {
 
   @observable emptyCollections = true;
 
-  @observable arrayOfSelectedId = [];
+  @observable selectedItemsId = [];
 
   setOptions = async (item, type) => {
     switch (type) {
@@ -64,15 +64,15 @@ export default class MultiselectStore {
     this.addToArrayId(item._id);
   };
 
-  addToArrayId = (id) => this.arrayOfSelectedId.push(id);
+  addToArrayId = (id) => this.selectedItemsId.push(id);
 
-  deleteFromArrayId = (id) => (this.arrayOfSelectedId.filter(item => item !== id));
+  deleteFromArrayId = (id) => (this.selectedItemsId.filter(item => item !== id));
 
   @action
   getElementsWithNewOptions = (kind, end = 0, track) => {
     const mapKey = maps[kind];
     const selectedCollection = this[mapKey];
-    const elemets = [];
+    const elements = [];
     selectedCollection.forEach((item) => {
       if (item.hasError) {
         return showError(`This element ${item.title} has not been added!`);
@@ -90,9 +90,9 @@ export default class MultiselectStore {
       newEnd = newEnd * SANTISECOND >= MAX_DURATION ? MAX_DURATION : newEnd;
       item.end = newEnd;
       ({ end } = item);
-      elemets.push(item);
+      elements.push(item);
     });
-    return elemets;
+    return elements;
   };
 
   @action
@@ -104,7 +104,7 @@ export default class MultiselectStore {
     }
     currentMap.delete(item._id || item.id || item.source);
     this.emptyCollections = this.isCollectionsEmpty();
-    this.arrayOfSelectedId = this.deleteFromArrayId(item._id || item.id || item.source);
+    this.selectedItemsId = this.deleteFromArrayId(item._id || item.id || item.source);
   };
 
   @action
@@ -122,7 +122,7 @@ export default class MultiselectStore {
     this.selectedImages.clear();
     this.selectedVideos.clear();
     this.selectedAudios.clear();
-    this.arrayOfSelectedId = [];
+    this.selectedItemsId = [];
     this.emptyCollections = true;
   };
 

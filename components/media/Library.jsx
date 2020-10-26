@@ -56,7 +56,7 @@ const Library = observer((props) => {
     clearAllSelectedItems,
     addAllSelectedItems,
     emptyCollections,
-    arrayOfSelectedId,
+    selectedItemsId,
   } = multiSelectStore;
 
   const {
@@ -133,7 +133,7 @@ const Library = observer((props) => {
   const isVideoTab = React.useMemo(() => activeTab === LIBRARY_TABS.VIDEO, [activeTab]);
 
   const itemsWithSelect = React.useMemo(() => {
-    if (arrayOfSelectedId) {
+    if (selectedItemsId) {
       const newArr = items.map(item => {
         if (isItemPresent(item)) {
           item.selected = true;
@@ -146,7 +146,7 @@ const Library = observer((props) => {
     } else {
       return items;
     }
-  }, [arrayOfSelectedId.length][items]);
+  }, [selectedItemsId.length, items]);
 
   const showed360 = React.useMemo(() => video360Enabled && isVideoTab,
     [video360Enabled, isVideoTab]);
@@ -438,7 +438,6 @@ const Library = observer((props) => {
   //   }
   // };
 
-  // eslint-disable-next-line no-unused-vars
   const toogleSelectItem = (item) => {
     if (isItemPresent(item)) {
       deleteSelectedElement(item);
@@ -491,7 +490,6 @@ const Library = observer((props) => {
     setActiveItem(item);
   };
 
-  // eslint-disable-next-line no-unused-vars
   const addSelectedElements = async () => {
     setIsLoading(true);
     setIsInitialLoading(true);
@@ -506,7 +504,6 @@ const Library = observer((props) => {
     }
   };
 
-  // eslint-disable-next-line no-unused-vars
   const onDelete = (id) => {
     const newArr = items.filter(item => item._id !== id);
     setLibraryItemsForDelete(id);
@@ -585,7 +582,6 @@ const Library = observer((props) => {
       return tabItems[activeTab].label.slice(0, -1).toLowerCase();
     }
   };
-  console.log('render');
   return (
     <div className={classnames('library', `library-${activeTab.toLowerCase()}`, { 'big-window': !isTimelineOpen })}>
       <Tabs setActiveTab={updateActiveTab} activeTab={activeTab} />
