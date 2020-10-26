@@ -87,7 +87,7 @@
 }
 
 .library__body {
-  @include tiny-scrollbar();
+  @include tiny-scrollbar($thumbWidth: 0px);
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -432,10 +432,10 @@ button.library__tab {
 }
 
 .library__item {
-  width: 15%;
+  width: 18%;
   position: relative;
   overflow: hidden;
-  margin: 0 5.7% 2% 0;
+  margin: 0 2% 2% 0;
   border-radius: 15px;
   border: 2px solid $media-library-color;
 
@@ -834,17 +834,9 @@ button.library__tab {
   }
 }
 
-@media (min-width: $lg + 1px) and (max-width: $xl) {
-  .library__item {
-    &:nth-child(4n + 4) {
-      margin-right: 2.2% !important;
-    }
-  }
-}
-
 @media screen and (max-width: $xl) {
   .library__item {
-    width: 20%;
+    width: 24%;
   }
 
   .library-voice-filter__cell {
@@ -858,14 +850,6 @@ button.library__tab {
   .library-voice-filter__types {
     label {
       width: 100%;
-    }
-  }
-}
-
-@media screen and (min-width: $xl + 1px) {
-  .library__item {
-    &:nth-child(5n + 5) {
-      margin-right: 2.2%;
     }
   }
 }
@@ -909,11 +893,7 @@ button.library__tab {
 
 @media screen and (max-width: $lg) {
   .library__item {
-    width: 28.8%;
-
-    &:nth-child(3n + 3) {
-      margin-right: 2.2% !important;
-    }
+    width: 31%;
   }
   .library__row-second {
     max-height: 50rem;
