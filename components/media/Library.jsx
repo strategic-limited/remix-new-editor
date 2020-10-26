@@ -15,7 +15,7 @@ import {
   resourcesWithValidation,
 } from '../../lib/constants/library';
 import { LOADING_COLOR, WINDOW_TYPES } from '../../lib/constants/ui';
-import mediaConstants, { ASSET_TYPES } from '../../lib/constants/media';
+import { ASSET_TYPES } from '../../lib/constants/media';
 import { MEDIA_TYPES } from '../../lib/constants/popcorn';
 // import { URL_RULE } from '../../lib/constants/regExps';
 // import { TYPES } from '../../lib/constants/validator';
@@ -41,10 +41,11 @@ import withModal from '../hoc/withValidation';
 import Is360 from '../settings/video-settings/components/Is360';
 // import LibraryVoiceFilter from '../common/library/LibraryVoiceFilter';
 // import FormTextField from '../form/FormTextField';
-
+import FormTextField from '../form/FormTextField';
+import doubleArrowIcon from '../../public/static/svgImages/common/arrow-down.svg';
 
 const Library = observer((props) => {
-  const { checkValue, setError } = props;
+  const { setError } = props;
   const uiStore = useUIStore();
   const projectStore = useProjectStore();
   const userStore = useUserStore();
@@ -384,15 +385,15 @@ const Library = observer((props) => {
     }
   };
 
-  const onEnter = (url) => {
-    if (url && !URL_RULE.test(url)) {
-      url = `${window.location.protocol}//${url}`;
-    }
-    const err = checkValue(url, { type: TYPES.URL, isRequired: true });
-    if (!err) {
-      return onSelect({ url, is360 });
-    }
-  };
+  // const onEnter = (url) => {
+  //   if (url && !URL_RULE.test(url)) {
+  //     url = `${window.location.protocol}//${url}`;
+  //   }
+  //   const err = checkValue(url, { type: TYPES.URL, isRequired: true });
+  //   if (!err) {
+  //     return onSelect({ url, is360 });
+  //   }
+  // };
 
   const onKeyEnter = async (key = '') => {
     listProviders[activeBtn].apiKey = key || userValidationKey;
@@ -416,12 +417,6 @@ const Library = observer((props) => {
     }
   };
 
-  const { getInputProps } = useDropzone({
-    accept: mediaConstants.ACCEPTED_MEDIA_TYPES,
-    onDrop,
-    disabled: false,
-  });
-
   // === Drag and Drop ===
 
   const handleSearch = (e) => {
@@ -430,11 +425,11 @@ const Library = observer((props) => {
     }
   };
 
-  const handleSetFocus = () => {
-    if (inputRef.current) {
-      inputRef.current.focus();
-    }
-  };
+  // const handleSetFocus = () => {
+  //   if (inputRef.current) {
+  //     inputRef.current.focus();
+  //   }
+  // };
 
   const onSelect = async (item) => {
     if (isLoading) {
@@ -581,30 +576,30 @@ const Library = observer((props) => {
           </div>
           {needValidation
           && (isValidationInputHidden
-              ? (
-                <SVGInline
-                  className="verify-key-button"
-                  svg={doubleArrowIcon}
-                  component="button"
-                  onClick={() => setValidationInputHidden(false)}
+            ? (
+              <SVGInline
+                className="verify-key-button"
+                svg={doubleArrowIcon}
+                component="button"
+                onClick={() => setValidationInputHidden(false)}
+              />
+            )
+            : (
+              <div>
+                <FormTextField
+                  value={userValidationKey}
+                  onEnter={onKeyEnter}
+                  onChange={setUserValidationKey}
+                  placeholder={`Enter your ${activeBtn === LIBRARY_KEYS.DROPMOCK ? 'DropMock Fusion' : 'TxtVideo'} key here and press return`}
                 />
-              )
-              : (
-                <div>
-                  <FormTextField
-                    value={userValidationKey}
-                    onEnter={onKeyEnter}
-                    onChange={setUserValidationKey}
-                    placeholder={`Enter your ${activeBtn === LIBRARY_KEYS.DROPMOCK ? 'DropMock Fusion' : 'TxtVideo'} key here and press return`}
-                  />
-                  <button
-                    className="library-voice-filter__btn"
-                    onClick={() => verifyKey(userValidationKey)}
-                  >
+                <button
+                  className="library-voice-filter__btn"
+                  onClick={() => verifyKey(userValidationKey)}
+                >
                     verify
-                  </button>
-                </div>
-              )
+                </button>
+              </div>
+            )
           )}
           <div
             className={classnames(
@@ -660,7 +655,7 @@ const Library = observer((props) => {
                 color={LOADING_COLOR}
               />
             </div>
-          ) : (activeDropMockTab && (
+          ) : (activeSecureTab && (
             <LibraryContent
               activeItem={activeItem}
               items={items}
