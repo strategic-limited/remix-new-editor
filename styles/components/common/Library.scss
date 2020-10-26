@@ -440,13 +440,20 @@ button.library__tab {
 }
 
 .library__item {
-  width: 18%;
-  height: 10rem;
+  width: 15%;
   position: relative;
   overflow: hidden;
-  margin: 0 2% 2% 0;
+  margin: 0 5.7% 2% 0;
   border-radius: 15px;
   border: 2px solid $media-library-color;
+
+  &:nth-child(5n + 5) {
+    margin-right: 2.2%;
+  }
+
+  &:after {
+    padding-top: 57%;
+  }
 
   &:before {
     content:'';
