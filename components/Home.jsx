@@ -120,8 +120,6 @@ const Home = observer(() => {
     radioButtonBottom,
     openMediaButton,
     isTimelineOpen,
-    canvasWidth,
-    toolsWidth,
     setListBuilder,
     openCTA,
     openTextToSpeech,
@@ -357,7 +355,7 @@ const Home = observer(() => {
           { isLoading ? <div className="hover-loading" /> : null }
           <Loader isLoading={isLoading} />
           <Grid container className="controls">
-            <div className={classnames('controls-block', { 'controls-block-library': !isCanvasPresent })} style={{width: radioButtonBottom ? '70%' : 'auto'}}>
+            <div className={classnames('controls-block', { 'controls-block-library': !isCanvasPresent })} style={{ width: radioButtonBottom ? '70%' : 'auto' }}>
               <div className="controls-block__sidebar">
                 <div className="controls-block__toolbar">
                   <Toolbar

@@ -1,4 +1,4 @@
-import { observable, action, reaction, computed } from 'mobx';
+import { observable, action, reaction } from 'mobx';
 import { WINDOW_TYPES, TOOLBARS } from '../../lib/constants/ui';
 import { POPCORN_ELEMENT_TYPES } from '../../lib/constants/popcorn';
 
@@ -202,39 +202,6 @@ export default class UIStore {
   toggleVisibleCanvas = (value = true) => {
     this.isCanvasPresent = value;
   };
-
-  @computed
-  get canvasWidth() {
-    if (this.checkboxRight && !this.checkboxLeft) {
-      return 7;
-    }
-    if (this.isExpand) {
-      return 11;
-    } else if (!this.checkboxRight && this.checkboxLeft && !this.radioButtonBottom) {
-      return 9;
-    } else if ((this.checkboxRight && this.checkboxLeft) || this.radioButtonBottom) {
-      return 5;
-    } else {
-      return 5;
-    }
-  }
-
-  @computed
-  get toolsWidth() {
-    if (this.checkboxRight && !this.checkboxLeft) {
-      return 5;
-    }
-
-    if (this.isExpand) {
-      return 1;
-    } else if (!this.checkboxRight && this.checkboxLeft && !this.radioButtonBottom) {
-      return 3;
-    } else if ((this.checkboxRight && this.checkboxLeft) || this.radioButtonBottom) {
-      return 7;
-    } else {
-      return 7;
-    }
-  }
 
   @action
   openMediaButton = (type) => {
