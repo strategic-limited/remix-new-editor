@@ -99,7 +99,7 @@ const Library = observer((props) => {
   const [items, setItems] = useState([]);
   const [uploadedItems, setUploadedItems] = useState([]);
 
-  const [volume, setVolume] = useState(72);
+  // const [volume, setVolume] = useState(72);
   const [activeItem, setActiveItem] = useState(null);
 
   const inputRef = useRef();
@@ -507,20 +507,13 @@ const Library = observer((props) => {
           audioActiveItem = activeBtn;
         }
         return (
-          <div style={{ display: 'none' }} className="library__audio-toolbar">
-            <ProviderList
-              activeItem={audioActiveItem}
-              title={Object.keys(tabItems).length ? tabItems[activeTab].find : ''}
-              userContentTitle={tabItems[activeTab].label}
-              handleButtonClick={handleButtonClick}
-              list={listProviders}
-            />
-            <AudioControls
-              selected={audioActiveItem}
-              volume={volume}
-              setVolume={setVolume}
-            />
-          </div>
+          <ProviderList
+            activeItem={audioActiveItem}
+            title={Object.keys(tabItems).length ? tabItems[activeTab].find : ''}
+            userContentTitle={tabItems[activeTab].label}
+            handleButtonClick={handleButtonClick}
+            list={listProviders}
+          />
         );
       }
       default: return (
@@ -534,7 +527,7 @@ const Library = observer((props) => {
         />
       );
     }
-  }, [activeTab, activeBtn, volume, activeItem, listProviders, isLoading]);
+  }, [activeTab, activeBtn, activeItem, listProviders, isLoading]);
 
   // const openVoiceWindow = () => {
   //   openTextToSpeech(WINDOW_TYPES.TEXT_TO_SPEECH);
@@ -601,25 +594,11 @@ const Library = observer((props) => {
               </div>
             )
           )}
-          <div
-            className={classnames(
-              'library__block',
-              {
-                'library__block-music': activeTab.toLowerCase() === ASSET_TYPES.AUDIO,
-              },
-            )}
-          >
+          <div className="library__block">
             {renderSidebar()}
             {!needValidation && (
               <>
-                <div
-                  className={classnames(
-                    'library__search-box',
-                    {
-                      'library__search-box-music': activeTab.toLowerCase() === ASSET_TYPES.AUDIO,
-                    },
-                  )}
-                >
+                <div className="library__search-box">
                   <input
                     className="library__search"
                     type="text"
@@ -640,7 +619,7 @@ const Library = observer((props) => {
                     className="flex-end is-360"
                     showHint
                   />
-                ) : activeTab.toLowerCase() !== ASSET_TYPES.AUDIO && <div className="library__search-box-dummy" />}
+                ) : <div className="library__search-box-dummy" />}
               </>
             )}
           </div>

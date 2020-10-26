@@ -218,6 +218,7 @@ const LibraryContent = observer((props) => {
                 <SVGInline
                   className="library__item-icon"
                   svg={tabItems[activeTab].icon}
+                  component="div"
                 />
                 <span>{item.name || getTitle(item)}</span>
                 {activeTab === LIBRARY_TABS.VIDEO ? (

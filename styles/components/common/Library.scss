@@ -58,10 +58,6 @@
         flex: 3;
       }
 
-      .library__block--title {
-        display: none;
-      }
-
       .library__btn-item {
         width: 100%;
       }
@@ -112,10 +108,6 @@
 
   &-no360 {
     justify-content: flex-start;
-  }
-
-  &-music {
-    justify-content: center;
   }
 
   &-sidebar {
@@ -186,17 +178,17 @@ button.library__tab {
   justify-content: center;
   align-items: center;
   flex-direction: column;
-  padding: 1rem;
+  padding: 0 1rem;
   flex: 1;
   font-size: 12px;
   color: $media-library-color;
-  border-bottom: 0.5rem solid $block-dark;
+  border-bottom: 5px solid $block-dark;
   transition: all ease-out 250ms;
-  min-height: 7em;
+  height: 3.75rem;
 
   &-active {
     color: $white;
-    border-bottom: 0.5rem solid $secondary-color;
+    border-bottom: 5px solid $secondary-color;
     transition: all ease-out 250ms;
   }
 }
@@ -204,7 +196,7 @@ button.library__tab {
 .tab-icon {
   @include reset-button;
   width: 1.6em;
-  margin-bottom: 5px;
+  margin-bottom: 2.5px;
 
   svg path {
     stroke: $media-library-color;
@@ -447,18 +439,10 @@ button.library__tab {
   border-radius: 15px;
   border: 2px solid $media-library-color;
 
-  &:nth-child(5n + 5) {
-    margin-right: 2.2%;
-  }
-
-  &:after {
-    padding-top: 57%;
-  }
-
   &:before {
     content:'';
     display: block;
-    padding-bottom: 100%;
+    padding-bottom: 57%;
   }
 
   &-drop {
@@ -520,6 +504,7 @@ button.library__tab {
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      padding: 0 5px;
     }
   }
 
@@ -815,6 +800,8 @@ button.library__tab {
 
   .library__btn-item {
     width: 33%;
+    font-size: 12px;
+    font-weight: lighter !important;
   }
 
   .library__items {
@@ -830,8 +817,6 @@ button.library__tab {
 
 @media screen and (max-width: 1450px) {
   .library__item {
-    height: 7rem;
-
     &-drop-text {
       font-size: 12px;
     }
@@ -849,7 +834,19 @@ button.library__tab {
   }
 }
 
+@media (min-width: $lg + 1px) and (max-width: $xl) {
+  .library__item {
+    &:nth-child(4n + 4) {
+      margin-right: 2.2% !important;
+    }
+  }
+}
+
 @media screen and (max-width: $xl) {
+  .library__item {
+    width: 20%;
+  }
+
   .library-voice-filter__cell {
     width: 100%;
 
@@ -861,6 +858,14 @@ button.library__tab {
   .library-voice-filter__types {
     label {
       width: 100%;
+    }
+  }
+}
+
+@media screen and (min-width: $xl + 1px) {
+  .library__item {
+    &:nth-child(5n + 5) {
+      margin-right: 2.2%;
     }
   }
 }
@@ -903,6 +908,13 @@ button.library__tab {
 }
 
 @media screen and (max-width: $lg) {
+  .library__item {
+    width: 28.8%;
+
+    &:nth-child(3n + 3) {
+      margin-right: 2.2% !important;
+    }
+  }
   .library__row-second {
     max-height: 50rem;
   }
@@ -928,10 +940,6 @@ button.library__tab {
     }
   }
 
-  .library__item {
-    width: 23%;
-    height: 7rem;
-  }
 
   .library__add-file__container {
     flex-direction: column;
@@ -1002,10 +1010,6 @@ button.library__tab {
 }
 
 @media screen and (max-width: $md) {
-  .library__item {
-    width: 31%;
-    height: 7em;
-  }
   .library__btn-container {
     width: 11rem;
     min-width: 11rem;
