@@ -11,8 +11,8 @@ import { WARNINGS } from '../../../lib/constants/text-info';
 export default function InitialModalContent({ accept, decline }) {
   const [isWarningClosed, setWarning] = React.useState(false);
 
-  const isSafari = /constructor/i.test(window.HTMLElement)
-    || (!window.safari || (typeof window.safari !== 'undefined' && window.safari.pushNotification));
+  const ua = navigator.userAgent;
+  const isSafari = (ua.indexOf('Safari') !== -1 && ua.indexOf('Chrome') === -1);
 
   return (
     <>
