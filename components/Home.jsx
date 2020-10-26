@@ -366,8 +366,6 @@ const Home = observer(() => {
                 </div>
                 {checkboxRight && !radioButtonBottom && (
                   <div
-                    item
-                    xs={radioButtonBottom ? false : 6}
                     className="home__center"
                   >
                     <AnimatedWindow isOpen={checkboxRight}>
@@ -377,7 +375,7 @@ const Home = observer(() => {
                 )}
               </div>
             </div>
-            <div className={classnames('controls__canvas', { hidden: !isCanvasPresent })}>
+            <div className={classnames('controls__canvas', { hidden: !isCanvasPresent })} style={{ width: '30%' }}>
               <Canvas />
             </div>
           </Grid>
