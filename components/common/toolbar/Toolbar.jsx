@@ -41,13 +41,6 @@ const Toolbar = observer(({ items }) => {
   } = items.find(i => i.id === id) || {};
 
   const onClick = (label, func) => {
-    // if ((secondaryWindowType !== WINDOW_TYPES.TEXT_TO_SPEECH
-    //   && secondaryWindowType !== WINDOW_TYPES.IMAGE
-    //   && secondaryWindowType !== WINDOW_TYPES.VIDEO
-    // && secondaryWindowType !== WINDOW_TYPES.AUDIO) && !isCanvasPresent) {
-    //   toggleVisibleCanvas(true);
-    // }
-
     if ((secondaryWindowType !== WINDOW_TYPES.TEXT_TO_SPEECH && !isCanvasPresent)
       || label !== TOOLBARS.MEDIA) {
       toggleRightBlock(false);
