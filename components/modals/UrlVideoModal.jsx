@@ -1,9 +1,11 @@
 import React, { Fragment, useState } from 'react';
 import SVGInline from 'react-svg-inline';
+import classnames from 'classnames';
 
 import useProjectStore from '../hooks/useProjectStore';
 import useModalStore from '../hooks/useModalStore';
 
+import PropTypes from '../../lib/PropTypes';
 import * as VALIDATORS from '../../lib/validators';
 import { URL_RULE } from '../../lib/constants/regExps';
 import { TYPES } from '../../lib/constants/validator';
@@ -11,13 +13,15 @@ import { MEDIA_TYPES } from '../../lib/constants/popcorn';
 import { ASSET_TYPES } from '../../lib/constants/media';
 import { URL_VIDEO_MODAL } from '../../lib/constants/modals';
 
+import { LibrarySpinner } from '../media/Loader';
+import withValidation from '../hoc/withValidation';
+
 import linkIcon from '../../public/static/svgImages/link.svg';
 import socialImg from '../../public/static/svgImages/social-link-image.svg';
 
-const UrlVideoModal = () => {
+const UrlVideoModal = ({ setError }) => {
   const [currentValue, setCurrentValue] = useState('');
-  const [isLoading, setIsLoading] = useState('');
-  const [error, setError] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
 
   const { addElement } = useProjectStore();
   const { closeModal } = useModalStore();
@@ -33,11 +37,12 @@ const UrlVideoModal = () => {
     setIsLoading(true);
     try {
       await addElement(item);
-    } catch (e) {
-      setError(e.message);
-    } finally {
-      setIsLoading(false);
       closeModal(URL_VIDEO_MODAL);
+    } catch (e) {
+      if (setError) {
+        setError(e.message);
+      }
+      setIsLoading(false);
     }
   };
 
@@ -60,7 +65,7 @@ const UrlVideoModal = () => {
   };
 
   return (
-    <div className="url-video-modal__container">
+    <Fragment>
       <SVGInline
         className="url-video-modal__image"
         svg={socialImg}
@@ -82,13 +87,18 @@ const UrlVideoModal = () => {
         </div>
         <button
           onClick={onClick}
-          className="url-video-modal__btn"
+          className={classnames('url-video-modal__btn', { 'url-video-modal__btn-disabled': !currentValue })}
+          disabled={!currentValue}
         >
-          Add to timeline
+          {isLoading ? <LibrarySpinner /> : 'Add to timeline'}
         </button>
       </div>
-    </div>
+    </Fragment>
   );
 };
 
-export default UrlVideoModal;
+UrlVideoModal.propTypes = {
+  setError: PropTypes.func.isRequired,
+};
+
+export default withValidation(UrlVideoModal);
