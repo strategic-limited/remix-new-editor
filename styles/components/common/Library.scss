@@ -290,11 +290,14 @@ button.library__tab {
   justify-content: center;
   align-items: center;
   flex-direction: column;
+  position: relative;
 
   span {
     color: $dark-white;
     font-size: 12px;
     font-weight: lighter !important;
+    position: absolute;
+    bottom: -50%;
   }
 }
 
@@ -324,7 +327,6 @@ button.library__tab {
   padding: 0 2.5%;
   height: 43px;
   width: 100%;
-  margin-bottom: 10px;
 
   &-dummy {
     width: 5%;
