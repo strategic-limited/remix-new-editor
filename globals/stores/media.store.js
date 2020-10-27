@@ -10,7 +10,6 @@ import UnsplashProvider from '../../lib/utils/media/UnsplashProvider';
 import DropmockProvider from '../../lib/utils/media/DropmockProvider';
 import RemoteMediaProvider from '../../lib/utils/media/RemoteMediaProvider';
 import FreesoundProvider from '../../lib/utils/media/FreesoundProvider';
-import AudioblocksProvider from '../../lib/utils/media/AudioblocksProvider';
 import TxtVideoProvider from '../../lib/utils/media/TxtVideoProvider';
 
 import { ASSET_TYPES, REMOTE_ASSET_TYPES } from '../../lib/constants/media';
@@ -462,9 +461,6 @@ export default class Media extends BaseStore {
     if (this.userStore.isfeatureEnabled(FEATURES.FREESOUND_INTEGRATION)) {
       providersInfo[LIBRARY_KEYS.FREESOUND] = this.providersConfiguration[LIBRARY_KEYS.FREESOUND];
     }
-    if (this.userStore.isfeatureEnabled(FEATURES.AUDIOBLOCKS_INTEGRATION)) {
-      providersInfo[LIBRARY_KEYS.AUDIOBLOCKS] = this.providersConfiguration[LIBRARY_KEYS.AUDIOBLOCKS];
-    }
     return providersInfo;
   }
 
@@ -590,12 +586,6 @@ export default class Media extends BaseStore {
         [ASSET_TYPES.AUDIO]: new FreesoundProvider(
           ASSET_TYPES.AUDIO,
           this.providersConfiguration[LIBRARY_KEYS.FREESOUND],
-        ),
-      },
-      [LIBRARY_KEYS.AUDIOBLOCKS]: {
-        [ASSET_TYPES.AUDIO]: new AudioblocksProvider(
-          ASSET_TYPES.AUDIO,
-          this.providersConfiguration[LIBRARY_KEYS.AUDIOBLOCKS],
         ),
       },
     };
