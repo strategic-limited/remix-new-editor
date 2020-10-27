@@ -40,7 +40,6 @@ import withModal from '../hoc/withValidation';
 import Is360 from '../settings/video-settings/components/Is360';
 // import LibraryVoiceFilter from '../common/library/LibraryVoiceFilter';
 // import FormTextField from '../form/FormTextField';
-import FormTextField from '../form/FormTextField';
 import keyLock from '../../public/static/images/media/key-lock.svg';
 
 const Library = observer((props) => {
