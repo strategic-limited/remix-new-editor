@@ -5,7 +5,7 @@ import lottie from 'lottie-web';
 import useUserStore from '../../hooks/useUserStore';
 
 import PropTypes from '../../../lib/PropTypes';
-import { BASIC, ADVANCED, POPCORN_ELEMENT_TYPES } from '../../../lib/constants/popcorn';
+import { BASIC, ADVANCED, POPCORN_ELEMENT_TYPES, START } from '../../../lib/constants/popcorn';
 import LottieEditor from '../../common/LottieEditor';
 import Basic from '../default-tabs/Basic';
 import Advanced from './tabs/Advanced';
@@ -40,12 +40,20 @@ const JsonAnimation = observer(({ tab = BASIC, element, update, fields }) => {
 
   return (
     <div className="json-animation-form">
-      {(element && element.popcornOptions) && isSuperAdmin && (
+      {(element && element.popcornOptions) && isSuperAdmin ? (
         <Tab
           options={element.popcornOptions}
           element={element}
           onChange={handleChange}
           fields={fields}
+          update={update}
+        />
+      ) : (
+        <Tab
+          options={element.popcornOptions}
+          element={element}
+          onChange={handleChange}
+          fields={{ start: fields[START] }}
           update={update}
         />
       )}
