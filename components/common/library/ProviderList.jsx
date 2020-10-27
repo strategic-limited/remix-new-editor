@@ -5,6 +5,11 @@ import SVGInline from 'react-svg-inline';
 
 import PropTypes from '../../../lib/PropTypes';
 import { LIBRARY_KEYS, LIBRARY_TABS } from '../../../lib/constants/library';
+import { URL_VIDEO_MODAL } from '../../../lib/constants/modals';
+
+import useModalStore from '../../hooks/useModalStore';
+
+import addUrlIcon from '../../../public/static/svgImages/addurl.svg';
 
 const ProviderList = observer((props) => {
   const {
@@ -16,12 +21,18 @@ const ProviderList = observer((props) => {
     activeTab,
   } = props;
 
+  const { openModal } = useModalStore();
+
   const providerTitle = useMemo(() => {
     if (title) {
       return <p className="library__block--title">{title}</p>;
     }
     return null;
   }, [title]);
+
+  const openUrlModal = () => {
+    openModal(URL_VIDEO_MODAL);
+  };
 
   return (
     <div className="library__block-sidebar">
@@ -60,6 +71,20 @@ const ProviderList = observer((props) => {
               </p>
             </button>
           ))
+        }
+        {
+          activeTab === LIBRARY_TABS.VIDEO && (
+            <button
+              className="library__btn-item"
+              onClick={openUrlModal}
+            >
+              <SVGInline
+                className="library__icon-btn"
+                svg={addUrlIcon}
+              />
+              <p>Add URL...</p>
+            </button>
+          )
         }
       </div>
     </div>

@@ -1,0 +1,14 @@
+.url-video-modal {
+  width: 50rem;
+  max-width: 98%;
+  background: #0F0F13;
+  border: 1px solid #575773;
+  border-radius: 10px;
+
+  &__title {
+    font-weight: bold;
+    color: $white;
+    font-size: 1.125rem;
+    margin-bottom: 1.4rem;
+  }
+}
