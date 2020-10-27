@@ -278,13 +278,32 @@ button.library__tab {
   position: relative;
 }
 
+.library__search-container {
+  display: flex;
+  flex: 1;
+  justify-content: center;
+}
+
+.library__key-container {
+  width: 30%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+
+  span {
+    color: $dark-white;
+    font-size: 12px;
+    font-weight: lighter !important;
+  }
+}
+
 .library__search-box {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  flex: 1;
   margin: 0 3%;
-  max-width: 25rem;
+  width: 66%;
   padding: 8.5px 0.8rem;
   border: 1px solid $media-library-color;
   border-radius: 5px;
@@ -296,7 +315,19 @@ button.library__tab {
 
   &-music {
     margin-left: unset !important;
-    margin-top: 10px;
+    max-width: 28em;
+  }
+}
+
+.library__key-box {
+  @extend .library__search-box;
+  padding: 0 2.5%;
+  height: 43px;
+  width: 100%;
+  margin-bottom: 10px;
+
+  &-dummy {
+    width: 5%;
   }
 }
 
@@ -309,7 +340,7 @@ button.library__tab {
   border: none;
 
   &::placeholder {
-    color: $dark-white;
+    color: #9292B5;
   }
 
   &:focus ~ .library__placeholder {
@@ -326,6 +357,48 @@ button.library__tab {
       cursor: pointer;
     }
   }
+
+  &-unlock-icon {
+    margin-right: 7.5%;
+    width: 16px;
+    height: auto;
+  }
+
+  &-unlock-box {
+    display: flex;
+    align-items: center;
+    border-left: 1px solid $panel-dark;
+    height: 100%;
+    padding: 0 5% 0 7.5%;
+
+    &:hover {
+      cursor: pointer;
+      color: $secondary-color;
+    }
+  }
+}
+
+.btn-add {
+  background: none;
+  border: 1px solid $secondary-color;
+  text-transform: uppercase;
+  height: inherit;
+  font-size: 0.875rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: center;
+  padding: 13.5px 10px;
+  border-radius: 4px;
+  display: inline-block;
+  align-items: center;
+  justify-content: center;
+  outline: none;
+}
+
+.btn-add-disabled {
+  opacity: 0.2;
+  cursor: not-allowed;
 }
 
 .library__placeholder {
@@ -535,6 +608,10 @@ button.library__tab {
   &:hover .library__item-actions {
     opacity: 1;
   }
+}
+
+.library__item-selected {
+  border-color: $secondary-color
 }
 
 .library__item-audio-top {
@@ -971,6 +1048,10 @@ button.library__tab {
   }
   .library__btn-container {
     @include w100;
+  }
+  .library__search-container {
+    @include w100;
+    margin-bottom: 25px;
   }
   .library__search-box {
     @include w100;
