@@ -149,7 +149,7 @@
 .library__block--title {
   text-align: left;
   color: $white;
-  width: 100%;
+  width: 60%;
   padding-bottom: 1rem;
 }
 
@@ -630,7 +630,8 @@ button.library__tab {
 
 .library__item-audio-top {
   @extend .library__item-top;
-  height: 1.2rem;
+  height: 25%;
+  align-items: flex-start;
 }
 
 .library__item-actions {
@@ -698,19 +699,20 @@ button.library__tab {
 
 .library__item-select {
   @extend .library__item-delete;
-  background-color: $black !important;
+  background-color: rgba(25, 25, 25, 0.9) !important;
 }
 
 .library__item-audio-select {
-  @extend .library__item-select;
-  position: relative !important;
-  left: 8% !important;
-  top: 1rem;
+  @include reset-button;
+  position: relative;
+  padding: 8.5px;
+  background-color: rgba(25, 25, 25, 0.9);
+  border-radius: 5px;
 }
 
 .library__item-audio-delete {
   @extend .library__item-audio-select;
-  left: 2.2em !important;
+  background-color: $secondary-color;
 }
 
 .library__item-lock-icon {
