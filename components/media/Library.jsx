@@ -59,6 +59,7 @@ const Library = observer((props) => {
     addAllSelectedItems,
     emptyCollections,
     selectedItemsId,
+    removeSelectedVideosAfterReset,
   } = multiSelectStore;
 
   const {
@@ -605,6 +606,7 @@ const Library = observer((props) => {
   };
 
   const resetKeyInput = () => {
+    removeSelectedVideosAfterReset(activeBtn);
     setUserValidationKey('');
     setItems([]);
   };
