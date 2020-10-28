@@ -41,7 +41,7 @@ import useMultiSelectStore from '../hooks/useMultiSelectStore';
 import withModal from '../hoc/withValidation';
 import Is360 from '../settings/video-settings/components/Is360';
 // import LibraryVoiceFilter from '../common/library/LibraryVoiceFilter';
-import FormTextField from '../form/FormTextField';
+// import FormTextField from '../form/FormTextField';
 import keyLock from '../../public/static/images/media/key-lock.svg';
 
 const Library = observer((props) => {
@@ -56,7 +56,6 @@ const Library = observer((props) => {
     deleteSelectedElement,
     isItemPresent,
     clearAllSelectedItems,
-    clearSelectedVideoItemsId,
     addAllSelectedItems,
     emptyCollections,
     selectedItemsId,
@@ -89,7 +88,7 @@ const Library = observer((props) => {
     checkToken,
   } = useMediaStore();
 
-  const { video360Enabled, isSuperAdmin, getUserKey, updateUserKeys  } = userStore;
+  const { video360Enabled, isSuperAdmin, getUserKey, updateUserKeys } = userStore;
 
   // =============== STATE ===============
   const [userValidationKey, setUserValidationKey] = useState();
@@ -220,12 +219,10 @@ const Library = observer((props) => {
         setUserValidationKey('');
       }
     } else {
-      if (activeBtn || activeTab) {
-        if (libraryItemsForDelete.length) {
-          bulkDeleteItems();
-        } else {
-          fetchItems({ source: activeBtn });
-        }
+      if (libraryItemsForDelete.length) {
+        bulkDeleteItems();
+      } else {
+        fetchItems({ source: activeBtn });
       }
     }
   }, [needValidation, activeBtn]);

@@ -187,11 +187,11 @@ const LibraryContent = observer((props) => {
   };
 
   const generateLockedFiles = () => {
-    let items = [];
+    const dummyItems = [];
     const count = 15;
 
     for (let i = 0; i < count; i++) {
-      items.push(
+      dummyItems.push(
         <div className="library__item">
           <div className="library__item-lock-box">
             <SVGInline
@@ -215,7 +215,7 @@ const LibraryContent = observer((props) => {
       );
     }
 
-    return items;
+    return dummyItems;
   };
 
   return (
@@ -272,7 +272,7 @@ const LibraryContent = observer((props) => {
                   )}
                 </div>
               </div>
-              )) : null
+            )) : null
           }
           { hasMore && <Waypoint bottomOffset="3%" onEnter={uploadNewItems} /> }
         </>
