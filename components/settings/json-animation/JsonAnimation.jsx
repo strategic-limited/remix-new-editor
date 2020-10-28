@@ -38,22 +38,18 @@ const JsonAnimation = observer(({ tab = BASIC, element, update, fields }) => {
     update({ colors });
   };
 
+  const newFields = React.useMemo(() => (
+    isSuperAdmin ? fields : { start: fields.start }
+  ), []);
+
   return (
     <div className="json-animation-form">
-      {(element && element.popcornOptions) && isSuperAdmin ? (
+      {(element && element.popcornOptions) && (
         <Tab
           options={element.popcornOptions}
           element={element}
           onChange={handleChange}
-          fields={fields}
-          update={update}
-        />
-      ) : (
-        <Tab
-          options={element.popcornOptions}
-          element={element}
-          onChange={handleChange}
-          fields={{ start: fields[START] }}
+          fields={newFields}
           update={update}
         />
       )}
