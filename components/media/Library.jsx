@@ -218,12 +218,10 @@ const Library = observer((props) => {
       } else {
         setUserValidationKey('');
       }
+    } else if (libraryItemsForDelete.length) {
+      bulkDeleteItems();
     } else {
-      if (libraryItemsForDelete.length) {
-        bulkDeleteItems();
-      } else {
-        fetchItems({ source: activeBtn });
-      }
+      fetchItems({ source: activeBtn });
     }
   }, [needValidation, activeBtn]);
 
@@ -436,7 +434,7 @@ const Library = observer((props) => {
 
     if (await checkToken(activeBtn)) {
       await Bb.all([
-        fetchItems({source: activeBtn}),
+        fetchItems({ source: activeBtn }),
         updateUserKeys(activeBtn, key || userValidationKey),
       ]);
     } else {
