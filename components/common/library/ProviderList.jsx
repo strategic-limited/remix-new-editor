@@ -41,17 +41,11 @@ const ProviderList = observer((props) => {
     openModal(URL_VIDEO_MODAL);
   };
 
-  const isEnabledAddUrl = useMemo(() => {
-    if (activeTab === LIBRARY_TABS.VIDEO
+  const isEnabledAddUrl = useMemo(() => !!(activeTab === LIBRARY_TABS.VIDEO
       && (revolutionAdvancedOptInEnabled
         || basicMediaSupportEnabled
         || video360Enabled
-        || op360Enabled)) {
-      return true;
-    } else {
-      return false;
-    }
-  }, [
+        || op360Enabled)), [
     activeTab,
     revolutionAdvancedOptInEnabled,
     basicMediaSupportEnabled,
