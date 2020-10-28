@@ -8,6 +8,7 @@ import { LIBRARY_KEYS, LIBRARY_TABS } from '../../../lib/constants/library';
 import { URL_VIDEO_MODAL } from '../../../lib/constants/modals';
 
 import useModalStore from '../../hooks/useModalStore';
+import useUserStore from '../../hooks/useUserStore';
 
 import addUrlIcon from '../../../public/static/svgImages/addurl.svg';
 
@@ -22,6 +23,12 @@ const ProviderList = observer((props) => {
   } = props;
 
   const { openModal } = useModalStore();
+  const {
+    revolutionAdvancedOptInEnabled,
+    basicMediaSupportEnabled,
+    video360Enabled,
+    op360Enabled,
+  } = useUserStore();
 
   const providerTitle = useMemo(() => {
     if (title) {
@@ -33,6 +40,24 @@ const ProviderList = observer((props) => {
   const openUrlModal = () => {
     openModal(URL_VIDEO_MODAL);
   };
+
+  const isEnabledAddUrl = useMemo(() => {
+    if (activeTab === LIBRARY_TABS.VIDEO
+      && (revolutionAdvancedOptInEnabled
+        || basicMediaSupportEnabled
+        || video360Enabled
+        || op360Enabled)) {
+      return true;
+    } else {
+      return false;
+    }
+  }, [
+    activeTab,
+    revolutionAdvancedOptInEnabled,
+    basicMediaSupportEnabled,
+    video360Enabled,
+    op360Enabled,
+  ]);
 
   return (
     <div className="library__block-sidebar">
@@ -73,7 +98,7 @@ const ProviderList = observer((props) => {
           ))
         }
         {
-          activeTab === LIBRARY_TABS.VIDEO && (
+          isEnabledAddUrl && (
             <button
               className="library__btn-item"
               onClick={openUrlModal}
