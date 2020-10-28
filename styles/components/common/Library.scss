@@ -285,7 +285,7 @@ button.library__tab {
 }
 
 .library__key-container {
-  width: 30%;
+  width: 40%;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -324,12 +324,12 @@ button.library__tab {
 
 .library__key-box {
   @extend .library__search-box;
-  padding: 0 2.5%;
+  padding: 0 0 0 2.5%;
   height: 43px;
   width: 100%;
 
   &-dummy {
-    width: 5%;
+    width: 10%;
   }
 }
 
@@ -361,17 +361,18 @@ button.library__tab {
   }
 
   &-unlock-icon {
-    margin-right: 7.5%;
+    margin-right: 3%;
     width: 16px;
     height: auto;
   }
 
   &-unlock-box {
+    @include reset-button;
     display: flex;
     align-items: center;
     border-left: 1px solid $panel-dark;
     height: 100%;
-    padding: 0 5% 0 7.5%;
+    width: 7.5rem;
 
     &:hover {
       cursor: pointer;
@@ -539,6 +540,17 @@ button.library__tab {
     flex-direction: column;
   }
 
+  &-lock-box {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: $scrollbarColor;
+    position: absolute;
+    top: 0;
+  }
+
   &-drop-text {
     margin: 0 !important;
     color: $dark-white;
@@ -637,6 +649,26 @@ button.library__tab {
   transition: 0.3s all;
 }
 
+.library__item-unlock-action {
+  @extend .library__item-actions;
+  justify-content: center;
+  background-color: #2D2D3B;
+}
+
+.library__item-unlock {
+  @include reset-button;
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  width: 5.7rem;
+  height: 24px;
+  border: 1px solid $border-color;
+  color: $border-color !important;
+  text-transform: uppercase;
+  border-radius: 3px;
+  padding: 5px;
+}
+
 .library__item-use {
   @include reset-button;
   height: 1.7em;
@@ -679,6 +711,23 @@ button.library__tab {
 .library__item-audio-delete {
   @extend .library__item-audio-select;
   left: 2.2em !important;
+}
+
+.library__item-lock-icon {
+  width: 10%;
+  height: auto;
+
+  svg path {
+    fill: $media-library-color;
+  }
+
+  &-button {
+    width: 13%;
+
+    svg path {
+      fill: $media-library-color;
+    }
+  }
 }
 
 .library__item-top-icon {
@@ -1043,6 +1092,13 @@ button.library__tab {
   @mixin w100 {
     width: 100%;
     max-width: none;
+  }
+  .library__key-container {
+    @include w100;
+
+    span {
+      bottom: 10%;
+    }
   }
   .library__block-sidebar {
     @include w100;

@@ -56,6 +56,7 @@ const Library = observer((props) => {
     deleteSelectedElement,
     isItemPresent,
     clearAllSelectedItems,
+    clearSelectedVideoItemsId,
     addAllSelectedItems,
     emptyCollections,
     selectedItemsId,
@@ -91,9 +92,7 @@ const Library = observer((props) => {
   const { video360Enabled, isSuperAdmin, getUserKey, updateUserKeys  } = userStore;
 
   // =============== STATE ===============
-  const [isValidationInputHidden, setValidationInputHidden] = useState(true);
   const [userValidationKey, setUserValidationKey] = useState();
-  const [preKeySecure, setPreKeySecure] = useState();
 
   const [query, setQuery] = useState('');
 
@@ -106,6 +105,7 @@ const Library = observer((props) => {
   const [isInitialLoading, setIsInitialLoading] = useState(true);
   const [isDisabledUpload, setIsDisabledUpload] = useState(false);
   const [is360, set360] = useState(false);
+  const [isKeyLoading, setIsKeyLoading] = useState(false);
 
   const [items, setItems] = useState([]);
   const [uploadedItems, setUploadedItems] = useState([]);
@@ -114,6 +114,7 @@ const Library = observer((props) => {
   const [activeItem, setActiveItem] = useState(null);
 
   const inputRef = useRef();
+  const keyRef = useRef();
   const addFileInputRef = useRef();
 
   // =============== STATE ===============
@@ -201,8 +202,8 @@ const Library = observer((props) => {
     [activeTab, activeBtn]);
 
   const activeSecureTab = React.useMemo(
-    () => !!((needValidation && preKeySecure) || !needValidation),
-    [needValidation, preKeySecure]);
+    () => !!((needValidation) || !needValidation),
+    [needValidation]);
 
   useEffect(() => {
     let validationKey = getUserKey(activeBtn);
@@ -212,13 +213,19 @@ const Library = observer((props) => {
         setUserValidationKey(listProviders[activeBtn].apiKey);
         onKeyEnter(listProviders[activeBtn].apiKey);
       } else if (validationKey) {
-        setValidationInputHidden(true);
         validationKey = getUserKey(activeBtn);
         setUserValidationKey(validationKey);
         onKeyEnter(validationKey);
       } else {
-        setValidationInputHidden(false);
         setUserValidationKey('');
+      }
+    } else {
+      if (activeBtn || activeTab) {
+        if (libraryItemsForDelete.length) {
+          bulkDeleteItems();
+        } else {
+          fetchItems({ source: activeBtn });
+        }
       }
     }
   }, [needValidation, activeBtn]);
@@ -423,24 +430,26 @@ const Library = observer((props) => {
 
   const onKeyEnter = async (key = '') => {
     listProviders[activeBtn].apiKey = key || userValidationKey;
-    setPreKeySecure(key || userValidationKey);
     await fetchItems({ source: activeBtn });
   };
+
   const verifyKey = async (key = '') => {
     listProviders[activeBtn].apiKey = key || userValidationKey;
-    setPreKeySecure(key || userValidationKey);
+    setIsKeyLoading(true);
 
     if (await checkToken(activeBtn)) {
       await Bb.all([
         fetchItems({source: activeBtn}),
         updateUserKeys(activeBtn, key || userValidationKey),
       ]);
-      setValidationInputHidden(true);
     } else {
-      await showError(`WRONG CREDENTIALS: ${activeBtn === LIBRARY_KEYS.DROPMOCK
+      showError(`WRONG CREDENTIALS: ${activeBtn === LIBRARY_KEYS.DROPMOCK
         ? 'Looks like Your DropMock Fusion key is invalid'
         : 'Looks like Your TxtVideo key is invalid'}`);
+      setItems([]);
     }
+
+    setIsKeyLoading(false);
   };
 
   // const { getInputProps } = useDropzone({
@@ -600,6 +609,11 @@ const Library = observer((props) => {
     }
   };
 
+  const resetKeyInput = () => {
+    setUserValidationKey('');
+    setItems([]);
+  };
+
   return (
     <div className={classnames('library', `library-${activeTab.toLowerCase()}`, { 'big-window': !isTimelineOpen })}>
       <Tabs setActiveTab={updateActiveTab} activeTab={activeTab} />
@@ -628,7 +642,7 @@ const Library = observer((props) => {
           </div>
           <div className="library__block">
             {renderSidebar()}
-            {activeBtn !== LIBRARY_KEYS.DROPMOCK ? (
+            {!needValidation ? (
               <>
                 <div className="library__search-box">
                   <input
@@ -673,16 +687,34 @@ const Library = observer((props) => {
                       className="library__search"
                       type="text"
                       value={userValidationKey}
-                      ref={inputRef}
-                      onChange={setUserValidationKey}
-                      onKeyDown={onKeyEnter}
+                      onChange={(event) => setUserValidationKey(event.target.value)}
                       placeholder="Paste the API key"
+                      disabled={items.length}
+                      ref={keyRef}
                     />
-                    <div onClick={() => verifyKey(userValidationKey)} className="library__search-unlock-box">
-                      UNLOCK
-                    </div>
+                    {items.length ? (
+                      <button
+                        disabled={isKeyLoading}
+                        onClick={() => resetKeyInput()}
+                        className="library__search-unlock-box"
+                      >
+                        RESET
+                      </button>
+                    ) : (
+                      <button
+                        disabled={isKeyLoading}
+                        onClick={() => verifyKey(userValidationKey)}
+                        className="library__search-unlock-box"
+                      >
+                        { isKeyLoading ? <LibrarySpinner /> : 'UNLOCK'}
+                      </button>
+                    )}
                   </div>
-                  <span>To unlock this library, you need to enter a custom key.</span>
+                  {items.length ? (
+                    <span>Press Reset button to clear the key.</span>
+                  ) : (
+                    <span>To unlock this library, you need to enter a custom key.</span>
+                  )}
                 </div>
                 <button
                   className={classnames('btn-add', { 'btn-add-disabled': emptyCollections })}
@@ -708,6 +740,8 @@ const Library = observer((props) => {
             </div>
           ) : (activeSecureTab && (
             <LibraryContent
+              keyRef={keyRef}
+              needValidation={needValidation}
               activeItem={activeItem}
               items={itemsWithSelect}
               onToggleSelect={toogleSelectItem}
