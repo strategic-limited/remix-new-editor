@@ -20,9 +20,9 @@ const Basic = ({ values, fields, element, onChange }) => {
   const pluginType = useMemo(() => values.actionType, [values.actionType]);
 
   const pluginTitle = useMemo(() => (
-    FB_PLUGINS[values.actionType] && FB_PLUGINS[values.actionType].title
-      ? FB_PLUGINS[values.actionType].title : FB_PLUGINS[pluginType].title
-  ), [FB_PLUGINS[values.actionType]]);
+    FB_PLUGINS[pluginType] && FB_PLUGINS[pluginType].title
+      ? FB_PLUGINS[pluginType].title : null
+  ), [pluginType]);
 
   const removeBackground = useCallback(() => {
     onChange({ background: 'rgb(255, 255, 255, 0)' });
