@@ -10,7 +10,6 @@ import { ASSET_TYPES } from '../../lib/constants/media';
 import { GOOGLE_MAP_VALUES } from '../../lib/constants/googleMap';
 
 import {
-  NO_SETTINGS_ELEMENT_TYPES,
   SEQUENCER,
   POPCORN_ELEMENT_TYPES,
   CARET_NAMES,
@@ -104,9 +103,7 @@ export default class ProjectStore extends BaseStore {
                 }
 
                 if (this.activeElementId !== id) {
-                  if (this.isElementWithSettings(element.type)) {
-                    this.editElement(id);
-                  }
+                  this.editElement(id);
                 }
               }
             }
@@ -349,8 +346,6 @@ export default class ProjectStore extends BaseStore {
     }
     return options;
   };
-
-  isElementWithSettings = (type) => !NO_SETTINGS_ELEMENT_TYPES.some(e => e === type);
 
   @action
   createRetargetForm = (noUndo, kind) => {
@@ -1752,11 +1747,7 @@ export default class ProjectStore extends BaseStore {
     // update timeline
     this.elements = [element, ...this.elements];
 
-    if (this.isElementWithSettings(element.type)) {
-      this.editElement(element.id);
-    } else {
-      this.releaseElement();
-    }
+    this.editElement(element.id);
   };
 
   // analog for addLayer
