@@ -97,7 +97,8 @@ const TextToSpeech = observer(() => {
 
   const quantify = () => {
     getTextSpeechSymbols()
-      .then(value => setSymbols(+value))
+      // .then(value => setSymbols(+value))
+      .then(value => setSymbols(200))
       .catch(() => showError(ERROR_TEXT_SYMBOLS.title));
   };
 
@@ -238,12 +239,16 @@ const TextToSpeech = observer(() => {
   const isPersonalizeText = useMemo(() => valueTextarea && unwrapTokens(valueTextarea).indexOf('{{') !== -1, [valueTextarea]);
 
   const isDisabledButton = useMemo(() => {
+    if (!symbols) {
+      return true;
+    }
+
     if (isPersonalizeText) {
       return !fallbackValue;
     } else {
       return !valueTextarea;
     }
-  }, [valueTextarea, fallbackValue, isPersonalizeText]);
+  }, [valueTextarea, fallbackValue, isPersonalizeText, symbols]);
 
   const maxTextSymbols = useMemo(() => {
     const value = isPersonalizeText ? maxSymbols.personalized : maxSymbols.text;
@@ -271,8 +276,8 @@ const TextToSpeech = observer(() => {
     if (!symbols) {
       return true;
     }
-    return getValueLength(valueTextarea) >= maxSymbols.personalized;
-  }, [valueTextarea, symbols]);
+    return getValueLength(valueTextarea) >= maxTextSymbols;
+  }, [valueTextarea, symbols, maxTextSymbols]);
 
   const onAddTextToken = useCallback((token) => {
     if (disabledPersonalizedVoice) {
@@ -420,6 +425,7 @@ const TextToSpeech = observer(() => {
             updateCaret={(value) => setCaret(value.caretOffset)}
             maxTextSymbols={maxTextSymbols}
             symbolsCount={textValueAreaLength}
+            disabled={!maxTextSymbols}
           />
 
           <div className="text-to-speech__footer">
@@ -459,7 +465,7 @@ const TextToSpeech = observer(() => {
               />
               <button
                 onClick={existedAudio ? playVoice : getVoice}
-                className={classnames('btn-speech-get', { 'btn-custom-disabled': isDisabledButton || loading })}
+                className={classnames('btn-speech-get', { 'btn-speech-get-disabled': isDisabledButton || loading })}
                 disabled={isDisabledButton}
               >
                 {loading && !existedAudioFile ? <LibrarySpinner /> : (
@@ -472,7 +478,7 @@ const TextToSpeech = observer(() => {
               {existedAudioFile ? (
                 <button
                   onClick={saveVoice}
-                  className={classnames('btn-speech-get', { 'btn-custom-disabled': loading })}
+                  className={classnames('btn-speech-get', { 'btn-speech-get-disabled': loading })}
                 >
                   {loading ? <LibrarySpinner /> : (
                     <SVGInline
