@@ -260,7 +260,7 @@ const TextToSpeech = observer(() => {
   ), [symbols]);
 
   const textValueAreaLength = useMemo(() => {
-    const test = unwrapTokens(valueTextarea).replace(/{{\w+}}/g, '');
+    const test = unwrapTokens(valueTextarea);
     console.log(test);
     return getValueLength(valueTextarea);
   }, [valueTextarea]);
