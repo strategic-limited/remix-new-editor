@@ -681,7 +681,7 @@ const Library = observer((props) => {
                       component="div"
                     />
                     <input
-                      className="library__search"
+                      className={classnames('library__search', { 'library__search-disabled': items.length })}
                       type="text"
                       value={userValidationKey}
                       onChange={(event) => setUserValidationKey(event.target.value)}

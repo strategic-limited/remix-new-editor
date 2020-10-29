@@ -342,6 +342,11 @@ button.library__tab {
   border: none;
   margin-right: 2%;
 
+  &-disabled {
+    opacity: 0.2;
+    cursor: not-allowed;
+  }
+
   &::placeholder {
     color: #9292B5;
   }
