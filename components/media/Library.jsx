@@ -691,7 +691,6 @@ const Library = observer((props) => {
                     />
                     {items.length ? (
                       <button
-                        disabled={isKeyLoading}
                         onClick={() => resetKeyInput()}
                         className="library__search-unlock-box"
                       >
@@ -699,7 +698,6 @@ const Library = observer((props) => {
                       </button>
                     ) : (
                       <button
-                        disabled={isKeyLoading}
                         onClick={() => verifyKey(userValidationKey)}
                         className="library__search-unlock-box"
                       >
