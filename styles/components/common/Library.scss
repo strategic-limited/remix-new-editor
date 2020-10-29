@@ -204,7 +204,7 @@ button.library__tab {
 
   &-active {
     svg path {
-      stroke: $white !important;
+      stroke: $white;
     }
   }
 }
