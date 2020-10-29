@@ -102,7 +102,7 @@ const Home = observer(() => {
         const ua = navigator.userAgent;
         const isSafari = (ua.indexOf('Safari') !== -1 && ua.indexOf('Chrome') === -1);
 
-        if (!isSafari) {
+        if (isSafari) {
           openModal(SAFARI_WARNING_MODAL);
         }
       }
