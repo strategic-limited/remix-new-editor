@@ -706,9 +706,9 @@ button.library__tab {
 .library__item-audio-select {
   @include reset-button;
   position: relative;
-  padding: 8.5px;
+  padding: 5px;
   background-color: rgba(25, 25, 25, 0.9);
-  border-radius: 5px;
+  border-radius: 2.5px;
 }
 
 .library__item-audio-delete {
