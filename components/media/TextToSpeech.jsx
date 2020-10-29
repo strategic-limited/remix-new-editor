@@ -97,8 +97,7 @@ const TextToSpeech = observer(() => {
 
   const quantify = () => {
     getTextSpeechSymbols()
-      // .then(value => setSymbols(+value))
-      .then(value => setSymbols(200))
+      .then(value => setSymbols(+value))
       .catch(() => showError(ERROR_TEXT_SYMBOLS.title));
   };
 
@@ -259,11 +258,9 @@ const TextToSpeech = observer(() => {
     maxCount(maxSymbols.text)
   ), [symbols]);
 
-  const textValueAreaLength = useMemo(() => {
-    const test = unwrapTokens(valueTextarea);
-    console.log(test);
-    return getValueLength(valueTextarea);
-  }, [valueTextarea]);
+  const textValueAreaLength = useMemo(() => (
+    getValueLength(valueTextarea)
+  ), [valueTextarea]);
 
   const handleChange = useCallback((text, data) => {
     setValueTextarea(text);
@@ -278,7 +275,11 @@ const TextToSpeech = observer(() => {
     if (!symbols) {
       return true;
     }
-    return getValueLength(valueTextarea) >= maxTextSymbols;
+
+    return (
+      getValueLength(valueTextarea) >= maxTextSymbols
+      || getValueLength(valueTextarea) >= maxSymbols.personalized
+    );
   }, [valueTextarea, symbols, maxTextSymbols]);
 
   const onAddTextToken = useCallback((token) => {
