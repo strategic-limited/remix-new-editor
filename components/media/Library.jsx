@@ -660,7 +660,7 @@ const Library = observer((props) => {
                   onClick={addAllSelectedItems}
                   disabled={emptyCollections}
                 >
-                  Add to timeline
+                  Apply
                 </button>
                 {showed360 ? (
                   <Is360
@@ -716,7 +716,7 @@ const Library = observer((props) => {
                   onClick={addAllSelectedItems}
                   disabled={emptyCollections}
                 >
-                  Add to timeline
+                  Apply
                 </button>
                 <div className="library__key-box-dummy" />
               </>
