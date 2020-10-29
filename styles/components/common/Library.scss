@@ -340,6 +340,7 @@ button.library__tab {
   outline: none;
   flex: 1;
   border: none;
+  margin-right: 2%;
 
   &::placeholder {
     color: #9292B5;
@@ -966,7 +967,7 @@ button.library__tab {
 
 @media screen and (max-width: $xl) {
   .library__item {
-    width: 24%;
+    width: 23%;
   }
 
   .library-voice-filter__cell {
