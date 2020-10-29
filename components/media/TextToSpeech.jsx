@@ -259,9 +259,10 @@ const TextToSpeech = observer(() => {
     maxCount(maxSymbols.text)
   ), [symbols]);
 
-  const textValueAreaLength = useMemo(() => (
-    getValueLength(valueTextarea)
-  ), [valueTextarea]);
+  const textValueAreaLength = useMemo(() => {
+    const test = unwrapTokens(valueTextarea).replace(/{{\w+}}/g, '').length;
+    return getValueLength(valueTextarea);
+  }, [valueTextarea]);
 
   const handleChange = useCallback((text, data) => {
     setValueTextarea(text);
