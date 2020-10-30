@@ -693,6 +693,7 @@ const Library = observer((props) => {
                       </button>
                     ) : (
                       <button
+                        disabled={isKeyLoading}
                         onClick={() => verifyKey(userValidationKey)}
                         className="library__search-unlock-box"
                       >
