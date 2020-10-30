@@ -22,6 +22,10 @@
     color: $secondary-color;
   }
 
+  &--locked {
+    display: none;
+  }
+
   &:disabled {
     background: $modal-dark-bg;
   }

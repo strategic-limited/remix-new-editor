@@ -9,6 +9,8 @@ import useUIStore from '../hooks/useUIStore';
 import useProjectStore from '../hooks/useProjectStore';
 
 import { DEFAULT_TABS, CUSTOM_TABS } from '../../lib/constants/settings';
+import { INITIAL_VALUES } from '../../lib/constants/settings/advanced-optin';
+
 import CloseButton from './CloseButton';
 
 const SettingsEditor = observer(() => {
@@ -46,13 +48,21 @@ const SettingsEditor = observer(() => {
     releaseElement();
   };
 
+  const currentTab = () => {
+    if (additionalType === INITIAL_VALUES.kind && activeTab === 2) {
+      setTab(0);
+    }
+
+    return tabs[activeTab].label;
+  };
+
   return (
     <div className={classnames('base-editor', { 'big-window': !isTimelineOpen })}>
       <SettingsHeader tabs={tabs} setTab={setTab} activeTab={activeTab} />
       <div className="base-editor-elements">
         {tabs[activeTab] && (
           <SettingsContainer
-            tab={tabs[activeTab].label}
+            tab={currentTab()}
             handleClose={() => closeSecondaryWindow()}
             element={currentElement}
           />

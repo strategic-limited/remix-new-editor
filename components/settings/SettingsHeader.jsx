@@ -24,7 +24,10 @@ const SettingsHeader = ({ className, tabs, setTab, activeTab, title }) => {
           <button
             key={tab.label}
             type="button"
-            className={classnames('header-tabs__item', { 'header-tabs__item--active': activeTab === i })}
+            className={classnames('header-tabs__item', {
+              'header-tabs__item--active': activeTab === i,
+              'header-tabs__item--locked': !tab.label,
+            })}
             onClick={() => handleChange(i)}
             disabled={tab.disabled}
           >
