@@ -44,7 +44,10 @@ const TextToSpeech = observer(() => {
   const { getTextSpeechSymbols, textToSpeechNeuralEnabled } = useUserStore();
 
   const [loading, setLoading] = useState(false);
+
   const [valueTextarea, setValueTextarea] = useState('');
+  const [htmlText, setHtmlText] = useState('');
+
   const [fallbackValue, setFallbackValue] = useState('');
   const [voice, setVoice] = useState();
   const [language, setLanguage] = useState(LANGUAGES[0].value);
@@ -148,7 +151,7 @@ const TextToSpeech = observer(() => {
           language,
           voice,
           url: result.url,
-          text: isPersonalizeText ? unwrapTokens(valueTextarea) : valueTextarea,
+          text: valueTextarea,
           fallbackValue,
           isPersonalizeText,
         });
@@ -235,7 +238,7 @@ const TextToSpeech = observer(() => {
     changeAndPlay(language, currentVoice, voiceEngine);
   };
 
-  const isPersonalizeText = useMemo(() => valueTextarea && unwrapTokens(valueTextarea).indexOf('{{') !== -1, [valueTextarea]);
+  const isPersonalizeText = useMemo(() => valueTextarea && valueTextarea.indexOf('{{') !== -1, [valueTextarea]);
 
   const isDisabledButton = useMemo(() => {
     if (!symbols) {
@@ -259,11 +262,13 @@ const TextToSpeech = observer(() => {
   ), [symbols]);
 
   const textValueAreaLength = useMemo(() => (
-    getValueLength(valueTextarea)
-  ), [valueTextarea]);
+    getValueLength(htmlText)
+  ), [htmlText]);
 
+  console.log(valueTextarea);
   const handleChange = useCallback((text, data) => {
-    setValueTextarea(text);
+    setValueTextarea(data.text);
+    setHtmlText(text);
     setCaret(data.caretOffset);
   }, [maxTextSymbols]);
 
@@ -277,17 +282,18 @@ const TextToSpeech = observer(() => {
     }
 
     return (
-      getValueLength(valueTextarea) >= maxTextSymbols
-      || getValueLength(valueTextarea) >= maxSymbols.personalized
+      getValueLength(htmlText) >= maxTextSymbols
+      || getValueLength(htmlText) >= maxSymbols.personalized
     );
-  }, [valueTextarea, symbols, maxTextSymbols]);
+  }, [htmlText, symbols, maxTextSymbols]);
 
   const onAddTextToken = useCallback((token) => {
     if (disabledPersonalizedVoice) {
       return;
     }
-    const result = addToken(unwrapTokens(valueTextarea), token, caret);
-    setValueTextarea(wrapTokens(result));
+    const result = addToken(valueTextarea, token, caret);
+    setValueTextarea(result);
+    setHtmlText(wrapTokens(result));
   }, [valueTextarea, caret, maxTextSymbols]);
 
   const closeWindow = () => {
@@ -420,7 +426,7 @@ const TextToSpeech = observer(() => {
           <FormTokensTextArea
             label="Text"
             inputClassName="text-to-speech__textarea"
-            value={valueTextarea}
+            value={htmlText}
             onChange={handleChange}
             additionalFieldName="text"
             caretName="caretOffset"
