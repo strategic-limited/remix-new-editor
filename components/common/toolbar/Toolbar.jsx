@@ -13,8 +13,6 @@ import AnimatedWindow from '../AnimatedWindow';
 import HelpIconComponent from '../HelpIcon';
 
 const Toolbar = observer(({ items }) => {
-  let tooltipTime;
-
   const {
     toolbarItem: {
       id,
@@ -54,19 +52,7 @@ const Toolbar = observer(({ items }) => {
     }
 
     func();
-    handleCloseTooltip(label);
     setToolbarItem(label);
-  };
-
-  const handleOpenTooltip = (tabId) => {
-    tooltipTime = setTimeout(
-      () => setToolbarItem(tabId, { isHover: true }), 1000,
-    );
-  };
-
-  const handleCloseTooltip = (tabId) => {
-    clearTimeout(tooltipTime);
-    setToolbarItem(tabId, { isHover: false });
   };
 
   return (
@@ -83,8 +69,6 @@ const Toolbar = observer(({ items }) => {
               key={label}
               onClick={() => onClick(tabId, func)}
               type="button"
-              onMouseEnter={() => isExpand && handleOpenTooltip(tabId)}
-              onMouseLeave={() => isExpand && handleCloseTooltip(tabId)}
             >
               <div>
                 <SVGInline className="toolbar-tab-icon" classSuffix="-inline" svg={icon} cleanup={['title']} />
