@@ -265,7 +265,6 @@ const TextToSpeech = observer(() => {
     getValueLength(htmlText)
   ), [htmlText]);
 
-  console.log(valueTextarea);
   const handleChange = useCallback((text, data) => {
     setValueTextarea(data.text);
     setHtmlText(text);
