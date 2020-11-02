@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { observer } from 'mobx-react';
 import classnames from 'classnames';
 
@@ -9,7 +9,6 @@ import useUIStore from '../hooks/useUIStore';
 import useProjectStore from '../hooks/useProjectStore';
 
 import { DEFAULT_TABS, CUSTOM_TABS } from '../../lib/constants/settings';
-import { INITIAL_VALUES } from '../../lib/constants/settings/advanced-optin';
 
 import CloseButton from './CloseButton';
 
@@ -48,27 +47,18 @@ const SettingsEditor = observer(() => {
     releaseElement();
   };
 
-  const currentTab = () => {
-    if (additionalType === INITIAL_VALUES.kind && activeTab === 2) {
-      setTab(0);
-    }
-
-    return tabs[activeTab].label;
-  };
-
   return (
     <div className={classnames('base-editor', { 'big-window': !isTimelineOpen })}>
       <SettingsHeader tabs={tabs} setTab={setTab} activeTab={activeTab} />
-      <div className="base-editor-elements">
-        {tabs[activeTab] && (
+      {tabs[activeTab] ? (
+        <div className="base-editor-elements">
           <SettingsContainer
-            tab={currentTab()}
+            tab={tabs[activeTab].label}
             handleClose={() => closeSecondaryWindow()}
             element={currentElement}
           />
-        )}
-      </div>
-
+        </div>
+      ) : setTab(0)}
       <CloseButton onClick={closeWindow} />
     </div>
   );
