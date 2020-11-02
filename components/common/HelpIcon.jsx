@@ -8,6 +8,13 @@ import PropTypes from '../../lib/PropTypes';
 import helpIcon from '../../public/static/svgImages/common/help-icon.svg';
 
 const blackCloud = createMuiTheme({
+  props: {
+    MuiTooltip: {
+      style: {
+        zIndex: 1,
+      },
+    },
+  },
   overrides: {
     MuiTooltip: {
       tooltip: {
@@ -26,14 +33,13 @@ const blackCloud = createMuiTheme({
 });
 
 const TooltipProvider = memo((props) => {
-  const { children } = props;
+  const { children, noDelay } = props;
 
   return (
     <MuiThemeProvider theme={blackCloud}>
       <Tooltip
         {...props}
-        enterDelay={1000}
-        leaveDelay={100}
+        enterDelay={!noDelay && 1000}
         arrow
       >
         {children}
@@ -54,6 +60,7 @@ const HelpIconComponent = memo((props) => {
     isInput,
     whiteIcon,
     projectCourses,
+    noDelay,
   } = props;
 
   return (
@@ -71,6 +78,7 @@ const HelpIconComponent = memo((props) => {
             }}
           >
             <TooltipProvider
+              noDelay={noDelay}
               placement={placement}
               title={message}
             >
@@ -83,6 +91,7 @@ const HelpIconComponent = memo((props) => {
         </div>
       ) : (
         <TooltipProvider
+          noDelay={noDelay}
           placement={placement}
           title={message}
         >
@@ -92,11 +101,10 @@ const HelpIconComponent = memo((props) => {
     </>
   );
 });
-
 TooltipProvider.propTypes = {
   children: PropTypes.element.isRequired,
+  noDelay: PropTypes.element.isRequired,
 };
-
 HelpIconComponent.propTypes = {
   message: PropTypes.string.isRequired,
   noPadding: PropTypes.bool,
@@ -108,10 +116,9 @@ HelpIconComponent.propTypes = {
   placement: PropTypes.string,
   whiteIcon: PropTypes.boolean,
   projectCourses: PropTypes.boolean,
+  noDelay: PropTypes.boolean,
 };
-
 HelpIconComponent.defaultProps = {
   placement: 'bottom',
 };
-
 export default HelpIconComponent;
