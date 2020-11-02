@@ -59,31 +59,31 @@ const Toolbar = observer(({ items }) => {
     <div className={classnames('toolbar-container', { 'big-window': !isTimelineOpen })}>
       <div className="toolbar-tabs">
         {items.map(({ label, icon, id: tabId, func, tooltip }) => (
-          <HelpIconComponent
-            noIcon
-            message={tooltip}
-            placement="right"
+          <button
+            className="toolbar-tab"
+            key={label}
+            onClick={() => onClick(tabId, func)}
+            type="button"
           >
-            <button
-              className="toolbar-tab"
-              key={label}
-              onClick={() => onClick(tabId, func)}
-              type="button"
+            <HelpIconComponent
+              noIcon
+              message={tooltip}
+              placement="right"
             >
               <div>
                 <SVGInline className="toolbar-tab-icon" classSuffix="-inline" svg={icon} cleanup={['title']} />
                 <span className="toolbar-tab-title">{label}</span>
               </div>
-              {isExpand && (
-                <AnimatedWindow
-                  isOpen={isExpand}
-                  style={{ position: 'absolute' }}
-                >
-                  <SVGInline className="toolbar-arrow-icon" svg={arrowIcon} cleanup={['title']} />
-                </AnimatedWindow>
-              )}
-            </button>
-          </HelpIconComponent>
+            </HelpIconComponent>
+            {isExpand && (
+              <AnimatedWindow
+                isOpen={isExpand}
+                style={{ position: 'absolute' }}
+              >
+                <SVGInline className="toolbar-arrow-icon" svg={arrowIcon} cleanup={['title']} />
+              </AnimatedWindow>
+            )}
+          </button>
         ))}
       </div>
       {TabRenderer && <TabRenderer items={tabContent} options={options} />}
