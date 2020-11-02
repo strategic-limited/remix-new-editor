@@ -67,11 +67,13 @@ const HelpIconComponent = memo((props) => {
     <>
       {!noIcon ? (
         <div
-          className={classnames('help-icon', { 'help-icon-project': projectCourses })}
+          className={classnames('help-icon', {
+            'help-icon-project': projectCourses,
+            'help-icon__input': isInput,
+          })}
           style={{ padding: noPadding ? 0 : undefined }}
         >
           <div
-            className={isInput && 'help-icon__input'}
             style={{
               height: noPadding ? '35px' : `${height}px`,
               padding,
