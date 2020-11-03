@@ -148,7 +148,7 @@
 
 .library__block--import {
   @include reset-button;
-  margin-right: 50%;
+  width: 100%;
   text-align: left !important;
   display: flex;
   justify-content: flex-start;
@@ -621,7 +621,7 @@ button.library__tab {
   }
 
   &-icon {
-    width: 8.5% !important;
+    width: 1.15rem;
   }
 
   &-videotime {
