@@ -342,6 +342,9 @@ const TextToSpeech = observer(() => {
   };
 
   const warningMessage = useMemo(() => {
+    if (!symbols) {
+      return 'You have reached the maximum number of characters.';
+    }
     if (getValueLength(htmlText) >= maxTextSymbols) {
       if (isPersonalizeText) {
         return 'You have reached the maximum number of characters for Personalization. You can personalize this voice up to 70 characters. You can still add text up to 150 characters for this voice scene';
@@ -349,7 +352,7 @@ const TextToSpeech = observer(() => {
       return 'You have reached the maximum number of characters for this scene. The maximum number of 150 for each voice scene.';
     }
     return null;
-  }, [maxTextSymbols, htmlText, isPersonalizeText]);
+  }, [maxTextSymbols, htmlText, isPersonalizeText, symbols]);
 
   return (
     <div className={classnames('text-to-speech', { 'big-window': !isTimelineOpen })}>
