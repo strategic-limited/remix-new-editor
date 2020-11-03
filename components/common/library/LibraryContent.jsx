@@ -80,44 +80,50 @@ const LibraryContent = observer((props) => {
         const isActive = activeItem && activeItem.url === item.url;
         return (
           <React.Fragment>
-            { (activeBtn === LIBRARY_KEYS.USER || activeTab === LIBRARY_TABS.VOICE) && (
-              <div className="library__item-audio-top">
-                <button
-                  onClick={() => onToggleSelect(item)}
-                  className="library__item-audio-select"
-                >
+            {(activeBtn === LIBRARY_KEYS.REMOTE
+              || activeBtn === LIBRARY_KEYS.FREESOUND
+              || activeBtn === LIBRARY_KEYS.USER
+              || activeTab === LIBRARY_TABS.VOICE) && (
+                <div className="library__item-audio-top">
+                  <button
+                    onClick={() => onToggleSelect(item)}
+                    className="library__item-audio-select"
+                  >
+                    <SVGInline
+                      className="library__item-top-icon"
+                      svg={item.selected ? deselectIcon : selectIcon}
+                    />
+                  </button>
+                  {
+                    activeBtn === LIBRARY_KEYS.USER && !isDisabledUpload && !isDragActive && (
+                      <button className="library__item-audio-delete" onClick={() => onDelete(item._id)}>
+                        <SVGInline
+                          className="library__item-top-icon"
+                          svg={trashIcon}
+                        />
+                      </button>
+                    )
+                  }
+                </div>
+            )}
+              {isActive ? (
+                <button className="library__item-play" onClick={() => onPlay(null)}>
                   <SVGInline
-                    className="library__item-top-icon"
-                    svg={item.selected ? deselectIcon : selectIcon}
+                    className="library__item-icon"
+                    svg={stopIcon}
                   />
                 </button>
-                {
-                  activeBtn === LIBRARY_KEYS.USER && !isDisabledUpload && !isDragActive && (
-                    <button className="library__item-audio-delete" onClick={() => onDelete(item._id)}>
-                      <SVGInline
-                        className="library__item-top-icon"
-                        svg={trashIcon}
-                      />
-                    </button>
-                  )
-                }
-              </div>
-            )}
-            {isActive ? (
-              <button className="library__item-play" onClick={() => onPlay(null)}>
-                <SVGInline
-                  className="library__item-icon"
-                  svg={stopIcon}
-                />
+              ) : (
+                <button className="library__item-play" onClick={() => onPlay(item)}>
+                  <SVGInline
+                    className="library__item-icon"
+                    svg={playIcon}
+                  />
+                </button>
+              )}
+              <button className="library__item-use" onClick={() => onSelect(item)}>
+                Use
               </button>
-            ) : (
-              <button className="library__item-play" onClick={() => onPlay(item)}>
-                <SVGInline
-                  className="library__item-icon"
-                  svg={playIcon}
-                />
-              </button>
-            )}
           </React.Fragment>
         );
       }

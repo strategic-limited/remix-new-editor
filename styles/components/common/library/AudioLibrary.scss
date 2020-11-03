@@ -23,7 +23,7 @@
       @include reset-button;
 
       position: absolute;
-      top: 50%;
+      top: 40%;
       left: 50%;
       transform: translate(-50%, -50%);
       width: 2.5rem;
@@ -41,7 +41,7 @@
       @include red-button;
 
       position: absolute;
-      top: 80%;
+      top: 65%;
       left: 50%;
       height: auto;
       font-size: 0.8rem;
@@ -89,6 +89,15 @@
   }
 }
 
+@media screen and (max-width: 1368px) {
+  .library__item-audio-preview {
+    .library__item-audio-preview-title {
+      font-size: 0.775rem;
+      padding: 0.8em 0.4em 0;
+    }
+  }
+}
+
 @media screen and (max-width: 1100px) {
   .library__item-audio-preview {
     .library__item-audio-preview-title {
@@ -96,13 +105,10 @@
       padding: 1em 0.3em 0;
     }
   }
-}
 
-@media screen and (max-width: 1368px) {
-  .library__item-audio-preview {
-    .library__item-audio-preview-title {
-      font-size: 0.775rem;
-      padding: 0.8em 0.4em 0;
+  &--voice {
+    .library__item-play {
+      top: 35%;
     }
   }
 }
