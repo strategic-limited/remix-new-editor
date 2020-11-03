@@ -16,7 +16,6 @@ const ProviderList = observer((props) => {
   const {
     list,
     activeItem,
-    title,
     userContentTitle,
     handleButtonClick,
     activeTab,
