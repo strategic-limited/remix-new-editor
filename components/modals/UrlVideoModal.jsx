@@ -64,6 +64,11 @@ const UrlVideoModal = ({ setError }) => {
     onEnter(currentValue);
   };
 
+  const returnLink = () => (
+    // eslint-disable-next-line react/jsx-no-target-blank
+    <a href="http://download.vidcloud.io/" className="library__block--title" target="_blank">Download Video</a>
+  );
+
   return (
     <Fragment>
       <SVGInline
@@ -73,7 +78,7 @@ const UrlVideoModal = ({ setError }) => {
       <p className="url-video-modal__title">
         Add your URL or
         &nbsp;
-        <a href="http://download.vidcloud.io/" className="library__block--title" target="_blank">Download Video</a>
+        {returnLink()}
         &nbsp;
       </p>
       <div className="url-video-modal__block">
