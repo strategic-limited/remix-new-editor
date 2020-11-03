@@ -29,13 +29,6 @@ const ProviderList = observer((props) => {
     op360Enabled,
   } = useUserStore();
 
-  // const providerTitle = useMemo(() => {
-  //   if (title) {
-  //     return <p className="library__block--title">{title}</p>;
-  //   }
-  //   return null;
-  // }, [title]);
-
   const openUrlModal = () => {
     openModal(URL_VIDEO_MODAL);
   };
@@ -58,14 +51,14 @@ const ProviderList = observer((props) => {
         {
           isEnabledAddUrl && (
             <button
-              className="library__btn-item"
+              className="library__block--import"
               onClick={openUrlModal}
             >
               <SVGInline
                 className="library__icon-btn"
                 svg={addUrlIcon}
               />
-              <p>Import URL</p>
+              <p>Import from URL</p>
             </button>
           )
         }

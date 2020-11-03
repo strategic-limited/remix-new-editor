@@ -618,7 +618,7 @@ const Library = observer((props) => {
                   {
                     isDisabledUpload
                       ? <LibrarySpinner />
-                      : `Choose your ${getCurrentTab()}`
+                      : `Choose one or more ${getCurrentTab()}s with the multi-select checkbox`
                   }
                 </span>
               ) : (

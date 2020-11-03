@@ -146,6 +146,20 @@
   }
 }
 
+.library__block--import {
+  @include reset-button;
+  margin-right: 50%;
+  text-align: left !important;
+  display: flex;
+  justify-content: flex-start;
+  margin-bottom: 0.9em;
+  color: $media-library-color !important;
+
+  svg path {
+    fill: $media-library-color;
+  }
+}
+
 .library__block--title {
   text-align: left;
   color: $white;
@@ -602,6 +616,10 @@ button.library__tab {
     }
   }
 
+  &-audio-icon {
+    width: 2em;
+  }
+
   &-icon {
     width: 8.5% !important;
   }
@@ -912,11 +930,6 @@ button.library__tab {
 }
 
 @media screen and (max-width: 1450px) {
-  .library__body {
-    padding-left: 1rem;
-    padding-right: 2rem;
-  }
-
   .library__row {
     flex-direction: column;
 
@@ -939,6 +952,10 @@ button.library__tab {
     width: 33%;
     font-size: 12px;
     font-weight: lighter !important;
+  }
+
+  .library__block--import {
+    font-size: 12px;
   }
 
   .library__items {
@@ -1137,6 +1154,9 @@ button.library__tab {
   .hint-360 {
     @include w100;
     text-align: left;
+  }
+  .library__block--import {
+    margin-right: 65%;
   }
   .is-360-checkbox {
     order: 2;
