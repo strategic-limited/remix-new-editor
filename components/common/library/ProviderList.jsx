@@ -30,12 +30,12 @@ const ProviderList = observer((props) => {
     op360Enabled,
   } = useUserStore();
 
-  const providerTitle = useMemo(() => {
-    if (title) {
-      return <p className="library__block--title">{title}</p>;
-    }
-    return null;
-  }, [title]);
+  // const providerTitle = useMemo(() => {
+  //   if (title) {
+  //     return <p className="library__block--title">{title}</p>;
+  //   }
+  //   return null;
+  // }, [title]);
 
   const openUrlModal = () => {
     openModal(URL_VIDEO_MODAL);
