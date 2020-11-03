@@ -326,8 +326,8 @@ export default class Media extends BaseStore {
     if (this.libraryItemsForDelete.length) {
       const promiseArr = this.libraryItemsForDelete.map(id => (
         this.request(
-          `/api/users/me/media-assets/${id}`, {
-            method: 'DELETE',
+          `/api/media-assets/${id}/hide`, {
+            method: 'PATCH',
             headers: {
               'on-behalf': this.currentUser.id,
             },
