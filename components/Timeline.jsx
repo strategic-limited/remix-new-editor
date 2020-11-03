@@ -68,7 +68,7 @@ const Timeline = observer(() => {
                 alt="Add Layer"
                 className="timeline-add icon-button"
               />
-              <HelpIconComponent placement="right-top" noPadding message={mainTooltips.timeline} />
+              <HelpIconComponent placement="right-start" noPadding message={mainTooltips.timeline} />
             </div>
             <PlayTime />
           </Grid>
