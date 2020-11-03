@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { observer } from 'mobx-react';
 import SVGInline from 'react-svg-inline';
 import { Waypoint } from 'react-waypoint';
@@ -48,6 +48,10 @@ const LibraryContent = observer((props) => {
     disabled: false,
   });
 
+  const activebtn = useMemo(() => (activeBtn === LIBRARY_KEYS.REMOTE)
+    || (activeBtn === LIBRARY_KEYS.FREESOUND)
+    || (activeBtn === LIBRARY_KEYS.USER), [activeBtn]);
+
   const uploadNewItems = () => {
     fetchItems({ source: activeBtn, isScrolling: true });
   };
@@ -80,31 +84,28 @@ const LibraryContent = observer((props) => {
         const isActive = activeItem && activeItem.url === item.url;
         return (
           <React.Fragment>
-            {(activeBtn === LIBRARY_KEYS.REMOTE
-              || activeBtn === LIBRARY_KEYS.FREESOUND
-              || activeBtn === LIBRARY_KEYS.USER
-              || activeTab === LIBRARY_TABS.VOICE) && (
-                <div className="library__item-audio-top">
-                  <button
-                    onClick={() => onToggleSelect(item)}
-                    className="library__item-audio-select"
-                  >
-                    <SVGInline
-                      className="library__item-top-icon"
-                      svg={item.selected ? deselectIcon : selectIcon}
-                    />
-                  </button>
-                  {
-                    activeBtn === LIBRARY_KEYS.USER && !isDisabledUpload && !isDragActive && (
-                      <button className="library__item-audio-delete" onClick={() => onDelete(item._id)}>
-                        <SVGInline
-                          className="library__item-top-icon"
-                          svg={trashIcon}
-                        />
-                      </button>
-                    )
-                  }
-                </div>
+            {activebtn && (
+              <div className="library__item-audio-top">
+                <button
+                  onClick={() => onToggleSelect(item)}
+                  className="library__item-audio-select"
+                >
+                  <SVGInline
+                    className="library__item-top-icon"
+                    svg={item.selected ? deselectIcon : selectIcon}
+                  />
+                </button>
+                {
+                  activeBtn === LIBRARY_KEYS.USER && !isDisabledUpload && !isDragActive && (
+                    <button className="library__item-audio-delete" onClick={() => onDelete(item._id)}>
+                      <SVGInline
+                        className="library__item-top-icon"
+                        svg={trashIcon}
+                      />
+                    </button>
+                  )
+                }
+              </div>
             )}
             {isActive ? (
               <button className="library__item-play" onClick={() => onPlay(null)}>

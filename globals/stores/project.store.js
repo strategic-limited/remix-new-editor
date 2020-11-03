@@ -804,6 +804,13 @@ export default class ProjectStore extends BaseStore {
   };
 
   @action
+  stopIfPlay = () => {
+    if (this.isPlayed) {
+      this.popcorn.pause();
+    }
+  };
+
+  @action
   orderItems = (items, updateTracks) => items.map((track, index) => {
     track.defaultName = `Layer ${index}`;
     if (updateTracks) {

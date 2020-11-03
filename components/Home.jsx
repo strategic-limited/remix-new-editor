@@ -158,6 +158,7 @@ const Home = observer(() => {
     checkAndSave,
     undoRedoAction,
     projectData,
+    stopIfPlay,
   } = projectStore;
 
   hotkeys.filter = () => true;
@@ -332,6 +333,7 @@ const Home = observer(() => {
         socialFbEnabled,
         wrapperFeatureEnabled,
         textMaskEnabled,
+        stopIfPlay,
       },
     });
     return items && items.length ? items : [];

@@ -82,7 +82,7 @@ export default class MultiselectStore {
       }
       item.track = track;
       if (!end) {
-        item.start = this.projectStore.time / 100 || 0;
+        item.start = this.projectStore.time / SANTISECOND || 0;
       } else {
         item.start = end + 0.01;
       }
