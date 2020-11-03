@@ -106,24 +106,24 @@ const LibraryContent = observer((props) => {
                   }
                 </div>
             )}
-              {isActive ? (
-                <button className="library__item-play" onClick={() => onPlay(null)}>
-                  <SVGInline
-                    className="library__item-icon"
-                    svg={stopIcon}
-                  />
-                </button>
-              ) : (
-                <button className="library__item-play" onClick={() => onPlay(item)}>
-                  <SVGInline
-                    className="library__item-icon"
-                    svg={playIcon}
-                  />
-                </button>
-              )}
-              <button className="library__item-use" onClick={() => onSelect(item)}>
-                Use
+            {isActive ? (
+              <button className="library__item-play" onClick={() => onPlay(null)}>
+                <SVGInline
+                  className="library__item-icon"
+                  svg={stopIcon}
+                />
               </button>
+            ) : (
+              <button className="library__item-play" onClick={() => onPlay(item)}>
+                <SVGInline
+                  className="library__item-icon"
+                  svg={playIcon}
+                />
+              </button>
+            )}
+            <button className="library__item-use" onClick={() => onSelect(item)}>
+              Use
+            </button>
           </React.Fragment>
         );
       }
