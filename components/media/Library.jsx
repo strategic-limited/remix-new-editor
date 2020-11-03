@@ -618,7 +618,7 @@ const Library = observer((props) => {
                   {
                     isDisabledUpload
                       ? <LibrarySpinner />
-                      : `You can select one or more ${getCurrentTab()}s then add to timeline`
+                      : `You can select one or more ${getCurrentTab()}s then add to the timeline`
                   }
                 </span>
               ) : (
