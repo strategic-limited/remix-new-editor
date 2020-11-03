@@ -1805,6 +1805,7 @@ export default class ProjectStore extends BaseStore {
   @observable
   @action
   createNewElements = async (elements, end) => {
+    this.stopIfPlay();
     this.setUndo();
     await this.updateEnd(end);
     this.isFirstTrackFull = false;
