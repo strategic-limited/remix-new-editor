@@ -124,7 +124,6 @@ const Basic = ({ values, fields, onChange, handleClose, element: elementData }) 
           </div>
           <div className="image-settings__cell--second">
             <div className="image-settings__btn--block">
-              <a href="#" className="image-settings__information">i</a>
               <button className="image-settings__btn">Personalize</button>
             </div>
           </div>
