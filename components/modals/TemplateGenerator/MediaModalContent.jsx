@@ -5,8 +5,6 @@ import { observer } from 'mobx-react';
 import { generatorTabs } from '../../../lib/constants/templateGenerator';
 
 import useMediaStore from '../../hooks/useMediaStore';
-import useUserStore from '../../hooks/useUserStore';
-import { FEATURES } from '../../../lib/constants/features';
 import { ASSET_TYPES } from '../../../lib/constants/media';
 import { LIBRARY_KEYS } from '../../../lib/constants/library';
 import { showError } from '../../../lib/services/alertService';
@@ -16,42 +14,26 @@ const perPage = 10;
 
 const MediaModalContent = observer(({ inWindow, useVideo, setHeader }) => {
   const mediaStore = useMediaStore();
-  const userStore = useUserStore();
-  const { isfeatureEnabled } = userStore;
   const provider = mediaStore.providersList.USER;
-  const remoteProvider = mediaStore.providersList.REMOTE;
-  const pexelsProvider = mediaStore.providersList.PEXELS;
-  const pixabayProvider = mediaStore.providersList.PIXABAY;
   const assetType = ASSET_TYPES.VIDEO;
+  const providers = mediaStore.generatorProviders;
   const [page, setPage] = useState(1);
   const [query, setQuery] = useState('');
   const [hasMore, setHasMore] = useState(true);
   const [videos, setVideos] = useState([]);
-  const [activeTab, setTab] = useState(1);
   const [isLoading, setIsLoading] = useState(false);
-  const providers = {
-    0: remoteProvider,
-    1: provider,
-    2: pexelsProvider,
-    3: pixabayProvider,
-  };
+  const [activeTab, setTab] = useState(Object.values(providers)
+    .includes(LIBRARY_KEYS.PIXABAY) ? 3 : 1);
 
-  if (!isfeatureEnabled(FEATURES.PIXABAY_VIDEO_INTEGRATION)) {
-    generatorTabs.forEach(tab => {
-      if (tab.label.toUpperCase() === LIBRARY_KEYS.PIXABAY) {
-        generatorTabs.splice(generatorTabs.indexOf(tab));
-      }
-    });
-    delete providers[3];
-  }
-  if (!isfeatureEnabled(FEATURES.PEXELS_VIDEO_INTEGRATION)) {
-    generatorTabs.forEach(tab => {
-      if (tab.label.toUpperCase() === LIBRARY_KEYS.PEXELS) {
-        generatorTabs.splice(generatorTabs.indexOf(tab));
-      }
-    });
-    delete providers[2];
-  }
+  generatorTabs.forEach((tab) => {
+    if (!Object.values(providers).includes(LIBRARY_KEYS.PIXABAY)
+      && tab.label.toUpperCase() === (LIBRARY_KEYS.PIXABAY)) {
+      generatorTabs.splice(generatorTabs.indexOf(tab));
+    } else if (!Object.values(providers).includes(LIBRARY_KEYS.PEXELS)
+      && tab.label.toUpperCase() === (LIBRARY_KEYS.PEXELS)) {
+      generatorTabs.splice(generatorTabs.indexOf(tab));
+    }
+  });
 
   useEffect(() => {
     setHeader({ activeTab, setTab, tabs: generatorTabs });
