@@ -296,6 +296,11 @@ const Library = observer((props) => {
           ]);
         }
       }
+
+      if (!data && !isScrolling) {
+        setItems([]);
+      }
+
       setHasMore(data && data.length === perPage);
     } catch (e) {
       showError('An error occurred while loading items');
@@ -693,6 +698,7 @@ const Library = observer((props) => {
                       <button
                         onClick={() => resetKeyInput()}
                         className="library__search-unlock-box"
+                        disabled={isInitialLoading}
                       >
                         RESET
                       </button>
