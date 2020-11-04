@@ -200,7 +200,7 @@ const Library = observer((props) => {
 
   const needValidation = React.useMemo(
     () => resourcesWithValidation.some(element => element === activeBtn)
-      && activeTab === LIBRARY_TABS.VIDEO,
+      && (activeTab === LIBRARY_TABS.VIDEO || activeTab === LIBRARY_TABS.IMAGE),
     [activeTab, activeBtn]);
 
   const activeSecureTab = React.useMemo(
