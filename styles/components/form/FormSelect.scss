@@ -49,6 +49,7 @@
     .select__menu-list {
       @include tiny-scrollbar;
       text-align: center;
+      max-height: 10em;
 
       .select__option {
         color: $white;
