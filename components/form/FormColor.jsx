@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import FormGroup from '@material-ui/core/FormGroup';
 import FormLabel from '@material-ui/core/FormLabel';
 import Box from '@material-ui/core/Box';
@@ -28,7 +28,7 @@ const FormColor = (
   const open = Boolean(anchorEl);
   const id = open ? 'simple-popover' : undefined;
 
-  React.useMemo(() => {
+  useEffect(() => {
     setColor(value);
   }, [value]);
 
