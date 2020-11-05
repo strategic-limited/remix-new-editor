@@ -8,7 +8,8 @@ import PropTypes from '../../lib/PropTypes';
 import {
   wrapTokens,
   unwrapTokens,
-  catchCaretCharacterOffsetWithin, unwrapSvgTokens,
+  catchCaretCharacterOffsetWithin,
+  unwrapSvgTokens,
 } from '../../lib/utils/tokens-helper';
 import { ENTER_KEY } from '../../lib/constants/keyCodes';
 import { MULTILINE } from '../../lib/constants/forms';
