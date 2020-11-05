@@ -8,10 +8,11 @@ import PropTypes from '../../lib/PropTypes';
 import {
   wrapTokens,
   unwrapTokens,
-  catchCaretCharacterOffsetWithin,
+  catchCaretCharacterOffsetWithin, unwrapSvgTokens,
 } from '../../lib/utils/tokens-helper';
 import { ENTER_KEY } from '../../lib/constants/keyCodes';
 import { MULTILINE } from '../../lib/constants/forms';
+import { TOKEN_FORMATS } from '../../lib/constants/tokens';
 
 const FormTokensTextArea = observer((props) => {
   const {
@@ -30,6 +31,7 @@ const FormTokensTextArea = observer((props) => {
     maxTextSymbols,
     symbolsCount,
     languageValidator,
+    tokenType,
   } = props;
 
   const [isHint, setIsHint] = useState(false);
@@ -39,7 +41,7 @@ const FormTokensTextArea = observer((props) => {
 
   const onEdit = (e) => {
     let { target: { value: v } } = e;
-    const text = unwrapTokens(v);
+    const text = tokenType === TOKEN_FORMATS.SVG ? unwrapSvgTokens(v) : unwrapTokens(v);
     const textLength = text.replace(/{{\w+}}/g, '').length;
     v = wrapTokens(v);
     const caretOffset = catchCaretCharacterOffsetWithin(e);
@@ -105,6 +107,7 @@ const FormTokensTextArea = observer((props) => {
 
 FormTokensTextArea.propTypes = {
   label: PropTypes.string,
+  tokenType: PropTypes.string,
   value: PropTypes.string,
   variant: PropTypes.string,
   className: PropTypes.string,
