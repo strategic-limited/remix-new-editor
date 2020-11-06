@@ -619,7 +619,7 @@ const Library = observer((props) => {
 
   const apiKeyDown = event => {
     if (event.keyCode === ENTER_KEY) {
-      verifyKey(userValidationKey);
+      return verifyKey(userValidationKey);
     }
   };
 
