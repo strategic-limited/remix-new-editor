@@ -617,7 +617,7 @@ const Library = observer((props) => {
     setItems([]);
   };
 
-  const apiKeyDown = event => {
+  const handleEnterApiKey = event => {
     if (event.keyCode === ENTER_KEY) {
       return verifyKey(userValidationKey);
     }
@@ -700,7 +700,7 @@ const Library = observer((props) => {
                       type="text"
                       value={userValidationKey}
                       onChange={event => setUserValidationKey(event.target.value)}
-                      onKeyDown={apiKeyDown}
+                      onKeyDown={handleEnterApiKey}
                       placeholder="Paste the API key"
                       disabled={items.length}
                       ref={keyRef}
