@@ -28,26 +28,26 @@ const IntegrationsTab = ({ values, fields, onChange }) => {
         {...fields.webhook}
         className="input-field-conatainer"
       />
-      <FieldBuilder
-        value={values.dialEnabled ?? fields.dialEnabled.default}
-        onChange={onChange}
-        {...fields.dialEnabled}
-      />
-      <FieldBuilder
-        labelHint={HINTS.PHONE_FORM}
-        value={values.phone ?? fields.phone.default}
-        onChange={onChange}
-        disabled={!values.dialEnabled}
-        {...fields.phone}
-        className="input-field-conatainer"
-      />
-      <FieldBuilder
-        value={values.callNotifyAddress ?? fields.callNotifyAddress.default}
-        onChange={onChange}
-        disabled={!values.dialEnabled}
-        {...fields.callNotifyAddress}
-        className="input-field-conatainer"
-      />
+      {/*<FieldBuilder*/}
+      {/*  value={values.dialEnabled ?? fields.dialEnabled.default}*/}
+      {/*  onChange={onChange}*/}
+      {/*  {...fields.dialEnabled}*/}
+      {/*/>*/}
+      {/*<FieldBuilder*/}
+      {/*  labelHint={HINTS.PHONE_FORM}*/}
+      {/*  value={values.phone ?? fields.phone.default}*/}
+      {/*  onChange={onChange}*/}
+      {/*  disabled={!values.dialEnabled}*/}
+      {/*  {...fields.phone}*/}
+      {/*  className="input-field-conatainer"*/}
+      {/*/>*/}
+      {/*<FieldBuilder*/}
+      {/*  value={values.callNotifyAddress ?? fields.callNotifyAddress.default}*/}
+      {/*  onChange={onChange}*/}
+      {/*  disabled={!values.dialEnabled}*/}
+      {/*  {...fields.callNotifyAddress}*/}
+      {/*  className="input-field-conatainer"*/}
+      {/*/>*/}
       <FieldBuilder
         value={values.emailEnabled ?? fields.emailEnabled.default}
         onChange={onChange}
