@@ -10,6 +10,20 @@
       background-color: $white;
       border: $secondary-color solid 0.5px;
     }
+
+    .delete-handle {
+      position: absolute;
+      height: 14px;
+      border-radius: 50%;
+      background-color: $black;
+      border: $white solid 0.5px;
+      font-size: 8px;
+      width: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
   }
 }
 
