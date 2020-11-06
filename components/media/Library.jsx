@@ -25,6 +25,7 @@ import { MEDIA_TYPES } from '../../lib/constants/popcorn';
 import config from '../../config/config';
 import { showError } from '../../lib/services/alertService';
 
+import { ENTER_KEY } from '../../lib/constants/keyCodes';
 import { TEXT_TO_SPEECH_WARNING } from '../../lib/constants/text-info';
 import Tabs from '../common/library/Tabs';
 import ProviderList from '../common/library/ProviderList';
@@ -220,6 +221,7 @@ const Library = observer((props) => {
         onKeyEnter(validationKey);
       } else {
         setUserValidationKey('');
+        setItems([]);
       }
     } else if (libraryItemsForDelete.length) {
       bulkDeleteItems();
@@ -608,10 +610,17 @@ const Library = observer((props) => {
     }
   };
 
-  const resetKeyInput = () => {
+  const resetKeyInput = async () => {
+    await updateUserKeys(activeBtn, '');
     removeSelectedVideosAfterReset(activeBtn);
     setUserValidationKey('');
     setItems([]);
+  };
+
+  const apiKeyDown = event => {
+    if (event.keyCode === ENTER_KEY) {
+      verifyKey(userValidationKey);
+    }
   };
 
   return (
@@ -690,7 +699,8 @@ const Library = observer((props) => {
                       className={classnames('library__search', { 'library__search-disabled': items.length })}
                       type="text"
                       value={userValidationKey}
-                      onChange={(event) => setUserValidationKey(event.target.value)}
+                      onChange={event => setUserValidationKey(event.target.value)}
+                      onKeyDown={apiKeyDown}
                       placeholder="Paste the API key"
                       disabled={items.length}
                       ref={keyRef}
@@ -705,7 +715,7 @@ const Library = observer((props) => {
                       </button>
                     ) : (
                       <button
-                        disabled={isKeyLoading}
+                        disabled={isKeyLoading || !userValidationKey}
                         onClick={() => verifyKey(userValidationKey)}
                         className="library__search-unlock-box"
                       >
