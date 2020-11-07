@@ -88,7 +88,7 @@ const TextToSpeech = observer(() => {
       const newTextLength = activeTextElement.popcornOptions.text.replace(/{{\w+}}/g, '').length;
       let newText = activeTextElement.popcornOptions.text;
 
-      if (newTextLength > maxVoiceSymbols) {
+      if (newTextLength > maxVoiceSymbols && isPersonalizedVoice) {
         const rawArray = activeTextElement.popcornOptions.text.split(' ');
         const textArray = [];
 
@@ -98,7 +98,7 @@ const TextToSpeech = observer(() => {
               textArray.push(item.slice(0, item.indexOf('{{')));
             }
             textArray.push(item.slice(item.indexOf('{{'), item.indexOf('}}') + 2));
-            if (item.indexOf('}}') !== item.length - 1) {
+            if (item.indexOf('}}') !== item.length - 2) {
               textArray.push(item.slice(item.indexOf('}}') + 2));
             }
           } else {
@@ -111,25 +111,31 @@ const TextToSpeech = observer(() => {
         let difference = 0;
         for (let i = 0; i < textArray.length; i++) {
           if (textArray[i].indexOf('{{') === -1) {
-            mapTextLength = textArray[i].length;
+            mapTextLength += textArray[i].length + 1;
             lastItemIndex = i;
+          } else {
+            mapTextLength += 1;
           }
           if (mapTextLength >= maxVoiceSymbols) {
             difference = mapTextLength - maxVoiceSymbols;
             break;
           }
         }
+
         textArray[lastItemIndex] = textArray[lastItemIndex].slice(0,
           textArray[lastItemIndex].length - difference);
         const newArray = textArray.slice(0, lastItemIndex + 1);
         newText = newArray.join(' ');
-        newText = newText.slice(0, newText.length - (newArray.length - 1));
 
         const isBracketsStart = newText.lastIndexOf('{{');
         const isBracketsEnd = newText.lastIndexOf('}}');
         if (isPersonalizedVoice && isBracketsStart > isBracketsEnd) {
           newText = newText.slice(0, isBracketsStart - 1);
         }
+      }
+
+      if (newTextLength > maxVoiceSymbols && !isPersonalizedVoice) {
+        newText = newText.slice(0, maxVoiceSymbols);
       }
 
       setValueTextarea(newText);
