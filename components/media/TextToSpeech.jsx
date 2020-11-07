@@ -88,17 +88,26 @@ const TextToSpeech = observer(() => {
       const newTextLength = activeTextElement.popcornOptions.text.replace(/{{\w+}}/g, '').length;
       let newText = activeTextElement.popcornOptions.text;
 
-      if (newTextLength > maxVoiceSymbols && isPersonalizedVoice) {
+      if (isPersonalizedVoice) {
         const rawArray = activeTextElement.popcornOptions.text.split(' ');
         const textArray = [];
 
         rawArray.forEach(item => {
-          if (item.indexOf('{{') !== -1) {
-            if (item.indexOf('{{') !== 0) {
+          if (item.indexOf('{{') !== -1 || item.indexOf('}}') !== -1) {
+            if (item.indexOf('{{') !== 0 && item.indexOf('{{') !== -1) {
               textArray.push(item.slice(0, item.indexOf('{{')));
             }
-            textArray.push(item.slice(item.indexOf('{{'), item.indexOf('}}') + 2));
-            if (item.indexOf('}}') !== item.length - 2) {
+            if (item.indexOf('{{') === -1 && item.indexOf('}}') !== -1) {
+              item = `{{${item}`;
+            }
+            const tokenText = item.slice(item.indexOf('{{'), item.indexOf('}}') + 2);
+            // if (tokenText.indexOf('"') !== -1) {
+            //
+            // }
+            if (item.indexOf('up') === -1) {
+              textArray.push(tokenText);
+            }
+            if (item.indexOf('}}') !== item.length - 2 && item.indexOf('}}') !== -1) {
               textArray.push(item.slice(item.indexOf('}}') + 2));
             }
           } else {
