@@ -9,6 +9,7 @@ import PersonalizeButton from '../../../common/personalization/PersonalizeButton
 
 import useUIStore from '../../../hooks/useUIStore';
 import useUserStore from '../../../hooks/useUserStore';
+import useProjectStore from '../../../hooks/useProjectStore';
 
 import {
   padding,
@@ -18,6 +19,7 @@ import {
 } from '../../../../lib/constants/settings/vrtext-element';
 import { FEATURES } from '../../../../lib/constants/features';
 import { LABEL_CLICK_TO_PHONE } from '../../../../lib/constants/popcorn';
+import { WINDOW_TYPES } from '../../../../lib/constants/ui';
 
 import { addToken, wrapTokens } from '../../../../lib/utils/tokens-helper';
 
@@ -29,7 +31,8 @@ const Basic = observer(({ values, fields, element, onChange }) => {
   const [positionHorizontal, setPositionHorizontal] = useState();
   const [positionVertical, setPositionVertical] = useState();
 
-  const { openAnimation } = useUIStore();
+  const { setVoiceTextId } = useProjectStore();
+  const { openAnimation, openTextToSpeech } = useUIStore();
   const {
     currentUser: user,
     isfeatureEnabled: checkStateFeature,
@@ -186,8 +189,9 @@ const Basic = observer(({ values, fields, element, onChange }) => {
     return false;
   }, [textToRender, textToSpeechStandardEnabled, textToSpeechNeuralEnabled]);
 
-  const openTextToSpeech = () => {
-
+  const openVoice = () => {
+    setVoiceTextId();
+    openTextToSpeech(WINDOW_TYPES.TEXT_TO_SPEECH);
   };
 
   return (
@@ -242,7 +246,7 @@ const Basic = observer(({ values, fields, element, onChange }) => {
       </div>
       <div className={classnames('text-buttons-container', { 'text-buttons-container-once': !isViewVoiceBtn })}>
         {isViewVoiceBtn && (
-          <button className="open-text-to-speech" onClick={openTextToSpeech}>Voice</button>
+          <button className="open-text-to-speech" onClick={openVoice}>Voice</button>
         )}
         <PersonalizeButton onAdd={onAddTextToken} />
       </div>
