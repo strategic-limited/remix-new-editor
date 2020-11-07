@@ -92,7 +92,7 @@ const TextToSpeech = observer(() => {
         const rawArray = activeTextElement.popcornOptions.text.split(' ');
         const textArray = [];
 
-        rawArray.forEach(item => {
+        rawArray.forEach((item, i) => {
           if (item.indexOf('{{') !== -1 || item.indexOf('}}') !== -1) {
             if (item.indexOf('{{') !== 0 && item.indexOf('{{') !== -1) {
               textArray.push(item.slice(0, item.indexOf('{{')));
@@ -101,15 +101,14 @@ const TextToSpeech = observer(() => {
               item = `{{${item}`;
             }
             const tokenText = item.slice(item.indexOf('{{'), item.indexOf('}}') + 2);
-            // if (tokenText.indexOf('"') !== -1) {
-            //
-            // }
-            if (item.indexOf('up') === -1) {
+            if (item.indexOf('up') === -1 && item !== '{{d' && rawArray[i - 2] !== '{{d') {
               textArray.push(tokenText);
             }
             if (item.indexOf('}}') !== item.length - 2 && item.indexOf('}}') !== -1) {
               textArray.push(item.slice(item.indexOf('}}') + 2));
             }
+          } else if (rawArray[i - 1] === '{{d') {
+            textArray.push(`{{${item}}}`);
           } else {
             textArray.push(item);
           }
