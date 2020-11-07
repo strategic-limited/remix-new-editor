@@ -1,5 +1,6 @@
 import React, { Fragment, useCallback, useEffect, useMemo, useState } from 'react';
 import { observer } from 'mobx-react';
+import classnames from 'classnames';
 
 import FieldBuilder from '../../../form/FieldBuilder';
 import SetAsDefaultCheckbox from '../../default-settings/SetAsDefaultCheckbox';
@@ -33,6 +34,8 @@ const Basic = observer(({ values, fields, element, onChange }) => {
     currentUser: user,
     isfeatureEnabled: checkStateFeature,
     clickToPhoneCall,
+    textToSpeechStandardEnabled,
+    textToSpeechNeuralEnabled,
   } = useUserStore();
 
   const {
@@ -176,6 +179,17 @@ const Basic = observer(({ values, fields, element, onChange }) => {
 
   const hint = useMemo(() => (clickToPhoneCall ? HINTS.LINK_URL_PHONE : HINTS.LINK_URL));
 
+  const isViewVoiceBtn = useMemo(() => {
+    if (textToRender && (textToSpeechStandardEnabled || textToSpeechNeuralEnabled)) {
+      return true;
+    }
+    return false;
+  }, [textToRender, textToSpeechStandardEnabled, textToSpeechNeuralEnabled]);
+
+  const openTextToSpeech = () => {
+
+  };
+
   return (
     <Fragment>
       <div className="text-container">
@@ -226,7 +240,12 @@ const Basic = observer(({ values, fields, element, onChange }) => {
           updateCaret={(value) => onChange({ caretOffset: value })}
         />
       </div>
-      <PersonalizeButton onAdd={onAddTextToken} />
+      <div className={classnames('text-buttons-container', { 'text-buttons-container-once': !isViewVoiceBtn })}>
+        {isViewVoiceBtn && (
+          <button className="open-text-to-speech" onClick={openTextToSpeech}>Voice</button>
+        )}
+        <PersonalizeButton onAdd={onAddTextToken} />
+      </div>
       <div>
         <div className="link-url-container">
           <FieldBuilder
