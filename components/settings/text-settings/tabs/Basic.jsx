@@ -39,6 +39,7 @@ const Basic = observer(({ values, fields, element, onChange }) => {
     clickToPhoneCall,
     textToSpeechStandardEnabled,
     textToSpeechNeuralEnabled,
+    textToSpeechBaseEnabled,
   } = useUserStore();
 
   const {
@@ -183,11 +184,16 @@ const Basic = observer(({ values, fields, element, onChange }) => {
   const hint = useMemo(() => (clickToPhoneCall ? HINTS.LINK_URL_PHONE : HINTS.LINK_URL));
 
   const isViewVoiceBtn = useMemo(() => {
-    if (textToRender && (textToSpeechStandardEnabled || textToSpeechNeuralEnabled)) {
+    if (textToRender
+      && (textToSpeechStandardEnabled || textToSpeechNeuralEnabled || textToSpeechBaseEnabled)) {
       return true;
     }
     return false;
-  }, [textToRender, textToSpeechStandardEnabled, textToSpeechNeuralEnabled]);
+  }, [textToRender,
+    textToSpeechStandardEnabled,
+    textToSpeechNeuralEnabled,
+    textToSpeechBaseEnabled,
+  ]);
 
   const openVoice = () => {
     setVoiceTextId();
