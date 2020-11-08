@@ -116,7 +116,7 @@ const Library = observer((props) => {
   // const [volume, setVolume] = useState(72);
   const [activeItem, setActiveItem] = useState(null);
 
-  const [isViewedPlug, setIsViewedPlug] = useState(true);
+  const [isViewedValidationBlock, setIsViewedValidationBlock] = useState(true);
 
   const inputRef = useRef();
   const keyRef = useRef();
@@ -306,9 +306,9 @@ const Library = observer((props) => {
       }
 
       if (listProviders[activeBtn].apiKey) {
-        setIsViewedPlug(false);
+        setIsViewedValidationBlock(false);
       } else {
-        setIsViewedPlug(true);
+        setIsViewedValidationBlock(true);
       }
 
       setHasMore(data && data.length === perPage);
@@ -454,7 +454,7 @@ const Library = observer((props) => {
     } else {
       await resetKeyInput();
       listProviders[activeBtn].apiKey = '';
-      setIsViewedPlug(true);
+      setIsViewedValidationBlock(true);
       showError(`WRONG CREDENTIALS: ${activeBtn === LIBRARY_KEYS.DROPMOCK
         ? 'Looks like Your DropMock Fusion key is invalid'
         : 'Looks like Your TxtVideo key is invalid'}`);
@@ -624,7 +624,7 @@ const Library = observer((props) => {
     await updateUserKeys(activeBtn, '');
     removeSelectedVideosAfterReset(activeBtn);
     setUserValidationKey('');
-    setIsViewedPlug(true);
+    setIsViewedValidationBlock(true);
     setItems([]);
   };
 
@@ -781,7 +781,7 @@ const Library = observer((props) => {
               onDrop={onDrop}
               hasMore={hasMore}
               type={activeTab}
-              isViewedPlug={isViewedPlug}
+              isViewedValidationBlock={isViewedValidationBlock}
             />
           ))}
         </div>
