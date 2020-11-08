@@ -19,7 +19,7 @@ import {
   PREVIEW,
 } from '../../lib/constants/textToSpeech';
 import { addToken, wrapTokens, unwrapTokens } from '../../lib/utils/tokens-helper';
-import { tokenModes } from '../../lib/constants/tokens';
+import { TOKEN_REGEX, tokenModes } from '../../lib/constants/tokens';
 
 import useUIStore from '../hooks/useUIStore';
 import useMediaStore from '../hooks/useMediaStore';
@@ -89,26 +89,36 @@ const TextToSpeech = observer(() => {
       let newText = activeTextElement.popcornOptions.text;
 
       if (isPersonalizedVoice) {
-        const rawArray = activeTextElement.popcornOptions.text.split(' ');
+        const newString = activeTextElement.popcornOptions.text.replace(TOKEN_REGEX, (match) => {
+          match = match.replace(/({{|}})/gm, '');
+          let result = '';
+          if (match.split(' ').length > 1) {
+            // eslint-disable-next-line no-unused-vars
+            const [helper, tokenName, ...params] = match.split(' ');
+            result += `{{${tokenName}}}`;
+          } else {
+            result += `{{${match}}}`;
+          }
+          return result;
+        });
+
+        const rawArray = newString.split(' ');
         const textArray = [];
 
-        rawArray.forEach((item, i) => {
+        rawArray.forEach(item => {
           if (item.indexOf('{{') !== -1 || item.indexOf('}}') !== -1) {
-            if (item.indexOf('{{') !== 0 && item.indexOf('{{') !== -1) {
-              textArray.push(item.slice(0, item.indexOf('{{')));
-            }
-            if (item.indexOf('{{') === -1 && item.indexOf('}}') !== -1) {
-              item = `{{${item}`;
-            }
-            const tokenText = item.slice(item.indexOf('{{'), item.indexOf('}}') + 2);
-            if (item.indexOf('up') === -1 && item !== '{{d' && rawArray[i - 2] !== '{{d') {
-              textArray.push(tokenText);
-            }
-            if (item.indexOf('}}') !== item.length - 2 && item.indexOf('}}') !== -1) {
-              textArray.push(item.slice(item.indexOf('}}') + 2));
-            }
-          } else if (rawArray[i - 1] === '{{d') {
-            textArray.push(`{{${item}}}`);
+            const arrayStings = item.replace(TOKEN_REGEX, (match) => {
+              match = match.replace(/({{|}})/gm, '');
+              let result = '';
+              result += ` {{${match}}} `;
+              return result;
+            }).split(' ');
+
+            arrayStings.forEach(el => {
+              if (el) {
+                textArray.push(el);
+              }
+            });
           } else {
             textArray.push(item);
           }
