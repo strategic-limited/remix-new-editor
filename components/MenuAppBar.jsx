@@ -56,15 +56,18 @@ const MenuAppBar = observer(() => {
     <div className="container-header" ref={anchorRef}>
       <AppBar position="static" className="app-bar">
         <Toolbar className="container-menu">
-          <Sidebar />
-          <div className="flex-vertical-center">
-            <SVGInline
-              className="logo flex"
-              classSuffix=""
-              svg={logoIcon}
-              cleanup={['title']}
-            />
+          <div className="container-logo-humburger">
+            <Sidebar />
+            <div className="flex-vertical-center">
+              <SVGInline
+                className="logo flex"
+                classSuffix=""
+                svg={logoIcon}
+                cleanup={['title']}
+              />
+            </div>
           </div>
+
 
           <div className="container-menu__actions">
             <div className="container-menu__actions__item">

@@ -9,6 +9,13 @@
   align-items: center;
 }
 
+.container-logo-humburger {
+  width: 17rem;
+  min-width: 15rem;
+  display: flex;
+  justify-content: space-between;
+}
+
 .flex-vertical-center {
   display: flex;
   align-items: center;
