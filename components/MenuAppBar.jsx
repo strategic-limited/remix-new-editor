@@ -11,7 +11,7 @@ import HelpIconComponent from './common/HelpIcon';
 import { HEADER_ACTIONS, USER_MENU_ITEMS } from '../lib/constants/ui';
 import { headerTooltips } from '../lib/constants/tooltips';
 
-// import logoIcon from '../public/static/svgImages/header/logo.svg';
+import logoIcon from '../public/static/svgImages/header/logo-svr.svg';
 import redoIcon from '../public/static/svgImages/header/redo.svg';
 import undoIcon from '../public/static/svgImages/header/undo.svg';
 import saveIcon from '../public/static/svgImages/header/save.svg';
@@ -57,14 +57,14 @@ const MenuAppBar = observer(() => {
       <AppBar position="static" className="app-bar">
         <Toolbar className="container-menu">
           <Sidebar />
-          {/* <div className="flex-vertical-center"> */}
-          {/*  <SVGInline */}
-          {/*    className="logo flex" */}
-          {/*    classSuffix="" */}
-          {/*    svg={logoIcon} */}
-          {/*    cleanup={['title']} */}
-          {/*  /> */}
-          {/* </div> */}
+          <div className="flex-vertical-center">
+            <SVGInline
+              className="logo flex"
+              classSuffix=""
+              svg={logoIcon}
+              cleanup={['title']}
+            />
+          </div>
 
           <div className="container-menu__actions">
             <div className="container-menu__actions__item">
