@@ -24,7 +24,10 @@
     }
 
     .delete-handle {
+      @include reset-button;
       position: absolute;
+      top: -20px;
+      right: -20px;
       height: 14px;
       border-radius: 50%;
       background-color: $black;
@@ -35,6 +38,14 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
+
+      svg {
+        width: 10px;
+
+        path {
+          stroke: $white;
+        }
+      }
     }
   }
 }
