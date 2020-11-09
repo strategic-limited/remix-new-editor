@@ -31,6 +31,7 @@ const OverlayListTransitions = observer(() => {
 
   const {
     toggleRightBlock,
+    toggleVisibleCanvas,
     isTimelineOpen,
     secondaryWindowType: activeTab,
     setOverlayType: setActiveTab,
@@ -137,6 +138,11 @@ const OverlayListTransitions = observer(() => {
     }
   };
 
+  const closeWindow = () => {
+    toggleRightBlock(false);
+    toggleVisibleCanvas(true);
+  };
+
   return (
     <div className={classnames('overlay', { 'big-window': !isTimelineOpen })}>
       <header className="overlay__header">Overlays</header>
@@ -161,7 +167,7 @@ const OverlayListTransitions = observer(() => {
           <button className="overlay__use" onClick={addDataToCanvas}>Use</button>
         </div>
       </div>
-      <CloseButton onClick={() => toggleRightBlock(false)} />
+      <CloseButton onClick={closeWindow} />
     </div>
   );
 });

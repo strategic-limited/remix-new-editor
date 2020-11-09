@@ -154,7 +154,7 @@ export default class UIStore {
   };
 
   @action
-  openTextToSpeech = (type) => {
+  openFullWindow = (type) => {
     this.secondaryWindowType = type;
     this.toggleLeftBlock(false);
     this.toggleTimeLine(false);

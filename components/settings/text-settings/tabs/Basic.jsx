@@ -32,7 +32,7 @@ const Basic = observer(({ values, fields, element, onChange }) => {
   const [positionVertical, setPositionVertical] = useState();
 
   const { setVoiceTextId } = useProjectStore();
-  const { openAnimation, openTextToSpeech } = useUIStore();
+  const { openAnimation, openFullWindow } = useUIStore();
   const {
     currentUser: user,
     isfeatureEnabled: checkStateFeature,
@@ -197,7 +197,7 @@ const Basic = observer(({ values, fields, element, onChange }) => {
 
   const openVoice = () => {
     setVoiceTextId();
-    openTextToSpeech(WINDOW_TYPES.TEXT_TO_SPEECH);
+    openFullWindow(WINDOW_TYPES.TEXT_TO_SPEECH);
   };
 
   return (

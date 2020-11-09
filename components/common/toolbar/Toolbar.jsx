@@ -7,7 +7,7 @@ import PropTypes from '../../../lib/PropTypes';
 import useUIStore from '../../hooks/useUIStore';
 
 import arrowIcon from '../../../public/static/svgImages/common/arrow-back.svg';
-import { WINDOW_TYPES, TOOLBARS } from '../../../lib/constants/ui';
+import { WINDOW_TYPES, TOOLBARS, SCREEN_RATIO } from '../../../lib/constants/ui';
 
 import AnimatedWindow from '../AnimatedWindow';
 import HelpIconComponent from '../HelpIcon';
@@ -47,7 +47,8 @@ const Toolbar = observer(({ items }) => {
     if ((secondaryWindowType === WINDOW_TYPES.TEXT_TO_SPEECH
       || secondaryWindowType === WINDOW_TYPES.IMAGE
       || secondaryWindowType === WINDOW_TYPES.VIDEO
-      || secondaryWindowType === WINDOW_TYPES.AUDIO) && !isCanvasPresent) {
+      || secondaryWindowType === WINDOW_TYPES.AUDIO
+      || secondaryWindowType === SCREEN_RATIO[secondaryWindowType]?.value) && !isCanvasPresent) {
       toggleRightBlock(false);
     }
 

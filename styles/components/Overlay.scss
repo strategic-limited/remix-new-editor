@@ -1,11 +1,10 @@
 .overlay {
+  width: 100%;
   position: relative;
   top: 0;
-  left: 50%;
-  transform: translateX(-50%);
+  left: 0;
   display: flex;
   flex-direction: column;
-  max-width: 31.75rem;
   height: $toolbarHeight - 5vh;
   background: $light-twinlight;
   box-sizing: border-box;
@@ -31,12 +30,41 @@
   }
 
   &__body {
-    @include tiny-scrollbar;
+    overflow: hidden;
     max-height: 100%;
     flex: 1;
     display: flex;
     justify-content: space-between;
     padding: 1.43rem 2.6rem 0.5rem 1.75rem;
+  }
+
+  .project-data-preview {
+    width: 100%;
+    padding-top: 0;
+    flex: 1;
+
+    &-1 {
+      padding-top: 0%;
+    }
+    &-16 {
+      padding-top: 0%;
+    }
+    &-9 {
+      padding-top: 0%;
+    }
+    &-4 {
+      padding-top: 0%;
+    }
+  }
+
+  .project-data-preview__play {
+    width: 50px;
+    height: 50px;
+
+    &:after {
+      left: 54%;
+      border-width: 10px 0 10px 14px;
+    }
   }
 }
 
@@ -66,7 +94,7 @@
 }
 
 .overlay-container {
-  width: 11.1rem;
+  width: 13rem;
   height: 100%;
   margin-right: 3.15%;
   border: 1px solid $secondary-color;
@@ -90,6 +118,9 @@
 
 .overlay__control {
   flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
 }
 
 .overlay__use {

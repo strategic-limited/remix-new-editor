@@ -609,7 +609,7 @@ const Library = observer((props) => {
   }, [activeTab, activeBtn, activeItem, listProviders, isLoading]);
 
   // const openVoiceWindow = () => {
-  //   openTextToSpeech(WINDOW_TYPES.TEXT_TO_SPEECH);
+  //   openFullWindow(WINDOW_TYPES.TEXT_TO_SPEECH);
   // };
 
   const getCurrentTab = () => {
