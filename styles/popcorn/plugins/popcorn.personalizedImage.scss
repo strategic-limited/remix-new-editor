@@ -110,25 +110,21 @@
     .delete-handle {
       @include reset-button;
       position: absolute;
-      top: -20px;
-      right: -20px;
+      top: -25px;
+      right: -8px;
       height: 14px;
-      border-radius: 50%;
-      background-color: $black;
-      border: $white solid 0.5px;
+      border-radius: 2.5px;
+      background-color: transparent;
+      border: $secondary-color solid 1px;
       font-size: 8px;
       width: 14px;
       display: flex;
-      align-items: center;
+      align-items: center;§
       justify-content: center;
       cursor: pointer;
 
       svg {
         width: 10px;
-
-        path {
-          stroke: $white;
-        }
       }
     }
   }
