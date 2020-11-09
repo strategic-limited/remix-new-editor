@@ -185,7 +185,7 @@ const Home = observer(() => {
           let isStopCommand = true;
 
           event.target.classList.forEach(item => {
-            if (item.indexOf('popcorn-element')) {
+            if (item.indexOf('popcorn-element') !== -1) {
               isStopCommand = false;
             }
           });
