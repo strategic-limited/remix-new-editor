@@ -61,8 +61,8 @@ const MenuAppBar = observer((props) => {
           <div className="container-logo-humburger">
             <Sidebar />
             <div className="flex-vertical-center">
-              {whiteLabelManager && whiteLabelManager.domain !== DOMAIN_VIDEOREMIX
-                ? (<a className="navbar-logo" href="/" />)
+              {whiteLabelManager && whiteLabelManager.domain === DOMAIN_VIDEOREMIX
+                ? (<a className="navbar-logo-wl" href="/" />)
                 : (
                   <SVGInline
                     className="logo flex"
