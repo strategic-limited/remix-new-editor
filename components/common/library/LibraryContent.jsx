@@ -6,6 +6,8 @@ import SVGInline from 'react-svg-inline';
 import { Waypoint } from 'react-waypoint';
 import classnames from 'classnames';
 import { useDropzone } from 'react-dropzone';
+import { CircleLoader } from 'react-spinners';
+import { Img } from 'react-image';
 
 import AudioPreview from './AudioPreview';
 import PropTypes from '../../../lib/PropTypes';
@@ -21,6 +23,7 @@ import stopIcon from '../../../public/static/svgImages/common/stop-no-border.svg
 import selectIcon from '../../../public/static/images/media/icon-select.svg';
 import deselectIcon from '../../../public/static/images/media/deselect-icon.svg';
 import lockIcon from '../../../public/static/images/media/key-lock.svg';
+import { LOADING_COLOR } from '../../../lib/constants/ui';
 
 const LibraryContent = observer((props) => {
   const {
@@ -60,6 +63,19 @@ const LibraryContent = observer((props) => {
 
   const onEnded = useCallback(() => onPlay(null), []);
 
+  const ItemLoader = useMemo(() => (
+    <CircleLoader
+      size={50}
+      css={{
+        position: 'absolute',
+        top: '20%',
+        right: '35%',
+      }}
+      loading
+      color={LOADING_COLOR}
+    />
+  ), []);
+
   const Element = (item) => {
     switch (type) {
       case LIBRARY_TABS.VIDEO: {
@@ -77,7 +93,13 @@ const LibraryContent = observer((props) => {
         );
       }
       default: {
-        return <img src={item.preview || item.url} alt={item.title} />;
+        return (
+          <Img
+            src={item.preview || item.url}
+            alt={item.title}
+            loader={ItemLoader}
+          />
+        );
       }
     }
   };
