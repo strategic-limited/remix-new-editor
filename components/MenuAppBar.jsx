@@ -23,15 +23,16 @@ import useUIStore from './hooks/useUIStore';
 import Sidebar from './Sidebar';
 import { DOMAIN_VIDEOREMIX } from '../lib/constants/project';
 
+import PropTypes from '../lib/PropTypes';
+
 const {
   REDO,
   UNDO,
   SAVE,
 } = HEADER_ACTIONS;
 
-const MenuAppBar = observer((props) => {
+const MenuAppBar = observer(({ whiteLabelManager }) => {
   const anchorRef = useRef(null);
-  const { common: { whiteLabelManager } } = props.stores;
 
   const {
     modified,
@@ -155,5 +156,9 @@ const MenuAppBar = observer((props) => {
     </div>
   );
 });
+
+MenuAppBar.propTypes = {
+  whiteLabelManager: PropTypes.shape({}),
+};
 
 export default MenuAppBar;
