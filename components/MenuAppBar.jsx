@@ -21,6 +21,7 @@ import useCommonStore from './hooks/useCommonStore';
 
 import useUIStore from './hooks/useUIStore';
 import Sidebar from './Sidebar';
+import { DOMAIN_VIDEOREMIX } from '../lib/constants/project';
 
 const {
   REDO,
@@ -28,8 +29,9 @@ const {
   SAVE,
 } = HEADER_ACTIONS;
 
-const MenuAppBar = observer(() => {
+const MenuAppBar = observer((props) => {
   const anchorRef = useRef(null);
+  const { common: { whiteLabelManager } } = props.stores;
 
   const {
     modified,
@@ -59,12 +61,16 @@ const MenuAppBar = observer(() => {
           <div className="container-logo-humburger">
             <Sidebar />
             <div className="flex-vertical-center">
-              <SVGInline
-                className="logo flex"
-                classSuffix=""
-                svg={logoIcon}
-                cleanup={['title']}
-              />
+              {whiteLabelManager && whiteLabelManager.domain !== DOMAIN_VIDEOREMIX
+                ? (<a className="navbar-logo" href="/" />)
+                : (
+                  <SVGInline
+                    className="logo flex"
+                    classSuffix=""
+                    svg={logoIcon}
+                    cleanup={['title']}
+                  />
+                )}
             </div>
           </div>
 

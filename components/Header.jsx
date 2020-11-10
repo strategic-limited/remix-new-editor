@@ -2,10 +2,10 @@ import React from 'react';
 
 import MenuAppBar from './MenuAppBar';
 
-function Header() {
+function Header(props) {
   return (
     <header className="menu-app-bar">
-      <MenuAppBar />
+      <MenuAppBar {...props} />
     </header>
   );
 }
