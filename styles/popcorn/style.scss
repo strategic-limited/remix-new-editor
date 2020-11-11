@@ -179,10 +179,6 @@ body.editor-minimized .stage-wrapper {
   box-shadow: 0 5px 6px -5px rgba(0, 0, 0, 0.3);
 }
 
-.delete-handle {
-  display: none;
-}
-
 .active {
   .delete-handle {
     @include reset-button;
