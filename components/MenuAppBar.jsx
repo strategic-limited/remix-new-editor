@@ -59,7 +59,7 @@ const MenuAppBar = observer(({ whiteLabelManager }) => {
     checkAndSave({ changeRadioButton, showProducePanel, closeAllWindows, setInitialView });
   }, [setInitialView, showProducePanel]);
 
-  const updateTitle = useCallback( async (event) => {
+  const updateTitle = useCallback(async (event) => {
     updateItem({ title: event.target.value });
   }, [item.title]);
 
