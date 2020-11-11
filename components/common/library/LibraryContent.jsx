@@ -94,7 +94,7 @@ const LibraryContent = observer((props) => {
             {activebtn && (
               <div className="library__item-audio-top">
                 <button
-                  onClick={(e) => onToggleSelect(e, item)}
+                  onClick={e => onToggleSelect(e, item)}
                   className="library__item-audio-select"
                 >
                   <SVGInline
@@ -105,7 +105,7 @@ const LibraryContent = observer((props) => {
                 {
                   activeBtn === LIBRARY_KEYS.USER && !isDisabledUpload && !isDragActive
                   && !item.selected && (
-                    <button className="library__item-audio-delete" onClick={(e) => onDelete(e, item._id)}>
+                    <button className="library__item-audio-delete" onClick={e => onDelete(e, item._id)}>
                       <SVGInline
                         className="library__item-top-icon"
                         svg={trashIcon}
@@ -141,7 +141,7 @@ const LibraryContent = observer((props) => {
           <div className="library__item-top">
             <button
               className="library__item-select"
-              onClick={(e) => onToggleSelect(e, item)}
+              onClick={e => onToggleSelect(e, item)}
             >
               <SVGInline
                 className="library__item-top-icon"
@@ -151,7 +151,7 @@ const LibraryContent = observer((props) => {
             {
               activeBtn === LIBRARY_KEYS.USER && !isDisabledUpload && !isDragActive
               && !item.selected && (
-                <button className="library__item-delete" onClick={(e) => onDelete(e, item._id)}>
+                <button className="library__item-delete" onClick={e => onDelete(e, item._id)}>
                   <SVGInline
                     className="library__item-top-icon"
                     svg={trashIcon}
@@ -271,7 +271,7 @@ const LibraryContent = observer((props) => {
               <div
                 key={item._id || item.url}
                 className={classnames('library__item', { 'library__item-selected': item.selected })}
-                onClick={(e) => onToggleSelect(e, item)}
+                onClick={e => onToggleSelect(e, item)}
               >
                 {Element(item)}
                 <div className="library__item-actions">
