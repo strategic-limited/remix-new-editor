@@ -149,8 +149,8 @@ const LibraryContent = observer((props) => {
               />
             </button>
             {
-              activeBtn === LIBRARY_KEYS.USER && !isDisabledUpload && !isDragActive &&
-              !item.selected && (
+              activeBtn === LIBRARY_KEYS.USER && !isDisabledUpload && !isDragActive
+              && !item.selected && (
                 <button className="library__item-delete" onClick={(e) => onDelete(e, item._id)}>
                   <SVGInline
                     className="library__item-top-icon"
