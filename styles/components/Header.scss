@@ -198,6 +198,32 @@
       }
     }
 
+    &__project-name {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      max-width: 20rem;
+      white-space: nowrap;
+
+      span {
+        font-size: 14px;
+        margin-right: 5px;
+        width: 100%;
+        text-overflow: ellipsis;
+        overflow: hidden;
+      }
+
+      input {
+        @include reset-button;
+        cursor: inherit;
+        color: $white;
+        border-bottom: 1px solid $media-library-color;
+        padding: 1px;
+        font-size: 14px;
+        margin-right: 5px;
+      }
+    }
+
     &__actions {
       width: 150px;
       display: flex;

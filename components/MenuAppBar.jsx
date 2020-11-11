@@ -1,4 +1,4 @@
-import React, { useRef, useCallback } from 'react';
+import React, { useRef, useCallback, useState } from 'react';
 import { observer } from 'mobx-react';
 import classnames from 'classnames';
 import SVGInline from 'react-svg-inline';
@@ -15,6 +15,7 @@ import logoIcon from '../public/static/svgImages/header/logo.svg';
 import redoIcon from '../public/static/svgImages/header/redo.svg';
 import undoIcon from '../public/static/svgImages/header/undo.svg';
 import saveIcon from '../public/static/svgImages/header/save.svg';
+import editIcon from '../public/static/svgImages/header/edit-project.svg';
 
 import useProjectStore from './hooks/useProjectStore';
 import useCommonStore from './hooks/useCommonStore';
@@ -33,6 +34,7 @@ const {
 
 const MenuAppBar = observer(({ whiteLabelManager }) => {
   const anchorRef = useRef(null);
+  const [isProjectEditMode, setProjectEditMode] = useState(false);
 
   const {
     modified,
@@ -40,6 +42,8 @@ const MenuAppBar = observer(({ whiteLabelManager }) => {
     canUndo,
     canRedo,
     checkAndSave,
+    item,
+    updateItem,
   } = useProjectStore();
 
   const common = useCommonStore();
@@ -54,6 +58,16 @@ const MenuAppBar = observer(({ whiteLabelManager }) => {
   const saveProject = useCallback(async () => {
     checkAndSave({ changeRadioButton, showProducePanel, closeAllWindows, setInitialView });
   }, [setInitialView, showProducePanel]);
+
+  const updateTitle = useCallback( async (event) => {
+    updateItem({ title: event.target.value });
+  }, [item.title]);
+
+  const onEnterKeyPress = (event) => {
+    if (event.keyCode === 13) {
+      setProjectEditMode(false);
+    }
+  };
 
   return (
     <div className="container-header" ref={anchorRef}>
@@ -143,6 +157,29 @@ const MenuAppBar = observer(({ whiteLabelManager }) => {
                 </div>
               </HelpIconComponent>
             </div>
+          </div>
+          <div className="container-menu__project-name">
+            {isProjectEditMode ? (
+              <input
+                type="text"
+                value={item.title}
+                onChange={updateTitle}
+                onKeyDown={onEnterKeyPress}
+                onBlur={() => setProjectEditMode(false)}
+              />
+            ) : (
+              <span onDoubleClick={() => setProjectEditMode(true)}>
+                {item.title || 'Untitled project'}
+              </span>
+            )}
+            <SVGInline
+              className="icon icon-button"
+              classSuffix=""
+              svg={editIcon}
+              cleanup={['title']}
+              component="button"
+              onClick={() => setProjectEditMode(!isProjectEditMode)}
+            />
           </div>
           <ExpandButton />
           <Menu
