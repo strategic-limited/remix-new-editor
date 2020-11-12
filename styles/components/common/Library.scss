@@ -17,7 +17,6 @@
   transition: 0.3s all;
 
   &__gradient {
-    -webkit-backface-visibility: hidden;
     position: absolute;
     display: flex;
     background: linear-gradient(
