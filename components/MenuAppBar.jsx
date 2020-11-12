@@ -64,7 +64,7 @@ const MenuAppBar = observer(({ whiteLabelManager }) => {
 
   const updateTitle = useCallback((event) => {
     updateItem({ title: event.target.value });
-  }, [item.title]);
+  }, []);
 
   const onEnterKeyPress = (event) => {
     if (event.keyCode === ENTER_KEY) {
