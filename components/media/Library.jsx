@@ -296,7 +296,7 @@ const Library = observer((props) => {
         }
       }
 
-      if (!data && !isScrolling && !(needValidation && !listProviders[activeBtn].apiKey)) {
+      if (!data && !isScrolling) {
         setItems([]);
       }
 
@@ -622,6 +622,7 @@ const Library = observer((props) => {
     removeSelectedVideosAfterReset(activeBtn);
     setUserValidationKey('');
     setIsViewedValidationBlock(true);
+    listProviders[activeBtn].apiKey = null;
     setItems([]);
   };
 
