@@ -132,7 +132,7 @@ const LibraryContent = observer((props) => {
               </div>
             )}
             {isActive ? (
-              <button className="library__item-play" onClick={e => togglePlay(e)}>
+              <button className="library__item-play" onClick={togglePlay}>
                 <SVGInline
                   className="library__item-audio-icon"
                   svg={stopIcon}
