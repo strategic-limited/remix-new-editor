@@ -296,7 +296,7 @@ const Library = observer((props) => {
         }
       }
 
-      if (!data && !isScrolling) {
+      if (!data && !isScrolling && !(needValidation && !listProviders[activeBtn].apiKey)) {
         setItems([]);
       }
 
