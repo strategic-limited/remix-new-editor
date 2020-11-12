@@ -37,7 +37,7 @@ const {
 const MenuAppBar = observer(({ whiteLabelManager }) => {
   const anchorRef = useRef(null);
 
-  const [isProjectEditMode, setProjectEditMode] = useState(false);
+  const [isProjectTitle, setProjectTitle] = useState(false);
 
   const {
     modified,
@@ -162,7 +162,7 @@ const MenuAppBar = observer(({ whiteLabelManager }) => {
             </div>
           </div>
           <div className="container-menu__project-name">
-            {isProjectEditMode ? (
+            {isProjectTitle ? (
               <input
                 /* eslint-disable-next-line jsx-a11y/no-autofocus */
                 autoFocus
@@ -170,10 +170,10 @@ const MenuAppBar = observer(({ whiteLabelManager }) => {
                 value={item.title}
                 onChange={updateTitle}
                 onKeyDown={onEnterKeyPress}
-                onBlur={() => setProjectEditMode(false)}
+                onBlur={() => setProjectTitle(false)}
               />
             ) : (
-              <span onDoubleClick={() => setProjectEditMode(true)}>
+              <span onDoubleClick={() => setProjectTitle(true)}>
                 {item.title || 'Untitled project'}
               </span>
             )}
@@ -183,7 +183,7 @@ const MenuAppBar = observer(({ whiteLabelManager }) => {
               svg={editIcon}
               cleanup={['title']}
               component="button"
-              onClick={() => setProjectEditMode(!isProjectEditMode)}
+              onClick={() => setProjectTitle(!isProjectTitle)}
             />
           </div>
           <ExpandButton />
