@@ -202,7 +202,8 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      max-width: 20rem;
+      max-width: 8.75rem;
+      width: 8.75rem;
       white-space: nowrap;
 
       span {
@@ -211,6 +212,9 @@
         width: 100%;
         text-overflow: ellipsis;
         overflow: hidden;
+        padding: 1px;
+        margin-left: 1px;
+        text-align: center;
       }
 
       input {
@@ -218,9 +222,11 @@
         cursor: inherit;
         color: $white;
         border-bottom: 1px solid $media-library-color;
-        padding: 1px;
         font-size: 14px;
         margin-right: 5px;
+        width: 100%;
+        padding: 1px;
+        text-align: center;
       }
     }
 
