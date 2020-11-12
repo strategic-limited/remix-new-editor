@@ -68,7 +68,7 @@ const MenuAppBar = observer(({ whiteLabelManager }) => {
 
   const onEnterKeyPress = (event) => {
     if (event.keyCode === ENTER_KEY) {
-      setProjectEditMode(false);
+      setProjectTitle(false);
     }
   };
 
