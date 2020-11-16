@@ -15,8 +15,8 @@ const VideoGallery = (props) => {
     ]
     : [
       { mq: '512px', columns: 2, gutter: 20 },
-      { mq: '768px', columns: 4, gutter: 20 },
-      { mq: '1024px', columns: 5, gutter: 15 },
+      { mq: '768px', columns: 3, gutter: 20 },
+      { mq: '1024px', columns: 4, gutter: 15 },
       { mq: '1536px', columns: 5, gutter: 30 },
     ];
 
