@@ -43,7 +43,7 @@ const SettingPanel = observer(() => {
   };
 
   const onUploadedImage = (image) => {
-    openEditor(image.url);
+    updateItem({ thumbnail: image.url });
   };
 
   const onImageEdited = (thumbnail) => {
@@ -185,6 +185,7 @@ const SettingPanel = observer(() => {
                 endUpload={() => setIsDisabledUpload(false)}
                 needSaveAsset={false}
                 tooltipMessage={produceTooltips.thumbnailUpload}
+                openImageEditor={(image) => openEditor(image.url)}
               />
             </div>
             <p className="settings__row-text-2">
