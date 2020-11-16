@@ -27,17 +27,18 @@ const ImageButtons = observer(({
     >
       Apply
     </Button>
-    { extraStep
-      ? (
-        <Button
-          variant="outlined"
-          color="default"
-          className="base-button"
-          onClick={handleExtraStep}
-        >
-          {extraStep}
-        </Button>
-      ) : null
+    {
+      extraStep
+        ? (
+          <Button
+            variant="outlined"
+            color="default"
+            className="base-button"
+            onClick={handleExtraStep}
+          >
+            {extraStep}
+          </Button>
+        ) : null
     }
   </Box>
 ));

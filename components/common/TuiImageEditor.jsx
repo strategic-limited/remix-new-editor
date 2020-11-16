@@ -1,15 +1,13 @@
 import React, { useCallback, useMemo, useRef } from 'react';
 import { observer } from 'mobx-react';
-
 import ImageEditor from '@toast-ui/react-image-editor';
 import { Box } from '@material-ui/core';
-import { CircleLoader } from 'react-spinners';
+
 import PropTypes from '../../lib/PropTypes';
 import { showError } from '../../lib/services/alertService';
 import useMediaStore from '../hooks/useMediaStore';
 import ImageButtons from '../imageEditor/ImageButtons';
 import { DEFAULT_IMAGE_NAME, BAR_POSITION, BASE_MENU, SIZE } from '../../lib/constants/imageEditor/tuiEditor';
-import { LOADING_COLOR } from '../../lib/constants/ui';
 
 
 const TuiImageEditor = observer(({
