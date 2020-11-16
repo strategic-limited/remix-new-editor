@@ -34,6 +34,7 @@ import {
   SOCIALS,
   MAX_DURATION,
   ALLOWED_SAVE_AS,
+  DEFAULT_THUMBNAIL,
 } from '../../lib/constants/project';
 
 import MediaTypeDetector from '../../lib/utils/mediaTypeDetector';
@@ -405,10 +406,10 @@ export default class ProjectStore extends BaseStore {
         popcornFunctions.end(this.retarget);
       }
     };
-    this.retarget.start = () => {
+    this.retarget.start = (newOptions = retargetOptions) => {
       this.showedRetarget = true;
       if (popcornFunctions.start) {
-        popcornFunctions.start(retargetOptions);
+        popcornFunctions.start(newOptions);
       }
     };
   };
@@ -457,7 +458,7 @@ export default class ProjectStore extends BaseStore {
     this.retarget.kind = kind;
     this.editElement(this.retarget.id);
     if (showed) {
-      this.retarget.start();
+      this.retarget.start({ ...this.retarget });
     }
     this.retarget.showed = showed;
     if (!noUndo) {
@@ -875,7 +876,7 @@ export default class ProjectStore extends BaseStore {
   @action
   fillMakeData = (result, isRemix = false) => {
     this.item.title = `Remix of ${result.title}`;
-    this.item.thumbnail = result.thumbnail;
+    this.item.thumbnail = DEFAULT_THUMBNAIL;
     this.item.description = result.description;
     this.item.remixedFrom = result.project._id;
     this.remixedFromUrl = `${window.location.protocol}//${this.common.self}/edit?project=${result._id}`;
@@ -1526,7 +1527,7 @@ export default class ProjectStore extends BaseStore {
     this.item.title = makeTemplate.title;
     this.item.description = makeTemplate.description;
     this.modified = true;
-    this.item.thumbnail = makeTemplate.thumbnail;
+    this.item.thumbnail = DEFAULT_THUMBNAIL;
     if (isSource) {
       this.item.source = makeTemplate._id;
     }
