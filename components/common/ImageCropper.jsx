@@ -79,6 +79,12 @@ const ImageCropper = observer((props) => {
     }
   }, [refEditor]);
 
+  const handleExtraStep = useCallback(() => {
+    const image = refEditor.current.cropper
+      .getCroppedCanvas({ width: recommendedWidth, height: recommendedHeight }).toDataURL();
+    openImageEditor(image);
+  }, [refEditor]);
+
   React.useEffect(() => {
     if (!refEditor || !refEditor.current.cropper.cropBoxData) {
       return;
@@ -153,7 +159,7 @@ const ImageCropper = observer((props) => {
           uploadFile={uploadFile}
           handleClose={handleClose}
           extraStep={editStep}
-          handleExtraStep={openImageEditor}
+          handleExtraStep={handleExtraStep}
         />
       </Box>
     </div>
