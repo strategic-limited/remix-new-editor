@@ -4,7 +4,7 @@ import Gallery from 'react-masonry-infinite';
 import { LibrarySpinner } from '../Loader';
 import VideoTile from './VideoTile';
 import useModalStore from '../../hooks/useModalStore';
-import { VIDEO_PLAYER_MODAL } from '../../../lib/constants/modals';
+import { PREVIEW_MEDIA_MODAL } from '../../../lib/constants/modals';
 
 const VideoGallery = (props) => {
   const { items, loadMore, hasMore, inWindow, onSelect } = props;
@@ -38,8 +38,10 @@ const VideoGallery = (props) => {
             preview={item.preview || item.url}
             key={`tile${item._id || item.url}`}
             onPreview={
-                () => openModal(VIDEO_PLAYER_MODAL, { url: item.url, title: item.title })
-              }
+              () => openModal(PREVIEW_MEDIA_MODAL, {
+                item, activeTab: 'VIDEO', onSelect, volume: 100, mute: false, noUse: true,
+              })
+            }
             onSelect={() => { onSelect(item); }}
           />
         ))

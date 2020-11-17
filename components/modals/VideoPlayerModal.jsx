@@ -5,7 +5,7 @@ import { CardContent, Divider, Icon, IconButton } from '@material-ui/core';
 import VideoPlayer from '../media/VideoGallery/VideoPlayer';
 
 const VideoPlayerModal = ({ handleClose, options }) => (
-  <>
+  <div>
     <IconButton aria-label="close" onClick={handleClose} className="close-icon">
       <Icon className="fa fa-times" />
     </IconButton>
@@ -13,7 +13,7 @@ const VideoPlayerModal = ({ handleClose, options }) => (
     <CardContent>
       <VideoPlayer url={options.url} />
     </CardContent>
-  </>
+  </div>
 );
 
 VideoPlayerModal.propTypes = {
