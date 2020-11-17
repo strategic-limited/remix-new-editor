@@ -39,7 +39,7 @@ const VideoGallery = (props) => {
             key={`tile${item._id || item.url}`}
             onPreview={
               () => openModal(PREVIEW_MEDIA_MODAL, {
-                item, activeTab: 'VIDEO', volume: 100, mute: false, noUse: true,
+                item, activeTab: 'VIDEO', volume: 100, mute: false, hasUse: false,
               })
             }
             onSelect={() => { onSelect(item); }}

@@ -5,7 +5,7 @@ import VideoPlayer from '../media/VideoGallery/VideoPlayer';
 import { ASSET_TYPES } from '../../lib/constants/media';
 
 const PreviewMediaModal = ({ handleClose, options, setMaxWidth }) => {
-  const { item, volume, mute, activeTab, noUse = false } = options;
+  const { item, volume, mute, activeTab, hasUse = true } = options;
 
   const handleUseVideo = () => {
     options.onSelect({ ...item, volume, mute });
@@ -47,11 +47,11 @@ const PreviewMediaModal = ({ handleClose, options, setMaxWidth }) => {
       )}
       <div className="preview-video-buttons-container">
         <button className="preview-video-button-hidden" />
-        {!noUse && (
+        {hasUse && (
           <button className="preview-video-button" onClick={handleUseVideo}>Use</button>
         )}
         <button className="preview-video-button-cancel" onClick={handleClose}>
-          {noUse ? 'OK' : 'Cancel'}
+          {hasUse ? 'Cancel' : 'OK'}
         </button>
       </div>
     </Fragment>
@@ -65,7 +65,7 @@ PreviewMediaModal.propTypes = {
     activeTab: PropTypes.string.isRequired,
     volume: PropTypes.number,
     mute: PropTypes.bool,
-    noUse: PropTypes.bool,
+    hasUse: PropTypes.bool,
   }),
   handleClose: PropTypes.func.isRequired,
   setMaxWidth: PropTypes.func,
