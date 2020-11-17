@@ -42,7 +42,7 @@ const ImageCropper = observer((props) => {
     [widthProportion, heightProportion]);
   const ratio = useMemo(() => recommendedWidth / recommendedHeight,
     [recommendedWidth, recommendedHeight]);
-  const editStep = useMemo(() => (openImageEditor ? 'Open Image Editor' : null),
+  const editStep = useMemo(() => (openImageEditor && 'Open Image Editor'),
     [openImageEditor]);
 
   const uploadFile = useCallback(async () => {
