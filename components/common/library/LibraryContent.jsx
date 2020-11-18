@@ -41,7 +41,6 @@ const LibraryContent = observer((props) => {
     needValidation,
     keyRef,
     isViewedValidationBlock,
-    emptyCollections,
   } = props;
 
   const { openModal } = useModalStore();
@@ -136,39 +135,23 @@ const LibraryContent = observer((props) => {
               </div>
             )}
             {isActive ? (
-              <button
-                className={classnames('library__item-play',
-                  { 'library__item-play-selected': !emptyCollections && !item.selected })}
-                onClick={togglePlay}
-              >
+              <button className="library__item-play" onClick={togglePlay}>
                 <SVGInline
                   className="library__item-audio-icon"
                   svg={stopIcon}
                 />
               </button>
             ) : (
-              <button
-                className={classnames('library__item-play',
-                  { 'library__item-play-selected': !emptyCollections && !item.selected })}
-                onClick={e => togglePlay(e, item)}
-              >
+              <button className="library__item-play" onClick={e => togglePlay(e, item)}>
                 <SVGInline
                   className="library__item-audio-icon"
                   svg={playIcon}
                 />
               </button>
             )}
-            {/* eslint-disable-next-line no-nested-ternary */}
-            {emptyCollections
-              ? (
-                <button className="library__item-use" onClick={() => onSelect(item)}>
-                  Use
-                </button>
-              ) : (item.selected ? (
-                <span className="library__item-use">
-                  Selected
-                </span>
-              ) : null)}
+            <button className="library__item-use" onClick={() => onSelect(item)}>
+              Use
+            </button>
           </React.Fragment>
         );
       }
@@ -197,23 +180,14 @@ const LibraryContent = observer((props) => {
             }
           </div>
           <button
-            className={classnames('library__item-preview',
-              { 'library__item-preview-selected': !emptyCollections && !item.selected })}
+            className="library__item-preview"
             onClick={e => openPreview(e, item)}
           >
             Preview
           </button>
-          {/* eslint-disable-next-line no-nested-ternary */}
-          {emptyCollections
-            ? (
-              <button className="library__item-use" onClick={() => onSelect(item)}>
-                Use
-              </button>
-            ) : (item.selected ? (
-              <span className="library__item-use">
-                  Selected
-              </span>
-            ) : null)}
+          <button className="library__item-use" onClick={() => onSelect(item)}>
+            Use
+          </button>
         </React.Fragment>
       );
     }
@@ -364,7 +338,6 @@ LibraryContent.propTypes = {
   type: PropTypes.string.isRequired,
   needValidation: PropTypes.bool.isRequired,
   isViewedValidationBlock: PropTypes.bool.isRequired,
-  emptyCollections: PropTypes.bool.isRequired,
 };
 
 export default LibraryContent;

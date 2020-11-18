@@ -773,7 +773,6 @@ const Library = observer((props) => {
               items={itemsWithSelect}
               onToggleSelect={toogleSelectItem}
               addToTimeLine={addSelectedElements}
-              emptyCollections={emptyCollections}
               onSelect={onSelect}
               activeBtn={activeBtn}
               activeTab={activeTab}
