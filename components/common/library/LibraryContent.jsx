@@ -104,12 +104,6 @@ const LibraryContent = observer((props) => {
     }
   };
 
-  const selectedSpan = () => (
-    <span className="library__item-use">
-      Selected
-    </span>
-  );
-
   const renderActions = React.useCallback((item) => {
     switch (activeTab) {
       case LIBRARY_TABS.AUDIO:
@@ -164,12 +158,17 @@ const LibraryContent = observer((props) => {
                 />
               </button>
             )}
+            {/* eslint-disable-next-line no-nested-ternary */}
             {emptyCollections
               ? (
                 <button className="library__item-use" onClick={() => onSelect(item)}>
                   Use
                 </button>
-              ) : (item?.selected && selectedSpan()) || null}
+              ) : (item.selected ? (
+                <span className="library__item-use">
+                  Selected
+                </span>
+              ) : null)}
           </React.Fragment>
         );
       }
@@ -204,12 +203,17 @@ const LibraryContent = observer((props) => {
           >
             Preview
           </button>
+          {/* eslint-disable-next-line no-nested-ternary */}
           {emptyCollections
             ? (
               <button className="library__item-use" onClick={() => onSelect(item)}>
                 Use
               </button>
-            ) : (item?.selected && selectedSpan()) || null}
+            ) : (item.selected ? (
+              <span className="library__item-use">
+                  Selected
+              </span>
+            ) : null)}
         </React.Fragment>
       );
     }
