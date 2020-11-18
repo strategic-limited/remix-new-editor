@@ -9,7 +9,7 @@ import { useDropzone } from 'react-dropzone';
 
 import AudioPreview from './AudioPreview';
 import PropTypes from '../../../lib/PropTypes';
-import { LIBRARY_KEYS, LIBRARY_TABS, tabItems } from '../../../lib/constants/library';
+import { LIBRARY_KEYS, LIBRARY_TAB_LABELS, LIBRARY_TABS, tabItems } from '../../../lib/constants/library';
 import mediaConstants from '../../../lib/constants/media';
 import { PREVIEW_MEDIA_MODAL } from '../../../lib/constants/modals';
 import useModalStore from '../../hooks/useModalStore';
@@ -297,7 +297,10 @@ const LibraryContent = observer((props) => {
                 <div className="library__item-info">
                   <SVGInline
                     className="library__item-icon"
-                    svg={tabItems[activeTab].icon}
+                    svg={
+                      tabItems[activeTab].icon[
+                        tabItems[activeTab].label === LIBRARY_TAB_LABELS.IMAGES ? 1 : 0]
+                    }
                     component="div"
                   />
                   <span>{item.name || getTitle(item)}</span>
