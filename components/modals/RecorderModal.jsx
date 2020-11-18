@@ -83,7 +83,7 @@ export default observer(({ options: { type, useAudio }, handleClose }) => {
         if (mute.current) {
           player.volume(0);
         }
-        if (player.recordedData.type.indexOf('audio') === 0) {
+        if (player.recordedData.type.includes('audio')) {
           setSaveOptionsVisible(true);
         }
       });
