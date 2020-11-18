@@ -51,7 +51,7 @@ const PreviewMediaModal = ({ handleClose, options, setMaxWidth }) => {
           <button className="preview-video-button" onClick={handleUseVideo}>Use</button>
         )}
         <button className="preview-video-button-cancel" onClick={handleClose}>
-          {hasUse ? 'Cancel' : 'OK'}
+          {hasUse ? 'Cancel' : 'Close'}
         </button>
       </div>
     </Fragment>
