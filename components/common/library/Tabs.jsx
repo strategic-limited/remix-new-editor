@@ -22,7 +22,7 @@ const Tabs = ({ setActiveTab, activeTab }) => (
           <SVGInline
             className={classnames('tab-icon', { 'tab-icon-active': activeTab === item })}
             classSuffix=""
-            svg={tabItems[item].icon[0]}
+            svg={tabItems[item].icon}
             cleanup={['title']}
             component="button"
           />
