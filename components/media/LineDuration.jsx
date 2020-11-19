@@ -28,17 +28,17 @@ const LineDuration = ({ duration, from, to, changeFrom, changeOut, changeFromOut
     const parentTo = +to.toFixed(2);
 
     if (parentFrom !== secondsFrom) {
-      setInitialStart((((parentWidth / (duration || 1))
+      setInitialStart((((parentWidth / duration)
         * parentFrom) / parentWidth) * 100);
       setSecondsFrom(parentFrom);
     }
 
     if (parentTo !== secondsTo) {
-      setInitialWidth((((parentWidth / (duration || 1))
+      setInitialWidth((((parentWidth / duration)
         * (parentTo - parentFrom)) / parentWidth) * 100);
       setSecondsTo(parentTo);
     }
-  }, [from, to]);
+  }, []);
 
   const changePosition = (event) => {
     const parentWidth = refSlider.current.parentNode.offsetWidth; // in %
@@ -81,7 +81,7 @@ const LineDuration = ({ duration, from, to, changeFrom, changeOut, changeFromOut
     }
   };
 
-  const dragPosition = event => {
+  const dragPosition = (event) => {
     const { target } = event;
     const parentWidth = refSlider.current.parentNode.offsetWidth;
     const leftButton = target.style.left.replace(/%/g, '');
@@ -114,7 +114,7 @@ const LineDuration = ({ duration, from, to, changeFrom, changeOut, changeFromOut
     changeFromOut({ from: newSecondsFrom });
   };
 
-  const dragMoveListener = event => {
+  const dragMoveListener = (event) => {
     const { target } = event;
     const parentWidth = refSlider.current.parentNode.offsetWidth;
     const currentLeft = target.style.left.replace(/%/g, '');
@@ -125,7 +125,7 @@ const LineDuration = ({ duration, from, to, changeFrom, changeOut, changeFromOut
     target.style.left = `${relativeLeft}%`;
   };
 
-  const resizeListener = event => {
+  const resizeListener = (event) => {
     const parentWidth = refSlider.current.parentNode.offsetWidth;
     const { target } = event;
     const currentLeft = target.style.left.replace(/%/g, '');
@@ -147,7 +147,6 @@ const LineDuration = ({ duration, from, to, changeFrom, changeOut, changeFromOut
           bottom: false,
           top: false,
         },
-
         listeners: {
           move: resizeListener,
           end: changePosition,
@@ -163,14 +162,14 @@ const LineDuration = ({ duration, from, to, changeFrom, changeOut, changeFromOut
             },
           }),
         ],
-        inertia: true,
+        inertia: false,
       })
       .draggable({
         listeners: {
           move: dragMoveListener,
           end: dragPosition,
         },
-        inertia: true,
+        inertia: false,
         modifiers: [
           interact.modifiers.restrictRect({
             restriction: 'parent',
