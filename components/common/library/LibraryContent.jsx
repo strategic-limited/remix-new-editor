@@ -41,7 +41,7 @@ const LibraryContent = observer((props) => {
     needValidation,
     keyRef,
     isViewedValidationBlock,
-    emptyCollections,
+    isEmptyCollections,
   } = props;
 
   const { openModal } = useModalStore();
@@ -144,7 +144,7 @@ const LibraryContent = observer((props) => {
             {isActive ? (
               <button
                 className={classnames('library__item-play',
-                  { 'library__item-play-selected': !emptyCollections && !item.selected })}
+                  { 'library__item-play-selected': !isEmptyCollections && !item.selected })}
                 onClick={togglePlay}
               >
                 <SVGInline
@@ -155,7 +155,7 @@ const LibraryContent = observer((props) => {
             ) : (
               <button
                 className={classnames('library__item-play',
-                  { 'library__item-play-selected': !emptyCollections && !item.selected })}
+                  { 'library__item-play-selected': !isEmptyCollections && !item.selected })}
                 onClick={e => togglePlay(e, item)}
               >
                 <SVGInline
@@ -164,7 +164,7 @@ const LibraryContent = observer((props) => {
                 />
               </button>
             )}
-            {emptyCollections
+            {isEmptyCollections
               ? (
                 <button className="library__item-use" onClick={() => onSelect(item)}>
                   Use
@@ -199,12 +199,12 @@ const LibraryContent = observer((props) => {
           </div>
           <button
             className={classnames('library__item-preview',
-              { 'library__item-preview-selected': !emptyCollections && !item.selected })}
+              { 'library__item-preview-selected': !isEmptyCollections && !item.selected })}
             onClick={e => openPreview(e, item)}
           >
             Preview
           </button>
-          {emptyCollections
+          {isEmptyCollections
             ? (
               <button className="library__item-use" onClick={() => onSelect(item)}>
                 Use
@@ -360,7 +360,7 @@ LibraryContent.propTypes = {
   type: PropTypes.string.isRequired,
   needValidation: PropTypes.bool.isRequired,
   isViewedValidationBlock: PropTypes.bool.isRequired,
-  emptyCollections: PropTypes.bool.isRequired,
+  isEmptyCollections: PropTypes.bool.isRequired,
 };
 
 export default LibraryContent;
