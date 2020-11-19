@@ -209,7 +209,7 @@ const ClipEditor = observer(({ values, fields, element, onChange }) => {
 
   const changeFromOut = useCallback((field) => {
     onChange(field);
-    onChange({ end, from });
+    onChange({ end });
   }, [end, from]);
 
   useEffect(() => {
