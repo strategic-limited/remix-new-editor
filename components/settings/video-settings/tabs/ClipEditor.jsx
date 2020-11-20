@@ -46,7 +46,7 @@ const ClipEditor = observer(({ values, fields, element, onChange }) => {
     updateElementFromTimeline,
   } = useProjectStore();
   const { video360Enabled } = useUserStore();
-  const [videoOut, setVideoOut] = useState(end - start + from);
+  const [videoOut, setVideoOut] = useState((end - start) + from);
   const [fadeInMax, setFadeInMax] = useState();
   const [fadeOutMax, setFadeOutMax] = useState();
 
@@ -69,7 +69,7 @@ const ClipEditor = observer(({ values, fields, element, onChange }) => {
   }, [mute, volume]);
 
   useEffect(() => {
-    setVideoOut(end - start + from);
+    setVideoOut((end - start) + from);
   }, [end, from]);
 
   const changeHidden = useCallback((field) => {
