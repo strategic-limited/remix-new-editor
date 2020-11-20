@@ -7,7 +7,6 @@ module.exports = withSass({
   exportPathMap() {
     return {
       '/': { page: '/' },
-      '/index': { page: '/index' },
     };
   },
   webpack: (config) => {
@@ -19,6 +18,10 @@ module.exports = withSass({
       {
         test: /\.svg$/,
         loader: 'svg-inline-loader',
+      },
+      {
+        test: /\.(otf|ttf|woff|woff2)$/,
+        loader: 'url-loader',
       },
     );
     config.resolve.alias = {
