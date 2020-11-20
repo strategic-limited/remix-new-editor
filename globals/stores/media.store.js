@@ -202,6 +202,45 @@ export default class Media extends BaseStore {
     }
   };
 
+  getTemporaryGoogleTextToSpeech = async (props) => {
+    const { engine, language, text, voice } = props;
+    const body = {};
+    body.text = text;
+    body.language = language;
+    body.engine = engine;
+    body.voice = voice;
+
+    try {
+      const response = await this.selfRequest(
+        '/api/get-temporary-best-voice', {
+          method: 'POST',
+          body,
+          headers: {
+            'on-behalf': this.currentUser.id,
+          },
+        });
+debugger
+      const audioStream = response.AudioStream.data;
+      const uInt8Array = new Uint8Array(audioStream);
+      const arrayBuffer = uInt8Array.buffer;
+      const blob = new Blob([arrayBuffer], { type: 'audio/mpeg' });
+      const url = URL.createObjectURL(blob);
+      const audio = new Audio(url);
+      audio.load();
+      const promise = audio.play();
+      if (promise) {
+        promise.then(() => {
+          console.info('success');
+        }).catch((e) => {
+          console.error(e);
+        });
+      }
+      return { blob, audio };
+    } catch (err) {
+      console.log(err);
+    }
+  };
+
   saveTemporaryTextToSpeech = async (data) => {
     let body;
     const headers = { 'on-behalf': this.currentUser.id };
