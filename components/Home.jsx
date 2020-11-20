@@ -23,6 +23,7 @@ import CallToAction from './media/CallToAction';
 import Giphy from './media/Giphy';
 import { twoKeys } from '../lib/constants/keyCodes';
 import TextToSpeech from './media/TextToSpeech';
+import GoogleTextToSpeach from './media/GoogleTextToSpeach';
 
 import useProjectStore from './hooks/useProjectStore';
 import useModalStore from './hooks/useModalStore';
@@ -281,6 +282,9 @@ const Home = observer(() => {
       }
       case WINDOW_TYPES.TEXT_TO_SPEECH: {
         return <TextToSpeech />;
+      }
+      case WINDOW_TYPES.GOOGLE_TEXT_TO_SPEECH: {
+        return <GoogleTextToSpeach />;
       }
       default: {
         return null;

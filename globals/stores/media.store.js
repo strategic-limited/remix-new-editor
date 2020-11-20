@@ -219,8 +219,7 @@ export default class Media extends BaseStore {
             'on-behalf': this.currentUser.id,
           },
         });
-debugger
-      const audioStream = response.AudioStream.data;
+      const audioStream = response.audioContent.data;
       const uInt8Array = new Uint8Array(audioStream);
       const arrayBuffer = uInt8Array.buffer;
       const blob = new Blob([arrayBuffer], { type: 'audio/mpeg' });

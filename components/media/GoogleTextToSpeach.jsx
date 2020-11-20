@@ -44,7 +44,7 @@ import { LIBRARY_KEYS } from '../../lib/constants/library';
 const TextToSpeech = observer(() => {
   const { voiceTextId, setVoiceTextId, findElement } = useProjectStore();
   const { toggleRightBlock, isTimelineOpen, toggleVisibleCanvas } = useUIStore();
-  const { getTemporaryTextToSpeech, saveTemporaryTextToSpeech, saveTextToSpeech } = useMediaStore();
+  const { getTemporaryGoogleTextToSpeech, saveTemporaryTextToSpeech, saveTextToSpeech } = useMediaStore();
   const {
     getTextSpeechSymbols,
     textToSpeechNeuralEnabled,
@@ -93,8 +93,7 @@ const TextToSpeech = observer(() => {
           match = match.replace(/({{|}})/gm, '');
           let result = '';
           if (match.split(' ').length > 1) {
-            // eslint-disable-next-line no-unused-vars
-            const [helper, tokenName, ...params] = match.split(' ');
+            const [, tokenName] = match.split(' ');
             result += `{{${tokenName}}}`;
           } else {
             result += `{{${match}}}`;
@@ -229,7 +228,7 @@ const TextToSpeech = observer(() => {
 
   const getVoice = () => {
     setLoading(true);
-    getTemporaryTextToSpeech({
+    getTemporaryGoogleTextToSpeech({
       engine: voiceType,
       language,
       text: isPersonalizeText ? fallbackValue : valueTextarea,
