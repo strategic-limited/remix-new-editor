@@ -49,7 +49,7 @@ const ClipEditor = observer(({ values, fields, element, onChange }) => {
   const [videoOut, setVideoOut] = useState(end - start + from);
   const [fadeInMax, setFadeInMax] = useState();
   const [fadeOutMax, setFadeOutMax] = useState();
-
+  console.log('videoOut:', videoOut);
   const src = React.useMemo(() => (source && typeof source === 'string' ? source : source[0]),
     [source]);
 
@@ -209,7 +209,7 @@ const ClipEditor = observer(({ values, fields, element, onChange }) => {
 
   const changeFromOut = useCallback((field) => {
     onChange(field);
-    onChange({ end });
+    // onChange({ from, end });
   }, [end, from]);
 
   useEffect(() => {
@@ -242,7 +242,7 @@ const ClipEditor = observer(({ values, fields, element, onChange }) => {
     <div className="video-settings-container">
       <LineDuration
         duration={duration}
-        from={from}
+        from={from || fields[popcornConstants.FROM].default}
         to={videoOut}
         changeFrom={changeFrom}
         changeOut={changeOut}

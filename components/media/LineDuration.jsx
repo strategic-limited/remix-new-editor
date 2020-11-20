@@ -28,17 +28,17 @@ const LineDuration = ({ duration, from, to, changeFrom, changeOut, changeFromOut
     const parentTo = +to.toFixed(2);
 
     if (parentFrom !== secondsFrom) {
-      setInitialStart((((parentWidth / (duration || 1))
+      setInitialStart((((parentWidth / duration)
         * parentFrom) / parentWidth) * 100);
       setSecondsFrom(parentFrom);
     }
 
     if (parentTo !== secondsTo) {
-      setInitialWidth((((parentWidth / (duration || 1))
+      setInitialWidth((((parentWidth / duration)
         * (parentTo - parentFrom)) / parentWidth) * 100);
       setSecondsTo(parentTo);
     }
-  }, []);
+  }, [duration]);
 
   const changePosition = (event) => {
     const parentWidth = refSlider.current.parentNode.offsetWidth; // in %
@@ -111,7 +111,7 @@ const LineDuration = ({ duration, from, to, changeFrom, changeOut, changeFromOut
 
     setSecondsFrom(newSecondsFrom);
     setSecondsTo(newSecondsTo);
-    changeFromOut({ from: newSecondsFrom });
+    changeFromOut({ from: newSecondsFrom, out: newSecondsTo });
   };
 
   const dragMoveListener = (event) => {
