@@ -1,3 +1,5 @@
+$left-side-width: 256px;
+
 .timeline {
   position: relative;
   height: $timeline-height-closed;
@@ -11,6 +13,9 @@
   }
 
   .timeline-slider {
+    flex: 1;
+    margin-right: 14px;
+
     .MuiSlider-track, .MuiSlider-rail {
       height: 3px;
     }
@@ -22,12 +27,12 @@
   width: 100%;
   display: flex;
   position: relative;
-  margin: $layer-height auto;
-  height: 142px;
-  margin-top: 29px;
+  margin: 29px 14px 0 0;
+  height: 172px;
 }
 
 .layers-settings {
+  width: $left-side-width;
   margin-bottom: 0;
 
   .layer {
@@ -394,7 +399,7 @@ div.popcorn-element-personalized-voice {
     &:before {
       content: '';
       width: 1px;
-      height: 12rem;
+      height: 225px;
       background-color: $red;
       position: absolute;
       top: 13px;
@@ -463,5 +468,215 @@ div.popcorn-element-personalized-voice {
     top: 2px;
     transform: translateX(-50%) rotate(45deg);
   }
+}
+
+
+
+// new timeline styles
+// =========================
+.timeline-zoom {
+  display: flex;
+  align-items: center;
+  height: 22px;
+  position: absolute;
+  top: -20px;
+  right: 14px;
+  background: $light-twinlight;
+  border-top-left-radius: 4px;
+  border-top-right-radius: 4px;
+  overflow: hidden;
+
+  &__btn {
+    @include reset-button;
+    box-sizing: content-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 12px;
+    height: 12px;
+    padding: 6px 10px;
+
+    span {
+      display: block;
+      width: 100%;
+    }
+
+    svg {
+      display: block;
+    }
+
+    path {
+      transition: 0.3s fill;
+    }
+
+    &:hover path {
+      fill: $secondary-color;
+    }
+  }
+
+  &__reset {
+    width: 21px;
+  }
+}
+
+.timeline-top {
+  display: flex;
+}
+
+.timeline-top-left {
+  width: $left-side-width;
+}
+
+.timeline-side {
+  flex: 1;
+  margin-right: 14px;
+}
+
+.rct9k-timeline-div {
+  width: 100%;
+  height: 142px;
+  background-color: #1C1C26;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  overflow-x: hidden;
+}
+
+.rct9k-timeline-scroll {
+  height: 10px;
+  margin-top: 20px;
+  background: none;
+}
+
+/* Timeline items */
+.rct9k-items-outer {
+  height: 100%;
+  max-height: 34px;
+  white-space: nowrap;
+  position: absolute;
+  display: inline-block;
+  overflow: hidden;
+  z-index: 3;
+  border-radius: 5px;
+  color: #fff;
+}
+
+.rct9k-items-outer-scroll {
+  border-radius: 5px;
+  background: #575773;
+}
+
+.rct9k-items-inner {
+  display: inline-block;
+  width: 100%;
+  height: 100%;
+  border: 0.5px solid #575773;
+  border-radius: 5px;
+}
+
+.rct9k-marker-overlay {
+  z-index: 2;
+  height: 475px;
+  position: absolute;
+  width: 2px;
+  background: red;
+  pointer-events: none;
+}
+.rct9k-item-renderer-inner {
+  pointer-events: none;
+}
+.rct9k-row {
+  box-sizing: border-box;
+  border: 0.5px solid #4D4D4D;
+  border-top: 0;
+}
+
+.rct9k-row:first-child {
+  border-top: 0.5px solid #4D4D4D;
+}
+
+.rct9k-row-scroll {
+  box-sizing: border-box;
+  border: none !important;
+}
+
+.rct9k-items-selected {
+  border-color: #EB5054;
+  background-color: rgb(54, 54, 81);
+}
+
+.ReactVirtualized__Grid {
+  overflow-x: hidden;
+  outline: none;
+}
+
+/* Timeline groups */
+.rct9k-group {
+  text-align: center;
+  box-sizing: border-box;
+  /*border: 1px solid black;*/
+  /*border-top: 0;*/
+  background-color: white;
+  z-index: 6;
+}
+
+.rct9k-group:first-child {
+  border-top: 1px solid black;
+}
+
+/* Timeline top timebar */
+.rct9k-timebar-outer {
+  height: 60px;
+  background-color: white;
+  /*border: 1px solid black;*/
+  box-sizing: border-box;
+}
+.rct9k-timebar-inner {
+  height: 30px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.rct9k-timebar-item {
+  text-align: center;
+  display: inline-block;
+  border-left: 1px solid;
+  white-space: nowrap;
+  box-sizing: border-box;
+}
+.rct9k-timebar-item-selected {
+  background-color: lightblue;
+}
+
+.rct9k-timebar-group-title {
+  display: inline-block;
+  position: absolute;
+  height: 4em;
+}
+
+/* Multi-select box */
+.rct9k-selector-outer {
+  display: inline-block;
+  background-color: #5bb3ff80;
+  width: 1px;
+  height: 1px;
+  position: fixed;
+  z-index: 5;
+}
+
+/* Row layer */
+.rct9k-row-layer {
+  pointer-events: none;
+  position: absolute;
+  z-index: 1;
+}
+
+.demo-layout {
+  height: 100%;
+}
+
+.demo-layout-content {
+  display: flex;
+  flex-direction: column;
 }
 

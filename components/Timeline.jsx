@@ -1,8 +1,10 @@
-import React, { useRef, useEffect } from 'react';
+import React, { useRef, useEffect, useState } from 'react';
 import { observer } from 'mobx-react';
 import Grid from '@material-ui/core/Grid';
 import SVGInline from 'react-svg-inline';
 import classnames from 'classnames';
+import { useWindowSize } from '@react-hook/window-size';
+import moment from 'moment';
 
 import useProjectStore from './hooks/useProjectStore';
 import useUIStore from './hooks/useUIStore';
@@ -16,6 +18,9 @@ import PlayTime from './common/timeline/PlayTime';
 import PopcornElements from './common/timeline/PopcornElements';
 
 import rulerIcon from '../public/static/svgImages/common/ruler.svg';
+import plusIcon from '../public/static/svgImages/timeline/plus.svg';
+import minusIcon from '../public/static/svgImages/timeline/minus.svg';
+import resetIcon from '../public/static/svgImages/timeline/reset.svg';
 import { mainTooltips } from '../lib/constants/tooltips';
 import HelpIconComponent from './common/HelpIcon';
 
@@ -24,6 +29,7 @@ const Timeline = observer(() => {
   const projectStore = useProjectStore();
   const uiStore = useUIStore();
   const [width, setWidth] = React.useState(0);
+  const [windowWidth] = useWindowSize();
 
   const {
     time,
@@ -38,6 +44,34 @@ const Timeline = observer(() => {
 
   const { isTimelineOpen, toggleTimeLine } = uiStore;
 
+  const startDate = moment('2018-08-01 00:00:00');
+  const [endDate, setEndDate] = useState(moment('2018-08-01 00:00:30'));
+  const [zoom, setZoom] = useState(1);
+
+  useEffect(() => {
+    setEndDate(moment(startDate.diff(0) + (duration * 10)));
+  }, [duration]);
+
+  // zoomIn
+  const zoomIn = () => {
+    if (zoom > 0.1) {
+      setZoom((zoom - 0.1).toFixed(1));
+    }
+  };
+
+  // zoomOut
+  const zoomOut = () => {
+    const newValue = (+zoom + 0.1).toFixed(1);
+    if (newValue <= 1) {
+      setZoom(newValue);
+    }
+  };
+
+  // zoomReset
+  const zoomReset = () => {
+    setZoom(1);
+  };
+
   const onSortEnd = ({ oldIndex, newIndex }) => {
     if (oldIndex === newIndex) {
       return;
@@ -49,7 +83,7 @@ const Timeline = observer(() => {
     if (ref.current) {
       setWidth(ref.current.offsetWidth);
     }
-  }, []);
+  }, [windowWidth]);
 
   return (
     <div className="timeline">
@@ -58,8 +92,29 @@ const Timeline = observer(() => {
         onClick={() => toggleTimeLine(!isTimelineOpen)}
       />
 
-      <Grid container>
-        <Grid xs={2} item>
+      <div className="timeline-zoom">
+        <button className="timeline-zoom__btn" onClick={zoomIn}>
+          <SVGInline
+            className="plusIcon"
+            svg={plusIcon}
+          />
+        </button>
+        <button className="timeline-zoom__btn" onClick={zoomOut}>
+          <SVGInline
+            className="plusIcon"
+            svg={minusIcon}
+          />
+        </button>
+        <button className="timeline-zoom__btn timeline-zoom__reset" onClick={zoomReset}>
+          <SVGInline
+            className="plusIcon"
+            svg={resetIcon}
+          />
+        </button>
+      </div>
+
+      <div className="timeline-top">
+        <div className="timeline-top-left">
           <Grid container alignItems="center" className="timeline__btns">
             {isLoaded && <PlayButton /> }
             <div className="tooltip-box">
@@ -72,10 +127,9 @@ const Timeline = observer(() => {
             </div>
             <PlayTime />
           </Grid>
-        </Grid>
-        <Grid item xs={9}>
-          {
-            isLoaded && width && (
+        </div>
+        {
+          isLoaded && width && (
             <FormSlider
               minValue={0}
               withoutInput
@@ -85,11 +139,9 @@ const Timeline = observer(() => {
               onChange={(value) => updateTime(value)}
               sliderClassName={classnames('timeline-slider', { 'timeline-slider-hidden': !isTimelineOpen })}
             />
-            )
-          }
-        </Grid>
-        <Grid item xs={1} />
-      </Grid>
+          )
+        }
+      </div>
 
       <Grid container className="timeline__line">
         <Grid item xs={2} className="timeline__line-arrow" />
@@ -103,19 +155,19 @@ const Timeline = observer(() => {
       </Grid>
 
       <Grid container className="layers">
-        <Grid item xs={2}>
-          <SortableList
-            className="layers-settings"
-            items={layers}
-            onSortEnd={onSortEnd}
-            component={Layer}
-            idField="order"
-            onRemove={(item) => removeLayer(item.id)}
-          />
-        </Grid>
-        <Grid item xs={9} ref={ref} className="without-side-padding timeline-side">
-          { isLoaded && width && <PopcornElements width={width} /> }
-        </Grid>
+        <SortableList
+          className="layers-settings"
+          items={layers}
+          onSortEnd={onSortEnd}
+          component={Layer}
+          idField="order"
+          onRemove={(item) => removeLayer(item.id)}
+        />
+        <div ref={ref} className="timeline-side">
+          { isLoaded && width && (
+            <PopcornElements startDate={startDate} endDate={endDate} zoom={zoom} />
+          )}
+        </div>
       </Grid>
     </div>
   );
