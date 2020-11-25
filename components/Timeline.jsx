@@ -23,6 +23,7 @@ import minusIcon from '../public/static/svgImages/timeline/minus.svg';
 import resetIcon from '../public/static/svgImages/timeline/reset.svg';
 import { mainTooltips } from '../lib/constants/tooltips';
 import HelpIconComponent from './common/HelpIcon';
+import Scroll from "timeline/lib/scroll";
 
 const Timeline = observer(() => {
   const ref = useRef(null);
@@ -47,10 +48,32 @@ const Timeline = observer(() => {
   const startDate = moment('2018-08-01 00:00:00');
   const [endDate, setEndDate] = useState(moment('2018-08-01 00:00:30'));
   const [zoom, setZoom] = useState(1);
+  const [isShowScroll, setIsShowScroll] = useState(false);
+  const [startDateWithZoom, setStartDateWithZoom] = useState(startDate);
+  const [endDateWithZoom, setEndDateWithZoom] = useState(startDate);
 
   useEffect(() => {
     setEndDate(moment(startDate.diff(0) + (duration * 10)));
   }, [duration]);
+
+  // update endDateWithZoom
+  useEffect(() => {
+    const newEnd = moment(startDateWithZoom.diff(0) + (endDate.diff(startDate) * zoom));
+    if (!endDateWithZoom || (endDateWithZoom.diff(0) !== newEnd.diff(0))) {
+      if (endDate.diff(newEnd) <= 0) {
+        setStartDateWithZoom(moment(startDateWithZoom.diff(0) - newEnd.diff(endDate)));
+        setEndDateWithZoom(endDate);
+      }
+      setEndDateWithZoom(newEnd);
+      if (+zoom !== 1) {
+        setIsShowScroll(true);
+      } else {
+        setStartDateWithZoom(startDate);
+        setEndDateWithZoom(endDate);
+        setIsShowScroll(false);
+      }
+    }
+  }, [endDate, zoom, startDateWithZoom]);
 
   // zoomIn
   const zoomIn = () => {
@@ -154,7 +177,7 @@ const Timeline = observer(() => {
         <Grid item xs={1} className="timeline__line-arrow" />
       </Grid>
 
-      <Grid container className="layers">
+      <div className="layers">
         <SortableList
           className="layers-settings"
           items={layers}
@@ -165,10 +188,30 @@ const Timeline = observer(() => {
         />
         <div ref={ref} className="timeline-side">
           { isLoaded && width && (
-            <PopcornElements startDate={startDate} endDate={endDate} zoom={zoom} />
+            <PopcornElements
+              startDate={startDate}
+              endDate={endDate}
+              startDateWithZoom={startDateWithZoom}
+              endDateWithZoom={endDateWithZoom}
+              zoom={zoom}
+              // width={width}
+            />
           )}
         </div>
-      </Grid>
+      </div>
+      <div className="layers-scroll-block">
+        <div className="layers-scroll-block__hidden" />
+        {isShowScroll && (
+          <Scroll
+            startDate={startDate}
+            endDate={endDate}
+            scrollBarStart={startDateWithZoom}
+            scrollBarEnd={endDateWithZoom}
+            setStartDateWithZoom={setStartDateWithZoom}
+            setEndDateWithZoom={setEndDateWithZoom}
+          />
+        )}
+      </div>
     </div>
   );
 });

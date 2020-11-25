@@ -28,7 +28,7 @@ $left-side-width: 256px;
   display: flex;
   position: relative;
   margin: 29px 14px 0 0;
-  height: 172px;
+  height: 142px;
 }
 
 .layers-settings {
@@ -519,6 +519,14 @@ div.popcorn-element-personalized-voice {
   }
 }
 
+.layers-scroll-block {
+  display: flex;
+
+  &__hidden {
+    width: $left-side-width;
+  }
+}
+
 .timeline-top {
   display: flex;
 }
@@ -534,7 +542,6 @@ div.popcorn-element-personalized-voice {
 
 .rct9k-timeline-div {
   width: 100%;
-  height: 142px;
   background-color: #1C1C26;
   -webkit-user-select: none;
   -moz-user-select: none;
@@ -544,6 +551,7 @@ div.popcorn-element-personalized-voice {
 }
 
 .rct9k-timeline-scroll {
+  flex: 1;
   height: 10px;
   margin-top: 20px;
   background: none;
