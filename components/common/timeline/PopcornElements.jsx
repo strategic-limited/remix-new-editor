@@ -273,13 +273,12 @@
 
 
 // new timeline
-import React, { useState, useEffect, useMemo, Fragment} from 'react';
+import React, {useMemo, useState} from 'react';
 import { observer } from 'mobx-react';
 import PropTypes from 'prop-types';
 import moment from 'moment';
 import _ from 'lodash';
 import Timeline from 'timeline/lib/index';
-import Scroll from 'timeline/lib/scroll';
 import classnames from 'classnames';
 
 import useProjectStore from '../../hooks/useProjectStore';
@@ -293,60 +292,6 @@ import { getTransitionButtons } from '../../../lib/utils/timeline';
 import PopcornElement from './PopcornElement';
 import { TRANSITION_TIMELINE_OFFSET } from '../../../lib/constants/settings/video-transition';
 import TransitionButton from './TransitionButton';
-
-const list = [
-  {
-    key: 1,
-    title: 1 + " element",
-    color: '#363651',
-    row: 0,
-    start: moment('2018-08-01 00:00:00'),
-    end: moment('2018-08-01 00:00:05'),
-  },
-  {
-    key: 2,
-    title: 2 + " element",
-    color: '#363651',
-    row: 1,
-    start: moment('2018-08-01 00:00:00'),
-    end: moment('2018-08-01 00:00:05'),
-  },
-  {
-    key: 3,
-    title: 3 + " element",
-    color: '#363651',
-    row: 2,
-    start: moment('2018-08-01 00:00:00'),
-    end: moment('2018-08-01 00:00:05'),
-  },
-  {
-    key: 4,
-    title: 4 + " element",
-    color: '#363651',
-    row: 3,
-    start: moment('2018-08-01 00:00:00'),
-    end: moment('2018-08-01 00:00:05'),
-  },
-];
-
-// const groups = [
-//   {
-//     id: 0,
-//     title: 'Row' + 0,
-//   },
-//   {
-//     id: 1,
-//     title: 'Row' + 1,
-//   },
-//   {
-//     id: 2,
-//     title: 'Row' + 2,
-//   },
-//   {
-//     id: 3,
-//     title: 'Row' + 3,
-//   },
-// ];
 
 const DemoTimeline = observer(({ startDate, endDate, startDateWithZoom, endDateWithZoom }) => {
   const [selectedItems, setSelectedItems] = useState([]);
@@ -527,7 +472,7 @@ const DemoTimeline = observer(({ startDate, endDate, startDateWithZoom, endDateW
   }), [layouts]);
 
   const changeTimelineDuration = value => {
-    changeDuration(value.diff(startDate) / 100);
+    changeDuration(value.diff(startDate) / 1000);
   };
 
   const handleItemClick = (e, key) => {
@@ -546,17 +491,6 @@ const DemoTimeline = observer(({ startDate, endDate, startDateWithZoom, endDateW
   };
 
   const handleInteraction = (type, changes, newElements) => {
-    const absorbChange = (itemList, arrSelectedItems) => {
-      itemList.forEach(item => {
-        const el = arrSelectedItems.find(i => {
-          return i.key == item.key;
-        });
-        if (el) {
-          item = el;
-        }
-      });
-    };
-
     switch (type) {
       case Timeline.changeTypes.dragStart:
       case Timeline.changeTypes.resizeStart: {
@@ -564,11 +498,32 @@ const DemoTimeline = observer(({ startDate, endDate, startDateWithZoom, endDateW
       }
       case Timeline.changeTypes.dragEnd:
       case Timeline.changeTypes.resizeEnd: {
-        const newItems = _.clone(layouts);
+        newElements.forEach(item => {
+          let needUpdateLayer = false;
+          let needUpdateStartEnd = false;
+          let start;
+          let end;
 
-        absorbChange(newItems, newElements);
-        // ToDo исправить под нужды проекта
-        setItems(newItems);
+          if (item.isUpdatedRow) {
+            needUpdateLayer = true;
+          }
+          if (item.isUpdatedStartEnd) {
+            needUpdateStartEnd = true;
+            start = item.start.diff(startDate) / 1000;
+            end = item.end.diff(startDate) / 1000;
+          }
+
+          if (needUpdateLayer || needUpdateStartEnd) {
+            updateElementFromTimeline({
+              end,
+              start,
+              needUpdateLayer,
+              needUpdateStartEnd,
+              elementId: item.id,
+              layerLevel: item.row,
+            });
+          }
+        });
         break;
       }
       case Timeline.changeTypes.itemsSelected: {
@@ -580,29 +535,34 @@ const DemoTimeline = observer(({ startDate, endDate, startDateWithZoom, endDateW
     }
   };
 
+  const groups = useMemo(() => {
+    if (layers.length) {
+      return layers.map((item, i) => ({ id: Number(i) }));
+    } else {
+      return [];
+    }
+  }, [layers]);
+
   if (startDateWithZoom && endDateWithZoom) {
     return (
-      <Fragment>
-        <Timeline
-          shallowUpdateCheck
-          items={layouts}
-          groups={layers}
-          startDate={startDateWithZoom}
-          endDate={endDateWithZoom}
-          originalStartDate={startDate}
-          originalEndDate={endDate}
-          selectedItems={selectedItems}
-          onItemClick={handleItemClick}
-          showCursorTime
-          itemHeight={35}
-          onInteraction={handleInteraction}
-          onRowClick={handleRowClick}
-          componentId="timeline-block"
-          updateEndDate={changeTimelineDuration}
-          layersNumber={layersCount}
-        />
-
-      </Fragment>
+      <Timeline
+        shallowUpdateCheck
+        items={layouts}
+        groups={groups}
+        startDate={startDateWithZoom}
+        endDate={endDateWithZoom}
+        originalStartDate={startDate}
+        originalEndDate={endDate}
+        selectedItems={selectedItems}
+        onItemClick={handleItemClick}
+        showCursorTime
+        itemHeight={35}
+        onInteraction={handleInteraction}
+        onRowClick={handleRowClick}
+        componentId="timeline-block"
+        updateEndDate={changeTimelineDuration}
+        layersNumber={layersCount}
+      />
     );
   }
   return null;

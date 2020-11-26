@@ -46,7 +46,7 @@ const Timeline = observer(() => {
   const { isTimelineOpen, toggleTimeLine } = uiStore;
 
   const startDate = moment('2018-08-01 00:00:00');
-  const [endDate, setEndDate] = useState(moment('2018-08-01 00:00:30'));
+  const [endDate, setEndDate] = useState(moment('2018-08-01 00:00:00'));
   const [zoom, setZoom] = useState(1);
   const [isShowScroll, setIsShowScroll] = useState(false);
   const [startDateWithZoom, setStartDateWithZoom] = useState(startDate);

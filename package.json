@@ -77,7 +77,7 @@
     "isomorphic-fetch": "2.2.1",
     "jquery": "2.2.3",
     "jquery-textfill": "git://github.com/strategic-limited/jquery-textfill.git#8ed46e20baa7ec217dcdf78cf07f9800f3ca118d",
-    "timeline": "git://github.com/strategic-limited/timeline.git#61613e4c4f44b73487b56cbdd20ea14a25e8cc42",
+    "timeline": "git://github.com/strategic-limited/timeline.git#090eecf5588c5d062fde31eaa142079e587577cf",
     "js-cookie": "2.2.1",
     "knox": "0.9.2",
     "lamejs": "1.2.0",
