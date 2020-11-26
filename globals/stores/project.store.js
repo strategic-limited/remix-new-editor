@@ -433,7 +433,6 @@ export default class ProjectStore extends BaseStore {
   @action
   addRetargetForm = ({ kind, showed, noUndo, isPersonalizer }) => {
     if (!this.retarget || (this.retarget && !this.retarget.id) || !showed) {
-      console.log(isPersonalizer);
       this.createRetargetForm(noUndo, kind, isPersonalizer);
     }
     if (this.retarget && this.retarget.options && this.retarget.id) {
@@ -616,6 +615,11 @@ export default class ProjectStore extends BaseStore {
       element.popcornOptions = { ...element.popcornOptions, ...options };
       this.popcorn[element.type](element.popcornOptions);
     }
+
+    if (options.zindex) {
+      element.popcornOptions = { ...element.popcornOptions, zindex: options.zindex };
+    }
+
     const trackEvent = this.popcorn.getTrackEvent(elementId);
     // eslint-disable-next-line no-underscore-dangle
     if (trackEvent && trackEvent._natives._update) {
