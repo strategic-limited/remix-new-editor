@@ -105,7 +105,6 @@ const FormTokensTextArea = observer((props) => {
 
 FormTokensTextArea.propTypes = {
   label: PropTypes.string,
-  tokenType: PropTypes.string,
   value: PropTypes.string,
   variant: PropTypes.string,
   className: PropTypes.string,
