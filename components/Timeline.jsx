@@ -5,6 +5,7 @@ import SVGInline from 'react-svg-inline';
 import classnames from 'classnames';
 import { useWindowSize } from '@react-hook/window-size';
 import moment from 'moment';
+import Scroll from 'timeline/lib/scroll';
 
 import useProjectStore from './hooks/useProjectStore';
 import useUIStore from './hooks/useUIStore';
@@ -23,13 +24,14 @@ import minusIcon from '../public/static/svgImages/timeline/minus.svg';
 import resetIcon from '../public/static/svgImages/timeline/reset.svg';
 import { mainTooltips } from '../lib/constants/tooltips';
 import HelpIconComponent from './common/HelpIcon';
-import Scroll from "timeline/lib/scroll";
 
 const Timeline = observer(() => {
   const ref = useRef(null);
+  const sortableRef = useRef(null);
   const projectStore = useProjectStore();
   const uiStore = useUIStore();
   const [width, setWidth] = React.useState(0);
+  const [sortableWidth, setSortableWidth] = React.useState(0);
   const [windowWidth] = useWindowSize();
 
   const {
@@ -105,6 +107,7 @@ const Timeline = observer(() => {
   useEffect(() => {
     if (ref.current) {
       setWidth(ref.current.offsetWidth);
+      setSortableWidth(sortableRef.current.offsetWidth);
     }
   }, [windowWidth]);
 
@@ -179,6 +182,7 @@ const Timeline = observer(() => {
 
       <div className="layers">
         <SortableList
+          sortableRef={sortableRef}
           className="layers-settings"
           items={layers}
           onSortEnd={onSortEnd}
@@ -194,6 +198,7 @@ const Timeline = observer(() => {
               startDateWithZoom={startDateWithZoom}
               endDateWithZoom={endDateWithZoom}
               zoom={zoom}
+              sortableWidth={sortableWidth}
               // width={width}
             />
           )}

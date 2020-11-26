@@ -293,7 +293,7 @@ import PopcornElement from './PopcornElement';
 import { TRANSITION_TIMELINE_OFFSET } from '../../../lib/constants/settings/video-transition';
 import TransitionButton from './TransitionButton';
 
-const DemoTimeline = observer(({ startDate, endDate, startDateWithZoom, endDateWithZoom }) => {
+const DemoTimeline = observer(({ startDate, endDate, startDateWithZoom, endDateWithZoom, sortableWidth }) => {
   const [selectedItems, setSelectedItems] = useState([]);
 
   const {
@@ -313,7 +313,7 @@ const DemoTimeline = observer(({ startDate, endDate, startDateWithZoom, endDateW
     return null;
   }
 
-  const getExtraDuration = React.useCallback((animation, outDuration) => { // нужно
+  const getExtraDuration = React.useCallback((animation, outDuration) => {
     if (animation && animation.out && animation.out.duration && animation.out.type !== NONE_CLASS) {
       return animation.out.duration;
     }
@@ -323,7 +323,7 @@ const DemoTimeline = observer(({ startDate, endDate, startDateWithZoom, endDateW
     return 0;
   }, []);
 
-  const getEnd = React.useCallback((end, animation, outDuration) => { // нужно
+  const getEnd = React.useCallback((end, animation, outDuration) => {
     end += getExtraDuration(animation, outDuration);
     return end;
   }, [getExtraDuration]);
@@ -472,6 +472,7 @@ const DemoTimeline = observer(({ startDate, endDate, startDateWithZoom, endDateW
   }), [layouts]);
 
   const changeTimelineDuration = value => {
+    console.log(value.diff(startDate) / 1000);
     changeDuration(value.diff(startDate) / 1000);
   };
 
@@ -562,6 +563,9 @@ const DemoTimeline = observer(({ startDate, endDate, startDateWithZoom, endDateW
         componentId="timeline-block"
         updateEndDate={changeTimelineDuration}
         layersNumber={layersCount}
+        offsetLeft={sortableWidth}
+        // offsetLeft - is necessary in order to make a multi-selection correctly.
+        // This value shows us the distance of the timeline to the left edge of the browser window.
       />
     );
   }
