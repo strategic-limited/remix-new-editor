@@ -9,8 +9,17 @@ const ImageButtons = observer(({
   uploadFile,
   extraStep,
   handleExtraStep,
+  openRemoveBg,
 }) => (
   <Box className="img-size-settings cropper-buttons">
+    <Button
+      variant="outlined"
+      color="default"
+      className="base-button"
+      onClick={openRemoveBg}
+    >
+      Remove background
+    </Button>
     <Button
       variant="outlined"
       color="default"
@@ -46,6 +55,7 @@ const ImageButtons = observer(({
 ImageButtons.propTypes = {
   uploadFile: PropTypes.func.isRequired,
   handleClose: PropTypes.func.isRequired,
+  openRemoveBg: PropTypes.func.isRequired,
   handleExtraStep: PropTypes.func,
   extraStep: PropTypes.string,
 };

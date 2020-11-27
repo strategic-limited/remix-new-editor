@@ -313,6 +313,7 @@
 .img-size-settings {
   display: flex;
   justify-content: flex-end;
+  margin-top: 1rem;
 
   &.black {
     background-color: #000;
@@ -332,6 +333,7 @@
   .border-button {
     border: $default-border;
     color: white;
+    margin-left: 1rem;
   }
 
   .base-button {

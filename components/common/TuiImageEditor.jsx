@@ -6,8 +6,10 @@ import { Box } from '@material-ui/core';
 import PropTypes from '../../lib/PropTypes';
 import { showError } from '../../lib/services/alertService';
 import useMediaStore from '../hooks/useMediaStore';
+import useModalStore from '../hooks/useModalStore';
 import ImageButtons from '../imageEditor/ImageButtons';
 import { DEFAULT_IMAGE_NAME, BAR_POSITION, BASE_MENU, SIZE } from '../../lib/constants/imageEditor/tuiEditor';
+import {IMAGE_REMOVE_BACKGROUND_MODAL} from "../../lib/constants/modals";
 
 
 const TuiImageEditor = observer(({
@@ -20,8 +22,13 @@ const TuiImageEditor = observer(({
 }) => {
   const refEditor = useRef();
   const { uploadMedia } = useMediaStore();
+  const { openModal } = useModalStore();
 
   const { source } = useMemo(() => imageData, [imageData]);
+
+  const onOpenBgRemovalCanvas = useCallback(() => {
+    openModal(IMAGE_REMOVE_BACKGROUND_MODAL, { image: source });
+  }, []);
 
   const onLoadImage = useCallback(async () => {
     if (!refEditor) {
@@ -72,7 +79,11 @@ const TuiImageEditor = observer(({
             }}
           />
         </div>
-        <ImageButtons uploadFile={onLoadImage} handleClose={handleClose} />
+        <ImageButtons
+          openRemoveBg={onOpenBgRemovalCanvas}
+          uploadFile={onLoadImage}
+          handleClose={handleClose}
+        />
       </Box>
     </div>
   );
