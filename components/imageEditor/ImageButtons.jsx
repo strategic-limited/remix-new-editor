@@ -10,32 +10,37 @@ const ImageButtons = observer(({
   extraStep,
   handleExtraStep,
   openRemoveBg,
+  isActiveRemoveTab,
 }) => (
   <Box className="img-size-settings cropper-buttons">
     <Button
       variant="outlined"
       color="default"
-      className="base-button"
+      className={isActiveRemoveTab ? 'border-button' : 'base-button'}
       onClick={openRemoveBg}
     >
-      Remove background
+      {isActiveRemoveTab ? 'Back' : 'Remove background' }
     </Button>
-    <Button
-      variant="outlined"
-      color="default"
-      className="border-button"
-      onClick={handleClose}
-    >
-       Cancel
-    </Button>
-    <Button
-      variant="outlined"
-      color="default"
-      className="base-button"
-      onClick={uploadFile}
-    >
-      Apply
-    </Button>
+    {!isActiveRemoveTab && (
+      <>
+        <Button
+          variant="outlined"
+          color="default"
+          className="border-button"
+          onClick={handleClose}
+        >
+          Cancel
+        </Button>
+        <Button
+          variant="outlined"
+          color="default"
+          className="base-button"
+          onClick={uploadFile}
+        >
+          Apply
+        </Button>
+      </>
+    )}
     {
       extraStep
         ? (
@@ -56,6 +61,7 @@ ImageButtons.propTypes = {
   uploadFile: PropTypes.func.isRequired,
   handleClose: PropTypes.func.isRequired,
   openRemoveBg: PropTypes.func.isRequired,
+  isActiveRemoveTab: PropTypes.bool.isRequired,
   handleExtraStep: PropTypes.func,
   extraStep: PropTypes.string,
 };

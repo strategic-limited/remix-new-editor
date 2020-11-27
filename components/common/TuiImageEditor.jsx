@@ -1,4 +1,4 @@
-import React, { useCallback, useMemo, useRef } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { observer } from 'mobx-react';
 import ImageEditor from '@toast-ui/react-image-editor';
 import { Box } from '@material-ui/core';
@@ -6,10 +6,8 @@ import { Box } from '@material-ui/core';
 import PropTypes from '../../lib/PropTypes';
 import { showError } from '../../lib/services/alertService';
 import useMediaStore from '../hooks/useMediaStore';
-import useModalStore from '../hooks/useModalStore';
 import ImageButtons from '../imageEditor/ImageButtons';
 import { DEFAULT_IMAGE_NAME, BAR_POSITION, BASE_MENU, SIZE } from '../../lib/constants/imageEditor/tuiEditor';
-import { IMAGE_REMOVE_BACKGROUND_MODAL } from '../../lib/constants/modals';
 
 
 const TuiImageEditor = observer(({
@@ -21,14 +19,12 @@ const TuiImageEditor = observer(({
   menu,
 }) => {
   const refEditor = useRef();
+  const canvasRef = useRef();
+
   const { uploadMedia } = useMediaStore();
-  const { openModal } = useModalStore();
 
+  const [isRemoveImageBackground, setRemoveImageBackground] = useState();
   const { source } = useMemo(() => imageData, [imageData]);
-
-  const onOpenBgRemovalCanvas = useCallback(() => {
-    openModal(IMAGE_REMOVE_BACKGROUND_MODAL, { image: source });
-  }, []);
 
   const onLoadImage = useCallback(async () => {
     if (!refEditor) {
@@ -54,35 +50,65 @@ const TuiImageEditor = observer(({
     }
   }, [refEditor]);
 
+  const fillImageCanvas = (ctx) => {
+    const canvasImage = new Image();
+
+    ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
+
+    canvasImage.src = source;
+    canvasImage.onload = () => {
+      ctx.drawImage(canvasImage, 0, 0);
+    };
+  };
+
+  useEffect(() => {
+    if (isRemoveImageBackground && canvasRef) {
+      const canvas = canvasRef.current;
+      const context = canvas.getContext('2d');
+
+      fillImageCanvas(context);
+    }
+  }, [isRemoveImageBackground]);
+
   return (
     <div className="image-editor-content">
       <Box>
         <div className="canvas-container">
-          <ImageEditor
-            ref={refEditor}
-            includeUI={{
-              loadImage: {
-                path: source,
-                name: DEFAULT_IMAGE_NAME,
-              },
-              menu,
-              initMenu: menu[0],
-              uiSize: SIZE,
-              menuBarPosition: BAR_POSITION,
-            }}
-            cssMaxHeight={500}
-            cssMaxWidth={700}
-            usageStatistics={false}
-            selectionStyle={{
-              cornerSize: 20,
-              rotatingPointOffset: 70,
-            }}
-          />
+          {isRemoveImageBackground ? (
+            <div className="image-background-editor">
+              <canvas ref={canvasRef} width={600} height={400} />
+              <div>
+                LASTIK
+              </div>
+            </div>
+          ) : (
+            <ImageEditor
+              ref={refEditor}
+              includeUI={{
+                loadImage: {
+                  path: source,
+                  name: DEFAULT_IMAGE_NAME,
+                },
+                menu,
+                initMenu: menu[0],
+                uiSize: SIZE,
+                menuBarPosition: BAR_POSITION,
+              }}
+              cssMaxHeight={500}
+              cssMaxWidth={700}
+              usageStatistics={false}
+              selectionStyle={{
+                cornerSize: 20,
+                rotatingPointOffset: 70,
+              }}
+            />
+          )}
         </div>
         <ImageButtons
-          openRemoveBg={onOpenBgRemovalCanvas}
+          openRemoveBg={() => setRemoveImageBackground(!isRemoveImageBackground)}
           uploadFile={onLoadImage}
           handleClose={handleClose}
+          isActiveRemoveTab={isRemoveImageBackground}
         />
       </Box>
     </div>
