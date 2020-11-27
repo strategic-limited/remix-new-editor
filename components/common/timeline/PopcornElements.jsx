@@ -414,7 +414,7 @@ const DemoTimeline = observer(({ startDate, endDate, startDateWithZoom, endDateW
     let maxDuration = null;
 
     if (type === SEQUENCER) {
-      maxDuration = duration * SANTISECOND;
+      maxDuration = duration * 1000;
     }
 
     const layer = layers.find(item => item.id === element.track);
@@ -439,7 +439,7 @@ const DemoTimeline = observer(({ startDate, endDate, startDateWithZoom, endDateW
       title,
       row: layer.order,
       maxDuration,
-      minDuration: (MIN_DURATION + getExtraDuration(animation, outDuration)) * SANTISECOND,
+      minDuration: (MIN_DURATION + getExtraDuration(animation, outDuration)) * 1000,
       isResizable: type !== POPCORN_ELEMENT_TYPES.JSON_TRANSITION
         && kind !== ASSET_TYPES.PERSONALIZED_VOICE
         && type !== POPCORN_ELEMENT_TYPES.VIDEO_TRANSITION,

@@ -121,6 +121,21 @@ $left-side-width: 256px;
     text-overflow: ellipsis;
     white-space: nowrap;
     text-transform: capitalize;
+    font-size: $xsmallLineHeight;
+  }
+
+  &-name {
+    max-width: 100%;
+    overflow: hidden;
+    position: absolute;
+    left: 50%;
+    margin-right: -50%;
+    transform: translate(-50%, -50%);
+    top: 50%;
+    border-top: none;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: $xsmallLineHeight;
   }
 }
 
@@ -582,6 +597,12 @@ div.popcorn-element-personalized-voice {
   height: 100%;
   border: 0.5px solid #575773;
   border-radius: 5px;
+
+  .popcorn-element {
+    border: none;
+    align-items: center;
+    flex-wrap: nowrap;
+  }
 }
 
 .rct9k-marker-overlay {
