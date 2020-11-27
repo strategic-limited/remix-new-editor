@@ -12,7 +12,7 @@ const ImageRemoveBgModal = ({ handleClose, options }) => {
   };
 
   const fillImageCanvas = (ctx) => {
-    ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height)
+    ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
     ctx.drawImage(image, 0, 0);
   };
 
