@@ -252,7 +252,7 @@ const TextToSpeech = observer(() => {
         setAudio(result.audio);
       })
       .catch((e) => {
-        showError((e && e.message) || e)
+        showError((e && e.message) || e);
       })
       .finally(() => setLoading(false));
   };
