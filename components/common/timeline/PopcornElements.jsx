@@ -472,7 +472,6 @@ const DemoTimeline = observer(({ startDate, endDate, startDateWithZoom, endDateW
   }), [layouts]);
 
   const changeTimelineDuration = value => {
-    console.log(value.diff(startDate) / 1000);
     changeDuration(value.diff(startDate) / 1000);
   };
 
