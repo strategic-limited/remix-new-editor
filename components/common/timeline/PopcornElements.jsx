@@ -293,6 +293,7 @@ import { LOWER_THIRDS_DURATION } from '../../../lib/constants/lowerThirds';
 import PopcornElement from './PopcornElement';
 import { TRANSITION_TIMELINE_OFFSET } from '../../../lib/constants/settings/video-transition';
 import TransitionButton from './TransitionButton';
+import {selectItem} from "../../../lib/mitt/emitter";
 
 const DemoTimeline = observer(({ startDate, endDate, startDateWithZoom, endDateWithZoom, sortableWidth }) => {
   const [selectedItems, setSelectedItems] = useState([]);
@@ -306,6 +307,8 @@ const DemoTimeline = observer(({ startDate, endDate, startDateWithZoom, endDateW
     updateVideoDuration,
     updateElementFromTimeline,
     addElement,
+    releaseElement,
+    activeElementId,
   } = useProjectStore();
 
   const layersCount = React.useMemo(() => layers.length, [layers.length]);
@@ -445,23 +448,8 @@ const DemoTimeline = observer(({ startDate, endDate, startDateWithZoom, endDateW
 
   const components = React.useMemo(() => layouts.map((item, index, array) => {
     const transitionButtons = getTransitionButtons(item, index, array);
-
-    return (
-      <div
-        className={classnames('timeline-grid-item', item.type)}
-        key={item.i}
-        data-grid={{
-          h: 1,
-          minH: 1,
-          maxH: 1,
-          i: item.i,
-          x: item.x,
-          y: item.y,
-          w: item.w,
-          minW: item.minW,
-          maxW: item.maxW,
-        }}
-      >
+    item.render = (props) => (
+      <span className={classnames('timeline-grid-item', item.type)} {...props}>
         <PopcornElement item={item} />
         {transitionButtons && transitionButtons.length
           ? transitionButtons.map(({ transition, element, type, key, from, to }) => (
@@ -474,8 +462,9 @@ const DemoTimeline = observer(({ startDate, endDate, startDateWithZoom, endDateW
             />
           ))
           : null}
-      </div>
+      </span>
     );
+    return item;
   }), [layouts]);
 
   const groups = useMemo(() => {
@@ -490,32 +479,44 @@ const DemoTimeline = observer(({ startDate, endDate, startDateWithZoom, endDateW
     changeDuration(value.diff(startDate) / 1000);
   };
 
-  const handleItemClick = (e, key) => {
-    const newSelection = selectedItems.slice();
-    const idx = selectedItems.indexOf(key);
-    if (idx > -1) {
-      newSelection.splice(idx, 1);
-    } else {
-      newSelection.push(key);
-    }
-    setSelectedItems(newSelection);
-  };
-
   const handleRowClick = () => setSelectedItems([]);
 
   const handleInteraction = (type, changes, newElements) => {
     switch (type) {
+      case Timeline.changeTypes.oneItemSelected: {
+        changes.e.stopPropagation();
+        const newSelection = selectedItems.slice();
+        const idx = selectedItems.indexOf(changes.item.id);
+        if (idx > -1) {
+          newSelection.splice(idx, 1);
+          if (activeElementId === changes.item.id) {
+            releaseElement();
+          }
+        } else {
+          newSelection.push(changes.item.key);
+          if (Object.values(POPCORN_ELEMENT_TYPES).includes(changes.item.type)) {
+            selectItem(changes.e, changes.item.i);
+          }
+        }
+        setSelectedItems(newSelection);
+        break;
+      }
       case Timeline.changeTypes.dragStart:
       case Timeline.changeTypes.resizeStart: {
         return selectedItems;
       }
       case Timeline.changeTypes.dragEnd:
       case Timeline.changeTypes.resizeEnd: {
+        const returnSelectedItems = [];
         newElements.forEach(item => {
           let needUpdateLayer = false;
           let needUpdateStartEnd = false;
           let start;
           let end;
+
+          if (!item.notSelected) {
+            returnSelectedItems.push(item.key);
+          }
 
           if (item.isUpdatedRow) {
             needUpdateLayer = true;
@@ -544,6 +545,7 @@ const DemoTimeline = observer(({ startDate, endDate, startDateWithZoom, endDateW
             });
           }
         });
+        setSelectedItems(returnSelectedItems);
         break;
       }
       case Timeline.changeTypes.itemsSelected: {
@@ -559,14 +561,13 @@ const DemoTimeline = observer(({ startDate, endDate, startDateWithZoom, endDateW
     return (
       <Timeline
         shallowUpdateCheck
-        items={layouts}
+        items={components}
         groups={groups}
         startDate={startDateWithZoom}
         endDate={endDateWithZoom}
         originalStartDate={startDate}
         originalEndDate={endDate}
         selectedItems={selectedItems}
-        onItemClick={handleItemClick}
         showCursorTime
         itemHeight={35}
         onInteraction={handleInteraction}
