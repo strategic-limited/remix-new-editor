@@ -22,7 +22,6 @@ import Recorder from './common/recorder/Recorder';
 import CallToAction from './media/CallToAction';
 import Giphy from './media/Giphy';
 import { twoKeys } from '../lib/constants/keyCodes';
-import TextToSpeech from './media/TextToSpeech';
 import GoogleTextToSpeach from './media/GoogleTextToSpeach';
 
 import useProjectStore from './hooks/useProjectStore';
@@ -281,9 +280,6 @@ const Home = observer(() => {
         return <Giphy type="stickers" />;
       }
       case WINDOW_TYPES.TEXT_TO_SPEECH: {
-        return <TextToSpeech />;
-      }
-      case WINDOW_TYPES.GOOGLE_TEXT_TO_SPEECH: {
         return <GoogleTextToSpeach />;
       }
       default: {

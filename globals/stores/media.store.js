@@ -137,14 +137,17 @@ export default class Media extends BaseStore {
     const path = isPersonalizeText ? '/api/users/me/media-assets/save-template-voice'
       : '/api/users/me/media-assets/save-voice';
     const body = {
-      engine,
-      language,
-      voice,
+      extra: {
+        engine,
+        language,
+        voice,
+        text,
+        audioConfig: { audioEncoding: 'MP3' },
+      },
       url,
-      text,
     };
     if (isPersonalizeText) {
-      body.fallbackValue = fallbackValue;
+      body.extra.fallbackValue = fallbackValue;
     }
 
     try {
@@ -203,12 +206,11 @@ export default class Media extends BaseStore {
   };
 
   getTemporaryGoogleTextToSpeech = async (props) => {
-    const { engine, language, text, voice } = props;
+    const { state: { language, isPro, voice }, text } = props;
     const body = {};
     body.text = text;
-    body.language = language;
-    body.engine = engine;
-    body.voice = voice;
+    body.languageCode = language;
+    body.name = isPro ? voice.pro : voice.standard;
 
     try {
       const response = await this.selfRequest(
