@@ -9,7 +9,7 @@ import useMediaStore from '../hooks/useMediaStore';
 import useModalStore from '../hooks/useModalStore';
 import ImageButtons from '../imageEditor/ImageButtons';
 import { DEFAULT_IMAGE_NAME, BAR_POSITION, BASE_MENU, SIZE } from '../../lib/constants/imageEditor/tuiEditor';
-import {IMAGE_REMOVE_BACKGROUND_MODAL} from "../../lib/constants/modals";
+import { IMAGE_REMOVE_BACKGROUND_MODAL } from '../../lib/constants/modals';
 
 
 const TuiImageEditor = observer(({
