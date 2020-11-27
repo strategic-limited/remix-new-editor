@@ -12,8 +12,14 @@ const ImageRemoveBgModal = ({ handleClose, options }) => {
   };
 
   const fillImageCanvas = (ctx) => {
+    const canvasImage = new Image();
+
     ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
-    ctx.drawImage(image, 0, 0);
+
+    canvasImage.src = image;
+    canvasImage.onload = () => {
+      ctx.drawImage(canvasImage, 0, 0);
+    };
   };
 
   useEffect(() => {
@@ -27,10 +33,8 @@ const ImageRemoveBgModal = ({ handleClose, options }) => {
 
   return (
     <Fragment>
-      <div>
-        <canvas ref={canvasRef} width={600} height={400} />
-        <button onClick={handleSaveImage}>Save</button>
-      </div>
+      <canvas ref={canvasRef} width={600} height={400} />
+      <button onClick={handleSaveImage}>Save</button>
     </Fragment>
   );
 };
