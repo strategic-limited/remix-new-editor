@@ -415,7 +415,11 @@ const DemoTimeline = observer(({ startDate, endDate, startDateWithZoom, endDateW
 
     const layer = layers.find(item => item.id === element.track);
     const timeStart = moment(startDate.diff(0) + start * 1000);
-    const timeEnd = moment(startDate.diff(0) + end * 1000);
+    let timeEnd = moment(startDate.diff(0) + end * 1000);
+
+    if (animation?.out?.duration) {
+      timeEnd = moment(timeEnd.diff(0) + animation.out.duration * 1000);
+    }
 
     return {
       ...popcornOptions,
@@ -471,6 +475,14 @@ const DemoTimeline = observer(({ startDate, endDate, startDateWithZoom, endDateW
     );
   }), [layouts]);
 
+  const groups = useMemo(() => {
+    if (layers.length) {
+      return layers.map((item, i) => ({ id: Number(i) }));
+    } else {
+      return [];
+    }
+  }, [layers]);
+
   const changeTimelineDuration = value => {
     changeDuration(value.diff(startDate) / 1000);
   };
@@ -486,9 +498,7 @@ const DemoTimeline = observer(({ startDate, endDate, startDateWithZoom, endDateW
     setSelectedItems(newSelection);
   };
 
-  const handleRowClick = () => {
-    setSelectedItems([]);
-  };
+  const handleRowClick = () => setSelectedItems([]);
 
   const handleInteraction = (type, changes, newElements) => {
     switch (type) {
@@ -510,7 +520,11 @@ const DemoTimeline = observer(({ startDate, endDate, startDateWithZoom, endDateW
           if (item.isUpdatedStartEnd) {
             needUpdateStartEnd = true;
             start = item.start.diff(startDate) / 1000;
-            end = item.end.diff(startDate) / 1000;
+            if (item.animation?.out?.duration) {
+              end = (item.end.diff(startDate) - item.animation?.out?.duration * 1000) / 1000;
+            } else {
+              end = item.end.diff(startDate) / 1000;
+            }
           }
 
           if (needUpdateLayer || needUpdateStartEnd) {
@@ -534,14 +548,6 @@ const DemoTimeline = observer(({ startDate, endDate, startDateWithZoom, endDateW
         return changes;
     }
   };
-
-  const groups = useMemo(() => {
-    if (layers.length) {
-      return layers.map((item, i) => ({ id: Number(i) }));
-    } else {
-      return [];
-    }
-  }, [layers]);
 
   if (startDateWithZoom && endDateWithZoom) {
     return (
