@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { observer } from 'mobx-react';
 import PropTypes from 'prop-types';
 import moment from 'moment';
@@ -47,6 +47,12 @@ const PopcornElements = observer(({
   if (!layersCount) {
     return null;
   }
+
+  useEffect(() => {
+    if (activeElementId && !selectedItems.some(item => item.id === activeElementId)) {
+      setSelectedItems([...selectedItems, activeElementId]);
+    }
+  }, [activeElementId]);
 
   const getExtraDuration = React.useCallback((animation, outDuration) => {
     if (animation && animation.out && animation.out.duration && animation.out.type !== NONE_CLASS) {
@@ -210,7 +216,10 @@ const PopcornElements = observer(({
     changeDuration(value.diff(startDate) / 1000);
   };
 
-  const handleRowClick = () => setSelectedItems([]);
+  const handleRowClick = () => {
+    releaseElement();
+    setSelectedItems([]);
+  };
 
   const handleInteraction = (type, changes, newElements) => {
     switch (type) {

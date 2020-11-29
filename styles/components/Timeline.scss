@@ -157,7 +157,7 @@ div.popcorn-element-personalized-voice {
   justify-content: space-between;
 }
 
-.elements {
+.rct9k-timeline-div {
   position: relative;
   width: 100%;
 
@@ -209,9 +209,12 @@ div.popcorn-element-personalized-voice {
     height: $layer-height - 1px;
 
     button {
-      line-height: 0.8rem;
       border: none;
       margin-right: 2px;
+      line-height: 1;
+      position: absolute;
+      top: 0;
+      right: 0;
     }
   }
 
@@ -220,11 +223,13 @@ div.popcorn-element-personalized-voice {
     border: 1px solid $secondary-color;
     border-bottom-left-radius: 5px;
     border-top-left-radius: 5px;
+    position: relative;
   }
 
   .idle-animation-element {
     background-color: $idleColor;
     border: 1px solid $secondary-color;
+    position: relative;
   }
 
   .out-animation-element {
@@ -232,6 +237,7 @@ div.popcorn-element-personalized-voice {
     border: 1px solid $secondary-color;
     border-bottom-right-radius: 5px;
     border-top-right-radius: 5px;
+    position: relative;
   }
 
   .layout {
