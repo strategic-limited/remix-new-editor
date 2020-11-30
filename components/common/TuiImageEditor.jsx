@@ -27,7 +27,7 @@ const TuiImageEditor = observer(({
   const [isRemoveImageBackground, setRemoveImageBackground] = useState();
   const [isMousePress, setMousePress] = useState(false);
   const [oldCoords, setOldCoords] = useState({});
-  const [eraserWidth, setEraserWidth] = useState();
+  const [eraserWidth, setEraserWidth] = useState(20);
 
   const { source } = useMemo(() => imageData, [imageData]);
 
@@ -55,6 +55,14 @@ const TuiImageEditor = observer(({
     }
   }, [refEditor]);
 
+  const handleSaveBgImage = () => {
+    canvasRef.current.getContext('2d').toBlob = (blob) => {
+      const url = URL.createObjectURL(blob);
+
+      console.log(url);
+    };
+  };
+
   const fillImageCanvas = (ctx) => {
     const canvasImage = new Image();
 
@@ -80,7 +88,7 @@ const TuiImageEditor = observer(({
 
       ctx.globalCompositeOperation = 'destination-out';
       ctx.beginPath();
-      ctx.arc(x, y, 0, 0, 2 * Math.PI);
+      ctx.arc(x, y, 2 * eraserWidth, 0, 2 * Math.PI);
       ctx.fill();
 
       ctx.lineWidth = eraserWidth;
@@ -116,6 +124,7 @@ const TuiImageEditor = observer(({
                 onMouseDown={onCanvasMouseDown}
                 onMouseMove={onCanvasMouseMove}
                 onMouseUp={onCanvasMouseUp}
+                onMouseLeave={onCanvasMouseUp}
                 ref={canvasRef}
                 width={600}
                 height={400}
@@ -125,7 +134,7 @@ const TuiImageEditor = observer(({
                 <FieldBuilder
                   type="vertical-slider"
                   value={eraserWidth}
-                  onChange={(e, val) => setEraserWidth(val)}
+                  onChange={(value) => setEraserWidth(Object.values(value)[0])}
                 />
               </div>
             </div>
@@ -157,6 +166,7 @@ const TuiImageEditor = observer(({
           uploadFile={onLoadImage}
           handleClose={handleClose}
           isActiveRemoveTab={isRemoveImageBackground}
+          saveBgImage={handleSaveBgImage}
         />
       </Box>
     </div>

@@ -11,6 +11,7 @@ const ImageButtons = observer(({
   handleExtraStep,
   openRemoveBg,
   isActiveRemoveTab,
+  saveBgImage,
 }) => (
   <Box className="img-size-settings cropper-buttons">
     <Button
@@ -21,7 +22,7 @@ const ImageButtons = observer(({
     >
       {isActiveRemoveTab ? 'Back' : 'Remove background' }
     </Button>
-    {!isActiveRemoveTab && (
+    {!isActiveRemoveTab ? (
       <>
         <Button
           variant="outlined"
@@ -40,6 +41,15 @@ const ImageButtons = observer(({
           Apply
         </Button>
       </>
+    ) : (
+      <Button
+        variant="outlined"
+        color="default"
+        className="base-button"
+        onClick={saveBgImage}
+      >
+        Save
+      </Button>
     )}
     {
       extraStep
