@@ -147,6 +147,16 @@ div.popcorn-element-personalized-voice {
   }
 }
 
+.popcorn-video-transition-element {
+  justify-content: center;
+  align-items: center;
+
+  .popcorn-timeline-icon {
+    width: 100% !important;
+    max-width: 1.7rem;
+  }
+}
+
 .popcorn-pausePlugin-element,
 .popcorn-loopPlugin-element,
 .popcorn-skip-element,
@@ -491,10 +501,6 @@ div.popcorn-element-personalized-voice {
   }
 }
 
-
-
-// new timeline styles
-// =========================
 .timeline-zoom {
   display: flex;
   align-items: center;
@@ -647,25 +653,9 @@ div.popcorn-element-personalized-voice {
   outline: none;
 }
 
-/* Timeline groups */
-.rct9k-group {
-  text-align: center;
-  box-sizing: border-box;
-  /*border: 1px solid black;*/
-  /*border-top: 0;*/
-  background-color: white;
-  z-index: 6;
-}
-
-.rct9k-group:first-child {
-  border-top: 1px solid black;
-}
-
-/* Timeline top timebar */
 .rct9k-timebar-outer {
   height: 60px;
   background-color: white;
-  /*border: 1px solid black;*/
   box-sizing: border-box;
 }
 .rct9k-timebar-inner {

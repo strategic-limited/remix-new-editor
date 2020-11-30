@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo } from 'react';
 import { observer } from 'mobx-react';
 import PropTypes from 'prop-types';
 import moment from 'moment';
@@ -14,7 +14,7 @@ import { NONE_CLASS } from '../../../lib/constants/animations';
 import { DEFAULT_SETTINGS } from '../../../lib/constants/settings';
 import { getTransitionButtons } from '../../../lib/utils/timeline';
 import { LOWER_THIRDS_END_DURATION } from '../../../lib/constants/lowerThirds';
-import { selectItem } from '../../../lib/mitt/emitter';
+import { selectItem, arrayDeleteListener } from '../../../lib/mitt/emitter';
 
 import PopcornElement from './PopcornElement';
 import { TRANSITION_TIMELINE_OFFSET } from '../../../lib/constants/settings/video-transition';
@@ -27,8 +27,6 @@ const PopcornElements = observer(({
   endDateWithZoom,
   sortableWidth,
 }) => {
-  const [selectedItems, setSelectedItems] = useState([]);
-
   const {
     changeDuration,
     layers,
@@ -40,6 +38,8 @@ const PopcornElements = observer(({
     addElement,
     releaseElement,
     activeElementId,
+    timelineSelectedItems,
+    setTimelineSelectedItems,
   } = useProjectStore();
 
   const layersCount = React.useMemo(() => layers.length, [layers.length]);
@@ -49,10 +49,12 @@ const PopcornElements = observer(({
   }
 
   useEffect(() => {
-    if (activeElementId && !selectedItems.some(item => item.id === activeElementId)) {
-      setSelectedItems([...selectedItems, activeElementId]);
+    if (activeElementId && !timelineSelectedItems.some(item => item === activeElementId)) {
+      setTimelineSelectedItems([...timelineSelectedItems, activeElementId]);
     }
   }, [activeElementId]);
+
+  useEffect(() => arrayDeleteListener(), []);
 
   const getExtraDuration = React.useCallback((animation, outDuration) => {
     if (animation && animation.out && animation.out.duration && animation.out.type !== NONE_CLASS) {
@@ -86,7 +88,7 @@ const PopcornElements = observer(({
         track.trackEvents.forEach(trackEvent => {
           if (trackEvent.track === currentLayer[0].track) {
             elementsEnds.push(trackEvent.popcornOptions.end);
-            if ((element.end - transitionDuration) <= trackEvent.popcornOptions.start) {
+            if ((element.end - transitionDuration) <= trackEvent.popcornOptions.end) {
               elementsForUpdate.push(trackEvent);
               if (trackEvent.popcornOptions.animation && trackEvent.popcornOptions.animation.out) {
                 animationOut += trackEvent.popcornOptions.animation.out.duration;
@@ -140,6 +142,7 @@ const PopcornElements = observer(({
       popcornOptions,
       popcornOptions: { id, start, animation, title, outDuration, duration, kind },
       type,
+      dimensions,
     } = element;
 
     let { popcornOptions: { end } } = element;
@@ -154,6 +157,8 @@ const PopcornElements = observer(({
       maxDuration = duration * 1000;
     }
 
+    const x = start * SANTISECOND;
+    const w = (getEnd(end, animation, outDuration) - start) * SANTISECOND;
     const layer = layers.find(item => item.id === element.track);
     const timeStart = moment(startDate.diff(0) + start * 1000);
     let timeEnd = moment(startDate.diff(0) + end * 1000);
@@ -166,6 +171,9 @@ const PopcornElements = observer(({
 
     return {
       ...popcornOptions,
+      x,
+      y: layer.order,
+      w,
       i: id,
       key: id,
       start: timeStart,
@@ -176,6 +184,8 @@ const PopcornElements = observer(({
       title,
       row: layer.order,
       maxDuration,
+      layer,
+      dimensions,
       minDuration: (MIN_DURATION + getExtraDuration(animation, outDuration)) * 1000,
       isResizable: type !== POPCORN_ELEMENT_TYPES.JSON_TRANSITION
         && kind !== ASSET_TYPES.PERSONALIZED_VOICE
@@ -218,16 +228,16 @@ const PopcornElements = observer(({
 
   const handleRowClick = () => {
     releaseElement();
-    setSelectedItems([]);
+    setTimelineSelectedItems([]);
   };
 
   const handleInteraction = (type, changes, newElements) => {
     switch (type) {
       case Timeline.changeTypes.oneItemSelected: {
         changes.e.stopPropagation();
-        const newSelection = selectedItems.slice();
-        const idx = selectedItems.indexOf(changes.item.id);
-        if (idx > -1) {
+        const newSelection = timelineSelectedItems.slice();
+        const idx = timelineSelectedItems.indexOf(changes.item.id);
+        if (idx >= 0) {
           newSelection.splice(idx, 1);
           if (activeElementId === changes.item.id) {
             releaseElement();
@@ -238,12 +248,12 @@ const PopcornElements = observer(({
             selectItem(changes.e, changes.item.i);
           }
         }
-        setSelectedItems(newSelection);
+        setTimelineSelectedItems(newSelection);
         break;
       }
       case Timeline.changeTypes.dragStart:
       case Timeline.changeTypes.resizeStart: {
-        return selectedItems;
+        return timelineSelectedItems;
       }
       case Timeline.changeTypes.dragEnd:
       case Timeline.changeTypes.resizeEnd: {
@@ -285,11 +295,11 @@ const PopcornElements = observer(({
             });
           }
         });
-        setSelectedItems(returnSelectedItems);
+        setTimelineSelectedItems(returnSelectedItems);
         break;
       }
       case Timeline.changeTypes.itemsSelected: {
-        setSelectedItems(_.map(changes, 'key'));
+        setTimelineSelectedItems(_.map(changes, 'key'));
         break;
       }
       default:
@@ -307,7 +317,7 @@ const PopcornElements = observer(({
         endDate={endDateWithZoom}
         originalStartDate={startDate}
         originalEndDate={endDate}
-        selectedItems={selectedItems}
+        selectedItems={timelineSelectedItems}
         showCursorTime
         itemHeight={35}
         onInteraction={handleInteraction}
