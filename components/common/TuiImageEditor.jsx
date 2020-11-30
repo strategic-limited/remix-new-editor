@@ -7,6 +7,7 @@ import PropTypes from '../../lib/PropTypes';
 import { showError } from '../../lib/services/alertService';
 import useMediaStore from '../hooks/useMediaStore';
 import ImageButtons from '../imageEditor/ImageButtons';
+import FieldBuilder from '../form/FieldBuilder';
 import { DEFAULT_IMAGE_NAME, BAR_POSITION, BASE_MENU, SIZE } from '../../lib/constants/imageEditor/tuiEditor';
 
 
@@ -24,6 +25,10 @@ const TuiImageEditor = observer(({
   const { uploadMedia } = useMediaStore();
 
   const [isRemoveImageBackground, setRemoveImageBackground] = useState();
+  const [isMousePress, setMousePress] = useState(false);
+  const [oldCoords, setOldCoords] = useState({});
+  const [eraserWidth, setEraserWidth] = useState();
+
   const { source } = useMemo(() => imageData, [imageData]);
 
   const onLoadImage = useCallback(async () => {
@@ -57,8 +62,39 @@ const TuiImageEditor = observer(({
 
     canvasImage.src = source;
     canvasImage.onload = () => {
-      ctx.drawImage(canvasImage, 0, 0);
+      ctx.drawImage(canvasImage, 0, 0, ctx.canvas.width, ctx.canvas.height);
     };
+  };
+
+  const onCanvasMouseDown = (event) => {
+    setMousePress(true);
+    setOldCoords({ x: event.nativeEvent.offsetX, y: event.nativeEvent.offsetY });
+  };
+
+  const onCanvasMouseMove = (event) => {
+    if (isMousePress) {
+      const canvas = canvasRef.current;
+      const ctx = canvas.getContext('2d');
+      const x = event.nativeEvent.offsetX;
+      const y = event.nativeEvent.offsetY;
+
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.beginPath();
+      ctx.arc(x, y, 0, 0, 2 * Math.PI);
+      ctx.fill();
+
+      ctx.lineWidth = eraserWidth;
+      ctx.beginPath();
+      ctx.moveTo(oldCoords.x, oldCoords.y);
+      ctx.lineTo(x, y);
+      ctx.stroke();
+
+      setOldCoords({ x, y });
+    }
+  };
+
+  const onCanvasMouseUp = () => {
+    setMousePress(false);
   };
 
   useEffect(() => {
@@ -76,9 +112,21 @@ const TuiImageEditor = observer(({
         <div className="canvas-container">
           {isRemoveImageBackground ? (
             <div className="image-background-editor">
-              <canvas ref={canvasRef} width={600} height={400} />
-              <div>
-                LASTIK
+              <canvas
+                onMouseDown={onCanvasMouseDown}
+                onMouseMove={onCanvasMouseMove}
+                onMouseUp={onCanvasMouseUp}
+                ref={canvasRef}
+                width={600}
+                height={400}
+                className="image-background-canvas"
+              />
+              <div className="canvas-toolbar">
+                <FieldBuilder
+                  type="vertical-slider"
+                  value={eraserWidth}
+                  onChange={(e, val) => setEraserWidth(val)}
+                />
               </div>
             </div>
           ) : (

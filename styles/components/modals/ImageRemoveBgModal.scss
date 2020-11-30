@@ -3,4 +3,19 @@
   display: flex;
   justify-content: center;
   align-items: flex-start;
+  background-color: #1e1e1e;
+  padding: 1rem;
+  border-radius: 5px;
+}
+
+.image-background-canvas {
+  margin-right: 1rem;
+  border-radius: 5px;
+  background: $white;
+}
+
+.canvas-toolbar {
+  display: flex;
+  justify-content: center;
+  height: 200px;
 }
