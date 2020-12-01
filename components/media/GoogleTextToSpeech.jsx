@@ -39,7 +39,7 @@ import arrowIcon from '../../public/static/svgImages/common/arrow-back.svg';
 import { LIBRARY_KEYS } from '../../lib/constants/library';
 import { ACTION_TYPES } from '../../lib/constants/reducers/voiceReducer';
 
-const TextToSpeech = observer(() => {
+const GoogleTextToSpeech = observer(() => {
   const { voiceTextId, setVoiceTextId, findElement } = useProjectStore();
   const { toggleRightBlock, isTimelineOpen, toggleVisibleCanvas } = useUIStore();
   const {
@@ -593,4 +593,4 @@ const TextToSpeech = observer(() => {
   );
 });
 
-export default TextToSpeech;
+export default GoogleTextToSpeech;
