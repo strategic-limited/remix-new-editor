@@ -23,13 +23,13 @@ const TuiImageEditor = observer(({
   const canvasRef = useRef();
 
   const { uploadMedia } = useMediaStore();
+  const { source } = useMemo(() => imageData, [imageData]);
 
   const [isRemoveImageBackground, setRemoveImageBackground] = useState();
   const [isMousePress, setMousePress] = useState(false);
   const [oldCoords, setOldCoords] = useState({});
   const [eraserWidth, setEraserWidth] = useState(20);
-
-  const { source } = useMemo(() => imageData, [imageData]);
+  const [localImage, setLocalImage] = useState(source);
 
   const onLoadImage = useCallback(async () => {
     if (!refEditor) {
@@ -59,10 +59,9 @@ const TuiImageEditor = observer(({
     const canvas = canvasRef.current;
 
     if (canvas) {
-      canvas.toDataURL((blob) => {
-        const url = URL.createObjectURL(blob);
-        console.log(url);
-      });
+      const updatedImage = canvas.toDataURL();
+      setLocalImage(updatedImage);
+      setRemoveImageBackground(false);
     }
   };
 
@@ -71,7 +70,7 @@ const TuiImageEditor = observer(({
 
     const canvasImage = new Image();
 
-    canvasImage.src = source;
+    canvasImage.src = localImage;
     canvasImage.crossOrigin = 'Anonymous';
     canvasImage.onload = () => {
       ctx.drawImage(canvasImage, 0, 0, ctx.canvas.width, ctx.canvas.height);
@@ -147,7 +146,7 @@ const TuiImageEditor = observer(({
               ref={refEditor}
               includeUI={{
                 loadImage: {
-                  path: source,
+                  path: localImage,
                   name: DEFAULT_IMAGE_NAME,
                 },
                 menu,
