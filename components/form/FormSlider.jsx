@@ -7,7 +7,7 @@ import InputLabel from '@material-ui/core/InputLabel';
 import classnames from 'classnames';
 
 import PropTypes from '../../lib/PropTypes';
-import HelpIconComponent from "../common/HelpIcon";
+import HelpIconComponent from '../common/HelpIcon';
 
 const FormSlider = props => {
   const {
