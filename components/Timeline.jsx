@@ -18,7 +18,6 @@ import PlusButton from './common/timeline/PlusButton';
 import PlayTime from './common/timeline/PlayTime';
 import PopcornElements from './common/timeline/PopcornElements';
 
-import rulerIcon from '../public/static/svgImages/common/ruler.svg';
 import plusIcon from '../public/static/svgImages/timeline/plus.svg';
 import minusIcon from '../public/static/svgImages/timeline/minus.svg';
 import resetIcon from '../public/static/svgImages/timeline/reset.svg';
@@ -77,14 +76,12 @@ const Timeline = observer(() => {
     }
   }, [endDate, zoom, startDateWithZoom]);
 
-  // zoomIn
   const zoomIn = () => {
     if (zoom > 0.1) {
       setZoom((zoom - 0.1).toFixed(1));
     }
   };
 
-  // zoomOut
   const zoomOut = () => {
     const newValue = (+zoom + 0.1).toFixed(1);
     if (newValue <= 1) {
@@ -92,7 +89,6 @@ const Timeline = observer(() => {
     }
   };
 
-  // zoomReset
   const zoomReset = () => {
     setZoom(1);
   };
@@ -157,28 +153,19 @@ const Timeline = observer(() => {
         {
           isLoaded && width && (
             <FormSlider
-              minValue={0}
-              withoutInput
               value={time}
+              minValue={0}
               maxValue={duration}
               sliderWidth={width}
+              startDate={startDate}
+              endDate={endDate}
+              startDateWithZoom={startDateWithZoom}
+              endDateWithZoom={endDateWithZoom}
               onChange={(value) => updateTime(value)}
-              sliderClassName={classnames('timeline-slider', { 'timeline-slider-hidden': !isTimelineOpen })}
             />
           )
         }
       </div>
-
-      <Grid container className="timeline__line">
-        <Grid item xs={2} className="timeline__line-arrow" />
-        <Grid item xs={9} className="timeline__line-central">
-          <SVGInline
-            className="ruler"
-            svg={rulerIcon}
-          />
-        </Grid>
-        <Grid item xs={1} className="timeline__line-arrow" />
-      </Grid>
 
       <div className="layers">
         <SortableList
@@ -199,7 +186,6 @@ const Timeline = observer(() => {
               endDateWithZoom={endDateWithZoom}
               zoom={zoom}
               sortableWidth={sortableWidth}
-              // width={width}
             />
           )}
         </div>

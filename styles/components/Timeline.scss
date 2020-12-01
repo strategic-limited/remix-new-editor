@@ -11,15 +11,6 @@ $left-side-width: 256px;
   &-open {
     height: $timeline-height;
   }
-
-  .timeline-slider {
-    flex: 1;
-    margin-right: 14px;
-
-    .MuiSlider-track, .MuiSlider-rail {
-      height: 3px;
-    }
-  }
 }
 
 .layers {
@@ -35,16 +26,26 @@ $left-side-width: 256px;
   width: $left-side-width;
   margin-bottom: 0;
 
+  path {
+    fill: #9292B5;
+  }
+
+  .cls-1 {
+    stroke: #9292B5;
+  }
+
   .layer {
     padding: 0 0;
     background-color: $layer-color;
     font-size: $defaultFontSize;
-    border: 1px solid $btn-gray;
+    border: 1px solid $border-color;
     border-bottom: none;
+    border-right: none;
     height: $layer-height;
 
     &:last-of-type {
-      border: 1px solid $btn-gray;
+      border: 1px solid $border-color;
+      border-right: none;
     }
   }
   .pen-icon {
@@ -348,6 +349,10 @@ div.popcorn-element-personalized-voice {
   button {
     margin-right: 10px;
   }
+
+  path {
+    stroke: $border-color;
+  }
 }
 
 .tooltip-box {
@@ -415,34 +420,6 @@ div.popcorn-element-personalized-voice {
 
 .timeline-play:disabled {
   opacity: 0.5;
-}
-
-.timeline-slider {
-  color: $modal-header-bg !important;
-
-  .MuiSlider-thumb {
-    color: $red;
-
-    &:hover {
-      box-shadow: none;
-    }
-
-    &:before {
-      content: '';
-      width: 1px;
-      height: 225px;
-      background-color: $red;
-      position: absolute;
-      top: 13px;
-      z-index: 3;
-    }
-  }
-
-  &-hidden .MuiSlider-thumb {
-    &:before {
-      content: none;
-    }
-  }
 }
 
 .timeline__line-arrow,
@@ -556,6 +533,7 @@ div.popcorn-element-personalized-voice {
 
 .timeline-top {
   display: flex;
+  align-items: center;
 }
 
 .timeline-top-left {
@@ -581,6 +559,7 @@ div.popcorn-element-personalized-voice {
   flex: 1;
   height: 10px;
   margin-top: 20px;
+  margin-right: 14px;
   background: none;
 }
 
@@ -593,7 +572,7 @@ div.popcorn-element-personalized-voice {
   display: inline-block;
   overflow: hidden;
   z-index: 3;
-  border-radius: 5px;
+  border-radius: 3px;
   color: #fff;
   background: #363651;
 }
@@ -630,12 +609,12 @@ div.popcorn-element-personalized-voice {
 }
 .rct9k-row {
   box-sizing: border-box;
-  border: 0.5px solid #4D4D4D;
+  border: 1px solid #303044;
   border-top: 0;
 }
 
 .rct9k-row:first-child {
-  border-top: 0.5px solid #4D4D4D;
+  border-top: 1px solid #303044;
 }
 
 .rct9k-row-scroll {

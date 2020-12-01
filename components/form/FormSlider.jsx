@@ -1,40 +1,38 @@
 import React from 'react';
 import { makeStyles } from '@material-ui/core/styles';
-import Grid from '@material-ui/core/Grid';
 import Slider from '@material-ui/core/Slider';
-import Input from '@material-ui/core/Input';
-import InputLabel from '@material-ui/core/InputLabel';
 import classnames from 'classnames';
+import { observer } from 'mobx-react';
 
 import PropTypes from '../../lib/PropTypes';
+import useUIStore from '../hooks/useUIStore';
 
-const FormSlider = props => {
+import LineSlider from '../common/timeline/LineSlider';
+
+const FormSlider = observer((props) => {
   const {
     value,
     onChange,
-    label,
     sliderWidth,
-    withoutInput,
-    inputWidth,
     minValue,
     maxValue,
-    step,
     containerClassName,
     sliderClassName,
-    inputClassName,
-    labelClassName,
     disabled,
+    startDate,
+    endDate,
+    startDateWithZoom,
+    endDateWithZoom,
   } = props;
+
+  const { isTimelineOpen } = useUIStore();
 
   const useStyles = makeStyles({
     root: {
       width: sliderWidth,
     },
-    input: {
-      width: inputWidth,
-    },
   });
-  const classes = useStyles(sliderWidth, inputWidth);
+  const classes = useStyles(sliderWidth);
 
   const handleSliderChange = (event, newValue) => {
     if (newValue !== value) {
@@ -42,86 +40,41 @@ const FormSlider = props => {
     }
   };
 
-  const handleInputChange = event => {
-    const { value: val } = event.target;
-    if (val && !Number.isNaN(val)) {
-      onChange(parseInt(val, 10));
-    } else {
-      onChange('');
-    }
-  };
-
-  const handleBlur = () => {
-    if (!value || value < minValue) {
-      onChange(minValue);
-    } else if (value > maxValue) {
-      onChange(maxValue);
-    }
-  };
-
   return (
-    <div className={classnames(classes.root, containerClassName, 'slider-element')}>
-      <InputLabel
-        className={classnames('form-control-label', labelClassName)}
-      >
-        {label}
-      </InputLabel>
-      <Grid container spacing={2} alignItems="center">
-        <Grid item xs>
-          <Slider
-            className={classnames(sliderClassName)}
-            value={value}
-            onChange={handleSliderChange}
-            aria-labelledby="input-slider"
-            max={maxValue}
-            min={minValue}
-            disabled={disabled}
-            step={step}
-          />
-        </Grid>
-        {
-          !withoutInput && (
-            <Grid item>
-              <Input
-                className={classnames(classes.input, 'slider-input', inputClassName)}
-                value={value}
-                disabled={disabled}
-                onChange={handleInputChange}
-                onBlur={handleBlur}
-                inputProps={{
-                  min: minValue,
-                  max: maxValue,
-                  type: 'number',
-                  'aria-labelledby': 'input-slider',
-                }}
-              />
-            </Grid>
-          )
-        }
-      </Grid>
+    <div className={classnames(classes.root, containerClassName, 'slider-element', { 'slider-element-hidden': !isTimelineOpen })}>
+      <Slider
+        className={classnames(sliderClassName)}
+        value={value}
+        onChange={handleSliderChange}
+        aria-labelledby="input-slider"
+        max={maxValue}
+        min={minValue}
+        disabled={disabled}
+      />
+      <div className={classnames('line-slider', { 'line-slider-hidden': !isTimelineOpen })}>
+        <LineSlider
+          startDate={startDate}
+          endDate={endDate}
+          startDateWithZoom={startDateWithZoom}
+          endDateWithZoom={endDateWithZoom}
+        />
+      </div>
     </div>
   );
-};
+});
 
 FormSlider.propTypes = {
   value: PropTypes.number,
   onChange: PropTypes.func.isRequired,
-  label: PropTypes.string,
   sliderWidth: PropTypes.number,
-  inputWidth: PropTypes.number,
   minValue: PropTypes.number,
-  withoutInput: PropTypes.bool,
   maxValue: PropTypes.number,
-  step: PropTypes.number,
   containerClassName: PropTypes.string,
   sliderClassName: PropTypes.string,
-  inputClassName: PropTypes.string,
-  labelClassName: PropTypes.string,
   disabled: PropTypes.bool,
 };
 
 FormSlider.defaultProps = {
-  label: '',
   maxValue: 100,
   minValue: 0,
   value: 0,
