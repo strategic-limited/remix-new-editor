@@ -238,8 +238,10 @@ const PopcornElements = observer(({
         const newSelection = timelineSelectedItems.slice();
         const idx = timelineSelectedItems.indexOf(changes.item.id);
         if (idx >= 0) {
-          newSelection.splice(idx, 1);
-          if (activeElementId === changes.item.id) {
+          if (activeElementId !== changes.item.id) {
+            selectItem(changes.e, changes.item.i);
+          } else {
+            newSelection.splice(idx, 1);
             releaseElement();
           }
         } else {
@@ -326,6 +328,7 @@ const PopcornElements = observer(({
         updateEndDate={changeTimelineDuration}
         layersNumber={layersCount}
         offsetLeft={sortableWidth}
+        activeElementId={activeElementId}
         // offsetLeft - is necessary in order to make a multi-selection correctly.
         // This value shows us the distance of the timeline to the left edge of the browser window.
       />

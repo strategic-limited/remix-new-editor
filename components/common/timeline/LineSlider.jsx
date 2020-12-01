@@ -1,6 +1,7 @@
 import React, { useMemo } from 'react';
 import Timeline from 'timeline/lib/index';
 import PropTypes from 'prop-types';
+import moment from 'moment';
 
 const LineSlider = ({ startDate, endDate, startDateWithZoom, endDateWithZoom }) => {
   const layouts = [
@@ -19,18 +20,19 @@ const LineSlider = ({ startDate, endDate, startDateWithZoom, endDateWithZoom }) 
     for (let i = 0; i <= maxI; i++) {
       array.push(i);
     }
-    return array.map((el, i) => {
-      if (i % 2 === 0 && i !== maxI) {
+    return array.map(el => {
+      if (el % 2 === 0 && el !== maxI) {
+        const duration = moment.duration({ seconds: el });
+        const stamp = moment({ minutes: 0, seconds: 0 }).add(duration).format('mm:ss');
         return (
           <div className="line-slider-item">
             <div className="line-slider-block" />
             <div className="line-slider-number">
-              0.
-              {i}
+              {stamp}
             </div>
           </div>
         );
-      } else if (i === maxI) {
+      } else if (el === maxI) {
         return (
           <div className="line-slider-item">
             <div className="line-slider-block" />
