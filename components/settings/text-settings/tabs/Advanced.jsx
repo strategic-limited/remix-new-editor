@@ -77,6 +77,12 @@ const Advanced = ({ values, fields, onChange }) => {
         <div className="font-decoration-section">
           <div className="font-decoration-container">
             <FieldBuilder
+              value={fontDecorations.responsive}
+              name={fields.fontDecorations.responsive.name}
+              {...fields.fontDecorations.responsive}
+              onChange={(v) => handleChange(v, fields.fontDecorations.responsive.name)}
+            />
+            <FieldBuilder
               value={fontDecorations.bold}
               name={fields.fontDecorations.bold.name}
               {...fields.fontDecorations.bold}
@@ -160,12 +166,6 @@ const Advanced = ({ values, fields, onChange }) => {
           {...fields.backgroundColor}
           onChange={handleChangeColor}
           className="font-color-container-input"
-        />
-        <FieldBuilder
-          value={fontDecorations.responsive}
-          name={fields.fontDecorations.responsive.name}
-          {...fields.fontDecorations.responsive}
-          onChange={(v) => handleChange(v, fields.fontDecorations.responsive.name)}
         />
       </div>
     </Fragment>
