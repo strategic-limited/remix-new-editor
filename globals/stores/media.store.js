@@ -133,7 +133,7 @@ export default class Media extends BaseStore {
   };
 
   saveTextToSpeech = async (props) => {
-    const { engine, language, text, voice, url, isPersonalizeText, fallbackValue } = props;
+    const { engine, language, text, voice, url, isPersonalizeText, fallbackValue, voiceId } = props;
     const path = isPersonalizeText ? '/api/users/me/media-assets/save-template-voice'
       : '/api/users/me/media-assets/save-voice';
     const body = {
@@ -142,6 +142,7 @@ export default class Media extends BaseStore {
         language,
         voice,
         text,
+        voiceId,
         audioConfig: { audioEncoding: 'MP3' },
       },
       url,

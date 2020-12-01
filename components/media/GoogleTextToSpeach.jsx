@@ -266,6 +266,7 @@ const TextToSpeech = observer(() => {
           engine: state.isPro ? ENGINE_TYPE_VALUES.NEURAL : ENGINE_TYPE_VALUES.STANDART,
           language: state.language,
           voice: state.voice.value,
+          voiceId: state.isPro ? state.voice.pro : state.voice.standard,
           url: result.url,
           text: valueTextarea,
           fallbackValue,
