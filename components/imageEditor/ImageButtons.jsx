@@ -12,6 +12,7 @@ const ImageButtons = observer(({
   openRemoveBg,
   isActiveRemoveTab,
   saveBgImage,
+  notChanges,
 }) => (
   <Box className="img-size-settings cropper-buttons">
     <Button
@@ -47,6 +48,7 @@ const ImageButtons = observer(({
         color="default"
         className="base-button"
         onClick={saveBgImage}
+        disabled={notChanges}
       >
         Save
       </Button>
@@ -72,6 +74,7 @@ ImageButtons.propTypes = {
   handleClose: PropTypes.func.isRequired,
   openRemoveBg: PropTypes.func.isRequired,
   isActiveRemoveTab: PropTypes.bool.isRequired,
+  notChanges: PropTypes.bool.isRequired,
   handleExtraStep: PropTypes.func,
   extraStep: PropTypes.string,
 };

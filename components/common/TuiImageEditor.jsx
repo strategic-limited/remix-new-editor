@@ -60,6 +60,7 @@ const TuiImageEditor = observer(({
 
     if (canvas) {
       const updatedImage = canvas.toDataURL();
+
       setLocalImage(updatedImage);
       setRemoveImageBackground(false);
     }
@@ -170,6 +171,7 @@ const TuiImageEditor = observer(({
           handleClose={handleClose}
           isActiveRemoveTab={isRemoveImageBackground}
           saveBgImage={handleSaveBgImage}
+          notChanges={Object.keys(oldCoords).length === 0}
         />
       </Box>
     </div>
