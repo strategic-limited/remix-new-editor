@@ -1,6 +1,7 @@
 import React from 'react';
 import classnames from 'classnames';
 
+import SVGInline from 'react-svg-inline';
 import PropTypes from '../../../../lib/PropTypes';
 
 import FieldBuilder from '../../../form/FieldBuilder';
@@ -8,14 +9,27 @@ import useMakeStore from '../../../hooks/useMakeStore';
 import useProjectStore from '../../../hooks/useProjectStore';
 
 import { BUTTON_DISABLED_HINT as buttonText } from '../../../../lib/constants/text-info';
+import trashIcon from '../../../../public/static/svgImages/common/trash.svg';
 
 const IntegrationsTab = ({ values, fields, onChange }) => {
   const { item: { project } } = useProjectStore();
 
   const { downloadOptinStatistic } = useMakeStore();
 
+  // todo add validation
+  // todo add styles
+
+  const hasMaxWebhooks = React.useMemo(() => !values.webhookEnabled || (values.webhook3
+    && values.webhook2 && !values.webhook2.hidden && !values.webhook3.hidden), [
+    values?.webhook2,
+    values?.webhook2?.hidden,
+    values?.webhook3,
+    values?.webhook3?.hidden,
+    values.webhookEnabled,
+  ]);
+
   return (
-    <div className="intergrations-container">
+    <div className="integrations-container">
       <FieldBuilder
         value={values.webhookEnabled ?? fields.webhookEnabled.default}
         onChange={onChange}
@@ -26,8 +40,61 @@ const IntegrationsTab = ({ values, fields, onChange }) => {
         disabled={!values.webhookEnabled}
         onChange={onChange}
         {...fields.webhook}
-        className="input-field-conatainer"
       />
+      {values.webhook2 && !values.webhook2.hidden
+      && (
+        <div>
+          <FieldBuilder
+            value={values.webhook2.value ?? fields.webhook2.default.value}
+            disabled={!values.webhookEnabled}
+            onChange={onChange}
+            {...fields.webhook2}
+            inputClassName="item-retarget-container-input"
+          />
+          <SVGInline
+            className="icon trash"
+            classSuffix=""
+            svg={trashIcon}
+            cleanup={['title']}
+            alt="Remove item"
+            data-tip="Remove item"
+            onClick={() => onChange({ removeWebhook: 2 })}
+          />
+        </div>
+      )}
+      {values.webhook3 && !values.webhook3.hidden
+      && (
+        <div>
+          <FieldBuilder
+            value={values.webhook3.value ?? fields.webhook3.default.value}
+            disabled={!values.webhookEnabled}
+            onChange={onChange}
+            {...fields.webhook3}
+            inputClassName="item-retarget-container-input"
+          />
+          <SVGInline
+            className="icon trash"
+            classSuffix=""
+            svg={trashIcon}
+            cleanup={['title']}
+            alt="Remove item"
+            data-tip="Remove item"
+            onClick={() => onChange({ removeWebhook: 3 })}
+          />
+        </div>
+      )}
+      {(!values.webhook3 || values.webhook2 || values.webhook2.hidden || values.webhook3.hidden)
+      && (
+      <div className="add-field-container">
+        <button
+          className={classnames('btn-custom', { 'button-disabled': hasMaxWebhooks })}
+          onClick={() => { onChange({ addWebhook: true }); }}
+          disabled={hasMaxWebhooks}
+        >
+          + Add WeboAddress
+        </button>
+      </div>
+      )}
       {/* <FieldBuilder */}
       {/*  value={values.dialEnabled ?? fields.dialEnabled.default} */}
       {/*  onChange={onChange} */}
@@ -39,14 +106,14 @@ const IntegrationsTab = ({ values, fields, onChange }) => {
       {/*  onChange={onChange} */}
       {/*  disabled={!values.dialEnabled} */}
       {/*  {...fields.phone} */}
-      {/*  className="input-field-conatainer" */}
+      {/*  className="input-field-container" */}
       {/* /> */}
       {/* <FieldBuilder */}
       {/*  value={values.callNotifyAddress ?? fields.callNotifyAddress.default} */}
       {/*  onChange={onChange} */}
       {/*  disabled={!values.dialEnabled} */}
       {/*  {...fields.callNotifyAddress} */}
-      {/*  className="input-field-conatainer" */}
+      {/*  className="input-field-container" */}
       {/* /> */}
       <FieldBuilder
         value={values.emailEnabled ?? fields.emailEnabled.default}
@@ -77,6 +144,8 @@ IntegrationsTab.propTypes = {
   values: PropTypes.shape({
     webhookEnabled: PropTypes.bool,
     webhook: PropTypes.string,
+    webhook2: PropTypes.string,
+    webhook3: PropTypes.string,
     dialEnabled: PropTypes.bool,
     phone: PropTypes.string,
     callNotifyAddress: PropTypes.string,
@@ -90,6 +159,14 @@ IntegrationsTab.propTypes = {
     }),
     webhook: PropTypes.shape({
       default: PropTypes.string,
+    }),
+    webhook2: PropTypes.shape({
+      default: PropTypes.string,
+      hidden: PropTypes.bool,
+    }),
+    webhook3: PropTypes.shape({
+      default: PropTypes.string,
+      hidden: PropTypes.bool,
     }),
     dialEnabled: PropTypes.shape({
       default: PropTypes.bool,
