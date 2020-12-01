@@ -56,19 +56,23 @@ const TuiImageEditor = observer(({
   }, [refEditor]);
 
   const handleSaveBgImage = () => {
-    canvasRef.current.getContext('2d').toBlob = (blob) => {
-      const url = URL.createObjectURL(blob);
+    const canvas = canvasRef.current;
 
-      console.log(url);
-    };
+    if (canvas) {
+      canvas.toDataURL((blob) => {
+        const url = URL.createObjectURL(blob);
+        console.log(url);
+      });
+    }
   };
 
   const fillImageCanvas = (ctx) => {
-    const canvasImage = new Image();
-
     ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
 
+    const canvasImage = new Image();
+
     canvasImage.src = source;
+    canvasImage.crossOrigin = 'Anonymous';
     canvasImage.onload = () => {
       ctx.drawImage(canvasImage, 0, 0, ctx.canvas.width, ctx.canvas.height);
     };
