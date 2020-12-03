@@ -2,8 +2,14 @@ import React, { useMemo } from 'react';
 import Timeline from 'timeline/lib/index';
 import PropTypes from 'prop-types';
 import moment from 'moment';
+import { observer } from 'mobx-react';
 
-const LineSlider = ({ startDate, endDate, startDateWithZoom, endDateWithZoom }) => {
+import useProjectStore from '../../hooks/useProjectStore';
+import { SANTISECOND } from '../../../lib/constants/project';
+
+const LineSlider = observer(({ startDate, endDate, startDateWithZoom, endDateWithZoom }) => {
+  const { duration } = useProjectStore();
+
   const layouts = [
     {
       key: 1,
@@ -16,7 +22,7 @@ const LineSlider = ({ startDate, endDate, startDateWithZoom, endDateWithZoom }) 
 
   const line = useMemo(() => {
     const array = [];
-    const maxI = (endDate.diff(startDate)) / 1000;
+    const maxI = duration / SANTISECOND;
     const stampNum = parseInt(maxI / 30, 10);
     for (let i = 0; i <= maxI; i++) {
       array.push(i);
@@ -25,8 +31,8 @@ const LineSlider = ({ startDate, endDate, startDateWithZoom, endDateWithZoom }) 
     return array.map(el => {
       if (el * stampNum <= maxI) {
         if (el % 2 === 0 && el !== maxI) {
-          const duration = moment.duration(el * stampNum, 'seconds');
-          const stamp = moment({ minutes: 0, seconds: 0 }).add(duration).format('mm:ss');
+          const momentTime = moment.duration(el * stampNum, 'seconds');
+          const stamp = moment({ minutes: 0, seconds: 0 }).add(momentTime).format('mm:ss');
           return (
             <div className="line-slider-item" key={el}>
               <div className="line-slider-block" />
@@ -50,7 +56,7 @@ const LineSlider = ({ startDate, endDate, startDateWithZoom, endDateWithZoom }) 
         }
       }
     });
-  }, [endDate]);
+  }, [duration]);
 
   const components = React.useMemo(() => layouts.map(item => {
     item.render = (props) => (
@@ -61,22 +67,25 @@ const LineSlider = ({ startDate, endDate, startDateWithZoom, endDateWithZoom }) 
     return item;
   }), [line]);
 
-  return (
-    <Timeline
-      shallowUpdateCheck
-      items={components}
-      groups={[{ id: 0 }]}
-      startDate={startDateWithZoom}
-      endDate={endDateWithZoom}
-      originalStartDate={startDate}
-      originalEndDate={endDate}
-      onInteraction={() => {}}
-      itemHeight={29}
-      componentId="timeline-line"
-      layersNumber={1}
-    />
-  );
-};
+  if (startDateWithZoom && endDateWithZoom) {
+    return (
+      <Timeline
+        shallowUpdateCheck
+        items={components}
+        groups={[{ id: 0 }]}
+        startDate={startDateWithZoom}
+        endDate={endDateWithZoom}
+        originalStartDate={startDate}
+        originalEndDate={endDate}
+        onInteraction={() => {}}
+        itemHeight={29}
+        componentId="timeline-line"
+        layersNumber={1}
+      />
+    );
+  }
+  return null;
+});
 
 LineSlider.propTypes = {
   startDate: PropTypes.shape({}).isRequired,
