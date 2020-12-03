@@ -1,22 +1,19 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { makeStyles } from '@material-ui/core/styles';
 import Slider from '@material-ui/core/Slider';
 import classnames from 'classnames';
 import { observer } from 'mobx-react';
-import moment from "moment";
+import moment from 'moment';
 
 import PropTypes from '../../lib/PropTypes';
 import useUIStore from '../hooks/useUIStore';
+import useProjectStore from '../hooks/useProjectStore';
 
 import LineSlider from '../common/timeline/LineSlider';
 
 const FormSlider = observer((props) => {
   const {
-    value,
-    onChange,
     sliderWidth,
-    minValue,
-    maxValue,
     containerClassName,
     sliderClassName,
     disabled,
@@ -29,6 +26,7 @@ const FormSlider = observer((props) => {
   } = props;
 
   const { isTimelineOpen } = useUIStore();
+  const { duration, updateTime, time } = useProjectStore();
 
   const useStyles = makeStyles({
     root: {
@@ -36,6 +34,30 @@ const FormSlider = observer((props) => {
     },
   });
   const classes = useStyles(sliderWidth);
+
+  const minValue = useMemo(() => {
+    if (!startDateWithZoom) {
+      return null;
+    }
+    const min = startDateWithZoom.diff(startDate) / 10;
+    if (min > 0) {
+      return min;
+    } else {
+      return 0;
+    }
+  }, [startDateWithZoom]);
+
+  const maxValue = useMemo(() => {
+    if (!endDateWithZoom) {
+      return null;
+    }
+    const max = endDateWithZoom.diff(startDate) / 10;
+    if (max < duration) {
+      return max;
+    } else {
+      return duration;
+    }
+  }, [endDateWithZoom, duration]);
 
   const handleSliderChange = (event, newValue) => {
     if (newValue * 10 === endDateWithZoom.diff(startDate) && !endDateWithZoom.isSame(endDate)) {
@@ -46,11 +68,11 @@ const FormSlider = observer((props) => {
           moment(endDateWithZoom.diff(0) - endDateWithZoom.diff(startDateWithZoom)),
         );
         setEndDateWithZoom(endDate);
-        onChange((endDate.diff(startDate)) / 10);
+        updateTime((endDate.diff(startDate)) / 10);
       } else {
         setStartDateWithZoom(moment(startDateWithZoom.diff(0) + 1000));
         setEndDateWithZoom(newEnd);
-        onChange(newValue + 100);
+        updateTime(newValue + 100);
       }
     } else if (newValue * 10 === startDateWithZoom.diff(startDate)
       && !startDateWithZoom.isSame(startDate)) {
@@ -61,14 +83,14 @@ const FormSlider = observer((props) => {
         setEndDateWithZoom(
           moment(startDate.diff(0) - endDateWithZoom.diff(startDateWithZoom)),
         );
-        onChange(0);
+        updateTime(0);
       } else {
         setStartDateWithZoom(newStart);
         setEndDateWithZoom(moment(endDateWithZoom.diff(0) - 1000));
-        onChange(newValue - 100);
+        updateTime(newValue - 100);
       }
     } else {
-      onChange(newValue);
+      updateTime(newValue);
     }
   };
 
@@ -76,7 +98,7 @@ const FormSlider = observer((props) => {
     <div className={classnames(classes.root, containerClassName, 'slider-element', { 'slider-element-hidden': !isTimelineOpen })}>
       <Slider
         className={classnames(sliderClassName)}
-        value={value}
+        value={time}
         onChange={handleSliderChange}
         aria-labelledby="input-slider"
         max={maxValue}
@@ -100,20 +122,13 @@ const FormSlider = observer((props) => {
 });
 
 FormSlider.propTypes = {
-  value: PropTypes.number,
-  onChange: PropTypes.func.isRequired,
   sliderWidth: PropTypes.number,
-  minValue: PropTypes.number,
-  maxValue: PropTypes.number,
   containerClassName: PropTypes.string,
   sliderClassName: PropTypes.string,
   disabled: PropTypes.bool,
 };
 
 FormSlider.defaultProps = {
-  maxValue: 100,
-  minValue: 0,
-  value: 0,
   disabled: false,
 };
 

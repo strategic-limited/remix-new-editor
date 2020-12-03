@@ -1,4 +1,4 @@
-import React, {useRef, useEffect, useState, useMemo} from 'react';
+import React, { useRef, useEffect, useState } from 'react';
 import { observer } from 'mobx-react';
 import Grid from '@material-ui/core/Grid';
 import SVGInline from 'react-svg-inline';
@@ -34,12 +34,10 @@ const Timeline = observer(() => {
   const [windowWidth] = useWindowSize();
 
   const {
-    time,
     layers,
     duration,
     isLoaded,
     addLayer,
-    updateTime,
     removeLayer,
     moveElements,
   } = projectStore;
@@ -107,25 +105,6 @@ const Timeline = observer(() => {
     }
   }, [windowWidth]);
 
-  const sliderMinValue = useMemo(() => {
-    const minValue = startDateWithZoom.diff(startDate) / 10;
-    if (minValue > 0) {
-      return minValue;
-    } else {
-      return 0;
-    }
-  }, [startDateWithZoom]);
-
-  const sliderMaxValue = useMemo(() => {
-    const maxValue = startDateWithZoom.diff(startDate) / 10
-      + endDateWithZoom.diff(startDateWithZoom) / 10;
-    if (maxValue < duration) {
-      return maxValue;
-    } else {
-      return duration;
-    }
-  }, [startDateWithZoom, endDateWithZoom, duration]);
-
   return (
     <div className="timeline">
       <button
@@ -172,9 +151,6 @@ const Timeline = observer(() => {
         {
           isLoaded && width && (
             <FormSlider
-              value={time}
-              minValue={sliderMinValue}
-              maxValue={sliderMaxValue}
               sliderWidth={width}
               startDate={startDate}
               endDate={endDate}
@@ -182,7 +158,6 @@ const Timeline = observer(() => {
               endDateWithZoom={endDateWithZoom}
               setStartDateWithZoom={setStartDateWithZoom}
               setEndDateWithZoom={setEndDateWithZoom}
-              onChange={(value) => updateTime(value)}
             />
           )
         }
