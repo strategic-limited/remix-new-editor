@@ -56,7 +56,7 @@ const LineSlider = observer(({ startDate, endDate, startDateWithZoom, endDateWit
         }
       }
     });
-  }, [duration]);
+  }, [duration, endDateWithZoom]);
 
   const components = React.useMemo(() => layouts.map(item => {
     item.render = (props) => (
