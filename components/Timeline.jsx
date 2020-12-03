@@ -46,8 +46,6 @@ const Timeline = observer(() => {
 
   const { isTimelineOpen, toggleTimeLine } = uiStore;
 
-  const [oldTime, setOldTime] = useState(0);
-
   const startDate = moment('2018-08-01 00:00:00');
   const [endDate, setEndDate] = useState(moment('2018-08-01 00:00:00'));
   const [zoom, setZoom] = useState(1);
@@ -55,14 +53,29 @@ const Timeline = observer(() => {
   const [startDateWithZoom, setStartDateWithZoom] = useState(startDate);
   const [endDateWithZoom, setEndDateWithZoom] = useState(startDate);
 
+  // If the slider is out of sight.
   useEffect(() => {
-    setOldTime(time);
     const sliderDuration = endDateWithZoom.diff(startDate);
+    const startZoom = startDateWithZoom.diff(startDate);
     if (time * 10 >= sliderDuration && sliderDuration !== duration * 10 && isPlayed) {
-      setStartDateWithZoom(moment(startDateWithZoom.diff(0) + (time - oldTime) * 10));
-      setEndDateWithZoom(moment(endDateWithZoom.diff(0) + (time - oldTime) * 10));
+      // end
+      const newStartZoom = startDate.diff(0) + time * 10;
+      const newEndZoom = startDate.diff(0) + sliderDuration + time * 10;
+      setStartDateWithZoom(moment(newStartZoom));
+      setEndDateWithZoom(moment(newEndZoom));
     }
-  }, [duration, time, endDateWithZoom, isPlayed]);
+    if (time * 10 < startZoom && startZoom !== 0 && isPlayed) {
+      // start
+      let newStartZoom = startDate.diff(0) + time * 10;
+      let newEndZoom = startDate.diff(0) + sliderDuration + time * 10;
+      if (time > 10) {
+        newStartZoom -= 100;
+        newEndZoom -= 100;
+      }
+      setEndDateWithZoom(moment(newEndZoom));
+      setStartDateWithZoom(moment(newStartZoom));
+    }
+  }, [duration, time, endDateWithZoom, startDateWithZoom, isPlayed]);
 
   useEffect(() => {
     setEndDate(moment(startDate.diff(0) + (duration * 10)));
@@ -149,7 +162,12 @@ const Timeline = observer(() => {
       <div className="timeline-top">
         <div className="timeline-top-left">
           <Grid container alignItems="center" className="timeline__btns">
-            {isLoaded && <PlayButton />}
+            {isLoaded && (
+              <PlayButton
+                startDate={startDate}
+                endDateWithZoom={endDateWithZoom}
+              />
+            )}
             <div className="tooltip-box">
               <PlusButton
                 onClick={() => addLayer()}
