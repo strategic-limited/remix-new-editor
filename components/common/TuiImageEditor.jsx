@@ -10,6 +10,7 @@ import ImageButtons from '../imageEditor/ImageButtons';
 import FieldBuilder from '../form/FieldBuilder';
 import { DEFAULT_IMAGE_NAME, BAR_POSITION, BASE_MENU, SIZE } from '../../lib/constants/imageEditor/tuiEditor';
 
+import eraserIcon from '../../public/static/images/media/eraser.svg';
 
 const TuiImageEditor = observer(({
   imageData,
@@ -92,10 +93,10 @@ const TuiImageEditor = observer(({
 
       ctx.globalCompositeOperation = 'destination-out';
       ctx.beginPath();
-      ctx.arc(x, y, 2 * eraserWidth, 0, 2 * Math.PI);
+      ctx.arc(x, y, eraserWidth / 1.5, 0, 2 * Math.PI);
       ctx.fill();
 
-      ctx.lineWidth = eraserWidth;
+      ctx.lineWidth = eraserWidth / 1.5;
       ctx.beginPath();
       ctx.moveTo(oldCoords.x, oldCoords.y);
       ctx.lineTo(x, y);
@@ -109,12 +110,48 @@ const TuiImageEditor = observer(({
     setMousePress(false);
   };
 
+  const eraserBox = () => (
+    <div className="image-background-editor">
+      <canvas
+        onMouseDown={onCanvasMouseDown}
+        onMouseMove={onCanvasMouseMove}
+        onMouseUp={onCanvasMouseUp}
+        onMouseLeave={onCanvasMouseUp}
+        ref={canvasRef}
+        width={720}
+        height={480}
+        className="image-background-canvas"
+      />
+      <div className="canvas-toolbar">
+        <FieldBuilder
+          type="vertical-slider"
+          value={eraserWidth}
+          onChange={(value) => setEraserWidth(Object.values(value)[0])}
+        />
+      </div>
+    </div>
+  );
+
   useEffect(() => {
     if (isRemoveImageBackground && canvasRef) {
       const canvas = canvasRef.current;
       const context = canvas.getContext('2d');
 
       fillImageCanvas(context);
+    } else {
+      const { _menuElement: menuElement } = refEditor.current.imageEditorInst.ui;
+      const uiBgButton = document.createElement('li');
+
+      uiBgButton.setAttribute('tooltip-content', 'Remove background');
+      uiBgButton.className = 'tui-image-editor-item normal eraser-editor';
+      uiBgButton.innerHTML = eraserIcon;
+      uiBgButton.width = '24px';
+
+      uiBgButton.addEventListener('click', () => {
+        setRemoveImageBackground(true);
+      });
+
+      menuElement.appendChild(uiBgButton);
     }
   }, [isRemoveImageBackground]);
 
@@ -123,25 +160,7 @@ const TuiImageEditor = observer(({
       <Box>
         <div className="canvas-container">
           {isRemoveImageBackground ? (
-            <div className="image-background-editor">
-              <canvas
-                onMouseDown={onCanvasMouseDown}
-                onMouseMove={onCanvasMouseMove}
-                onMouseUp={onCanvasMouseUp}
-                onMouseLeave={onCanvasMouseUp}
-                ref={canvasRef}
-                width={600}
-                height={400}
-                className="image-background-canvas"
-              />
-              <div className="canvas-toolbar">
-                <FieldBuilder
-                  type="vertical-slider"
-                  value={eraserWidth}
-                  onChange={(value) => setEraserWidth(Object.values(value)[0])}
-                />
-              </div>
-            </div>
+            eraserBox()
           ) : (
             <ImageEditor
               ref={refEditor}

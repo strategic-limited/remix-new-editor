@@ -1,5 +1,6 @@
 .image-background-editor {
-  width: 100%;
+  width: 1000px;
+  height: 550px;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -16,7 +17,7 @@
 
 .canvas-toolbar {
   display: flex;
-  justify-content: center;
-  height: 200px;
-  width: 50px;
+  justify-content: flex-end;
+  height: 350px;
+  width: 100px;
 }
