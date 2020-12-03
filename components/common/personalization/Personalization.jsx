@@ -6,9 +6,11 @@ import PropTypes from '../../../lib/PropTypes';
 
 import { tokenModes as modes, INPUT_PLACEHOLDER, CUSTOM } from '../../../lib/constants/tokens';
 import FormTextField from '../../form/FormTextField';
+import HelpIconComponent from '../HelpIcon';
 
 import svgCogWheel from '../../../public/static/images/cogwheel.svg';
 import { formatToken } from '../../../lib/utils/tokens-helper';
+import { personalizeTooltips } from '../../../lib/constants/tooltips';
 
 
 const Personalization = ({ closeModal, tokenList, onAdd, tokenModes }) => {
@@ -119,15 +121,21 @@ const Personalization = ({ closeModal, tokenList, onAdd, tokenModes }) => {
                       </button>
                       {item === 'fallbackValue'
                       && (
-                        <input
-                          className="personalization__input"
-                          type="text"
-                          disabled={disabled}
-                          ref={inputRef}
-                          placeholder={INPUT_PLACEHOLDER}
-                          value={fallbackValue}
-                          onChange={(e) => { setFallbackValue(e.target.value); }}
-                        />
+                        <>
+                          <HelpIconComponent
+                            noPadding
+                            message={personalizeTooltips.fallbackValue}
+                          />
+                          <input
+                            className="personalization__input"
+                            type="text"
+                            disabled={disabled}
+                            ref={inputRef}
+                            placeholder={INPUT_PLACEHOLDER}
+                            value={fallbackValue}
+                            onChange={(e) => { setFallbackValue(e.target.value); }}
+                          />
+                        </>
                       )}
                     </div>
                   ))
