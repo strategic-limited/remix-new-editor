@@ -1,150 +1,130 @@
-import React, { useEffect, useMemo } from 'react';
+import React from 'react';
 import { makeStyles } from '@material-ui/core/styles';
+import Grid from '@material-ui/core/Grid';
 import Slider from '@material-ui/core/Slider';
+import Input from '@material-ui/core/Input';
+import InputLabel from '@material-ui/core/InputLabel';
 import classnames from 'classnames';
-import { observer } from 'mobx-react';
-import moment from 'moment';
 
 import PropTypes from '../../lib/PropTypes';
-import useUIStore from '../hooks/useUIStore';
-import useProjectStore from '../hooks/useProjectStore';
 
-import LineSlider from '../common/timeline/LineSlider';
-
-const FormSlider = observer((props) => {
+const FormSlider = props => {
   const {
+    value,
+    onChange,
+    label,
     sliderWidth,
+    withoutInput,
+    inputWidth,
+    minValue,
+    maxValue,
+    step,
     containerClassName,
     sliderClassName,
+    inputClassName,
+    labelClassName,
     disabled,
-    startDate,
-    endDate,
-    startDateWithZoom,
-    endDateWithZoom,
-    setStartDateWithZoom,
-    setEndDateWithZoom,
   } = props;
-
-  const { isTimelineOpen } = useUIStore();
-  const { duration, updateTime, time } = useProjectStore();
-
-  useEffect(() => {
-    const thumb = document.querySelector('.timeline .MuiSlider-thumb');
-    const sliderDuration = time * 10;
-    const sliderStart = startDateWithZoom.diff(startDate);
-    const sliderEnd = endDateWithZoom.diff(startDate);
-    if (sliderDuration < sliderStart || sliderDuration > sliderEnd) {
-      thumb.style.display = 'none';
-    } else {
-      thumb.style.display = 'flex';
-    }
-  }, [time, startDateWithZoom, endDateWithZoom]);
 
   const useStyles = makeStyles({
     root: {
       width: sliderWidth,
     },
+    input: {
+      width: inputWidth,
+    },
   });
-  const classes = useStyles(sliderWidth);
-
-  const minValue = useMemo(() => {
-    if (!startDateWithZoom) {
-      return null;
-    }
-    const min = startDateWithZoom.diff(startDate) / 10;
-    if (min > 0) {
-      return min;
-    } else {
-      return 0;
-    }
-  }, [startDateWithZoom]);
-
-  const maxValue = useMemo(() => {
-    if (!endDateWithZoom) {
-      return null;
-    }
-    const max = endDateWithZoom.diff(startDate) / 10;
-    if (max < duration) {
-      return max;
-    } else {
-      return duration;
-    }
-  }, [endDateWithZoom, duration]);
+  const classes = useStyles(sliderWidth, inputWidth);
 
   const handleSliderChange = (event, newValue) => {
-    if (newValue * 10 === endDateWithZoom.diff(startDate) && !endDateWithZoom.isSame(endDate)) {
-      // slider end
-      const newEnd = moment(startDateWithZoom.diff(0) + 1000);
-      if (newEnd.diff(endDate) > 0) {
-        setStartDateWithZoom(
-          moment(endDateWithZoom.diff(0) - endDateWithZoom.diff(startDateWithZoom)),
-        );
-        setEndDateWithZoom(endDate);
-        updateTime((endDate.diff(startDate)) / 10);
-      } else {
-        setStartDateWithZoom(moment(startDateWithZoom.diff(0) + 1000));
-        setEndDateWithZoom(newEnd);
-        updateTime(newValue + 100);
-      }
-    } else if (newValue * 10 === startDateWithZoom.diff(startDate)
-      && !startDateWithZoom.isSame(startDate)) {
-      // slider start
-      const newStart = moment(startDateWithZoom.diff(0) - 1000);
-      if (newStart.diff(startDate) < 0) {
-        setStartDateWithZoom(startDate);
-        setEndDateWithZoom(
-          moment(startDate.diff(0) - endDateWithZoom.diff(startDateWithZoom)),
-        );
-        updateTime(0);
-      } else {
-        setStartDateWithZoom(newStart);
-        setEndDateWithZoom(moment(endDateWithZoom.diff(0) - 1000));
-        updateTime(newValue - 100);
-      }
+    if (newValue !== value) {
+      onChange(newValue);
+    }
+  };
+
+  const handleInputChange = event => {
+    const { value: val } = event.target;
+    if (val && !Number.isNaN(val)) {
+      onChange(parseInt(val, 10));
     } else {
-      updateTime(newValue);
+      onChange('');
+    }
+  };
+
+  const handleBlur = () => {
+    if (!value || value < minValue) {
+      onChange(minValue);
+    } else if (value > maxValue) {
+      onChange(maxValue);
     }
   };
 
   return (
-    <div className={classnames(classes.root, containerClassName, 'slider-element', { 'slider-element-hidden': !isTimelineOpen })}>
-      <Slider
-        className={classnames(sliderClassName)}
-        value={time}
-        onChange={handleSliderChange}
-        aria-labelledby="input-slider"
-        max={maxValue}
-        min={minValue}
-        disabled={disabled}
-      />
-      {
-        isTimelineOpen && (
-          <div className="line-slider">
-            <LineSlider
-              startDate={startDate}
-              endDate={endDate}
-              startDateWithZoom={startDateWithZoom}
-              endDateWithZoom={endDateWithZoom}
-            />
-          </div>
-        )
-      }
+    <div className={classnames(classes.root, containerClassName, 'slider-element')}>
+      <InputLabel
+        className={classnames('form-control-label', labelClassName)}
+      >
+        {label}
+      </InputLabel>
+      <Grid container spacing={2} alignItems="center">
+        <Grid item xs>
+          <Slider
+            className={classnames(sliderClassName)}
+            value={value}
+            onChange={handleSliderChange}
+            aria-labelledby="input-slider"
+            max={maxValue}
+            min={minValue}
+            disabled={disabled}
+            step={step}
+          />
+        </Grid>
+        {
+          !withoutInput && (
+            <Grid item>
+              <Input
+                className={classnames(classes.input, 'slider-input', inputClassName)}
+                value={value}
+                disabled={disabled}
+                onChange={handleInputChange}
+                onBlur={handleBlur}
+                inputProps={{
+                  min: minValue,
+                  max: maxValue,
+                  type: 'number',
+                  'aria-labelledby': 'input-slider',
+                }}
+              />
+            </Grid>
+          )
+        }
+      </Grid>
     </div>
   );
-});
+};
 
 FormSlider.propTypes = {
+  value: PropTypes.number,
+  onChange: PropTypes.func.isRequired,
+  label: PropTypes.string,
   sliderWidth: PropTypes.number,
+  inputWidth: PropTypes.number,
+  minValue: PropTypes.number,
+  withoutInput: PropTypes.bool,
+  maxValue: PropTypes.number,
+  step: PropTypes.number,
   containerClassName: PropTypes.string,
   sliderClassName: PropTypes.string,
+  inputClassName: PropTypes.string,
+  labelClassName: PropTypes.string,
   disabled: PropTypes.bool,
-  startDate: PropTypes.shape({}),
-  endDate: PropTypes.shape({}),
-  startDateWithZoom: PropTypes.shape({}),
-  endDateWithZoom: PropTypes.shape({}),
 };
 
 FormSlider.defaultProps = {
+  label: '',
+  maxValue: 100,
+  minValue: 0,
+  value: 0,
   disabled: false,
 };
 

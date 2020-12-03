@@ -10,7 +10,7 @@ import Scroll from 'timeline/lib/scroll';
 import useProjectStore from './hooks/useProjectStore';
 import useUIStore from './hooks/useUIStore';
 
-import FormSlider from './form/FormSlider';
+import TimeLineSlider from './common/timeline/TimeLineSlider';
 import Layer from './common/timeline/Layer';
 import SortableList from './common/SortableList';
 import PlayButton from './common/timeline/PlayButton';
@@ -150,7 +150,7 @@ const Timeline = observer(() => {
         </div>
         {
           isLoaded && width && (
-            <FormSlider
+            <TimeLineSlider
               sliderWidth={width}
               startDate={startDate}
               endDate={endDate}

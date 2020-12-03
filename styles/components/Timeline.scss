@@ -693,3 +693,66 @@ div.popcorn-element-personalized-voice {
   border-color: $secondary-color;
 }
 
+.timeline .slider-element {
+  display: flex;
+  height: 35px;
+  align-items: center;
+  flex: 1;
+  margin-right: 14px;
+  position: relative;
+  color: $modal-header-bg !important;
+
+  &-hidden .MuiSlider-thumb {
+    &:before {
+      content: none !important;
+    }
+  }
+
+  .MuiSlider-track, .MuiSlider-rail {
+    opacity: 1;
+    height: 3px;
+    border-radius: 0;
+    background-color: $border-color;
+  }
+
+  .MuiSlider-thumb {
+    background: $secondary-color;
+    width: 12px;
+    height: 12px;
+    border-top-left-radius: 2px;
+    border-top-right-radius: 2px;
+    border-bottom-right-radius: 0;
+    border-bottom-left-radius: 0;
+    position: relative;
+    z-index: 1;
+
+    &:after {
+      content: "";
+      position: absolute;
+      top: 11px;
+      left: -1px;
+      width: 0;
+      height: 0;
+      border-radius: 0;
+      background: none;
+      border-style: solid;
+      border-width: 5px 6px 0 6px;
+      border-color: $secondary-color transparent transparent transparent;
+    }
+
+    &:before {
+      content: '';
+      width: 1px;
+      height: 225px;
+      background-color: $secondary-color;
+      position: absolute;
+      top: 13px;
+      z-index: 3;
+    }
+
+    &:hover {
+      box-shadow: none;
+    }
+  }
+}
+
