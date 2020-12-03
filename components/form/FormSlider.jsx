@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useEffect, useMemo } from 'react';
 import { makeStyles } from '@material-ui/core/styles';
 import Slider from '@material-ui/core/Slider';
 import classnames from 'classnames';
@@ -27,6 +27,18 @@ const FormSlider = observer((props) => {
 
   const { isTimelineOpen } = useUIStore();
   const { duration, updateTime, time } = useProjectStore();
+
+  useEffect(() => {
+    const thumb = document.querySelector('.timeline .MuiSlider-thumb');
+    const sliderDuration = time * 10;
+    const sliderStart = startDateWithZoom.diff(startDate);
+    const sliderEnd = endDateWithZoom.diff(startDate);
+    if (sliderDuration < sliderStart || sliderDuration > sliderEnd) {
+      thumb.style.display = 'none';
+    } else {
+      thumb.style.display = 'flex';
+    }
+  }, [time, startDateWithZoom, endDateWithZoom]);
 
   const useStyles = makeStyles({
     root: {
@@ -126,6 +138,10 @@ FormSlider.propTypes = {
   containerClassName: PropTypes.string,
   sliderClassName: PropTypes.string,
   disabled: PropTypes.bool,
+  startDate: PropTypes.shape({}),
+  endDate: PropTypes.shape({}),
+  startDateWithZoom: PropTypes.shape({}),
+  endDateWithZoom: PropTypes.shape({}),
 };
 
 FormSlider.defaultProps = {

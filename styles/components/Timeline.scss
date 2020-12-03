@@ -534,6 +534,10 @@ div.popcorn-element-personalized-voice {
 .timeline-top {
   display: flex;
   align-items: center;
+
+  .MuiSlider-root {
+    z-index: 2;
+  }
 }
 
 .timeline-top-left {
