@@ -26,19 +26,19 @@ const TimeLineSlider = observer((props) => {
   } = props;
 
   const { isTimelineOpen } = useUIStore();
-  const { duration, updateTime, time } = useProjectStore();
+  const { duration, updateTime, time, isPlayed } = useProjectStore();
 
   useEffect(() => {
     const thumb = document.querySelector('.timeline .MuiSlider-thumb');
     const sliderDuration = time * 10;
     const sliderStart = startDateWithZoom.diff(startDate);
     const sliderEnd = endDateWithZoom.diff(startDate);
-    if (sliderDuration < sliderStart || sliderDuration > sliderEnd) {
+    if ((sliderDuration < sliderStart || sliderDuration > sliderEnd) && !isPlayed) {
       thumb.style.display = 'none';
     } else {
       thumb.style.display = 'flex';
     }
-  }, [time, startDateWithZoom, endDateWithZoom]);
+  }, [time, startDateWithZoom, endDateWithZoom, isPlayed]);
 
   const useStyles = makeStyles({
     root: {

@@ -40,9 +40,13 @@ const Timeline = observer(() => {
     addLayer,
     removeLayer,
     moveElements,
+    isPlayed,
+    time,
   } = projectStore;
 
   const { isTimelineOpen, toggleTimeLine } = uiStore;
+
+  const [oldTime, setOldTime] = useState(0);
 
   const startDate = moment('2018-08-01 00:00:00');
   const [endDate, setEndDate] = useState(moment('2018-08-01 00:00:00'));
@@ -50,6 +54,15 @@ const Timeline = observer(() => {
   const [isShowScroll, setIsShowScroll] = useState(false);
   const [startDateWithZoom, setStartDateWithZoom] = useState(startDate);
   const [endDateWithZoom, setEndDateWithZoom] = useState(startDate);
+
+  useEffect(() => {
+    setOldTime(time);
+    const sliderDuration = endDateWithZoom.diff(startDate);
+    if (time * 10 >= sliderDuration && sliderDuration !== duration * 10 && isPlayed) {
+      setStartDateWithZoom(moment(startDateWithZoom.diff(0) + (time - oldTime) * 10));
+      setEndDateWithZoom(moment(endDateWithZoom.diff(0) + (time - oldTime) * 10));
+    }
+  }, [duration, time, endDateWithZoom, isPlayed]);
 
   useEffect(() => {
     setEndDate(moment(startDate.diff(0) + (duration * 10)));
@@ -136,7 +149,7 @@ const Timeline = observer(() => {
       <div className="timeline-top">
         <div className="timeline-top-left">
           <Grid container alignItems="center" className="timeline__btns">
-            {isLoaded && <PlayButton /> }
+            {isLoaded && <PlayButton />}
             <div className="tooltip-box">
               <PlusButton
                 onClick={() => addLayer()}
