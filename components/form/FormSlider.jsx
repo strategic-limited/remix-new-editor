@@ -3,6 +3,7 @@ import { makeStyles } from '@material-ui/core/styles';
 import Slider from '@material-ui/core/Slider';
 import classnames from 'classnames';
 import { observer } from 'mobx-react';
+import moment from "moment";
 
 import PropTypes from '../../lib/PropTypes';
 import useUIStore from '../hooks/useUIStore';
@@ -23,6 +24,8 @@ const FormSlider = observer((props) => {
     endDate,
     startDateWithZoom,
     endDateWithZoom,
+    setStartDateWithZoom,
+    setEndDateWithZoom,
   } = props;
 
   const { isTimelineOpen } = useUIStore();
@@ -35,7 +38,36 @@ const FormSlider = observer((props) => {
   const classes = useStyles(sliderWidth);
 
   const handleSliderChange = (event, newValue) => {
-    if (newValue !== value) {
+    if (newValue * 10 === endDateWithZoom.diff(startDate) && !endDateWithZoom.isSame(endDate)) {
+      // slider end
+      const newEnd = moment(startDateWithZoom.diff(0) + 1000);
+      if (newEnd.diff(endDate) > 0) {
+        setStartDateWithZoom(
+          moment(endDateWithZoom.diff(0) - endDateWithZoom.diff(startDateWithZoom)),
+        );
+        setEndDateWithZoom(endDate);
+        onChange((endDate.diff(startDate)) / 10);
+      } else {
+        setStartDateWithZoom(moment(startDateWithZoom.diff(0) + 1000));
+        setEndDateWithZoom(newEnd);
+        onChange(newValue + 100);
+      }
+    } else if (newValue * 10 === startDateWithZoom.diff(startDate)
+      && !startDateWithZoom.isSame(startDate)) {
+      // slider start
+      const newStart = moment(startDateWithZoom.diff(0) - 1000);
+      if (newStart.diff(startDate) < 0) {
+        setStartDateWithZoom(startDate);
+        setEndDateWithZoom(
+          moment(startDate.diff(0) - endDateWithZoom.diff(startDateWithZoom)),
+        );
+        onChange(0);
+      } else {
+        setStartDateWithZoom(newStart);
+        setEndDateWithZoom(moment(endDateWithZoom.diff(0) - 1000));
+        onChange(newValue - 100);
+      }
+    } else {
       onChange(newValue);
     }
   };
@@ -51,14 +83,18 @@ const FormSlider = observer((props) => {
         min={minValue}
         disabled={disabled}
       />
-      <div className={classnames('line-slider', { 'line-slider-hidden': !isTimelineOpen })}>
-        <LineSlider
-          startDate={startDate}
-          endDate={endDate}
-          startDateWithZoom={startDateWithZoom}
-          endDateWithZoom={endDateWithZoom}
-        />
-      </div>
+      {
+        isTimelineOpen && (
+          <div className="line-slider">
+            <LineSlider
+              startDate={startDate}
+              endDate={endDate}
+              startDateWithZoom={startDateWithZoom}
+              endDateWithZoom={endDateWithZoom}
+            />
+          </div>
+        )
+      }
     </div>
   );
 });

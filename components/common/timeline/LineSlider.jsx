@@ -25,9 +25,7 @@ const LineSlider = ({ startDate, endDate, startDateWithZoom, endDateWithZoom }) 
     return array.map(el => {
       if (el * stampNum <= maxI) {
         if (el % 2 === 0 && el !== maxI) {
-          console.log(el);
           const duration = moment.duration(el * stampNum, 'seconds');
-          console.log(duration);
           const stamp = moment({ minutes: 0, seconds: 0 }).add(duration).format('mm:ss');
           return (
             <div className="line-slider-item" key={el}>
