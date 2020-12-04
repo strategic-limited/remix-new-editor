@@ -452,6 +452,7 @@ export default class ProjectStore extends BaseStore {
       });
       this.retarget.isPersonalizer = isPersonalizer;
       // eslint-disable-next-line no-underscore-dangle
+      debugger
       this.retarget._update({ ...this.retarget }, { ...this.retarget.options });
       this.releaseElement();
     }

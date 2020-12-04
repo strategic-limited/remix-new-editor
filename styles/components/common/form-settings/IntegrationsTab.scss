@@ -5,4 +5,34 @@
     justify-content: flex-end;
     margin-top: 1em;
   }
+
+  .first-webhook {
+    // 16 - item-form flex-grow + item-delete flex-grow
+    // 15 - item-form flex-grow
+    width: (100%/16%*15%);
+  }
+  .webhook-container {
+    margin-bottom: 1rem;
+    display: flex;
+
+    .item-form {
+      flex-grow: 15;
+      flex-direction: row;
+      display: grid;
+    }
+    .item-delete {
+      flex-grow: 1;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+
+      span {
+        margin-bottom: 0.6rem;
+
+        path {
+          fill: $third-color;
+        }
+      }
+    }
+  }
 }

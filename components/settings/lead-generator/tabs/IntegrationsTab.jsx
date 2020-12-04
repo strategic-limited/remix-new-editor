@@ -10,14 +10,15 @@ import useProjectStore from '../../../hooks/useProjectStore';
 
 import { BUTTON_DISABLED_HINT as buttonText } from '../../../../lib/constants/text-info';
 import trashIcon from '../../../../public/static/svgImages/common/trash.svg';
+import { TYPES } from '../../../../lib/constants/validator';
+import withValidation from '../../../hoc/withValidation';
 
-const IntegrationsTab = ({ values, fields, onChange }) => {
+const IntegrationsTab = ({ values, fields, onChange, checkValue }) => {
   const { item: { project } } = useProjectStore();
 
   const { downloadOptinStatistic } = useMakeStore();
 
   // todo add validation
-  // todo add styles
 
   const hasMaxWebhooks = React.useMemo(() => !values.webhookEnabled || (values.webhook3
     && values.webhook2 && !values.webhook2.hidden && !values.webhook3.hidden), [
@@ -27,6 +28,15 @@ const IntegrationsTab = ({ values, fields, onChange }) => {
     values?.webhook3?.hidden,
     values.webhookEnabled,
   ]);
+
+  const onChangeWebhook = () => (e) => {
+    const fieldName = Object.keys(e)[0];
+    const value = e[fieldName];
+    const error = checkValue(value, { type: TYPES.WEBHOOK });
+    if (!error) {
+      onChange({ [fieldName]: value });
+    }
+  };
 
   return (
     <div className="integrations-container">
@@ -43,49 +53,53 @@ const IntegrationsTab = ({ values, fields, onChange }) => {
       />
       {values.webhook2 && !values.webhook2.hidden
       && (
-        <div>
+        <div className="webhook-container">
           <FieldBuilder
-            value={values.webhook2.value ?? fields.webhook2.default.value}
             disabled={!values.webhookEnabled}
-            onChange={onChange}
+            onChange={onChangeWebhook('webhook2')}
             {...fields.webhook2}
             inputClassName="item-retarget-container-input"
+            value={values.webhook2.value || fields.webhook2.default.value}
           />
-          <SVGInline
-            className="icon trash"
-            classSuffix=""
-            svg={trashIcon}
-            cleanup={['title']}
-            alt="Remove item"
-            data-tip="Remove item"
-            onClick={() => onChange({ removeWebhook: 2 })}
-          />
+          <div className="item-delete">
+            <SVGInline
+              className="icon trash"
+              classSuffix=""
+              svg={trashIcon}
+              cleanup={['title']}
+              alt="Remove item"
+              data-tip="Remove item"
+              onClick={() => onChange({ removeWebhook: 2 })}
+            />
+          </div>
         </div>
       )}
       {values.webhook3 && !values.webhook3.hidden
       && (
-        <div>
+        <div className="webhook-container">
           <FieldBuilder
-            value={values.webhook3.value ?? fields.webhook3.default.value}
             disabled={!values.webhookEnabled}
             onChange={onChange}
             {...fields.webhook3}
             inputClassName="item-retarget-container-input"
+            value={values.webhook3.value || fields.webhook3.default.value}
           />
-          <SVGInline
-            className="icon trash"
-            classSuffix=""
-            svg={trashIcon}
-            cleanup={['title']}
-            alt="Remove item"
-            data-tip="Remove item"
-            onClick={() => onChange({ removeWebhook: 3 })}
-          />
+          <div className="item-delete">
+            <SVGInline
+              className="icon trash"
+              classSuffix=""
+              svg={trashIcon}
+              cleanup={['title']}
+              alt="Remove item"
+              data-tip="Remove item"
+              onClick={() => onChange({ removeWebhook: 3 })}
+            />
+          </div>
         </div>
       )}
       {(!values.webhook3 || values.webhook2 || values.webhook2.hidden || values.webhook3.hidden)
       && (
-      <div className="add-field-container">
+      <div className="add-field-container first-webhook">
         <button
           className={classnames('btn-custom', { 'button-disabled': hasMaxWebhooks })}
           onClick={() => { onChange({ addWebhook: true }); }}
@@ -186,4 +200,4 @@ IntegrationsTab.propTypes = {
   }),
 };
 
-export default IntegrationsTab;
+export default withValidation(IntegrationsTab);
