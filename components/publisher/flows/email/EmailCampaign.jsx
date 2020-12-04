@@ -97,6 +97,9 @@ const EmaiCampaign = ({ isLoading, handleClose }) => {
     const { preload, embedLocation, emailProvider, embedPage } = settings;
     const { token, lookup, format } = emailProvider;
     const basicPath = embedLocation.key === DEFAULT ? project.url : embedPage;
+    console.log(basicPath);
+    console.log('settings', settings);
+    console.log(emailProvider);
     let personalizations = getPersonalization();
     personalizations = personalizations
       .filter((personalization => !EMAIL_SKIP_TOKENS.includes(personalization)));
