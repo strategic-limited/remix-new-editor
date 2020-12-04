@@ -75,7 +75,7 @@ const Advanced = ({ values, fields, onChange }) => {
             minValue={1}
             containerClassName={classnames('slider-container', { 'slider-element': !fontDecorations.responsive })}
             tooltipMessage={settingsTooltips.fontSize}
-            tooltipHeight={25}
+            tooltipHeight={35}
           />
         </div>
         <div className="font-decoration-section">
