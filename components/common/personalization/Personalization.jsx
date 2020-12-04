@@ -9,6 +9,8 @@ import FormTextField from '../../form/FormTextField';
 import HelpIconComponent from '../HelpIcon';
 
 import svgCogWheel from '../../../public/static/images/cogwheel.svg';
+import closeIcon from '../../../public/static/images/media/delete-layer.svg';
+
 import { formatToken } from '../../../lib/utils/tokens-helper';
 import { personalizeTooltips } from '../../../lib/constants/tooltips';
 
@@ -49,7 +51,11 @@ const Personalization = ({ closeModal, tokenList, onAdd, tokenModes }) => {
             type="button"
             onClick={() => closeModal()}
           >
-            X
+            <SVGInline
+              className=""
+              svg={closeIcon}
+              cleanup={['title']}
+            />
           </button>
         </div>
 
