@@ -35,7 +35,10 @@ $left-side-width: 256px;
   }
 
   .layer {
-    padding: 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 0.5rem 0 0;
     background-color: $layer-color;
     font-size: $defaultFontSize;
     border: 1px solid $border-color;
@@ -47,7 +50,22 @@ $left-side-width: 256px;
       border: 1px solid $border-color;
       border-right: none;
     }
+
+    &__delete {
+      padding-left: 0.5rem;
+      width: 1.8rem;
+    }
+
+    &__flex {
+      display: flex;
+    }
+
+    &__block {
+      display: flex;
+      align-items: center;
+    }
   }
+
   .pen-icon {
     width: 2em;
     display: flex;
@@ -55,7 +73,8 @@ $left-side-width: 256px;
 
   .reset-input {
     @include reset-button;
-    max-width: 100%;
+    max-width: 50px;
+    margin-right: 4px;
     color: $white;
     font-size: $smallFontSize;
   }
@@ -333,10 +352,6 @@ div.popcorn-element-personalized-voice {
       &:after {
         left: 100%;
       }
-    }
-    &:hover {
-      min-width: 80px;
-      z-index: 1;
     }
   }
 }
@@ -754,6 +769,25 @@ div.popcorn-element-personalized-voice {
     &:hover {
       box-shadow: none;
     }
+  }
+}
+
+@media screen and (max-width: 1140px) {
+  $left-side-width: 210px;
+
+  .layers-settings,
+  .timeline-top-left,
+  .layers-scroll-block__hidden {
+    width: $left-side-width;
+  }
+
+  .layers-settings .layer__delete {
+    width: 1.5rem;
+    padding-left: 0.2rem;
+  }
+
+  .layers-settings .reset-input {
+    width: 42px;
   }
 }
 

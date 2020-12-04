@@ -42,6 +42,7 @@ const Timeline = observer(() => {
     moveElements,
     isPlayed,
     time,
+    stopIfPlay,
   } = projectStore;
 
   const { isTimelineOpen, toggleTimeLine } = uiStore;
@@ -227,6 +228,7 @@ const Timeline = observer(() => {
             scrollBarEnd={endDateWithZoom}
             setStartDateWithZoom={setStartDateWithZoom}
             setEndDateWithZoom={setEndDateWithZoom}
+            scrollEffect={stopIfPlay}
           />
         )}
       </div>
