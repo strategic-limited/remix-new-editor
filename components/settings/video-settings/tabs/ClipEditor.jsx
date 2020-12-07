@@ -69,7 +69,7 @@ const ClipEditor = observer(({ values, fields, element, onChange }) => {
   }, [mute, volume]);
 
   useEffect(() => {
-    setVideoOut(end - start + from);
+    setVideoOut(+(end - start + from).toFixed(2));
   }, [end, from]);
 
   const changeHidden = useCallback((field) => {
@@ -195,6 +195,7 @@ const ClipEditor = observer(({ values, fields, element, onChange }) => {
     } else {
       value = field.out;
     }
+
     if (value < duration && value > from) {
       const newEnd = +(start + value - from).toFixed(2);
       if (newEnd * 100 > timelineDuration) {
@@ -205,12 +206,11 @@ const ClipEditor = observer(({ values, fields, element, onChange }) => {
     } else {
       onChange({ end: start + 1 });
     }
-  }, [start, end, duration]);
+  }, [start, end, from, duration]);
 
-  const changeFromOut = useCallback((field) => {
+  const updateFrom = (field) => {
     onChange(field);
-    onChange({ end });
-  }, [end, from]);
+  };
 
   useEffect(() => {
     const defaultMax = fields[popcornConstants.AUDIO_FADE_IN].max;
@@ -246,7 +246,7 @@ const ClipEditor = observer(({ values, fields, element, onChange }) => {
         to={videoOut}
         changeFrom={changeFrom}
         changeOut={changeOut}
-        changeFromOut={changeFromOut}
+        updateFrom={updateFrom}
       />
       {
         element.popcornOptions.kind !== ASSET_TYPES.PERSONALIZED_VOICE && (
