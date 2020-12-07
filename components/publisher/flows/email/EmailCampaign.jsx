@@ -13,7 +13,7 @@ import {
   DEFAULT,
   SERVICE_PROVIDER,
 } from '../../../../lib/constants/campaigns/constants';
-import { VIDCLOUD, VIDEOREMIX } from '../../../../lib/constants/project';
+import { VIDEOREMIX, VIDCLOUD_REGEX } from '../../../../lib/constants/project';
 
 
 const EmaiCampaign = ({ isLoading, handleClose }) => {
@@ -99,13 +99,9 @@ const EmaiCampaign = ({ isLoading, handleClose }) => {
   const generatePersonalizedLink = () => {
     const { preload, embedLocation, emailProvider, embedPage } = settings;
     const { token, lookup, format } = emailProvider;
-    const videoremixPath = project?.url.replace(`/${VIDCLOUD}/gi`, VIDEOREMIX);
+    const videoremixPath = project?.url.replace(VIDCLOUD_REGEX, VIDEOREMIX);
     const urlPath = useGenericCdnEnabled ? project.url : videoremixPath;
     const basicPath = embedLocation.key === DEFAULT ? urlPath : embedPage;
-    console.log(project);
-    console.log(basicPath);
-    console.log('settings', settings);
-    console.log(emailProvider);
     let personalizations = getPersonalization();
     personalizations = personalizations
       .filter((personalization => !EMAIL_SKIP_TOKENS.includes(personalization)));
