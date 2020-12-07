@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState, memo } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import interact from 'interactjs';
 import moment from 'moment';
 import { useWindowSize } from '@react-hook/window-size';
@@ -81,7 +81,7 @@ const LineDuration = ({ duration, from, to, changeFrom, changeOut, updateFrom })
     }
   };
 
-  const dragPosition = async (event) => {
+  const dragPosition = event => {
     const { target } = event;
     const parentWidth = refSlider.current.parentNode.offsetWidth;
     const leftButton = target.style.left.replace(/%/g, '');
@@ -201,4 +201,4 @@ LineDuration.propTypes = {
   updateFrom: PropTypes.func.isRequired,
 };
 
-export default memo(LineDuration);
+export default LineDuration;

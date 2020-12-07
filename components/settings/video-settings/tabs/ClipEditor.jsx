@@ -69,7 +69,11 @@ const ClipEditor = observer(({ values, fields, element, onChange }) => {
   }, [mute, volume]);
 
   useEffect(() => {
-    setVideoOut(+(end - start + from).toFixed(2));
+    let newOut = +(end - start + from).toFixed(2);
+    if (newOut > +duration) {
+      newOut = +duration;
+    }
+    setVideoOut(newOut);
   }, [end, from]);
 
   const changeHidden = useCallback((field) => {
