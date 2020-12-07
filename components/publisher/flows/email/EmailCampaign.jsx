@@ -5,6 +5,7 @@ import CampaignStage from '../CampaignStage';
 import { EMAIL_STAGES } from '../../../../lib/constants/campaigns/stages';
 import PROVIDERS from '../../../../lib/constants/campaigns/email-providers';
 import useProjectStore from '../../../hooks/useProjectStore';
+// import useUserStore from '../../../hooks/useUserStore';
 import {
   EMAIL_EMBED_LOCATIONS,
   EMBED_LOCATION,
@@ -25,6 +26,7 @@ const EmaiCampaign = ({ isLoading, handleClose }) => {
   });
 
   const { item: project, getPersonalization } = useProjectStore();
+  // const { useGenericCdnEnabled } = useUserStore();
 
   const updateCampaign = (newSettings) => {
     setSettings({ ...settings, ...newSettings });
@@ -97,6 +99,7 @@ const EmaiCampaign = ({ isLoading, handleClose }) => {
     const { preload, embedLocation, emailProvider, embedPage } = settings;
     const { token, lookup, format } = emailProvider;
     const basicPath = embedLocation.key === DEFAULT ? project.url : embedPage;
+    console.log(project);
     console.log(basicPath);
     console.log('settings', settings);
     console.log(emailProvider);
