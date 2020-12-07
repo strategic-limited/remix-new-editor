@@ -227,6 +227,36 @@ const TextToSpeech = observer(() => {
     }
   }, [audio]);
 
+  const saveVoice = () => {
+    setLoading(true);
+    saveTemporaryTextToSpeech(audioFile)
+      .then((result) => {
+        setAudioFile(null);
+        console.log(result);
+        return saveTextToSpeech({
+          engine: voiceType,
+          language,
+          voice,
+          url: result.url,
+          text: valueTextarea,
+          fallbackValue,
+          isPersonalizeText,
+        });
+      })
+      .catch((e) => {
+        console.log(e);
+        showError((e && (e.message || e.error)) || e);
+      })
+      .then((result) => {
+        if (addedItems.length) {
+          return setAddedItems([result, ...addedItems]);
+        }
+        return setAddedItems([result]);
+      })
+      .then(() => quantify())
+      .finally(() => setLoading(false));
+  };
+
   const getVoice = () => {
     setLoading(true);
     getTemporaryTextToSpeech({
@@ -241,32 +271,6 @@ const TextToSpeech = observer(() => {
         setAudio(result.audio);
       })
       .catch((e) => showError((e && e.message) || e))
-      .finally(() => setLoading(false));
-  };
-
-  const saveVoice = () => {
-    setLoading(true);
-    saveTemporaryTextToSpeech(audioFile)
-      .then((result) => {
-        setAudioFile(null);
-        return saveTextToSpeech({
-          engine: voiceType,
-          language,
-          voice,
-          url: result.url,
-          text: valueTextarea,
-          fallbackValue,
-          isPersonalizeText,
-        });
-      })
-      .catch((e) => showError((e && (e.message || e.error)) || e))
-      .then((result) => {
-        if (addedItems.length) {
-          return setAddedItems([result, ...addedItems]);
-        }
-        return setAddedItems([result]);
-      })
-      .then(() => quantify())
       .finally(() => setLoading(false));
   };
 
