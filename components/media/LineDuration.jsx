@@ -180,9 +180,11 @@ const LineDuration = ({ duration, from, to, changeFrom, changeOut, updateFrom })
         <p className="line-duration-time">{formattedValue(duration)}</p>
       </div>
       <div className="line-duration">
-        <div className="line-duration-slider" ref={refSlider} style={{ left: `${initialStart}%`, width: `${initialWidth}%` }}>
-          <div className="line-duration__toggle line-duration__toggle--left" />
-          <div className="line-duration__toggle line-duration__toggle--right" />
+        <div className="line-duration__inner">
+          <div className="line-duration-slider" ref={refSlider} style={{ left: `${initialStart}%`, width: `${initialWidth}%` }}>
+            <div className="line-duration__toggle line-duration__toggle--left" />
+            <div className="line-duration__toggle line-duration__toggle--right" />
+          </div>
         </div>
       </div>
     </div>
