@@ -163,14 +163,14 @@ const LineDuration = ({ duration, from, to, changeFrom, changeOut, changeFromOut
             },
           }),
         ],
-        inertia: true,
+        inertia: false,
       })
       .draggable({
         listeners: {
           move: dragMoveListener,
           end: dragPosition,
         },
-        inertia: true,
+        inertia: false,
         modifiers: [
           interact.modifiers.restrictRect({
             restriction: 'parent',

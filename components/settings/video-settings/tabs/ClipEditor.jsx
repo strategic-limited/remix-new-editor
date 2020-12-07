@@ -12,7 +12,7 @@ import useProjectStore from '../../../hooks/useProjectStore';
 import useUserStore from '../../../hooks/useUserStore';
 
 import FieldBuilder from '../../../form/FieldBuilder';
-// import LineDuration from '../../../media/LineDuration';
+import LineDuration from '../../../media/LineDuration';
 
 import videoIcon from '../../../../public/static/images/media/icon-video.svg';
 import audioIcon from '../../../../public/static/images/media/icon-audio-2.svg';
@@ -207,11 +207,10 @@ const ClipEditor = observer(({ values, fields, element, onChange }) => {
     }
   }, [start, end, duration]);
 
-  // ToDo implement in next PR
-  // const changeFromOut = useCallback((field) => {
-  //   onChange(field);
-  //   onChange({ end });
-  // }, [end, from]);
+  const changeFromOut = useCallback((field) => {
+    onChange(field);
+    onChange({ end });
+  }, [end, from]);
 
   useEffect(() => {
     const defaultMax = fields[popcornConstants.AUDIO_FADE_IN].max;
@@ -241,15 +240,14 @@ const ClipEditor = observer(({ values, fields, element, onChange }) => {
 
   return (
     <div className="video-settings-container">
-      {/* ToDo implement in next PR */}
-      {/* <LineDuration */}
-      {/*  duration={duration} */}
-      {/*  from={from} */}
-      {/*  to={videoOut} */}
-      {/*  changeFrom={changeFrom} */}
-      {/*  changeOut={changeOut} */}
-      {/*  changeFromOut={changeFromOut} */}
-      {/* /> */}
+      <LineDuration
+        duration={duration}
+        from={from}
+        to={videoOut}
+        changeFrom={changeFrom}
+        changeOut={changeOut}
+        changeFromOut={changeFromOut}
+      />
       {
         element.popcornOptions.kind !== ASSET_TYPES.PERSONALIZED_VOICE && (
           <div className="video-settings__inputs">
