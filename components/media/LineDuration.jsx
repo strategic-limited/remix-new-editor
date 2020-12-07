@@ -30,6 +30,10 @@ const LineDuration = ({ duration, from, to, changeFrom, changeOut, updateFrom })
     const parentFrom = +from.toFixed(2);
     const parentTo = +to.toFixed(2);
 
+    const newWidthInPercents = ((((parentWidth / (duration || 1))
+      * (parentTo - parentFrom)) / parentWidth) * 100).toFixed(2);
+    setInitialWidth(newWidthInPercents);
+
     if (parentFrom !== secondsFrom) {
       const newStartInPercents = ((((parentWidth / (duration || 1)) * parentFrom)
         / parentWidth) * 100).toFixed(2);
@@ -38,9 +42,6 @@ const LineDuration = ({ duration, from, to, changeFrom, changeOut, updateFrom })
     }
 
     if (parentTo !== secondsTo) {
-      const newWidthInPercents = ((((parentWidth / (duration || 1))
-        * (parentTo - parentFrom)) / parentWidth) * 100).toFixed(2);
-      setInitialWidth(newWidthInPercents);
       setSecondsTo(parentTo);
     }
   }, [from, to, windowWidth]);
