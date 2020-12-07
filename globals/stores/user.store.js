@@ -256,4 +256,9 @@ export default class UserStore {
   get revolutionAdvancedOptInEnabled() {
     return this.isfeatureEnabled(FEATURES.REVOLUTION_ADVANCED_OPTIN);
   }
+
+  @computed
+  get useGenericCdnEnabled() {
+    return this.isfeatureEnabled(FEATURES.USE_GENERIC_CDN);
+  }
 }

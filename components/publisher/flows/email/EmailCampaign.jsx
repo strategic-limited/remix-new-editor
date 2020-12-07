@@ -5,7 +5,7 @@ import CampaignStage from '../CampaignStage';
 import { EMAIL_STAGES } from '../../../../lib/constants/campaigns/stages';
 import PROVIDERS from '../../../../lib/constants/campaigns/email-providers';
 import useProjectStore from '../../../hooks/useProjectStore';
-// import useUserStore from '../../../hooks/useUserStore';
+import useUserStore from '../../../hooks/useUserStore';
 import {
   EMAIL_EMBED_LOCATIONS,
   EMBED_LOCATION,
@@ -13,6 +13,7 @@ import {
   DEFAULT,
   SERVICE_PROVIDER,
 } from '../../../../lib/constants/campaigns/constants';
+import { VIDCLOUD, VIDEOREMIX } from '../../../../lib/constants/project';
 
 
 const EmaiCampaign = ({ isLoading, handleClose }) => {
@@ -26,7 +27,7 @@ const EmaiCampaign = ({ isLoading, handleClose }) => {
   });
 
   const { item: project, getPersonalization } = useProjectStore();
-  // const { useGenericCdnEnabled } = useUserStore();
+  const { useGenericCdnEnabled } = useUserStore();
 
   const updateCampaign = (newSettings) => {
     setSettings({ ...settings, ...newSettings });
@@ -98,7 +99,9 @@ const EmaiCampaign = ({ isLoading, handleClose }) => {
   const generatePersonalizedLink = () => {
     const { preload, embedLocation, emailProvider, embedPage } = settings;
     const { token, lookup, format } = emailProvider;
-    const basicPath = embedLocation.key === DEFAULT ? project.url : embedPage;
+    const videoremixPath = project?.url.replace(`/${VIDCLOUD}/gi`, VIDEOREMIX);
+    const urlPath = useGenericCdnEnabled ? project.url : videoremixPath;
+    const basicPath = embedLocation.key === DEFAULT ? urlPath : embedPage;
     console.log(project);
     console.log(basicPath);
     console.log('settings', settings);
