@@ -1877,7 +1877,6 @@ export default class ProjectStore extends BaseStore {
       options.opacity = track.opacity;
     }
 
-    debugger
     const element = {
       id: options.id,
       type,
