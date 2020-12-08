@@ -24,6 +24,8 @@ import resetIcon from '../public/static/svgImages/timeline/reset.svg';
 import { mainTooltips } from '../lib/constants/tooltips';
 import HelpIconComponent from './common/HelpIcon';
 
+const date = '2018-08-01 00:00:00';
+
 const Timeline = observer(() => {
   const ref = useRef(null);
   const sortableRef = useRef(null);
@@ -47,8 +49,8 @@ const Timeline = observer(() => {
 
   const { isTimelineOpen, toggleTimeLine } = uiStore;
 
-  const startDate = moment('2018-08-01 00:00:00');
-  const [endDate, setEndDate] = useState(moment('2018-08-01 00:00:00'));
+  const startDate = moment(date);
+  const [endDate, setEndDate] = useState(moment(date));
   const [zoom, setZoom] = useState(1);
   const [isShowScroll, setIsShowScroll] = useState(false);
   const [startDateWithZoom, setStartDateWithZoom] = useState(startDate);
