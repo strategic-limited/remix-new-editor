@@ -217,6 +217,10 @@ export default class ProjectStore extends BaseStore {
 
   @observable timelineSelectedItems = [];
 
+  @observable activeRowId = null;
+
+  @observable timeOnClick = null;
+
   @observable pluginDefaults = {
     [POPCORN_ELEMENT_TYPES.TEXT]: {},
     [POPCORN_ELEMENT_TYPES.IMAGE]: {},
@@ -233,6 +237,20 @@ export default class ProjectStore extends BaseStore {
   @observable warning = null;
 
   @observable success = null;
+
+  @action
+  setActiveRowId = track => {
+    if (track) {
+      this.activeRowId = track;
+    }
+  };
+
+  @action
+  setTimeOnClick = time => {
+    if (time) {
+      this.timeOnClick = time;
+    }
+  };
 
   @action
   setTimelineSelectedItems = (ids = []) => {

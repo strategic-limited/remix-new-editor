@@ -40,6 +40,8 @@ const PopcornElements = observer(({
     activeElementId,
     timelineSelectedItems,
     setTimelineSelectedItems,
+    setActiveRowId,
+    setTimeOnClick,
   } = useProjectStore();
 
   const layersCount = React.useMemo(() => layers.length, [layers.length]);
@@ -226,9 +228,12 @@ const PopcornElements = observer(({
     changeDuration(value.diff(startDate) / 1000);
   };
 
-  const handleRowClick = () => {
+  const handleRowClick = (e, rowIndex, currentTime) => {
+    const rowId = layers.find(item => item.order === rowIndex);
     releaseElement();
     setTimelineSelectedItems([]);
+    setActiveRowId(rowId);
+    setTimeOnClick(currentTime.diff(startDate) / 1000);
   };
 
   const handleInteraction = (type, changes, newElements) => {
@@ -328,7 +333,10 @@ const PopcornElements = observer(({
         updateEndDate={changeTimelineDuration}
         layersNumber={layersCount}
         offsetLeft={sortableWidth}
+        groupOffset={sortableWidth}
         activeElementId={activeElementId}
+        onItemContextClick={(e, key, currentTime) => console.log('Item')}
+        onRowContextClick={(e, row, currentTime) => console.log('Row', currentTime.diff(startDate))}
         // offsetLeft - is necessary in order to make a multi-selection correctly.
         // This value shows us the distance of the timeline to the left edge of the browser window.
       />

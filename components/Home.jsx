@@ -74,6 +74,7 @@ const Home = observer(() => {
   const uiStore = useUIStore();
   const { openModal, closeModal } = useModalStore();
   const [shouldShowTGModal, setShouldShowTGModal] = useState(templateGeneratorEnabled);
+  const [copiedItem, setCopiedItem] = useState(null);
 
   useEffect(() => {
     if (!project && pathname !== ROUTES.edit) {
@@ -152,11 +153,14 @@ const Home = observer(() => {
     projectData,
     setIsRedirect,
     isRedirect,
+    activeRowId,
+    timeOnClick,
   } = projectStore;
 
   hotkeys.filter = () => true;
-  const keys = [twoKeys.ctrlS, twoKeys.ctrlZ, twoKeys.ctrlY, twoKeys.ctrlD,
-    twoKeys.commandS, twoKeys.commandZ, twoKeys.commandY, twoKeys.commandD];
+  const keys = [twoKeys.ctrlS, twoKeys.ctrlZ, twoKeys.ctrlY,
+    twoKeys.commandS, twoKeys.commandZ, twoKeys.commandY,
+    twoKeys.ctrlC, twoKeys.commandC, twoKeys.ctrlV, twoKeys.commandV];
 
   React.useEffect(() => {
     hotkeys.unbind(keys.join(), hotkeys.getScope());
@@ -179,33 +183,36 @@ const Home = observer(() => {
           event.preventDefault();
           undoRedoAction(false);
           break;
-        case twoKeys.ctrlD:
-        case twoKeys.commandD: {
+        case twoKeys.ctrlC:
+        case twoKeys.commandC: {
           event.preventDefault();
-          let isStopCommand = true;
 
-          event.target.classList.forEach(item => {
-            if (item.indexOf('popcorn-element') !== -1) {
-              isStopCommand = false;
-            }
-          });
-
-          if (isStopCommand) {
+          if (event.target.closest('.rct9k-items-outer')) {
+            setCopiedItem(activeElementId);
+          }
+          break;
+        }
+        case twoKeys.ctrlV:
+        case twoKeys.commandV: {
+          if (!copiedItem) {
             return null;
           }
-
-          if (projectData.media && projectData.media.length && activeElementId) {
+          if (projectData.media && projectData.media.length) {
             projectData.media.forEach((media) => {
               media.tracks.forEach((track) => {
                 track.trackEvents.forEach(trackEvent => {
-                  if (trackEvent.id === activeElementId) {
+                  if (trackEvent.id === copiedItem) {
+                    const itemDuration = trackEvent.popcornOptions.end
+                      - trackEvent.popcornOptions.start;
                     addElement({
                       ...trackEvent.popcornOptions,
                       type: trackEvent.type,
-                      track: null,
+                      track: activeRowId,
                       blendMode: null,
                       opacity: null,
                       id: null,
+                      start: timeOnClick,
+                      end: timeOnClick + itemDuration,
                     });
                   }
                 });
@@ -217,7 +224,7 @@ const Home = observer(() => {
         default: return null;
       }
     });
-  }, [activeElementId]);
+  }, [activeElementId, copiedItem, activeRowId, timeOnClick]);
 
   const currentElement = useMemo(() => {
     if (retarget) {
