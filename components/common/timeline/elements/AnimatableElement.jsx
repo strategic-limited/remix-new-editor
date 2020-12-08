@@ -35,7 +35,7 @@ const AnimatableElement = React.forwardRef(({ onSelect, item, ...rest }, ref) =>
               { [`${animationType}-animation-element`]: animated })}
           >
             {animated && isViewCloseButton && (
-              <button className="icon-button" onClick={e => removeAnimation(e, animationType, item.id)}>
+              <button className="icon-button" onClick={e => removeAnimation(e, animationType)}>
                 x
               </button>
             )}
