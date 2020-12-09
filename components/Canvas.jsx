@@ -103,7 +103,7 @@ const Canvas = observer(() => {
     action();
   };
 
-  const [, dropRef] = useDrop({
+  const [{ isOver }, dropRef] = useDrop({
     accept: acceptedDraggableItems,
     drop: onDropElement,
     collect: (monitor) => ({
@@ -122,7 +122,11 @@ const Canvas = observer(() => {
           togglePersonalizer={toggleViewPersonalizer}
         />
       ) : null}
-      <div ref={dropRef} style={{ ...style }} className="embed-wrapper">
+      <div
+        ref={dropRef}
+        style={{ ...style }}
+        className="embed-wrapper"
+      >
         {hasGuidLines && <Guidelines />}
 
         { isLoadingSequencer ? <div className="hover-loading" /> : null }
@@ -145,7 +149,7 @@ const Canvas = observer(() => {
         <div id={DEFAULT_CONTAINER} ref={wrapper} className="video-container" style={{ fontSize }}>
           <div
             id="video"
-            className="video"
+            className={classnames('video', { 'video-active': isOver })}
             webkit-playsinline="webkit-playsinline"
           />
         </div>
