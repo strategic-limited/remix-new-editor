@@ -17,10 +17,8 @@ const Element = (props) => {
     disabled,
   } = item;
 
-  console.log(label);
-
   const [, dragRef] = useDrag({
-    item: { type: label },
+    item: { type: label, action },
   });
 
   return (
