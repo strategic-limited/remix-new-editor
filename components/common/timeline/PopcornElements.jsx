@@ -14,7 +14,7 @@ import { NONE_CLASS } from '../../../lib/constants/animations';
 import { DEFAULT_SETTINGS } from '../../../lib/constants/settings';
 import { getTransitionButtons } from '../../../lib/utils/timeline';
 import { LOWER_THIRDS_END_DURATION } from '../../../lib/constants/lowerThirds';
-import { selectItem, arrayDeleteListener } from '../../../lib/mitt/emitter';
+import { selectItem, arrayDeleteListener, emitterActions } from '../../../lib/mitt/emitter';
 import { contextButtons } from '../../../lib/constants/timelineContextMenu';
 
 import PopcornElement from './PopcornElement';
@@ -260,6 +260,23 @@ const PopcornElements = observer(({
     setContextMenu({ posX, posY, isClickOnRow: true, buttons, isOpen: true });
   };
 
+  const onItemContextClick = (e, itemKey) => {
+    const posX = e.screenX;
+    const posY = e.clientY;
+    const buttons = contextMenu?.buttons || [];
+
+    if (buttons.indexOf(contextButtons.PASTE) !== -1) {
+      buttons.splice(buttons.indexOf(contextButtons.PASTE), 1);
+    }
+
+    if (buttons.indexOf(contextButtons.COPY) === -1) {
+      buttons.push(contextButtons.COPY);
+    }
+
+    selectItem({ type: emitterActions.SELECT }, itemKey);
+    setContextMenu({ posX, posY, isClickOnRow: false, buttons, isOpen: true });
+  };
+
   const handleInteraction = (type, changes, newElements) => {
     switch (type) {
       case Timeline.changeTypes.oneItemSelected: {
@@ -280,6 +297,7 @@ const PopcornElements = observer(({
           }
         }
         setTimelineSelectedItems(newSelection);
+        setContextMenu({ isOpen: false });
         break;
       }
       case Timeline.changeTypes.dragStart:
@@ -359,7 +377,7 @@ const PopcornElements = observer(({
         layersNumber={layersCount}
         offsetLeft={sortableWidth}
         activeElementId={activeElementId}
-        onItemContextClick={(e, key, currentTime) => console.log('Item', e, key, currentTime)}
+        onItemContextClick={onItemContextClick}
         onRowContextClick={onRowContextClick}
         // offsetLeft - is necessary in order to make a multi-selection correctly.
         // This value shows us the distance of the timeline to the left edge of the browser window.

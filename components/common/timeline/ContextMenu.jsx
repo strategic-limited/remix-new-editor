@@ -3,6 +3,7 @@ import { observer } from 'mobx-react';
 import { useWindowSize } from '@react-hook/window-size';
 
 import useProjectStore from '../../hooks/useProjectStore';
+import { contextButtons } from '../../../lib/constants/timelineContextMenu';
 
 const ContextMenu = observer(() => {
   const {
@@ -13,6 +14,8 @@ const ContextMenu = observer(() => {
     timeOnClick,
     setContextMenu,
     contextMenu,
+    setCopiedItem,
+    activeElementId,
   } = useProjectStore();
 
   const [windowWidth] = useWindowSize();
@@ -21,17 +24,9 @@ const ContextMenu = observer(() => {
     height: 33,
   };
 
-  const buttonsCount = useMemo(() => {
-    let result = 0;
-    if (copiedItem) {
-      result++;
-    }
-    return result;
-  }, [copiedItem]);
-
   const menuStyles = useMemo(() => {
     const menuWidth = 200;
-    const menuHeight = buttonStyles.height * buttonsCount;
+    const menuHeight = buttonStyles.height * contextMenu.buttons.length;
     let menuLeft = contextMenu.posX;
     if (windowWidth < contextMenu.posX + menuWidth) {
       menuLeft -= menuWidth;
@@ -71,10 +66,17 @@ const ContextMenu = observer(() => {
     setContextMenu({ isOpen: false });
   };
 
+  const copy = () => {
+    setCopiedItem(activeElementId);
+    setContextMenu({ isOpen: false });
+  };
+
   return (
     <div className="context-menu" style={menuStyles}>
-      {contextMenu?.isClickOnRow && copiedItem && (
-        <button onClick={paste} className="context-menu__button" style={buttonStyles}>Paste</button>
+      {contextMenu?.isClickOnRow && copiedItem ? (
+        <button onClick={paste} className="context-menu__button" style={buttonStyles}>{contextButtons.PASTE}</button>
+      ) : (
+        <button onClick={copy} className="context-menu__button" style={buttonStyles}>{contextButtons.COPY}</button>
       )}
     </div>
   );
