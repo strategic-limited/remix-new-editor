@@ -336,7 +336,7 @@ const PopcornElements = observer(({
         offsetLeft={sortableWidth}
         groupOffset={sortableWidth}
         activeElementId={activeElementId}
-        onItemContextClick={(e, key, currentTime) => console.log('Item')}
+        onItemContextClick={(e, key, currentTime) => console.log('Item', e, key, currentTime)}
         onRowContextClick={(e, row, currentTime) => console.log('Row', currentTime.diff(startDate))}
         // offsetLeft - is necessary in order to make a multi-selection correctly.
         // This value shows us the distance of the timeline to the left edge of the browser window.
