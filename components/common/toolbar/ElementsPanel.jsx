@@ -20,6 +20,8 @@ const ElementsPanel = observer(({ items }) => {
     }),
   });
 
+  console.log(isDragging);
+
   const {
     checkboxLeft,
     toggleRightBlock,
