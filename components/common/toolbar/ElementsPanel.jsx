@@ -2,8 +2,10 @@ import React from 'react';
 import { observer } from 'mobx-react';
 import { Row } from 'reactstrap';
 import SVGInline from 'react-svg-inline';
+import { useDrag } from 'react-dnd';
 
 import PropTypes from '../../../lib/PropTypes';
+import { AcceptedDraggableItems } from '../../../lib/constants/dragNDropConstants';
 
 import useUIStore from '../../hooks/useUIStore';
 
@@ -11,6 +13,13 @@ import AnimatedWindow from '../AnimatedWindow';
 import CloseButton from '../CloseButton';
 
 const ElementsPanel = observer(({ items }) => {
+  const [{ isDragging }, dragRef] = useDrag({
+    item: { type: AcceptedDraggableItems.ELEMENT },
+    collect: monitor => ({
+      isDragging: !!monitor.isDragging(),
+    }),
+  });
+
   const {
     checkboxLeft,
     toggleRightBlock,
@@ -44,6 +53,7 @@ const ElementsPanel = observer(({ items }) => {
 
             return (
               <button
+                ref={dragRef}
                 key={label}
                 className="elements-panel-button"
                 disabled={disabled}
