@@ -108,7 +108,6 @@ const Canvas = observer(() => {
     drop: onDropElement,
     collect: (monitor) => ({
       isOver: !!monitor.isOver(),
-      canDrop: !!monitor.canDrop(),
     }),
   });
 
@@ -122,11 +121,7 @@ const Canvas = observer(() => {
           togglePersonalizer={toggleViewPersonalizer}
         />
       ) : null}
-      <div
-        ref={dropRef}
-        style={{ ...style }}
-        className="embed-wrapper"
-      >
+      <div ref={dropRef} style={{ ...style }} className="embed-wrapper">
         {hasGuidLines && <Guidelines />}
 
         { isLoadingSequencer ? <div className="hover-loading" /> : null }
