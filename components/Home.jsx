@@ -74,7 +74,6 @@ const Home = observer(() => {
   const uiStore = useUIStore();
   const { openModal, closeModal } = useModalStore();
   const [shouldShowTGModal, setShouldShowTGModal] = useState(templateGeneratorEnabled);
-  const [copiedItem, setCopiedItem] = useState(null);
 
   useEffect(() => {
     if (!project && pathname !== ROUTES.edit) {
@@ -155,6 +154,8 @@ const Home = observer(() => {
     isRedirect,
     activeRowId,
     timeOnClick,
+    copiedItem,
+    setCopiedItem,
   } = projectStore;
 
   hotkeys.filter = () => true;
@@ -211,8 +212,8 @@ const Home = observer(() => {
                       blendMode: null,
                       opacity: null,
                       id: null,
-                      start: timeOnClick,
-                      end: timeOnClick + itemDuration,
+                      start: timeOnClick || null,
+                      end: timeOnClick ? timeOnClick + itemDuration : null,
                     });
                   }
                 });

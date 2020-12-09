@@ -15,6 +15,7 @@ import { DEFAULT_SETTINGS } from '../../../lib/constants/settings';
 import { getTransitionButtons } from '../../../lib/utils/timeline';
 import { LOWER_THIRDS_END_DURATION } from '../../../lib/constants/lowerThirds';
 import { selectItem, arrayDeleteListener } from '../../../lib/mitt/emitter';
+import { contextButtons } from '../../../lib/constants/timelineContextMenu';
 
 import PopcornElement from './PopcornElement';
 import { TRANSITION_TIMELINE_OFFSET } from '../../../lib/constants/settings/video-transition';
@@ -42,6 +43,9 @@ const PopcornElements = observer(({
     setTimelineSelectedItems,
     setActiveRowId,
     setTimeOnClick,
+    contextMenu,
+    setContextMenu,
+    copiedItem,
   } = useProjectStore();
 
   const layersCount = React.useMemo(() => layers.length, [layers.length]);
@@ -234,6 +238,26 @@ const PopcornElements = observer(({
     setTimelineSelectedItems([]);
     setActiveRowId(rowId);
     setTimeOnClick(currentTime.diff(startDate) / 1000);
+    setContextMenu({ isOpen: false });
+  };
+
+  const onRowContextClick = (e, rowIndex, currentTime) => {
+    const rowId = layers.find(item => item.order === rowIndex);
+    const posX = e.screenX;
+    const posY = e.clientY;
+    const buttons = contextMenu?.buttons || [];
+
+    if (buttons.indexOf(contextButtons.COPY) !== -1) {
+      buttons.splice(buttons.indexOf(contextButtons.COPY), 1);
+    }
+
+    if (copiedItem && buttons.indexOf(contextButtons.PASTE) === -1) {
+      buttons.push(contextButtons.PASTE);
+    }
+
+    setActiveRowId(rowId);
+    setTimeOnClick(currentTime.diff(startDate) / 1000);
+    setContextMenu({ posX, posY, isClickOnRow: true, buttons, isOpen: true });
   };
 
   const handleInteraction = (type, changes, newElements) => {
@@ -334,10 +358,9 @@ const PopcornElements = observer(({
         updateEndDate={changeTimelineDuration}
         layersNumber={layersCount}
         offsetLeft={sortableWidth}
-        groupOffset={sortableWidth}
         activeElementId={activeElementId}
         onItemContextClick={(e, key, currentTime) => console.log('Item', e, key, currentTime)}
-        onRowContextClick={(e, row, currentTime) => console.log('Row', currentTime.diff(startDate))}
+        onRowContextClick={onRowContextClick}
         // offsetLeft - is necessary in order to make a multi-selection correctly.
         // This value shows us the distance of the timeline to the left edge of the browser window.
       />

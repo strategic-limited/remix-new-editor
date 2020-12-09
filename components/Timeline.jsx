@@ -23,6 +23,7 @@ import minusIcon from '../public/static/svgImages/timeline/minus.svg';
 import resetIcon from '../public/static/svgImages/timeline/reset.svg';
 import { mainTooltips } from '../lib/constants/tooltips';
 import HelpIconComponent from './common/HelpIcon';
+import ContextMenu from './common/timeline/ContextMenu';
 
 const date = '2018-08-01 00:00:00';
 
@@ -45,6 +46,7 @@ const Timeline = observer(() => {
     isPlayed,
     time,
     stopIfPlay,
+    contextMenu,
   } = projectStore;
 
   const { isTimelineOpen, toggleTimeLine } = uiStore;
@@ -196,6 +198,8 @@ const Timeline = observer(() => {
           )
         }
       </div>
+
+      {contextMenu?.buttons.length && contextMenu.isOpen ? <ContextMenu /> : null}
 
       <div className="layers">
         <SortableList

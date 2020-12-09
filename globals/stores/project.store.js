@@ -217,9 +217,19 @@ export default class ProjectStore extends BaseStore {
 
   @observable timelineSelectedItems = [];
 
+  @observable copiedItem = null;
+
   @observable activeRowId = null;
 
   @observable timeOnClick = null;
+
+  @observable contextMenu = {
+    posX: 0,
+    posY: 0,
+    isClickOnRow: true,
+    isOpen: false,
+    buttons: [],
+  };
 
   @observable pluginDefaults = {
     [POPCORN_ELEMENT_TYPES.TEXT]: {},
@@ -237,6 +247,18 @@ export default class ProjectStore extends BaseStore {
   @observable warning = null;
 
   @observable success = null;
+
+  @action
+  setContextMenu = (data = {}) => {
+    this.contextMenu = {...this.contextMenu, ...data};
+  };
+
+  @action
+  setCopiedItem = id => {
+    if (id) {
+      this.copiedItem = id;
+    }
+  };
 
   @action
   setActiveRowId = track => {
