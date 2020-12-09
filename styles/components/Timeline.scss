@@ -632,12 +632,21 @@ div.popcorn-element-personalized-voice {
 }
 .rct9k-row {
   box-sizing: border-box;
-  border: 1px solid #303044;
-  border-top: 0;
+  border-bottom: 1px solid #303044;
+
+  &:first-child {
+    border-top: 1px solid #303044;
+  }
 }
 
-.rct9k-row:first-child {
-  border-top: 1px solid #303044;
+.rct9k-id-timeline-block:after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: -1px;
+  width: 1px;
+  height: 100%;
+  background: #303044;
 }
 
 .rct9k-row-scroll {
