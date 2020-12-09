@@ -1,27 +1,16 @@
 import React from 'react';
 import { observer } from 'mobx-react';
 import { Row } from 'reactstrap';
-import SVGInline from 'react-svg-inline';
-import { useDrag } from 'react-dnd';
 
 import PropTypes from '../../../lib/PropTypes';
-import { AcceptedDraggableItems } from '../../../lib/constants/dragNDropConstants';
 
 import useUIStore from '../../hooks/useUIStore';
 
+import Element from './Element';
 import AnimatedWindow from '../AnimatedWindow';
 import CloseButton from '../CloseButton';
 
 const ElementsPanel = observer(({ items }) => {
-  const [{ isDragging }, dragRef] = useDrag({
-    item: { type: AcceptedDraggableItems.ELEMENT },
-    collect: monitor => ({
-      isDragging: !!monitor.isDragging(),
-    }),
-  });
-
-  console.log(isDragging);
-
   const {
     checkboxLeft,
     toggleRightBlock,
@@ -48,28 +37,13 @@ const ElementsPanel = observer(({ items }) => {
     <AnimatedWindow isOpen={checkboxLeft}>
       <div className="elements-panel-container">
         <Row className="elements-panel-inner-row">
-          {items.map(({ label, icon, action, disabled }) => {
-            if (disabled) {
+          {items.map((item) => {
+            if (item.disabled) {
               return;
             }
 
             return (
-              <button
-                ref={dragRef}
-                key={label}
-                className="elements-panel-button"
-                disabled={disabled}
-                onClick={() => onClick(action)}
-                type="button"
-              >
-                <SVGInline
-                  className="elements-panel-icon"
-                  classSuffix="-inline"
-                  svg={icon}
-                  cleanup={['title']}
-                />
-                <span className="elements-panel-label">{label}</span>
-              </button>
+              <Element item={item} onClick={onClick} />
             );
           })}
         </Row>
