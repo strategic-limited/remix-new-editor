@@ -250,7 +250,7 @@ export default class ProjectStore extends BaseStore {
 
   @action
   setContextMenu = (data = {}) => {
-    this.contextMenu = {...this.contextMenu, ...data};
+    this.contextMenu = { ...this.contextMenu, ...data };
   };
 
   @action
