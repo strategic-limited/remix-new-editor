@@ -1,5 +1,6 @@
 import React from 'react';
 import classnames from 'classnames';
+import { observer } from 'mobx-react';
 
 import SVGInline from 'react-svg-inline';
 import PropTypes from '../../../../lib/PropTypes';
@@ -12,13 +13,12 @@ import { BUTTON_DISABLED_HINT as buttonText } from '../../../../lib/constants/te
 import trashIcon from '../../../../public/static/svgImages/common/trash.svg';
 import { TYPES } from '../../../../lib/constants/validator';
 import withValidation from '../../../hoc/withValidation';
+import { POPCORN_ELEMENT_TYPES } from '../../../../lib/constants/popcorn';
 
-const IntegrationsTab = ({ values, fields, onChange, checkValue }) => {
+const IntegrationsTab = observer(({ values, fields, onChange, checkValue, type }) => {
   const { item: { project } } = useProjectStore();
 
   const { downloadOptinStatistic } = useMakeStore();
-
-  // todo add validation
 
   const hasMaxWebhooks = React.useMemo(() => !values.webhookEnabled || (values.webhook3
     && values.webhook2 && !values.webhook2.hidden && !values.webhook3.hidden), [
@@ -29,7 +29,7 @@ const IntegrationsTab = ({ values, fields, onChange, checkValue }) => {
     values.webhookEnabled,
   ]);
 
-  const onChangeWebhook = () => (e) => {
+  const onChangeWebhook = (e) => {
     const fieldName = Object.keys(e)[0];
     const value = e[fieldName];
     const error = checkValue(value, { type: TYPES.WEBHOOK });
@@ -51,15 +51,15 @@ const IntegrationsTab = ({ values, fields, onChange, checkValue }) => {
         onChange={onChange}
         {...fields.webhook}
       />
-      {values.webhook2 && !values.webhook2.hidden
+      {type === POPCORN_ELEMENT_TYPES.RETARGET && !values.webhook2.hidden
       && (
         <div className="webhook-container">
           <FieldBuilder
             disabled={!values.webhookEnabled}
-            onChange={onChangeWebhook('webhook2')}
+            onChange={onChangeWebhook}
             {...fields.webhook2}
             inputClassName="item-retarget-container-input"
-            value={values.webhook2.value || fields.webhook2.default.value}
+            value={values.webhook2.value}
           />
           <div className="item-delete">
             <SVGInline
@@ -74,15 +74,15 @@ const IntegrationsTab = ({ values, fields, onChange, checkValue }) => {
           </div>
         </div>
       )}
-      {values.webhook3 && !values.webhook3.hidden
+      {type === POPCORN_ELEMENT_TYPES.RETARGET && !values.webhook3.hidden
       && (
         <div className="webhook-container">
           <FieldBuilder
             disabled={!values.webhookEnabled}
-            onChange={onChange}
+            onChange={onChangeWebhook}
             {...fields.webhook3}
             inputClassName="item-retarget-container-input"
-            value={values.webhook3.value || fields.webhook3.default.value}
+            value={values.webhook3.value}
           />
           <div className="item-delete">
             <SVGInline
@@ -97,9 +97,9 @@ const IntegrationsTab = ({ values, fields, onChange, checkValue }) => {
           </div>
         </div>
       )}
-      {(!values.webhook3 || values.webhook2 || values.webhook2.hidden || values.webhook3.hidden)
+      {type === POPCORN_ELEMENT_TYPES.RETARGET
       && (
-      <div className="add-field-container first-webhook">
+      <div className="add-field-container">
         <button
           className={classnames('btn-custom', { 'button-disabled': hasMaxWebhooks })}
           onClick={() => { onChange({ addWebhook: true }); }}
@@ -152,14 +152,20 @@ const IntegrationsTab = ({ values, fields, onChange, checkValue }) => {
       </div>
     </div>
   );
-};
+});
 
 IntegrationsTab.propTypes = {
   values: PropTypes.shape({
     webhookEnabled: PropTypes.bool,
     webhook: PropTypes.string,
-    webhook2: PropTypes.string,
-    webhook3: PropTypes.string,
+    webhook2: PropTypes.shape({
+      value: PropTypes.string,
+      hidden: PropTypes.bool,
+    }),
+    webhook3: PropTypes.shape({
+      value: PropTypes.string,
+      hidden: PropTypes.bool,
+    }),
     dialEnabled: PropTypes.bool,
     phone: PropTypes.string,
     callNotifyAddress: PropTypes.string,
@@ -175,11 +181,17 @@ IntegrationsTab.propTypes = {
       default: PropTypes.string,
     }),
     webhook2: PropTypes.shape({
-      default: PropTypes.string,
+      default: PropTypes.shape({
+        value: PropTypes.string,
+        hidden: PropTypes.bool,
+      }),
       hidden: PropTypes.bool,
     }),
     webhook3: PropTypes.shape({
-      default: PropTypes.string,
+      default: PropTypes.shape({
+        value: PropTypes.string,
+        hidden: PropTypes.bool,
+      }),
       hidden: PropTypes.bool,
     }),
     dialEnabled: PropTypes.shape({

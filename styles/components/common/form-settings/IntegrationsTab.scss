@@ -6,11 +6,6 @@
     margin-top: 1em;
   }
 
-  .first-webhook {
-    // 16 - item-form flex-grow + item-delete flex-grow
-    // 15 - item-form flex-grow
-    width: (100%/16%*15%);
-  }
   .webhook-container {
     margin-bottom: 1rem;
     display: flex;
