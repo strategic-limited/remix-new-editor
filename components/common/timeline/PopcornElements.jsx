@@ -247,11 +247,11 @@ const PopcornElements = observer(({
     const posY = e.clientY;
     const buttons = contextMenu?.buttons || [];
 
-    if (buttons.indexOf(contextButtons.COPY) !== -1) {
+    if (buttons.includes(contextButtons.COPY)) {
       buttons.splice(buttons.indexOf(contextButtons.COPY), 1);
     }
 
-    if (copiedItem && buttons.indexOf(contextButtons.PASTE) === -1) {
+    if (copiedItem && !buttons.includes(contextButtons.PASTE)) {
       buttons.push(contextButtons.PASTE);
     }
 
@@ -265,11 +265,11 @@ const PopcornElements = observer(({
     const posY = e.clientY;
     const buttons = contextMenu?.buttons || [];
 
-    if (buttons.indexOf(contextButtons.PASTE) !== -1) {
+    if (buttons.includes(contextButtons.PASTE)) {
       buttons.splice(buttons.indexOf(contextButtons.PASTE), 1);
     }
 
-    if (buttons.indexOf(contextButtons.COPY) === -1) {
+    if (!buttons.includes(contextButtons.COPY)) {
       buttons.push(contextButtons.COPY);
     }
 
