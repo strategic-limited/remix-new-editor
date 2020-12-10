@@ -187,7 +187,6 @@ const Home = observer(() => {
         case twoKeys.ctrlC:
         case twoKeys.commandC: {
           event.preventDefault();
-
           if (event.target.closest('.rct9k-items-outer')) {
             setCopiedItem(activeElementId);
           }

@@ -269,9 +269,7 @@ export default class ProjectStore extends BaseStore {
 
   @action
   setTimeOnClick = time => {
-    if (time) {
-      this.timeOnClick = time;
-    }
+    this.timeOnClick = time;
   };
 
   @action
