@@ -41,7 +41,7 @@ const PopcornElements = observer(({
     activeElementId,
     timelineSelectedItems,
     setTimelineSelectedItems,
-    setActiveRowId,
+    setActiveRow,
     setTimeOnClick,
     contextMenu,
     setContextMenu,
@@ -233,16 +233,16 @@ const PopcornElements = observer(({
   };
 
   const handleRowClick = (e, rowIndex, currentTime) => {
-    const rowId = layers.find(item => item.order === rowIndex);
+    const row = layers.find(item => item.order === rowIndex);
     releaseElement();
     setTimelineSelectedItems([]);
-    setActiveRowId(rowId);
+    setActiveRow(row);
     setTimeOnClick(currentTime.diff(startDate) / 1000);
     setContextMenu({ isOpen: false });
   };
 
   const onRowContextClick = (e, rowIndex, currentTime) => {
-    const rowId = layers.find(item => item.order === rowIndex);
+    const row = layers.find(item => Number(item.order) === Number(rowIndex));
     const posX = e.screenX;
     const posY = e.clientY;
     const buttons = contextMenu?.buttons || [];
@@ -255,7 +255,7 @@ const PopcornElements = observer(({
       buttons.push(contextButtons.PASTE);
     }
 
-    setActiveRowId(rowId);
+    setActiveRow(row);
     setTimeOnClick(currentTime.diff(startDate) / 1000);
     setContextMenu({ posX, posY, isClickOnRow: true, buttons, isOpen: true });
   };

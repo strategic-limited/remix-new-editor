@@ -149,13 +149,13 @@ const Home = observer(() => {
     activeElementId,
     checkAndSave,
     undoRedoAction,
-    projectData,
     setIsRedirect,
     isRedirect,
-    activeRowId,
+    activeRow,
     timeOnClick,
     copiedItem,
     setCopiedItem,
+    pasteElement,
   } = projectStore;
 
   hotkeys.filter = () => true;
@@ -194,37 +194,13 @@ const Home = observer(() => {
         }
         case twoKeys.ctrlV:
         case twoKeys.commandV: {
-          if (!copiedItem) {
-            return null;
-          }
-          if (projectData.media && projectData.media.length) {
-            projectData.media.forEach((media) => {
-              media.tracks.forEach((track) => {
-                track.trackEvents.forEach(trackEvent => {
-                  if (trackEvent.id === copiedItem) {
-                    const itemDuration = trackEvent.popcornOptions.end
-                      - trackEvent.popcornOptions.start;
-                    addElement({
-                      ...trackEvent.popcornOptions,
-                      type: trackEvent.type,
-                      track: activeRowId,
-                      blendMode: null,
-                      opacity: null,
-                      id: null,
-                      start: timeOnClick || null,
-                      end: timeOnClick ? timeOnClick + itemDuration : null,
-                    });
-                  }
-                });
-              });
-            });
-          }
+          pasteElement();
           break;
         }
         default: return null;
       }
     });
-  }, [activeElementId, copiedItem, activeRowId, timeOnClick]);
+  }, [activeElementId, copiedItem, activeRow, timeOnClick]);
 
   const currentElement = useMemo(() => {
     if (retarget) {

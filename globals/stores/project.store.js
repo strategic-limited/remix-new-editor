@@ -220,7 +220,7 @@ export default class ProjectStore extends BaseStore {
 
   @observable copiedItem = null;
 
-  @observable activeRowId = null;
+  @observable activeRow = null;
 
   @observable timeOnClick = null;
 
@@ -262,9 +262,9 @@ export default class ProjectStore extends BaseStore {
   };
 
   @action
-  setActiveRowId = track => {
+  setActiveRow = track => {
     if (track) {
-      this.activeRowId = track;
+      this.activeRow = track;
     }
   };
 
@@ -1712,9 +1712,9 @@ export default class ProjectStore extends BaseStore {
     };
   };
 
-  getElementById(id) {
-    return this.popcornElements.find(element => element.id === id);
-  }
+  getElementById = id => (
+    this.popcornElements.find(element => element.id === id)
+  );
 
   @computed
   get canUndo() {
@@ -2092,5 +2092,26 @@ export default class ProjectStore extends BaseStore {
     }
 
     return elementsForUpdate;
+  };
+
+  @action
+  pasteElement = () => {
+    if (!this.copiedItem) {
+      return null;
+    }
+    const currentElement = this.getElementById(this.copiedItem);
+    const itemDuration = currentElement.popcornOptions.end
+      - currentElement.popcornOptions.start;
+    this.addElement({
+      ...currentElement.popcornOptions,
+      type: currentElement.type,
+      track: this.activeRow || null,
+      blendMode: null,
+      opacity: null,
+      id: null,
+      start: this.timeOnClick || null,
+      end: this.timeOnClick ? this.timeOnClick + itemDuration : null,
+    });
+    this.setContextMenu({ isOpen: false });
   };
 }
