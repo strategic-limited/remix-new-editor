@@ -22,6 +22,7 @@ const TuiImageEditor = observer(({
 }) => {
   const refEditor = useRef();
   const canvasRef = useRef();
+  const circleCanvasRef = useRef();
 
   const { uploadMedia } = useMediaStore();
   const { source } = useMemo(() => imageData, [imageData]);
@@ -85,12 +86,17 @@ const TuiImageEditor = observer(({
   };
 
   const onCanvasMouseMove = (event) => {
-    if (isMousePress) {
-      const canvas = canvasRef.current;
-      const ctx = canvas.getContext('2d');
-      const x = event.nativeEvent.offsetX;
-      const y = event.nativeEvent.offsetY;
+    const canvas = canvasRef.current;
+    const circleCanvas = circleCanvasRef.current;
 
+    const ctx = canvas.getContext('2d');
+    const circleCtx = circleCanvas.getContext('2d');
+
+    const x = event.nativeEvent.offsetX;
+    const y = event.nativeEvent.offsetY;
+
+    if (isMousePress) {
+      circleCtx.clearRect(0, 0, circleCanvas.width, circleCanvas.height);
       ctx.globalCompositeOperation = 'destination-out';
       ctx.beginPath();
       ctx.arc(x, y, eraserWidth / 1.5, 0, 2 * Math.PI);
@@ -103,25 +109,51 @@ const TuiImageEditor = observer(({
       ctx.stroke();
 
       setOldCoords({ x, y });
+    } else {
+      circleCtx.clearRect(0, 0, circleCanvas.width, circleCanvas.height);
+      circleCtx.beginPath();
+      circleCtx.arc(x, y, eraserWidth / 1.5, 0, 2 * Math.PI);
+      circleCtx.strokeStyle = '#FFF';
+      circleCtx.lineWidth = 1;
+      circleCtx.stroke();
     }
+
+    requestAnimationFrame(onCanvasMouseMove);
   };
 
   const onCanvasMouseUp = () => {
     setMousePress(false);
   };
 
+  const onCanvasMouseLeave = () => {
+    const circleCanvas = circleCanvasRef.current;
+    const circleCtx = circleCanvas.getContext('2d');
+
+    circleCtx.clearRect(0, 0, circleCanvas.width, circleCanvas.height);
+
+    onCanvasMouseUp();
+  };
+
   const eraserBox = () => (
     <div className="image-background-editor">
-      <canvas
-        onMouseDown={onCanvasMouseDown}
-        onMouseMove={onCanvasMouseMove}
-        onMouseUp={onCanvasMouseUp}
-        onMouseLeave={onCanvasMouseUp}
-        ref={canvasRef}
-        width={720}
-        height={480}
-        className="image-background-canvas"
-      />
+      <div className="canvas-editor">
+        <canvas
+          onMouseMove={onCanvasMouseMove}
+          onMouseDown={onCanvasMouseDown}
+          onMouseUp={onCanvasMouseUp}
+          onMouseLeave={onCanvasMouseLeave}
+          ref={circleCanvasRef}
+          width={720}
+          height={480}
+          className="circle-canvas"
+        />
+        <canvas
+          ref={canvasRef}
+          width={720}
+          height={480}
+          className="image-background-canvas"
+        />
+      </div>
       <div className="canvas-toolbar">
         <FieldBuilder
           type="vertical-slider"
@@ -133,7 +165,7 @@ const TuiImageEditor = observer(({
   );
 
   useEffect(() => {
-    if (isRemoveImageBackground && canvasRef) {
+    if (isRemoveImageBackground && canvasRef && circleCanvasRef) {
       const canvas = canvasRef.current;
       const context = canvas.getContext('2d');
 

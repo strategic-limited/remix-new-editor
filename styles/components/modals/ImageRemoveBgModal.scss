@@ -15,6 +15,17 @@
   background: $white;
 }
 
+.canvas-editor {
+  position: relative;
+}
+
+.circle-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 5px;
+}
+
 .canvas-toolbar {
   display: flex;
   justify-content: flex-end;
