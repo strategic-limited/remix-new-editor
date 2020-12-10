@@ -43,7 +43,11 @@ const ElementsPanel = observer(({ items }) => {
             }
 
             return (
-              <Element item={item} onClick={onClick} />
+              <Element
+                key={`element-${item.label}`}
+                item={item}
+                onClick={onClick}
+              />
             );
           })}
         </Row>

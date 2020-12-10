@@ -24,7 +24,6 @@ const Element = (props) => {
   return (
     <button
       ref={dragRef}
-      key={label}
       className="elements-panel-button"
       disabled={disabled}
       onClick={() => onClick(action)}
@@ -42,13 +41,13 @@ const Element = (props) => {
 };
 
 Element.propTypes = {
-  item: PropTypes.arrayOf(PropTypes.shape({
+  item: PropTypes.shape({
     label: PropTypes.string.isRequired,
     icon: PropTypes.string.isRequired,
     action: PropTypes.func.isRequired,
     disabled: PropTypes.boolean,
-  })).isRequired,
-  onClick: PropTypes.func,
+  }).isRequired,
+  onClick: PropTypes.func.isRequired,
 };
 
 export default Element;
