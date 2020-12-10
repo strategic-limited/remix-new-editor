@@ -3,6 +3,7 @@ import SVGInline from 'react-svg-inline';
 import { useDrag } from 'react-dnd';
 
 import PropTypes from '../../../lib/PropTypes';
+import { acceptedDraggableItems } from '../../../lib/constants/dragNDropConstants';
 
 const Element = (props) => {
   const {
@@ -23,7 +24,7 @@ const Element = (props) => {
 
   return (
     <button
-      ref={dragRef}
+      ref={acceptedDraggableItems.includes(label) ? dragRef : null}
       className="elements-panel-button"
       disabled={disabled}
       onClick={() => onClick(action)}
