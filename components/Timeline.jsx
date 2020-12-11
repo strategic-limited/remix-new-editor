@@ -28,6 +28,7 @@ const date = '2018-08-01 00:00:00';
 
 const Timeline = observer(() => {
   const sortableRef = useRef(null);
+  const layersRef = useRef(null);
   const projectStore = useProjectStore();
   const uiStore = useUIStore();
   const [sortableWidth, setSortableWidth] = React.useState(0);
@@ -193,7 +194,7 @@ const Timeline = observer(() => {
         }
       </div>
 
-      <div className="layers">
+      <div className="layers" ref={layersRef}>
         <SortableList
           sortableRef={sortableRef}
           className="layers-settings"
@@ -212,6 +213,7 @@ const Timeline = observer(() => {
               endDateWithZoom={endDateWithZoom}
               zoom={zoom}
               sortableWidth={sortableWidth}
+              layersRef={layersRef}
             />
           )}
         </div>
