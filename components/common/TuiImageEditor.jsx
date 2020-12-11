@@ -24,6 +24,8 @@ const TuiImageEditor = observer(({
   const canvasRef = useRef();
   const circleCanvasRef = useRef();
 
+  const canvasImage = new Image();
+
   const { uploadMedia } = useMediaStore();
   const { source } = useMemo(() => imageData, [imageData]);
 
@@ -71,13 +73,13 @@ const TuiImageEditor = observer(({
   const fillImageCanvas = (ctx) => {
     ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
 
-    const canvasImage = new Image();
-
-    canvasImage.src = localImage;
-    canvasImage.crossOrigin = 'Anonymous';
-    canvasImage.onload = () => {
-      ctx.drawImage(canvasImage, 0, 0, ctx.canvas.width, ctx.canvas.height);
-    };
+    if (!canvasImage.src) {
+      canvasImage.src = localImage;
+      canvasImage.crossOrigin = 'Anonymous';
+      canvasImage.onload = () => {
+        ctx.drawImage(canvasImage, 0, 0, ctx.canvas.width, ctx.canvas.height);
+      };
+    }
   };
 
   const onCanvasMouseDown = (event) => {
@@ -99,7 +101,7 @@ const TuiImageEditor = observer(({
       circleCtx.clearRect(0, 0, circleCanvas.width, circleCanvas.height);
       ctx.globalCompositeOperation = 'destination-out';
       ctx.beginPath();
-      ctx.arc(x, y, eraserWidth / 1.5, 0, 2 * Math.PI);
+      ctx.arc(x, y, eraserWidth / 1.5, 0, 2 * Math.PI, true);
       ctx.fill();
 
       ctx.lineWidth = eraserWidth / 1.5;
@@ -112,7 +114,7 @@ const TuiImageEditor = observer(({
     } else {
       circleCtx.clearRect(0, 0, circleCanvas.width, circleCanvas.height);
       circleCtx.beginPath();
-      circleCtx.arc(x, y, eraserWidth / 1.5, 0, 2 * Math.PI);
+      circleCtx.arc(x, y, eraserWidth / 1.5, 0, 2 * Math.PI, true);
       circleCtx.strokeStyle = '#FFF';
       circleCtx.lineWidth = 1;
       circleCtx.stroke();
@@ -132,6 +134,22 @@ const TuiImageEditor = observer(({
     circleCtx.clearRect(0, 0, circleCanvas.width, circleCanvas.height);
 
     onCanvasMouseUp();
+  };
+
+  const onZoomInCanvas = () => {
+    const canvas = canvasRef.current;
+    const ctx = canvas.getContext('2d');
+
+    ctx.clearRect(0, 0, ctx.width, ctx.height);
+    ctx.drawImage(canvasImage, 0, 0, ctx.canvas.width * 1.5, ctx.canvas.height * 1.5);
+  };
+
+  const onZoomOutCanvas = () => {
+    const canvas = canvasRef.current;
+    const ctx = canvas.getContext('2d');
+
+    ctx.clearRect(0, 0, ctx.width, ctx.height);
+    ctx.drawImage(canvasImage, 0, 0, ctx.canvas.width, ctx.canvas.height);
   };
 
   const eraserBox = () => (
@@ -155,6 +173,8 @@ const TuiImageEditor = observer(({
         />
       </div>
       <div className="canvas-toolbar">
+        <button onClick={onZoomInCanvas}>Zoom In</button>
+        <button onClick={onZoomOutCanvas}>Zoom Out</button>
         <FieldBuilder
           type="vertical-slider"
           value={eraserWidth}
