@@ -1,9 +1,3 @@
-#conductor-iframe {
-  .fb_dialog_advanced {
-    left: 45vW !important;
-    top: 0 !important;
-  }
-}
 .social-campaign {
   .social-source-list {
     display: flex;
@@ -25,5 +19,12 @@
   .campaign-icon {
     display: inline-block;
     width: 50px;
+  }
+
+  .conductor-iframe {
+    .fb_dialog_advanced {
+      left: 45vW !important;
+      top: 0 !important;
+    }
   }
 }
