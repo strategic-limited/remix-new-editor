@@ -3,6 +3,7 @@ import { observer } from 'mobx-react';
 import { useWindowSize } from '@react-hook/window-size';
 
 import useProjectStore from '../../hooks/useProjectStore';
+import useTimelineStore from '../../hooks/useTimelineStore';
 import { contextButtons } from '../../../lib/constants/timelineContextMenu';
 
 const buttonStyles = {
@@ -12,14 +13,15 @@ const buttonStyles = {
 const menuWidth = 200;
 
 const ContextMenu = observer(() => {
+  const { activeElementId } = useProjectStore();
+
   const {
     copiedItem,
-    setContextMenu,
-    contextMenu,
     setCopiedItem,
-    activeElementId,
     pasteElement,
-  } = useProjectStore();
+    contextMenu,
+    setContextMenu,
+  } = useTimelineStore();
 
   const [windowWidth] = useWindowSize();
 

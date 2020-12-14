@@ -28,6 +28,7 @@ import useProjectStore from './hooks/useProjectStore';
 import useModalStore from './hooks/useModalStore';
 import useUIStore from './hooks/useUIStore';
 import useUserStore from './hooks/useUserStore';
+import useTimelineStore from './hooks/useTimelineStore';
 
 import toolbarItems from '../lib/generators/toolbarItemsGenerator';
 
@@ -151,12 +152,9 @@ const Home = observer(() => {
     undoRedoAction,
     setIsRedirect,
     isRedirect,
-    activeRow,
-    timeOnClick,
-    copiedItem,
-    setCopiedItem,
-    pasteElement,
   } = projectStore;
+
+  const { copiedItem, setCopiedItem, activeRow, timeOnClick, pasteElement } = useTimelineStore();
 
   hotkeys.filter = () => true;
   const keys = [twoKeys.ctrlS, twoKeys.ctrlZ, twoKeys.ctrlY,

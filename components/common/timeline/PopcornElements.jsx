@@ -7,6 +7,7 @@ import Timeline from 'timeline/lib/index';
 import classnames from 'classnames';
 
 import useProjectStore from '../../hooks/useProjectStore';
+import useTimelineStore from '../../hooks/useTimelineStore';
 import { ASSET_TYPES } from '../../../lib/constants/media';
 import { FRACTIONAL_NUMBER, SANTISECOND } from '../../../lib/constants/project';
 import { MIN_DURATION, POPCORN_ELEMENT_TYPES, SEQUENCER } from '../../../lib/constants/popcorn';
@@ -39,14 +40,17 @@ const PopcornElements = observer(({
     addElement,
     releaseElement,
     activeElementId,
+  } = useProjectStore();
+
+  const {
     timelineSelectedItems,
     setTimelineSelectedItems,
+    copiedItem,
     setActiveRow,
     setTimeOnClick,
     contextMenu,
     setContextMenu,
-    copiedItem,
-  } = useProjectStore();
+  } = useTimelineStore();
 
   const layersCount = React.useMemo(() => layers.length, [layers.length]);
 

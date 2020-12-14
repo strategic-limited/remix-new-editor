@@ -116,11 +116,6 @@ export default class ProjectStore extends BaseStore {
           emitter.on(emitterActions.DELETE, id => {
             this.removeElement(id);
           });
-          emitter.on(emitterActions.ARRAY_DELETE, () => {
-            this.timelineSelectedItems.forEach(id => {
-              this.removeElement(id);
-            });
-          });
           emitter.on(emitterActions.SEQUENCES_LOADING, () => {
             this.isLoadingSequencer = true;
           });
@@ -216,22 +211,6 @@ export default class ProjectStore extends BaseStore {
 
   @observable isFirstTrackFull;
 
-  @observable timelineSelectedItems = [];
-
-  @observable copiedItem = null;
-
-  @observable activeRow = null;
-
-  @observable timeOnClick = null;
-
-  @observable contextMenu = {
-    posX: 0,
-    posY: 0,
-    isClickOnRow: true,
-    isOpen: false,
-    buttons: [],
-  };
-
   @observable pluginDefaults = {
     [POPCORN_ELEMENT_TYPES.TEXT]: {},
     [POPCORN_ELEMENT_TYPES.IMAGE]: {},
@@ -248,35 +227,6 @@ export default class ProjectStore extends BaseStore {
   @observable warning = null;
 
   @observable success = null;
-
-  @action
-  setContextMenu = (data = {}) => {
-    this.contextMenu = { ...this.contextMenu, ...data };
-  };
-
-  @action
-  setCopiedItem = id => {
-    if (id) {
-      this.copiedItem = id;
-    }
-  };
-
-  @action
-  setActiveRow = track => {
-    if (track) {
-      this.activeRow = track;
-    }
-  };
-
-  @action
-  setTimeOnClick = time => {
-    this.timeOnClick = time;
-  };
-
-  @action
-  setTimelineSelectedItems = (ids = []) => {
-    this.timelineSelectedItems = ids;
-  };
 
   @action
   setVoiceTextId = (id = this.activeElementId) => {
@@ -2092,26 +2042,5 @@ export default class ProjectStore extends BaseStore {
     }
 
     return elementsForUpdate;
-  };
-
-  @action
-  pasteElement = () => {
-    if (!this.copiedItem) {
-      return null;
-    }
-    const currentElement = this.getElementById(this.copiedItem);
-    const itemDuration = currentElement.popcornOptions.end
-      - currentElement.popcornOptions.start;
-    this.addElement({
-      ...currentElement.popcornOptions,
-      type: currentElement.type,
-      track: this.activeRow || null,
-      blendMode: null,
-      opacity: null,
-      id: null,
-      start: this.timeOnClick || null,
-      end: this.timeOnClick ? this.timeOnClick + itemDuration : null,
-    });
-    this.setContextMenu({ isOpen: false });
   };
 }

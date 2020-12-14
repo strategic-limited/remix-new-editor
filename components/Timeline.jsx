@@ -9,6 +9,7 @@ import Scroll from 'timeline/lib/scroll';
 
 import useProjectStore from './hooks/useProjectStore';
 import useUIStore from './hooks/useUIStore';
+import useTimelineStore from './hooks/useTimelineStore';
 
 import TimeLineSlider from './common/timeline/TimeLineSlider';
 import Layer from './common/timeline/Layer';
@@ -46,10 +47,11 @@ const Timeline = observer(() => {
     isPlayed,
     time,
     stopIfPlay,
-    contextMenu,
   } = projectStore;
 
   const { isTimelineOpen, toggleTimeLine } = uiStore;
+
+  const { contextMenu } = useTimelineStore();
 
   const startDate = moment(date);
   const [endDate, setEndDate] = useState(moment(date));
