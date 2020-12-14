@@ -132,7 +132,7 @@ const Advanced = ({ values, fields, onChange }) => {
             onChange={checkboxBoxShadow}
           />
           <FieldBuilder
-            disableLabel
+            disabledLabel
             value={shadowColor || fields.shadowColor.default}
             disabled={!values.shadow}
             name={fields.shadowColor.name}
@@ -149,7 +149,7 @@ const Advanced = ({ values, fields, onChange }) => {
             onChange={checkboxStroke}
           />
           <FieldBuilder
-            disableLabel
+            disabledLabel
             value={strokeColor || fields.strokeColor.default}
             disabled={!values.stroke}
             name={fields.strokeColor.name}
@@ -166,7 +166,7 @@ const Advanced = ({ values, fields, onChange }) => {
             onChange={checkboxBackground}
           />
           <FieldBuilder
-            disableLabel
+            disabledLabel
             value={backgroundColor || fields.backgroundColor.default}
             disabled={!values.background}
             name={fields.backgroundColor.name}

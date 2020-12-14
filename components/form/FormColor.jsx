@@ -21,7 +21,7 @@ const FormColor = (
     allowReset,
     resetText,
     disableAlpha,
-    disableLabel,
+    disabledLabel,
   }) => {
   const colorPrimary = 'rgb(235, 80, 84, 1)';
   const [anchorEl, setAnchorEl] = useState(null);
@@ -65,7 +65,7 @@ const FormColor = (
     <div className={className}>
       <FormGroup>
         <Box>
-          {!disableLabel && (
+          {!disabledLabel && (
             <FormLabel key="label-key" className="form-control-label">{label}</FormLabel>
           )}
         </Box>
@@ -129,14 +129,14 @@ FormColor.propTypes = {
   allowReset: PropTypes.func,
   resetText: PropTypes.string,
   disableAlpha: PropTypes.bool,
-  disableLabel: PropTypes.bool,
+  disabledLabel: PropTypes.bool,
 };
 
 FormColor.defaultProps = {
   disabled: false,
   resetText: 'Default color',
   disableAlpha: false,
-  disableLabel: false,
+  disabledLabel: false,
 };
 
 export default FormColor;
