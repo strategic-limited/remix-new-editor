@@ -296,7 +296,7 @@ const GoogleTextToSpeech = observer(() => {
   useEffect(() => {
     setAudioFile(null);
     setAudio(null);
-  }, [state.isPro, state.language, state.voice, valueTextarea]);
+  }, [state.isPro, state.language, state.voice, valueTextarea, fallbackValue]);
 
   useEffect(() => playVoice(), [audio]);
 
