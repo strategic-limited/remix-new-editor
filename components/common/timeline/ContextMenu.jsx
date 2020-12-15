@@ -2,7 +2,6 @@ import React, { useMemo } from 'react';
 import { observer } from 'mobx-react';
 import { useWindowSize } from '@react-hook/window-size';
 
-import useProjectStore from '../../hooks/useProjectStore';
 import useTimelineStore from '../../hooks/useTimelineStore';
 import { contextButtons } from '../../../lib/constants/timelineContextMenu';
 
@@ -13,11 +12,9 @@ const buttonStyles = {
 const menuWidth = 200;
 
 const ContextMenu = observer(() => {
-  const { activeElementId } = useProjectStore();
-
   const {
-    copiedItem,
-    setCopiedItem,
+    copiedItems,
+    setCopiedItems,
     pasteElement,
     contextMenu,
     setContextMenu,
@@ -41,13 +38,13 @@ const ContextMenu = observer(() => {
   }, [contextMenu, windowWidth]);
 
   const copy = () => {
-    setCopiedItem(activeElementId);
+    setCopiedItems();
     setContextMenu({ isOpen: false });
   };
 
   return (
     <div className="context-menu" style={menuStyles}>
-      {contextMenu?.isClickOnRow && copiedItem ? (
+      {contextMenu?.isClickOnRow && copiedItems?.length ? (
         <button onClick={pasteElement} className="context-menu__button" style={buttonStyles}>{contextButtons.PASTE}</button>
       ) : (
         <button onClick={copy} className="context-menu__button" style={buttonStyles}>{contextButtons.COPY}</button>

@@ -154,7 +154,7 @@ const Home = observer(() => {
     isRedirect,
   } = projectStore;
 
-  const { copiedItem, setCopiedItem, activeRow, timeOnClick, pasteElement } = useTimelineStore();
+  const { setCopiedItems, activeRow, timeOnClick, pasteElement } = useTimelineStore();
 
   hotkeys.filter = () => true;
   const keys = [twoKeys.ctrlS, twoKeys.ctrlZ, twoKeys.ctrlY,
@@ -185,9 +185,7 @@ const Home = observer(() => {
         case twoKeys.ctrlC:
         case twoKeys.commandC: {
           event.preventDefault();
-          if (event.target.closest('.rct9k-items-outer')) {
-            setCopiedItem(activeElementId);
-          }
+          setCopiedItems();
           break;
         }
         case twoKeys.ctrlV:
@@ -198,7 +196,7 @@ const Home = observer(() => {
         default: return null;
       }
     });
-  }, [activeElementId, copiedItem, activeRow, timeOnClick]);
+  }, [activeElementId, activeRow, timeOnClick]);
 
   const currentElement = useMemo(() => {
     if (retarget) {

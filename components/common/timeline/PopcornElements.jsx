@@ -45,7 +45,7 @@ const PopcornElements = observer(({
   const {
     timelineSelectedItems,
     setTimelineSelectedItems,
-    copiedItem,
+    copiedItems,
     setActiveRow,
     setTimeOnClick,
     contextMenu,
@@ -255,7 +255,7 @@ const PopcornElements = observer(({
       buttons.splice(buttons.indexOf(contextButtons.COPY), 1);
     }
 
-    if (copiedItem && !buttons.includes(contextButtons.PASTE)) {
+    if (copiedItems?.length && !buttons.includes(contextButtons.PASTE)) {
       buttons.push(contextButtons.PASTE);
     }
 
