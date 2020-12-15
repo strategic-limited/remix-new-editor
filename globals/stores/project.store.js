@@ -981,7 +981,7 @@ export default class ProjectStore extends BaseStore {
 
   @action
   removeLayer = async (id) => {
-    const currentLayerByOrder = await this.layers.filter(layer => layer.id === id);
+    const currentLayerByOrder = this.layers.filter(layer => layer.id === id);
     const confirmDelete = await showConfirmation(`${CONFIRMATION_DELETE_LAYER.text} ${currentLayerByOrder[0].order}?`, '');
     if (this.layers.length <= 1 || !confirmDelete) {
       return;
