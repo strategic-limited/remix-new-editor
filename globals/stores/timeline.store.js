@@ -60,7 +60,7 @@ export default class TimelineStore {
 
   @action
   pasteElement = () => {
-    if (!this.copiedItems.length || !this.activeRow) {
+    if (!this.copiedItems.length) {
       return null;
     }
 
@@ -100,7 +100,7 @@ export default class TimelineStore {
       let newRow;
 
       this.projectStore.layers.forEach((layer, j) => {
-        if (layer.id === this.activeRow.id && this.projectStore.layers[j - i]?.id) {
+        if (layer.id === this.activeRow?.id && this.projectStore.layers[j - i]?.id) {
           newRow = this.projectStore.layers[j - i];
         }
       });
