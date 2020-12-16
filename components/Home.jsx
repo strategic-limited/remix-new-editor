@@ -152,14 +152,16 @@ const Home = observer(() => {
     undoRedoAction,
     setIsRedirect,
     isRedirect,
+    getElementById,
   } = projectStore;
 
-  const { setCopiedItems, activeRow, timeOnClick, pasteElement } = useTimelineStore();
+  const { setCopiedItems, pasteElement } = useTimelineStore();
 
   hotkeys.filter = () => true;
   const keys = [twoKeys.ctrlS, twoKeys.ctrlZ, twoKeys.ctrlY,
     twoKeys.commandS, twoKeys.commandZ, twoKeys.commandY,
-    twoKeys.ctrlC, twoKeys.commandC, twoKeys.ctrlV, twoKeys.commandV];
+    twoKeys.ctrlC, twoKeys.commandC, twoKeys.ctrlV, twoKeys.commandV,
+    twoKeys.ctrlD, twoKeys.commandD];
 
   React.useEffect(() => {
     hotkeys.unbind(keys.join(), hotkeys.getScope());
@@ -193,10 +195,30 @@ const Home = observer(() => {
           pasteElement();
           break;
         }
+        case twoKeys.ctrlD:
+        case twoKeys.commandD: {
+          event.preventDefault();
+          if (!event.target.classList.contains('popcorn-element')) {
+            return null;
+          }
+
+          if (activeElementId) {
+            const selectedItem = getElementById(activeElementId);
+            addElement({
+              ...selectedItem.popcornOptions,
+              type: selectedItem.type,
+              track: null,
+              blendMode: null,
+              opacity: null,
+              id: null,
+            });
+          }
+          break;
+        }
         default: return null;
       }
     });
-  }, [activeElementId, activeRow, timeOnClick]);
+  }, [activeElementId]);
 
   const currentElement = useMemo(() => {
     if (retarget) {
