@@ -9,6 +9,8 @@ import PersonalizeButton from '../../../common/personalization/PersonalizeButton
 
 import { addToken, wrapTokens, wrapSvgTokens } from '../../../../lib/utils/tokens-helper';
 import { TOKEN_FORMATS } from '../../../../lib/constants/tokens';
+import { showInfo } from '../../../../lib/services/alertService';
+import { MAX_LENGTH_TEXT_MASK } from '../../../../lib/constants/text-info';
 
 const Basic = observer(({ options, element, fields, onChange }) => {
   const {
@@ -19,8 +21,17 @@ const Basic = observer(({ options, element, fields, onChange }) => {
     htmlText,
   } = options;
 
+  const isMaxLength = (str) => {
+    const textWithoutCurlyLength = str.replace(/{{|}}/gi, '').length;
+    return textWithoutCurlyLength >= 60;
+  };
+
   const onAddTextToken = useCallback((token) => {
     const result = addToken(text, token, caretOffset);
+    if (isMaxLength(result)) {
+      showInfo(MAX_LENGTH_TEXT_MASK.text);
+      return;
+    }
     onChange({ text: result, htmlText: wrapSvgTokens(result) });
   }, [text, caretOffset, onChange]);
 
@@ -33,6 +44,14 @@ const Basic = observer(({ options, element, fields, onChange }) => {
       return fields.htmlText.default;
     }
   }, [htmlText, text, fields]);
+
+  const handleChange = (value, otherOptions) => {
+    if (isMaxLength(otherOptions.text)) {
+      showInfo(MAX_LENGTH_TEXT_MASK.text);
+      return;
+    }
+    onChange(value, otherOptions);
+  };
 
   return (
     <Fragment>
@@ -58,7 +77,7 @@ const Basic = observer(({ options, element, fields, onChange }) => {
           inputClassName="input-text-area"
           value={textToRender}
           {...fields.htmlText}
-          onChange={onChange}
+          onChange={handleChange}
           updateCaret={(value) => onChange({ caretOffset: value })}
           tokenType={TOKEN_FORMATS.SVG}
         />
