@@ -17,7 +17,6 @@ const PersonalizationModal = observer((props) => {
   const tokensArr = elementType && elementType === POPCORN_ELEMENT_TYPES.IMAGE
     ? imgTokens
     : tokens;
-
   return (
     <Personalization
       closeModal={handleClose}
