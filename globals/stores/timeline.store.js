@@ -128,8 +128,12 @@ export default class TimelineStore {
           }
 
           if (j === 0) {
-            copiedItem.popcornOptions.start = this.timeOnClick + difference;
-            copiedItem.popcornOptions.end = this.timeOnClick + itemDuration + difference;
+            let newStart = this.timeOnClick + difference;
+            if (newStart < 0) {
+              newStart = 0;
+            }
+            copiedItem.popcornOptions.start = newStart;
+            copiedItem.popcornOptions.end = newStart + itemDuration;
           } else {
             copiedItem.popcornOptions.start = newItems[order][0].popcornOptions.end
               + (copiedItem.popcornOptions.start - firstItemEndOnLayer);
