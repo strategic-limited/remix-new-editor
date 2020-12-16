@@ -285,9 +285,10 @@ const GoogleTextToSpeech = observer(() => {
   };
 
   useEffect(() => quantify(), []);
-  useEffect(() => {
-    changeAndPlay(state.language, state.voice);
-  }, [state.voice, state.isPro]);
+  // todo uncomment it after adding preview
+  // useEffect(() => {
+  //   changeAndPlay(state.language, state.voice);
+  // }, [state.voice, state.isPro]);
 
   const onVoiceSelect = value => {
     dispatch({ type: ACTION_TYPES.SET_VOICE, value });
