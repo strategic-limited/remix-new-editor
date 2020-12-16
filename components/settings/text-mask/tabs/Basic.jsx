@@ -21,10 +21,7 @@ const Basic = observer(({ options, element, fields, onChange }) => {
     htmlText,
   } = options;
 
-  const isMaxLength = (str) => {
-    const textWithoutCurlyLength = str.replace(/{{|}}/gi, '').length;
-    return textWithoutCurlyLength >= 60;
-  };
+  const isMaxLength = (str) => str.replace(/{{|}}/gi, '').length >= 60;
 
   const onAddTextToken = useCallback((token) => {
     const result = addToken(text, token, caretOffset);
