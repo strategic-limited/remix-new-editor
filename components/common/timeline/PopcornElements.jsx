@@ -9,7 +9,7 @@ import classnames from 'classnames';
 import useProjectStore from '../../hooks/useProjectStore';
 import useTimelineStore from '../../hooks/useTimelineStore';
 import { ASSET_TYPES } from '../../../lib/constants/media';
-import { FRACTIONAL_NUMBER, SANTISECOND } from '../../../lib/constants/project';
+import { FRACTIONAL_NUMBER, SANTISECOND, ONE_SECOND } from '../../../lib/constants/project';
 import { MIN_DURATION, POPCORN_ELEMENT_TYPES, SEQUENCER } from '../../../lib/constants/popcorn';
 import { NONE_CLASS } from '../../../lib/constants/animations';
 import { DEFAULT_SETTINGS } from '../../../lib/constants/settings';
@@ -165,19 +165,19 @@ const PopcornElements = observer(({
     let maxDuration = null;
 
     if (type === SEQUENCER) {
-      maxDuration = duration * 1000;
+      maxDuration = duration * ONE_SECOND;
     }
 
     const x = start * SANTISECOND;
     const w = (getEnd(end, animation, outDuration) - start) * SANTISECOND;
     const layer = layers.find(item => item.id === element.track);
-    const timeStart = moment(startDate.diff(0) + start * 1000);
-    let timeEnd = moment(startDate.diff(0) + end * 1000);
+    const timeStart = moment(startDate.diff(0) + start * ONE_SECOND);
+    let timeEnd = moment(startDate.diff(0) + end * ONE_SECOND);
 
     if (animation?.out?.duration) {
-      timeEnd = moment(timeEnd.diff(0) + animation.out.duration * 1000);
+      timeEnd = moment(timeEnd.diff(0) + animation.out.duration * ONE_SECOND);
     } else if (type === POPCORN_ELEMENT_TYPES.JSON_ANIMATION) {
-      timeEnd = moment(timeEnd.diff(0) + LOWER_THIRDS_END_DURATION * 1000);
+      timeEnd = moment(timeEnd.diff(0) + LOWER_THIRDS_END_DURATION * ONE_SECOND);
     }
 
     return {
@@ -197,7 +197,7 @@ const PopcornElements = observer(({
       maxDuration,
       layer,
       dimensions,
-      minDuration: (MIN_DURATION + getExtraDuration(animation, outDuration)) * 1000,
+      minDuration: (MIN_DURATION + getExtraDuration(animation, outDuration)) * ONE_SECOND,
       isResizable: type !== POPCORN_ELEMENT_TYPES.JSON_TRANSITION
         && kind !== ASSET_TYPES.PERSONALIZED_VOICE
         && type !== POPCORN_ELEMENT_TYPES.VIDEO_TRANSITION,
@@ -234,7 +234,7 @@ const PopcornElements = observer(({
   }, [layers]);
 
   const changeTimelineDuration = value => {
-    changeDuration(value.diff(startDate) / 1000);
+    changeDuration(value.diff(startDate) / ONE_SECOND);
   };
 
   const handleRowClick = (e, rowIndex, currentTime) => {
@@ -242,7 +242,7 @@ const PopcornElements = observer(({
     releaseElement();
     setTimelineSelectedItems([]);
     setActiveRow(row);
-    setTimeOnClick(currentTime.diff(startDate) / 1000);
+    setTimeOnClick(currentTime.diff(startDate) / ONE_SECOND);
     setContextMenu({ isOpen: false });
   };
 
@@ -261,7 +261,7 @@ const PopcornElements = observer(({
     }
 
     setActiveRow(row);
-    setTimeOnClick(currentTime.diff(startDate) / 1000);
+    setTimeOnClick(currentTime.diff(startDate) / ONE_SECOND);
     setContextMenu({ posX, posY, isClickOnRow: true, buttons, isOpen: true });
   };
 
@@ -327,14 +327,16 @@ const PopcornElements = observer(({
           }
           if (item.isUpdatedStartEnd) {
             needUpdateStartEnd = true;
-            start = item.start.diff(startDate) / 1000;
+            start = item.start.diff(startDate) / ONE_SECOND;
 
             if (item.animation?.out?.duration) {
-              end = (item.end.diff(startDate) - item.animation?.out?.duration * 1000) / 1000;
+              end = (item.end.diff(startDate) - item.animation?.out?.duration * ONE_SECOND)
+                / ONE_SECOND;
             } else if (item.type === POPCORN_ELEMENT_TYPES.JSON_ANIMATION) {
-              end = (item.end.diff(startDate) - LOWER_THIRDS_END_DURATION * 1000) / 1000;
+              end = (item.end.diff(startDate) - LOWER_THIRDS_END_DURATION * ONE_SECOND)
+                / ONE_SECOND;
             } else {
-              end = item.end.diff(startDate) / 1000;
+              end = item.end.diff(startDate) / ONE_SECOND;
             }
           }
 
