@@ -152,11 +152,13 @@ const Home = observer(() => {
     projectData,
     setIsRedirect,
     isRedirect,
+    createCombinedItem,
   } = projectStore;
 
   hotkeys.filter = () => true;
   const keys = [twoKeys.ctrlS, twoKeys.ctrlZ, twoKeys.ctrlY, twoKeys.ctrlD,
-    twoKeys.commandS, twoKeys.commandZ, twoKeys.commandY, twoKeys.commandD];
+    twoKeys.commandS, twoKeys.commandZ, twoKeys.commandY, twoKeys.commandD,
+    twoKeys.ctrlO, twoKeys.commandO];
 
   React.useEffect(() => {
     hotkeys.unbind(keys.join(), hotkeys.getScope());
@@ -215,7 +217,25 @@ const Home = observer(() => {
           }
           break;
         }
+        case twoKeys.ctrlO:
+        case twoKeys.commandO: {
+          event.preventDefault();
+          createCombinedItem();
+          break;
+        }
         default: return null;
+      }
+    });
+
+    hotkeys('*', { keyup: true }, event => {
+      if (hotkeys.ctrl && event.type === 'keyup') {
+        const videoContainer = document.getElementById('video-container');
+        const canvasItems = videoContainer ? videoContainer.querySelectorAll('.canvas-multiselected-item') : null;
+        if (canvasItems) {
+          canvasItems.forEach(el => {
+            el.style.pointerEvents = 'auto';
+          });
+        }
       }
     });
   }, [activeElementId]);

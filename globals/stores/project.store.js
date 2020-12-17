@@ -97,7 +97,14 @@ export default class ProjectStore extends BaseStore {
           this.popcorn.on('play', () => {
             this.isPlayed = true;
           });
-          emitter.on(emitterActions.SELECT, id => {
+          emitter.on(emitterActions.SELECT, data => {
+            let id = data;
+            let isCtrlKey = false;
+            if (typeof data === 'object') {
+              id = data.id;
+              isCtrlKey = data.isCtrlKey;
+            }
+
             if (id) {
               const element = this.getElementById(id);
               if (element) {
@@ -105,6 +112,10 @@ export default class ProjectStore extends BaseStore {
                 const currentTime = this.time / SANTISECOND;
                 if (currentTime < popcornOptions.start || currentTime > popcornOptions.end) {
                   this.updateTime(popcornOptions.start * SANTISECOND);
+                }
+
+                if (isCtrlKey) {
+                  this.combinedItems.push(id);
                 }
 
                 if (this.activeElementId !== id) {
@@ -218,6 +229,8 @@ export default class ProjectStore extends BaseStore {
 
   @observable timelineSelectedItems = [];
 
+  @observable combinedItems = [];
+
   @observable pluginDefaults = {
     [POPCORN_ELEMENT_TYPES.TEXT]: {},
     [POPCORN_ELEMENT_TYPES.IMAGE]: {},
@@ -301,7 +314,7 @@ export default class ProjectStore extends BaseStore {
     const { track, type } = item || {};
     const options = this.pluginDefaults && this.pluginDefaults[type]
       ? { ...this.pluginDefaults[type].popcornOptions } || {} : {};
-    options.start = item.start || (Math.ceil(this.time) / SANTISECOND);
+    options.start = item.start !== undefined ? item.start : (Math.ceil(this.time) / SANTISECOND);
     const duration = item.duration || DEFAULT_DURATION;
     options.end = item.end || (options.start + duration);
     options.id = `0.${this.generateUid()}`;
@@ -2065,5 +2078,68 @@ export default class ProjectStore extends BaseStore {
     }
 
     return elementsForUpdate;
+  };
+
+  @action
+  createCombinedItem = () => {
+    if (this.combinedItems.length < 2) {
+      return;
+    }
+
+    const items = {};
+    let start = null;
+    let end = null;
+    let top = null;
+    let left = null;
+    let width = null;
+
+    this.combinedItems.forEach(id => {
+      const item = this.getElementById(id);
+      item.popcornOptions.blendMode = 'normal';
+      item.opacity = 100;
+
+      if (item.popcornOptions.start < start || !start) {
+        start = item.popcornOptions.start;
+      }
+
+      if (item.popcornOptions.end > end || !end) {
+        end = item.popcornOptions.end;
+      }
+
+      if (item.popcornOptions.top && (item.popcornOptions.top < top || !top)) {
+        top = item.popcornOptions.top;
+      }
+
+      if (item.popcornOptions.left && (item.popcornOptions.left < left || !left)) {
+        left = item.popcornOptions.left;
+      }
+
+      if (item.popcornOptions.width && (item.popcornOptions.width > width || !width)) {
+        width = item.popcornOptions.width;
+      }
+
+      if (!items[item.type]) {
+        items[item.type] = [];
+      }
+      items[item.type].push(item);
+    });
+
+    this.combinedItems.forEach(id => {
+      this.removeElement(id);
+    });
+
+    this.combinedItems = [];
+
+    const options = {
+      type: 'combined',
+      start,
+      end,
+      top,
+      left,
+      width,
+      items,
+    };
+
+    this.addElement(options);
   };
 }
