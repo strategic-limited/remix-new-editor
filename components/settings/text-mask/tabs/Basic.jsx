@@ -4,15 +4,16 @@ import { observer } from 'mobx-react';
 import PropTypes from '../../../../lib/PropTypes';
 
 import FieldBuilder from '../../../form/FieldBuilder';
+import withValidation from '../../../hoc/withValidation';
 
 import PersonalizeButton from '../../../common/personalization/PersonalizeButton';
 
 import { addToken, wrapTokens, wrapSvgTokens } from '../../../../lib/utils/tokens-helper';
 import { TOKEN_FORMATS } from '../../../../lib/constants/tokens';
-import { showInfo } from '../../../../lib/services/alertService';
 import { MAX_LENGTH_TEXT_MASK } from '../../../../lib/constants/text-info';
+import { TYPES } from '../../../../lib/constants/validator';
 
-const Basic = observer(({ options, element, fields, onChange }) => {
+const Basic = observer(({ options, element, fields, onChange, checkValue }) => {
   const {
     start,
     end,
@@ -21,14 +22,10 @@ const Basic = observer(({ options, element, fields, onChange }) => {
     htmlText,
   } = options;
 
-  const isMaxLength = (str) => str.replace(/{{|}}/gi, '').length >= 60;
-
   const onAddTextToken = useCallback((token) => {
     const result = addToken(text, token, caretOffset);
-    if (isMaxLength(result)) {
-      showInfo(MAX_LENGTH_TEXT_MASK.text);
-      return;
-    }
+    checkValue(result,
+      { isRequired: true, type: TYPES.MAX_LENGTH_VALID, message: MAX_LENGTH_TEXT_MASK.text });
     onChange({ text: result, htmlText: wrapSvgTokens(result) });
   }, [text, caretOffset, onChange]);
 
@@ -43,10 +40,8 @@ const Basic = observer(({ options, element, fields, onChange }) => {
   }, [htmlText, text, fields]);
 
   const handleChange = (value, otherOptions) => {
-    if (isMaxLength(otherOptions.text)) {
-      showInfo(MAX_LENGTH_TEXT_MASK.text);
-      return;
-    }
+    checkValue(otherOptions.text,
+      { isRequired: true, type: TYPES.MAX_LENGTH_VALID, message: MAX_LENGTH_TEXT_MASK.text });
     onChange(value, otherOptions);
   };
 
@@ -96,7 +91,8 @@ Basic.propTypes = {
     end: PropTypes.shape({}),
     text: PropTypes.shape({}),
     htmlText: PropTypes.shape({}),
+    checkValue: PropTypes.func.isRequired,
   }),
 };
 
-export default Basic;
+export default withValidation(Basic);
