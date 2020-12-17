@@ -86,12 +86,12 @@ Basic.propTypes = {
     htmlText: PropTypes.string,
   }),
   onChange: PropTypes.func.isRequired,
+  checkValue: PropTypes.func.isRequired,
   fields: PropTypes.shape({
     start: PropTypes.shape({}),
     end: PropTypes.shape({}),
     text: PropTypes.shape({}),
     htmlText: PropTypes.shape({}),
-    checkValue: PropTypes.func.isRequired,
   }),
 };
 
