@@ -2092,6 +2092,7 @@ export default class ProjectStore extends BaseStore {
     let top = null;
     let left = null;
     let width = null;
+    let height = null;
 
     this.combinedItems.forEach(id => {
       const item = this.getElementById(id);
@@ -2118,6 +2119,10 @@ export default class ProjectStore extends BaseStore {
         width = item.popcornOptions.width;
       }
 
+      if (item.popcornOptions.height && (item.popcornOptions.height > height || !height)) {
+        height = item.popcornOptions.height;
+      }
+
       if (!items[item.type]) {
         items[item.type] = [];
       }
@@ -2137,6 +2142,7 @@ export default class ProjectStore extends BaseStore {
       top,
       left,
       width,
+      height,
       items,
     };
 
