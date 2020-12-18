@@ -25,7 +25,7 @@ const Basic = observer(({ options, element, fields, onChange, checkValue }) => {
   const onAddTextToken = useCallback((token) => {
     const result = addToken(text, token, caretOffset);
     checkValue(result,
-      { isRequired: true, type: TYPES.MAX_LENGTH_VALID, message: MAX_LENGTH_TEXT_MASK.text });
+      { type: TYPES.MAX_LENGTH_VALID, message: MAX_LENGTH_TEXT_MASK.text });
     onChange({ text: result, htmlText: wrapSvgTokens(result) });
   }, [text, caretOffset, onChange]);
 
