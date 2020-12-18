@@ -10,7 +10,7 @@ const withValidation = (WrappedComponent) => (props) => {
   const [error, setError] = React.useState(null);
 
   const checkValue = (value, options = {}) => {
-    const { type = null, isRequired = false, message } = options;
+    const { type = null, isRequired = false } = options;
     if (isRequired) {
       const e = required(value);
       if (e) {
@@ -19,7 +19,7 @@ const withValidation = (WrappedComponent) => (props) => {
       }
     }
     if (type) {
-      const e = VALIDATORS.default[type]({ value, message });
+      const e = VALIDATORS.default[type]({ value });
       if (e) {
         setError(e);
         return e;
