@@ -15,7 +15,6 @@ const SnackBar = (
     contentClassName,
     autoHideDuration,
     autoClose,
-    hideCross,
   }) => (
     <Snackbar
       open={!!message}
@@ -27,10 +26,10 @@ const SnackBar = (
         'aria-describedby': 'snackbar-fab-message-id',
         className: classnames('snackbar-content', contentClassName),
       }}
-      action={!hideCross && (
-        <Button color="inherit" size="small" onClick={handleClose}>
+      action={(
+        <Button className={`${contentClassName}-btn`} color="inherit" size="small" onClick={handleClose}>
           <SVGInline
-            className="icon-button"
+            className={classnames('icon-button', className)}
             svg={closeIcon}
             cleanup={['title']}
           />
@@ -48,13 +47,11 @@ SnackBar.propTypes = {
   contentClassName: PropTypes.string,
   autoHideDuration: PropTypes.number,
   autoClose: PropTypes.bool,
-  hideCross: PropTypes.bool,
 };
 
 SnackBar.defaultProps = {
   autoHideDuration: 4000,
   autoClose: false,
-  hideCross: false,
 };
 
 export default SnackBar;

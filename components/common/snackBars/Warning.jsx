@@ -1,4 +1,5 @@
 import React from 'react';
+import classnames from 'classnames';
 import { observer } from 'mobx-react';
 
 import PropTypes from '../../../lib/PropTypes';
@@ -7,29 +8,34 @@ import useProjectStore from '../../hooks/useProjectStore';
 
 import SnackBar from './SnackBar';
 
-const Warning = observer(({ message, autoHideDuration, autoClose, handleClose, hideCross }) => {
+const Warning = observer((
+  {
+    message,
+    autoHideDuration,
+    autoClose,
+    handleClose,
+    contentClassName,
+    className,
+  }) => {
   const { showWarning } = useProjectStore();
-  const toShowWarning = () => showWarning();
 
   return (
     <SnackBar
       message={message}
-      handleClose={handleClose || toShowWarning}
-      contentClassName="warning-snackbar-content"
-      className="warning-snackbar"
+      handleClose={handleClose || showWarning}
+      contentClassName={classnames('warning-snackbar-content', contentClassName)}
+      className={classnames('warning-snackbar', className)}
       autoClose={autoClose}
       autoHideDuration={autoHideDuration}
-      hideCross={hideCross}
     />
   );
 });
-
 Warning.propTypes = {
   message: PropTypes.string,
   autoHideDuration: PropTypes.number,
   autoClose: PropTypes.bool,
   handleClose: PropTypes.func,
-  hideCross: PropTypes.bool,
+  className: PropTypes.string,
 };
 
 export default Warning;

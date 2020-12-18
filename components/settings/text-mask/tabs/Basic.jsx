@@ -4,7 +4,7 @@ import { observer } from 'mobx-react';
 import PropTypes from '../../../../lib/PropTypes';
 
 import FieldBuilder from '../../../form/FieldBuilder';
-import withValidation from '../../../hoc/withValidation';
+import withWarning from '../../../hoc/withWarning';
 
 import PersonalizeButton from '../../../common/personalization/PersonalizeButton';
 
@@ -41,7 +41,7 @@ const Basic = observer(({ options, element, fields, onChange, checkValue }) => {
 
   const handleChange = (value, otherOptions) => {
     checkValue(otherOptions.text,
-      { isRequired: true, type: TYPES.MAX_LENGTH_VALID, message: MAX_LENGTH_TEXT_MASK.text });
+      { type: TYPES.MAX_LENGTH_VALID, message: MAX_LENGTH_TEXT_MASK.text });
     onChange(value, otherOptions);
   };
 
@@ -95,4 +95,4 @@ Basic.propTypes = {
   }),
 };
 
-export default withValidation(Basic);
+export default withWarning(Basic);
