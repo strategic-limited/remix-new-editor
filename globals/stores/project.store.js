@@ -12,6 +12,19 @@ import { ASSET_TYPES } from '../../lib/constants/media';
 import { GOOGLE_MAP_VALUES } from '../../lib/constants/googleMap';
 import preRemixVoice from '../../lib/constants/preRemixVoice';
 import { PRE_REMIX_VOICE_MODAL } from '../../lib/constants/modals';
+import {
+  DEFAULT_WIDTH as jsonDefaultWidth,
+  DEFAULT_HEIGHT as jsonDefaultHeight,
+  DEFAULT_TOP as jsonDefaultTop,
+  DEFAULT_LEFT as jsonDefaultLeft,
+} from '../../lib/constants/settings/json-animation';
+
+import {
+  DEFAULT_WIDTH as textDefaultWidth,
+  DEFAULT_HEIGHT as textDefaultHeight,
+  DEFAULT_TOP as textDefaultTop,
+  DEFAULT_LEFT as textDefaultLeft,
+} from '../../lib/constants/settings/text';
 
 import {
   SEQUENCER,
@@ -390,6 +403,20 @@ export default class ProjectStore extends BaseStore {
       case POPCORN_ELEMENT_TYPES.IMAGE: {
         options.src = item.src;
         options.fill = false;
+        break;
+      }
+      case POPCORN_ELEMENT_TYPES.TEXT: {
+        options.width = item.width !== undefined ? item.width : textDefaultWidth;
+        options.height = item.height !== undefined ? item.height : textDefaultHeight;
+        options.top = item.top !== undefined ? item.top : textDefaultTop;
+        options.left = item.left !== undefined ? item.left : textDefaultLeft;
+        break;
+      }
+      case POPCORN_ELEMENT_TYPES.JSON_ANIMATION: {
+        options.width = item.width !== undefined ? item.width : jsonDefaultWidth;
+        options.height = item.height !== undefined ? item.height : jsonDefaultHeight;
+        options.top = item.top !== undefined ? item.top : jsonDefaultTop;
+        options.left = item.left !== undefined ? item.left : jsonDefaultLeft;
         break;
       }
       default:
@@ -2087,6 +2114,15 @@ export default class ProjectStore extends BaseStore {
     }
 
     const items = {};
+
+    let heightAfterMinTop = null;
+    let maxTop = null;
+    let heightAfterMaxTop = null;
+
+    let widthtAfterMinLeft = null;
+    let maxLeft = null;
+    let widthAfterMaxLeft = null;
+
     let start = null;
     let end = null;
     let top = null;
@@ -2095,38 +2131,93 @@ export default class ProjectStore extends BaseStore {
     let height = null;
 
     this.combinedItems.forEach(id => {
-      const item = this.getElementById(id);
-      item.popcornOptions.blendMode = 'normal';
+      const { type } = this.getElementById(id);
+      const item = this.popcorn.getTrackEvent(id);
+      item.blendMode = 'normal';
       item.opacity = 100;
+      item.type = type;
 
-      if (item.popcornOptions.start < start || !start) {
-        start = item.popcornOptions.start;
+      if (type === POPCORN_ELEMENT_TYPES.JSON_ANIMATION) {
+        item.zindex = 1;
+      } else {
+        item.zindex = 2;
       }
 
-      if (item.popcornOptions.end > end || !end) {
-        end = item.popcornOptions.end;
+      if (item.start < start || !start) {
+        start = item.start;
       }
 
-      if (item.popcornOptions.top && (item.popcornOptions.top < top || !top)) {
-        top = item.popcornOptions.top;
+      if (item.end > end || !end) {
+        end = item.end;
       }
 
-      if (item.popcornOptions.left && (item.popcornOptions.left < left || !left)) {
-        left = item.popcornOptions.left;
+      if (item.top !== undefined && (item.top < top || top === null)) {
+        top = item.top;
+        heightAfterMinTop = item.height;
       }
 
-      if (item.popcornOptions.width && (item.popcornOptions.width > width || !width)) {
-        width = item.popcornOptions.width;
+      if (item.top !== undefined && (item.top > maxTop || maxTop === null)) {
+        maxTop = item.top;
+        heightAfterMaxTop = item.height;
       }
 
-      if (item.popcornOptions.height && (item.popcornOptions.height > height || !height)) {
-        height = item.popcornOptions.height;
+      if (item.left !== undefined && (item.left < left || left === null)) {
+        left = item.left;
+        widthtAfterMinLeft = item.width;
+      }
+
+      if (item.left !== undefined && (item.left > maxLeft || maxLeft === null)) {
+        maxLeft = item.left;
+        widthAfterMaxLeft = item.width;
       }
 
       if (!items[item.type]) {
         items[item.type] = [];
       }
+
       items[item.type].push(item);
+    });
+
+    if (heightAfterMinTop > ((maxTop - top) + heightAfterMaxTop)) {
+      height = heightAfterMinTop;
+    } else {
+      height = (maxTop - top) + heightAfterMaxTop;
+    }
+
+    if (widthtAfterMinLeft > ((maxLeft - left) + widthAfterMaxLeft)) {
+      width = widthtAfterMinLeft;
+    } else {
+      width = (maxLeft - left) + widthAfterMaxLeft;
+    }
+
+    Object.keys(items).forEach(key => {
+      items[key].forEach(item => {
+        const videoContainerWidth = document.querySelector('.video-container').offsetWidth;
+        const videoContainerHeight = document.querySelector('.video-container').offsetHeight;
+
+        const newBlockWidthInPx = (videoContainerWidth / 100) * width;
+        const itemWidthInPx = (videoContainerWidth / 100) * item.width;
+        const newWidth = (itemWidthInPx / newBlockWidthInPx) * 100;
+
+        const newBlockHeightInPx = (videoContainerHeight / 100) * height;
+        const itemHeightInPx = (videoContainerHeight / 100) * item.height;
+        const newHeight = (itemHeightInPx / newBlockHeightInPx) * 100;
+
+        const newBlockTopInPx = (videoContainerHeight / 100) * top;
+        const itemTopInPx = (videoContainerHeight / 100) * item.top;
+        const topDifference = itemTopInPx - newBlockTopInPx;
+        const newTop = (topDifference / newBlockHeightInPx) * 100;
+
+        const newBlockLeftInPx = (videoContainerWidth / 100) * left;
+        const itemLeftInPx = (videoContainerWidth / 100) * item.left;
+        const leftDifference = itemLeftInPx - newBlockLeftInPx;
+        const newLeft = (leftDifference / newBlockWidthInPx) * 100;
+
+        item.width = newWidth;
+        item.height = newHeight;
+        item.top = newTop;
+        item.left = newLeft;
+      });
     });
 
     this.combinedItems.forEach(id => {
