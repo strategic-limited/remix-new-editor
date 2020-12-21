@@ -1404,45 +1404,43 @@ export default class ProjectStore extends BaseStore {
     this.redoStore = [];
     this.isLoading = true;
 
-    let lastEvent = null;
+    let lastEnd = null;
     this.elements.forEach(el => {
-      if (!lastEvent || el.popcornOptions.end > lastEvent.popcornOptions.end) {
-        lastEvent = el;
+      let eventEnd = el.popcornOptions.end;
+      switch (el.type) {
+        case POPCORN_ELEMENT_TYPES.TEXT:
+        case POPCORN_ELEMENT_TYPES.IMAGE:
+          if (el.popcornOptions.animation
+            && el.popcornOptions.animation.out
+            && el.popcornOptions.animation.out.duration) {
+            eventEnd = el.popcornOptions.end
+              + el.popcornOptions.animation.out.duration;
+          } else {
+            eventEnd = el.popcornOptions.end;
+          }
+          break;
+        case POPCORN_ELEMENT_TYPES.JSON_ANIMATION:
+          if (el.popcornOptions.outDuration) {
+            eventEnd = el.popcornOptions.end + el.popcornOptions.outDuration;
+          } else {
+            eventEnd = el.popcornOptions.end;
+          }
+          break;
+        default:
+          eventEnd = el.popcornOptions.end;
+      }
+
+      if (!lastEnd || eventEnd > lastEnd) {
+        lastEnd = eventEnd;
       }
     });
 
     // crop video
-    if (lastEvent) {
-      let eventEnd = 0;
-      switch (lastEvent.type) {
-        case POPCORN_ELEMENT_TYPES.TEXT:
-        case POPCORN_ELEMENT_TYPES.IMAGE:
-          if (lastEvent.popcornOptions.animation
-            && lastEvent.popcornOptions.animation.out
-            && lastEvent.popcornOptions.animation.out.duration) {
-            eventEnd = lastEvent.popcornOptions.end
-              + lastEvent.popcornOptions.animation.out.duration;
-          } else {
-            eventEnd = lastEvent.popcornOptions.end;
-          }
-          break;
-        case POPCORN_ELEMENT_TYPES.JSON_ANIMATION:
-          if (lastEvent.popcornOptions.outDuration) {
-            eventEnd = lastEvent.popcornOptions.end + lastEvent.popcornOptions.outDuration;
-          } else {
-            eventEnd = lastEvent.popcornOptions.end;
-          }
-          break;
-        default:
-          eventEnd = lastEvent.popcornOptions.end;
-      }
-
-      if (eventEnd !== this.popcorn.duration()) {
-        this.projectData.media[0].url = `#t=,${eventEnd}`;
-        this.projectData.media[0].duration = eventEnd;
-        this.duration = eventEnd * SANTISECOND;
-        this.setPopcorn();
-      }
+    if (lastEnd && lastEnd !== this.popcorn.duration()) {
+      this.projectData.media[0].url = `#t=,${lastEnd}`;
+      this.projectData.media[0].duration = lastEnd;
+      this.duration = lastEnd * SANTISECOND;
+      this.setPopcorn();
     } else {
       this.projectData.media[0].url = `#t=,${30}`;
       this.projectData.media[0].duration = 30;
