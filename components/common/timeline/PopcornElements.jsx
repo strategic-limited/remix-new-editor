@@ -238,7 +238,7 @@ const PopcornElements = observer(({
         changes.e.stopPropagation();
         const newSelection = timelineSelectedItems.slice();
         const idx = timelineSelectedItems.indexOf(changes.item.id);
-        if (changes.e.ctrlKey) {
+        if (changes.e.ctrlKey || changes.e.shiftKey || changes.e.metaKey) {
           if (idx >= 0) {
             if (activeElementId !== changes.item.id) {
               selectItem(changes.e, changes.item.i);
