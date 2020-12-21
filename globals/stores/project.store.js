@@ -2109,7 +2109,7 @@ export default class ProjectStore extends BaseStore {
 
   @action
   createCombinedItem = () => {
-    if (this.combinedItems.length < 2) {
+    if (this.combinedItems.length < 1) {
       return;
     }
 
@@ -2212,6 +2212,13 @@ export default class ProjectStore extends BaseStore {
         const itemLeftInPx = (videoContainerWidth / 100) * item.left;
         const leftDifference = itemLeftInPx - newBlockLeftInPx;
         const newLeft = (leftDifference / newBlockWidthInPx) * 100;
+
+        // eslint-disable-next-line no-underscore-dangle
+        const newContainerClasses = item._container.className.split(' ')
+          .filter(classEl => classEl !== 'active' && classEl !== 'on' && classEl !== 'canvas-multiselected-item').join(' ');
+
+        // eslint-disable-next-line no-underscore-dangle
+        item._container.className = newContainerClasses;
 
         item.width = newWidth;
         item.height = newHeight;
