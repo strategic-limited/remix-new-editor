@@ -4,7 +4,6 @@ import { observer } from 'mobx-react';
 import PropTypes from '../../../../lib/PropTypes';
 
 import FieldBuilder from '../../../form/FieldBuilder';
-import withWarning from '../../../hoc/withWarning';
 
 import PersonalizeButton from '../../../common/personalization/PersonalizeButton';
 
@@ -12,6 +11,7 @@ import { addToken, wrapTokens, wrapSvgTokens } from '../../../../lib/utils/token
 import { TOKEN_FORMATS } from '../../../../lib/constants/tokens';
 import { MAX_LENGTH_TEXT_MASK } from '../../../../lib/constants/text-info';
 import { TYPES } from '../../../../lib/constants/validator';
+import withWarning from '../../../hoc/withWarning';
 
 const Basic = observer(({ options, element, fields, onChange, checkValue }) => {
   const {
@@ -25,7 +25,7 @@ const Basic = observer(({ options, element, fields, onChange, checkValue }) => {
   const onAddTextToken = useCallback((token) => {
     const result = addToken(text, token, caretOffset);
     checkValue(result,
-      { type: TYPES.MAX_TEXT_LENGTH, message: MAX_LENGTH_TEXT_MASK.text });
+      { type: TYPES.MAX_TEXT_LENGTH, text: MAX_LENGTH_TEXT_MASK.text });
     onChange({ text: result, htmlText: wrapSvgTokens(result) });
   }, [text, caretOffset, onChange]);
 
@@ -41,7 +41,7 @@ const Basic = observer(({ options, element, fields, onChange, checkValue }) => {
 
   const handleChange = (value, otherOptions) => {
     checkValue(otherOptions.text,
-      { type: TYPES.MAX_TEXT_LENGTH, message: MAX_LENGTH_TEXT_MASK.text });
+      { type: TYPES.MAX_TEXT_LENGTH, text: MAX_LENGTH_TEXT_MASK.text });
     onChange(value, otherOptions);
   };
 

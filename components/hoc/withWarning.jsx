@@ -1,40 +1,22 @@
 import * as React from 'react';
 
-import Warning from '../common/snackBars/Warning';
-
-import * as VALIDATORS from '../../lib/validators';
+import ValidationComponent from './ValidationComponent';
 
 const withWarning = (WrappedComponent) => (props) => {
-  const [error, setError] = React.useState(null);
-
-  const checkValue = (value, options = {}) => {
-    const { type = null, message } = options;
-    if (type) {
-      const e = VALIDATORS.default[type]({ value, message });
-      if (e) {
-        setError(e);
-        return e;
-      }
-    }
-  };
+  const [message, setMessage] = React.useState(null);
 
   return (
     <React.Fragment>
-      <WrappedComponent
+      <ValidationComponent
         {...props}
-        checkValue={checkValue}
-        setError={(err) => {
-          setError(err);
-        }}
-      />
-      <Warning
-        contentClassName="txt-mask-warning"
-        className="warning-cross"
-        message={error}
-        handleClose={() => setError(null)}
-        {...props}
+        checkType="warning"
+        message={message}
+        setMessage={setMessage}
+        wrappedComponent={WrappedComponent}
         autoHideDuration={6000}
         autoClose
+        contentClassName="txt-warning"
+        className="warning-cross"
       />
     </React.Fragment>
   );

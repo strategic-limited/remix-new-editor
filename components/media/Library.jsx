@@ -39,7 +39,7 @@ import useMultiSelectStore from '../hooks/useMultiSelectStore';
 // import AudioControls from '../common/library/AudioControls';
 // import DropPasteInput from './DropPasteInput';
 
-import withModal from '../hoc/withValidation';
+import withModal from '../hoc/withError';
 import Is360 from '../settings/video-settings/components/Is360';
 // import LibraryVoiceFilter from '../common/library/LibraryVoiceFilter';
 // import FormTextField from '../form/FormTextField';

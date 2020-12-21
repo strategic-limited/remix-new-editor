@@ -21,10 +21,10 @@ import {
 import useUIStore from '../../../hooks/useUIStore';
 import useModalStore from '../../../hooks/useModalStore';
 import { TYPES } from '../../../../lib/constants/validator';
-import withValidation from '../../../hoc/withValidation';
 import { ASSET_TYPES } from '../../../../lib/constants/media';
 import useMediaStore from '../../../hooks/useMediaStore';
 import useProjectStore from '../../../hooks/useProjectStore';
+import withError from '../../../hoc/withError';
 
 const StylesTab = observer((options) => {
   const {
@@ -432,4 +432,4 @@ StylesTab.propTypes = {
   }).isRequired,
 };
 
-export default withValidation(StylesTab);
+export default withError(StylesTab);
