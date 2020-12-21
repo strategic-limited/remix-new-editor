@@ -12,6 +12,7 @@ import { ASSET_TYPES } from '../../lib/constants/media';
 import { GOOGLE_MAP_VALUES } from '../../lib/constants/googleMap';
 import preRemixVoice from '../../lib/constants/preRemixVoice';
 import { PRE_REMIX_VOICE_MODAL } from '../../lib/constants/modals';
+import { JSON_ANIMATION_OUT_DURATION } from '../../lib/constants/settings/json-animation';
 
 import {
   SEQUENCER,
@@ -379,6 +380,10 @@ export default class ProjectStore extends BaseStore {
       case POPCORN_ELEMENT_TYPES.IMAGE: {
         options.src = item.src;
         options.fill = false;
+        break;
+      }
+      case POPCORN_ELEMENT_TYPES.JSON_ANIMATION: {
+        options.outDuration = JSON_ANIMATION_OUT_DURATION;
         break;
       }
       default:
@@ -1399,46 +1404,50 @@ export default class ProjectStore extends BaseStore {
     this.redoStore = [];
     this.isLoading = true;
 
-    const { byEnd } = this.popcorn && this.popcorn.data.trackEvents;
+    let lastEvent = null;
+    this.elements.forEach(el => {
+      if (!lastEvent || el.popcornOptions.end > lastEvent.popcornOptions.end) {
+        lastEvent = el;
+      }
+    });
 
     // crop video
-    if (byEnd && byEnd.length && byEnd.length > 1) {
-      const lastEvent = byEnd[byEnd.length - 2];
+    if (lastEvent) {
       let eventEnd = 0;
-
       switch (lastEvent.type) {
         case POPCORN_ELEMENT_TYPES.TEXT:
         case POPCORN_ELEMENT_TYPES.IMAGE:
-          if (lastEvent.animation && lastEvent.animation.out && lastEvent.animation.out.duration) {
-            eventEnd = lastEvent.end + lastEvent.animation.out.duration;
+          if (lastEvent.popcornOptions.animation
+            && lastEvent.popcornOptions.animation.out
+            && lastEvent.popcornOptions.animation.out.duration) {
+            eventEnd = lastEvent.popcornOptions.end
+              + lastEvent.popcornOptions.animation.out.duration;
           } else {
-            eventEnd = lastEvent.end;
+            eventEnd = lastEvent.popcornOptions.end;
           }
           break;
         case POPCORN_ELEMENT_TYPES.JSON_ANIMATION:
-          if (lastEvent.outDuration) {
-            eventEnd = lastEvent.end + lastEvent.outDuration;
+          if (lastEvent.popcornOptions.outDuration) {
+            eventEnd = lastEvent.popcornOptions.end + lastEvent.popcornOptions.outDuration;
           } else {
-            eventEnd = lastEvent.end;
+            eventEnd = lastEvent.popcornOptions.end;
           }
           break;
         default:
-          eventEnd = lastEvent.end;
+          eventEnd = lastEvent.popcornOptions.end;
       }
 
-      if (lastEvent.end !== this.popcorn.duration() && byEnd.length !== 2) {
+      if (eventEnd !== this.popcorn.duration()) {
         this.projectData.media[0].url = `#t=,${eventEnd}`;
         this.projectData.media[0].duration = eventEnd;
         this.duration = eventEnd * SANTISECOND;
         this.setPopcorn();
       }
-
-      if (byEnd.length === 2) {
-        this.projectData.media[0].url = `#t=,${30}`;
-        this.projectData.media[0].duration = 30;
-        this.duration = 30 * SANTISECOND;
-        this.setPopcorn();
-      }
+    } else {
+      this.projectData.media[0].url = `#t=,${30}`;
+      this.projectData.media[0].duration = 30;
+      this.duration = 30 * SANTISECOND;
+      this.setPopcorn();
     }
 
     try {
