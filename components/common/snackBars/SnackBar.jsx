@@ -29,7 +29,7 @@ const SnackBar = (
       action={(
         <Button className={`${contentClassName}-btn`} color="inherit" size="small" onClick={handleClose}>
           <SVGInline
-            className={classnames('icon-button', className)}
+            className="icon-button"
             svg={closeIcon}
             cleanup={['title']}
           />

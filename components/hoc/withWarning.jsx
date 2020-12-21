@@ -16,7 +16,6 @@ const withWarning = (WrappedComponent) => (props) => {
         autoHideDuration={6000}
         autoClose
         contentClassName="txt-warning"
-        className="warning-cross"
       />
     </React.Fragment>
   );
