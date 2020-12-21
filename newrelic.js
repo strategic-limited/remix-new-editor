@@ -10,7 +10,7 @@ exports.config = {
   /**
    * Array of application names.
    */
-  app_name: ['З'],
+  app_name: ['Smart Video 2.0'],
   /**
    * Your New Relic license key.
    */
