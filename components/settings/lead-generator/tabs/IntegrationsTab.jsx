@@ -13,8 +13,8 @@ import { BUTTON_DISABLED_HINT as buttonText } from '../../../../lib/constants/te
 import { settingsTooltips } from '../../../../lib/constants/tooltips';
 import trashIcon from '../../../../public/static/svgImages/common/trash.svg';
 import { TYPES } from '../../../../lib/constants/validator';
-import { POPCORN_ELEMENT_TYPES } from '../../../../lib/constants/popcorn';
 import withValidation from '../../../hoc/withValidation';
+import { POPCORN_ELEMENT_TYPES } from '../../../../lib/constants/popcorn';
 
 const IntegrationsTab = observer(({ values, fields, onChange, checkValue, type }) => {
   const { item: { project } } = useProjectStore();

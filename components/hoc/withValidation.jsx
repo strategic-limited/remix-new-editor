@@ -7,8 +7,6 @@ import * as VALIDATORS from '../../lib/validators';
 
 import { VALIDATION_TYPES } from '../../lib/constants/validator';
 
-import PropTypes from '../../lib/PropTypes';
-
 const required = VALIDATORS.required();
 
 const messageType = {
@@ -59,13 +57,6 @@ const withValidation = (WrappedComponent) => (props) => {
       <Snack {...props} message={error} handleClose={() => setError(null)} />
     </React.Fragment>
   );
-};
-
-withValidation.propTypes = {
-  wrappedComponent: PropTypes.shape({}),
-  checkType: PropTypes.string,
-  setMessage: PropTypes.func,
-  message: PropTypes.string,
 };
 
 export default withValidation;

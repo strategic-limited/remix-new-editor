@@ -14,10 +14,10 @@ import { ASSET_TYPES } from '../../lib/constants/media';
 import { URL_VIDEO_MODAL } from '../../lib/constants/modals';
 
 import { LibrarySpinner } from '../media/Loader';
+import withValidation from '../hoc/withValidation';
 
 import linkIcon from '../../public/static/svgImages/link.svg';
 import socialImg from '../../public/static/svgImages/social-link-image.svg';
-import withValidation from '../hoc/withValidation';
 
 const UrlVideoModal = ({ setError }) => {
   const [currentValue, setCurrentValue] = useState('');

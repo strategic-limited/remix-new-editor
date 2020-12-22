@@ -5,7 +5,6 @@ import { observer } from 'mobx-react';
 import PropTypes from '../../../lib/PropTypes';
 
 import FieldBuilder from '../../form/FieldBuilder';
-
 import withValidation from '../../hoc/withValidation';
 
 import trashIcon from '../../../public/static/svgImages/common/trash.svg';
