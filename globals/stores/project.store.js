@@ -1404,50 +1404,6 @@ export default class ProjectStore extends BaseStore {
     this.redoStore = [];
     this.isLoading = true;
 
-    // let lastEnd = null;
-    // this.elements.forEach(el => {
-    //   let eventEnd = el.popcornOptions.end;
-    //   switch (el.type) {
-    //     case POPCORN_ELEMENT_TYPES.TEXT:
-    //     case POPCORN_ELEMENT_TYPES.IMAGE:
-    //       if (el.popcornOptions.animation
-    //         && el.popcornOptions.animation.out
-    //         && el.popcornOptions.animation.out.duration) {
-    //         eventEnd = el.popcornOptions.end
-    //           + el.popcornOptions.animation.out.duration;
-    //       } else {
-    //         eventEnd = el.popcornOptions.end;
-    //       }
-    //       break;
-    //     case POPCORN_ELEMENT_TYPES.JSON_ANIMATION:
-    //       if (el.popcornOptions.outDuration) {
-    //         eventEnd = el.popcornOptions.end + el.popcornOptions.outDuration;
-    //       } else {
-    //         eventEnd = el.popcornOptions.end;
-    //       }
-    //       break;
-    //     default:
-    //       eventEnd = el.popcornOptions.end;
-    //   }
-    //
-    //   if (!lastEnd || eventEnd > lastEnd) {
-    //     lastEnd = eventEnd;
-    //   }
-    // });
-    //
-    // // crop video
-    // if (lastEnd && lastEnd !== this.popcorn.duration()) {
-    //   this.projectData.media[0].url = `#t=,${lastEnd}`;
-    //   this.projectData.media[0].duration = lastEnd;
-    //   this.duration = lastEnd * SANTISECOND;
-    //   this.setPopcorn();
-    // } else {
-    //   this.projectData.media[0].url = `#t=,${30}`;
-    //   this.projectData.media[0].duration = 30;
-    //   this.duration = 30 * SANTISECOND;
-    //   this.setPopcorn();
-    // }
-
     const { byEnd } = this.popcorn && this.popcorn.data.trackEvents;
 
     // crop video
