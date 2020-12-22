@@ -10,8 +10,8 @@ import PersonalizeButton from '../../../common/personalization/PersonalizeButton
 import { addToken, wrapTokens, wrapSvgTokens } from '../../../../lib/utils/tokens-helper';
 import { TOKEN_FORMATS } from '../../../../lib/constants/tokens';
 import { MAX_LENGTH_TEXT_MASK } from '../../../../lib/constants/text-info';
-import { TYPES } from '../../../../lib/constants/validator';
-import withWarning from '../../../hoc/withWarning';
+import { TYPES, VALIDATION_TYPES } from '../../../../lib/constants/validator';
+import withValidation from '../../../hoc/withValidation';
 
 const Basic = observer(({ options, element, fields, onChange, checkValue }) => {
   const {
@@ -25,7 +25,11 @@ const Basic = observer(({ options, element, fields, onChange, checkValue }) => {
   const onAddTextToken = useCallback((token) => {
     const result = addToken(text, token, caretOffset);
     checkValue(result,
-      { type: TYPES.MAX_TEXT_LENGTH, text: MAX_LENGTH_TEXT_MASK.text });
+      {
+        type: TYPES.MAX_TEXT_LENGTH,
+        text: MAX_LENGTH_TEXT_MASK.text,
+        validationType: VALIDATION_TYPES.WARNING,
+      });
     onChange({ text: result, htmlText: wrapSvgTokens(result) });
   }, [text, caretOffset, onChange]);
 
@@ -41,7 +45,11 @@ const Basic = observer(({ options, element, fields, onChange, checkValue }) => {
 
   const handleChange = (value, otherOptions) => {
     checkValue(otherOptions.text,
-      { type: TYPES.MAX_TEXT_LENGTH, text: MAX_LENGTH_TEXT_MASK.text });
+      {
+        type: TYPES.MAX_TEXT_LENGTH,
+        text: MAX_LENGTH_TEXT_MASK.text,
+        validationType: VALIDATION_TYPES.WARNING,
+      });
     onChange(value, otherOptions);
   };
 
@@ -95,4 +103,4 @@ Basic.propTypes = {
   }),
 };
 
-export default withWarning(Basic);
+export default withValidation(Basic);

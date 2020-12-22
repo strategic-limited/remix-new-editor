@@ -38,4 +38,9 @@ Warning.propTypes = {
   className: PropTypes.string,
 };
 
+Warning.defaultProps = {
+  autoClose: true,
+  autoHideDuration: 6000,
+};
+
 export default Warning;

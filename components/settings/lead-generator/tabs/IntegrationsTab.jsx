@@ -14,7 +14,7 @@ import { settingsTooltips } from '../../../../lib/constants/tooltips';
 import trashIcon from '../../../../public/static/svgImages/common/trash.svg';
 import { TYPES } from '../../../../lib/constants/validator';
 import { POPCORN_ELEMENT_TYPES } from '../../../../lib/constants/popcorn';
-import withError from '../../../hoc/withError';
+import withValidation from '../../../hoc/withValidation';
 
 const IntegrationsTab = observer(({ values, fields, onChange, checkValue, type }) => {
   const { item: { project } } = useProjectStore();
@@ -221,4 +221,4 @@ IntegrationsTab.propTypes = {
   }),
 };
 
-export default withError(IntegrationsTab);
+export default withValidation(IntegrationsTab);

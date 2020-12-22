@@ -24,7 +24,7 @@ import { TYPES } from '../../../../lib/constants/validator';
 import { ASSET_TYPES } from '../../../../lib/constants/media';
 import useMediaStore from '../../../hooks/useMediaStore';
 import useProjectStore from '../../../hooks/useProjectStore';
-import withError from '../../../hoc/withError';
+import withValidation from '../../../hoc/withValidation';
 
 const StylesTab = observer((options) => {
   const {
@@ -432,4 +432,4 @@ StylesTab.propTypes = {
   }).isRequired,
 };
 
-export default withError(StylesTab);
+export default withValidation(StylesTab);

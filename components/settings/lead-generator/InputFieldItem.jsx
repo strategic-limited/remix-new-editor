@@ -5,7 +5,8 @@ import { observer } from 'mobx-react';
 import PropTypes from '../../../lib/PropTypes';
 
 import FieldBuilder from '../../form/FieldBuilder';
-import withError from '../../hoc/withError';
+
+import withValidation from '../../hoc/withValidation';
 
 import trashIcon from '../../../public/static/svgImages/common/trash.svg';
 import burgerIcon from '../../../public/static/svgImages/common/burger.svg';
@@ -75,4 +76,4 @@ InputFieldItem.propTypes = {
   handleChangeInput: PropTypes.func.isRequired,
 };
 
-export default withError(InputFieldItem);
+export default withValidation(InputFieldItem);

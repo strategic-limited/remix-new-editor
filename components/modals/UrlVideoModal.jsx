@@ -17,7 +17,7 @@ import { LibrarySpinner } from '../media/Loader';
 
 import linkIcon from '../../public/static/svgImages/link.svg';
 import socialImg from '../../public/static/svgImages/social-link-image.svg';
-import withError from '../hoc/withError';
+import withValidation from '../hoc/withValidation';
 
 const UrlVideoModal = ({ setError }) => {
   const [currentValue, setCurrentValue] = useState('');
@@ -111,4 +111,4 @@ UrlVideoModal.propTypes = {
   setError: PropTypes.func.isRequired,
 };
 
-export default withError(UrlVideoModal);
+export default withValidation(UrlVideoModal);

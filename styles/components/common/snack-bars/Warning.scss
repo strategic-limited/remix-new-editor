@@ -6,9 +6,6 @@
 
     div.warning-snackbar-content {
       background: #ff9800;
-    }
-
-    .txt-warning {
       position: relative;
 
       .MuiSnackbarContent-action {
@@ -18,7 +15,7 @@
         margin: 0;
         padding: 0;
 
-        .txt-warning-btn {
+        button {
           min-width: unset;
         }
 
