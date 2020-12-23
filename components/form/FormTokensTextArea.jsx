@@ -12,6 +12,7 @@ import {
 } from '../../lib/utils/tokens-helper';
 import { ENTER_KEY } from '../../lib/constants/keyCodes';
 import { MULTILINE } from '../../lib/constants/forms';
+import { HINTS } from '../../lib/constants/text-info';
 
 const FormTokensTextArea = observer((props) => {
   const {
@@ -45,12 +46,12 @@ const FormTokensTextArea = observer((props) => {
     let { target: { value: v } } = e;
     const text = unwrapTokens(v);
     const textLength = text.replace(/{{\w+}}/g, '').length;
-    v = wrapTokens(v);
     const caretOffset = catchCaretCharacterOffsetWithin(e);
 
     if (regex) {
-      if (regex[0].test(v) || regex[1].test(v) || v === '') {
+      if (regex[0].test(v) || regex[1].test(v) || regex[2].test(v) || regex[3].test(v) || v === '') {
         setIsValid(true);
+        v = wrapTokens(v);
       } else {
         setIsValid(false);
       }
@@ -103,10 +104,7 @@ const FormTokensTextArea = observer((props) => {
         {maxTextSymbols !== undefined && symbolsCount !== undefined ? (<p>{`${symbolsCount} / ${maxTextSymbols}`}</p>) : null}
         {(isValid === false && onMouseBlur) && (
           <span className="label-input-hint-invalid">
-            {`
-              Incorrect ${regexType[0]} or ${regexType[1]}.
-              Example: http://example.com or (+123456789000, +1-(234)-567-890-00)
-            `}
+            {`Incorrect ${regexType[0]} or ${regexType[1]}. ${HINTS.LINK_URL_PHONE}`}
           </span>
         )}
       </div>

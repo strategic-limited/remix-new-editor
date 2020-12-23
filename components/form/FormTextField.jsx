@@ -7,6 +7,7 @@ import MaskedFormControl from 'react-bootstrap-maskedinput';
 import TextareaAutosize from '@material-ui/core/TextareaAutosize';
 
 import PropTypes from '../../lib/PropTypes';
+import { HINTS } from '../../lib/constants/text-info';
 
 const FormTextField = React.forwardRef(({
   type,
@@ -83,7 +84,7 @@ const FormTextField = React.forwardRef(({
       {labelHint && isHint && <span className="label-input-hint">{labelHint}</span>}
       {(isValid === false && onMouseBlur) && (
         <span className="label-input-hint-invalid">
-          {`Incorrect ${regexType}. Example: user12345@example.com`}
+          {`Incorrect ${regexType}. ${HINTS.LINK_EMAIL}`}
         </span>
       )}
       { type !== 'text' && (
