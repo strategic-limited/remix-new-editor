@@ -24,7 +24,7 @@ const withValidation = (WrappedComponent) => (props) => {
     const {
       type = null,
       isRequired = false,
-      text,
+      message,
       validationType = VALIDATION_TYPES.ERROR,
     } = options;
     if (isRequired) {
@@ -36,7 +36,7 @@ const withValidation = (WrappedComponent) => (props) => {
       }
     }
     if (type) {
-      const e = VALIDATORS.default[type]({ value, text });
+      const e = VALIDATORS.default[type]({ value, message });
       if (e) {
         setErrorType(validationType);
         setError(e);

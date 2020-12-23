@@ -27,7 +27,7 @@ const Basic = observer(({ options, element, fields, onChange, checkValue }) => {
     checkValue(result,
       {
         type: TYPES.MAX_TEXT_LENGTH,
-        text: MAX_LENGTH_TEXT_MASK.text,
+        message: MAX_LENGTH_TEXT_MASK.text,
         validationType: VALIDATION_TYPES.WARNING,
       });
     onChange({ text: result, htmlText: wrapSvgTokens(result) });
@@ -47,7 +47,7 @@ const Basic = observer(({ options, element, fields, onChange, checkValue }) => {
     checkValue(otherOptions.text,
       {
         type: TYPES.MAX_TEXT_LENGTH,
-        text: MAX_LENGTH_TEXT_MASK.text,
+        message: MAX_LENGTH_TEXT_MASK.text,
         validationType: VALIDATION_TYPES.WARNING,
       });
     onChange(value, otherOptions);
