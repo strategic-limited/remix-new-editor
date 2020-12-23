@@ -172,6 +172,30 @@ export default observer(({ options: { type, useAudio }, handleClose }) => {
       setIsLoading(false);
     }
   }, [player]);
+  const getLink = React.useCallback(async () => {
+    if (!player.recordedData) {
+      return;
+    }
+    setIsLoading(true);
+    try {
+      const blob = new Blob([player.convertedData], {
+        type: 'video/webm',
+      });
+      const newUrl = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      document.body.appendChild(a);
+      a.style = 'display: none';
+      a.type = 'media_type';
+      a.href = `${newUrl}`;
+      a.download = 'aaa.webm';
+      window.open(a.href, '_blank');
+    } catch (e) {
+      console.log(e);
+      showError(e);
+    } finally {
+      setIsLoading(false);
+    }
+  }, [player]);
 
   const handleClick = useCallback(() => {
     const recorder = player.record();
@@ -214,6 +238,12 @@ export default observer(({ options: { type, useAudio }, handleClose }) => {
                   onClick={handleDownload}
                 >
                   Download
+                </button>
+                <button
+                  className="recorder-modal-options__button recorder-modal-options__button_upload"
+                  onClick={getLink}
+                >
+                  Get preview
                 </button>
                 <button
                   className="recorder-modal-options__button recorder-modal-options__button_upload"
