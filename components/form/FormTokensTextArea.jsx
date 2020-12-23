@@ -12,7 +12,6 @@ import {
 } from '../../lib/utils/tokens-helper';
 import { ENTER_KEY } from '../../lib/constants/keyCodes';
 import { MULTILINE } from '../../lib/constants/forms';
-import FormGroup from "@material-ui/core/FormGroup";
 
 const FormTokensTextArea = observer((props) => {
   const {
