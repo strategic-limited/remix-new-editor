@@ -27,10 +27,14 @@ const FormTextField = React.forwardRef(({
   rowsMax,
   readOnly,
   labelHint,
+  regex,
+  regexType,
 }, ref) => {
   const conditionalProps = {};
 
   const [isHint, setIsHint] = useState(false);
+  const [onMouseBlur, setOnMouseBlur] = useState(true);
+  const [isValid, setIsValid] = useState();
 
   const InputProps = {
     ...(readOnly ? { readOnly } : {}),
@@ -45,6 +49,14 @@ const FormTextField = React.forwardRef(({
   }
 
   const onEdit = ({ target: { value: v } }) => {
+    if (regex) {
+      if (regex.test(v) || v === '') {
+        setIsValid(true);
+      } else {
+        setIsValid(false);
+      }
+    }
+
     onChange(v);
   };
 
@@ -52,6 +64,8 @@ const FormTextField = React.forwardRef(({
     if (labelHint) {
       setIsHint((prevIsHint) => !prevIsHint);
     }
+
+    setOnMouseBlur((prevState) => !prevState);
   };
 
   return (
@@ -67,6 +81,11 @@ const FormTextField = React.forwardRef(({
         )
       }
       {labelHint && isHint && <span className="label-input-hint">{labelHint}</span>}
+      {(isValid === false && onMouseBlur) && (
+        <span className="label-input-hint-invalid">
+          {`Incorrect ${regexType}. Example: user12345@example.com`}
+        </span>
+      )}
       { type !== 'text' && (
         mask
           ? (
@@ -127,6 +146,9 @@ const FormTextField = React.forwardRef(({
 });
 
 FormTextField.propTypes = {
+  regex: PropTypes.shape(),
+  secondRegex: PropTypes.shape(),
+  regexType: PropTypes.string,
   onChange: PropTypes.func.isRequired,
   mask: PropTypes.string,
   label: PropTypes.string,
@@ -158,6 +180,8 @@ FormTextField.defaultProps = {
   readOnly: false,
   onBlur: () => {},
   labelHint: '',
+  regexType: '',
+  regex: '',
 };
 
 export default FormTextField;

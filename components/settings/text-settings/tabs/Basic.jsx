@@ -26,6 +26,7 @@ import { addToken, wrapTokens } from '../../../../lib/utils/tokens-helper';
 import PropTypes from '../../../../lib/PropTypes';
 
 import { HINTS } from '../../../../lib/constants/text-info';
+import { EMAIL_REGEX, PHONE_REGEX, URL_REGEX } from '../../../../lib/constants/validator';
 
 const Basic = observer(({ values, fields, element, onChange }) => {
   const [positionHorizontal, setPositionHorizontal] = useState();
@@ -259,6 +260,8 @@ const Basic = observer(({ values, fields, element, onChange }) => {
       <div>
         <div className="link-url-container">
           <FieldBuilder
+            regex={[URL_REGEX, PHONE_REGEX]}
+            regexType={['url', 'phone']}
             value={urlToRender}
             labelHint={hint}
             {...fields.htmlUrl}
@@ -274,6 +277,8 @@ const Basic = observer(({ values, fields, element, onChange }) => {
         </div>
         <div className="email-link-container">
           <FieldBuilder
+            regex={EMAIL_REGEX}
+            regexType="email"
             value={callNotifyAddress || ''}
             {...fields.callNotifyAddress}
             className="email-notify"

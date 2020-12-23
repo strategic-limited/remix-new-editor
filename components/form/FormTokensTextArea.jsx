@@ -12,6 +12,7 @@ import {
 } from '../../lib/utils/tokens-helper';
 import { ENTER_KEY } from '../../lib/constants/keyCodes';
 import { MULTILINE } from '../../lib/constants/forms';
+import FormGroup from "@material-ui/core/FormGroup";
 
 const FormTokensTextArea = observer((props) => {
   const {
@@ -30,9 +31,13 @@ const FormTokensTextArea = observer((props) => {
     maxTextSymbols,
     symbolsCount,
     languageValidator,
+    regex,
+    regexType,
   } = props;
 
   const [isHint, setIsHint] = useState(false);
+  const [onMouseBlur, setOnMouseBlur] = useState(true);
+  const [isValid, setIsValid] = useState();
 
   // eslint-disable-next-line no-unused-vars
   const [ignored, forceUpdate] = useReducer(x => x + 1, 0);
@@ -43,6 +48,15 @@ const FormTokensTextArea = observer((props) => {
     const textLength = text.replace(/{{\w+}}/g, '').length;
     v = wrapTokens(v);
     const caretOffset = catchCaretCharacterOffsetWithin(e);
+
+    if (regex) {
+      if (regex[0].test(v) || regex[1].test(v) || v === '') {
+        setIsValid(true);
+      } else {
+        setIsValid(false);
+      }
+    }
+
     if ((maxTextSymbols && textLength <= maxTextSymbols) || !maxTextSymbols) {
       onChange(v, { [caretName]: caretOffset, [additionalFieldName]: text });
     } else {
@@ -78,6 +92,8 @@ const FormTokensTextArea = observer((props) => {
     if (labelHint) {
       setIsHint((prevIsHint) => !prevIsHint);
     }
+
+    setOnMouseBlur((prevState) => !prevState);
   };
 
   return (
@@ -86,6 +102,14 @@ const FormTokensTextArea = observer((props) => {
         {label && <p>{label}</p>}
         {labelHint && isHint && <span className="label-input-hint">{labelHint}</span>}
         {maxTextSymbols !== undefined && symbolsCount !== undefined ? (<p>{`${symbolsCount} / ${maxTextSymbols}`}</p>) : null}
+        {(isValid === false && onMouseBlur) && (
+          <span className="label-input-hint-invalid">
+            {`
+              Incorrect ${regexType[0]} or ${regexType[1]}.
+              Example: http://example.com or (+123456789000, +1-(234)-567-890-00)
+            `}
+          </span>
+        )}
       </div>
       <ContentEditable
         className={classnames(inputClassName, 'text-area', variant)}
