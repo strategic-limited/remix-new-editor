@@ -1757,7 +1757,8 @@ export default class ProjectStore extends BaseStore {
         // we need to recount the fontsize. This is done in the update method.
         this.updatePopcorn(element, { fontDecorations: element.popcornOptions.fontDecorations });
       }
-      if (isCurrentElement && element.type === POPCORN_ELEMENT_TYPES.TEXT_MASK) {
+      if (isCurrentElement && (element.type === POPCORN_ELEMENT_TYPES.TEXT_MASK
+        || element.type === POPCORN_ELEMENT_TYPES.COMBINED)) {
         this.updatePopcorn(element, { newSize: true });
       }
     });
@@ -2144,12 +2145,13 @@ export default class ProjectStore extends BaseStore {
 
     this.combinedItems.forEach(id => {
       const elementById = this.getElementById(id);
+
       const item = {
         ...elementById.popcornOptions,
         type: elementById.type,
+        blendMode: blendModeConstants.normal.value,
+        opacity: 100,
       };
-      item.blendMode = blendModeConstants.normal.value;
-      item.opacity = 100;
 
       if (item.type === POPCORN_ELEMENT_TYPES.JSON_ANIMATION) {
         item.zindex = 1;
@@ -2231,6 +2233,8 @@ export default class ProjectStore extends BaseStore {
 
       delete item.isSuperAdmin;
 
+      item.startDifference = item.start - start;
+      item.endDifference = end - item.end;
       item.width = newWidth;
       item.height = newHeight;
       item.top = newTop;
