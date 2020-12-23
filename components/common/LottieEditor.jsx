@@ -23,7 +23,14 @@ const fetchAnimation = async (url) => new Promise((resolve, reject) => {
   }
 }).then(loadUrl);
 
-const LottieEditor = ({ showControls, file, setColor, segments = {}, value = [], className }) => {
+const LottieEditor = ({
+  showControls,
+  file, setColor,
+  segments = {},
+  value = [],
+  className,
+  showPreview,
+}) => {
   const [isStopped, setIsStopped] = React.useState(false);
   const [isPaused, setIsPaused] = React.useState(false);
   const [colors, storeColors] = React.useState();
@@ -147,7 +154,7 @@ const LottieEditor = ({ showControls, file, setColor, segments = {}, value = [],
           />
         ))
         : null}
-      {!isEmpty(preparedAnimation) && options && (
+      {!isEmpty(preparedAnimation) && options && showPreview && (
         <Lottie
           ref={animationElement}
           options={options}
@@ -206,6 +213,11 @@ LottieEditor.propTypes = {
       r: PropTypes.number,
     }),
   ),
+  showPreview: PropTypes.bool,
+};
+
+LottieEditor.defaultProps = {
+  showPreview: true,
 };
 
 export default LottieEditor;

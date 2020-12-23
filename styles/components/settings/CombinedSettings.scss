@@ -1,0 +1,36 @@
+.combined-settings__time {
+  display: flex;
+  margin-bottom: 1rem;
+
+  &-block {
+    width: 4.56rem;
+
+    &:first-child {
+      margin-right: 2.1875rem;
+    }
+  }
+
+  .time-input {
+    width: 100%;
+  }
+
+  label {
+    width: 100%;
+    text-align: left;
+  }
+}
+
+@media screen and (max-width: 960px) {
+  .combined-settings__time {
+    display: block;
+
+    &-block {
+      width: 100%;
+
+      &:first-child {
+        margin-right: 0;
+        margin-bottom: 1rem;
+      }
+    }
+  }
+}
