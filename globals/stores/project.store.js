@@ -2271,34 +2271,29 @@ export default class ProjectStore extends BaseStore {
     this.releaseElement();
     this.removeElement(element.id);
 
-    // element.popcornOptions.items.forEach(item => {
-    //   const newItem = { ...item };
-    //   newItem.blendMode = null;
-    //   newItem.opacity = null;
-    //   newItem.id = null;
-    //   newItem._id = null;
-    //   newItem.track = null;
-    //   newItem.zindex = null;
-    //   this.addElement(newItem);
-    // });
-
-    const { start, end } = element.popcornOptions;
+    const { width, height, top, left, start, end } = element.popcornOptions;
 
     element.popcornOptions.items.reverse().forEach(item => {
       const videoContainerWidth = document.querySelector('.video-container').offsetWidth;
       const videoContainerHeight = document.querySelector('.video-container').offsetHeight;
 
-      const itemWidthInPx = (videoContainerWidth / 100) * item.width;
+      const newBlockWidthInPx = (videoContainerWidth / 100) * width;
+      const itemWidthInPx = (newBlockWidthInPx / 100) * item.width;
       const newWidth = (itemWidthInPx / videoContainerWidth) * 100;
 
-      const itemHeightInPx = (videoContainerHeight / 100) * item.height;
+      const newBlockHeightInPx = (videoContainerHeight / 100) * height;
+      const itemHeightInPx = (newBlockHeightInPx / 100) * item.height;
       const newHeight = (itemHeightInPx / videoContainerHeight) * 100;
 
-      const itemTopInPx = (videoContainerHeight / 100) * item.top;
-      const newTop = (itemTopInPx / videoContainerHeight) * 100;
+      const newBlockTopInPx = (videoContainerHeight / 100) * top;
+      const itemTopInPx = (newBlockHeightInPx / 100) * item.top;
+      const topDifference = itemTopInPx + newBlockTopInPx;
+      const newTop = (topDifference / videoContainerHeight) * 100;
 
-      const itemLeftInPx = (videoContainerWidth / 100) * item.left;
-      const newLeft = (itemLeftInPx / videoContainerWidth) * 100;
+      const newBlockLeftInPx = (videoContainerWidth / 100) * left;
+      const itemLeftInPx = (newBlockWidthInPx / 100) * item.left;
+      const leftDifference = itemLeftInPx + newBlockLeftInPx;
+      const newLeft = (leftDifference / videoContainerWidth) * 100;
 
       item.start = start + item.startDifference;
       item.end = end - item.endDifference;
