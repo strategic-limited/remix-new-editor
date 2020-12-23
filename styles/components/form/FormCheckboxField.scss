@@ -22,11 +22,17 @@
   height: 2.19rem;
 }
 
+.json-animation-form, .json-button-form {
+  .MuiBox-root:not(:first-child) {
+    margin-top: 1rem;
+  }
+}
+
 .checkbox-element {
   cursor: pointer;
   display: flex;
   align-items: center;
-  justify-content: flex-start;
+  justify-content: space-between;
 
   button {
     min-width: 1em;
@@ -68,10 +74,6 @@
 
 .checkmark {
   &.unchecked .MuiIconButton-label {
-    &:after {
-      background-color: $secondary-color;
-    }
-
     &:hover .MuiIconButton-label {
       &:after {
         background-color: $secondary-color;
@@ -84,6 +86,8 @@
 
     &::after {
       background-color: $red;
+      width: 0.205rem;
+      height: 0.205rem;
     }
 
     &:hover .MuiIconButton-label {
@@ -111,8 +115,6 @@
 
     &:after {
       content: "";
-      width: 0.205rem;
-      height: 0.205rem;
       display: inline-block;
       border-radius: 50%;
       background-color: #ffffff;
