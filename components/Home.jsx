@@ -153,12 +153,13 @@ const Home = observer(() => {
     setIsRedirect,
     isRedirect,
     createCombinedItem,
+    breakCombinedItem,
   } = projectStore;
 
   hotkeys.filter = () => true;
   const keys = [twoKeys.ctrlS, twoKeys.ctrlZ, twoKeys.ctrlY, twoKeys.ctrlD,
     twoKeys.commandS, twoKeys.commandZ, twoKeys.commandY, twoKeys.commandD,
-    twoKeys.ctrlO, twoKeys.commandO];
+    twoKeys.ctrlO, twoKeys.commandO, twoKeys.ctrlP, twoKeys.commandP];
 
   React.useEffect(() => {
     hotkeys.unbind(keys.join(), hotkeys.getScope());
@@ -221,6 +222,12 @@ const Home = observer(() => {
         case twoKeys.commandO: {
           event.preventDefault();
           createCombinedItem();
+          break;
+        }
+        case twoKeys.ctrlP:
+        case twoKeys.commandP: {
+          event.preventDefault();
+          breakCombinedItem();
           break;
         }
         default: return null;

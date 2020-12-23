@@ -17,6 +17,7 @@ import {
   DEFAULT_HEIGHT as jsonDefaultHeight,
   DEFAULT_TOP as jsonDefaultTop,
   DEFAULT_LEFT as jsonDefaultLeft,
+  JSON_ANIMATION_OUT_DURATION,
 } from '../../lib/constants/settings/json-animation';
 
 import {
@@ -128,7 +129,12 @@ export default class ProjectStore extends BaseStore {
                 }
 
                 if (isCtrlKey) {
-                  this.combinedItems.push(id);
+                  const indexId = this.combinedItems.indexOf(id);
+                  if (indexId === -1) {
+                    this.combinedItems.push(id);
+                  } else {
+                    this.combinedItems.splice(indexId, 1);
+                  }
                 }
 
                 if (this.activeElementId !== id) {
@@ -417,6 +423,7 @@ export default class ProjectStore extends BaseStore {
         options.height = item.height !== undefined ? item.height : jsonDefaultHeight;
         options.top = item.top !== undefined ? item.top : jsonDefaultTop;
         options.left = item.left !== undefined ? item.left : jsonDefaultLeft;
+        options.outDuration = JSON_ANIMATION_OUT_DURATION;
         break;
       }
       default:
@@ -1944,6 +1951,11 @@ export default class ProjectStore extends BaseStore {
       options.opacity = track.opacity;
     }
 
+    if (type === POPCORN_ELEMENT_TYPES.JSON_ANIMATION || type === POPCORN_ELEMENT_TYPES.TEXT) {
+      const { isSuperAdmin } = this.userStore;
+      options.isSuperAdmin = isSuperAdmin;
+    }
+
     const element = {
       id: options.id,
       type,
@@ -2109,11 +2121,11 @@ export default class ProjectStore extends BaseStore {
 
   @action
   createCombinedItem = () => {
-    if (this.combinedItems.length < 1) {
+    if (this.combinedItems.length < 2) {
       return;
     }
 
-    const items = {};
+    const items = [];
 
     let heightAfterMinTop = null;
     let maxTop = null;
@@ -2131,13 +2143,15 @@ export default class ProjectStore extends BaseStore {
     let height = null;
 
     this.combinedItems.forEach(id => {
-      const { type } = this.getElementById(id);
-      const item = this.popcorn.getTrackEvent(id);
-      item.blendMode = 'normal';
+      const elementById = this.getElementById(id);
+      const item = {
+        ...elementById.popcornOptions,
+        type: elementById.type,
+      };
+      item.blendMode = blendModeConstants.normal.value;
       item.opacity = 100;
-      item.type = type;
 
-      if (type === POPCORN_ELEMENT_TYPES.JSON_ANIMATION) {
+      if (item.type === POPCORN_ELEMENT_TYPES.JSON_ANIMATION) {
         item.zindex = 1;
       } else {
         item.zindex = 2;
@@ -2147,8 +2161,15 @@ export default class ProjectStore extends BaseStore {
         start = item.start;
       }
 
-      if (item.end > end || !end) {
-        end = item.end;
+      let shift = 0;
+      if (item.type === POPCORN_ELEMENT_TYPES.JSON_ANIMATION) {
+        shift = JSON_ANIMATION_OUT_DURATION;
+      } else if (item.animation && item.animation.out && item.animation.out.duration) {
+        shift = item.animation && item.animation.out && item.animation.out.duration;
+      }
+
+      if (item.end + shift > end || !end) {
+        end = item.end + shift;
       }
 
       if (item.top !== undefined && (item.top < top || top === null)) {
@@ -2171,11 +2192,7 @@ export default class ProjectStore extends BaseStore {
         widthAfterMaxLeft = item.width;
       }
 
-      if (!items[item.type]) {
-        items[item.type] = [];
-      }
-
-      items[item.type].push(item);
+      items.push(item);
     });
 
     if (heightAfterMinTop > ((maxTop - top) + heightAfterMaxTop)) {
@@ -2190,41 +2207,34 @@ export default class ProjectStore extends BaseStore {
       width = (maxLeft - left) + widthAfterMaxLeft;
     }
 
-    Object.keys(items).forEach(key => {
-      items[key].forEach(item => {
-        const videoContainerWidth = document.querySelector('.video-container').offsetWidth;
-        const videoContainerHeight = document.querySelector('.video-container').offsetHeight;
+    items.forEach(item => {
+      const videoContainerWidth = document.querySelector('.video-container').offsetWidth;
+      const videoContainerHeight = document.querySelector('.video-container').offsetHeight;
 
-        const newBlockWidthInPx = (videoContainerWidth / 100) * width;
-        const itemWidthInPx = (videoContainerWidth / 100) * item.width;
-        const newWidth = (itemWidthInPx / newBlockWidthInPx) * 100;
+      const newBlockWidthInPx = (videoContainerWidth / 100) * width;
+      const itemWidthInPx = (videoContainerWidth / 100) * item.width;
+      const newWidth = (itemWidthInPx / newBlockWidthInPx) * 100;
 
-        const newBlockHeightInPx = (videoContainerHeight / 100) * height;
-        const itemHeightInPx = (videoContainerHeight / 100) * item.height;
-        const newHeight = (itemHeightInPx / newBlockHeightInPx) * 100;
+      const newBlockHeightInPx = (videoContainerHeight / 100) * height;
+      const itemHeightInPx = (videoContainerHeight / 100) * item.height;
+      const newHeight = (itemHeightInPx / newBlockHeightInPx) * 100;
 
-        const newBlockTopInPx = (videoContainerHeight / 100) * top;
-        const itemTopInPx = (videoContainerHeight / 100) * item.top;
-        const topDifference = itemTopInPx - newBlockTopInPx;
-        const newTop = (topDifference / newBlockHeightInPx) * 100;
+      const newBlockTopInPx = (videoContainerHeight / 100) * top;
+      const itemTopInPx = (videoContainerHeight / 100) * item.top;
+      const topDifference = itemTopInPx - newBlockTopInPx;
+      const newTop = (topDifference / newBlockHeightInPx) * 100;
 
-        const newBlockLeftInPx = (videoContainerWidth / 100) * left;
-        const itemLeftInPx = (videoContainerWidth / 100) * item.left;
-        const leftDifference = itemLeftInPx - newBlockLeftInPx;
-        const newLeft = (leftDifference / newBlockWidthInPx) * 100;
+      const newBlockLeftInPx = (videoContainerWidth / 100) * left;
+      const itemLeftInPx = (videoContainerWidth / 100) * item.left;
+      const leftDifference = itemLeftInPx - newBlockLeftInPx;
+      const newLeft = (leftDifference / newBlockWidthInPx) * 100;
 
-        // eslint-disable-next-line no-underscore-dangle
-        const newContainerClasses = item._container.className.split(' ')
-          .filter(classEl => classEl !== 'active' && classEl !== 'on' && classEl !== 'canvas-multiselected-item').join(' ');
+      delete item.isSuperAdmin;
 
-        // eslint-disable-next-line no-underscore-dangle
-        item._container.className = newContainerClasses;
-
-        item.width = newWidth;
-        item.height = newHeight;
-        item.top = newTop;
-        item.left = newLeft;
-      });
+      item.width = newWidth;
+      item.height = newHeight;
+      item.top = newTop;
+      item.left = newLeft;
     });
 
     this.combinedItems.forEach(id => {
@@ -2245,5 +2255,27 @@ export default class ProjectStore extends BaseStore {
     };
 
     this.addElement(options);
+  };
+
+  @action
+  breakCombinedItem = () => {
+    const element = this.getElementById(this.activeElementId);
+    if (element.type !== POPCORN_ELEMENT_TYPES.COMBINED) {
+      return null;
+    }
+
+    this.releaseElement();
+    this.removeElement(element.id);
+
+    element.popcornOptions.items.forEach(item => {
+      const newItem = { ...item };
+      newItem.blendMode = null;
+      newItem.opacity = null;
+      newItem.id = null;
+      newItem._id = null;
+      newItem.track = null;
+      newItem.zindex = null;
+      this.addElement(newItem);
+    });
   };
 }
