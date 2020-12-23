@@ -2271,15 +2271,49 @@ export default class ProjectStore extends BaseStore {
     this.releaseElement();
     this.removeElement(element.id);
 
-    element.popcornOptions.items.forEach(item => {
-      const newItem = { ...item };
-      newItem.blendMode = null;
-      newItem.opacity = null;
-      newItem.id = null;
-      newItem._id = null;
-      newItem.track = null;
-      newItem.zindex = null;
-      this.addElement(newItem);
+    // element.popcornOptions.items.forEach(item => {
+    //   const newItem = { ...item };
+    //   newItem.blendMode = null;
+    //   newItem.opacity = null;
+    //   newItem.id = null;
+    //   newItem._id = null;
+    //   newItem.track = null;
+    //   newItem.zindex = null;
+    //   this.addElement(newItem);
+    // });
+
+    const { start, end } = element.popcornOptions;
+
+    element.popcornOptions.items.reverse().forEach(item => {
+      const videoContainerWidth = document.querySelector('.video-container').offsetWidth;
+      const videoContainerHeight = document.querySelector('.video-container').offsetHeight;
+
+      const itemWidthInPx = (videoContainerWidth / 100) * item.width;
+      const newWidth = (itemWidthInPx / videoContainerWidth) * 100;
+
+      const itemHeightInPx = (videoContainerHeight / 100) * item.height;
+      const newHeight = (itemHeightInPx / videoContainerHeight) * 100;
+
+      const itemTopInPx = (videoContainerHeight / 100) * item.top;
+      const newTop = (itemTopInPx / videoContainerHeight) * 100;
+
+      const itemLeftInPx = (videoContainerWidth / 100) * item.left;
+      const newLeft = (itemLeftInPx / videoContainerWidth) * 100;
+
+      item.start = start + item.startDifference;
+      item.end = end - item.endDifference;
+      item.width = newWidth;
+      item.height = newHeight;
+      item.top = newTop;
+      item.left = newLeft;
+      item.blendMode = null;
+      item.opacity = null;
+      item.id = null;
+      item._id = null;
+      item.track = null;
+      item.zindex = null;
+
+      this.addElement(item);
     });
   };
 }
