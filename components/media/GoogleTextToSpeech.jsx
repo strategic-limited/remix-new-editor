@@ -17,6 +17,7 @@ import {
 } from '../../lib/constants/googleTextToSpeech';
 import { addToken, wrapTokens, unwrapTokens } from '../../lib/utils/tokens-helper';
 import { TOKEN_REGEX, tokenModes } from '../../lib/constants/tokens';
+import { POPCORN_ELEMENT_TYPES } from '../../lib/constants/popcorn';
 
 import useUIStore from '../hooks/useUIStore';
 import useMediaStore from '../hooks/useMediaStore';
@@ -38,10 +39,9 @@ import textSpeechIcon from '../../public/static/svgImages/common/textspeech.svg'
 import arrowIcon from '../../public/static/svgImages/common/arrow-back.svg';
 import { LIBRARY_KEYS } from '../../lib/constants/library';
 import { ACTION_TYPES } from '../../lib/constants/reducers/voiceReducer';
-import {POPCORN_ELEMENT_TYPES} from "../../lib/constants/popcorn";
 
 const GoogleTextToSpeech = observer(() => {
-  const { voiceTextId, setVoiceTextId, findElement, activeElementId, getElementById } = useProjectStore();
+  const { voiceTextId, setVoiceTextId, findElement } = useProjectStore();
   const { toggleRightBlock, isTimelineOpen, toggleVisibleCanvas } = useUIStore();
   const {
     getTemporaryGoogleTextToSpeech,

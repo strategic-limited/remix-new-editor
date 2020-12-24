@@ -1,34 +1,55 @@
-import React, {useCallback, useMemo} from 'react';
+import React, { useCallback, useMemo } from 'react';
+import classnames from 'classnames';
 
-import {addToken, wrapTokens} from '../../../../lib/utils/tokens-helper';
+import PropTypes from '../../../../lib/PropTypes';
 
 import useUserStore from '../../../hooks/useUserStore';
 import useProjectStore from '../../../hooks/useProjectStore';
 import useUIStore from '../../../hooks/useUIStore';
 
-import FieldBuilder from '../../../form/FieldBuilder';
+import { addToken, wrapTokens } from '../../../../lib/utils/tokens-helper';
 import {
-  ADVANCED_GROUP, BOLD,
-  CALL_NOTIFY_ADDRESS, DEFAULT_FONT,
-  FIELD_TEXT, FONT_COLOR, FONT_DECORATIONS, FONT_FAMILY,
+  ADVANCED_GROUP,
+  BOLD,
+  CALL_NOTIFY_ADDRESS,
+  DEFAULT_FONT,
+  FIELD_TEXT,
+  FONT_COLOR,
+  FONT_DECORATIONS,
+  FONT_FAMILY,
   HTML_FIELD_TEXT,
-  HTML_LINK_URL, ITALICS,
+  HTML_LINK_URL,
+  ITALICS,
   LABEL_CLICK_TO_PHONE,
-  LINK_URL, LINKTARGET, POPCORN_ELEMENT_TYPES
-} from "../../../../lib/constants/popcorn";
-import {CHECKBOX, COLOR, CONTENTEDITABLE_TEXTAREA, INPUT, MULTILINE, SELECT} from "../../../../lib/constants/forms";
-import {CARET_FIELDS} from "../../../../lib/constants/tokens";
-import classnames from "classnames";
-import PersonalizeButton from "../../../common/personalization/PersonalizeButton";
-import {WINDOW_TYPES} from "../../../../lib/constants/ui";
-import {FEATURES} from "../../../../lib/constants/features";
-import {HINTS} from "../../../../lib/constants/text-info";
-import fonts from "../../../../lib/constants/fonts";
-import GoogleFontsLoader from "../../../wizard/editor/GoogleFontsLoader";
-import {showInfo} from "../../../../lib/services/alertService";
-import {CONTENT_RESPONSIVE, WARNING} from "../../../../lib/constants/settings/vrtext-element";
+  LINK_URL,
+  LINKTARGET,
+} from '../../../../lib/constants/popcorn';
+import { CHECKBOX, COLOR, CONTENTEDITABLE_TEXTAREA, INPUT, MULTILINE, SELECT } from '../../../../lib/constants/forms';
+import { CARET_FIELDS } from '../../../../lib/constants/tokens';
+import { WINDOW_TYPES } from '../../../../lib/constants/ui';
+import { FEATURES } from '../../../../lib/constants/features';
+import { HINTS } from '../../../../lib/constants/text-info';
+import fonts from '../../../../lib/constants/fonts';
+import GoogleFontsLoader from '../../../wizard/editor/GoogleFontsLoader';
 
-const CombinedText = ({ htmlText, text, id, caretOffset, onChange, itemIndex, htmlUrl, linkUrl, callNotifyAddress, linkTarget, fontFamily, fontDecorations, fontColor, combinedId }) => {
+import FieldBuilder from '../../../form/FieldBuilder';
+import PersonalizeButton from '../../../common/personalization/PersonalizeButton';
+
+const CombinedText = ({
+  htmlText,
+  text,
+  id,
+  caretOffset,
+  onChange,
+  htmlUrl,
+  linkUrl,
+  callNotifyAddress,
+  linkTarget,
+  fontFamily,
+  fontDecorations,
+  fontColor,
+  combinedId,
+}) => {
   const { setVoiceTextId } = useProjectStore();
   const { openTextToSpeech } = useUIStore();
 
@@ -94,12 +115,14 @@ const CombinedText = ({ htmlText, text, id, caretOffset, onChange, itemIndex, ht
   };
 
   const handleChangeColor = (rgbColor) => {
-    onChange({ [Object.keys(rgbColor).join()]: Object.values(rgbColor).join(), combinedItemId: id });
+    onChange({
+      [Object.keys(rgbColor).join()]: Object.values(rgbColor).join(), combinedItemId: id,
+    });
   };
 
   return (
     <div className="combined-settings__text">
-      <p className="combined-settings__text-title">{`Text ${itemIndex}`}</p>
+      <p className="combined-settings__text-title">Text</p>
 
       <FieldBuilder
         className="input-textarea-container"
@@ -210,6 +233,25 @@ const CombinedText = ({ htmlText, text, id, caretOffset, onChange, itemIndex, ht
       </div>
     </div>
   );
+};
+
+CombinedText.propTypes = {
+  htmlText: PropTypes.string,
+  text: PropTypes.string,
+  id: PropTypes.string,
+  caretOffset: PropTypes.number,
+  onChange: PropTypes.func,
+  htmlUrl: PropTypes.string,
+  linkUrl: PropTypes.string,
+  callNotifyAddress: PropTypes.string,
+  linkTarget: PropTypes.string,
+  fontFamily: PropTypes.string,
+  fontDecorations: PropTypes.shape({
+    bold: PropTypes.bool,
+    italics: PropTypes.bool,
+  }),
+  fontColor: PropTypes.string,
+  combinedId: PropTypes.string,
 };
 
 export default CombinedText;
