@@ -59,7 +59,7 @@ const Basic = ({ values, fields, onChange, element: elementData }) => {
                   <LottieEditor
                     showPreview={false}
                     file={el.url}
-                    setColor={colors => onChange({ colors, id: el.id })}
+                    setColor={colors => onChange({ colors, combinedItemId: el.id })}
                     value={el.colors}
                     className="json-animation-preview"
                     key={el.id}
@@ -78,7 +78,7 @@ const Basic = ({ values, fields, onChange, element: elementData }) => {
               <CombinedText
                 key={el.id}
                 {...el}
-                onChange={newData => onChange({ ...newData, id: el.id })}
+                onChange={newData => onChange({ ...newData, combinedItemId: el.id })}
                 itemIndex={i + 1}
               />
             );

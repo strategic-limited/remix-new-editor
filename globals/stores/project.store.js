@@ -616,7 +616,7 @@ export default class ProjectStore extends BaseStore {
     // end or animation, this is necessary to rerender the elements
     const { start, end, animation, title, duration, htmlText, loop, type } = options;
     this.elements = this.elements.map(element => {
-      if (element.id === elementId) {
+      if (element.id === elementId && !options.combinedItemId) {
         const newOptions = {};
         if (start !== undefined && start !== element.popcornOptions.start) {
           newOptions.start = start;

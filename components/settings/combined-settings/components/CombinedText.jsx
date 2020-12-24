@@ -71,7 +71,7 @@ const CombinedText = ({ htmlText, text, id, caretOffset, onChange, itemIndex, ht
 
   const onAddTextToken = useCallback((token) => {
     const result = addToken(text, token, caretOffset);
-    onChange({ text: result, htmlText: wrapTokens(result), id });
+    onChange({ text: result, htmlText: wrapTokens(result), combinedItemId: id });
   }, [text, caretOffset, onChange]);
 
   const openVoice = () => {
@@ -94,7 +94,7 @@ const CombinedText = ({ htmlText, text, id, caretOffset, onChange, itemIndex, ht
   };
 
   const handleChangeColor = (rgbColor) => {
-    onChange({ [Object.keys(rgbColor).join()]: Object.values(rgbColor).join(), id });
+    onChange({ [Object.keys(rgbColor).join()]: Object.values(rgbColor).join(), combinedItemId: id });
   };
 
   return (
