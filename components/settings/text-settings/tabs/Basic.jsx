@@ -26,12 +26,8 @@ import { addToken, wrapTokens } from '../../../../lib/utils/tokens-helper';
 import PropTypes from '../../../../lib/PropTypes';
 
 import { HINTS } from '../../../../lib/constants/text-info';
-import {
-  EMAIL_REGEX,
-  FIRST_PHONE_REGEX,
-  SECOND_PHONE_REGEX, THIRD_PHONE_REGEX,
-  URL_REGEX,
-} from '../../../../lib/constants/validator';
+import { EMAIL_REGEX, FIRST_PHONE_REGEX, SECOND_PHONE_REGEX, THIRD_PHONE_REGEX } from '../../../../lib/constants/validator';
+import { VALIDATION_HREF } from '../../../../lib/constants/regExps';
 
 const Basic = observer(({ values, fields, element, onChange }) => {
   const [positionHorizontal, setPositionHorizontal] = useState();
@@ -265,7 +261,7 @@ const Basic = observer(({ values, fields, element, onChange }) => {
       <div>
         <div className="link-url-container">
           <FieldBuilder
-            regex={[URL_REGEX, FIRST_PHONE_REGEX, SECOND_PHONE_REGEX, THIRD_PHONE_REGEX]}
+            regex={[VALIDATION_HREF, FIRST_PHONE_REGEX, SECOND_PHONE_REGEX, THIRD_PHONE_REGEX]}
             regexType={['url', 'phone']}
             value={urlToRender}
             labelHint={hint}
