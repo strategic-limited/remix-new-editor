@@ -1,26 +1,37 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useRef } from 'react';
 import { observer } from 'mobx-react';
-import { Box } from '@material-ui/core';
 
-import TuiImageEditor from '../common/TuiImageEditor';
+const { Pixo } = window;
 
 const TuiImageEditorModal = observer(({ handleClose, options }) => {
-  const { imageMeta, ...rest } = useMemo(
+  const parentRef = useRef();
+
+  const { imageMeta } = useMemo(
     () => options, [options]);
 
   if (!imageMeta) {
     return null;
   }
 
+  React.useEffect(() => {
+    if (parentRef.current) {
+      const pixo = new Pixo.Bridge({
+        parent: parentRef.current,
+        type: 'child',
+        apikey: 'kgc5jzskhr40',
+        onSave: () => {
+          handleClose();
+          // onChange(img.toDataURL());
+        },
+      });
+
+      pixo.edit(imageMeta.source);
+    }
+  }, [parentRef.current]);
+
   return (
     <div className="image-editor-modal">
-      <Box>
-        <TuiImageEditor
-          imageData={imageMeta}
-          handleClose={handleClose}
-          {...rest}
-        />
-      </Box>
+      <div className="pixo-image-editor" ref={parentRef} />
     </div>
   );
 });
