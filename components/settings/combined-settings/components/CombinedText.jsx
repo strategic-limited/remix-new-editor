@@ -14,7 +14,7 @@ import {
   HTML_FIELD_TEXT,
   HTML_LINK_URL, ITALICS,
   LABEL_CLICK_TO_PHONE,
-  LINK_URL, LINKTARGET
+  LINK_URL, LINKTARGET, POPCORN_ELEMENT_TYPES
 } from "../../../../lib/constants/popcorn";
 import {CHECKBOX, COLOR, CONTENTEDITABLE_TEXTAREA, INPUT, MULTILINE, SELECT} from "../../../../lib/constants/forms";
 import {CARET_FIELDS} from "../../../../lib/constants/tokens";
@@ -28,7 +28,7 @@ import GoogleFontsLoader from "../../../wizard/editor/GoogleFontsLoader";
 import {showInfo} from "../../../../lib/services/alertService";
 import {CONTENT_RESPONSIVE, WARNING} from "../../../../lib/constants/settings/vrtext-element";
 
-const CombinedText = ({ htmlText, text, id, caretOffset, onChange, itemIndex, htmlUrl, linkUrl, callNotifyAddress, linkTarget, fontFamily, fontDecorations, fontColor }) => {
+const CombinedText = ({ htmlText, text, id, caretOffset, onChange, itemIndex, htmlUrl, linkUrl, callNotifyAddress, linkTarget, fontFamily, fontDecorations, fontColor, combinedId }) => {
   const { setVoiceTextId } = useProjectStore();
   const { openTextToSpeech } = useUIStore();
 
@@ -75,7 +75,7 @@ const CombinedText = ({ htmlText, text, id, caretOffset, onChange, itemIndex, ht
   }, [text, caretOffset, onChange]);
 
   const openVoice = () => {
-    setVoiceTextId();
+    setVoiceTextId({ id: combinedId, textId: id });
     openTextToSpeech(WINDOW_TYPES.TEXT_TO_SPEECH);
   };
 

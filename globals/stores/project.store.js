@@ -1732,9 +1732,7 @@ export default class ProjectStore extends BaseStore {
     };
   };
 
-  getElementById(id) {
-    return this.popcornElements.find(element => element.id === id);
-  }
+  getElementById = id => this.popcornElements.find(element => element.id === id);
 
   @computed
   get canUndo() {

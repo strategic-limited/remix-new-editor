@@ -80,6 +80,7 @@ const Basic = ({ values, fields, onChange, element: elementData }) => {
                 {...el}
                 onChange={newData => onChange({ ...newData, combinedItemId: el.id })}
                 itemIndex={i + 1}
+                combinedId={elementData.id}
               />
             );
           }
