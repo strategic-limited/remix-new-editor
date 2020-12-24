@@ -16,10 +16,11 @@ import 'videojs-record-dealiased/dist/plugins/videojs.record.lamejs';
 
 import useMediaStore from '../hooks/useMediaStore';
 import useUiStore from '../hooks/useUIStore';
+import useProjectStore from '../hooks/useProjectStore';
 
 import { LIBRARY_TABS } from '../../lib/constants/library';
 import { RECORDER_TYPES, RECORDER_VIDEOJS_CONFIG } from '../../lib/constants/recorder';
-import { showError } from '../../lib/services/alertService';
+import { showError, showSuccess } from '../../lib/services/alertService';
 
 WaveSurfer.microphone = MicrophonePlugin;
 
@@ -44,6 +45,8 @@ export default observer(({ options: { type, useAudio }, handleClose }) => {
   const {
     setLibraryType,
   } = useUiStore();
+
+  const { updateItem } = useProjectStore();
 
   const [saveOptionsVisible, setSaveOptionsVisible] = useState(false);
   const [showHiddenButton, setShowHiddenButton] = useState(false);
@@ -178,20 +181,13 @@ export default observer(({ options: { type, useAudio }, handleClose }) => {
     }
     setIsLoading(true);
     try {
-      const blob = new Blob([player.convertedData], {
-        type: 'video/webm',
-      });
-      const newUrl = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      document.body.appendChild(a);
-      a.style = 'display: none';
-      a.type = 'media_type';
-      a.href = `${newUrl}`;
-      a.download = 'aaa.webm';
-      window.open(a.href, '_blank');
+      const data = await uploadMedia({ data: player.recordedData });
+      updateItem({ preview: data.url });
+      showSuccess('Preview link was created', 'success');
+      handleClose();
     } catch (e) {
-      console.log(e);
-      showError(e);
+      console.error('error', e);
+      showError(e.toString());
     } finally {
       setIsLoading(false);
     }
