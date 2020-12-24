@@ -24,6 +24,8 @@ import PropTypes from '../../../../lib/PropTypes';
 import { HINTS } from '../../../../lib/constants/text-info';
 import {POPCORN_ELEMENT_TYPES} from "../../../../lib/constants/popcorn";
 import LottieEditor from "../../../common/LottieEditor";
+import CombinedText from '../components/CombinedText';
+import {wrapTokens} from "../../../../lib/utils/tokens-helper";
 
 const Basic = ({ values, fields, onChange, element: elementData }) => {
   return (
@@ -49,16 +51,35 @@ const Basic = ({ values, fields, onChange, element: elementData }) => {
         />
       </div>
       {values.items && values.items.length && (
-        values.items.map(el => {
-          if (el.type === POPCORN_ELEMENT_TYPES.JSON_ANIMATION) {
+        <div className="combined-settings__animation">
+          {
+            values.items.map(el => {
+              if (el.type === POPCORN_ELEMENT_TYPES.JSON_ANIMATION) {
+                return (
+                  <LottieEditor
+                    showPreview={false}
+                    file={el.url}
+                    setColor={colors => onChange({ colors, id: el.id })}
+                    value={el.colors}
+                    className="json-animation-preview"
+                    key={el.id}
+                  />
+                );
+              }
+              return null;
+            })
+          }
+        </div>
+      )}
+      {values.items && values.items.length && (
+        values.items.map((el, i) => {
+          if (el.type === POPCORN_ELEMENT_TYPES.TEXT) {
             return (
-              <LottieEditor
-                showPreview={false}
-                file={el.url}
-                setColor={colors => onChange({ colors, id: el.id })}
-                value={el.colors}
-                className="json-animation-preview"
+              <CombinedText
                 key={el.id}
+                {...el}
+                onChange={newData => onChange({ ...newData, id: el.id })}
+                itemIndex={i + 1}
               />
             );
           }

@@ -1,22 +1,51 @@
-.combined-settings__time {
-  display: flex;
-  margin-bottom: 1rem;
+.combined-settings {
+  &__time {
+    display: flex;
+    margin-bottom: 1rem;
 
-  &-block {
-    width: 4.56rem;
+    &-block {
+      width: 4.56rem;
 
-    &:first-child {
-      margin-right: 2.1875rem;
+      &:first-child {
+        margin-right: 2.1875rem;
+      }
+    }
+
+    .time-input {
+      width: 100%;
+    }
+
+    label {
+      width: 100%;
+      text-align: left;
     }
   }
 
-  .time-input {
-    width: 100%;
+  &__animation {
+    margin-bottom: 1rem;
   }
 
-  label {
-    width: 100%;
-    text-align: left;
+  .open-link-container,
+  .text-buttons-container,
+  .font-decoration-container,
+  .font-color-container-input,
+  &__fonts {
+    margin-bottom: 1rem;
+  }
+
+  .font-decoration-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 150px;
+  }
+}
+
+.combined-settings__text {
+  margin-bottom: 1rem;
+
+  &-title {
+    margin-bottom: 0.5rem;
   }
 }
 
