@@ -242,10 +242,8 @@ const PopcornElements = observer(({
           if (idx >= 0) {
             if (activeElementId === changes.item.id) {
               releaseElement();
-              newSelection.splice(idx, 1);
-            } else {
-              newSelection.splice(idx, 1);
             }
+            newSelection.splice(idx, 1);
           } else {
             newSelection.push(changes.item.key);
             if (Object.values(POPCORN_ELEMENT_TYPES).includes(changes.item.type)) {
