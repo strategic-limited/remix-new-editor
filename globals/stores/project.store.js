@@ -1917,6 +1917,17 @@ export default class ProjectStore extends BaseStore {
     if (this.isPlayed) {
       this.playPause();
     }
+
+    let combinedItems = null;
+    if (type === POPCORN_ELEMENT_TYPES.COMBINED) {
+      combinedItems = [...item.items];
+      combinedItems.forEach((el, i) => {
+        combinedItems[i] = { ...el };
+        combinedItems[i].id = `0.${this.generateUid()}`;
+      });
+      item.items = null;
+    }
+
     if (type === POPCORN_ELEMENT_TYPES.LEAD_GENERATOR
       && this.elements.some(el => el.type === type)) {
       this.releaseElement();
@@ -1962,6 +1973,10 @@ export default class ProjectStore extends BaseStore {
       name: options.id,
       popcornOptions: { ...item, ...options, type: undefined },
     };
+
+    if (combinedItems) {
+      element.popcornOptions.items = combinedItems;
+    }
 
     this.addElementToProject(element);
 
