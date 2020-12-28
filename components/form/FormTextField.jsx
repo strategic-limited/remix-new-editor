@@ -133,9 +133,6 @@ const FormTextField = React.forwardRef(({
 });
 
 FormTextField.propTypes = {
-  regex: PropTypes.shape(),
-  secondRegex: PropTypes.shape(),
-  regexType: PropTypes.string,
   onCheckValue: PropTypes.func,
   onChange: PropTypes.func.isRequired,
   mask: PropTypes.string,
@@ -168,8 +165,6 @@ FormTextField.defaultProps = {
   readOnly: false,
   onBlur: () => {},
   labelHint: '',
-  regexType: '',
-  regex: '',
 };
 
 export default FormTextField;

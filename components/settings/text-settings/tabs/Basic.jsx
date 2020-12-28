@@ -276,8 +276,6 @@ const Basic = observer(({ values, fields, element, onChange, checkValue }) => {
         </div>
         <div className="email-link-container">
           <FieldBuilder
-            // regex={EMAIL_REGEX}
-            // regexType="email"
             onCheckValue={checkValue}
             value={callNotifyAddress || ''}
             {...fields.callNotifyAddress}

@@ -12,7 +12,6 @@ import {
 } from '../../lib/utils/tokens-helper';
 import { ENTER_KEY } from '../../lib/constants/keyCodes';
 import { MULTILINE } from '../../lib/constants/forms';
-// import {HINTS, MAX_LENGTH_TEXT_MASK} from '../../lib/constants/text-info';
 import { TYPES } from '../../lib/constants/validator';
 
 const FormTokensTextArea = observer((props) => {
