@@ -75,6 +75,7 @@ export default class ProjectStore extends BaseStore {
     this.elements = [];
     this.mediaTypeDetector = new MediaTypeDetector();
     this.userStore = props.userStore;
+
     if (runReaction) {
       reaction(
         () => this.popcorn,
@@ -111,66 +112,6 @@ export default class ProjectStore extends BaseStore {
           this.popcorn.on('play', () => {
             this.isPlayed = true;
           });
-          emitter.on(emitterActions.SELECT, data => {
-            let id = data;
-            let isCtrlKey = false;
-            if (typeof data === 'object') {
-              id = data.id;
-              isCtrlKey = data.isCtrlKey;
-            }
-
-            if (id) {
-              const element = this.getElementById(id);
-              if (element) {
-                const { popcornOptions } = element;
-                const currentTime = this.time / SANTISECOND;
-                if (currentTime < popcornOptions.start || currentTime > popcornOptions.end) {
-                  this.updateTime(popcornOptions.start * SANTISECOND);
-                }
-
-                if (isCtrlKey) {
-                  const indexId = this.combinedItems.indexOf(id);
-                  if (indexId === -1) {
-                    this.combinedItems.push(id);
-                  } else {
-                    this.combinedItems.splice(indexId, 1);
-                  }
-                }
-
-                if (this.activeElementId !== id) {
-                  this.editElement(id);
-                }
-              }
-            }
-          });
-          emitter.on(emitterActions.DELETE, id => {
-            this.removeElement(id);
-          });
-          emitter.on(emitterActions.ARRAY_DELETE, () => {
-            this.timelineSelectedItems.forEach(id => {
-              this.removeElement(id);
-            });
-          });
-          emitter.on(emitterActions.SEQUENCES_LOADING, () => {
-            this.isLoadingSequencer = true;
-          });
-          emitter.on(emitterActions.SEQUENCES_READY, () => {
-            this.isLoadingSequencer = false;
-          });
-          emitter.on(emitterActions.VIDEO_READY, ({ id, width, height }) => {
-            this.elements = this.elements.map(el => {
-              if (el.id === id) {
-                return {
-                  ...el,
-                  dimensions: { width, height },
-                };
-              }
-              return el;
-            });
-          });
-          emitter.on(emitterActions.VIDEO_LOOPED, () => {
-            this.isLooped = true;
-          });
         },
       );
 
@@ -184,6 +125,73 @@ export default class ProjectStore extends BaseStore {
           }
         },
       );
+
+      emitter.on(emitterActions.DELETE, id => {
+        this.removeElement(id);
+      });
+
+      emitter.on(emitterActions.ARRAY_DELETE, () => {
+        this.timelineSelectedItems.forEach(id => {
+          this.removeElement(id);
+        });
+      });
+
+      emitter.on(emitterActions.SEQUENCES_LOADING, () => {
+        this.isLoadingSequencer = true;
+      });
+
+      emitter.on(emitterActions.SEQUENCES_READY, () => {
+        this.isLoadingSequencer = false;
+      });
+
+      emitter.on(emitterActions.VIDEO_READY, ({ id, width, height }) => {
+        this.elements = this.elements.map(el => {
+          if (el.id === id) {
+            return {
+              ...el,
+              dimensions: { width, height },
+            };
+          }
+          return el;
+        });
+      });
+
+      emitter.on(emitterActions.VIDEO_LOOPED, () => {
+        this.isLooped = true;
+      });
+
+      emitter.on(emitterActions.SELECT, data => {
+        let id = data;
+        let isCtrlKey = false;
+        if (typeof data === 'object') {
+          id = data.id;
+          isCtrlKey = data.isCtrlKey;
+        }
+
+        if (id) {
+          const element = this.getElementById(id);
+          if (element) {
+            const { popcornOptions } = element;
+            const currentTime = this.time / SANTISECOND;
+            if (currentTime < popcornOptions.start || currentTime > popcornOptions.end) {
+              this.updateTime(popcornOptions.start * SANTISECOND);
+            }
+
+            if (isCtrlKey) {
+              const indexId = this.combinedItems.indexOf(id);
+              if (indexId === -1) {
+                this.combinedItems.push(id);
+              } else {
+                this.combinedItems.splice(indexId, 1);
+              }
+            }
+
+            if (this.activeElementId !== id) {
+              this.editElement(id);
+            }
+          }
+        }
+      });
     }
   }
 
