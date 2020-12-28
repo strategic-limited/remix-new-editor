@@ -180,6 +180,7 @@ TimeLineSlider.propTypes = {
   endDate: PropTypes.shape({}),
   startDateWithZoom: PropTypes.shape({}),
   endDateWithZoom: PropTypes.shape({}),
+  sortableWidth: PropTypes.number,
 };
 
 TimeLineSlider.defaultProps = {
