@@ -147,7 +147,14 @@ const TimeLineSlider = observer((props) => {
         disabled={disabled}
       />
       {hoverCurrentTime && (
-        <div className="timestamp" style={{ left: timestampLeft }}>{hoverCurrentTime}</div>
+        <div
+          className="timestamp"
+          style={{ left: timestampLeft }}
+          onMouseOver={timeOnLeave}
+          onFocus={timeOnLeave}
+        >
+          {hoverCurrentTime}
+        </div>
       )}
       {
         isTimelineOpen && (
