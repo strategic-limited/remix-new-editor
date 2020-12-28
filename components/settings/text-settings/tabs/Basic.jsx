@@ -26,10 +26,9 @@ import { addToken, wrapTokens } from '../../../../lib/utils/tokens-helper';
 import PropTypes from '../../../../lib/PropTypes';
 
 import { HINTS } from '../../../../lib/constants/text-info';
-import { EMAIL_REGEX, FIRST_PHONE_REGEX, SECOND_PHONE_REGEX, THIRD_PHONE_REGEX } from '../../../../lib/constants/validator';
-import { VALIDATION_HREF } from '../../../../lib/constants/regExps';
+import withValidation from '../../../hoc/withValidation';
 
-const Basic = observer(({ values, fields, element, onChange }) => {
+const Basic = observer(({ values, fields, element, onChange, checkValue }) => {
   const [positionHorizontal, setPositionHorizontal] = useState();
   const [positionVertical, setPositionVertical] = useState();
 
@@ -261,8 +260,7 @@ const Basic = observer(({ values, fields, element, onChange }) => {
       <div>
         <div className="link-url-container">
           <FieldBuilder
-            regex={[VALIDATION_HREF, FIRST_PHONE_REGEX, SECOND_PHONE_REGEX, THIRD_PHONE_REGEX]}
-            regexType={['url', 'phone']}
+            onCheckValue={checkValue}
             value={urlToRender}
             labelHint={hint}
             {...fields.htmlUrl}
@@ -278,8 +276,9 @@ const Basic = observer(({ values, fields, element, onChange }) => {
         </div>
         <div className="email-link-container">
           <FieldBuilder
-            regex={EMAIL_REGEX}
-            regexType="email"
+            // regex={EMAIL_REGEX}
+            // regexType="email"
+            onCheckValue={checkValue}
             value={callNotifyAddress || ''}
             {...fields.callNotifyAddress}
             className="email-notify"
@@ -360,4 +359,4 @@ Basic.propTypes = {
   closeModal: PropTypes.func,
 };
 
-export default Basic;
+export default withValidation(Basic);

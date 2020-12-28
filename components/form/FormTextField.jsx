@@ -7,7 +7,7 @@ import MaskedFormControl from 'react-bootstrap-maskedinput';
 import TextareaAutosize from '@material-ui/core/TextareaAutosize';
 
 import PropTypes from '../../lib/PropTypes';
-import { HINTS } from '../../lib/constants/text-info';
+import { TYPES } from '../../lib/constants/validator';
 
 const FormTextField = React.forwardRef(({
   type,
@@ -28,14 +28,11 @@ const FormTextField = React.forwardRef(({
   rowsMax,
   readOnly,
   labelHint,
-  regex,
-  regexType,
+  onCheckValue,
 }, ref) => {
   const conditionalProps = {};
 
   const [isHint, setIsHint] = useState(false);
-  const [onMouseBlur, setOnMouseBlur] = useState(true);
-  const [isValid, setIsValid] = useState();
 
   const InputProps = {
     ...(readOnly ? { readOnly } : {}),
@@ -50,23 +47,17 @@ const FormTextField = React.forwardRef(({
   }
 
   const onEdit = ({ target: { value: v } }) => {
-    if (regex) {
-      if (regex.test(v) || v === '') {
-        setIsValid(true);
-      } else {
-        setIsValid(false);
-      }
-    }
-
     onChange(v);
   };
 
-  const handleShowHint = () => {
+  const handleShowHint = ({ target: { value: inputValue } }) => {
     if (labelHint) {
       setIsHint((prevIsHint) => !prevIsHint);
     }
 
-    setOnMouseBlur((prevState) => !prevState);
+    if (inputValue) {
+      onCheckValue(inputValue, { type: TYPES.EMAIL });
+    }
   };
 
   return (
@@ -82,11 +73,6 @@ const FormTextField = React.forwardRef(({
         )
       }
       {labelHint && isHint && <span className="label-input-hint">{labelHint}</span>}
-      {(isValid === false && onMouseBlur) && (
-        <span className="label-input-hint-invalid">
-          {`Incorrect ${regexType}. ${HINTS.LINK_EMAIL}`}
-        </span>
-      )}
       { type !== 'text' && (
         mask
           ? (
@@ -150,6 +136,7 @@ FormTextField.propTypes = {
   regex: PropTypes.shape(),
   secondRegex: PropTypes.shape(),
   regexType: PropTypes.string,
+  onCheckValue: PropTypes.func,
   onChange: PropTypes.func.isRequired,
   mask: PropTypes.string,
   label: PropTypes.string,

@@ -12,7 +12,8 @@ import {
 } from '../../lib/utils/tokens-helper';
 import { ENTER_KEY } from '../../lib/constants/keyCodes';
 import { MULTILINE } from '../../lib/constants/forms';
-import { HINTS } from '../../lib/constants/text-info';
+// import {HINTS, MAX_LENGTH_TEXT_MASK} from '../../lib/constants/text-info';
+import { TYPES } from '../../lib/constants/validator';
 
 const FormTokensTextArea = observer((props) => {
   const {
@@ -31,31 +32,22 @@ const FormTokensTextArea = observer((props) => {
     maxTextSymbols,
     symbolsCount,
     languageValidator,
-    regex,
-    regexType,
+    onCheckValue,
   } = props;
 
   const [isHint, setIsHint] = useState(false);
-  const [onMouseBlur, setOnMouseBlur] = useState(true);
-  const [isValid, setIsValid] = useState();
 
   // eslint-disable-next-line no-unused-vars
   const [ignored, forceUpdate] = useReducer(x => x + 1, 0);
 
   const onEdit = (e) => {
     let { target: { value: v } } = e;
+
     const text = unwrapTokens(v);
     const textLength = text.replace(/{{\w+}}/g, '').length;
     const caretOffset = catchCaretCharacterOffsetWithin(e);
 
-    if (regex) {
-      if (regex[0].test(v) || regex[1].test(v) || regex[2].test(v) || regex[3].test(v) || v === '') {
-        setIsValid(true);
-        v = wrapTokens(v);
-      } else {
-        setIsValid(false);
-      }
-    }
+    v = wrapTokens(v);
 
     if ((maxTextSymbols && textLength <= maxTextSymbols) || !maxTextSymbols) {
       onChange(v, { [caretName]: caretOffset, [additionalFieldName]: text });
@@ -88,12 +80,14 @@ const FormTokensTextArea = observer((props) => {
     }
   };
 
-  const handleShowHint = () => {
+  const handleShowHint = ({ target: { innerHTML: inputValue } }) => {
     if (labelHint) {
       setIsHint((prevIsHint) => !prevIsHint);
     }
 
-    setOnMouseBlur((prevState) => !prevState);
+    if (inputValue) {
+      onCheckValue(inputValue, { type: TYPES.PHONE_URL });
+    }
   };
 
   return (
@@ -102,11 +96,6 @@ const FormTokensTextArea = observer((props) => {
         {label && <p>{label}</p>}
         {labelHint && isHint && <span className="label-input-hint">{labelHint}</span>}
         {maxTextSymbols !== undefined && symbolsCount !== undefined ? (<p>{`${symbolsCount} / ${maxTextSymbols}`}</p>) : null}
-        {(isValid === false && onMouseBlur) && (
-          <span className="label-input-hint-invalid">
-            {`Incorrect ${regexType[0]} or ${regexType[1]}. ${HINTS.LINK_URL_PHONE}`}
-          </span>
-        )}
       </div>
       <ContentEditable
         className={classnames(inputClassName, 'text-area', variant)}
@@ -125,6 +114,7 @@ const FormTokensTextArea = observer((props) => {
 });
 
 FormTokensTextArea.propTypes = {
+  onCheckValue: PropTypes.func,
   label: PropTypes.string,
   value: PropTypes.string,
   variant: PropTypes.string,
