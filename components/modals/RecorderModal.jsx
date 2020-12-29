@@ -17,6 +17,7 @@ import 'videojs-record-dealiased/dist/plugins/videojs.record.lamejs';
 import useMediaStore from '../hooks/useMediaStore';
 import useUiStore from '../hooks/useUIStore';
 import useProjectStore from '../hooks/useProjectStore';
+import useUserStore from '../hooks/useUserStore';
 
 import { LIBRARY_TABS } from '../../lib/constants/library';
 import { RECORDER_TYPES, RECORDER_VIDEOJS_CONFIG } from '../../lib/constants/recorder';
@@ -46,7 +47,11 @@ export default observer(({ options: { type, useAudio }, handleClose }) => {
     setLibraryType,
   } = useUiStore();
 
-  const { updateItem } = useProjectStore();
+  const {
+    isSuperAdmin,
+  } = useUserStore();
+
+  const { updateItem, item } = useProjectStore();
 
   const [saveOptionsVisible, setSaveOptionsVisible] = useState(false);
   const [showHiddenButton, setShowHiddenButton] = useState(false);
@@ -183,15 +188,15 @@ export default observer(({ options: { type, useAudio }, handleClose }) => {
     try {
       const data = await uploadMedia({ data: player.recordedData });
       updateItem({ preview: data.url });
-      showSuccess('Preview link was created', 'success');
+      showSuccess(`Preview link was created: ${item.preview}`, 'success');
       handleClose();
     } catch (e) {
       console.error('error', e);
-      showError(e.toString());
+      showError(e.message || e.data || e.toString());
     } finally {
       setIsLoading(false);
     }
-  }, [player]);
+  }, [player, item]);
 
   const handleClick = useCallback(() => {
     const recorder = player.record();
@@ -235,12 +240,15 @@ export default observer(({ options: { type, useAudio }, handleClose }) => {
                 >
                   Download
                 </button>
-                <button
-                  className="recorder-modal-options__button recorder-modal-options__button_upload"
-                  onClick={getLink}
-                >
-                  Get preview
-                </button>
+                { isSuperAdmin
+                  ? (
+                    <button
+                      className="recorder-modal-options__button recorder-modal-options__button_upload"
+                      onClick={getLink}
+                    >
+                    Get preview link
+                    </button>
+                  ) : null}
                 <button
                   className="recorder-modal-options__button recorder-modal-options__button_upload"
                   onClick={handleUpload}
