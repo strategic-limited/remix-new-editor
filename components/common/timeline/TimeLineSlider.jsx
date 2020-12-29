@@ -105,6 +105,9 @@ const TimeLineSlider = observer((props) => {
   };
 
   const timeOnMove = (e) => {
+    if (endDateWithZoom.diff(startDateWithZoom) <= 0) {
+      return;
+    }
     const mousePosition = e.clientX - sortableWidth;
     const blockWidth = sliderBlockRef.current.getBoundingClientRect().width;
     const msWidth = blockWidth / endDateWithZoom.diff(startDateWithZoom);
