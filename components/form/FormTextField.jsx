@@ -10,7 +10,6 @@ import PropTypes from '../../lib/PropTypes';
 
 const FormTextField = React.forwardRef(({
   type,
-  regType,
   mask,
   label,
   name,
@@ -29,6 +28,7 @@ const FormTextField = React.forwardRef(({
   readOnly,
   labelHint,
   onCheckValue,
+  validationProps,
 }, ref) => {
   const conditionalProps = {};
 
@@ -51,6 +51,8 @@ const FormTextField = React.forwardRef(({
   };
 
   const handleShowHint = ({ target: { value: inputValue } }) => {
+    const { regType } = validationProps;
+
     if (labelHint) {
       setIsHint((prevIsHint) => !prevIsHint);
     }
@@ -148,7 +150,7 @@ FormTextField.propTypes = {
   labelClassName: PropTypes.string,
   placeholder: PropTypes.string,
   type: PropTypes.oneOf(['input', 'text', 'number']),
-  regType: PropTypes.string,
+  validationProps: PropTypes.shape(),
   value: PropTypes.oneOfType([PropTypes.string, PropTypes.number, PropTypes.shape({})]),
   multiline: PropTypes.bool,
   rowsMin: PropTypes.number,

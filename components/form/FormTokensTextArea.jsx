@@ -31,7 +31,7 @@ const FormTokensTextArea = observer((props) => {
     symbolsCount,
     languageValidator,
     onCheckValue,
-    regType,
+    validationProps,
   } = props;
 
   const [isHint, setIsHint] = useState(false);
@@ -80,6 +80,8 @@ const FormTokensTextArea = observer((props) => {
   };
 
   const handleShowHint = ({ target: { innerHTML: inputValue } }) => {
+    const { regType } = validationProps;
+
     if (labelHint) {
       setIsHint((prevIsHint) => !prevIsHint);
     }
@@ -114,7 +116,7 @@ const FormTokensTextArea = observer((props) => {
 
 FormTokensTextArea.propTypes = {
   onCheckValue: PropTypes.func,
-  regType: PropTypes.string,
+  validationProps: PropTypes.shape(),
   label: PropTypes.string,
   value: PropTypes.string,
   variant: PropTypes.string,
