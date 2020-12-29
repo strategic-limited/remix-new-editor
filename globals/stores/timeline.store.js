@@ -12,7 +12,6 @@ export default class TimelineStore {
         this.projectStore.removeElement(id);
       });
       this.timelineSelectedItems = [];
-      this.copiedItems = [];
     });
 
     emitter.on(emitterActions.DELETE, id => {
@@ -32,17 +31,7 @@ export default class TimelineStore {
           return;
         }
         this.projectElementsLength = this.projectStore.elements.length;
-        this.copiedItems = this.copiedItems.filter(copiedId => (
-          this.projectStore.elements.forEach(el => {
-            if (copiedId === el.id) {
-              return copiedId;
-            }
-            return null;
-          })
-        ));
-        if (!this.copiedItems.length) {
-          this.setContextMenu({ buttons: [] });
-        }
+        this.handleUpdateCopiedItems();
       },
     );
   }
@@ -90,6 +79,23 @@ export default class TimelineStore {
   @action
   setContextMenu = (data = {}) => {
     this.contextMenu = { ...this.contextMenu, ...data };
+  };
+
+  handleUpdateCopiedItems = () => {
+    const newCopiedItemsArray = [];
+    this.copiedItems.forEach(copiedId => (
+      this.projectStore.elements.forEach(el => {
+        if (copiedId === el.id) {
+          return newCopiedItemsArray.push(copiedId);
+        }
+        return null;
+      })
+    ));
+    this.copiedItems = newCopiedItemsArray;
+
+    if (!this.copiedItems.length) {
+      this.setContextMenu({ buttons: [] });
+    }
   };
 
   @action
