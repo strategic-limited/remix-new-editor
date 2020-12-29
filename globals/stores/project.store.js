@@ -117,6 +117,12 @@ export default class ProjectStore extends BaseStore {
             }
           });
           emitter.on(emitterActions.DELETE, id => {
+            if (this.timelineSelectedItems.includes(id)) {
+              this.timelineSelectedItems = this.timelineSelectedItems.find(el => el !== id) || [];
+            }
+            if (this.copiedItems.includes(id)) {
+              this.copiedItems = this.copiedItems.find(el => el !== id) || [];
+            }
             this.removeElement(id);
           });
           emitter.on(emitterActions.SEQUENCES_LOADING, () => {

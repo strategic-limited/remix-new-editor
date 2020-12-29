@@ -12,6 +12,7 @@ export default class TimelineStore {
         this.projectStore.removeElement(id);
       });
       this.timelineSelectedItems = [];
+      this.copiedItems = [];
     });
   }
 
