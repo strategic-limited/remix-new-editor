@@ -263,7 +263,7 @@ export default class ProjectStore extends BaseStore {
     this.setUndoRedoAction({
       projectData: snapshot,
       duration: this.duration,
-      retarget: { ...this.retarget },
+      retarget: !_.isEmpty(this.retarget) ? { ...this.retarget } : null,
       activeElementId: this.activeElementId,
     }, !undo);
     if (this.activeElementId !== activeElementId) {
@@ -272,7 +272,7 @@ export default class ProjectStore extends BaseStore {
     this.elements.map(event => this.popcorn.removeTrackEvent(event.id));
     this.setProjectData(projectData);
     this.attach(this.popcorn.target);
-    this.retarget = retarget;
+    this.retarget = !_.isEmpty(this.retarget) ? retarget : null;
     this.editElement(activeElementId);
     if (this.retarget && this.retarget.id === activeElementId) {
       // eslint-disable-next-line no-underscore-dangle
