@@ -1904,12 +1904,17 @@ export default class ProjectStore extends BaseStore {
       options.opacity = track.opacity;
     }
 
+    const droppedOptions = {
+      top: position ? (position.top - (item.height / 2)) : options.top,
+      left: position ? (position.left - (item.width / 2)) : options.left,
+    };
+
     const element = {
       id: options.id,
       type,
       track: track.id,
       name: options.id,
-      popcornOptions: { ...item, ...options, ...position, type: undefined },
+      popcornOptions: { ...item, ...options, ...droppedOptions, type: undefined },
     };
 
     this.addElementToProject(element);
