@@ -153,7 +153,7 @@ const Home = observer(() => {
     setIsRedirect,
     isRedirect,
     createCombinedItem,
-    breakCombinedItem,
+    destroyCombinedItem,
   } = projectStore;
 
   hotkeys.filter = () => true;
@@ -227,7 +227,7 @@ const Home = observer(() => {
         case twoKeys.ctrlP:
         case twoKeys.commandP: {
           event.preventDefault();
-          breakCombinedItem();
+          destroyCombinedItem();
           break;
         }
         default: return null;

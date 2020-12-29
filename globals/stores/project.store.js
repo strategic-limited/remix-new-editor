@@ -2283,7 +2283,7 @@ export default class ProjectStore extends BaseStore {
   };
 
   @action
-  breakCombinedItem = () => {
+  destroyCombinedItem = () => {
     const element = this.getElementById(this.activeElementId);
     if (element.type !== POPCORN_ELEMENT_TYPES.COMBINED) {
       return null;
