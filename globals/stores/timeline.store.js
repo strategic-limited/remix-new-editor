@@ -1,4 +1,4 @@
-import { action, observable } from 'mobx';
+import { action, observable, reaction } from 'mobx';
 
 import { emitter, emitterActions } from '../../lib/mitt/emitter';
 import { SANTISECOND } from '../../lib/constants/project';
@@ -14,7 +14,37 @@ export default class TimelineStore {
       this.timelineSelectedItems = [];
       this.copiedItems = [];
     });
+
+    emitter.on(emitterActions.DELETE, id => {
+      if (this.timelineSelectedItems.includes(id)) {
+        this.timelineSelectedItems = this.timelineSelectedItems.find(el => el !== id) || [];
+      }
+      if (this.copiedItems.includes(id)) {
+        this.copiedItems = this.copiedItems.find(el => el !== id) || [];
+      }
+    });
+
+    reaction(
+      () => this.projectStore.elements.length,
+      () => {
+        if (this.projectStore.elements.length > this.projectElementsLength) {
+          this.projectElementsLength = this.projectStore.elements.length;
+          return;
+        }
+        this.projectElementsLength = this.projectStore.elements.length;
+        this.copiedItems = this.copiedItems.filter(copiedId => (
+          this.projectStore.elements.forEach(el => {
+            if (copiedId === el.id) {
+              return copiedId;
+            }
+            return null;
+          })
+        ));
+      },
+    );
   }
+
+  @observable projectElementsLength = 0;
 
   @observable timelineSelectedItems = [];
 
@@ -83,15 +113,14 @@ export default class TimelineStore {
         track: elementById.track,
       });
     });
-
     const orders = [...Object.keys(newItems)];
     orders.sort((a, b) => b - a);
 
     orders.forEach(el => {
       newItems[el].sort((a, b) => {
-        const currentLayerA = this.projectStore.layers.find(item => item.id === a.track);
-        const currentLayerB = this.projectStore.layers.find(item => item.id === b.track);
-        return currentLayerB.order - currentLayerA.order;
+        const firstElementStart = a.popcornOptions.start;
+        const secondElementStart = b.popcornOptions.start;
+        return firstElementStart - secondElementStart;
       });
     });
 
