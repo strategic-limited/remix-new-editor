@@ -40,6 +40,9 @@ export default class TimelineStore {
             return null;
           })
         ));
+        if (!this.copiedItems.length) {
+          this.setContextMenu({ buttons: [] });
+        }
       },
     );
   }
