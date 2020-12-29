@@ -7,10 +7,10 @@ import MaskedFormControl from 'react-bootstrap-maskedinput';
 import TextareaAutosize from '@material-ui/core/TextareaAutosize';
 
 import PropTypes from '../../lib/PropTypes';
-import { TYPES } from '../../lib/constants/validator';
 
 const FormTextField = React.forwardRef(({
   type,
+  regType,
   mask,
   label,
   name,
@@ -55,8 +55,8 @@ const FormTextField = React.forwardRef(({
       setIsHint((prevIsHint) => !prevIsHint);
     }
 
-    if (inputValue) {
-      onCheckValue(inputValue, { type: TYPES.EMAIL });
+    if (inputValue && onCheckValue) {
+      onCheckValue(inputValue, { type: regType });
     }
   };
 
@@ -148,6 +148,7 @@ FormTextField.propTypes = {
   labelClassName: PropTypes.string,
   placeholder: PropTypes.string,
   type: PropTypes.oneOf(['input', 'text', 'number']),
+  regType: PropTypes.string,
   value: PropTypes.oneOfType([PropTypes.string, PropTypes.number, PropTypes.shape({})]),
   multiline: PropTypes.bool,
   rowsMin: PropTypes.number,

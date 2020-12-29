@@ -12,7 +12,6 @@ import {
 } from '../../lib/utils/tokens-helper';
 import { ENTER_KEY } from '../../lib/constants/keyCodes';
 import { MULTILINE } from '../../lib/constants/forms';
-import { TYPES } from '../../lib/constants/validator';
 
 const FormTokensTextArea = observer((props) => {
   const {
@@ -32,6 +31,7 @@ const FormTokensTextArea = observer((props) => {
     symbolsCount,
     languageValidator,
     onCheckValue,
+    regType,
   } = props;
 
   const [isHint, setIsHint] = useState(false);
@@ -84,8 +84,8 @@ const FormTokensTextArea = observer((props) => {
       setIsHint((prevIsHint) => !prevIsHint);
     }
 
-    if (inputValue) {
-      onCheckValue(inputValue, { type: TYPES.PHONE_URL });
+    if (inputValue && onCheckValue) {
+      onCheckValue(inputValue, { type: regType });
     }
   };
 
@@ -114,6 +114,7 @@ const FormTokensTextArea = observer((props) => {
 
 FormTokensTextArea.propTypes = {
   onCheckValue: PropTypes.func,
+  regType: PropTypes.string,
   label: PropTypes.string,
   value: PropTypes.string,
   variant: PropTypes.string,

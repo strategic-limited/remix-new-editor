@@ -20,12 +20,13 @@ import {
 import { FEATURES } from '../../../../lib/constants/features';
 import { LABEL_CLICK_TO_PHONE } from '../../../../lib/constants/popcorn';
 import { WINDOW_TYPES } from '../../../../lib/constants/ui';
+import { HINTS } from '../../../../lib/constants/text-info';
+import { TYPES } from '../../../../lib/constants/validator';
 
 import { addToken, wrapTokens } from '../../../../lib/utils/tokens-helper';
 
 import PropTypes from '../../../../lib/PropTypes';
 
-import { HINTS } from '../../../../lib/constants/text-info';
 import withValidation from '../../../hoc/withValidation';
 
 const Basic = observer(({ values, fields, element, onChange, checkValue }) => {
@@ -261,6 +262,7 @@ const Basic = observer(({ values, fields, element, onChange, checkValue }) => {
         <div className="link-url-container">
           <FieldBuilder
             onCheckValue={checkValue}
+            regType={TYPES.PHONE_URL}
             value={urlToRender}
             labelHint={hint}
             {...fields.htmlUrl}
@@ -277,6 +279,7 @@ const Basic = observer(({ values, fields, element, onChange, checkValue }) => {
         <div className="email-link-container">
           <FieldBuilder
             onCheckValue={checkValue}
+            regType={TYPES.EMAIL}
             value={callNotifyAddress || ''}
             {...fields.callNotifyAddress}
             className="email-notify"

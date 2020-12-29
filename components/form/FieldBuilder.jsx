@@ -30,6 +30,7 @@ const FieldBuilder = React.forwardRef(({ onChange, value, ...props }, ref) => {
 
 FieldBuilder.propTypes = {
   type: PropTypes.string,
+  regType: PropTypes.string,
   onCheckValue: PropTypes.func,
   onChange: PropTypes.func,
   name: PropTypes.string.isRequired,
