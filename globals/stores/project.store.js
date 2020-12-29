@@ -1407,7 +1407,7 @@ export default class ProjectStore extends BaseStore {
         }
       });
 
-      if (byEnd.length !== 2) {
+      if (lastEnd !== this.popcorn.duration() && byEnd.length !== 2) {
         this.projectData.media[0].url = `#t=,${lastEnd}`;
         this.projectData.media[0].duration = lastEnd;
         this.duration = lastEnd * SANTISECOND;
