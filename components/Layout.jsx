@@ -47,6 +47,7 @@ class Layout extends Component {
     const { userStore: { hasPermissions, currentUser } } = this.stores;
     this.hasPermissions = hasPermissions;
     this.currentUser = currentUser;
+    this.imageEditor = 'https://pixoeditor.com/editor/scripts/bridge.m.js';
   }
 
   render() {
@@ -152,6 +153,7 @@ class Layout extends Component {
                 )}
                 {/* End Facebook Pixel Code */}
                 <script src={this.stores.common.vrviewPath} />
+                <script src={this.imageEditor} />
               </Head>
               {this.hasPermissions ? (
                 <div>

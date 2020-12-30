@@ -1,0 +1,76 @@
+import React, { useCallback, useMemo, useRef } from 'react';
+import { observer } from 'mobx-react';
+
+import PropTypes from '../../lib/PropTypes';
+import { showError } from '../../lib/services/alertService';
+import useMediaStore from '../hooks/useMediaStore';
+
+const { Pixo } = window;
+
+const PixoImageEditor = observer(({
+  imageData,
+  onImageEdited,
+  handleClose,
+  startUpload,
+  endUpload,
+}) => {
+  const refEditor = useRef();
+  const { uploadMedia } = useMediaStore();
+
+  const { source } = useMemo(() => imageData, [imageData]);
+
+  React.useEffect(() => {
+    if (refEditor.current) {
+      const pixoEditor = new Pixo.Bridge({
+        parent: refEditor.current,
+        type: 'child',
+        apikey: 'kgc5jzskhr40',
+        onSave: (img) => onLoadImage(img.toDataURL()).then(() => handleClose()),
+        onClose: () => handleClose(),
+      });
+
+      pixoEditor.edit(source);
+    }
+  }, [refEditor.current]);
+
+  const onLoadImage = useCallback(async (image) => {
+    if (!refEditor) {
+      return;
+    }
+
+    let media;
+    let hasError;
+
+    try {
+      startUpload();
+      media = await uploadMedia({ data: image, isCrop: true });
+    } catch (e) {
+      hasError = true;
+      showError(e.message);
+    } finally {
+      image = media && media.url;
+
+      if (!hasError) {
+        onImageEdited(image);
+      }
+
+      endUpload();
+    }
+  }, [refEditor]);
+
+  return <div className="pixo-image-editor" ref={refEditor} />;
+});
+
+PixoImageEditor.propTypes = {
+  className: PropTypes.string,
+  imageData: PropTypes.shape({
+    source: PropTypes.string,
+    width: PropTypes.number,
+    height: PropTypes.number,
+  }).isRequired,
+  onImageEdited: PropTypes.func.isRequired,
+  startUpload: PropTypes.func.isRequired,
+  endUpload: PropTypes.func.isRequired,
+};
+
+export default PixoImageEditor;
