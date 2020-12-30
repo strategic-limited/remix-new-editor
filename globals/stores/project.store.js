@@ -593,7 +593,15 @@ export default class ProjectStore extends BaseStore {
         media.tracks.forEach((track) => {
           track.trackEvents = track.trackEvents.map((trackEvent) => {
             if (trackEvent.id === elementId) {
-              trackEvent.popcornOptions = { ...trackEvent.popcornOptions, ...options };
+              if (trackEvent.type === POPCORN_ELEMENT_TYPES.COMBINED && options.combinedItemId) {
+                trackEvent.popcornOptions.items.forEach((combinedItem, i) => {
+                  if (combinedItem.id === options.combinedItemId) {
+                    trackEvent.popcornOptions.items[i] = { ...combinedItem, ...options };
+                  }
+                });
+              } else {
+                trackEvent.popcornOptions = { ...trackEvent.popcornOptions, ...options };
+              }
             }
             return trackEvent;
           });
