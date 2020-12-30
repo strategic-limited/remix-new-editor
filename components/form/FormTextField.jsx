@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import FormGroup from '@material-ui/core/FormGroup';
 import InputLabel from '@material-ui/core/InputLabel';
 import TextField from '@material-ui/core/TextField';
@@ -33,6 +33,13 @@ const FormTextField = React.forwardRef(({
   const conditionalProps = {};
 
   const [isHint, setIsHint] = useState(false);
+  const [localValue, setLocalValue] = useState();
+
+  useEffect(() => {
+    if (value) {
+      setLocalValue(value);
+    }
+  }, []);
 
   const InputProps = {
     ...(readOnly ? { readOnly } : {}),
@@ -47,16 +54,18 @@ const FormTextField = React.forwardRef(({
   }
 
   const onEdit = ({ target: { value: v } }) => {
-    onChange(v);
+    setLocalValue(v);
   };
 
   const handleShowHint = ({ target: { value: inputValue } }) => {
+    const err = onCheckValue ? onCheckValue(inputValue, validationProps) : null;
+
     if (labelHint) {
       setIsHint((prevIsHint) => !prevIsHint);
     }
 
-    if (inputValue && onCheckValue) {
-      onCheckValue(inputValue, validationProps);
+    if ((inputValue && onCheckValue && !err) || inputValue === '' || !onCheckValue) {
+      onChange(inputValue);
     }
   };
 
@@ -81,7 +90,7 @@ const FormTextField = React.forwardRef(({
               mask={mask}
               key="masked-input-key"
               id={name}
-              value={value}
+              value={localValue}
               className={classnames(inputClassName)}
               placeholder={placeholder}
               onChange={onEdit}
@@ -98,7 +107,7 @@ const FormTextField = React.forwardRef(({
               key="input-key"
               id={name}
               className={classnames(inputClassName, 'text-input', { 'input-disabled': disabled })}
-              value={value || (value === 0 && type === 'number') ? value : ''}
+              value={localValue || (localValue === 0 && type === 'number') ? localValue : ''}
               placeholder={placeholder}
               onChange={onEdit}
               type={type}
@@ -116,7 +125,7 @@ const FormTextField = React.forwardRef(({
           key="input-key"
           id={name}
           className={classnames('text-input', inputClassName, { 'text-input-disabled': readOnly })}
-          value={value || ''}
+          value={localValue || ''}
           placeholder={placeholder}
           onChange={onEdit}
           disabled={disabled}

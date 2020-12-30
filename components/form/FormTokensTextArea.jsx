@@ -1,4 +1,4 @@
-import React, { useReducer, useState } from 'react';
+import React, { useEffect, useReducer, useState } from 'react';
 import classnames from 'classnames';
 import { observer } from 'mobx-react';
 import ContentEditable from 'react-contenteditable';
@@ -35,26 +35,19 @@ const FormTokensTextArea = observer((props) => {
   } = props;
 
   const [isHint, setIsHint] = useState(false);
+  const [localValue, setLocalValue] = useState();
 
   // eslint-disable-next-line no-unused-vars
   const [ignored, forceUpdate] = useReducer(x => x + 1, 0);
 
-  const onEdit = (e) => {
-    let { target: { value: v } } = e;
-
-    const text = unwrapTokens(v);
-    const textLength = text.replace(/{{\w+}}/g, '').length;
-    const caretOffset = catchCaretCharacterOffsetWithin(e);
-
-    v = wrapTokens(v);
-
-    if ((maxTextSymbols && textLength <= maxTextSymbols) || !maxTextSymbols) {
-      onChange(v, { [caretName]: caretOffset, [additionalFieldName]: text });
-    } else {
-      const length = v.length - textLength + maxTextSymbols;
-      forceUpdate();
-      onChange(v.slice(0, length), { [caretName]: caretOffset, [additionalFieldName]: text });
+  useEffect(() => {
+    if (value) {
+      setLocalValue(value);
     }
+  }, []);
+
+  const onEdit = ({ target: { value: v } }) => {
+    setLocalValue(v);
   };
 
   const pasteData = (e) => {
@@ -79,13 +72,36 @@ const FormTokensTextArea = observer((props) => {
     }
   };
 
-  const handleShowHint = ({ target: { innerHTML: inputValue } }) => {
+  const handleShowHint = () => {
+    if (labelHint) {
+      setIsHint((prevIsHint) => !prevIsHint);
+    }
+  };
+
+  const handleBlur = (event) => {
+    let { target: { innerHTML: v } } = event;
+
+    const text = unwrapTokens(v);
+    const textLength = text.replace(/{{\w+}}/g, '').length;
+    const caretOffset = catchCaretCharacterOffsetWithin(event);
+    const err = onCheckValue ? onCheckValue(v, validationProps) : null;
+
+    v = wrapTokens(v);
+
     if (labelHint) {
       setIsHint((prevIsHint) => !prevIsHint);
     }
 
-    if (inputValue && onCheckValue) {
-      onCheckValue(inputValue, validationProps);
+    if ((v && onCheckValue && !err) || v === '' || !onCheckValue) {
+      onChange(v);
+
+      if ((maxTextSymbols && textLength <= maxTextSymbols) || !maxTextSymbols) {
+        onChange(v, { [caretName]: caretOffset, [additionalFieldName]: text });
+      } else {
+        const length = v.length - textLength + maxTextSymbols;
+        forceUpdate();
+        onChange(v.slice(0, length), { [caretName]: caretOffset, [additionalFieldName]: text });
+      }
     }
   };
 
@@ -99,12 +115,12 @@ const FormTokensTextArea = observer((props) => {
       <ContentEditable
         className={classnames(inputClassName, 'text-area', variant)}
         tagName="pre"
-        html={wrapTokens(value) || ''}
+        html={wrapTokens(localValue) || ''}
         onChange={onEdit}
         onClick={onClick}
         onPaste={pasteData}
         onFocus={handleShowHint}
-        onBlur={handleShowHint}
+        onBlur={handleBlur}
         onKeyPress={onKeyPress}
         disabled={disabled}
       />
