@@ -33,25 +33,21 @@ const Basic = ({ values, fields, onChange, element: elementData }) => {
         />
       </div>
       {itemsLength ? (
-        <div className="combined-settings__animation">
-          {
-            values.items.map(el => {
-              if (el.type === POPCORN_ELEMENT_TYPES.JSON_ANIMATION) {
-                return (
-                  <LottieEditor
-                    showPreview={false}
-                    file={el.url}
-                    setColor={colors => onChange({ colors, combinedItemId: el.id })}
-                    value={el.colors}
-                    className="json-animation-preview"
-                    key={el.id}
-                  />
-                );
-              }
-              return null;
-            })
+        values.items.map(el => {
+          if (el.type === POPCORN_ELEMENT_TYPES.JSON_ANIMATION) {
+            return (
+              <LottieEditor
+                showPreview={false}
+                file={el.url}
+                setColor={colors => onChange({ colors, combinedItemId: el.id })}
+                value={el.colors}
+                key={el.id}
+                formColorClassName="combined-settings__json-color"
+              />
+            );
           }
-        </div>
+          return null;
+        })
       ) : null}
       {itemsLength ? (
         values.items.map(el => {

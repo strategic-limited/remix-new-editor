@@ -31,6 +31,7 @@ const LottieEditor = ({
   value = [],
   className,
   showPreview,
+  formColorClassName,
 }) => {
   const [isStopped, setIsStopped] = React.useState(false);
   const [isPaused, setIsPaused] = React.useState(false);
@@ -152,6 +153,7 @@ const LottieEditor = ({
             key={oldColor}
             value={oldColor}
             onChange={(newColor) => pickColor(newColor, oldColor)}
+            className={formColorClassName}
           />
         ))
         : null}
@@ -200,6 +202,7 @@ LottieEditor.propTypes = {
   setColor: PropTypes.func,
   segments: PropTypes.shape({}),
   className: PropTypes.string,
+  formColorClassName: PropTypes.string,
   value: PropTypes.arrayOf(
     PropTypes.shape({
       a: PropTypes.number,
