@@ -38,6 +38,7 @@ import { isLayerFulfilled, validateBeforeSave } from '../../lib/utils/project';
 import { NONE_CLASS, ANIMATION_TYPES } from '../../lib/constants/animations';
 import { DEFAULT_OPTIONS, DEFAULT_OPTIONS_OPTIN } from '../../lib/constants/settings/retarget-settings';
 import { FB_PLUGINS } from '../../lib/constants/settings/social';
+import { createItemInCombinedElement, destroyCombined } from '../../lib/utils/combinedUtils';
 
 import {
   SANTISECOND,
@@ -407,16 +408,16 @@ export default class ProjectStore extends BaseStore {
       }
       case POPCORN_ELEMENT_TYPES.TEXT: {
         options.width = item.width ?? textDefaultWidth;
-        options.height = item.height !== undefined ? item.height : textDefaultHeight;
-        options.top = item.top !== undefined ? item.top : textDefaultTop;
-        options.left = item.left !== undefined ? item.left : textDefaultLeft;
+        options.height = item.height ?? textDefaultHeight;
+        options.top = item.top ?? textDefaultTop;
+        options.left = item.left ?? textDefaultLeft;
         break;
       }
       case POPCORN_ELEMENT_TYPES.JSON_ANIMATION: {
-        options.width = item.width !== undefined ? item.width : jsonDefaultWidth;
-        options.height = item.height !== undefined ? item.height : jsonDefaultHeight;
-        options.top = item.top !== undefined ? item.top : jsonDefaultTop;
-        options.left = item.left !== undefined ? item.left : jsonDefaultLeft;
+        options.width = item.width ?? jsonDefaultWidth;
+        options.height = item.height ?? jsonDefaultHeight;
+        options.top = item.top ?? jsonDefaultTop;
+        options.left = item.left ?? jsonDefaultLeft;
         options.outDuration = JSON_ANIMATION_OUT_DURATION;
         break;
       }
@@ -2163,13 +2164,8 @@ export default class ProjectStore extends BaseStore {
         type: elementById.type,
         blendMode: blendModeConstants.normal.value,
         opacity: 100,
+        zindex: 2,
       };
-
-      if (item.type === POPCORN_ELEMENT_TYPES.JSON_ANIMATION) {
-        item.zindex = 1;
-      } else {
-        item.zindex = 2;
-      }
 
       if (item.start < start || !start) {
         start = item.start;
@@ -2178,6 +2174,7 @@ export default class ProjectStore extends BaseStore {
       let shift = 0;
       if (item.type === POPCORN_ELEMENT_TYPES.JSON_ANIMATION) {
         shift = JSON_ANIMATION_OUT_DURATION;
+        item.zindex = 1;
       } else if (item.animation && item.animation.out && item.animation.out.duration) {
         shift = item.animation && item.animation.out && item.animation.out.duration;
       }
@@ -2221,46 +2218,24 @@ export default class ProjectStore extends BaseStore {
       width = (maxLeft - left) + widthAfterMaxLeft;
     }
 
-    items.forEach(item => {
-      const videoContainerWidth = document.querySelector('.video-container').offsetWidth;
-      const videoContainerHeight = document.querySelector('.video-container').offsetHeight;
-
-      const newBlockWidthInPx = (videoContainerWidth / 100) * width;
-      const itemWidthInPx = (videoContainerWidth / 100) * item.width;
-      const newWidth = (itemWidthInPx / newBlockWidthInPx) * 100;
-
-      const newBlockHeightInPx = (videoContainerHeight / 100) * height;
-      const itemHeightInPx = (videoContainerHeight / 100) * item.height;
-      const newHeight = (itemHeightInPx / newBlockHeightInPx) * 100;
-
-      const newBlockTopInPx = (videoContainerHeight / 100) * top;
-      const itemTopInPx = (videoContainerHeight / 100) * item.top;
-      const topDifference = itemTopInPx - newBlockTopInPx;
-      const newTop = (topDifference / newBlockHeightInPx) * 100;
-
-      const newBlockLeftInPx = (videoContainerWidth / 100) * left;
-      const itemLeftInPx = (videoContainerWidth / 100) * item.left;
-      const leftDifference = itemLeftInPx - newBlockLeftInPx;
-      const newLeft = (leftDifference / newBlockWidthInPx) * 100;
-
-      delete item.isSuperAdmin;
-
-      item.startDifference = item.start - start;
-      item.endDifference = end - item.end;
-      item.width = newWidth;
-      item.height = newHeight;
-      item.top = newTop;
-      item.left = newLeft;
-    });
-
-    this.combinedItems.forEach(id => {
-      this.removeElement(id);
+    createItemInCombinedElement({
+      items,
+      videoContainer: this.popcorn.target,
+      blockOptions: {
+        width,
+        height,
+        top,
+        left,
+        start,
+        end,
+      },
+      action: elementId => this.removeElement(elementId),
     });
 
     this.combinedItems = [];
 
     const options = {
-      type: 'combined',
+      type: POPCORN_ELEMENT_TYPES.COMBINED,
       start,
       end,
       top,
@@ -2283,44 +2258,11 @@ export default class ProjectStore extends BaseStore {
     this.releaseElement();
     this.removeElement(element.id);
 
-    const { width, height, top, left, start, end } = element.popcornOptions;
-
-    element.popcornOptions.items.reverse().forEach(item => {
-      const videoContainerWidth = document.querySelector('.video-container').offsetWidth;
-      const videoContainerHeight = document.querySelector('.video-container').offsetHeight;
-
-      const newBlockWidthInPx = (videoContainerWidth / 100) * width;
-      const itemWidthInPx = (newBlockWidthInPx / 100) * item.width;
-      const newWidth = (itemWidthInPx / videoContainerWidth) * 100;
-
-      const newBlockHeightInPx = (videoContainerHeight / 100) * height;
-      const itemHeightInPx = (newBlockHeightInPx / 100) * item.height;
-      const newHeight = (itemHeightInPx / videoContainerHeight) * 100;
-
-      const newBlockTopInPx = (videoContainerHeight / 100) * top;
-      const itemTopInPx = (newBlockHeightInPx / 100) * item.top;
-      const topDifference = itemTopInPx + newBlockTopInPx;
-      const newTop = (topDifference / videoContainerHeight) * 100;
-
-      const newBlockLeftInPx = (videoContainerWidth / 100) * left;
-      const itemLeftInPx = (newBlockWidthInPx / 100) * item.left;
-      const leftDifference = itemLeftInPx + newBlockLeftInPx;
-      const newLeft = (leftDifference / videoContainerWidth) * 100;
-
-      item.start = start + item.startDifference;
-      item.end = end - item.endDifference;
-      item.width = newWidth;
-      item.height = newHeight;
-      item.top = newTop;
-      item.left = newLeft;
-      item.blendMode = null;
-      item.opacity = null;
-      item.id = null;
-      item._id = null;
-      item.track = null;
-      item.zindex = null;
-
-      this.addElement(item);
+    destroyCombined({
+      items: element.popcornOptions.items,
+      videoContainer: this.popcorn.target,
+      blockOptions: element.popcornOptions,
+      action: item => this.addElement(item),
     });
   };
 }
