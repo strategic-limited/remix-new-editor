@@ -38,7 +38,7 @@ import { isLayerFulfilled, validateBeforeSave } from '../../lib/utils/project';
 import { NONE_CLASS, ANIMATION_TYPES } from '../../lib/constants/animations';
 import { DEFAULT_OPTIONS, DEFAULT_OPTIONS_OPTIN } from '../../lib/constants/settings/retarget-settings';
 import { FB_PLUGINS } from '../../lib/constants/settings/social';
-import { createItemInCombinedElement, destroyCombined } from '../../lib/utils/combinedUtils';
+import { createItemsInCombinedElement, destroyCombined } from '../../lib/utils/combinedUtils';
 
 import {
   SANTISECOND,
@@ -2218,7 +2218,7 @@ export default class ProjectStore extends BaseStore {
       width = (maxLeft - left) + widthAfterMaxLeft;
     }
 
-    createItemInCombinedElement({
+    createItemsInCombinedElement({
       items,
       videoContainer: this.popcorn.target,
       blockOptions: {
