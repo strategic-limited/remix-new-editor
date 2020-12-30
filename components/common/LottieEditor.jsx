@@ -27,6 +27,8 @@ const LottieEditor = ({ showControls, file, setColor, segments = {}, value = [],
   const [isStopped, setIsStopped] = React.useState(false);
   const [isPaused, setIsPaused] = React.useState(false);
   const [colors, storeColors] = React.useState();
+  const [defaultColors, setDefaultColors] = React.useState();
+  const [isUpdating, setIsUpdating] = React.useState();
 
   const animationElement = React.useRef(null);
 
@@ -39,6 +41,17 @@ const LottieEditor = ({ showControls, file, setColor, segments = {}, value = [],
       storeColors(value);
     }
   }, [value]);
+
+  React.useEffect(() => {
+    if (colors && colors.length && (!value || !value.length)) {
+      storeColors(defaultColors);
+    }
+  }, [value?.length]);
+
+  React.useEffect(() => {
+    setDefaultColors(null);
+    setIsUpdating(false);
+  }, [animation]);
 
   // TODO: left here for the future segments playback
   const load = () => {
@@ -56,7 +69,12 @@ const LottieEditor = ({ showControls, file, setColor, segments = {}, value = [],
   React.useEffect(() => {
     // Recalculate original animation colors
     const rows = [];
-
+    if (!isUpdating) {
+      return;
+    }
+    if (defaultColors && defaultColors.length) {
+      return;
+    }
     if (!value.length) {
       if (animation && animation.layers) {
         getColors(animation.layers, color => rows.push(color));
@@ -69,9 +87,13 @@ const LottieEditor = ({ showControls, file, setColor, segments = {}, value = [],
         );
       }
 
-      storeColors(rows);
+      if (!value.length) {
+        storeColors(rows);
+      }
+      setDefaultColors(rows);
+      setIsUpdating(false);
     }
-  }, [animation]);
+  }, [isUpdating]);
 
   const pickColor = (newColor, oldColor) => {
     const newRgb = parseRgbaString(newColor);
@@ -95,6 +117,10 @@ const LottieEditor = ({ showControls, file, setColor, segments = {}, value = [],
   const preparedAnimation = React.useMemo(
     () => {
       let coloredAnimation;
+      if ((!value || !value.length) && animation && (!defaultColors || !defaultColors.length)) {
+        setIsUpdating(true);
+        return animation;
+      }
 
       if (animation && colors && colors.length) {
         coloredAnimation = setColors(animation, colors);
@@ -102,7 +128,7 @@ const LottieEditor = ({ showControls, file, setColor, segments = {}, value = [],
 
       return coloredAnimation || animation;
     },
-    [animation, colors],
+    [animation, colors, value?.length],
   );
 
   const showColors = React.useMemo(() => {
