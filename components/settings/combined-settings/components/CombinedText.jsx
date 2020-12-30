@@ -24,7 +24,7 @@ import {
   LINK_URL,
   LINKTARGET,
 } from '../../../../lib/constants/popcorn';
-import { DEFAULT_FONT_COLOR } from '../../../../lib/constants/settings/text';
+import { DEFAULT_FONT_COLOR, SELECT_TARGETS } from '../../../../lib/constants/settings/text';
 import { CHECKBOX, COLOR, CONTENTEDITABLE_TEXTAREA, INPUT, MULTILINE, SELECT } from '../../../../lib/constants/forms';
 import { CARET_FIELDS } from '../../../../lib/constants/tokens';
 import { WINDOW_TYPES } from '../../../../lib/constants/ui';
@@ -212,10 +212,7 @@ const CombinedText = ({
             value={linkTarget || '_blank'}
             name={LINKTARGET}
             type={SELECT}
-            items={[
-              { label: 'New Tab', value: '_blank' },
-              { label: 'Current tab', value: '_parent' },
-            ]}
+            items={SELECT_TARGETS}
             onChange={onChange}
           />
         </div>

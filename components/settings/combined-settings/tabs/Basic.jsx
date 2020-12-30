@@ -16,7 +16,7 @@ const Basic = ({ values, fields, onChange, element: elementData }) => {
         <FieldBuilder
           label={fields[START].label}
           type={fields[START].type}
-          value={values[START] || fields[START].default}
+          value={values[START] ?? fields[START].default}
           name={START}
           onChange={onChange}
           className="combined-settings__time-block"
@@ -25,7 +25,7 @@ const Basic = ({ values, fields, onChange, element: elementData }) => {
         <FieldBuilder
           label={fields[END].label}
           type={fields[END].type}
-          value={values[END] || fields[END].default}
+          value={values[END] ?? fields[END].default}
           name={END}
           onChange={onChange}
           className="combined-settings__time-block"
