@@ -57,6 +57,7 @@ import { getCustomVarsFromMediaArr } from '../../lib/utils/tokens-helper';
 import { NUMBER_OF_STEPS } from '../../lib/constants/actions';
 import { showConfirmation, showError, showInfo } from '../../lib/services/alertService';
 import {
+  CONFIRMATION_DELETE_LAYER,
   FORM_ONE_LG,
   WARNING_OPACITY,
   WARNINGS,
@@ -115,51 +116,6 @@ export default class ProjectStore extends BaseStore {
         },
       );
 
-      reaction(
-        () => this.item.allowedSocials
-          && this.item.allowedSocials.some(allowedSocial => allowedSocial === SOCIALS.LINKEDIN),
-        () => {
-          if (!this.userStore.linkedinEnabled) {
-            this.item.allowedSocials = this.item.allowedSocials
-              .filter(allowedSocial => allowedSocial !== SOCIALS.LINKEDIN);
-          }
-        },
-      );
-
-      emitter.on(emitterActions.DELETE, id => {
-        this.removeElement(id);
-      });
-
-      emitter.on(emitterActions.ARRAY_DELETE, () => {
-        this.timelineSelectedItems.forEach(id => {
-          this.removeElement(id);
-        });
-      });
-
-      emitter.on(emitterActions.SEQUENCES_LOADING, () => {
-        this.isLoadingSequencer = true;
-      });
-
-      emitter.on(emitterActions.SEQUENCES_READY, () => {
-        this.isLoadingSequencer = false;
-      });
-
-      emitter.on(emitterActions.VIDEO_READY, ({ id, width, height }) => {
-        this.elements = this.elements.map(el => {
-          if (el.id === id) {
-            return {
-              ...el,
-              dimensions: { width, height },
-            };
-          }
-          return el;
-        });
-      });
-
-      emitter.on(emitterActions.VIDEO_LOOPED, () => {
-        this.isLooped = true;
-      });
-
       emitter.on(emitterActions.SELECT, data => {
         let id = data;
         let isCtrlKey = false;
@@ -192,6 +148,41 @@ export default class ProjectStore extends BaseStore {
           }
         }
       });
+
+      emitter.on(emitterActions.DELETE, id => {
+        this.removeElement(id);
+      });
+      emitter.on(emitterActions.SEQUENCES_LOADING, () => {
+        this.isLoadingSequencer = true;
+      });
+      emitter.on(emitterActions.SEQUENCES_READY, () => {
+        this.isLoadingSequencer = false;
+      });
+      emitter.on(emitterActions.VIDEO_READY, ({ id, width, height }) => {
+        this.elements = this.elements.map(el => {
+          if (el.id === id) {
+            return {
+              ...el,
+              dimensions: { width, height },
+            };
+          }
+          return el;
+        });
+      });
+      emitter.on(emitterActions.VIDEO_LOOPED, () => {
+        this.isLooped = true;
+      });
+
+      reaction(
+        () => this.item.allowedSocials
+          && this.item.allowedSocials.some(allowedSocial => allowedSocial === SOCIALS.LINKEDIN),
+        () => {
+          if (!this.userStore.linkedinEnabled) {
+            this.item.allowedSocials = this.item.allowedSocials
+              .filter(allowedSocial => allowedSocial !== SOCIALS.LINKEDIN);
+          }
+        },
+      );
     }
   }
 
@@ -274,11 +265,6 @@ export default class ProjectStore extends BaseStore {
   @observable warning = null;
 
   @observable success = null;
-
-  @action
-  setTimelineSelectedItems = (ids = []) => {
-    this.timelineSelectedItems = ids;
-  };
 
   @action
   setVoiceTextId = (id = this.activeElementId) => {
@@ -826,11 +812,13 @@ export default class ProjectStore extends BaseStore {
     const elements = [];
     const projectData = data;
     projectData.media.forEach((media) => {
-      media.tracks = _.uniqWith(media.tracks, _.isEqual);
       media.tracks.forEach((track) => {
+        track.id = this.generateUid();
+        track.trackEvents = _.uniqWith(track.trackEvents, _.isEqual);
         track.trackEvents.forEach((trackEvent) => {
           elements.push({
             ...trackEvent,
+            track: track.id,
           });
         });
         const layer = {
@@ -1046,9 +1034,9 @@ export default class ProjectStore extends BaseStore {
 
   @observable
   @action
-  addElement = (item) => {
+  addElement = (item, position) => {
     this.setUndo();
-    return this.createNewElement(item);
+    return this.createNewElement(item, position);
   };
 
   removeTrackEvent = (id) => {
@@ -1061,8 +1049,11 @@ export default class ProjectStore extends BaseStore {
   };
 
   @action
-  removeLayer = (id) => {
-    if (this.layers.length <= 1) {
+  removeLayer = async (id) => {
+    const currentLayerByOrder = this.layers.find(layer => layer.id === id);
+    const layerName = currentLayerByOrder.name || currentLayerByOrder.defaultName;
+    const confirmDelete = await showConfirmation(`${CONFIRMATION_DELETE_LAYER.text} ${layerName}?`, '');
+    if (this.layers.length <= 1 || !confirmDelete) {
       return;
     }
     this.setUndo();
@@ -1919,7 +1910,7 @@ export default class ProjectStore extends BaseStore {
   // untraceable methods for undo redo
   // analog for addElement
   @action
-  createNewElement = async (item) => {
+  createNewElement = async (item, position) => {
     const { type } = item;
     this.modified = true;
     if (this.isPlayed) {
@@ -1979,7 +1970,7 @@ export default class ProjectStore extends BaseStore {
       type,
       track: track.id,
       name: options.id,
-      popcornOptions: { ...item, ...options, type: undefined },
+      popcornOptions: { ...item, ...options, ...position, type: undefined },
     };
 
     if (combinedItems) {
