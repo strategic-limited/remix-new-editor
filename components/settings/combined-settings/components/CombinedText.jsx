@@ -24,6 +24,7 @@ import {
   LINK_URL,
   LINKTARGET,
 } from '../../../../lib/constants/popcorn';
+import { DEFAULT_FONT_COLOR } from '../../../../lib/constants/settings/text';
 import { CHECKBOX, COLOR, CONTENTEDITABLE_TEXTAREA, INPUT, MULTILINE, SELECT } from '../../../../lib/constants/forms';
 import { CARET_FIELDS } from '../../../../lib/constants/tokens';
 import { WINDOW_TYPES } from '../../../../lib/constants/ui';
@@ -160,7 +161,7 @@ const CombinedText = ({
       </div>
 
       <FieldBuilder
-        value={fontColor || '#000000'}
+        value={fontColor || DEFAULT_FONT_COLOR}
         name={FONT_COLOR}
         type={COLOR}
         label="Font color"

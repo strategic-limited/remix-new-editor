@@ -327,7 +327,7 @@ export default class ProjectStore extends BaseStore {
     const { track, type } = item || {};
     const options = this.pluginDefaults && this.pluginDefaults[type]
       ? { ...this.pluginDefaults[type].popcornOptions } || {} : {};
-    options.start = item.start !== undefined ? item.start : (Math.ceil(this.time) / SANTISECOND);
+    options.start = item.start ?? (Math.ceil(this.time) / SANTISECOND);
     const duration = item.duration || DEFAULT_DURATION;
     options.end = item.end || (options.start + duration);
     options.id = `0.${this.generateUid()}`;
@@ -406,7 +406,7 @@ export default class ProjectStore extends BaseStore {
         break;
       }
       case POPCORN_ELEMENT_TYPES.TEXT: {
-        options.width = item.width !== undefined ? item.width : textDefaultWidth;
+        options.width = item.width ?? textDefaultWidth;
         options.height = item.height !== undefined ? item.height : textDefaultHeight;
         options.top = item.top !== undefined ? item.top : textDefaultTop;
         options.left = item.left !== undefined ? item.left : textDefaultLeft;

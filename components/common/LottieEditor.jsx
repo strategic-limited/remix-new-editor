@@ -25,7 +25,8 @@ const fetchAnimation = async (url) => new Promise((resolve, reject) => {
 
 const LottieEditor = ({
   showControls,
-  file, setColor,
+  file,
+  setColor,
   segments = {},
   value = [],
   className,
