@@ -16,21 +16,21 @@ export default class TimelineStore {
 
     emitter.on(emitterActions.DELETE, id => {
       if (this.timelineSelectedItems.includes(id)) {
-        this.timelineSelectedItems = this.timelineSelectedItems.find(el => el !== id) || [];
+        this.timelineSelectedItems = this.timelineSelectedItems.filter(el => el !== id) || [];
       }
       if (this.copiedItems.includes(id)) {
-        this.copiedItems = this.copiedItems.find(el => el !== id) || [];
+        this.copiedItems = this.copiedItems.filter(el => el !== id) || [];
       }
     });
 
     reaction(
       () => this.projectStore.elements.length,
-      () => {
-        if (this.projectStore.elements.length > this.projectElementsLength) {
-          this.projectElementsLength = this.projectStore.elements.length;
+      (elementsLength) => {
+        if (elementsLength >= this.projectElementsLength) {
+          this.projectElementsLength = elementsLength;
           return;
         }
-        this.projectElementsLength = this.projectStore.elements.length;
+        this.projectElementsLength = elementsLength;
         this.handleUpdateCopiedItems();
       },
     );
@@ -82,16 +82,9 @@ export default class TimelineStore {
   };
 
   handleUpdateCopiedItems = () => {
-    const newCopiedItemsArray = [];
-    this.copiedItems.forEach(copiedId => (
-      this.projectStore.elements.forEach(el => {
-        if (copiedId === el.id) {
-          return newCopiedItemsArray.push(copiedId);
-        }
-        return null;
-      })
+    this.copiedItems = this.copiedItems.filter(element => (
+      this.projectStore.elements.some(projectElement => projectElement.id === element)
     ));
-    this.copiedItems = newCopiedItemsArray;
 
     if (!this.copiedItems.length) {
       this.setContextMenu({ buttons: [] });
