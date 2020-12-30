@@ -6,7 +6,7 @@ import SVGInline from 'react-svg-inline';
 import PropTypes from '../../lib/PropTypes';
 import Lottie from '../../lib/lottie/Lottie';
 import FormColor from '../form/FormColor';
-import { rgbToHex, getColors, setColors } from '../../lib/lottie/utils';
+import { rgbToHex, setColors } from '../../lib/lottie/utils';
 import { colorToRgbaString, parseRgbaString } from '../../lib/utils/color';
 import { isValidJsonUrl } from '../../lib/popcorn/helpers';
 import { loadUrl } from '../../lib/requestCreator';
@@ -27,8 +27,6 @@ const LottieEditor = ({ showControls, file, setColor, segments = {}, value = [],
   const [isStopped, setIsStopped] = React.useState(false);
   const [isPaused, setIsPaused] = React.useState(false);
   const [colors, storeColors] = React.useState();
-  const [defaultColors, setDefaultColors] = React.useState();
-  const [isUpdating, setIsUpdating] = React.useState();
 
   const animationElement = React.useRef(null);
 
@@ -42,17 +40,6 @@ const LottieEditor = ({ showControls, file, setColor, segments = {}, value = [],
     }
   }, [value]);
 
-  React.useEffect(() => {
-    if (colors && colors.length && (!value || !value.length)) {
-      storeColors(defaultColors);
-    }
-  }, [value?.length]);
-
-  React.useEffect(() => {
-    setDefaultColors(null);
-    setIsUpdating(false);
-  }, [animation]);
-
   // TODO: left here for the future segments playback
   const load = () => {
     const { anim } = animationElement.current;
@@ -65,35 +52,6 @@ const LottieEditor = ({ showControls, file, setColor, segments = {}, value = [],
       anim.playSegments(segments, true);
     }
   };
-
-  React.useEffect(() => {
-    // Recalculate original animation colors
-    const rows = [];
-    if (!isUpdating) {
-      return;
-    }
-    if (defaultColors && defaultColors.length) {
-      return;
-    }
-    if (!value.length) {
-      if (animation && animation.layers) {
-        getColors(animation.layers, color => rows.push(color));
-      }
-
-      if (animation && animation.assets) {
-        animation.assets.forEach((asset, i) => getColors(
-          asset.layers,
-          color => rows.push(color), i),
-        );
-      }
-
-      if (!value.length) {
-        storeColors(rows);
-      }
-      setDefaultColors(rows);
-      setIsUpdating(false);
-    }
-  }, [isUpdating]);
 
   const pickColor = (newColor, oldColor) => {
     const newRgb = parseRgbaString(newColor);
@@ -117,10 +75,6 @@ const LottieEditor = ({ showControls, file, setColor, segments = {}, value = [],
   const preparedAnimation = React.useMemo(
     () => {
       let coloredAnimation;
-      if ((!value || !value.length) && animation && (!defaultColors || !defaultColors.length)) {
-        setIsUpdating(true);
-        return animation;
-      }
 
       if (animation && colors && colors.length) {
         coloredAnimation = setColors(animation, colors);
@@ -128,7 +82,7 @@ const LottieEditor = ({ showControls, file, setColor, segments = {}, value = [],
 
       return coloredAnimation || animation;
     },
-    [animation, colors, value?.length],
+    [animation, colors],
   );
 
   const showColors = React.useMemo(() => {
