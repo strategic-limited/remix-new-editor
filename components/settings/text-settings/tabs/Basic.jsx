@@ -262,7 +262,7 @@ const Basic = observer(({ values, fields, element, onChange, checkValue }) => {
         <div className="link-url-container">
           <FieldBuilder
             onCheckValue={checkValue}
-            validationProps={{ regType: TYPES.PHONE_URL }}
+            validationProps={{ type: TYPES.PHONE_URL }}
             value={urlToRender}
             labelHint={hint}
             {...fields.htmlUrl}
@@ -279,7 +279,7 @@ const Basic = observer(({ values, fields, element, onChange, checkValue }) => {
         <div className="email-link-container">
           <FieldBuilder
             onCheckValue={checkValue}
-            validationProps={{ regType: TYPES.EMAIL }}
+            validationProps={{ type: TYPES.EMAIL }}
             value={callNotifyAddress || ''}
             {...fields.callNotifyAddress}
             className="email-notify"

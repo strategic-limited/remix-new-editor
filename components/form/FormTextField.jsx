@@ -51,14 +51,12 @@ const FormTextField = React.forwardRef(({
   };
 
   const handleShowHint = ({ target: { value: inputValue } }) => {
-    const { regType } = validationProps;
-
     if (labelHint) {
       setIsHint((prevIsHint) => !prevIsHint);
     }
 
     if (inputValue && onCheckValue) {
-      onCheckValue(inputValue, { type: regType });
+      onCheckValue(inputValue, validationProps);
     }
   };
 
@@ -150,7 +148,12 @@ FormTextField.propTypes = {
   labelClassName: PropTypes.string,
   placeholder: PropTypes.string,
   type: PropTypes.oneOf(['input', 'text', 'number']),
-  validationProps: PropTypes.shape(),
+  validationProps: PropTypes.shape({
+    type: PropTypes.string.isRequired,
+    isRequired: PropTypes.bool,
+    message: PropTypes.string,
+    validationType: PropTypes.string,
+  }),
   value: PropTypes.oneOfType([PropTypes.string, PropTypes.number, PropTypes.shape({})]),
   multiline: PropTypes.bool,
   rowsMin: PropTypes.number,

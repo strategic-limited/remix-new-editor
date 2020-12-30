@@ -80,14 +80,12 @@ const FormTokensTextArea = observer((props) => {
   };
 
   const handleShowHint = ({ target: { innerHTML: inputValue } }) => {
-    const { regType } = validationProps;
-
     if (labelHint) {
       setIsHint((prevIsHint) => !prevIsHint);
     }
 
     if (inputValue && onCheckValue) {
-      onCheckValue(inputValue, { type: regType });
+      onCheckValue(inputValue, validationProps);
     }
   };
 
@@ -116,7 +114,12 @@ const FormTokensTextArea = observer((props) => {
 
 FormTokensTextArea.propTypes = {
   onCheckValue: PropTypes.func,
-  validationProps: PropTypes.shape(),
+  validationProps: PropTypes.shape({
+    type: PropTypes.string.isRequired,
+    isRequired: PropTypes.bool,
+    message: PropTypes.string,
+    validationType: PropTypes.string,
+  }),
   label: PropTypes.string,
   value: PropTypes.string,
   variant: PropTypes.string,
