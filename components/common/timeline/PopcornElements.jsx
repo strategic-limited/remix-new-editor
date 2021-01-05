@@ -10,7 +10,7 @@ import { useDrop } from 'react-dnd';
 import useProjectStore from '../../hooks/useProjectStore';
 import useTimelineStore from '../../hooks/useTimelineStore';
 import { ASSET_TYPES } from '../../../lib/constants/media';
-import { FRACTIONAL_NUMBER, SANTISECOND, ONE_SECOND } from '../../../lib/constants/project';
+import { FRACTIONAL_NUMBER, SANTISECOND, ONE_SECOND, DEFAULT_DURATION } from '../../../lib/constants/project';
 import { MIN_DURATION, POPCORN_ELEMENT_TYPES, SEQUENCER } from '../../../lib/constants/popcorn';
 import { NONE_CLASS } from '../../../lib/constants/animations';
 import { DEFAULT_SETTINGS } from '../../../lib/constants/settings';
@@ -71,15 +71,13 @@ const PopcornElements = observer(({
     const rowOrderInDrag = Math.floor(topPositionItem / timelineRowHeight);
     const trackInDrag = layers.find(layer => layer.order === rowOrderInDrag);
 
-    let startInDrag = 0;
+    const currentPosition = x - sortableWidth;
+    const msWidth = width / endDateWithZoom.diff(startDateWithZoom);
+    const currentTime = startDateWithZoom.diff(0) + (currentPosition / msWidth);
+    let startInDrag = +moment(currentTime).format('s.SS') - DEFAULT_DURATION / 2;
 
-    if (x < sortableWidth) {
+    if (startInDrag < 0) {
       startInDrag = 0;
-    } else {
-      const currentPosition = x - sortableWidth;
-      const msWidth = width / endDateWithZoom.diff(startDateWithZoom);
-      const currentTime = startDateWithZoom.diff(0) + (currentPosition / msWidth);
-      startInDrag = +moment(currentTime).format('s.SS');
     }
 
     action({ startInDrag, trackInDrag });
