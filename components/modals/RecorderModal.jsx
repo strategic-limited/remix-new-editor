@@ -180,7 +180,7 @@ export default observer(({ options: { type, useAudio }, handleClose }) => {
       setIsLoading(false);
     }
   }, [player]);
-  const getLink = React.useCallback(async () => {
+  const getLink = async () => {
     if (!player.recordedData) {
       return;
     }
@@ -196,7 +196,7 @@ export default observer(({ options: { type, useAudio }, handleClose }) => {
     } finally {
       setIsLoading(false);
     }
-  }, [player, item]);
+  };
 
   const handleClick = useCallback(() => {
     const recorder = player.record();
