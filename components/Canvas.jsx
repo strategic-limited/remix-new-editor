@@ -108,7 +108,7 @@ const Canvas = observer(() => {
     };
 
     toggleRightBlock();
-    action(position);
+    action({ position });
   };
 
   const [{ isOver }, dropRef] = useDrop({

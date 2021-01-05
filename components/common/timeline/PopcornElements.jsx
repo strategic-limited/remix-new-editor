@@ -5,6 +5,7 @@ import moment from 'moment';
 import _ from 'lodash';
 import Timeline from 'timeline/lib/index';
 import classnames from 'classnames';
+import { useDrop } from 'react-dnd';
 
 import useProjectStore from '../../hooks/useProjectStore';
 import useTimelineStore from '../../hooks/useTimelineStore';
@@ -17,10 +18,13 @@ import { getTransitionButtons } from '../../../lib/utils/timeline';
 import { LOWER_THIRDS_END_DURATION } from '../../../lib/constants/lowerThirds';
 import { selectItem, arrayDeleteListener, emitterActions } from '../../../lib/mitt/emitter';
 import { contextButtons } from '../../../lib/constants/timelineContextMenu';
+import { acceptedDraggableItems } from '../../../lib/constants/dragNDropConstants';
 
 import PopcornElement from './PopcornElement';
 import { TRANSITION_TIMELINE_OFFSET } from '../../../lib/constants/settings/video-transition';
 import TransitionButton from './TransitionButton';
+
+const timelineRowHeight = 35;
 
 const PopcornElements = observer(({
   startDate,
@@ -58,6 +62,36 @@ const PopcornElements = observer(({
   if (!layersCount) {
     return null;
   }
+
+  const onDropElement = ({ action }, monitor) => {
+    const dragBlock = document.querySelector('.timeline-container');
+    const { top, width } = dragBlock.getBoundingClientRect();
+    const { x, y } = monitor.getClientOffset();
+    const topPositionItem = (y - top);
+    const rowOrderInDrag = Math.floor(topPositionItem / timelineRowHeight);
+    const trackInDrag = layers.find(layer => layer.order === rowOrderInDrag);
+
+    let startInDrag = 0;
+
+    if (x < sortableWidth) {
+      startInDrag = 0;
+    } else {
+      const currentPosition = x - sortableWidth;
+      const msWidth = width / endDateWithZoom.diff(startDateWithZoom);
+      const currentTime = startDateWithZoom.diff(0) + (currentPosition / msWidth);
+      startInDrag = +moment(currentTime).format('s.SS');
+    }
+
+    action({ startInDrag, trackInDrag });
+  };
+
+  const [{ isOver }, dropRef] = useDrop({
+    accept: acceptedDraggableItems,
+    drop: (item, monitor) => onDropElement(item, monitor),
+    collect: (monitor) => ({
+      isOver: !!monitor.isOver(),
+    }),
+  });
 
   useEffect(() => {
     if (activeElementId && !timelineSelectedItems.some(item => item === activeElementId)) {
@@ -378,30 +412,33 @@ const PopcornElements = observer(({
 
   if (startDateWithZoom && endDateWithZoom) {
     return (
-      <Timeline
-        shallowUpdateCheck
-        items={components}
-        groups={groups}
-        startDate={startDateWithZoom}
-        endDate={endDateWithZoom}
-        originalStartDate={startDate}
-        originalEndDate={endDate}
-        selectedItems={timelineSelectedItems}
-        showCursorTime
-        itemHeight={35}
-        scrollBlock={layersRef.current}
-        onInteraction={handleInteraction}
-        onRowClick={handleRowClick}
-        componentId="timeline-block"
-        updateEndDate={changeTimelineDuration}
-        layersNumber={layersCount}
-        offsetLeft={sortableWidth}
-        activeElementId={activeElementId}
-        onItemContextClick={onItemContextClick}
-        onRowContextClick={onRowContextClick}
-        // offsetLeft - is necessary in order to make a multi-selection correctly.
-        // This value shows us the distance of the timeline to the left edge of the browser window.
-      />
+      <div ref={dropRef} className={classnames('timeline-container', { 'timeline-container-active': isOver })}>
+        <Timeline
+          shallowUpdateCheck
+          items={components}
+          groups={groups}
+          startDate={startDateWithZoom}
+          endDate={endDateWithZoom}
+          originalStartDate={startDate}
+          originalEndDate={endDate}
+          selectedItems={timelineSelectedItems}
+          showCursorTime
+          itemHeight={timelineRowHeight}
+          scrollBlock={layersRef.current}
+          onInteraction={handleInteraction}
+          onRowClick={handleRowClick}
+          componentId="timeline-block"
+          updateEndDate={changeTimelineDuration}
+          layersNumber={layersCount}
+          offsetLeft={sortableWidth}
+          activeElementId={activeElementId}
+          onItemContextClick={onItemContextClick}
+          onRowContextClick={onRowContextClick}
+          // offsetLeft - is necessary in order to make a multi-selection correctly.
+          // This value shows us the distance of the timeline to the left edge
+          // of the browser window.
+        />
+      </div>
     );
   }
   return null;
