@@ -87,7 +87,7 @@ const PopcornElements = observer(({
 
   const [{ isOver }, dropRef] = useDrop({
     accept: acceptedDraggableItems,
-    drop: (item, monitor) => onDropElement(item, monitor),
+    drop: onDropElement,
     collect: (monitor) => ({
       isOver: !!monitor.isOver(),
     }),
