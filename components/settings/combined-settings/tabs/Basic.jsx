@@ -5,7 +5,6 @@ import PropTypes from '../../../../lib/PropTypes';
 
 import FieldBuilder from '../../../form/FieldBuilder';
 import LottieEditor from '../../../common/LottieEditor';
-import CombinedText from "../components/CombinedText";
 
 const Basic = ({ values, fields, onChange, element: elementData }) => {
   const ltItems = useMemo(() => {
