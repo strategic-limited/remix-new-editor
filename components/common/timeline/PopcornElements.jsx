@@ -10,7 +10,7 @@ import { useDrop } from 'react-dnd';
 import useProjectStore from '../../hooks/useProjectStore';
 import useTimelineStore from '../../hooks/useTimelineStore';
 import { ASSET_TYPES } from '../../../lib/constants/media';
-import { FRACTIONAL_NUMBER, SANTISECOND, ONE_SECOND, DEFAULT_DURATION } from '../../../lib/constants/project';
+import { FRACTIONAL_NUMBER, SANTISECOND, ONE_SECOND } from '../../../lib/constants/project';
 import { MIN_DURATION, POPCORN_ELEMENT_TYPES, SEQUENCER } from '../../../lib/constants/popcorn';
 import { NONE_CLASS } from '../../../lib/constants/animations';
 import { DEFAULT_SETTINGS } from '../../../lib/constants/settings';
@@ -19,6 +19,7 @@ import { LOWER_THIRDS_END_DURATION } from '../../../lib/constants/lowerThirds';
 import { selectItem, arrayDeleteListener, emitterActions } from '../../../lib/mitt/emitter';
 import { contextButtons } from '../../../lib/constants/timelineContextMenu';
 import { acceptedDraggableItems } from '../../../lib/constants/dragNDropConstants';
+import { dropItemOnTimeline } from '../../../lib/utils/dropItemOnTimeline';
 
 import PopcornElement from './PopcornElement';
 import { TRANSITION_TIMELINE_OFFSET } from '../../../lib/constants/settings/video-transition';
@@ -64,23 +65,10 @@ const PopcornElements = observer(({
   }
 
   const onDropElement = ({ action }, monitor) => {
-    const dragBlock = document.querySelector('.timeline-container');
-    const { top, width } = dragBlock.getBoundingClientRect();
-    const { x, y } = monitor.getClientOffset();
-    const topPositionItem = (y - top);
-    const rowOrderInDrag = Math.floor(topPositionItem / timelineRowHeight);
-    const trackInDrag = layers.find(layer => layer.order === rowOrderInDrag);
-
-    const currentPosition = x - sortableWidth;
-    const msWidth = width / endDateWithZoom.diff(startDateWithZoom);
-    const currentTime = startDateWithZoom.diff(0) + (currentPosition / msWidth);
-    let startInDrag = +moment(currentTime).format('s.SS') - DEFAULT_DURATION / 2;
-
-    if (startInDrag < 0) {
-      startInDrag = 0;
-    }
-
-    action({ startInDrag, trackInDrag });
+    const data = dropItemOnTimeline(
+      monitor, timelineRowHeight, sortableWidth, startDateWithZoom, endDateWithZoom, layers,
+    );
+    action(data);
   };
 
   const [{ isOver }, dropRef] = useDrop({
