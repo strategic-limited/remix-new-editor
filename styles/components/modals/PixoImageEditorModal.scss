@@ -1,9 +1,30 @@
 .image-editor-modal {
-  width: 1200px;
-  height: 600px;
+  width: 85vw;
+  height: 88vh;
 }
 
 .pixo-image-editor {
   width: 100%;
   height: 100%;
+}
+
+@media screen and (min-width: $mock) {
+ .image-editor-modal {
+   width: 64vw;
+   height: 90vh;
+ }
+}
+
+@media screen and (min-width: 1650px) {
+  .image-editor-modal {
+    width: 75vw;
+    height: 90vh;
+  }
+}
+
+@media screen and (max-width: $xxl) {
+  .image-editor-modal {
+    width: 84vw;
+    height: 84vh;
+  }
 }

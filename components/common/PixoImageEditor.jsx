@@ -5,6 +5,8 @@ import PropTypes from '../../lib/PropTypes';
 import { showError } from '../../lib/services/alertService';
 import useMediaStore from '../hooks/useMediaStore';
 
+import all from '../../config/env/all';
+
 const { Pixo } = window;
 
 const PixoImageEditor = observer(({
@@ -24,7 +26,8 @@ const PixoImageEditor = observer(({
       const pixoEditor = new Pixo.Bridge({
         parent: refEditor.current,
         type: 'child',
-        apikey: 'kgc5jzskhr40',
+        apikey: all.pixoEditor.apiKey,
+        overlay: true,
         onSave: (img) => onLoadImage(img.toDataURL()).then(() => handleClose()),
         onClose: () => handleClose(),
       });
