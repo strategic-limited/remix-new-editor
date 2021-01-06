@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import FormGroup from '@material-ui/core/FormGroup';
 import InputLabel from '@material-ui/core/InputLabel';
 import TextField from '@material-ui/core/TextField';
@@ -27,19 +27,10 @@ const FormTextField = React.forwardRef(({
   rowsMax,
   readOnly,
   labelHint,
-  onCheckValue,
-  validationProps,
 }, ref) => {
   const conditionalProps = {};
 
   const [isHint, setIsHint] = useState(false);
-  const [localValue, setLocalValue] = useState();
-
-  useEffect(() => {
-    if (value) {
-      setLocalValue(value);
-    }
-  }, []);
 
   const InputProps = {
     ...(readOnly ? { readOnly } : {}),
@@ -54,18 +45,12 @@ const FormTextField = React.forwardRef(({
   }
 
   const onEdit = ({ target: { value: v } }) => {
-    setLocalValue(v);
+    onChange(v);
   };
 
-  const handleShowHint = ({ target: { value: inputValue } }) => {
-    const err = onCheckValue ? onCheckValue(inputValue, validationProps) : null;
-
+  const handleShowHint = () => {
     if (labelHint) {
       setIsHint((prevIsHint) => !prevIsHint);
-    }
-
-    if ((inputValue && onCheckValue && !err) || inputValue === '' || !onCheckValue) {
-      onChange(inputValue);
     }
   };
 
@@ -90,7 +75,7 @@ const FormTextField = React.forwardRef(({
               mask={mask}
               key="masked-input-key"
               id={name}
-              value={localValue}
+              value={value}
               className={classnames(inputClassName)}
               placeholder={placeholder}
               onChange={onEdit}
@@ -107,7 +92,7 @@ const FormTextField = React.forwardRef(({
               key="input-key"
               id={name}
               className={classnames(inputClassName, 'text-input', { 'input-disabled': disabled })}
-              value={localValue || (localValue === 0 && type === 'number') ? localValue : ''}
+              value={value || (value === 0 && type === 'number') ? value : ''}
               placeholder={placeholder}
               onChange={onEdit}
               type={type}
@@ -125,7 +110,7 @@ const FormTextField = React.forwardRef(({
           key="input-key"
           id={name}
           className={classnames('text-input', inputClassName, { 'text-input-disabled': readOnly })}
-          value={localValue || ''}
+          value={value || ''}
           placeholder={placeholder}
           onChange={onEdit}
           disabled={disabled}
@@ -142,7 +127,6 @@ const FormTextField = React.forwardRef(({
 });
 
 FormTextField.propTypes = {
-  onCheckValue: PropTypes.func,
   onChange: PropTypes.func.isRequired,
   mask: PropTypes.string,
   label: PropTypes.string,
@@ -157,12 +141,6 @@ FormTextField.propTypes = {
   labelClassName: PropTypes.string,
   placeholder: PropTypes.string,
   type: PropTypes.oneOf(['input', 'text', 'number']),
-  validationProps: PropTypes.shape({
-    type: PropTypes.string.isRequired,
-    isRequired: PropTypes.bool,
-    message: PropTypes.string,
-    validationType: PropTypes.string,
-  }),
   value: PropTypes.oneOfType([PropTypes.string, PropTypes.number, PropTypes.shape({})]),
   multiline: PropTypes.bool,
   rowsMin: PropTypes.number,

@@ -202,6 +202,13 @@ const Basic = observer(({ values, fields, element, onChange, checkValue }) => {
     openTextToSpeech(WINDOW_TYPES.TEXT_TO_SPEECH);
   };
 
+  const onChangeWithValidation = ({ error, value }) => {
+    debugger
+    if (!error) {
+      onChange(value);
+    }
+  };
+
   return (
     <Fragment>
       <div className="text-container">
@@ -261,13 +268,12 @@ const Basic = observer(({ values, fields, element, onChange, checkValue }) => {
       <div>
         <div className="link-url-container">
           <FieldBuilder
-            onCheckValue={checkValue}
-            validationProps={{ type: TYPES.PHONE_URL }}
+            checkValue={checkValue}
             value={urlToRender}
             labelHint={hint}
-            {...fields.htmlUrl}
+            {...fields.linkUrl}
             className="input-url-position"
-            onChange={onChange}
+            onChange={onChangeWithValidation}
             label={user
             && user.features
             && checkStateFeature(FEATURES.REVOLUTION_CLICK_TO_PHONE_CALL)
@@ -278,14 +284,13 @@ const Basic = observer(({ values, fields, element, onChange, checkValue }) => {
         </div>
         <div className="email-link-container">
           <FieldBuilder
-            onCheckValue={checkValue}
-            validationProps={{ type: TYPES.EMAIL }}
+            checkValue={checkValue}
             value={callNotifyAddress || ''}
             {...fields.callNotifyAddress}
             className="email-notify"
             labelClassName="email-notify-label"
             inputClassName="email-notify-input"
-            onChange={onChange}
+            onChange={onChangeWithValidation}
           />
           <div className="open-link-container">
             <span className="text-settings-label">Open Link In</span>
