@@ -21,7 +21,6 @@ import { FEATURES } from '../../../../lib/constants/features';
 import { LABEL_CLICK_TO_PHONE } from '../../../../lib/constants/popcorn';
 import { WINDOW_TYPES } from '../../../../lib/constants/ui';
 import { HINTS } from '../../../../lib/constants/text-info';
-import { TYPES } from '../../../../lib/constants/validator';
 
 import { addToken, wrapTokens } from '../../../../lib/utils/tokens-helper';
 
@@ -49,10 +48,8 @@ const Basic = observer(({ values, fields, element, onChange, checkValue }) => {
     end,
     text,
     caretOffset,
-    // urlCaretOffset,
     htmlText,
     linkUrl,
-    htmlUrl,
     linkTarget,
     callNotifyAddress,
     rotation,
@@ -173,16 +170,6 @@ const Basic = observer(({ values, fields, element, onChange, checkValue }) => {
     }
   }, [htmlText, text, fields]);
 
-  const urlToRender = useMemo(() => {
-    if (htmlUrl !== undefined) {
-      return htmlUrl;
-    } else if (linkUrl !== undefined) {
-      return wrapTokens(linkUrl);
-    } else {
-      return '';
-    }
-  }, [htmlUrl, linkUrl]);
-
   const hint = useMemo(() => (clickToPhoneCall ? HINTS.LINK_URL_PHONE : HINTS.LINK_URL));
 
   const isViewVoiceBtn = useMemo(() => {
@@ -203,7 +190,6 @@ const Basic = observer(({ values, fields, element, onChange, checkValue }) => {
   };
 
   const onChangeWithValidation = ({ error, value }) => {
-    debugger
     if (!error) {
       onChange(value);
     }
@@ -269,7 +255,7 @@ const Basic = observer(({ values, fields, element, onChange, checkValue }) => {
         <div className="link-url-container">
           <FieldBuilder
             checkValue={checkValue}
-            value={urlToRender}
+            value={linkUrl || ''}
             labelHint={hint}
             {...fields.linkUrl}
             className="input-url-position"
@@ -277,8 +263,7 @@ const Basic = observer(({ values, fields, element, onChange, checkValue }) => {
             label={user
             && user.features
             && checkStateFeature(FEATURES.REVOLUTION_CLICK_TO_PHONE_CALL)
-              ? LABEL_CLICK_TO_PHONE : fields.htmlUrl.label}
-            updateCaret={(value) => onChange({ urlCaretOffset: value })}
+              ? LABEL_CLICK_TO_PHONE : fields.linkUrl.label}
           />
           {/* <PersonalizeButton onAdd={onAddUrlToken} /> */}
         </div>

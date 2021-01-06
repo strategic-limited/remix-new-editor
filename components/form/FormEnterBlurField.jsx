@@ -1,7 +1,10 @@
 import React from 'react';
 
 import PropTypes from '../../lib/PropTypes';
+import ValidatorPropType from '../../lib/propTypes/ValidatorPropType';
+
 import FormTextField from './FormTextField';
+
 import { INPUT } from '../../lib/constants/forms';
 
 const FormEnterBlurField = ({ value, onChange, checkValue, validationProps, ...rest }) => {
@@ -54,12 +57,7 @@ FormEnterBlurField.propTypes = {
   rowsMin: PropTypes.number,
   rowsMax: PropTypes.number,
   readOnly: PropTypes.bool,
-  validationProps: PropTypes.shape({
-    type: PropTypes.string.isRequired,
-    isRequired: PropTypes.bool,
-    message: PropTypes.string,
-    validationType: PropTypes.string,
-  }),
+  validationProps: ValidatorPropType,
 };
 
 FormEnterBlurField.defaultProps = {
