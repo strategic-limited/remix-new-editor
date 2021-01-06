@@ -39,16 +39,10 @@ const SettingsEditor = observer(() => {
 
   let tabs = React.useMemo(() => {
     if (type === POPCORN_ELEMENT_TYPES.COMBINED) {
-      const combinedTabs = [];
+      const combinedTabs = [{ label: BASIC }];
       const combinedTextItems = currentElement.popcornOptions.items.filter(combinedItem => (
         combinedItem.type === POPCORN_ELEMENT_TYPES.TEXT
       ));
-
-      currentElement.popcornOptions.items.forEach(combinedItem => {
-        if (combinedItem.type === POPCORN_ELEMENT_TYPES.JSON_ANIMATION) {
-          combinedTabs.push({ label: BASIC });
-        }
-      });
 
       combinedTextItems.forEach((combinedItem, i) => {
         if (combinedTextItems.length < 2) {

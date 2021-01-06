@@ -1,35 +1,15 @@
-import React, {Fragment} from 'react';
-import {POPCORN_ELEMENT_TYPES} from "../../../../lib/constants/popcorn";
-import CombinedText from "../components/CombinedText";
-import PropTypes from "../../../../lib/PropTypes";
-import Basic from "./Basic";
+import React from 'react';
 
-const Text = ({ values, onChange, element: elementData }) => {
-  const {
-    htmlText,
-    text,
-    id,
-    caretOffset,
-    htmlUrl,
-    linkUrl,
-    callNotifyAddress,
-    linkTarget,
-    fontFamily,
-    fontDecorations,
-    fontColor,
-    combinedId,
-  } = values;
+import CombinedText from '../components/CombinedText';
+import PropTypes from '../../../../lib/PropTypes';
 
-  return (
-    <Fragment>
-      <CombinedText
-        {...values}
-        onChange={newData => onChange({ ...newData, combinedItemId: values.id })}
-        combinedId={elementData.id}
-      />
-    </Fragment>
-  );
-};
+const Text = ({ values, onChange, element: elementData }) => (
+  <CombinedText
+    {...values}
+    onChange={newData => onChange({ ...newData, combinedItemId: values.id })}
+    combinedId={elementData.id}
+  />
+);
 
 Text.propTypes = {
   values: PropTypes.shape().isRequired,

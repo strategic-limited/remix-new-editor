@@ -8,28 +8,32 @@ import Text from './tabs/Text';
 
 const CombinedSettings = observer((props) => {
   const { tab = BASIC, element, update, fields } = props;
+  const combinedTextItems = [];
+  let options = {};
 
-  const combinedTextItems = useMemo(() => {
-    if (!element?.popcornOptions?.items) {
-      return null;
+  if (element?.popcornOptions?.items) {
+    element.popcornOptions.items.forEach(combinedItem => {
+      if (combinedItem.type === POPCORN_ELEMENT_TYPES.TEXT) {
+        combinedTextItems.push(combinedItem);
+      }
+    });
+
+    if (tab.includes(TEXT_TAB)) {
+      const index = tab.split('').find(sign => Number.isInteger(+sign));
+      options = combinedTextItems[index - 1];
+    } else if (tab.includes(BASIC)) {
+      options = element.popcornOptions;
     }
-    return element.popcornOptions.items.filter(combinedItem => (
-      combinedItem.type === POPCORN_ELEMENT_TYPES.TEXT
-    ));
-  }, [element?.popcornOptions?.items]);
+  }
 
   const TabMap = useMemo(() => {
     if (!element?.popcornOptions?.items) {
       return null;
     }
 
-    const combinedTabs = {};
-
-    element.popcornOptions.items.forEach(combinedItem => {
-      if (combinedItem.type === POPCORN_ELEMENT_TYPES.JSON_ANIMATION) {
-        combinedTabs[BASIC] = Basic;
-      }
-    });
+    const combinedTabs = {
+      [BASIC]: Basic,
+    };
 
     combinedTextItems.forEach((combinedItem, i) => {
       if (combinedTextItems.length < 2) {
@@ -41,19 +45,6 @@ const CombinedSettings = observer((props) => {
 
     return combinedTabs;
   }, [element?.popcornOptions?.items]);
-
-  const options = useMemo(() => {
-    if (!element?.popcornOptions?.items) {
-      return null;
-    }
-
-    if (tab.includes(TEXT_TAB)) {
-      const index = tab.split('').find(sign => Number.isInteger(+sign));
-      return combinedTextItems[index - 1];
-    } else if (tab.includes(BASIC)) {
-      return element.popcornOptions;
-    }
-  }, [element?.popcornOptions?.items, tab]);
 
   const Tab = TabMap[tab];
 

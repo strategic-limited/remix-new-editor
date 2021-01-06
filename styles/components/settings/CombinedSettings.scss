@@ -31,9 +31,58 @@ $combinedMarginRight: 8.2%;
     }
   }
 
+  &__wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 1rem;
+  }
+
   &__lt {
     display: flex;
     margin-bottom: 1rem;
+  }
+
+  &__convert {
+    @include reset-button;
+    display: inline-block;
+    height: 2.0625rem;
+    border: 1px solid $secondary-color;
+    border-radius: 4px;
+    font-size: $defaultFontSize;
+    color: $white;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    text-align: center;
+    padding: 0 10px;
+  }
+
+  .personalize-container {
+    margin-top: 0;
+    max-width: none;
+    height: 2.0625rem;
+  }
+
+  &__convert,
+  .personalize-container,
+  .combined-settings__fonts,
+  .font-decoration-container {
+    width: 46% !important;
+    margin-bottom: 1rem;
+  }
+
+  .font-color-container-input,
+  .link-url-container {
+    margin-bottom: 2rem;
+  }
+
+  .btn-personalize {
+    width: 100%;
+    background: none;
+    border: 1px solid $secondary-color;
+    border-radius: 4px;
+    padding: 0 10px;
   }
 
   .combined-settings__json-color {
@@ -45,23 +94,25 @@ $combinedMarginRight: 8.2%;
     }
   }
 
-  .open-link-container,
-  .text-buttons-container,
-  .font-decoration-container,
-  .font-color-container-input,
-  &__fonts {
-    margin-bottom: 1rem;
+  .input-textarea-container {
+    margin-bottom: 0.875rem;
+  }
+
+  .open-link-container {
+    margin-bottom: 2rem;
+  }
+
+  .text-buttons-container {
+    margin-bottom: 1.4375rem;
   }
 
   .font-decoration-container {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    max-width: 150px;
   }
 
-  .font-section__input,
-  .font-color-container-input {
+  .font-section__input{
     width: 100%;
   }
 }
@@ -89,8 +140,16 @@ $combinedMarginRight: 8.2%;
       }
     }
 
-    &__lt {
+    &__lt,
+    &__wrapper {
       display: block;
+    }
+
+    &__convert,
+    .personalize-container,
+    .combined-settings__fonts,
+    .font-decoration-container {
+      width: 100% !important;
     }
 
     &__container:first-child,

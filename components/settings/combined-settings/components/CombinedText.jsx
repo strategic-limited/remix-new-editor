@@ -140,24 +140,43 @@ const CombinedText = ({
 
       <div className={classnames('text-buttons-container', { 'text-buttons-container-once': !isViewVoiceBtn })}>
         {isViewVoiceBtn && (
-          <button className="open-text-to-speech" onClick={openVoice}>Convert to Smart Speech</button>
+          <button className="combined-settings__convert" onClick={openVoice}>Convert to Smart Speech</button>
         )}
         <PersonalizeButton onAdd={onAddTextToken} />
       </div>
 
-      <div className="combined-settings__fonts">
-        <GoogleFontsLoader fonts={fonts} />
-        <FieldBuilder
-          value={fontFamily || DEFAULT_FONT}
-          name={FONT_FAMILY}
-          items={selectFonts}
-          type={SELECT}
-          label="Font"
-          googleFonts
-          group={ADVANCED_GROUP}
-          onChange={onChange}
-          className="font-section__input"
-        />
+      <div className="combined-settings__wrapper">
+        <div className="combined-settings__fonts">
+          <GoogleFontsLoader fonts={fonts} />
+          <FieldBuilder
+            value={fontFamily || DEFAULT_FONT}
+            name={FONT_FAMILY}
+            items={selectFonts}
+            type={SELECT}
+            label="Font"
+            googleFonts
+            group={ADVANCED_GROUP}
+            onChange={onChange}
+            className="font-section__input"
+          />
+        </div>
+
+        <div className="font-decoration-container">
+          <FieldBuilder
+            value={fontDecorations.bold}
+            name={BOLD}
+            label="Bold"
+            type={CHECKBOX}
+            onChange={handleChange}
+          />
+          <FieldBuilder
+            value={fontDecorations.italics}
+            name={ITALICS}
+            label="Italic"
+            type={CHECKBOX}
+            onChange={handleChange}
+          />
+        </div>
       </div>
 
       <FieldBuilder
@@ -169,23 +188,6 @@ const CombinedText = ({
         onChange={handleChangeColor}
         className="font-color-container-input"
       />
-
-      <div className="font-decoration-container">
-        <FieldBuilder
-          value={fontDecorations.bold}
-          name={BOLD}
-          label="Bold"
-          type={CHECKBOX}
-          onChange={handleChange}
-        />
-        <FieldBuilder
-          value={fontDecorations.italics}
-          name={ITALICS}
-          label="Italic"
-          type={CHECKBOX}
-          onChange={handleChange}
-        />
-      </div>
 
       <div className="link-url-container">
         <FieldBuilder
@@ -205,6 +207,7 @@ const CombinedText = ({
           updateCaret={onChange}
         />
       </div>
+
       <div className="email-link-container">
         <div className="open-link-container">
           <span className="text-settings-label">Open Link In</span>
