@@ -5,64 +5,57 @@ import PropTypes from '../../../../lib/PropTypes';
 
 import FieldBuilder from '../../../form/FieldBuilder';
 import LottieEditor from '../../../common/LottieEditor';
-import CombinedText from '../components/CombinedText';
 
 const Basic = ({ values, fields, onChange, element: elementData }) => {
-  const itemsLength = useMemo(() => (values.items ? values.items.length : 0), [values?.items]);
+  const ltItems = useMemo(() => {
+    if (!values?.items.length) {
+      return null;
+    }
+    return values?.items.filter(combinedItem => (
+      combinedItem.type === POPCORN_ELEMENT_TYPES.JSON_ANIMATION
+    ));
+  }, [values?.items]);
 
   return (
     <Fragment>
       <div className="combined-settings__time">
-        <FieldBuilder
-          label={fields[START].label}
-          type={fields[START].type}
-          value={values[START] ?? fields[START].default}
-          name={START}
-          onChange={onChange}
-          className="combined-settings__time-block"
-          element={elementData}
-        />
-        <FieldBuilder
-          label={fields[END].label}
-          type={fields[END].type}
-          value={values[END] ?? fields[END].default}
-          name={END}
-          onChange={onChange}
-          className="combined-settings__time-block"
-          element={elementData}
-        />
+        <div className="combined-settings__container">
+          <FieldBuilder
+            label={fields[START].label}
+            type={fields[START].type}
+            value={values[START] ?? fields[START].default}
+            name={START}
+            onChange={onChange}
+            className="combined-settings__time-block"
+            element={elementData}
+          />
+        </div>
+        <div className="combined-settings__container">
+          <FieldBuilder
+            label={fields[END].label}
+            type={fields[END].type}
+            value={values[END] ?? fields[END].default}
+            name={END}
+            onChange={onChange}
+            className="combined-settings__time-block"
+            element={elementData}
+          />
+        </div>
       </div>
-      {itemsLength ? (
-        values.items.map(el => {
-          if (el.type === POPCORN_ELEMENT_TYPES.JSON_ANIMATION) {
-            return (
-              <LottieEditor
-                showPreview={false}
-                file={el.url}
-                setColor={colors => onChange({ colors, combinedItemId: el.id })}
-                value={el.colors}
-                key={el.id}
-                formColorClassName="combined-settings__json-color"
-              />
-            );
-          }
-          return null;
-        })
-      ) : null}
-      {itemsLength ? (
-        values.items.map(el => {
-          if (el.type === POPCORN_ELEMENT_TYPES.TEXT) {
-            return (
-              <CombinedText
-                key={el.id}
-                {...el}
-                onChange={newData => onChange({ ...newData, combinedItemId: el.id })}
-                combinedId={elementData.id}
-              />
-            );
-          }
-          return null;
-        })
+      {ltItems.length ? (
+        ltItems.map((el, i) => (
+          <div className="combined-settings__lt">
+            <LottieEditor
+              showPreview={false}
+              file={el.url}
+              setColor={colors => onChange({ colors, combinedItemId: el.id })}
+              value={el.colors}
+              key={el.id}
+              formColorClassName="combined-settings__json-color"
+              isLabel
+            />
+          </div>
+        ))
       ) : null}
     </Fragment>
   );

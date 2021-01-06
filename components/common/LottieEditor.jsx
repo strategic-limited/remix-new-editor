@@ -32,6 +32,7 @@ const LottieEditor = ({
   className,
   showPreview,
   formColorClassName,
+  isLabel,
 }) => {
   const [isStopped, setIsStopped] = React.useState(false);
   const [isPaused, setIsPaused] = React.useState(false);
@@ -148,12 +149,13 @@ const LottieEditor = ({
   return (
     <React.Fragment>
       {showColors && showColors.length
-        ? showColors.map((oldColor) => (
+        ? showColors.map((oldColor, i) => (
           <FormColor
             key={oldColor}
             value={oldColor}
             onChange={(newColor) => pickColor(newColor, oldColor)}
             className={formColorClassName}
+            label={isLabel ? `Lower Third color ${i + 1}` : null}
           />
         ))
         : null}
@@ -218,6 +220,7 @@ LottieEditor.propTypes = {
     }),
   ),
   showPreview: PropTypes.bool,
+  isLabel: PropTypes.bool,
 };
 
 LottieEditor.defaultProps = {

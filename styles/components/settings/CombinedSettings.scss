@@ -1,7 +1,9 @@
+$combinedMarginRight: 8.2%;
+
 .combined-settings {
   &__time {
     display: flex;
-    margin-bottom: 1rem;
+    margin-bottom: 2rem;
 
     &-block {
       width: 4.56rem;
@@ -21,8 +23,26 @@
     }
   }
 
-  &__json-color {
+  &__container {
+    flex: 1;
+
+    &:first-child {
+      margin-right: $combinedMarginRight;
+    }
+  }
+
+  &__lt {
+    display: flex;
     margin-bottom: 1rem;
+  }
+
+  .combined-settings__json-color {
+    flex: 1;
+    margin-bottom: 1rem;
+
+    &:first-child {
+      margin-right: $combinedMarginRight;
+    }
   }
 
   .open-link-container,
@@ -55,16 +75,27 @@
 }
 
 @media screen and (max-width: 960px) {
-  .combined-settings__time {
-    display: block;
+  .combined-settings {
+    &__time {
+      display: block;
 
-    &-block {
-      width: 100%;
+      &-block {
+        width: 100%;
 
-      &:first-child {
-        margin-right: 0;
-        margin-bottom: 1rem;
+        &:first-child {
+          margin-right: 0;
+          margin-bottom: 1rem;
+        }
       }
+    }
+
+    &__lt {
+      display: block;
+    }
+
+    &__container:first-child,
+    .combined-settings__json-color:first-child {
+       margin-right: 0;
     }
   }
 }
