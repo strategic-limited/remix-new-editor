@@ -51,7 +51,7 @@ export default observer(({ options: { type, useAudio }, handleClose }) => {
     isSuperAdmin,
   } = useUserStore();
 
-  const { updateItem, item } = useProjectStore();
+  const { updateItem } = useProjectStore();
 
   const [saveOptionsVisible, setSaveOptionsVisible] = useState(false);
   const [showHiddenButton, setShowHiddenButton] = useState(false);
