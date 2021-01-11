@@ -1,4 +1,5 @@
 import React, { useCallback, useMemo, useRef } from 'react';
+import _ from 'lodash';
 import { observer } from 'mobx-react';
 
 import PropTypes from '../../lib/PropTypes';
@@ -6,6 +7,7 @@ import { showError } from '../../lib/services/alertService';
 import useMediaStore from '../hooks/useMediaStore';
 
 import all from '../../config/env/all';
+import { BASE_MENU } from '../../lib/constants/imageEditor/tuiEditor';
 
 const { Pixo } = window;
 
@@ -15,6 +17,7 @@ const PixoImageEditor = observer(({
   handleClose,
   startUpload,
   endUpload,
+  noCrop,
 }) => {
   const refEditor = useRef();
   const { uploadMedia } = useMediaStore();
@@ -27,7 +30,7 @@ const PixoImageEditor = observer(({
         parent: refEditor.current,
         type: 'child',
         apikey: all.pixoEditor.apiKey,
-        overlay: true,
+        features: noCrop ? _.initial(BASE_MENU) : BASE_MENU,
         onSave: (img) => onLoadImage(img.toDataURL()).then(() => handleClose()),
         onClose: () => handleClose(),
       });
@@ -74,6 +77,11 @@ PixoImageEditor.propTypes = {
   onImageEdited: PropTypes.func.isRequired,
   startUpload: PropTypes.func.isRequired,
   endUpload: PropTypes.func.isRequired,
+  noCrop: PropTypes.bool.isRequired,
+};
+
+PixoImageEditor.defaultProps = {
+  noCrop: false,
 };
 
 export default PixoImageEditor;

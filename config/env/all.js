@@ -96,7 +96,7 @@ module.exports = {
   },
   pixoEditor: {
     script: 'https://pixoeditor.com/editor/scripts/bridge.m.js',
-    apiKey: 'kgc5jzskhr40',
+    apiKey: process.env.PIXO_API_KEY || 'kgc5jzskhr40',
   },
   image: {
     maxSize: process.env.MAX_IMAGE_SIZE || 5 * 1024 * 1024, // in bytes
