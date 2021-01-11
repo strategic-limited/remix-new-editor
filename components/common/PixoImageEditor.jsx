@@ -11,6 +11,8 @@ import { BASE_MENU } from '../../lib/constants/imageEditor/tuiEditor';
 
 const { Pixo } = window;
 
+const bgColor = '#272735';
+
 const PixoImageEditor = observer(({
   imageData,
   onImageEdited,
@@ -31,6 +33,18 @@ const PixoImageEditor = observer(({
         type: 'child',
         apikey: all.pixoEditor.apiKey,
         features: noCrop ? _.initial(BASE_MENU) : BASE_MENU,
+        styles: {
+          propertiespanelbgcolor: bgColor,
+          actionsmenubgcolor: bgColor,
+          editmenubgcolor: bgColor,
+          canvasbgcolor: bgColor,
+          logosrc: 'none',
+          css: `
+            .pixo-editmenu button {
+              padding: 2vh 0;
+            }
+          `,
+        },
         onSave: (img) => onLoadImage(img.toDataURL()).then(() => handleClose()),
         onClose: () => handleClose(),
       });
