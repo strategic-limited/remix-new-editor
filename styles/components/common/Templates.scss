@@ -1,3 +1,5 @@
+$leftSideWidth: 256px;
+
 .templates {
   display: flex;
   height: 84vh;
@@ -61,6 +63,9 @@
 
   &__left {
     width: $leftSideWidth;
+    min-width: $leftSideWidth;
+    display: flex;
+    align-items: center;
   }
 
   &__right {
@@ -120,6 +125,220 @@
 
     path {
       fill: $backgroundSlider;
+    }
+  }
+
+  &__block {
+    width: 4.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  &__checkbox-label {
+    width: 1.39rem;
+    height: 1.03rem;
+    display: block;
+    cursor: pointer;
+    margin: 0;
+  }
+
+  &__checkbox {
+    display: none;
+
+    &:checked + .templates-header__template-icon {
+      path {
+        fill: $secondary-color;
+      }
+    }
+  }
+
+  &__template-icon {
+    display: block;
+    height: 100%;
+
+    path {
+      fill: #9292B5;
+      transition: 0.3s;
+    }
+  }
+
+  &__create {
+    @include reset-button;
+    font-size: 1.125rem;
+    color: $backgroundSlider;
+    line-height: 1;
+    margin-right: 2.75rem;
+
+    &-icon {
+      width: 2.5rem;
+      min-width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 50%;
+      background: $secondary-color;
+      position: relative;
+      margin-right: 1.625rem;
+
+      &:before, &:after {
+        content: "";
+        width: 0.8rem;
+        height: 2px;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: #fff;
+      }
+
+      &:after {
+        width: 2px;
+        height: 0.8rem;
+      }
+    }
+  }
+
+  &__user {
+    width: 16.5rem;
+    min-width: 16.5rem;
+    height: 4.5rem;
+    background: $secondary-color;
+    border-radius: 5px;
+
+    &>button {
+      width: 100%;
+      height: 100%;
+      padding: 0.75rem 0.875rem 0.75rem 0.75rem;
+      color: $white;
+      font-weight: 400;
+      font-size: 1.125rem;
+
+      .MuiButton-label {
+        justify-content: flex-start;
+      }
+    }
+
+    .user-image-photo {
+      width: 3rem;
+      min-width: 3rem;
+      height: 3rem;
+      border-radius: 50%;
+      overflow: hidden;
+      margin-right: 0.75rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      img {
+        width: 100%;
+        height: auto;
+        margin: 0;
+        border-radius: 0;
+      }
+    }
+
+    .user-name {
+      text-transform: capitalize;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    .MuiButton-endIcon {
+      margin-left: auto;
+      margin-right: 0;
+    }
+
+    .toggler-icon, .MuiButton-endIcon {
+      display: block;
+      width: 9.4px;
+      min-width: 9.4px;
+      height: 4.7px;
+
+      path {
+        fill: $white;
+      }
+    }
+
+    .popover {
+      width: 16.5rem;
+      min-width: 16.5rem;
+      background: #D1484B;
+      border: none;
+      overflow: hidden;
+
+      &>div {
+        background: none;
+      }
+    }
+
+    .menu__list a {
+      text-decoration: none;
+    }
+
+    .menu__item {
+      height: 2.625rem;
+      padding-left: 0.75rem;
+      font-weight: 400;
+      font-size: 1.125rem;
+    }
+  }
+
+  &__select {
+    height: 2.5rem;
+    width: 9.25rem;
+    min-width: 9.25rem;
+    background: #E3E3EA;
+    border-radius: 5px;
+    margin-right: 1.5rem;
+    position: relative;
+
+    &>button {
+      @include reset-button;
+      justify-content: flex-start;
+      width: 100%;
+      height: 100%;
+      padding: 0 1.18rem 0 0.57rem;
+      font-size: 1.125rem;
+      color: $backgroundSlider;
+      text-transform: capitalize;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    &:after {
+      content: "";
+      width: 5px;
+      height: 5px;
+      border: 1px solid $secondary-color;
+      border-top: 0;
+      border-right: 0;
+      position: absolute;
+      top: 50%;
+      right: 0.57rem;
+      transform: translateY(-50%) rotate(-45deg);
+    }
+
+    .popover {
+      width: 100%;
+      background: #CDCDDF;
+      border: none;
+      overflow: hidden;
+
+      &>div {
+        background: none;
+      }
+
+      .menu__item {
+        height: 2.5rem;
+        padding-left: 0.56rem;
+        font-size: 1.125rem;
+        color: $backgroundSlider;
+
+        &:hover {
+          background: #a7a7c8;
+        }
+      }
     }
   }
 }
