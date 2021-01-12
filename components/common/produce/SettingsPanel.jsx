@@ -59,6 +59,7 @@ const SettingPanel = observer(() => {
       endUpload: () => setIsDisabledUpload(false),
     });
   };
+
   const handleChangeColor = (rgbColor) => {
     updateItem({ [Object.keys(rgbColor).join()]: rgba2hex(Object.values(rgbColor).join()) });
   };
@@ -208,6 +209,18 @@ const SettingPanel = observer(() => {
             />
           </div>
         </div>
+        {item.url && (
+          <div>
+            <a
+              /* eslint-disable-next-line react/jsx-no-target-blank */
+              target="_blank"
+              className="settings__preview"
+              href={item.url}
+            >
+              Preview
+            </a>
+          </div>
+        )}
       </div>
     </div>
   );
