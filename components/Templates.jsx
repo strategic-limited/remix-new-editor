@@ -14,7 +14,7 @@ const Templates = observer(() => {
   useEffect(() => {
     dispatchList({
       type: ACTION_TYPES.SET_INITIAL,
-      value: { path: '/api/makes/templates', content: ProjectPreview, perPage: 20 },
+      value: { path: '/api/makes', content: ProjectPreview, perPage: 20 },
     });
   }, []);
 
