@@ -14,7 +14,7 @@ const Templates = observer(() => {
   useEffect(() => {
     dispatchList({
       type: ACTION_TYPES.SET_INITIAL,
-      value: { path: '/api/makes', content: ProjectPreview, perPage: 20 },
+      value: { path: '/api/makes/templates', content: ProjectPreview, perPage: 20 },
     });
   }, []);
 
@@ -25,7 +25,7 @@ const Templates = observer(() => {
   return (
     <div className="templates">
       {/* todo add Categories */}
-      <div style={{ height: '84vh', width: '13.75%' }} />
+      <div style={{ width: '13.75%' }} />
       <div className="list">
         {/* todo implement logic and styles */}
         <div className="list-settings">
