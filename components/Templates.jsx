@@ -35,7 +35,7 @@ const Templates = observer(() => {
   return (
     <div className="templates">
       {/* todo add Categories */}
-      <div style={{ height: '84vh', width: '13.75%' }}>
+      <div style={{ width: '13.75%' }}>
         <List
           list={categoriesList}
           dispatchList={dispatchCategoriesList}

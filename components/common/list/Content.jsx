@@ -4,7 +4,7 @@ import PropTypes from '../../../lib/PropTypes';
 import { LibrarySpinner } from '../../media/Loader';
 
 const Content = ({ items, hasMore, uploadNewItems, isLoading, element: Element, className }) => (
-  <div className={className || 'list-items'}>
+  <div className={className}>
     {items && items.length ? (
       <Fragment>
         {items.map((item) => (
@@ -22,6 +22,10 @@ const Content = ({ items, hasMore, uploadNewItems, isLoading, element: Element, 
     }
   </div>
 );
+
+Content.defaultProps = {
+  className: 'list-items',
+};
 
 Content.propTypes = {
   items: PropTypes.arrayOrObservableArrayOf(
