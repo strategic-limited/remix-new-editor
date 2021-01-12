@@ -1,3 +1,5 @@
+$leftSideWidth: 258px;
+
 .templates {
   display: flex;
   .list {
@@ -52,5 +54,75 @@
       height: 35%;
       bottom: 0;
     pointer-events: none;
+  }
+}
+
+.templates-header {
+  display: flex;
+  height: 9.625rem;
+  padding: 3rem 2.25rem 2.125rem 3.375rem;
+
+  &__left {
+    width: $leftSideWidth;
+  }
+
+  &__right {
+    flex: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-left: 1.5rem;
+  }
+
+  &__logo {
+    display: block;
+    width: 2.8rem;
+    height: 2.25rem;
+  }
+
+  &__search {
+    flex: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 4.5rem;
+    margin-right: 2.375rem;
+    background: #E3E3EA;
+    border-radius: 5px;
+    padding: 1.4375rem;
+  }
+
+  &__search-icon {
+    display: block;
+    width: 1.5625rem;
+    min-width: 1.5625rem;
+    height: 1.5625rem;
+    margin-right: 1.25rem;
+
+    path {
+      stroke: $secondary-color;
+    }
+  }
+
+  &__input {
+    @include input-placeholder($color: $backgroundSlider, $opacity: 1);
+    background: none;
+    outline: none;
+    border: none;
+    height: 1.25rem;
+    flex: 1;
+    margin-right: 1.25rem;
+    color: $backgroundSlider;
+  }
+
+  &__search-clear {
+    @include reset-button;
+    display: block;
+    width: 0.625rem;
+    height: 0.625rem;
+
+    path {
+      fill: $backgroundSlider;
+    }
   }
 }
