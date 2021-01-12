@@ -30,6 +30,7 @@ import { LibrarySpinner } from './Loader';
 import PersonalizeButton from '../common/personalization/PersonalizeButton';
 import FormTokensTextArea from '../form/FormTokensTextArea';
 import FormTextArea from '../form/FormTextArea';
+import FieldBuilder from '../form/FieldBuilder';
 import TextToSpeechLibrary from '../common/textToSpeech/TextToSpeechLibrary';
 
 import playIcon from '../../public/static/svgImages/voice/play-voice.svg';
@@ -288,6 +289,14 @@ const GoogleTextToSpeech = observer(() => {
     dispatch({ type: ACTION_TYPES.SET_VOICE, value });
   };
 
+  const onPitchChange = ({ pitch: value }) => {
+    dispatch({ type: ACTION_TYPES.SET_PITCH, value });
+  };
+
+  const onSpeedChange = ({ speakingRate: value }) => {
+    dispatch({ type: ACTION_TYPES.SET_SPEAKING_RATE, value });
+  };
+
   useEffect(() => {
     setAudioFile(null);
     setAudio(null);
@@ -442,6 +451,30 @@ const GoogleTextToSpeech = observer(() => {
                 value={state.voice.value}
                 onChange={onVoiceSelect}
               />
+              <div className="sliders-box">
+                <FieldBuilder
+                  inputClassName="slider-input"
+                  value={state.pitch}
+                  label="Pitch"
+                  name="pitch"
+                  type="slider"
+                  onChange={onPitchChange}
+                  disabled={!state.isPro}
+                  minValue={0}
+                  containerClassName={classnames('current-slider', { 'slider-element': state.isPro })}
+                />
+                <FieldBuilder
+                  inputClassName="slider-input"
+                  value={state.speakingRate}
+                  label="Speed"
+                  name="speakingRate"
+                  type="slider"
+                  onChange={onSpeedChange}
+                  disabled={!state.isPro}
+                  minValue={0}
+                  containerClassName={classnames('current-slider', { 'slider-element': state.isPro })}
+                />
+              </div>
             </div>
           </div>
 
