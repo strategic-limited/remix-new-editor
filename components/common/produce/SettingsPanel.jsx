@@ -91,6 +91,16 @@ const SettingPanel = observer(() => {
           rows={5}
         />
         <FieldBuilder
+          type="input"
+          name="preview"
+          label="Preview"
+          value={item.preview}
+          onChange={updateItem}
+          className="settings-input"
+          textClassName="settings-panel-text"
+          placeholder="Preview link"
+        />
+        <FieldBuilder
           type="color"
           name="background"
           onChange={handleChangeColor}
@@ -209,18 +219,6 @@ const SettingPanel = observer(() => {
             />
           </div>
         </div>
-        {item.url && (
-          <div>
-            <a
-              /* eslint-disable-next-line react/jsx-no-target-blank */
-              target="_blank"
-              className="settings__preview"
-              href={item.url}
-            >
-              Preview
-            </a>
-          </div>
-        )}
       </div>
     </div>
   );
