@@ -1904,9 +1904,12 @@ export default class ProjectStore extends BaseStore {
       options.opacity = track.opacity;
     }
 
+    const dropTop = !item.isSocial ? position?.top - (item.height / 2) : position?.top;
+    const dropLeft = !item.isSocial ? position?.left - (item.width / 2) : position?.left;
+
     const droppedOptions = {
-      top: position ? (position.top - (item.height / 2)) : options.top,
-      left: position ? (position.left - (item.width / 2)) : options.left,
+      top: position ? dropTop : options.top,
+      left: position ? dropLeft : options.left,
     };
 
     const element = {
