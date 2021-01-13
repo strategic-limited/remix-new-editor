@@ -264,7 +264,7 @@ const GoogleTextToSpeech = observer(() => {
           language: state.language,
           voice: state.voice.value,
           pitch: state.pitch,
-          speakerRate: state.speakerRate,
+          speakingRate: state.speakingRate,
           voiceId: state.isPro ? state.voice.pro : state.voice.standard,
           url: result.url,
           text: valueTextarea,

@@ -143,7 +143,7 @@ export default class Media extends BaseStore {
       fallbackValue,
       voiceId,
       pitch: pitchValue,
-      speakerRate: speakerValue,
+      speakingRate: speakingValue,
     } = props;
 
     const path = isPersonalizeText ? '/api/users/me/media-assets/save-template-voice'
@@ -155,7 +155,7 @@ export default class Media extends BaseStore {
         voice,
         text,
         voiceId,
-        audioConfig: { audioEncoding: 'MP3', pitch: pitchValue, speakerRate: speakerValue },
+        audioConfig: { audioEncoding: 'MP3', pitch: pitchValue, speakingRate: speakingValue },
       },
       url,
     };
