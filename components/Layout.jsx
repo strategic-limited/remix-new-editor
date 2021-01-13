@@ -53,7 +53,7 @@ class Layout extends Component {
     if (process.browser) {
       PopcornProxy.init(window);
     }
-    const { children, Header: BaseHeader, layoutClassName } = this.props;
+    const { children, Header: BaseHeader, layoutClassName, className } = this.props;
     const { common: { whiteLabelManager } } = this.stores;
     return (
       <ThemeProvider theme={this.theme}>
@@ -155,7 +155,7 @@ class Layout extends Component {
               </Head>
               {this.hasPermissions ? (
                 <div>
-                  { BaseHeader ? <BaseHeader className={`theme-${whiteLabelManager.key}`} />
+                  { BaseHeader ? <BaseHeader className={`${className}-baseheader`} />
                     : (
                       <Header
                         whiteLabelManager={whiteLabelManager}
@@ -210,6 +210,7 @@ Layout.propTypes = {
   // eslint-disable-next-line react/forbid-prop-types
   creator: PropTypes.any,
   layoutClassName: PropTypes.string,
+  className: PropTypes.string,
 };
 
 export default Layout;

@@ -1,0 +1,18 @@
+$leftSideWidth: 162px;
+
+.projects-baseheader {
+  .templates-header__left {
+    width: $leftSideWidth;
+    min-width: $leftSideWidth;
+  }
+
+  .templates-header__right {
+    margin-left: 0;
+  }
+}
+
+.projects {
+  .list {
+    margin-left: $leftSideWidth;
+  }
+}
