@@ -3,7 +3,7 @@ $leftSideWidth: 256px;
 .templates,
 .projects {
   display: flex;
-  height: 84vh;
+  height: calc(100vh - 9.625rem);
 
   .list {
     flex: 1;
