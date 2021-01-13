@@ -1,27 +1,59 @@
-.templates {
-  .categories {
+$leftSideWidth: 256px;
+$baseColor: #565670;
+$pageHeight: 84vh;
+$titleHeight: 9vh;
 
-  };
+.flex-center {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.templates {
   display: flex;
   height: 84vh;
+
+  .categories {
+    width: $leftSideWidth;
+    min-width: $leftSideWidth;
+    margin-left: 3rem;
+    color: $baseColor;
+
+    &-list {
+      @include tiny-scrollbar($scrollbarColor: #FFFFFF, $thumbHover:#E3E3EA, $thumbColor: #E3E3EA);
+      max-height: $pageHeight - $titleHeight;
+
+      .active-category {
+        color: $secondary-color;
+        font-weight: 500;
+      }
+    }
+    &-header {
+      @extend .flex-center;
+      margin-bottom: 1rem;
+    }
+    &-subheader {
+      @extend .flex-center;
+      margin-bottom: 0.5rem;
+    }
+  };
 
   .list {
     flex: 1;
     margin-left: 1.5rem;
+    padding-right: 2.25rem;
   }
 
   .list-settings {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+    @extend .flex-center;
     margin-bottom: 1.5rem;
-    padding-right: 1.5rem;
   }
 
   .library__body {
     max-height: 100%;
     padding: 0;
     margin-top: 1.5rem;
+    margin-right: -2.4%;
   }
 
   .library__items {
@@ -32,6 +64,7 @@
     align-content: flex-start;
     overflow-x: hidden;
     justify-content: stretch;
+    max-height: $pageHeight - $titleHeight;
   }
 
   .library__item {
@@ -50,9 +83,10 @@
   .library__gradient {
     position: absolute;
     background: linear-gradient(to bottom, rgba(255, 255, 255, 0), rgba(255, 255, 255, 1));
-    width: 100%;
+    width: 98%;
     height: 35%;
     bottom: 0;
+    left: 0;
     pointer-events: none;
   }
 }

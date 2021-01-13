@@ -44,7 +44,7 @@ const List = observer((
     if (list.init) {
       getItems();
     }
-  }, [list.init]);
+  }, [list.init, list.filter]);
 
   const itemElement = useMemo(() => (props) => <list.content {...props} />,
     [list.content]);
@@ -58,6 +58,7 @@ const List = observer((
         isLoading={list.isLoading}
         hasMore={list.hasMoreData}
         className={contentClassName}
+        activeItem={list.activeItem}
       />
     </div>
   );

@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useCallback } from 'react';
 import { observer } from 'mobx-react';
 
 import List from './common/gallery/List';
@@ -16,15 +16,30 @@ const Templates = observer(() => {
   useEffect(() => {
     dispatchList({
       type: ACTION_TYPES.SET_INITIAL,
-      value: { path: '/api/makes/templates', content: ProjectPreview, perPage: 20 },
+      value: { path: '/api/makes', content: ProjectPreview, perPage: 20 },
     });
   }, []);
+
+  const selectCategory = useCallback((item) => {
+    dispatchCategoriesList({
+      type: ACTION_TYPES.SET_ACTIVE_ITEM,
+      value: item._id,
+    });
+    dispatchList({
+      type: ACTION_TYPES.SET_FILTER,
+      value: { categories: item._id },
+    });
+  });
 
   useEffect(() => {
     dispatchCategoriesList({
       type: ACTION_TYPES.SET_INITIAL,
       // todo update path
-      value: { path: '/api/make-categories', content: Category },
+      value: {
+        path: '/api/make-categories',
+        content: (props) => <Category onClick={(item) => { selectCategory(item); }} {...props} />,
+        perPage: 25,
+      },
     });
   }, []);
 
@@ -35,11 +50,14 @@ const Templates = observer(() => {
   return (
     <div className="templates">
       {/* todo add Categories */}
-      <div style={{ width: '13.75%' }}>
+      <div className="categories">
+        <div className="categories-header"><span className="first-title"> Browse templates</span></div>
+        <div className="categories-subheader"><span className="second-title"> All templates</span></div>
         <List
           list={categoriesList}
           dispatchList={dispatchCategoriesList}
-          className="categories"
+          className="categories-list"
+          contentClassName="library__items"
         />
       </div>
       <div className="list">

@@ -5,9 +5,10 @@ import PropTypes from '../../../lib/PropTypes';
 
 
 const Category = observer((props) => {
-  const { item } = props;
+  const { item, onClick, activeItem } = props;
   return (
-    <div>
+    <div style={{ width: '100%' }} className={`small-text ${item._id === activeItem ? 'active-category' : ''}`} onClick={() => onClick(item)}>
+      {/* todo update it please use name */}
       {item.name}
     </div>
   );

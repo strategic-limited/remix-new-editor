@@ -2,6 +2,7 @@ import React, { Component } from 'react';
 import Head from 'next/head';
 import { Provider, observer } from 'mobx-react';
 import ThemeProvider from '@material-ui/styles/ThemeProvider';
+import { CssBaseline } from '@material-ui/core';
 
 import { DndProvider } from 'react-dnd';
 import { HTML5Backend } from 'react-dnd-html5-backend';
@@ -57,6 +58,7 @@ class Layout extends Component {
     const { common: { whiteLabelManager } } = this.stores;
     return (
       <ThemeProvider theme={this.theme}>
+        <CssBaseline />
         <Provider {...this.stores}>
           <DndProvider backend={HTML5Backend}>
             {whiteLabelManager.domain === DOMAIN_VIDEOREMIX
