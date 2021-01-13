@@ -6,7 +6,7 @@ import useCommonStore from './hooks/useCommonStore';
 
 import UserBox from './common/user/UserBox';
 import Menu from './common/Menu';
-
+// ToDO Update it for WL
 import logo from '../public/static/svgImages/header/logo-2.svg';
 import searchIcon from '../public/static/images/search.svg';
 import clearIcon from '../public/static/svgImages/close.svg';
@@ -25,9 +25,9 @@ const templatesSelect = {
 };
 
 const ListHeader = React.memo(() => {
-  const [search, setSearch] = useState('');
-  const [templateVideo, setTemplateVideo] = useState(false);
-  const [templateImage, setTemplateImage] = useState(false);
+  const [q, setQ] = useState('');
+  const [isVideo, setIsVideo] = useState(false);
+  const [isImage, setIsImage] = useState(false);
   const [select, setSelect] = useState(templatesSelect.myVideos);
 
   const common = useCommonStore();
@@ -60,8 +60,8 @@ const ListHeader = React.memo(() => {
             cleanup={['title']}
           />
           <input
-            value={search}
-            onChange={event => setSearch(event.target.value)}
+            value={q}
+            onChange={event => setQ(event.target.value)}
             className="templates-header__input"
             type="text"
             placeholder="Search Templates ..."
@@ -73,14 +73,14 @@ const ListHeader = React.memo(() => {
               classSuffix=""
               svg={clearIcon}
               cleanup={['title']}
-              onClick={() => setSearch('')}
+              onClick={() => setQ('')}
             />
             <label className="templates-header__checkbox-label">
               <input
                 className="templates-header__checkbox"
                 type="checkbox"
-                checked={templateVideo}
-                onChange={event => setTemplateVideo(event.target.checked)}
+                checked={isVideo}
+                onChange={event => setIsVideo(event.target.checked)}
               />
               <SVGInline
                 className="templates-header__template-icon"
@@ -93,8 +93,8 @@ const ListHeader = React.memo(() => {
               <input
                 className="templates-header__checkbox"
                 type="checkbox"
-                checked={templateImage}
-                onChange={event => setTemplateImage(event.target.checked)}
+                checked={isImage}
+                onChange={event => setIsImage(event.target.checked)}
               />
               <SVGInline
                 className="templates-header__template-icon"
