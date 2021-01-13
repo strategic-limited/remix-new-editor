@@ -263,6 +263,8 @@ const GoogleTextToSpeech = observer(() => {
           engine: state.isPro ? ENGINE_TYPE_VALUES.NEURAL : ENGINE_TYPE_VALUES.STANDART,
           language: state.language,
           voice: state.voice.value,
+          pitch: state.pitch,
+          speakerRate: state.speakerRate,
           voiceId: state.isPro ? state.voice.pro : state.voice.standard,
           url: result.url,
           text: valueTextarea,

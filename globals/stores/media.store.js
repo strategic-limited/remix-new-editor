@@ -133,7 +133,19 @@ export default class Media extends BaseStore {
   };
 
   saveTextToSpeech = async (props) => {
-    const { engine, language, text, voice, url, isPersonalizeText, fallbackValue, voiceId } = props;
+    const {
+      engine,
+      language,
+      text,
+      voice,
+      url,
+      isPersonalizeText,
+      fallbackValue,
+      voiceId,
+      pitch: pitchValue,
+      speakerRate: speakerValue,
+    } = props;
+
     const path = isPersonalizeText ? '/api/users/me/media-assets/save-template-voice'
       : '/api/users/me/media-assets/save-voice';
     const body = {
@@ -143,10 +155,11 @@ export default class Media extends BaseStore {
         voice,
         text,
         voiceId,
-        audioConfig: { audioEncoding: 'MP3' },
+        audioConfig: { audioEncoding: 'MP3', pitch: pitchValue, speakerRate: speakerValue },
       },
       url,
     };
+
     if (isPersonalizeText) {
       body.extra.fallbackValue = fallbackValue;
     }
@@ -193,6 +206,7 @@ export default class Media extends BaseStore {
       const audio = new Audio(url);
       audio.load();
       const promise = audio.play();
+      console.log('sssss');
       if (promise) {
         promise.then(() => {
           console.info('success');
@@ -207,11 +221,14 @@ export default class Media extends BaseStore {
   };
 
   getTemporaryGoogleTextToSpeech = async (props) => {
-    const { state: { language, isPro, voice }, text } = props;
+    const { state: { language, isPro, voice, speakingRate, pitch }, text } = props;
     const body = {};
+
     body.text = text;
     body.languageCode = language;
     body.name = isPro ? voice.pro : voice.standard;
+    body.pitch = pitch;
+    body.speakingRate = speakingRate;
 
     try {
       const response = await this.selfRequest(
@@ -255,6 +272,7 @@ export default class Media extends BaseStore {
       body = fd;
     }
 
+    console.log(body);
     try {
       const response = await this.selfRequest(
         '/api/save-temporary-voice', {
