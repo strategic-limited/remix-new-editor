@@ -15,11 +15,20 @@ const Projects = () => {
 
   return (
     <div className="projects">
-      <List
-        list={list}
-        dispatchList={dispatchList}
-        className="library__body"
-      />
+      <div className="categories" />
+      <div className="list">
+        {/* todo implement logic and styles */}
+        <div className="list-settings">
+          <div><span> All templates</span></div>
+          <div><span>All Ratios</span></div>
+        </div>
+        <List
+          list={list}
+          dispatchList={dispatchList}
+          className="library__body"
+        />
+      </div>
+      <div className="library__gradient" />
     </div>
   );
 };
