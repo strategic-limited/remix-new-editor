@@ -206,7 +206,6 @@ export default class Media extends BaseStore {
       const audio = new Audio(url);
       audio.load();
       const promise = audio.play();
-      console.log('sssss');
       if (promise) {
         promise.then(() => {
           console.info('success');
@@ -272,7 +271,6 @@ export default class Media extends BaseStore {
       body = fd;
     }
 
-    console.log(body);
     try {
       const response = await this.selfRequest(
         '/api/save-temporary-voice', {
