@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
+import { observer } from 'mobx-react';
 import SVGInline from 'react-svg-inline';
 
-import { TEMPLATES_MENU_ITEMS } from '../lib/constants/ui';
-import useCommonStore from './hooks/useCommonStore';
+import useUIStore from './hooks/useUIStore';
 
 import UserBox from './common/user/UserBox';
 import Menu from './common/Menu';
@@ -13,7 +13,7 @@ import clearIcon from '../public/static/svgImages/close.svg';
 import videoIcon from '../public/static/images/toolbar/video.svg';
 import imageIcon from '../public/static/images/toolbar/image-2.svg';
 
-const templatesSelect = {
+const pageList = {
   myVideos: {
     title: 'My Videos',
     value: 'myVideos',
@@ -24,20 +24,19 @@ const templatesSelect = {
   },
 };
 
-const ListHeader = React.memo(() => {
+const ListHeader = observer(() => {
   const [q, setQ] = useState('');
   const [isVideo, setIsVideo] = useState(false);
   const [isImage, setIsImage] = useState(false);
-  const [select, setSelect] = useState(templatesSelect.myVideos);
+  const [select, setSelect] = useState(pageList.myVideos);
 
-  const common = useCommonStore();
+  const { templatesMenuItems } = useUIStore();
 
   const onChange = value => {
-    Object.keys(templatesSelect).forEach(key => {
-      if (templatesSelect[key].value === value) {
-        setSelect(templatesSelect[key]);
-      }
-    });
+    const newKey = Object.keys(pageList).find(key => pageList[key].value === value);
+    if (newKey) {
+      setSelect(pageList[newKey]);
+    }
   };
 
   return (
@@ -113,7 +112,7 @@ const ListHeader = React.memo(() => {
 
         <Menu
           toggleElement={select.title}
-          items={Object.values(templatesSelect)}
+          items={Object.values(pageList)}
           useButton
           className="templates-header__select"
           onClick={onChange}
@@ -121,7 +120,7 @@ const ListHeader = React.memo(() => {
 
         <Menu
           toggleElement={<UserBox greeting={false} />}
-          items={TEMPLATES_MENU_ITEMS(common)}
+          items={templatesMenuItems}
           className="templates-header__user"
           lineDropIcon
           needEndIcon

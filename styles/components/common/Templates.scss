@@ -4,11 +4,6 @@ $leftSideWidth: 256px;
   display: flex;
   height: 84vh;
 
-  &-categories {
-    width: $leftSideWidth;
-    min-width: $leftSideWidth;
-  }
-
   .list {
     flex: 1;
     margin-left: 1.5rem;
@@ -60,6 +55,11 @@ $leftSideWidth: 256px;
     bottom: 0;
     pointer-events: none;
   }
+}
+
+.categories {
+  width: $leftSideWidth;
+  min-width: $leftSideWidth;
 }
 
 .templates-header {
