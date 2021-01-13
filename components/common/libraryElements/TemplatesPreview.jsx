@@ -6,20 +6,20 @@ import PropTypes from '../../../lib/PropTypes';
 import { DEFAULT_THUMBNAIL } from '../../../lib/constants/project';
 
 
-const ProjectPreview = observer((props) => {
+const TemplatesPreview = observer((props) => {
   const { item } = props;
   return (
     <div
-      style={{ backgroundImage: `url(${item.thumbnail || DEFAULT_THUMBNAIL})` }}
       className="library__item"
+      style={{ backgroundImage: `url(${item.thumbnail || DEFAULT_THUMBNAIL})` }}
     />
   );
 });
 
-ProjectPreview.propTypes = {
+TemplatesPreview.propTypes = {
   item: PropTypes.shape({
     thumbnail: PropTypes.string,
   }).isRequired,
 };
 
-export default ProjectPreview;
+export default TemplatesPreview;

@@ -7,14 +7,14 @@ import {
   reducer as listReducer,
 } from '../lib/utils/reducers/listReducer';
 import { ACTION_TYPES } from '../lib/constants/reducers/listReducer';
-import ProjectPreview from './common/libraryElements/ProjectPreview';
+import TemplatesPreview from './common/libraryElements/TemplatesPreview';
 
 const Templates = observer(() => {
   const [list, dispatchList] = React.useReducer(listReducer, listInitialState);
   useEffect(() => {
     dispatchList({
       type: ACTION_TYPES.SET_INITIAL,
-      value: { path: '/api/makes/templates', content: ProjectPreview, perPage: 20 },
+      value: { path: '/api/makes/templates', content: TemplatesPreview, perPage: 20 },
     });
   }, []);
 

@@ -16,3 +16,47 @@ $leftSideWidth: 162px;
     margin-left: $leftSideWidth;
   }
 }
+
+.projects-library__item.library__item {
+  &:before {
+    padding-bottom: 60%;
+  }
+
+  .library__item-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: calc(100% - 2.3rem);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center center;
+  }
+
+  .projects-item-info {
+    height: 2.3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 0.75rem;
+    font-size: $smallFontSize;
+    color: $backgroundSlider;
+
+    span {
+      width: 50%;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      overflow: hidden;
+
+      &:first-child {
+        text-align: left;
+        margin-right: 5px;
+      }
+
+      &:last-child {
+        text-align: right;
+        margin-left: 5px;
+      }
+    }
+  }
+}
