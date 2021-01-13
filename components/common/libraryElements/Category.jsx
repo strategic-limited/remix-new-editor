@@ -7,9 +7,7 @@ import PropTypes from '../../../lib/PropTypes';
 const Category = observer((props) => {
   const { item } = props;
   return (
-    <div
-      className="library__item"
-    >
+    <div>
       {item.name}
     </div>
   );
