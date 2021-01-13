@@ -18,8 +18,15 @@ $leftSideWidth: 162px;
 }
 
 .projects-library__item.library__item {
+  border: 1px solid #cdcddf;
+
   &:before {
     padding-bottom: 60%;
+  }
+
+
+  &:hover .projects-item-buttons {
+    opacity: 1;
   }
 
   .library__item-image {
@@ -33,6 +40,39 @@ $leftSideWidth: 162px;
     background-position: center center;
   }
 
+  .projects-item-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: calc(100% - 2.3rem);
+    background: rgba(21, 21, 26, 0.7);
+    opacity: 0;
+    transition: 0.3s opacity;
+
+    button {
+      @include reset-button;
+      height: 1.5rem;
+      width: 42%;
+      max-width: 6rem;
+      border-radius: 15px;
+      margin: 0 4%;
+      font-size: $defaultFontSize;
+      color: $white;
+    }
+  }
+
+  button.projects-item-preview {
+    border: 1px solid $white;
+  }
+
+  button.projects-item-edit {
+    background: $secondary-color;
+  }
+
   .projects-item-info {
     height: 2.3rem;
     display: flex;
@@ -41,6 +81,7 @@ $leftSideWidth: 162px;
     padding: 0 0.75rem;
     font-size: $smallFontSize;
     color: $backgroundSlider;
+    border-top: 1px solid #cdcddf;
 
     span {
       width: 50%;

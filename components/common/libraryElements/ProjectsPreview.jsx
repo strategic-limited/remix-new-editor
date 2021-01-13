@@ -17,6 +17,10 @@ const TemplatesPreview = observer((props) => {
   return (
     <div className="projects-library__item library__item">
       <div className="library__item-image" style={{ backgroundImage: `url(${item.thumbnail || DEFAULT_THUMBNAIL})` }} />
+      <div className="projects-item-buttons">
+        <button className="projects-item-preview">Preview</button>
+        <button className="projects-item-edit">Edit</button>
+      </div>
       <div className="projects-item-info">
         <span>{item.title}</span>
         <span>{date}</span>
