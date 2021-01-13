@@ -31,7 +31,7 @@ const ListHeader = observer(({ className }) => {
   const [isImage, setIsImage] = useState(false);
   const [select, setSelect] = useState(pageList.myVideos);
 
-  const { templatesMenuItems } = useUIStore();
+  const { templatesMenuItems, setIsDarkTheme, isDarkTheme } = useUIStore();
 
   const onChange = value => {
     const newKey = Object.keys(pageList).find(key => pageList[key].value === value);
@@ -41,7 +41,7 @@ const ListHeader = observer(({ className }) => {
   };
 
   return (
-    <div className={classnames('templates-header', className)}>
+    <div className={classnames('templates-header', className, { 'dark-theme': isDarkTheme })}>
       <div className="templates-header__left">
         <SVGInline
           className="templates-header__logo"
@@ -52,6 +52,7 @@ const ListHeader = observer(({ className }) => {
       </div>
 
       <div className="templates-header__right">
+        <input type="checkbox" checked={isDarkTheme} onChange={event => setIsDarkTheme(event.target.checked)} />
         <div className="templates-header__search">
           <SVGInline
             className="templates-header__search-icon"

@@ -1,5 +1,8 @@
 import React, { useEffect } from 'react';
 import { observer } from 'mobx-react';
+import classnames from 'classnames';
+
+import useUIStore from './hooks/useUIStore';
 
 import List from './common/gallery/List';
 import {
@@ -10,6 +13,8 @@ import { ACTION_TYPES } from '../lib/constants/reducers/listReducer';
 import TemplatesPreview from './common/libraryElements/TemplatesPreview';
 
 const Templates = observer(() => {
+  const { isDarkTheme } = useUIStore();
+
   const [list, dispatchList] = React.useReducer(listReducer, listInitialState);
   useEffect(() => {
     dispatchList({
@@ -23,14 +28,19 @@ const Templates = observer(() => {
   }
 
   return (
-    <div className="templates">
+    <div className={classnames('templates', { 'dark-theme': isDarkTheme })}>
       {/* todo add Categories */}
       <div className="categories" />
       <div className="list">
         {/* todo implement logic and styles */}
         <div className="list-settings">
-          <div><span> All templates</span></div>
-          <div><span>All Ratios</span></div>
+          <div className="list-settings__block">
+            <span className="list-settings-item">All templates</span>
+            <span className="list-settings-item">Health and Fitness</span>
+          </div>
+          <div className="list-settings__block">
+            <span className="list-settings-item">All Ratios</span>
+          </div>
         </div>
         <List
           list={list}
