@@ -1,6 +1,8 @@
 import React, { useEffect } from 'react';
+
 import { initialState as listInitialState, reducer as listReducer } from '../lib/utils/reducers/listReducer';
 import { ACTION_TYPES } from '../lib/constants/reducers/listReducer';
+
 import ProjectsPreview from './common/libraryElements/ProjectsPreview';
 import List from './common/gallery/List';
 
