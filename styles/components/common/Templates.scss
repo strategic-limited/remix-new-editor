@@ -99,3 +99,9 @@
     pointer-events: none;
   }
 }
+
+@media screen and (max-width: $xxl) {
+  .library__item-button {
+    font-size: 12px !important;
+  }
+}
