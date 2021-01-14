@@ -36,6 +36,8 @@ export default class TimelineStore {
     );
   }
 
+  @observable isActiveTimeline = false;
+
   @observable projectElementsLength = 0;
 
   @observable timelineSelectedItems = [];
@@ -52,6 +54,11 @@ export default class TimelineStore {
     isClickOnRow: true,
     isOpen: false,
     buttons: [],
+  };
+
+  @action
+  setIsActiveTimeline = (value = false) => {
+    this.isActiveTimeline = value;
   };
 
   @action
