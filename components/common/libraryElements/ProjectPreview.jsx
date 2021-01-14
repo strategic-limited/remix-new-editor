@@ -9,10 +9,6 @@ import { DEFAULT_THUMBNAIL } from '../../../lib/constants/project';
 const ProjectPreview = observer((props) => {
   const { item } = props;
 
-  const onClickRemix = () => {
-    document.location.href = `edit?remix=${item.project._id}`;
-  };
-
   return (
     <div
       style={{ backgroundImage: `url(${item.thumbnail || DEFAULT_THUMBNAIL})` }}
@@ -21,12 +17,12 @@ const ProjectPreview = observer((props) => {
       <div className="library__item-buttons">
         <button className="library__item-button">Preview</button>
         <button className="library__item-button">Customize</button>
-        <button
+        <a
           className="library__item-button"
-          onClick={onClickRemix}
+          href={`edit?remix=${item.project._id}`}
         >
           Remix / Copy
-        </button>
+        </a>
       </div>
     </div>
   );
