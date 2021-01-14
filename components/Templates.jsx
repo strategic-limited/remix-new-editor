@@ -38,23 +38,18 @@ const Templates = observer(() => {
       // todo update path
       value: {
         path: '/api/make-categories',
-        content: (props) => <Category onClick={(item) => { selectCategory(item._id); }} {...props} />,
+        content: (props) => (
+          <Category
+            onClick={(item) => {
+              selectCategory(item._id);
+            }}
+            {...props}
+          />
+        ),
         perPage: 25,
       },
-
-const Templates = observer(() => {
-  const [list, dispatchList] = React.useReducer(listReducer, listInitialState);
-  useEffect(() => {
-    dispatchList({
-      type: ACTION_TYPES.SET_INITIAL,
-      value: { path: '/api/makes/templates', content: ProjectPreview, perPage: 20 },
     });
   }, []);
-
-  if (!list.init) {
-    return null;
-  }
-
   return (
     <div className="templates">
       <Categories
