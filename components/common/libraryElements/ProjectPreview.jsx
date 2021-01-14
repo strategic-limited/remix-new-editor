@@ -12,7 +12,13 @@ const ProjectPreview = observer((props) => {
     <div
       style={{ backgroundImage: `url(${item.thumbnail || DEFAULT_THUMBNAIL})` }}
       className="library__item"
-    />
+    >
+      <div className="library__item-buttons">
+        <button className="library__item-button">Preview</button>
+        <button className="library__item-button">Customize</button>
+        <button className="library__item-button">Remix / Copy</button>
+      </div>
+    </div>
   );
 });
 
