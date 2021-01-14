@@ -8,6 +8,9 @@ export default class TimelineStore {
     this.projectStore = props.projectStore;
 
     emitter.on(emitterActions.ARRAY_DELETE, () => {
+      if (!this.isActiveTimeline) {
+        return null;
+      }
       this.timelineSelectedItems.forEach(id => {
         this.projectStore.removeElement(id);
       });
