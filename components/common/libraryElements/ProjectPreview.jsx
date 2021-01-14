@@ -16,7 +16,7 @@ const ProjectPreview = observer((props) => {
     >
       <div className="library__item-buttons">
         <button className="library__item-button">Preview</button>
-        <button className="library__item-button">Customize</button>
+        <button className="library__item-button">Edit</button>
         <a
           className="library__item-button"
           href={`edit?remix=${item.project._id}`}
