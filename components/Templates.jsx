@@ -9,6 +9,7 @@ import {
 import { ACTION_TYPES } from '../lib/constants/reducers/listReducer';
 import ProjectPreview from './common/libraryElements/ProjectPreview';
 import Category from './common/libraryElements/Category';
+import Categories from './common/Categories';
 
 const Templates = observer(() => {
   const [list, dispatchList] = React.useReducer(listReducer, listInitialState);
@@ -20,14 +21,14 @@ const Templates = observer(() => {
     });
   }, []);
 
-  const selectCategory = useCallback((item) => {
+  const selectCategory = useCallback((_id) => {
     dispatchCategoriesList({
       type: ACTION_TYPES.SET_ACTIVE_ITEM,
-      value: item._id,
+      value: _id || null,
     });
     dispatchList({
       type: ACTION_TYPES.SET_FILTER,
-      value: { categories: item._id },
+      value: _id ? { categories: _id } : {},
     });
   });
 
@@ -37,7 +38,7 @@ const Templates = observer(() => {
       // todo update path
       value: {
         path: '/api/make-categories',
-        content: (props) => <Category onClick={(item) => { selectCategory(item); }} {...props} />,
+        content: (props) => <Category onClick={(item) => { selectCategory(item._id); }} {...props} />,
         perPage: 25,
       },
     });
@@ -49,17 +50,12 @@ const Templates = observer(() => {
 
   return (
     <div className="templates">
-      {/* todo add Categories */}
-      <div className="categories">
-        <div className="categories-header"><span className="first-title"> Browse templates</span></div>
-        <div className="categories-subheader"><span className="second-title"> All templates</span></div>
-        <List
-          list={categoriesList}
-          dispatchList={dispatchCategoriesList}
-          className="categories-list"
-          contentClassName="library__items"
-        />
-      </div>
+      <Categories
+        list={categoriesList}
+        dispatchList={dispatchCategoriesList}
+        select={selectCategory}
+        className="categories"
+      />
       <div className="list">
         {/* todo implement logic and styles */}
         <div className="list-settings">
