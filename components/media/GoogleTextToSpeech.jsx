@@ -344,7 +344,7 @@ const GoogleTextToSpeech = observer(() => {
   const handleChange = useCallback((text, data) => {
     setValueTextarea(data.text);
     setHtmlText(text);
-    setCaret(data.caretOffset);
+    // setCaret(data.caretOffset);
   }, [maxTextSymbols]);
 
   const handleChangeFallback = useCallback((text) => {
