@@ -1,5 +1,9 @@
+.MuiDialog-paperWidthLg {
+  max-width: 1660px !important;
+}
+
 .image-editor-modal {
-  width: 85vw;
+  width: 80vw;
   height: 85vh;
 }
 
@@ -8,23 +12,9 @@
   height: 100%;
 }
 
-@media screen and (min-width: $mock) {
- .image-editor-modal {
-   width: 64vw;
-   height: 89vh;
- }
-}
-
-@media screen and (max-width: 1650px) {
-  .image-editor-modal {
-    width: 75vw;
-    height: 89vh;
-  }
-}
-
 @media screen and (max-width: $xxl) {
   .image-editor-modal {
-    width: 84vw;
+    width: 83vw;
     height: 83vh;
   }
 }
