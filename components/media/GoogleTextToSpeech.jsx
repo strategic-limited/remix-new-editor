@@ -462,7 +462,8 @@ const GoogleTextToSpeech = observer(() => {
                   type="slider"
                   onChange={onPitchChange}
                   disabled={!state.isPro}
-                  minValue={0}
+                  minValue={-20}
+                  maxValue={20}
                   containerClassName={classnames('current-slider', { 'slider-element': state.isPro })}
                 />
                 <FieldBuilder
@@ -473,7 +474,8 @@ const GoogleTextToSpeech = observer(() => {
                   type="slider"
                   onChange={onSpeedChange}
                   disabled={!state.isPro}
-                  minValue={0}
+                  minValue={0.25}
+                  maxValue={4}
                   containerClassName={classnames('current-slider', { 'slider-element': state.isPro })}
                 />
               </div>

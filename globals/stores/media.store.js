@@ -225,18 +225,14 @@ export default class Media extends BaseStore {
   };
 
   getTemporaryGoogleTextToSpeech = async (props) => {
-    const { state: { language, isPro, voice, speakingRate, pitch }, text } = props;
+    const { state: { language, isPro, voice, speakingRate: speakingValue, pitch: pitchValue }, text } = props;
     const body = {};
-
-    const pitchValue = ((pitch - 50) / 10) * 4;
-    const speakingValue = (((speakingRate) / 26.7) + 0.25);
-    const fixedSpeakingValue = parseFloat(speakingValue.toString()).toFixed(2);
 
     body.text = text;
     body.languageCode = language;
     body.name = isPro ? voice.pro : voice.standard;
     body.pitch = pitchValue;
-    body.speakingRate = +fixedSpeakingValue;
+    body.speakingRate = speakingValue;
 
     try {
       const response = await this.selfRequest(
