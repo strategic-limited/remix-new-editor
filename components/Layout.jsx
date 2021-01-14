@@ -164,7 +164,7 @@ class Layout extends Component {
                         className={`theme-${whiteLabelManager.key}`}
                       />
                     ) }
-                  <div {...rest} className={`main theme-${whiteLabelManager.key}`}>
+                  <div {...this.props} className={`main theme-${whiteLabelManager.key}`}>
                     <ModalContainer classNameWL={`theme-${whiteLabelManager.key}`} />
                     {children}
                   </div>

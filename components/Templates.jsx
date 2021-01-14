@@ -41,6 +41,13 @@ const Templates = observer(() => {
         content: (props) => <Category onClick={(item) => { selectCategory(item._id); }} {...props} />,
         perPage: 25,
       },
+
+const Templates = observer(() => {
+  const [list, dispatchList] = React.useReducer(listReducer, listInitialState);
+  useEffect(() => {
+    dispatchList({
+      type: ACTION_TYPES.SET_INITIAL,
+      value: { path: '/api/makes/templates', content: ProjectPreview, perPage: 20 },
     });
   }, []);
 
