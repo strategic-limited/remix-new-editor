@@ -155,7 +155,7 @@ class Layout extends Component {
               </Head>
               {this.hasPermissions ? (
                 <div>
-                  { BaseHeader ? <BaseHeader className={`${className}-baseheader`} />
+                  { BaseHeader ? <BaseHeader className={`theme-${whiteLabelManager.key} ${className}-baseheader`} />
                     : (
                       <Header
                         whiteLabelManager={whiteLabelManager}
