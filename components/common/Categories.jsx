@@ -32,10 +32,10 @@ const Categories = React.memo(({ list, dispatchList, select, className }) => {
 });
 
 Categories.propTypes = {
-  dispatchList: PropTypes.func.isRequired,
-  select: PropTypes.func.isRequired,
   list: ListPropType,
   className: PropTypes.string,
+  select: PropTypes.func.isRequired,
+  dispatchList: PropTypes.func.isRequired,
 };
 
 export default Categories;

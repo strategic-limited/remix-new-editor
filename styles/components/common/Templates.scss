@@ -25,7 +25,14 @@ $titleHeight: 9vh;
 
       .category {
         line-height: 1.5rem;
-        cursor: pointer;
+        @include reset-button;
+        justify-content: inherit;
+        color: $baseColor;
+        width: 100%;
+
+        &.active-category {
+          color: $secondary-color;
+        }
       }
     }
     &-header {

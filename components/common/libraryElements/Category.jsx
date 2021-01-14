@@ -1,23 +1,29 @@
 import React from 'react';
-import { observer } from 'mobx-react';
+import classnames from 'classnames';
 
 import PropTypes from '../../../lib/PropTypes';
 
 
-const Category = observer((props) => {
+const Category = React.memo((props) => {
   const { item, onClick, activeItem } = props;
   return (
-    <div style={{ width: '100%' }} className={`small-text category ${item._id === activeItem ? 'active-category' : ''}`} onClick={() => onClick(item)}>
-      {/* todo update it please use name */}
+    <button
+      className={classnames('small-text', 'category',
+        { 'active-category': item._id === activeItem })}
+      onClick={() => onClick(item)}
+    >
       {item.name}
-    </div>
+    </button>
   );
 });
 
 Category.propTypes = {
   item: PropTypes.shape({
     name: PropTypes.string.isRequired,
+    _id: PropTypes.string.isRequired,
   }).isRequired,
+  onClick: PropTypes.func.isRequired,
+  activeItem: PropTypes.string,
 };
 
 export default Category;
