@@ -89,7 +89,7 @@ const Canvas = observer(() => {
   useEffect(() => {
     if (wrapper.current) {
       setFontSize(`${DEFAULT_FONT_SIZE * (wrapper.current.offsetWidth / DEFAULT_VIDEO_WIDTH)}px`);
-      runTextfill();
+      setTimeout(() => runTextfill(), 300);
     }
   }, [style]);
 
@@ -108,12 +108,12 @@ const Canvas = observer(() => {
     };
 
     toggleRightBlock();
-    action(position);
+    action({ position });
   };
 
   const [{ isOver }, dropRef] = useDrop({
     accept: acceptedDraggableItems,
-    drop: (item, monitor) => onDropElement(item, monitor),
+    drop: onDropElement,
     collect: (monitor) => ({
       isOver: !!monitor.isOver(),
     }),
