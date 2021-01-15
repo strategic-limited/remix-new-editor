@@ -768,11 +768,10 @@ export default class ProjectStore extends BaseStore {
     const projectData = data;
     projectData.media.forEach((media) => {
       media.tracks.forEach((track) => {
-        const newId = this.generateUid();
-        track.id = newId;
+        track.id = this.generateUid();
         track.trackEvents = _.uniqWith(track.trackEvents, _.isEqual);
         track.trackEvents.forEach((trackEvent) => {
-          trackEvent.track = newId;
+          trackEvent.track = track.id;
           elements.push({ ...trackEvent });
         });
         const layer = {
