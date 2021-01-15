@@ -42,10 +42,40 @@ $leftSideWidth: 256px;
     background-repeat: no-repeat;
     background-size: cover;
     background-position: center center;
-    border: 1px solid #cdcddf;
+    border: none;
+    overflow: hidden;
 
     &:before {
-      padding-bottom: 56%;
+      padding-bottom: 60%;
+    }
+
+    &-image {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: calc(100% - 2.3rem);
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-position: center center;
+      border-bottom-left-radius: 5px;
+      border-bottom-right-radius: 5px;
+    }
+
+    &-information {
+      height: 2.3rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 0 0.75rem;
+      font-size: $smallFontSize;
+      color: $backgroundSlider;
+
+      span {
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        overflow: hidden;
+      }
     }
   }
 

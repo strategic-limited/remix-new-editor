@@ -21,7 +21,7 @@ const TemplatesPreview = observer((props) => {
         <button className="projects-item-preview">Preview</button>
         <button className="projects-item-edit">Edit</button>
       </div>
-      <div className="projects-item-info">
+      <div className="library__item-information">
         <span>{item.title}</span>
         <span>{date}</span>
       </div>
