@@ -142,16 +142,12 @@ export default class Media extends BaseStore {
       isPersonalizeText,
       fallbackValue,
       voiceId,
-      pitch,
-      speakingRate,
+      pitch: pitchValue,
+      speakingRate: speakingValue,
     } = props;
 
     const path = isPersonalizeText ? '/api/users/me/media-assets/save-template-voice'
       : '/api/users/me/media-assets/save-voice';
-
-    const pitchValue = ((pitch - 50) / 10) * 4;
-    const speakingValue = (((speakingRate) / 26.7) + 0.25);
-    const fixedSpeakingValue = parseFloat(speakingValue.toString()).toFixed(2);
 
     const body = {
       extra: {
@@ -160,7 +156,7 @@ export default class Media extends BaseStore {
         voice,
         text,
         voiceId,
-        audioConfig: { audioEncoding: 'MP3', pitch: pitchValue, speakingRate: +fixedSpeakingValue },
+        audioConfig: { audioEncoding: 'MP3', pitch: pitchValue, speakingRate: speakingValue },
       },
       url,
     };
