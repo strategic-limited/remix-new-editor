@@ -17,7 +17,7 @@ const TextToSpeechContent = (props) => {
       {
         items.length
           ? items.map(item => (
-            item?.hidden !== true && (
+            !item?.hidden && (
               <TextToSpeechItem
                 key={item._id || item.url}
                 data={item}
