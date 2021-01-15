@@ -43,6 +43,13 @@ const PixoImageEditor = observer(({
             .pixo-editmenu button {
               padding: 2vh 0;
             }
+            .pixo-propertypanel-handle {
+              left: -2rem !important;
+            }
+            .pixo-mainarea {
+              padding-right: 1.5rem;
+              background-color: ${bgColor}
+            }
           `,
         },
         onSave: (img) => onLoadImage(img.toDataURL()).then(() => handleClose()),
