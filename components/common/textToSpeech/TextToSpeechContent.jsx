@@ -17,14 +17,16 @@ const TextToSpeechContent = (props) => {
       {
         items.length
           ? items.map(item => (
-            <TextToSpeechItem
-              key={item._id || item.url}
-              data={item}
-              activeItem={activeItem}
-              onPlay={onPlay}
-              onSelect={onSelect}
-              onDelete={onDelete}
-            />
+            item?.hidden !== true && (
+              <TextToSpeechItem
+                key={item._id || item.url}
+                data={item}
+                activeItem={activeItem}
+                onPlay={onPlay}
+                onSelect={onSelect}
+                onDelete={onDelete}
+              />
+            )
           )) : null
       }
       { hasMore && !isLoading && (
