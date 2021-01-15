@@ -56,7 +56,7 @@ $leftSideWidth: 256px;
   }
 
   .library__items {
-    @include tiny-scrollbar($scrollbarColor: #FFFFFF, $thumbHover:#E3E3EA, $thumbColor: #E3E3EA);
+    @include tiny-scrollbar($scrollbarColor: rgba(255,255,255,0), $thumbHover:#E3E3EA, $thumbColor: #E3E3EA);
     width: 100%;
     display: flex;
     flex-wrap: wrap;
@@ -441,6 +441,10 @@ $leftSideWidth: 256px;
     .list-settings-item:last-child {
       color: $white;
     }
+  }
+
+  .library__items {
+    @include tiny-scrollbar($scrollbarColor: rgba(255,255,255,0), $thumbHover:#E3E3EA, $thumbColor: $panel-dark);
   }
 
   .library__item {
