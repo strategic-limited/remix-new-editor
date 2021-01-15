@@ -6,7 +6,6 @@ import PropTypes from '../../../lib/PropTypes';
 
 import { DEFAULT_THUMBNAIL } from '../../../lib/constants/project';
 
-
 const TemplatesPreview = observer((props) => {
   const { item } = props;
 
