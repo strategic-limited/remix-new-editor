@@ -817,19 +817,22 @@ export default class ProjectStore extends BaseStore {
   };
 
   @action
-  setProjectData = (data) => {
+  setProjectData = (data, isUpdateId) => {
     let layers = [];
     const elements = [];
     const projectData = data;
     projectData.media.forEach((media) => {
       media.tracks.forEach((track) => {
-        track.id = this.generateUid();
-        track.trackEvents = _.uniqWith(track.trackEvents, _.isEqual);
+        if (isUpdateId) {
+          track.id = this.generateUid();
+          track.trackEvents = _.uniqWith(track.trackEvents, _.isEqual);
+        }
         track.trackEvents.forEach((trackEvent) => {
           trackEvent.track = track.id;
-          elements.push({ ...trackEvent });
+          elements.push({
+            ...trackEvent,
+          });
         });
-
         const layer = {
           name: track.name,
           defaultName: `Layer ${track.order}`,
@@ -963,7 +966,7 @@ export default class ProjectStore extends BaseStore {
     this.item.description = result.description;
     this.item.remixedFrom = result.project._id;
     this.remixedFromUrl = `${window.location.protocol}//${this.common.self}/edit?project=${result._id}`;
-    this.setProjectData(JSON.parse(result.project.data));
+    this.setProjectData(JSON.parse(result.project.data), true);
     if (isRemix) {
       this.setPopcorn();
     }
@@ -983,7 +986,7 @@ export default class ProjectStore extends BaseStore {
     this.modified = true;
     this.item = DEFAULT_ITEM;
     if (!projectId) {
-      this.setProjectData(this.item.project.data);
+      this.setProjectData(this.item.project.data, true);
       return this.item;
     }
     const path = `/api/makes/${projectId}/remix-personalized`;
@@ -998,7 +1001,7 @@ export default class ProjectStore extends BaseStore {
       this.fillMakeData(result, needData);
     } catch (e) {
       this.item = DEFAULT_ITEM;
-      this.setProjectData(this.item.project.data);
+      this.setProjectData(this.item.project.data, true);
       throw e;
     }
     return this.item;
@@ -1009,7 +1012,7 @@ export default class ProjectStore extends BaseStore {
     this.modified = true;
     this.item = DEFAULT_ITEM;
     if (!projectId) {
-      this.setProjectData(this.item.project.data);
+      this.setProjectData(this.item.project.data, true);
       return this.item;
     }
     const path = `/api/makes/${projectId}/remix`;
@@ -1024,7 +1027,7 @@ export default class ProjectStore extends BaseStore {
       this.fillMakeData(result, isRemix);
     } catch (e) {
       this.item = DEFAULT_ITEM;
-      this.setProjectData(this.item.project.data);
+      this.setProjectData(this.item.project.data, true);
       throw e;
     }
     return this.item;
@@ -1310,7 +1313,7 @@ export default class ProjectStore extends BaseStore {
             'on-behalf': this.currentUser.id,
           },
         });
-      this.setProjectData(JSON.parse(this.item.project.data));
+      this.setProjectData(JSON.parse(this.item.project.data), true);
       if (this.item.project && this.item.project.allowedSocials) {
         this.item.allowedSocials = this.item.project.allowedSocials;
       }
@@ -1606,7 +1609,7 @@ export default class ProjectStore extends BaseStore {
     if (isSource) {
       this.item.source = makeTemplate._id;
     }
-    this.setProjectData(JSON.parse(makeTemplate.project.data));
+    this.setProjectData(JSON.parse(makeTemplate.project.data), true);
     this.setPopcorn();
     if (video) {
       await this.updateVideo(video);
