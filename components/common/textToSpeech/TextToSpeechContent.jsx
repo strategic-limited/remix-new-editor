@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { Waypoint } from 'react-waypoint';
 
 import PropTypes from '../../../lib/PropTypes';
@@ -12,21 +12,21 @@ const TextToSpeechContent = (props) => {
     fetchItems({ isScrolling: true });
   };
 
+  const visibleItems = useMemo(() => items.filter(item => !item?.hidden), [items]);
+
   return (
     <div className="text-to-speech__library-content">
       {
-        items.length
-          ? items.map(item => (
-            !item?.hidden && (
-              <TextToSpeechItem
-                key={item._id || item.url}
-                data={item}
-                activeItem={activeItem}
-                onPlay={onPlay}
-                onSelect={onSelect}
-                onDelete={onDelete}
-              />
-            )
+        visibleItems.length
+          ? visibleItems.map(item => (
+            <TextToSpeechItem
+              key={item._id || item.url}
+              data={item}
+              activeItem={activeItem}
+              onPlay={onPlay}
+              onSelect={onSelect}
+              onDelete={onDelete}
+            />
           )) : null
       }
       { hasMore && !isLoading && (
