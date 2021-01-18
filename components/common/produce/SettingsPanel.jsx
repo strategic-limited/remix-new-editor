@@ -21,7 +21,7 @@ const SettingPanel = observer(() => {
 
   const titleRef = React.useRef(null);
 
-  const { linkedinEnabled } = useUserStore();
+  const { linkedinEnabled, isSuperAdmin } = useUserStore();
   const { item, updateItem } = useProjectStore();
   let { item: { allowedSocials = [] } } = useProjectStore();
   const { openImageEditor, closeModal } = useModalStore();
@@ -90,16 +90,18 @@ const SettingPanel = observer(() => {
           placeholder="A project about"
           rows={5}
         />
-        <FieldBuilder
-          type="input"
-          name="preview"
-          label="Preview"
-          value={item.preview}
-          onChange={updateItem}
-          className="settings-input"
-          textClassName="settings-panel-text"
-          placeholder="Preview link"
-        />
+        {isSuperAdmin && (
+          <FieldBuilder
+            type="input"
+            name="preview"
+            label="Preview"
+            value={item.preview}
+            onChange={updateItem}
+            className="settings-input"
+            textClassName="settings-panel-text"
+            placeholder="Preview link"
+          />
+        )}
         <FieldBuilder
           type="color"
           name="background"
