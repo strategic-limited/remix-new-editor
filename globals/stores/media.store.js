@@ -354,12 +354,10 @@ export default class Media extends BaseStore {
      }));
    };
 
-
   @action
   setLibraryItemsForDelete = (id) => {
     if (id) {
       this.libraryItemsForDelete.push(id);
-      this.deleteAsset(true);
     } else {
       this.libraryItemsForDelete = [];
     }
