@@ -116,6 +116,7 @@ body {
 @import "components/form/TagsFormInput";
 @import "components/form/TimeInput";
 @import "components/form/FormTokensTextArea";
+@import "components/form/AutoCompleteSelect";
 
 @import "components/canvas/Canvas";
 @import "components/canvas/SizeSelector";
@@ -124,4 +125,16 @@ body {
   width: 100%;
   justify-content: flex-end;
   padding-right: 0.5rem;
+}
+
+.first-title {
+  font-weight: 700;
+}
+
+.second-title {
+  font-weight: 400;
+}
+
+.small-text {
+  font-weight: 300;
 }
