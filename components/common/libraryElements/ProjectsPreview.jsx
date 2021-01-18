@@ -10,7 +10,7 @@ const TemplatesPreview = observer((props) => {
   const { item } = props;
 
   const date = useMemo(() => (
-    moment(item.updatedAt).format('MM-DD-YYYY')
+    moment(item.createdAt).format('MM-DD-YYYY')
   ), [item.updatedAt]);
 
   return (
