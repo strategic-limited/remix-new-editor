@@ -1974,6 +1974,7 @@ export default class ProjectStore extends BaseStore {
     const droppedOptions = {
       top: position ? dropTop : options.top,
       left: position ? dropLeft : options.left,
+      dropped: position?.dropped,
     };
 
     if (type === POPCORN_ELEMENT_TYPES.JSON_ANIMATION || type === POPCORN_ELEMENT_TYPES.TEXT) {
