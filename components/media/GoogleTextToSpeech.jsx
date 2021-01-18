@@ -52,6 +52,8 @@ const GoogleTextToSpeech = observer(() => {
     getTextSpeechSymbols,
     textToSpeechNeuralEnabled,
     onlyLimitedTextToSpeech,
+    textToSpeechSpeedEnabled,
+    textToSpeechPitchEnabled,
   } = useUserStore();
 
   const languages = React.useMemo(() => (onlyLimitedTextToSpeech ? LIMITED_LANGUAGES
@@ -462,30 +464,36 @@ const GoogleTextToSpeech = observer(() => {
                 onChange={onVoiceSelect}
               />
               <div className="sliders-box">
-                <FieldBuilder
-                  inputClassName="slider-input"
-                  value={state.pitch}
-                  label="Pitch"
-                  name="pitch"
-                  type="slider"
-                  onChange={onPitchChange}
-                  disabled={!state.isPro}
-                  minValue={-20}
-                  maxValue={20}
-                  containerClassName={classnames('current-slider', { 'slider-element': state.isPro })}
-                />
-                <FieldBuilder
-                  inputClassName="slider-input"
-                  value={state.speakingRate}
-                  label="Speed"
-                  name="speakingRate"
-                  type="slider"
-                  onChange={onSpeedChange}
-                  disabled={!state.isPro}
-                  minValue={0.25}
-                  maxValue={4}
-                  containerClassName={classnames('current-slider', { 'slider-element': state.isPro })}
-                />
+                {textToSpeechPitchEnabled && (
+                  <FieldBuilder
+                    inputClassName="slider-input"
+                    value={state.pitch}
+                    label="Pitch"
+                    name="pitch"
+                    type="slider"
+                    onChange={onPitchChange}
+                    disabled={!state.isPro}
+                    minValue={-20}
+                    maxValue={20}
+                    step={0.1}
+                    containerClassName={classnames('current-slider', { 'slider-element': state.isPro })}
+                  />
+                )}
+                {textToSpeechSpeedEnabled && (
+                  <FieldBuilder
+                    inputClassName="slider-input"
+                    value={state.speakingRate}
+                    label="Speed"
+                    name="speakingRate"
+                    type="slider"
+                    onChange={onSpeedChange}
+                    disabled={!state.isPro}
+                    minValue={0.25}
+                    maxValue={4}
+                    step={0.1}
+                    containerClassName={classnames('current-slider', { 'slider-element': state.isPro })}
+                  />
+                )}
               </div>
             </div>
           </div>
