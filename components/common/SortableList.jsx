@@ -54,6 +54,7 @@ SortableList.propTypes = {
   onSortEnd: PropTypes.func.isRequired,
   component: PropTypes.elementType.isRequired,
   items: PropTypes.arrayOrObservableArrayOf(PropTypes.shape({}).isRequired).isRequired,
+  getContainerElement: PropTypes.func,
 };
 
 SortableList.defaultProps = {
