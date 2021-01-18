@@ -3,6 +3,7 @@ import { observer } from 'mobx-react';
 import SVGInline from 'react-svg-inline';
 
 import useUIStore from './hooks/useUIStore';
+import useSearchStore from './hooks/useSearchStore';
 
 import UserBox from './common/user/UserBox';
 import Menu from './common/Menu';
@@ -12,6 +13,7 @@ import searchIcon from '../public/static/images/search.svg';
 import clearIcon from '../public/static/svgImages/close.svg';
 import videoIcon from '../public/static/images/toolbar/video.svg';
 import imageIcon from '../public/static/images/toolbar/image-2.svg';
+import { ENTER_KEY } from '../lib/constants/keyCodes';
 
 const pageList = {
   myVideos: {
@@ -25,17 +27,23 @@ const pageList = {
 };
 
 const ListHeader = observer(() => {
-  const [q, setQ] = useState('');
-  const [isVideo, setIsVideo] = useState(false);
-  const [isImage, setIsImage] = useState(false);
   const [select, setSelect] = useState(pageList.myVideos);
+  const [q, setQ] = useState(null);
 
   const { templatesMenuItems } = useUIStore();
+
+  const { isVideo, isImage, setIsVideo, setIsImage, setQ: setQuery } = useSearchStore();
 
   const onChange = value => {
     const newKey = Object.keys(pageList).find(key => pageList[key].value === value);
     if (newKey) {
       setSelect(pageList[newKey]);
+    }
+  };
+
+  const onKeyPress = (event) => {
+    if (event.which === ENTER_KEY) {
+      return setQuery(q);
     }
   };
 
@@ -57,10 +65,13 @@ const ListHeader = observer(() => {
             classSuffix=""
             svg={searchIcon}
             cleanup={['title']}
+            component="button"
+            onClick={() => setQuery(q)}
           />
           <input
             value={q}
             onChange={event => setQ(event.target.value)}
+            onKeyPress={onKeyPress}
             className="templates-header__input"
             type="text"
             placeholder="Search Templates ..."
@@ -72,7 +83,10 @@ const ListHeader = observer(() => {
               classSuffix=""
               svg={clearIcon}
               cleanup={['title']}
-              onClick={() => setQ('')}
+              onClick={() => {
+                setQ('');
+                setQuery(null);
+              }}
             />
             <label className="templates-header__checkbox-label">
               <input

@@ -42,11 +42,6 @@ class Layout extends Component {
     },
   });
 
-  componentDidMount() {
-    const { common: { whiteLabelManager } } = this.stores;
-    document.body.classList.add(`theme-${whiteLabelManager.key}`);
-  }
-
   constructor(props) {
     super(props);
     const data = init(props.creator);
@@ -56,6 +51,11 @@ class Layout extends Component {
     this.hasPermissions = hasPermissions;
     this.currentUser = currentUser;
     this.imageEditor = all.pixoEditor.script;
+  }
+
+  componentDidMount() {
+    const { common: { whiteLabelManager } } = this.stores;
+    document.body.classList.add(`theme-${whiteLabelManager.key}`);
   }
 
   render() {

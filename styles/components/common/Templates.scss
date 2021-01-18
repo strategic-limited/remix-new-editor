@@ -1,5 +1,6 @@
 $leftSideWidth: 256px;
 $baseColor: #565670;
+$backgroundBaseColor: #E3E3EA;
 $pageHeight: calc(100vh - 9.625rem);
 $titleHeight: 9vh;
 
@@ -19,7 +20,7 @@ $titleHeight: 9vh;
     color: $baseColor;
 
     &-list {
-      @include tiny-scrollbar($scrollbarColor: #FFFFFF, $thumbHover:#E3E3EA, $thumbColor: #E3E3EA);
+      @include tiny-scrollbar($scrollbarColor: #FFFFFF, $thumbHover:$backgroundBaseColor, $thumbColor: $backgroundBaseColor);
       max-height: $pageHeight - $titleHeight;
       margin-left: 3rem;
       .category {
@@ -61,7 +62,85 @@ $titleHeight: 9vh;
 
   .list-settings {
     @extend .flex-center;
-    margin-bottom: 1.5rem;
+    align-items: end;
+
+    .templates-item {
+      display: flex;
+      color: $baseColor;
+    }
+
+    .subheader {
+      @include reset-button;
+      color: $baseColor;
+    }
+
+    .ratio-title {
+      margin-right: 1rem;
+      text-transform: none;
+      color: $baseColor;
+    }
+
+    .ratio {
+      width: 100%;
+      //max-width: 16.5rem;
+      //height: 1.5rem;
+      position: relative;
+      //
+      button {
+        width: 100%;
+        height: 100%;
+        .MuiButton-label {
+          justify-content: flex-start;
+        }
+        &:hover {
+          background: $backgroundBaseColor;
+        }
+      }
+
+      .MuiButton-endIcon {
+        margin-left: 0;
+        margin-right: 0;
+      }
+
+
+      .toggler-icon, .MuiButton-endIcon {
+        display: block;
+        width: 9.4px;
+        min-width: 9.4px;
+        height: 4.7px;
+
+        path {
+          fill: $secondary-color;
+        }
+      }
+
+      .popover {
+        width: 100%;
+        max-width: 16.5rem;
+        background: $backgroundBaseColor;
+        border: none;
+        overflow: hidden;
+
+        &>div {
+          background: none;
+        }
+      }
+
+      .menu__list a {
+        text-decoration: none;
+      }
+
+      .menu__item {
+        color: $baseColor;
+        margin: auto;
+        padding: inherit;
+        justify-content: center;
+
+        &:hover {
+          background: $secondary-color;
+        }
+      }
+    }
   }
 
   .library__body {
@@ -72,7 +151,7 @@ $titleHeight: 9vh;
   }
 
   .library__items {
-    @include tiny-scrollbar($scrollbarColor: #FFFFFF, $thumbHover:#E3E3EA, $thumbColor: #E3E3EA);
+    @include tiny-scrollbar($scrollbarColor: #FFFFFF, $thumbHover: $backgroundBaseColor, $thumbColor: $backgroundBaseColor);
     width: 100%;
     display: flex;
     flex-wrap: wrap;
@@ -145,12 +224,13 @@ $titleHeight: 9vh;
     align-items: center;
     height: 4.5rem;
     margin-right: 2.3%;
-    background: #E3E3EA;
+    background: $backgroundBaseColor;
     border-radius: 5px;
     padding: 1.4375rem;
   }
 
   &__search-icon {
+    @include reset-button;
     display: block;
     width: 1.5625rem;
     min-width: 1.5625rem;
@@ -346,7 +426,7 @@ $titleHeight: 9vh;
     height: 2.5rem;
     width: 9.25rem;
     min-width: 9.25rem;
-    background: #E3E3EA;
+    background: $backgroundBaseColor;
     border-radius: 5px;
     margin-right: 1.5%;
     position: relative;
