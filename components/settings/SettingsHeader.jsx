@@ -4,7 +4,15 @@ import CloseButton from '../common/CloseButton';
 
 import PropTypes from '../../lib/PropTypes';
 
-const SettingsHeader = ({ className, tabs, setTab, activeTab, title, onCloseWindow }) => {
+const SettingsHeader = ({
+  className,
+  tabs,
+  setTab,
+  activeTab,
+  title,
+  onCloseWindow,
+  notCloseButton,
+}) => {
   const handleChange = React.useCallback((newValue) => {
     if (newValue === activeTab) {
       return;
@@ -33,7 +41,7 @@ const SettingsHeader = ({ className, tabs, setTab, activeTab, title, onCloseWind
           </button>
         ))
       }
-      {tabs && (
+      {tabs && !notCloseButton && (
         <CloseButton isTabs={tabs.length > 1} onClick={onCloseWindow} />
       )}
     </div>
@@ -51,6 +59,11 @@ SettingsHeader.propTypes = {
     requiredFeature: PropTypes.string,
   })),
   title: PropTypes.string,
+  notCloseButton: PropTypes.bool,
+};
+
+SettingsHeader.defaultProps = {
+  notCloseButton: false,
 };
 
 export default SettingsHeader;
