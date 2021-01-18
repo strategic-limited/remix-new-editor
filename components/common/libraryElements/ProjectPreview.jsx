@@ -31,6 +31,9 @@ const ProjectPreview = observer((props) => {
 ProjectPreview.propTypes = {
   item: PropTypes.shape({
     thumbnail: PropTypes.string,
+    project: PropTypes.shape({
+      _id: PropTypes.string,
+    }),
   }).isRequired,
 };
 
