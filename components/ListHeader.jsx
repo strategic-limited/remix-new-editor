@@ -28,7 +28,7 @@ const pageList = {
 
 const ListHeader = observer(() => {
   const [select, setSelect] = useState(pageList.myVideos);
-  const [q, setQ] = useState(null);
+  const [q, setQ] = useState('');
 
   const { templatesMenuItems } = useUIStore();
 
