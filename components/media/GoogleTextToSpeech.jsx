@@ -79,6 +79,8 @@ const GoogleTextToSpeech = observer(() => {
           language: languages[0].value,
           voices: userVoices,
           allowedPro: textToSpeechNeuralEnabled,
+          pitch: 0,
+          speakingRate: 1,
         },
       });
     }
