@@ -2,7 +2,7 @@
   @include reset-button;
   width: 10%;
   height: 2.1rem;
-  background-color: #EB5054;
+  background-color: $secondary-color;
 
   &-produce {
     @extend .close-button;
@@ -34,7 +34,7 @@
     height: 100%;
 
     path {
-      fill: #EB5054;
+      fill: $secondary-color;
     }
   }
 }
