@@ -49,9 +49,9 @@ const Basic = observer(({
     setLibraryType(LIBRARY_TABS.IMAGE);
   };
 
-  const onChangeWithValidation = ({ error, value }) => {
+  const onChangeWithValidation = (v, error) => {
     if (!error) {
-      onChange(value);
+      onChange(v);
     }
   };
 
