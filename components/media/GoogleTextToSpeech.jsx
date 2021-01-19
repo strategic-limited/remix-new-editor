@@ -472,7 +472,6 @@ const GoogleTextToSpeech = observer(() => {
                     name="pitch"
                     type="slider"
                     onChange={onPitchChange}
-                    disabled={!state.isPro}
                     minValue={-20}
                     maxValue={20}
                     step={0.1}
@@ -487,7 +486,6 @@ const GoogleTextToSpeech = observer(() => {
                     name="speakingRate"
                     type="slider"
                     onChange={onSpeedChange}
-                    disabled={!state.isPro}
                     minValue={0.25}
                     maxValue={4}
                     step={0.1}
