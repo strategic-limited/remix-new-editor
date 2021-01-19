@@ -21,8 +21,6 @@ const JsonAnimation = observer(({ tab = BASIC, element, update, fields }) => {
 
   const Tab = TabMap[tab];
 
-  console.log(Tab);
-
   const handleChange = async (field) => {
     const { url } = field;
     if (element && element.popcornOptions.type === POPCORN_ELEMENT_TYPES.JSON_TRANSITION && url) {
