@@ -56,8 +56,6 @@ export default class UIStore {
 
   @observable isOpenFullWindow = false;
 
-  @observable isDarkTheme = false;
-
   @computed
   get templatesMenuItems() {
     return [
@@ -75,11 +73,6 @@ export default class UIStore {
       },
     ];
   }
-
-  @action
-  setIsDarkTheme = (value = false) => {
-    this.isDarkTheme = value;
-  };
 
   @action
   closeAllWindows = () => {

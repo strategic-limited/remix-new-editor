@@ -4,13 +4,13 @@ import classnames from 'classnames';
 
 import { initialState as listInitialState, reducer as listReducer } from '../lib/utils/reducers/listReducer';
 import { ACTION_TYPES } from '../lib/constants/reducers/listReducer';
-import useUIStore from './hooks/useUIStore';
+import useUserStore from './hooks/useUserStore';
 
 import ProjectsPreview from './common/libraryElements/ProjectsPreview';
 import List from './common/gallery/List';
 
 const Projects = observer(() => {
-  const { isDarkTheme } = useUIStore();
+  const { hasPermissions } = useUserStore();
 
   const [list, dispatchList] = React.useReducer(listReducer, listInitialState);
   useEffect(() => {
@@ -21,7 +21,7 @@ const Projects = observer(() => {
   }, []);
 
   return (
-    <div className={classnames('projects', { 'dark-theme': isDarkTheme })}>
+    <div className={classnames('projects', { 'dark-theme': hasPermissions })}>
       <div className="list">
         <List
           list={list}

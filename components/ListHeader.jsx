@@ -4,6 +4,7 @@ import SVGInline from 'react-svg-inline';
 import classnames from 'classnames';
 
 import useUIStore from './hooks/useUIStore';
+import useUserStore from './hooks/useUserStore';
 
 import UserBox from './common/user/UserBox';
 import Menu from './common/Menu';
@@ -31,7 +32,8 @@ const ListHeader = observer(({ className }) => {
   const [isImage, setIsImage] = useState(false);
   const [select, setSelect] = useState(pageList.myVideos);
 
-  const { templatesMenuItems, isDarkTheme } = useUIStore();
+  const { templatesMenuItems } = useUIStore();
+  const { hasPermissions } = useUserStore();
 
   const onChange = value => {
     const newKey = Object.keys(pageList).find(key => pageList[key].value === value);
@@ -40,11 +42,8 @@ const ListHeader = observer(({ className }) => {
     }
   };
 
-  // Todo input for change theme
-  // <input type="checkbox" checked={isDarkTheme}
-  // onChange={event => setIsDarkTheme(event.target.checked)} />
   return (
-    <div className={classnames('templates-header', className, { 'dark-theme': isDarkTheme })}>
+    <div className={classnames('templates-header', className, { 'dark-theme': hasPermissions })}>
       <div className="templates-header__left">
         <SVGInline
           className="templates-header__logo"
