@@ -126,6 +126,11 @@ $titleHeight: 9vh;
         font-size: 14px;
         text-decoration: none;
 
+        a {
+          text-decoration: none;
+          color: $white !important;
+        }
+
         &:last-child {
           margin: 0 5px 0 0;
         }
