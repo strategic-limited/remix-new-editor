@@ -112,7 +112,7 @@ const TextToSpeechLibrary = observer(({ addedItems, setAddedItems, kind }) => {
       filter['extra.voice'] = voice.value;
       filter['extra.engine'] = voiceType;
     }
-    filter.hidden = false;
+    filter.hidden = { $ne: true };
 
     try {
       const data = await getAssets({
