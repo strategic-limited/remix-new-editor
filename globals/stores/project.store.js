@@ -1284,7 +1284,11 @@ export default class ProjectStore extends BaseStore {
         });
       });
     });
-    this.updatePopcorn(elementId, { start, end });
+    if (this.getElementById(elementId).type === POPCORN_ELEMENT_TYPES.PAUSE) {
+      this.updatePopcorn(elementId, { start, end, stopAction: true });
+    } else {
+      this.updatePopcorn(elementId, { start, end });
+    }
   };
 
   isVideo = (element) => !!((element.popcornOptions.type === 'YouTube'
