@@ -1,7 +1,6 @@
 import React, { useRef, useState, useEffect, Fragment } from 'react';
-import classnames from 'classnames';
 
-import FieldBuilder from '../../../../form/FieldBuilder';
+import FormSelect from '../../../../form/FormSelect';
 
 import PropTypes from '../../../../../lib/PropTypes';
 import PROVIDERS from '../../../../../lib/constants/campaigns/email-providers';
@@ -11,32 +10,13 @@ const ServiceProvider = ({ settings, updateCampaign, generatePersonalizedLink, s
   const linkElement = useRef(null);
 
   const [tooltip, showTooltip] = useState(false);
-  const [searchQuery, setSearchQuery] = useState();
-  const [searchedItems, setSearchedItems] = useState([]);
+  const [selectedProvider, setSelectedProvider] = useState();
 
   useEffect(() => {
     if (linkElement && linkElement.current) {
       setLink(linkElement.current);
     }
   }, [linkElement]);
-
-  useEffect(() => {
-    if (PROVIDERS) {
-      setSearchedItems(PROVIDERS);
-    }
-  }, []);
-
-  useEffect(() => {
-    if (searchedItems.length >= 1) {
-      const searchedProviders = PROVIDERS.filter((item) => (
-        item.value.toLowerCase().includes(searchQuery)
-      ));
-
-      if (searchedProviders.length >= 1) {
-        setSearchedItems(searchedProviders);
-      }
-    }
-  }, [searchQuery]);
 
   const handleCopyLink = (e) => {
     e.preventDefault();
@@ -48,8 +28,9 @@ const ServiceProvider = ({ settings, updateCampaign, generatePersonalizedLink, s
     }
   };
 
-  const onChangeSearch = ({ search: searchValue }) => {
-    setSearchQuery(searchValue);
+  const onSelectProvider = (item) => {
+    setSelectedProvider(item.value);
+    updateCampaign({ emailProvider: item });
   };
 
   const handleShowTooltip = () => {
@@ -65,29 +46,17 @@ const ServiceProvider = ({ settings, updateCampaign, generatePersonalizedLink, s
         <div className="service-provider-section">
           <span>Select your Email Service Provider</span>
           <div className="search-input-box">
-            <span>Search providers:</span>
-            <FieldBuilder
-              value={searchQuery || ''}
-              type="input"
-              name="search"
-              onChange={onChangeSearch}
+            <span>Select provider:</span>
+            <FormSelect
+              value={selectedProvider}
+              items={PROVIDERS.map((item) => {
+                item.label = item.value;
+                return item;
+              })}
+              onChange={() => {}}
+              onItemChange={onSelectProvider}
             />
           </div>
-          <ul className="service-provider-list">
-            {searchedItems.map((item) => (
-              <li
-                className={classnames('service-provider-list-item', { selected: emailProvider && emailProvider.key === item.key })}
-                key={item.key}
-              >
-                <button
-                  type="button"
-                  onClick={() => updateCampaign({ emailProvider: item })}
-                >
-                  {item.value}
-                </button>
-              </li>
-            ))}
-          </ul>
         </div>
         {emailProvider && (
           <Fragment>

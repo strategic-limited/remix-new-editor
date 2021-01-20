@@ -13,6 +13,7 @@ const FormSelect = React.forwardRef((props, ref) => {
     items,
     label,
     onChange,
+    onItemChange,
     value,
     className,
     labelClassName,
@@ -22,6 +23,10 @@ const FormSelect = React.forwardRef((props, ref) => {
   } = props;
 
   const handleChange = data => {
+    if (onItemChange) {
+      onItemChange(data);
+    }
+
     onChange(data.value);
   };
 
@@ -77,6 +82,7 @@ FormSelect.propTypes = {
   ]),
   label: PropTypes.string,
   onChange: PropTypes.func.isRequired,
+  onItemChange: PropTypes.func,
   disabled: PropTypes.bool,
 };
 
