@@ -1,19 +1,42 @@
 import React, { useRef, useState, useEffect, Fragment } from 'react';
 import classnames from 'classnames';
 
+import FieldBuilder from '../../../../form/FieldBuilder';
+
 import PropTypes from '../../../../../lib/PropTypes';
 import PROVIDERS from '../../../../../lib/constants/campaigns/email-providers';
 
 const ServiceProvider = ({ settings, updateCampaign, generatePersonalizedLink, setLink }) => {
   const { emailProvider } = settings;
   const linkElement = useRef(null);
+
   const [tooltip, showTooltip] = useState(false);
+  const [searchQuery, setSearchQuery] = useState();
+  const [searchedItems, setSearchedItems] = useState([]);
 
   useEffect(() => {
     if (linkElement && linkElement.current) {
       setLink(linkElement.current);
     }
   }, [linkElement]);
+
+  useEffect(() => {
+    if (PROVIDERS) {
+      setSearchedItems(PROVIDERS);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (searchedItems.length >= 1) {
+      const searchedProviders = PROVIDERS.filter((item) => (
+        item.value.toLowerCase().includes(searchQuery)
+      ));
+
+      if (searchedProviders.length >= 1) {
+        setSearchedItems(searchedProviders);
+      }
+    }
+  }, [searchQuery]);
 
   const handleCopyLink = (e) => {
     e.preventDefault();
@@ -23,6 +46,10 @@ const ServiceProvider = ({ settings, updateCampaign, generatePersonalizedLink, s
       linkElement.current.blur();
       handleShowTooltip();
     }
+  };
+
+  const onChangeSearch = ({ search: searchValue }) => {
+    setSearchQuery(searchValue);
   };
 
   const handleShowTooltip = () => {
@@ -37,8 +64,17 @@ const ServiceProvider = ({ settings, updateCampaign, generatePersonalizedLink, s
       <div className="service-provider-inner">
         <div className="service-provider-section">
           <span>Select your Email Service Provider</span>
+          <div className="search-input-box">
+            <span>Search providers:</span>
+            <FieldBuilder
+              value={searchQuery || ''}
+              type="input"
+              name="search"
+              onChange={onChangeSearch}
+            />
+          </div>
           <ul className="service-provider-list">
-            {PROVIDERS.map((item) => (
+            {searchedItems.map((item) => (
               <li
                 className={classnames('service-provider-list-item', { selected: emailProvider && emailProvider.key === item.key })}
                 key={item.key}
