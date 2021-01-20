@@ -4,6 +4,7 @@ import SVGInline from 'react-svg-inline';
 import classnames from 'classnames';
 
 import useUIStore from './hooks/useUIStore';
+import useUserStore from './hooks/useUserStore';
 import useSearchStore from './hooks/useSearchStore';
 
 import UserBox from './common/user/UserBox';
@@ -32,6 +33,7 @@ const ListHeader = observer(({ className }) => {
   const [q, setQ] = useState('');
 
   const { templatesMenuItems } = useUIStore();
+  const { hasPermissions } = useUserStore();
 
   const { isVideo, isImage, setIsVideo, setIsImage, setQ: setQuery } = useSearchStore();
 
@@ -49,7 +51,7 @@ const ListHeader = observer(({ className }) => {
   };
 
   return (
-    <div className={classnames('templates-header', className)}>
+    <div className={classnames('templates-header', className, { 'dark-theme': hasPermissions })}>
       <div className="templates-header__left">
         <SVGInline
           className="templates-header__logo"

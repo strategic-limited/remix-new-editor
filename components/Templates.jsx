@@ -1,5 +1,8 @@
 import React, { useEffect, useCallback } from 'react';
 import { observer } from 'mobx-react';
+import classnames from 'classnames';
+
+import useUserStore from './hooks/useUserStore';
 
 import List from './common/gallery/List';
 import {
@@ -19,6 +22,8 @@ const MAKE_TYPES = {
 };
 
 const Templates = observer(() => {
+  const { hasPermissions } = useUserStore();
+
   const [list, dispatchList] = React.useReducer(listReducer, listInitialState);
   const [categoriesList, dispatchCategoriesList] = React.useReducer(listReducer, listInitialState);
 
@@ -94,7 +99,7 @@ const Templates = observer(() => {
     });
   }, []);
   return (
-    <div className="templates">
+    <div className={classnames('templates', { 'dark-theme': hasPermissions })}>
       <Categories
         list={categoriesList}
         dispatchList={dispatchCategoriesList}
