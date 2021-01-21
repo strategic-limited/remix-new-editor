@@ -51,7 +51,7 @@ const JsonAnimation = observer(({ tab = BASIC, element, update, fields }) => {
     return isSuperAdmin ? transitionFieldsWithoutEnd : {
       start: fields.start,
     };
-  });
+  }, []);
 
   return (
     <div className="json-animation-form">
