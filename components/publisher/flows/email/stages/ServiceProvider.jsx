@@ -48,13 +48,13 @@ const ServiceProvider = ({ settings, updateCampaign, generatePersonalizedLink, s
           <div className="search-input-box">
             <span>Select provider:</span>
             <FormSelect
+              dataIsRequired
               value={selectedProvider}
               items={PROVIDERS.map((item) => {
                 item.label = item.value;
                 return item;
               })}
-              onChange={() => {}}
-              onItemChange={onSelectProvider}
+              onChange={onSelectProvider}
             />
           </div>
         </div>

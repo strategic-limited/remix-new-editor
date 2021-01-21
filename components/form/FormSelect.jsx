@@ -13,7 +13,7 @@ const FormSelect = React.forwardRef((props, ref) => {
     items,
     label,
     onChange,
-    onItemChange,
+    dataIsRequired,
     value,
     className,
     labelClassName,
@@ -23,11 +23,7 @@ const FormSelect = React.forwardRef((props, ref) => {
   } = props;
 
   const handleChange = data => {
-    if (onItemChange) {
-      onItemChange(data);
-    }
-
-    onChange(data.value);
+    onChange(dataIsRequired ? data : data.value);
   };
 
   const fontFamily = {
@@ -82,13 +78,14 @@ FormSelect.propTypes = {
   ]),
   label: PropTypes.string,
   onChange: PropTypes.func.isRequired,
-  onItemChange: PropTypes.func,
+  dataIsRequired: PropTypes.bool,
   disabled: PropTypes.bool,
 };
 
 FormSelect.defaultProps = {
   labelClassName: 'select-label-top',
   disabled: false,
+  dataIsRequired: false,
 };
 
 export default FormSelect;
