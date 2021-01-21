@@ -1284,11 +1284,11 @@ export default class ProjectStore extends BaseStore {
         });
       });
     });
-    if (this.getElementById(elementId).type === POPCORN_ELEMENT_TYPES.PAUSE) {
-      this.updatePopcorn(elementId, { start, end, stopAction: true });
-    } else {
-      this.updatePopcorn(elementId, { start, end });
-    }
+    this.updatePopcorn(elementId, {
+      start,
+      end,
+      stopAction: this.getElementById(elementId).type === POPCORN_ELEMENT_TYPES.PAUSE,
+    });
   };
 
   isVideo = (element) => !!((element.popcornOptions.type === 'YouTube'
