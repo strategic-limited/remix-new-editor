@@ -3,6 +3,7 @@ import { observer } from 'mobx-react';
 import classnames from 'classnames';
 
 import useUserStore from './hooks/useUserStore';
+import useSearchStore from './hooks/useSearchStore';
 
 import List from './common/gallery/List';
 import {
@@ -15,8 +16,6 @@ import TemplatesPreview from './common/libraryElements/TemplatesPreview';
 import Category from './common/libraryElements/Category';
 import Categories from './common/Categories';
 import RatioList from './common/templates/RatioList';
-
-import useSearchStore from './hooks/useSearchStore';
 
 const MAKE_TYPES = {
   VIDEO: 'dynamic',
