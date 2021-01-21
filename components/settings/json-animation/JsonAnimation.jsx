@@ -39,18 +39,13 @@ const JsonAnimation = observer(({ tab = BASIC, element, update, fields }) => {
   };
 
   const newAnimationFields = React.useMemo(() => (
-    isSuperAdmin ? fields : {
-      start: fields.start,
-      end: fields.end,
-    }
+    isSuperAdmin ? fields : { start: fields.start, end: fields.end }
   ), []);
 
   const newTransitionFields = React.useMemo(() => {
     const transitionFieldsWithoutEnd = { ...fields };
     delete transitionFieldsWithoutEnd.end;
-    return isSuperAdmin ? transitionFieldsWithoutEnd : {
-      start: fields.start,
-    };
+    return isSuperAdmin ? transitionFieldsWithoutEnd : { start: fields.start };
   }, []);
 
   return (
