@@ -25,11 +25,8 @@ const TemplatePreviewModal = ({ options }) => {
 TemplatePreviewModal.propTypes = {
   options: PropTypes.shape({
     item: PropTypes.object.isRequired,
-    onSelect: PropTypes.func.isRequired,
-    activeTab: PropTypes.string.isRequired,
     volume: PropTypes.number,
     mute: PropTypes.bool,
-    hasUse: PropTypes.bool,
   }),
 };
 
