@@ -28,6 +28,10 @@ import HelpIconComponent from './common/HelpIcon';
 import ContextMenu from './common/timeline/ContextMenu';
 
 const date = '2018-08-01 00:00:00';
+const timelineConstants = {
+  minHeight: 35,
+  openHeight: 253,
+};
 
 const Timeline = observer(() => {
   const sortableRef = useRef(null);
@@ -35,7 +39,7 @@ const Timeline = observer(() => {
   const timelineRef = useRef(null);
   const projectStore = useProjectStore();
   const uiStore = useUIStore();
-  const [sortableWidth, setSortableWidth] = React.useState(0);
+  const [sortableWidth, setSortableWidth] = useState(0);
   const [windowWidth] = useWindowSize();
 
   const {
@@ -140,14 +144,49 @@ const Timeline = observer(() => {
     }
   }, [windowWidth]);
 
+  // ===== tray-resize =====
+  const onTrayHandleMousedown = e => {
+    e.preventDefault();
+    timelineRef.current.style.transition = '0s';
+    window.addEventListener('mousemove', onTrayHandleMousemove);
+    window.addEventListener('mouseup', onTrayHandleMouseup);
+  }
+
+  const onTrayHandleMousemove = e => {
+    const height = window.innerHeight - e.pageY;
+    const headerHeight = document.querySelector('.menu-app-bar').getBoundingClientRect().height;
+    const maxHeight = document.documentElement.clientHeight - headerHeight - 40;
+
+    if (height <= timelineConstants.minHeight) {
+      timelineRef.current.style.height = `${timelineConstants.minHeight}px`;
+      toggleTimeLine(false);
+    } else if (height >= maxHeight) {
+      timelineRef.current.style.height = `${maxHeight}px`;
+    } else {
+      toggleTimeLine(true);
+      timelineRef.current.style.height = `${height}px`;
+    }
+  }
+
+  const onTrayHandleMouseup = e => {
+    timelineRef.current.style.transition = '0.3s';
+    window.removeEventListener('mousemove', onTrayHandleMousemove, false);
+    window.removeEventListener('mouseup', onTrayHandleMouseup, false);
+  };
+  // =======================
+
   return (
     // eslint-disable-next-line jsx-a11y/no-static-element-interactions
     <div
-      className="timeline"
+      className={classnames('timeline', { 'timeline-open': isTimelineOpen })}
       ref={timelineRef}
       onClick={() => setIsActiveTimeline(true)}
       onKeyDown={() => {}}
     >
+      <div
+        className="tray-resize"
+        onMouseDown={onTrayHandleMousedown}
+      />
       <button
         className={classnames('timeline-arrow', { 'timeline-arrow-open': isTimelineOpen })}
         onClick={() => toggleTimeLine(!isTimelineOpen)}
