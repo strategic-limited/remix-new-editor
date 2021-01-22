@@ -131,7 +131,8 @@ export default class UserStore {
 
   @computed
   get hasPermissions() {
-    return this.isfeatureEnabled(FEATURES.REVOLUTION);
+    // return this.isfeatureEnabled(FEATURES.REVOLUTION);
+    return true;
   }
 
   @computed

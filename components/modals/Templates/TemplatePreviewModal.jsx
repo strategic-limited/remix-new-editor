@@ -1,10 +1,14 @@
 import React, { Fragment } from 'react';
+import classnames from 'classnames';
+
 import PropTypes from '../../../lib/PropTypes';
 
 import VideoPlayer from '../../media/VideoGallery/VideoPlayer';
+import useUserStore from '../../hooks/useUserStore';
 
 const TemplatePreviewModal = ({ options }) => {
   const { item, mute } = options;
+  const { hasPermissions } = useUserStore();
 
   return (
     <Fragment>
@@ -16,9 +20,26 @@ const TemplatePreviewModal = ({ options }) => {
         videoClassName="template-preview-modal__video"
       />
       <div className="template-preview-modal__panel">
-        <span className="template-preview-modal__panel-title">{item.title}</span>
+        <span
+          className={
+            classnames('preview-modal__panel-title', {
+              'preview-modal__panel-title-white': !hasPermissions,
+            })
+          }
+        >
+          {item.title}
+        </span>
         <button className="template-preview-modal__panel-button" onClick={() => {}}>Edit</button>
-        <button className="template-preview-modal__panel-button-share" onClick={() => {}}>Share</button>
+        <button
+          className={
+            classnames('template-preview-modal__panel-button-share', {
+              'template-preview-modal__panel-button-share-white': !hasPermissions,
+            })
+          }
+          onClick={() => {}}
+        >
+          Share
+        </button>
       </div>
     </Fragment>
   );
