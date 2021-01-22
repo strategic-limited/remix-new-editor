@@ -12,13 +12,15 @@ const TemplatePreviewModal = ({ options }) => {
 
   return (
     <Fragment>
-      <VideoPlayer
-        autoPlay
-        url={item.preview}
-        muted={mute}
-        containerClassName="template-preview-modal__container"
-        videoClassName="template-preview-modal__video"
-      />
+      {item.preview && (
+        <VideoPlayer
+          autoPlay
+          url={item.preview}
+          muted={mute}
+          containerClassName="template-preview-modal__container"
+          videoClassName="template-preview-modal__video"
+        />
+      )}
       <div className="template-preview-modal__panel">
         <span
           className={
