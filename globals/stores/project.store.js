@@ -1,4 +1,4 @@
-import { observable, action, computed, reaction, runInAction, toJS, set } from 'mobx';
+import { observable, action, computed, reaction, runInAction, toJS } from 'mobx';
 import arrayMove from 'array-move';
 import size from 'lodash/size';
 import Bb from 'bluebird';
