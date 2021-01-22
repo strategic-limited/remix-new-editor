@@ -15,7 +15,6 @@
 
   .video-container {
     overflow: hidden;
-    margin-left: 10px;
   }
 
   .embed-wrapper {
@@ -25,13 +24,6 @@
 
   .video-active {
     background-color: $border-color !important;
-  }
-}
-
-@media screen and (max-width: 1360px) {
-  .video-container {
-    overflow: hidden;
-    margin-left: 0 !important;
   }
 }
 

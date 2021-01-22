@@ -115,7 +115,7 @@ const ViewProjectWindow = ({ handleClose, fetchItems, title, instantStart }) => 
     <div className="view-project-window">
       <div className="flex">
         <p className="view-project-window__header">{title}</p>
-        <CloseButton className="close-button" onClick={() => handleClose()} />
+        <CloseButton className="close-button" onClick={handleClose} />
       </div>
       <div className="view-project-window__body">
         <div className="view-project-window__container">
