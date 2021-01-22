@@ -1,4 +1,4 @@
-import { observable, action, computed, reaction, runInAction, toJS } from 'mobx';
+import {observable, action, computed, reaction, runInAction, toJS, set} from 'mobx';
 import arrayMove from 'array-move';
 import size from 'lodash/size';
 import Bb from 'bluebird';
@@ -184,17 +184,24 @@ export default class ProjectStore extends BaseStore {
           }
         },
       );
+      reaction(
+        () => this.snapshotProjectData && this.snapshotProjectData.media && this.snapshotProjectData.media[0].tracks.length,
+        () => {
+          console.info(this.snapshotProjectData.media[0].tracks.length);
+          debugger;
+        },
+      );
     }
   }
 
-  setUndo = () => {
+  setUndo = (activeElementId) => {
     const snapshot = toJS(this.projectData);
     this.redoStore = [];
     this.setUndoRedoAction({
       projectData: snapshot,
       duration: this.duration,
       retarget: { ...this.retarget },
-      activeElementId: this.activeElementId,
+      activeElementId: activeElementId || this.activeElementId,
     });
   };
 
@@ -250,6 +257,10 @@ export default class ProjectStore extends BaseStore {
 
   @observable combinedItems = [];
 
+  @observable isTransition;
+
+  @observable snapshotProjectData = {};
+
   @observable pluginDefaults = {
     [POPCORN_ELEMENT_TYPES.TEXT]: {},
     [POPCORN_ELEMENT_TYPES.IMAGE]: {},
@@ -286,7 +297,12 @@ export default class ProjectStore extends BaseStore {
     }
 
     this.modified = true;
-    const { projectData, duration, retarget, activeElementId } = targetData[targetDataLength - 1];
+    const activeElement = this.activeElementId && this.getElementById(this.activeElementId);
+    this.isTransition = activeElement
+      && activeElement.type === POPCORN_ELEMENT_TYPES.VIDEO_TRANSITION;
+    const { duration, retarget, activeElementId } = targetData[targetDataLength - 1];
+    const projectData = this.isTransition && undo ? { ...this.snapshotProjectData }
+      : { ...targetData[targetDataLength - 1].projectData };
     const snapshot = toJS(this.projectData);
     targetData.pop();
 
@@ -323,6 +339,11 @@ export default class ProjectStore extends BaseStore {
       this.updateTime(0);
     }
   };
+
+  @action
+  setSnapshot = () => {
+    this.snapshotProjectData = { ...(this.undoStore[this.undoStore.length - 1].projectData) };
+  }
 
   setElementOptions = async (item) => {
     const { track, type } = item || {};
@@ -774,8 +795,10 @@ export default class ProjectStore extends BaseStore {
   };
 
   @action
-  updateElementFromTimeline = (options) => {
-    this.setUndo();
+  updateElementFromTimeline = (options, setUndo = true) => {
+    if (setUndo) {
+      this.setUndo();
+    }
     this.modified = true;
     const { needUpdateLayer, needUpdateStartEnd, elementId, start, end, layerLevel } = options;
     if (needUpdateLayer) {
@@ -1042,6 +1065,22 @@ export default class ProjectStore extends BaseStore {
       this.removeTrackEvent(id);
       this.elements = this.elements.filter(element => element.id !== id);
     }
+  };
+
+  @action
+  removeTransition = (transition, snapshot) => {
+    if (this.isTransition) {
+      return;
+    }
+    const oldProjectData = _.cloneDeep(snapshot);
+    this.setUndo(transition.id);
+    this.releaseElement();
+    this.elements = this.elements.slice().map(event => this.popcorn.removeTrackEvent(event.id));
+    oldProjectData.media[0].tracks.forEach(track => {
+      track.trackEvents = track.trackEvents.filter(trackEvent => trackEvent.id !== transition.id);
+    });
+    this.setProjectData(oldProjectData);
+    this.attach(this.popcorn.target);
   };
 
   @observable

@@ -43,8 +43,10 @@ const PopcornElements = observer(({
     projectData,
     updateVideoDuration,
     updateElementFromTimeline,
-    addElement,
+    createNewElement,
     releaseElement,
+    setUndo,
+    setSnapshot,
     activeElementId,
   } = useProjectStore();
 
@@ -138,7 +140,8 @@ const PopcornElements = observer(({
         return null;
       });
     });
-
+    setUndo();
+    setSnapshot();
     if (elementsForUpdate && elementsForUpdate.length) {
       elementsForUpdate.forEach(item => {
         if (item.popcornOptions.start <= itemStartAfterToVideo || !itemStartAfterToVideo) {
@@ -160,7 +163,7 @@ const PopcornElements = observer(({
             elementId: item.id,
             start: item.popcornOptions.start + transitionDuration,
             end: item.popcornOptions.end + transitionDuration,
-          })));
+          }, false)));
       }
     }
 
@@ -169,8 +172,8 @@ const PopcornElements = observer(({
       elementId: element.id,
       start: transition.end + TRANSITION_TIMELINE_OFFSET,
       end: (element.end - element.start) + transition.end,
-    });
-    await addElement({
+    }, false);
+    await createNewElement({
       ...DEFAULT_SETTINGS[POPCORN_ELEMENT_TYPES.VIDEO_TRANSITION],
       ...transition,
     });
