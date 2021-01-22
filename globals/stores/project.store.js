@@ -131,8 +131,8 @@ export default class ProjectStore extends BaseStore {
             const { popcornOptions } = element;
             const currentTime = this.time / SANTISECOND;
             if (currentTime < popcornOptions.start || currentTime > popcornOptions.end) {
-              const idleTime = popcornOptions.start +
-                (popcornOptions.end - popcornOptions.start) / 2;
+              const idleTime = popcornOptions.start
+                + (popcornOptions.end - popcornOptions.start) / 2;
               this.updateTime(idleTime * SANTISECOND);
             }
 
