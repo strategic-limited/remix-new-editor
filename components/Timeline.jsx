@@ -175,6 +175,11 @@ const Timeline = observer(() => {
   };
   // =======================
 
+  const closeOpenTimeline = () => {
+    timelineRef.current.removeAttribute('style');
+    toggleTimeLine(!isTimelineOpen);
+  };
+
   return (
     // eslint-disable-next-line jsx-a11y/no-static-element-interactions
     <div
@@ -189,7 +194,7 @@ const Timeline = observer(() => {
       />
       <button
         className={classnames('timeline-arrow', { 'timeline-arrow-open': isTimelineOpen })}
-        onClick={() => toggleTimeLine(!isTimelineOpen)}
+        onClick={closeOpenTimeline}
       />
 
       <div className="timeline-zoom">

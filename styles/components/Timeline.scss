@@ -8,7 +8,7 @@ $left-side-width: 256px;
   background-color: $light-twinlight;
   width: 100%;
   transition: 0.3s all;
-  z-index: 15;
+  z-index: 1001;
 
   &-open {
     height: $timeline-height;
