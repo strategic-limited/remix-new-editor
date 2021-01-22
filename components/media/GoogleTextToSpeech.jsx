@@ -505,7 +505,7 @@ const GoogleTextToSpeech = observer(() => {
                     onChange={onSpeedChange}
                     minValue={0.25}
                     maxValue={4}
-                    step={0.1}
+                    step={0.01}
                     containerClassName={classnames('current-slider', { 'slider-element': state.isPro })}
                   />
                 )}
