@@ -4,12 +4,14 @@ import PropTypes from '../../../lib/PropTypes';
 import VideoPlayer from '../../media/VideoGallery/VideoPlayer';
 
 const TemplatePreviewModal = ({ options }) => {
-  const { item } = options;
+  const { item, mute } = options;
 
   return (
     <Fragment>
       <VideoPlayer
-        url={item.url}
+        autoPlay
+        url={item.preview}
+        muted={mute}
         containerClassName="template-preview-modal__container"
         videoClassName="template-preview-modal__video"
       />
@@ -24,10 +26,18 @@ const TemplatePreviewModal = ({ options }) => {
 
 TemplatePreviewModal.propTypes = {
   options: PropTypes.shape({
-    item: PropTypes.object.isRequired,
-    volume: PropTypes.number,
+    item: PropTypes.shape({
+      preview: PropTypes.string.isRequired,
+      title: PropTypes.string.isRequired,
+    }).isRequired,
     mute: PropTypes.bool,
   }),
+};
+
+TemplatePreviewModal.defaultProps = {
+  options: {
+    mute: false,
+  },
 };
 
 export default TemplatePreviewModal;

@@ -25,7 +25,7 @@ const TemplatesPreview = observer((props) => {
       <div className="library__item-buttons">
         <button
           className="library__item-button"
-          onClick={() => openModal(TEMPLATE_PREVIEW_MODAL, { item, volume: 100, mute: false })}
+          onClick={() => openModal(TEMPLATE_PREVIEW_MODAL, { item })}
         >
           Preview
         </button>
