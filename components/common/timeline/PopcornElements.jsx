@@ -46,8 +46,10 @@ const PopcornElements = observer(({
     createNewElement,
     releaseElement,
     setUndo,
-    setSnapshot,
+    setIsAddingTransition,
+    removeTransition,
     activeElementId,
+    removedTransition,
   } = useProjectStore();
 
   const {
@@ -113,6 +115,7 @@ const PopcornElements = observer(({
   }, [getExtraDuration]);
 
   const insertTransition = async ({ transition, element }) => {
+    setIsAddingTransition(true);
     const transitionDuration = +((transition.end - transition.start).toFixed(2));
     transition.start = +(transition.start.toFixed(2)) + TRANSITION_TIMELINE_OFFSET;
     transition.end = +(transition.end.toFixed(2)) + TRANSITION_TIMELINE_OFFSET;
@@ -141,7 +144,6 @@ const PopcornElements = observer(({
       });
     });
     setUndo();
-    setSnapshot();
     if (elementsForUpdate && elementsForUpdate.length) {
       elementsForUpdate.forEach(item => {
         if (item.popcornOptions.start <= itemStartAfterToVideo || !itemStartAfterToVideo) {
@@ -177,6 +179,11 @@ const PopcornElements = observer(({
       ...DEFAULT_SETTINGS[POPCORN_ELEMENT_TYPES.VIDEO_TRANSITION],
       ...transition,
     });
+    setIsAddingTransition(false);
+    if (removedTransition) {
+      setUndo();
+    }
+    removeTransition();
   };
 
   const layouts = React.useMemo(() => elements.map(element => {

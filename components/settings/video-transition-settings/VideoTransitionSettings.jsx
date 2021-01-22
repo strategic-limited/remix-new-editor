@@ -29,7 +29,6 @@ const VideoTransitionSettings = observer(({ element, update, fields, find }) => 
     duration: clipDuration,
     updateElementFromTimeline,
     removeTransition,
-    undoStore,
   } = useProjectStore();
   const { uploadMedia } = useMediaStore();
 
@@ -69,12 +68,9 @@ const VideoTransitionSettings = observer(({ element, update, fields, find }) => 
 
   const duration = React.useMemo(() => +((end - start).toFixed(2)), [start, end]);
 
-  React.useEffect(() => {
-    const snapshot = { ...undoStore[undoStore.length - 1] };
-    return () => {
-      if (!isSaved) {
-        removeTransition(values, snapshot);
-      }
+  React.useEffect(() => () => {
+    if (!isSaved) {
+      removeTransition(values);
     }
   }, []);
 

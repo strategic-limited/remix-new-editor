@@ -1,4 +1,4 @@
-import {observable, action, computed, reaction, runInAction, toJS, set} from 'mobx';
+import { observable, action, computed, reaction, runInAction, toJS, set } from 'mobx';
 import arrayMove from 'array-move';
 import size from 'lodash/size';
 import Bb from 'bluebird';
@@ -184,13 +184,6 @@ export default class ProjectStore extends BaseStore {
           }
         },
       );
-      reaction(
-        () => this.snapshotProjectData && this.snapshotProjectData.media && this.snapshotProjectData.media[0].tracks.length,
-        () => {
-          console.info(this.snapshotProjectData.media[0].tracks.length);
-          debugger;
-        },
-      );
     }
   }
 
@@ -259,7 +252,9 @@ export default class ProjectStore extends BaseStore {
 
   @observable isTransition;
 
-  @observable snapshotProjectData = {};
+  @observable isAddingTransition = false;
+
+  @observable removedTransition = null;
 
   @observable pluginDefaults = {
     [POPCORN_ELEMENT_TYPES.TEXT]: {},
@@ -300,9 +295,7 @@ export default class ProjectStore extends BaseStore {
     const activeElement = this.activeElementId && this.getElementById(this.activeElementId);
     this.isTransition = activeElement
       && activeElement.type === POPCORN_ELEMENT_TYPES.VIDEO_TRANSITION;
-    const { duration, retarget, activeElementId } = targetData[targetDataLength - 1];
-    const projectData = this.isTransition && undo ? { ...this.snapshotProjectData }
-      : { ...targetData[targetDataLength - 1].projectData };
+    const { projectData, duration, retarget, activeElementId } = targetData[targetDataLength - 1];
     const snapshot = toJS(this.projectData);
     targetData.pop();
 
@@ -341,8 +334,13 @@ export default class ProjectStore extends BaseStore {
   };
 
   @action
-  setSnapshot = () => {
-    this.snapshotProjectData = { ...(this.undoStore[this.undoStore.length - 1].projectData) };
+  setIsAddingTransition = (value) => {
+    this.isAddingTransition = value;
+  }
+
+  @action
+  setRemovedTransition = (value) => {
+    this.removedTransition = value;
   }
 
   setElementOptions = async (item) => {
@@ -1068,19 +1066,42 @@ export default class ProjectStore extends BaseStore {
   };
 
   @action
-  removeTransition = (transition, snapshot) => {
-    if (this.isTransition) {
+  removeTransition = (transition) => {
+    let isRemoved = false;
+    if (!transition && this.removedTransition) {
+      transition = { ...this.removedTransition };
+      isRemoved = true;
+    }
+    if (this.isTransition || !transition) {
       return;
     }
-    const oldProjectData = _.cloneDeep(snapshot);
-    this.setUndo(transition.id);
-    this.releaseElement();
+    if (this.isAddingTransition) {
+      this.setRemovedTransition({ ...transition });
+      return;
+    }
+    const duration = +((transition.end - transition.start).toFixed(2));
+    const layer = transition.track?.id || transition.track;
+
+    if (!isRemoved) {
+      this.setUndo(transition.id);
+      this.releaseElement();
+    }
     this.elements = this.elements.slice().map(event => this.popcorn.removeTrackEvent(event.id));
-    oldProjectData.media[0].tracks.forEach(track => {
-      track.trackEvents = track.trackEvents.filter(trackEvent => trackEvent.id !== transition.id);
+    this.projectData.media[0].tracks.forEach(track => {
+      if (track.id === layer) {
+        track.trackEvents = track.trackEvents.filter(trackEvent => trackEvent.id !== transition.id);
+        track.trackEvents = track.trackEvents.map(trackEvent => {
+          if (trackEvent.popcornOptions.start >= transition.start) {
+            trackEvent.popcornOptions.start -= duration;
+            trackEvent.popcornOptions.end -= duration;
+          }
+          return trackEvent;
+        });
+      }
     });
-    this.setProjectData(oldProjectData);
+    this.setProjectData(this.projectData);
     this.attach(this.popcorn.target);
+    this.setRemovedTransition(null);
   };
 
   @observable
@@ -2320,6 +2341,8 @@ export default class ProjectStore extends BaseStore {
 
     this.addElement(options);
   };
+
+  getLayerByTrackEventId = (id) => this.layers.find(layer => layer.id === id)
 
   @action
   destroyCombinedItem = () => {
