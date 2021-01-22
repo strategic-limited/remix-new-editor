@@ -33,8 +33,8 @@ const Is360 = React.memo(({
         <div className="hint-360">
           {'For 360 videos, we recommend using only videos \n downloaded from your computer. \n'}
           &nbsp;
-          {downloaderEnabled ? 'You can use ' : ''}
-          { downloaderEnabled ? (
+          {downloaderEnabled && 'You can use '}
+          {downloaderEnabled && (
             <a
               href="http://download.vidcloud.io/"
               className="library__block--title"
@@ -43,7 +43,7 @@ const Is360 = React.memo(({
             >
           our downloader
             </a>
-          ) : null }
+          ) }
         </div>
       )}
   </div>

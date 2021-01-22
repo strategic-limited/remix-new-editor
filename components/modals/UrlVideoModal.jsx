@@ -86,9 +86,9 @@ const UrlVideoModal = ({ setError }) => {
       <p className="url-video-modal__title">
         Add your URL
         &nbsp;
-        {downloaderEnabled ? 'or' : ''}
+        {downloaderEnabled && 'or'}
         &nbsp;
-        {downloaderEnabled ? returnLink() : null}
+        {downloaderEnabled && returnLink()}
       </p>
       <div className="url-video-modal__block">
         <div className="url-video-modal__input-block">
