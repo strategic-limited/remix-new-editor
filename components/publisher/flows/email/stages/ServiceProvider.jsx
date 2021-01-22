@@ -50,10 +50,7 @@ const ServiceProvider = ({ settings, updateCampaign, generatePersonalizedLink, s
             <FormSelect
               dataIsRequired
               value={selectedProvider}
-              items={PROVIDERS.map((item) => {
-                item.label = item.value;
-                return item;
-              })}
+              items={PROVIDERS}
               onChange={onSelectProvider}
             />
           </div>
