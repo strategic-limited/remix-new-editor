@@ -103,7 +103,7 @@ const FormSlider = props => {
                   max: maxValue,
                   type: 'number',
                   'aria-labelledby': 'input-slider',
-                  step: step || 1,
+                  step: step,
                 }}
               />
             </Grid>
@@ -144,6 +144,7 @@ FormSlider.defaultProps = {
   isTooltip: false,
   tooltipMessage: '',
   isFloat: false,
+  step: 1,
 };
 
 export default FormSlider;
