@@ -767,16 +767,6 @@ div.popcorn-element-personalized-voice {
       border-color: $secondary-color transparent transparent transparent;
     }
 
-    &:before {
-      content: '';
-      width: 1px;
-      height: 225px;
-      background-color: $secondary-color;
-      position: absolute;
-      top: 13px;
-      z-index: 3;
-    }
-
     &:hover {
       box-shadow: none;
     }

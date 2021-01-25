@@ -19,6 +19,7 @@ import PlayButton from './common/timeline/PlayButton';
 import PlusButton from './common/timeline/PlusButton';
 import PlayTime from './common/timeline/PlayTime';
 import PopcornElements from './common/timeline/PopcornElements';
+import SliderArrow from './common/timeline/SliderArrow';
 
 import plusIcon from '../public/static/svgImages/timeline/plus.svg';
 import minusIcon from '../public/static/svgImages/timeline/minus.svg';
@@ -37,6 +38,7 @@ const Timeline = observer(() => {
   const sortableRef = useRef(null);
   const layersRef = useRef(null);
   const timelineRef = useRef(null);
+  const timelineSideRef = useRef(null);
   const projectStore = useProjectStore();
   const uiStore = useUIStore();
   const [sortableWidth, setSortableWidth] = useState(0);
@@ -150,7 +152,7 @@ const Timeline = observer(() => {
     timelineRef.current.style.transition = '0s';
     window.addEventListener('mousemove', onTrayHandleMousemove);
     window.addEventListener('mouseup', onTrayHandleMouseup);
-  }
+  };
 
   const onTrayHandleMousemove = e => {
     const height = window.innerHeight - e.pageY;
@@ -166,9 +168,9 @@ const Timeline = observer(() => {
       toggleTimeLine(true);
       timelineRef.current.style.height = `${height}px`;
     }
-  }
+  };
 
-  const onTrayHandleMouseup = e => {
+  const onTrayHandleMouseup = () => {
     timelineRef.current.style.transition = '0.3s';
     window.removeEventListener('mousemove', onTrayHandleMousemove, false);
     window.removeEventListener('mouseup', onTrayHandleMouseup, false);
@@ -191,6 +193,8 @@ const Timeline = observer(() => {
       <div
         className="tray-resize"
         onMouseDown={onTrayHandleMousedown}
+        role="button"
+        tabIndex="0"
       />
       <button
         className={classnames('timeline-arrow', { 'timeline-arrow-open': isTimelineOpen })}
@@ -255,6 +259,17 @@ const Timeline = observer(() => {
 
       {contextMenu?.buttons.length && contextMenu.isOpen ? <ContextMenu /> : null}
 
+      {timelineSideRef ? (
+        <SliderArrow
+          sortableWidth={sortableWidth}
+          time={time}
+          timelineSideRef={timelineSideRef}
+          startDateWithZoom={startDateWithZoom}
+          endDateWithZoom={endDateWithZoom}
+          startDate={startDate}
+        />
+      ) : null}
+
       <div className="layers">
         <SortableList
           sortableRef={sortableRef}
@@ -265,7 +280,7 @@ const Timeline = observer(() => {
           idField="order"
           onRemove={(item) => removeLayer(item.id)}
         />
-        <div className="timeline-side">
+        <div className="timeline-side" ref={timelineSideRef}>
           { isLoaded && (
             <PopcornElements
               startDate={startDate}

@@ -66,11 +66,12 @@ $halfToggle: 3px;
   }
 }
 
-.slider-line {
+.slider-arrow {
   position: absolute;
-  top: 0;
+  top: 16px;
   left: 0;
   width: 1px;
   height: 100%;
-  background: green;
+  background-color: $secondary-color;
+  z-index: 1;
 }
