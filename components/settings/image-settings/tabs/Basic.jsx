@@ -61,7 +61,7 @@ const Basic = observer(({
 
   const onImageEdited = (image) => {
     findAndUpdate(element.id, { ...INITIAL_VALUES, src: image });
-    closeModal(PIXO_IMAGE_EDITOR_MODAL);
+    closeModal(TUI_IMAGE_EDITOR_MODAL);
   };
 
   const hint = useMemo(() => (clickToPhoneCall ? HINTS.LINK_URL_PHONE : HINTS.LINK_URL));
