@@ -3,6 +3,7 @@ import { useWindowSize } from '@react-hook/window-size';
 
 import useUIStore from '../../hooks/useUIStore';
 import useProjectStore from '../../hooks/useProjectStore';
+
 import PropTypes from '../../../lib/PropTypes';
 
 const SliderArrow = ({

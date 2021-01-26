@@ -12,6 +12,8 @@ import useProjectStore from './hooks/useProjectStore';
 import useUIStore from './hooks/useUIStore';
 import useTimelineStore from './hooks/useTimelineStore';
 
+import { editorStyles } from '../lib/constants/editorStyles';
+
 import TimeLineSlider from './common/timeline/TimeLineSlider';
 import Layer from './common/timeline/Layer';
 import SortableList from './common/SortableList';
@@ -29,10 +31,6 @@ import HelpIconComponent from './common/HelpIcon';
 import ContextMenu from './common/timeline/ContextMenu';
 
 const date = '2018-08-01 00:00:00';
-const timelineConstants = {
-  minHeight: 35,
-  openHeight: 253,
-};
 
 const Timeline = observer(() => {
   const sortableRef = useRef(null);
@@ -58,7 +56,7 @@ const Timeline = observer(() => {
 
   const { isTimelineOpen, toggleTimeLine } = uiStore;
 
-  const { contextMenu, setIsActiveTimeline } = useTimelineStore();
+  const { contextMenu, setIsActiveTimeline, setTimelineHeight } = useTimelineStore();
 
   const startDate = moment(date);
   const [endDate, setEndDate] = useState(moment(date));
@@ -159,8 +157,8 @@ const Timeline = observer(() => {
     const headerHeight = document.querySelector('.menu-app-bar').getBoundingClientRect().height;
     const maxHeight = document.documentElement.clientHeight - headerHeight - 40;
 
-    if (height <= timelineConstants.minHeight) {
-      timelineRef.current.style.height = `${timelineConstants.minHeight}px`;
+    if (height <= editorStyles.timeline.minHeight) {
+      timelineRef.current.style.height = `${editorStyles.timeline.minHeight}px`;
       toggleTimeLine(false);
     } else if (height >= maxHeight) {
       timelineRef.current.style.height = `${maxHeight}px`;
@@ -174,10 +172,16 @@ const Timeline = observer(() => {
     timelineRef.current.style.transition = '0.3s';
     window.removeEventListener('mousemove', onTrayHandleMousemove, false);
     window.removeEventListener('mouseup', onTrayHandleMouseup, false);
+    setTimelineHeight(timelineRef.current.getBoundingClientRect().height);
   };
   // =======================
 
   const closeOpenTimeline = () => {
+    if (isTimelineOpen) {
+      setTimelineHeight(editorStyles.timeline.minHeight);
+    } else {
+      setTimelineHeight(editorStyles.timeline.defaultHeight);
+    }
     timelineRef.current.removeAttribute('style');
     toggleTimeLine(!isTimelineOpen);
   };
