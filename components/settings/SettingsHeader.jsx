@@ -24,6 +24,7 @@ const SettingsHeader = ({
     return null;
   }, [activeTab]);
 
+  console.log(closeButton);
   return (
     <div className={classnames(className, 'header-tabs')}>
       {
