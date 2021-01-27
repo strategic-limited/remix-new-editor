@@ -135,6 +135,11 @@ export default class UserStore {
   }
 
   @computed
+  get editorEnabled() {
+    return this.isfeatureEnabled(FEATURES.EDITOR);
+  }
+
+  @computed
   get stickersEnabled() {
     return this.isfeatureEnabled(FEATURES.STICKERS);
   }
@@ -265,5 +270,10 @@ export default class UserStore {
   @computed
   get revolutionAdvancedOptInEnabled() {
     return this.isfeatureEnabled(FEATURES.REVOLUTION_ADVANCED_OPTIN);
+  }
+
+  @computed
+  get downloaderEnabled() {
+    return this.isfeatureEnabled(FEATURES.REVOLUTION_DOWNLOADER);
   }
 }
