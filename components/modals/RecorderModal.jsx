@@ -1,7 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { observer } from 'mobx-react';
 import videojs from 'video.js';
-import classnames from 'classnames';
 import { Decoder, tools, Reader } from 'ts-ebml';
 import { saveAs } from 'file-saver';
 import { ClipLoader } from 'react-spinners';
