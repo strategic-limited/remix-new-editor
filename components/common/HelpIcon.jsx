@@ -11,7 +11,7 @@ const blackCloud = createMuiTheme({
   props: {
     MuiTooltip: {
       style: {
-        zIndex: 1,
+        zIndex: 0,
       },
     },
   },
