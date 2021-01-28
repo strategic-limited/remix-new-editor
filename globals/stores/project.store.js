@@ -355,8 +355,8 @@ export default class ProjectStore extends BaseStore {
     options.id = `0.${this.generateUid()}`;
     options.zindex = track && track.order ? MAX_ZINDEX - track.order : MAX_ZINDEX;
     options.opacity = 100;
-    options.left = item.left ?? null;
-    options.top = item.top ?? null;
+    options.left = item?.left;
+    options.top = item?.top;
 
     switch (type) {
       case SEQUENCER: {
