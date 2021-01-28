@@ -51,7 +51,7 @@ TemplatePreviewModal.propTypes = {
   options: PropTypes.shape({
     item: PropTypes.shape({
       preview: PropTypes.string,
-      title: PropTypes.string,
+      title: PropTypes.string.isRequired,
     }).isRequired,
     mute: PropTypes.bool,
   }),
