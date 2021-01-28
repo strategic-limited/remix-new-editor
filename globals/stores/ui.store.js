@@ -7,6 +7,8 @@ import { radioButton } from '../../lib/constants/windowsLogics';
 export default class UIStore {
   constructor(props) {
     this.projectStore = props.projectStore;
+    this.timelineStore = props.timelineStore;
+
     reaction(
       () => this.projectStore.activeElementId,
       () => {
@@ -185,6 +187,7 @@ export default class UIStore {
     this.secondaryWindowType = type;
     this.toggleLeftBlock(false);
     this.toggleTimeLine(false);
+    // this.timelineStore.setTimelineHeight(editorStyles.timeline.minHeight);
     this.toggleVisibleCanvas(false);
   };
 

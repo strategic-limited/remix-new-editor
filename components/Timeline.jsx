@@ -56,7 +56,12 @@ const Timeline = observer(() => {
 
   const { isTimelineOpen, toggleTimeLine } = uiStore;
 
-  const { contextMenu, setIsActiveTimeline, setTimelineHeight } = useTimelineStore();
+  const {
+    contextMenu,
+    setIsActiveTimeline,
+    setTimelineHeight,
+    timelineHeight,
+  } = useTimelineStore();
 
   const startDate = moment(date);
   const [endDate, setEndDate] = useState(moment(date));
@@ -66,6 +71,13 @@ const Timeline = observer(() => {
   const [endDateWithZoom, setEndDateWithZoom] = useState(startDate);
 
   useClickOutside(timelineRef, () => setIsActiveTimeline(false));
+
+  useEffect(() => {
+    if (!isTimelineOpen && timelineHeight !== editorStyles.timeline.minHeight) {
+      setTimelineHeight(editorStyles.timeline.minHeight);
+      timelineRef.current.style.height = `${editorStyles.timeline.minHeight}px`;
+    }
+  }, [isTimelineOpen]);
 
   // If the slider is out of sight.
   useEffect(() => {
@@ -172,7 +184,13 @@ const Timeline = observer(() => {
     timelineRef.current.style.transition = '0.3s';
     window.removeEventListener('mousemove', onTrayHandleMousemove, false);
     window.removeEventListener('mouseup', onTrayHandleMouseup, false);
-    setTimelineHeight(timelineRef.current.getBoundingClientRect().height);
+    const newHeight = timelineRef.current.getBoundingClientRect().height;
+    setTimelineHeight(newHeight);
+    if (newHeight > editorStyles.timeline.minHeight) {
+      toggleTimeLine(true);
+    } else {
+      toggleTimeLine(false);
+    }
   };
   // =======================
 

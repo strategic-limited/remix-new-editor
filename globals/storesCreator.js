@@ -256,6 +256,7 @@ export function init(source) {
       isServer,
       currentUser: creator.currentUser,
     });
+    const timelineStore = new TimelineStore({ projectStore });
     stores = {
       common: {
         ...creator.common,
@@ -273,8 +274,8 @@ export function init(source) {
       baseStore,
       socketStore,
       projectStore,
-      uiStore: new UIStore({ projectStore }),
-      timelineStore: new TimelineStore({ projectStore }),
+      timelineStore,
+      uiStore: new UIStore({ projectStore, timelineStore }),
       searchStore: new SearchStore(),
       userStore,
       makeStore: new MakeStore({

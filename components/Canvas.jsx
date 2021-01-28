@@ -131,7 +131,7 @@ const Canvas = observer(() => {
   });
 
   return (
-    <div ref={ref} style={{ height: canvasHeight }} className={classnames('stager-wrapper', { 'stager-wrapper-big': !isTimelineOpen })}>
+    <div ref={ref} style={{ height: canvasHeight }} className="stager-wrapper">
       <GuidelinesActivation marginLeft={style.margin && style.margin.split(' ')[1]} />
       { retarget && retarget.showed ? (
         <PersonalizerActivation
