@@ -50,8 +50,8 @@ const TemplatePreviewModal = ({ options }) => {
 TemplatePreviewModal.propTypes = {
   options: PropTypes.shape({
     item: PropTypes.shape({
-      preview: PropTypes.string.isRequired,
-      title: PropTypes.string.isRequired,
+      preview: PropTypes.string,
+      title: PropTypes.string,
     }).isRequired,
     mute: PropTypes.bool,
   }),
