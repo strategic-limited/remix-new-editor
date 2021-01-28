@@ -7,7 +7,6 @@ import { radioButton } from '../../lib/constants/windowsLogics';
 export default class UIStore {
   constructor(props) {
     this.projectStore = props.projectStore;
-    this.timelineStore = props.timelineStore;
 
     reaction(
       () => this.projectStore.activeElementId,
