@@ -40,8 +40,11 @@ export default observer(() => {
 
   return (
     <div style={{ height: libraryHeight }} className="recorder">
-      <div className="recorder__header">
-        <span>Recorder</span>
+      <div className="flex">
+        <div className="recorder__header">
+          <span>Recorder</span>
+        </div>
+        <CloseButton onClick={() => toggleRightBlock(false)} />
       </div>
       <div className="recorder__body">
         <div className="recorder-panel">
@@ -69,8 +72,6 @@ export default observer(() => {
           </div>
         </div>
       </div>
-
-      <CloseButton onClick={() => toggleRightBlock(false)} />
     </div>
   );
 });

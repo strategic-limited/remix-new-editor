@@ -14,7 +14,6 @@ import { editorStyles } from '../../lib/constants/editorStyles';
 import { DEFAULT_TABS, CUSTOM_TABS } from '../../lib/constants/settings';
 import { BASIC, POPCORN_ELEMENT_TYPES, TEXT_TAB } from '../../lib/constants/popcorn';
 
-import CloseButton from './CloseButton';
 
 const SettingsEditor = observer(() => {
   const [activeTab, setTab] = useState(0);
@@ -74,7 +73,12 @@ const SettingsEditor = observer(() => {
 
   return (
     <div style={{ height: editorHeight }} className={classnames('base-editor')}>
-      <SettingsHeader tabs={tabs} setTab={setTab} activeTab={activeTab} />
+      <SettingsHeader
+        onCloseWindow={closeWindow}
+        tabs={tabs}
+        setTab={setTab}
+        activeTab={activeTab}
+      />
       {tabs[activeTab] ? (
         <div className="base-editor-elements">
           <SettingsContainer
@@ -84,7 +88,6 @@ const SettingsEditor = observer(() => {
           />
         </div>
       ) : setTab(0)}
-      <CloseButton onClick={closeWindow} />
     </div>
   );
 });
