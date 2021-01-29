@@ -5,7 +5,7 @@
 
   &-white {
     @extend .create-project-modal;
-    background: $white;
+    background: $white !important;
   }
 
   &__title {
@@ -38,11 +38,21 @@
     flex-direction: column;
     background: #28283A;
     border-radius: 5px;
+    text-decoration: none !important;
+    color: $white;
+
+    &:hover {
+      color: $white;
+    }
 
     &-white {
       @extend .create-project-modal__item;
       color: $backgroundSlider;
       background: #F8F8FF;
+
+      &:hover {
+        color: $backgroundSlider;
+      }
     }
   }
 
@@ -52,16 +62,8 @@
   }
 
   &__url {
-    a {
-      text-decoration: none;
-      color: $secondary-color;
-      margin-top: 0.5rem;
-
-      &:hover {
-        text-decoration: none;
-        color: $secondary-color;
-      }
-    }
+    color: $secondary-color;
+    margin-top: 0.5rem;
   }
 }
 

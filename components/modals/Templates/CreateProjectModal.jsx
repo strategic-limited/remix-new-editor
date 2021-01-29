@@ -1,5 +1,4 @@
 import React, { Fragment } from 'react';
-import Link from 'next/link';
 import SVGInline from 'react-svg-inline';
 import PropTypes from '../../../lib/PropTypes';
 import useUserStore from '../../hooks/useUserStore';
@@ -13,7 +12,8 @@ const CreateProjectModal = ({ options }) => {
       <span className={`create-project-modal__title${!hasPermissions ? '-white' : ''}`}>Create a New project</span>
       <div className="create-project-modal__box">
         {items && items.map((item) => (
-          <div
+          <a
+            href={item.url}
             key={`item-${item.title}`}
             className={`create-project-modal__item${!hasPermissions ? '-white' : ''}`}
           >
@@ -23,10 +23,8 @@ const CreateProjectModal = ({ options }) => {
               component="div"
             />
             <span>Start from scratch</span>
-            <div className="create-project-modal__url">
-              <Link href={item.url}>{item.title}</Link>
-            </div>
-          </div>
+            <span className="create-project-modal__url">{item.title}</span>
+          </a>
         ))}
       </div>
     </Fragment>
