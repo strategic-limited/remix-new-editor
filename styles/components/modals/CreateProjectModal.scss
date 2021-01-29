@@ -20,12 +20,46 @@
   }
 
   &__item {
-    width: 21.1%;
-    height: 67.5%;
+    width: 9.5rem;
+    height: 13.2rem;
     display: flex;
     justify-content: center;
     align-items: center;
     flex-direction: column;
     background: #28283A;
+  }
+
+  &__icon {
+    width: 53%;
+    margin-bottom: 2rem;
+  }
+
+  &__url {
+    text-decoration: none;
+    color: $secondary-color;
+    margin-top: 0.5rem;
+
+    &:hover {
+      text-decoration: none;
+      color: $secondary-color;
+    }
+  }
+}
+
+@media screen and (max-width: $xxl) {
+  .create-project-modal {
+    width: 50vw;
+    height: 40vh;
+  }
+
+  .create-project-modal__item {
+    width: 8.5rem;
+    height: 11rem;
+  }
+}
+
+@media screen and (max-width: 1288px) {
+  .create-project-modal {
+    height: 50vh !important;
   }
 }

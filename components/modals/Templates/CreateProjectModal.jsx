@@ -12,13 +12,12 @@ const CreateProjectModal = ({ options }) => {
         { items.map((item) => (
           <div className="create-project-modal__item">
             <SVGInline
-              className="logo flex"
-              classSuffix=""
+              className="create-project-modal__icon"
               svg={item.icon}
-              cleanup={['title']}
+              component="div"
             />
-            <span>Start from scratch</span>
-            <a href={item.url}>{item.title}</a>
+            <span className="create-project-modal__text">Start from scratch</span>
+            <a className="create-project-modal__url" href={item.url}>{item.title}</a>
           </div>
         ))}
       </div>
