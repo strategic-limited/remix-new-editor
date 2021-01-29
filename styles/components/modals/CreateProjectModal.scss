@@ -1,13 +1,23 @@
 .create-project-modal {
-  width: 40vw;
-  height: 35vh;
+  width: 45vw;
+  height: 40vh;
   background: #1C1C26 !important;
+
+  &-white {
+    @extend .create-project-modal;
+    background: $white;
+  }
 
   &__title {
     display: flex;
     justify-content: center;
     font-size: 18px;
     font-weight: 400;
+
+    &-white {
+      @extend .create-project-modal__title;
+      color: $backgroundSlider;
+    }
   }
 
   &__box {
@@ -27,6 +37,13 @@
     align-items: center;
     flex-direction: column;
     background: #28283A;
+    border-radius: 5px;
+
+    &-white {
+      @extend .create-project-modal__item;
+      color: $backgroundSlider;
+      background: #F8F8FF;
+    }
   }
 
   &__icon {
@@ -35,13 +52,15 @@
   }
 
   &__url {
-    text-decoration: none;
-    color: $secondary-color;
-    margin-top: 0.5rem;
-
-    &:hover {
+    a {
       text-decoration: none;
       color: $secondary-color;
+      margin-top: 0.5rem;
+
+      &:hover {
+        text-decoration: none;
+        color: $secondary-color;
+      }
     }
   }
 }
@@ -60,6 +79,12 @@
 
 @media screen and (max-width: 1288px) {
   .create-project-modal {
-    height: 50vh !important;
+    height: 50vh;
+  }
+}
+
+@media screen and (max-width: $lg) {
+  .create-project-modal {
+    width: 65vw;
   }
 }
