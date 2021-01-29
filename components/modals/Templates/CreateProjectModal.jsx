@@ -9,7 +9,7 @@ const CreateProjectModal = ({ options }) => {
     <Fragment>
       <span className="create-project-modal__title">Create a New project</span>
       <div className="create-project-modal__box">
-        { items.map((item) => (
+        {items.map((item) => (
           <div className="create-project-modal__item">
             <SVGInline
               className="create-project-modal__icon"
@@ -33,12 +33,6 @@ CreateProjectModal.propTypes = {
       url: PropTypes.string.isRequired,
     }],
   }),
-};
-
-CreateProjectModal.defaultProps = {
-  options: {
-    mute: false,
-  },
 };
 
 export default CreateProjectModal;
