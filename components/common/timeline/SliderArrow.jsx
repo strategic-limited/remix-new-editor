@@ -20,8 +20,8 @@ const SliderArrow = React.memo(({
   const [windowWidth] = useWindowSize();
 
   const style = useMemo(() => {
-    if (!time) {
-      return { left: sortableWidth };
+    if (!timelineSideRef?.current) {
+      return null;
     }
 
     return timelineArrowPosition({
