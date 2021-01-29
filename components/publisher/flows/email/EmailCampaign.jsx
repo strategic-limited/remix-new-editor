@@ -10,7 +10,8 @@ import {
   EMBED_LOCATION,
   EMAIL_SKIP_TOKENS,
   DEFAULT,
-  SERVICE_PROVIDER, EMAIL_FRAME,
+  SERVICE_PROVIDER,
+  EMAIL_FRAME,
 } from '../../../../lib/constants/campaigns/constants';
 
 
