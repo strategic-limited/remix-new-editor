@@ -154,7 +154,7 @@ export default class Media extends BaseStore {
         engine,
         language,
         voice,
-        text: text.toString().toLowerCase(),
+        text,
         voiceId,
         audioConfig: { audioEncoding: 'MP3', pitch, speakingRate },
       },
@@ -226,7 +226,7 @@ export default class Media extends BaseStore {
     } = props;
     const body = {};
 
-    body.text = text.toString().toLowerCase();
+    body.text = text;
     body.languageCode = language;
     body.name = isPro ? voice.pro : voice.standard;
     body.pitch = pitch;
