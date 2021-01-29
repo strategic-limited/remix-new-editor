@@ -58,7 +58,7 @@ const Toolbar = observer(({ items }) => {
   };
 
   const libraryHeight = useMemo(() => (
-    editorStyles.calculateHeight(timelineHeight - 18)
+    editorStyles.calculateHeight(timelineHeight - editorStyles.toolbar.differencePX)
   ), [timelineHeight]);
 
   return (

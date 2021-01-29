@@ -186,7 +186,6 @@ export default class UIStore {
     this.secondaryWindowType = type;
     this.toggleLeftBlock(false);
     this.toggleTimeLine(false);
-    // this.timelineStore.setTimelineHeight(editorStyles.timeline.minHeight);
     this.toggleVisibleCanvas(false);
   };
 
