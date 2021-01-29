@@ -5,6 +5,7 @@ import isEqual from 'lodash/isEqual';
 
 import useUIStore from '../hooks/useUIStore';
 import useTimelineStore from '../hooks/useTimelineStore';
+import { editorStyles } from '../../lib/constants/editorStyles';
 
 import PropTypes from '../../lib/PropTypes';
 
@@ -28,7 +29,7 @@ const SizeSelector = observer(({ active, sizes, onChange }) => {
   const positionTop = useMemo(() => {
     if (selectorRef?.current) {
       const selectorHeight = selectorRef.current.getBoundingClientRect().height;
-      return `calc((91vh - ${selectorHeight / 2 + timelineHeight}px)/2)`;
+      return `calc((${editorStyles.pageHeightWithoutHeader} - ${selectorHeight / 2 + timelineHeight}px)/2)`;
     }
   }, [timelineHeight, selectorRef]);
 

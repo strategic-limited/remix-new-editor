@@ -3,10 +3,11 @@ import { useWindowSize } from '@react-hook/window-size';
 
 import useUIStore from '../../hooks/useUIStore';
 import useProjectStore from '../../hooks/useProjectStore';
+import timelineArrowPosition from '../../../lib/utils/timelineArrowPosition';
 
 import PropTypes from '../../../lib/PropTypes';
 
-const SliderArrow = ({
+const SliderArrow = React.memo(({
   sortableWidth,
   time,
   timelineSideRef,
@@ -23,17 +24,15 @@ const SliderArrow = ({
       return { left: sortableWidth };
     }
 
-    if ((time * 10 < startDateWithZoom.diff(startDate)
-      || time * 10 > endDateWithZoom.diff(startDate))
-      && !isPlayed) {
-      return { display: 'none' };
-    }
-
-    const layerWidth = timelineSideRef.current.getBoundingClientRect().width;
-    const timeDuration = endDateWithZoom.diff(startDateWithZoom);
-    const msInPx = layerWidth / timeDuration;
-    const left = ((msInPx * (time * 10 - (startDateWithZoom.diff(startDate))))) + sortableWidth;
-    return { left };
+    return timelineArrowPosition({
+      time,
+      startDateWithZoom,
+      startDate,
+      endDateWithZoom,
+      isPlayed,
+      timelineSideRef,
+      sortableWidth,
+    });
   }, [time, startDateWithZoom, endDateWithZoom, sortableWidth, windowWidth]);
 
   const arrowDisplay = useMemo(() => (isTimelineOpen ? 'block' : 'none'), [isTimelineOpen]);
@@ -44,7 +43,7 @@ const SliderArrow = ({
       style={{ display: arrowDisplay, ...style }}
     />
   );
-};
+});
 
 SliderArrow.propTypes = {
   sortableWidth: PropTypes.number,

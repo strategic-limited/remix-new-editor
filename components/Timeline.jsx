@@ -167,7 +167,8 @@ const Timeline = observer(() => {
   const onTrayHandleMousemove = e => {
     const height = window.innerHeight - e.pageY;
     const headerHeight = document.querySelector('.menu-app-bar').getBoundingClientRect().height;
-    const maxHeight = document.documentElement.clientHeight - headerHeight - 40;
+    const maxHeight = document.documentElement.clientHeight - headerHeight
+      - editorStyles.timeline.maxDifferenceHeightPx;
 
     if (height <= editorStyles.timeline.minHeight) {
       timelineRef.current.style.height = `${editorStyles.timeline.minHeight}px`;

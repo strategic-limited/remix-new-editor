@@ -15,6 +15,7 @@ import {
   DEFAULT_FONT_SIZE,
   DEFAULT_CONTAINER,
 } from '../lib/constants/project';
+import { editorStyles } from '../lib/constants/editorStyles';
 
 import { LOADING_COLOR } from '../lib/constants/ui';
 import { acceptedDraggableItems } from '../lib/constants/dragNDropConstants';
@@ -50,7 +51,7 @@ const Canvas = observer(() => {
 
   const [style, setStyle] = useState({});
   const [fontSize, setFontSize] = useState(DEFAULT_FONT_SIZE);
-  const [canvasHeight, setCanvasHeight] = useState('calc(100vh - 82px)');
+  const [canvasHeight, setCanvasHeight] = useState(`calc(100vh - ${editorStyles.canvas.canvasDefaultDifferencePX}px)`);
 
   const [windowWidth, windowHeight] = useWindowSize();
 
@@ -88,7 +89,7 @@ const Canvas = observer(() => {
   ]);
 
   useEffect(() => {
-    setCanvasHeight(`calc(100vh - 47px - ${timelineHeight}px)`);
+    setCanvasHeight(`calc(100vh - ${editorStyles.canvas.canvasDifferencePX}px - ${timelineHeight}px)`);
   }, [timelineHeight]);
 
   useEffect(() => {
