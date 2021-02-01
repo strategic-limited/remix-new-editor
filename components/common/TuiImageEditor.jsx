@@ -2,13 +2,17 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { observer } from 'mobx-react';
 import ImageEditor from '@toast-ui/react-image-editor';
 import { Box } from '@material-ui/core';
+import SVGInline from 'react-svg-inline';
 
-import PropTypes from '../../lib/PropTypes';
-import { showError } from '../../lib/services/alertService';
-import useMediaStore from '../hooks/useMediaStore';
 import ImageButtons from '../imageEditor/ImageButtons';
+import useMediaStore from '../hooks/useMediaStore';
+
 import FieldBuilder from '../form/FieldBuilder';
+import PropTypes from '../../lib/PropTypes';
+
+import { showError } from '../../lib/services/alertService';
 import { DEFAULT_IMAGE_NAME, BAR_POSITION, BASE_MENU, SIZE } from '../../lib/constants/imageEditor/tuiEditor';
+import { IMAGE_ERASER_ACTIONS as eraserActions } from '../../lib/constants/ui';
 
 import eraserIcon from '../../public/static/images/media/eraser.svg';
 
@@ -173,13 +177,45 @@ const TuiImageEditor = observer(({
         />
       </div>
       <div className="canvas-toolbar">
+        <div className="canvas-toolbar-undo-redo">
+          {eraserActions && eraserActions.map((action) => (
+            <div className="canvas-toolbar-undo-redo-action">
+              <SVGInline
+                svg={action.icon}
+                component="button"
+                onClick={() => {}}
+              />
+              <p>{action.label}</p>
+            </div>
+          ))}
+        </div>
+        <div className="canvas-toolbar-slider-box">
+          <FieldBuilder
+            label="Eraser Size"
+            type="slider"
+            value={eraserWidth}
+            onChange={(value) => setEraserWidth(Object.values(value)[0])}
+          />
+          <FieldBuilder
+            type="checkbox"
+            label="Soft round"
+            value={false}
+            onChange={() => {}}
+            name="softRound"
+            floatClassName="canvas-toolbar-slider-box-checkbox"
+          />
+        </div>
+        <div className="canvas-toolbar-color-box">
+          <FieldBuilder
+            type="color"
+            name="background"
+            onChange={() => {}}
+            value="#ffff"
+            label="Color Background"
+          />
+        </div>
         <button onClick={onZoomInCanvas}>Zoom In</button>
         <button onClick={onZoomOutCanvas}>Zoom Out</button>
-        <FieldBuilder
-          type="vertical-slider"
-          value={eraserWidth}
-          onChange={(value) => setEraserWidth(Object.values(value)[0])}
-        />
       </div>
     </div>
   );

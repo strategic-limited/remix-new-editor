@@ -4,7 +4,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  background-color: #1e1e1e;
+  background-color: $light-twinlight;
   padding: 1rem;
   border-radius: 5px;
 }
@@ -29,7 +29,48 @@
 .canvas-toolbar {
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  height: 350px;
-  width: 100px;
+  justify-content: flex-start;
+  width: 25%;
+  height: 100%;
+  margin-top: 2rem;
+  padding: 0 1.5rem;
+  font-size: 12px;
+
+  &-undo-redo {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+
+    &-action {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+
+      button {
+        @include reset-button;
+        width: 35px;
+        margin-bottom: 0.5rem;
+      }
+    }
+  }
+
+  &-slider-box {
+    width: 100%;
+    margin-top: 4rem;
+
+    &-checkbox {
+      justify-content: space-between !important;
+      width: 100%;
+      margin-top: 1.5rem;
+
+      span {
+        padding: 1px !important;
+      }
+    }
+  }
+
+  &-color-box {
+
+  }
 }
