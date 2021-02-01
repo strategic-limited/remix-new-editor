@@ -780,7 +780,7 @@ export default class ProjectStore extends BaseStore {
   };
 
   @action
-  setPopcorn = (target) => {
+  setPopcorn = (target, time = null) => {
     if (!this.popcornObject) {
       return;
     }
@@ -792,9 +792,14 @@ export default class ProjectStore extends BaseStore {
     if (this.popcorn && this.popcorn.target) {
       window.Popcorn.destroy(this.popcorn);
     }
+
     this.popcorn = window.Popcorn.smart(target,
       this.popcornObject.mediaUrlsString, this.popcornObject.mediaPopcornOptions);
     this.attach(target);
+
+    if (time) {
+      this.updateTime(time);
+    }
   };
 
   @action
@@ -1231,6 +1236,7 @@ export default class ProjectStore extends BaseStore {
   @action
   updateTime = (value) => {
     this.time = value;
+    console.log(value);
     return this.popcorn.currentTime((value && value / SANTISECOND) || 0);
   };
 
@@ -1961,7 +1967,7 @@ export default class ProjectStore extends BaseStore {
       this.projectData.media[0].url = `#t=,${lastEnd / SANTISECOND}`;
       this.projectData.media[0].duration = lastEnd / SANTISECOND;
       this.duration = lastEnd;
-      this.setPopcorn();
+      this.setPopcorn(null, time);
     }
 
     if (time >= lastEnd) {
@@ -2100,8 +2106,7 @@ export default class ProjectStore extends BaseStore {
     // update duration
     if (options.end > this.duration / SANTISECOND) {
       this.recompressProject(options.end, false);
-      this.updateTime(options.start);
-      this.setPopcorn(this.popcorn.target);
+      this.setPopcorn(this.popcorn.target, Math.ceil(options.start * SANTISECOND));
       this.duration = Math.ceil(options.end * SANTISECOND);
     }
 
