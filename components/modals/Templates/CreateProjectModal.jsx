@@ -1,4 +1,5 @@
 import React, { Fragment } from 'react';
+import classnames from 'classnames';
 import SVGInline from 'react-svg-inline';
 import PropTypes from '../../../lib/PropTypes';
 import useUserStore from '../../hooks/useUserStore';
@@ -9,13 +10,21 @@ const CreateProjectModal = ({ options }) => {
 
   return (
     <Fragment>
-      <span className={`create-project-modal__title${!hasPermissions ? '-white' : ''}`}>Create a New project</span>
+      <span
+        className={
+          classnames('create-project-modal__title', { 'create-project-modal__title-white': !hasPermissions })
+        }
+      >
+        Create a New project
+      </span>
       <div className="create-project-modal__box">
         {items && items.map((item) => (
           <a
             href={item.url}
             key={`item-${item.title}`}
-            className={`create-project-modal__item${!hasPermissions ? '-white' : ''}`}
+            className={
+              classnames('create-project-modal__item', { 'create-project-modal__item-white': !hasPermissions })
+            }
           >
             <SVGInline
               className="create-project-modal__icon"
@@ -33,11 +42,11 @@ const CreateProjectModal = ({ options }) => {
 
 CreateProjectModal.propTypes = {
   options: PropTypes.shape({
-    items: PropTypes.array[{
+    items: PropTypes.arrayOf(PropTypes.shape({
       title: PropTypes.string.isRequired,
       svgIcon: PropTypes.string.isRequired,
       url: PropTypes.string.isRequired,
-    }],
+    })).isRequired,
   }),
 };
 

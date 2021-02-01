@@ -7,6 +7,7 @@ import useUIStore from './hooks/useUIStore';
 import useUserStore from './hooks/useUserStore';
 import useSearchStore from './hooks/useSearchStore';
 import useModalStore from './hooks/useModalStore';
+import useCommonStore from './hooks/useCommonStore';
 
 import UserBox from './common/user/UserBox';
 import Menu from './common/Menu';
@@ -41,6 +42,8 @@ const ListHeader = observer(({ className }) => {
   const { hasPermissions } = useUserStore();
   const { openModal } = useModalStore();
 
+  const common = useCommonStore();
+
   const { isVideo, isImage, setIsVideo, setIsImage, setQ: setQuery } = useSearchStore();
 
   const onChange = value => {
@@ -57,7 +60,7 @@ const ListHeader = observer(({ className }) => {
   };
 
   const openNewProjectDialog = () => {
-    openModal(CREATE_PROJECT_MODAL, { items: PROJECT_ITEMS });
+    openModal(CREATE_PROJECT_MODAL, { items: PROJECT_ITEMS(common) });
   };
 
   return (
