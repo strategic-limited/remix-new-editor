@@ -1236,7 +1236,6 @@ export default class ProjectStore extends BaseStore {
   @action
   updateTime = (value) => {
     this.time = value;
-    console.log(value);
     return this.popcorn.currentTime((value && value / SANTISECOND) || 0);
   };
 

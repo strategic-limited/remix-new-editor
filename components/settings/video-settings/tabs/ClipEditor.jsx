@@ -163,7 +163,6 @@ const ClipEditor = observer(({ values, fields, element, onChange }) => {
       }
 
       if (elementsForUpdate && elementsForUpdate.length) {
-        console.log('haaaa');
         elementsForUpdate.forEach(item => (
           updateElementFromTimeline({
             needUpdateStartEnd: true,
