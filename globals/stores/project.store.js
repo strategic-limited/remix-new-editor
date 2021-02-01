@@ -445,10 +445,6 @@ export default class ProjectStore extends BaseStore {
         options.outDuration = JSON_ANIMATION_OUT_DURATION;
         break;
       }
-      case POPCORN_ELEMENT_TYPES.PAUSE: {
-        options.start = options.start || 0.01;
-        break;
-      }
       default:
         break;
     }
