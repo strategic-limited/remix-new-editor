@@ -7,7 +7,6 @@ import useUIStore from './hooks/useUIStore';
 import useUserStore from './hooks/useUserStore';
 import useSearchStore from './hooks/useSearchStore';
 import useModalStore from './hooks/useModalStore';
-import useCommonStore from './hooks/useCommonStore';
 
 import UserBox from './common/user/UserBox';
 import Menu from './common/Menu';
@@ -21,7 +20,6 @@ import searchIcon from '../public/static/images/search.svg';
 import clearIcon from '../public/static/svgImages/close.svg';
 import videoIcon from '../public/static/images/toolbar/video.svg';
 import imageIcon from '../public/static/images/toolbar/image-2.svg';
-import { PROJECT_ITEMS } from '../lib/constants/ui';
 
 const pageList = {
   myVideos: {
@@ -38,11 +36,9 @@ const ListHeader = observer(({ className }) => {
   const [select, setSelect] = useState(pageList.myVideos);
   const [q, setQ] = useState('');
 
-  const { templatesMenuItems } = useUIStore();
+  const { templatesMenuItems, templatesProjectItems } = useUIStore();
   const { hasPermissions } = useUserStore();
   const { openModal } = useModalStore();
-
-  const common = useCommonStore();
 
   const { isVideo, isImage, setIsVideo, setIsImage, setQ: setQuery } = useSearchStore();
 
@@ -60,7 +56,7 @@ const ListHeader = observer(({ className }) => {
   };
 
   const openNewProjectDialog = () => {
-    openModal(CREATE_PROJECT_MODAL, { items: PROJECT_ITEMS(common) });
+    openModal(CREATE_PROJECT_MODAL, { items: templatesProjectItems });
   };
 
   return (
