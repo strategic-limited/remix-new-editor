@@ -12,7 +12,7 @@ import PropTypes from '../../lib/PropTypes';
 
 import { showError } from '../../lib/services/alertService';
 import { DEFAULT_IMAGE_NAME, BAR_POSITION, BASE_MENU, SIZE } from '../../lib/constants/imageEditor/tuiEditor';
-import { IMAGE_ERASER_ACTIONS as eraserActions } from '../../lib/constants/ui';
+import { IMAGE_ERASER_ACTIONS as eraserActions, IMAGE_ERASER_ZOOM as eraserZoom } from '../../lib/constants/ui';
 
 import eraserIcon from '../../public/static/images/media/eraser.svg';
 
@@ -140,21 +140,13 @@ const TuiImageEditor = observer(({
     onCanvasMouseUp();
   };
 
-  const onZoomInCanvas = () => {
-    const canvas = canvasRef.current;
-    const ctx = canvas.getContext('2d');
-
-    ctx.clearRect(0, 0, ctx.width, ctx.height);
-    ctx.drawImage(canvasImage, 0, 0, ctx.canvas.width * 1.5, ctx.canvas.height * 1.5);
-  };
-
-  const onZoomOutCanvas = () => {
-    const canvas = canvasRef.current;
-    const ctx = canvas.getContext('2d');
-
-    ctx.clearRect(0, 0, ctx.width, ctx.height);
-    ctx.drawImage(canvasImage, 0, 0, ctx.canvas.width, ctx.canvas.height);
-  };
+  // const onZoom = () => {
+  //   const canvas = canvasRef.current;
+  //   const ctx = canvas.getContext('2d');
+  //
+  //   ctx.clearRect(0, 0, ctx.width, ctx.height);
+  //   ctx.drawImage(canvasImage, 0, 0, ctx.canvas.width * 1.5, ctx.canvas.height * 1.5);
+  // };
 
   const eraserBox = () => (
     <div className="image-background-editor">
@@ -189,10 +181,13 @@ const TuiImageEditor = observer(({
             </div>
           ))}
         </div>
-        <div className="canvas-toolbar-slider-box">
+        <div className="canvas-toolbar-box">
           <FieldBuilder
             label="Eraser Size"
             type="slider"
+            sliderClassName="custom-toolbar-slider"
+            inputClassName="custom-toolbar-slider-input"
+            labelClassName="custom-toolbar-slider-label"
             value={eraserWidth}
             onChange={(value) => setEraserWidth(Object.values(value)[0])}
           />
@@ -202,20 +197,38 @@ const TuiImageEditor = observer(({
             value={false}
             onChange={() => {}}
             name="softRound"
-            floatClassName="canvas-toolbar-slider-box-checkbox"
+            floatClassName="canvas-toolbar-box-checkbox"
           />
         </div>
-        <div className="canvas-toolbar-color-box">
+        <div className="canvas-toolbar-box">
           <FieldBuilder
             type="color"
             name="background"
             onChange={() => {}}
+            className="custom-toolbar-color"
             value="#ffff"
             label="Color Background"
           />
+          <FieldBuilder
+            type="checkbox"
+            label="Alpha Background"
+            value={false}
+            onChange={() => {}}
+            name="alphaBackground"
+            floatClassName="canvas-toolbar-box-checkbox"
+          />
         </div>
-        <button onClick={onZoomInCanvas}>Zoom In</button>
-        <button onClick={onZoomOutCanvas}>Zoom Out</button>
+        <div className="canvas-toolbar-zoom">
+          {eraserZoom && eraserZoom.map((action) => (
+            <div className="canvas-toolbar-undo-redo-action">
+              <SVGInline
+                svg={action.icon}
+                component="button"
+                onClick={() => {}}
+              />
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );

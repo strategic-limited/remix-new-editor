@@ -55,9 +55,9 @@
     }
   }
 
-  &-slider-box {
+  &-box {
     width: 100%;
-    margin-top: 4rem;
+    margin-top: 3rem;
 
     &-checkbox {
       justify-content: space-between !important;
@@ -67,10 +67,67 @@
       span {
         padding: 1px !important;
       }
+
+      button {
+        .MuiButton-label {
+          label {
+            font-size: 12px !important;
+          }
+        }
+      }
     }
   }
 
-  &-color-box {
+  &-zoom {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    margin-top: 4rem;
+  }
+}
 
+.custom-toolbar-slider {
+  .MuiSlider-thumb {
+    border: none !important;
+    background: #9292B5;
+
+    &:after {
+      background-color: inherit !important;
+    }
+  }
+
+  &-input {
+    input {
+      border: 1px solid $media-library-color !important;
+    }
+  }
+
+  &-label {
+    font-size: 12px !important;
+  }
+}
+
+.custom-toolbar-color {
+  .MuiFormGroup-root {
+    .MuiBox-root {
+      .MuiFormGroup-root {
+        .MuiFormControl-root {
+          background: inherit !important;
+          border: none !important;
+
+          .MuiInputBase-root {
+            input {
+              display: none;
+            }
+          }
+        }
+      }
+
+      label {
+        position: relative;
+        top: 30px;
+        font-size: 12px;
+      }
+    }
   }
 }
