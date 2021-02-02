@@ -1,7 +1,7 @@
 .create-project-modal {
   width: 45vw;
   height: 40vh;
-  background: #1C1C26 !important;
+  background: $light-twinlight !important;
 
   &-white {
     @extend .create-project-modal;

@@ -1,10 +1,10 @@
-import React, { Fragment } from 'react';
+import React, { Fragment, memo } from 'react';
 import classnames from 'classnames';
 import SVGInline from 'react-svg-inline';
 import PropTypes from '../../../lib/PropTypes';
 import useUserStore from '../../hooks/useUserStore';
 
-const CreateProjectModal = ({ options }) => {
+const CreateProjectModal = memo(({ options }) => {
   const { items } = options;
   const { hasPermissions } = useUserStore();
 
@@ -38,7 +38,7 @@ const CreateProjectModal = ({ options }) => {
       </div>
     </Fragment>
   );
-};
+});
 
 CreateProjectModal.propTypes = {
   options: PropTypes.shape({
