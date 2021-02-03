@@ -797,7 +797,7 @@ export default class ProjectStore extends BaseStore {
       this.popcornObject.mediaUrlsString, this.popcornObject.mediaPopcornOptions);
     this.attach(target);
 
-    if (time) {
+    if (time !== undefined) {
       this.updateTime(time);
     }
   };
