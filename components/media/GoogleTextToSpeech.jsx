@@ -190,8 +190,10 @@ const GoogleTextToSpeech = observer(() => {
         newText = newText.slice(0, maxVoiceSymbols);
       }
 
-      setValueTextarea(newText.toLowerCase());
-      setHtmlText(wrapTokens(newText.toLowerCase()));
+      const text = newText && newText.toLowerCase();
+
+      setValueTextarea(text);
+      setHtmlText(wrapTokens(text));
       setVoiceTextId(null);
     }
   }, [voiceTextId, symbols]);
