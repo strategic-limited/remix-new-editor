@@ -33,11 +33,22 @@ const TuiImageEditor = observer(({
   const { uploadMedia } = useMediaStore();
   const { source } = useMemo(() => imageData, [imageData]);
 
-  const [isRemoveImageBackground, setRemoveImageBackground] = useState();
+  const [isRemoveImageBackground, setRemoveImageBackground] = useState(false);
   const [isMousePress, setMousePress] = useState(false);
   const [oldCoords, setOldCoords] = useState({});
   const [eraserWidth, setEraserWidth] = useState(20);
   const [localImage, setLocalImage] = useState(source);
+  const [isSoftRound, setSoftRound] = useState(false);
+  const [isAlphaBackground, setAlphaBackground] = useState(true);
+  const [backgroundColor, setBackgroundColor] = useState('#FFFFFF');
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+
+    if (canvas) {
+      canvas.style.background = !isAlphaBackground ? backgroundColor : null;
+    }
+  }, [backgroundColor, isAlphaBackground]);
 
   const onLoadImage = useCallback(async () => {
     if (!refEditor) {
@@ -103,12 +114,15 @@ const TuiImageEditor = observer(({
 
     if (isMousePress) {
       circleCtx.clearRect(0, 0, circleCanvas.width, circleCanvas.height);
+
       ctx.globalCompositeOperation = 'destination-out';
+      ctx.filter = isSoftRound ? 'blur(2px)' : 'none';
+
       ctx.beginPath();
-      ctx.arc(x, y, eraserWidth / 1.5, 0, 2 * Math.PI, true);
+      ctx.arc(x, y, eraserWidth / 2, 0, 2 * Math.PI, false);
       ctx.fill();
 
-      ctx.lineWidth = eraserWidth / 1.5;
+      ctx.lineWidth = eraserWidth;
       ctx.beginPath();
       ctx.moveTo(oldCoords.x, oldCoords.y);
       ctx.lineTo(x, y);
@@ -118,7 +132,7 @@ const TuiImageEditor = observer(({
     } else {
       circleCtx.clearRect(0, 0, circleCanvas.width, circleCanvas.height);
       circleCtx.beginPath();
-      circleCtx.arc(x, y, eraserWidth / 1.5, 0, 2 * Math.PI, true);
+      circleCtx.arc(x, y, eraserWidth / 2, 0, 2 * Math.PI, true);
       circleCtx.strokeStyle = '#FFF';
       circleCtx.lineWidth = 1;
       circleCtx.stroke();
@@ -194,8 +208,8 @@ const TuiImageEditor = observer(({
           <FieldBuilder
             type="checkbox"
             label="Soft round"
-            value={false}
-            onChange={() => {}}
+            value={isSoftRound}
+            onChange={() => setSoftRound(!isSoftRound)}
             name="softRound"
             floatClassName="canvas-toolbar-box-checkbox"
           />
@@ -204,16 +218,17 @@ const TuiImageEditor = observer(({
           <FieldBuilder
             type="color"
             name="background"
-            onChange={() => {}}
+            onChange={({ background }) => setBackgroundColor(background)}
             className="custom-toolbar-color"
-            value="#ffff"
+            value={backgroundColor}
             label="Color Background"
+            disabled={isAlphaBackground}
           />
           <FieldBuilder
             type="checkbox"
             label="Alpha Background"
-            value={false}
-            onChange={() => {}}
+            value={isAlphaBackground}
+            onChange={() => setAlphaBackground(!isAlphaBackground)}
             name="alphaBackground"
             floatClassName="canvas-toolbar-box-checkbox"
           />
