@@ -780,7 +780,7 @@ export default class ProjectStore extends BaseStore {
   };
 
   @action
-  setPopcorn = (target, time = null) => {
+  setPopcorn = (target, time) => {
     if (!this.popcornObject) {
       return;
     }
