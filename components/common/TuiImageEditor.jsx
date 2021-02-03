@@ -12,7 +12,13 @@ import PropTypes from '../../lib/PropTypes';
 
 import { showError } from '../../lib/services/alertService';
 import { DEFAULT_IMAGE_NAME, BAR_POSITION, BASE_MENU, SIZE } from '../../lib/constants/imageEditor/tuiEditor';
-import { IMAGE_ERASER_ACTIONS as eraserActions, IMAGE_ERASER_ZOOM as eraserZoom } from '../../lib/constants/ui';
+import {
+  ACTION_ZOOM_IN_ERASER,
+  ACTION_ZOOM_OUT_ERASER,
+  ACTION_ZOOM_RESET_ERASER,
+  IMAGE_ERASER_ACTIONS as eraserActions,
+  IMAGE_ERASER_ZOOM as eraserZoom,
+} from '../../lib/constants/ui';
 
 import eraserIcon from '../../public/static/images/media/eraser.svg';
 
@@ -41,6 +47,7 @@ const TuiImageEditor = observer(({
   const [isSoftRound, setSoftRound] = useState(false);
   const [isAlphaBackground, setAlphaBackground] = useState(true);
   const [backgroundColor, setBackgroundColor] = useState('#FFFFFF');
+  const [canvasZoomSize, setCanvasZoomSize] = useState(1);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -137,8 +144,6 @@ const TuiImageEditor = observer(({
       circleCtx.lineWidth = 1;
       circleCtx.stroke();
     }
-
-    requestAnimationFrame(onCanvasMouseMove);
   };
 
   const onCanvasMouseUp = () => {
@@ -154,13 +159,33 @@ const TuiImageEditor = observer(({
     onCanvasMouseUp();
   };
 
-  // const onZoom = () => {
-  //   const canvas = canvasRef.current;
-  //   const ctx = canvas.getContext('2d');
-  //
-  //   ctx.clearRect(0, 0, ctx.width, ctx.height);
-  //   ctx.drawImage(canvasImage, 0, 0, ctx.canvas.width * 1.5, ctx.canvas.height * 1.5);
-  // };
+  const onZoom = (action) => {
+    const step = 0.2;
+    const canvas = canvasRef.current;
+    const ctx = canvas.getContext('2d');
+
+    switch (action) {
+      case ACTION_ZOOM_IN_ERASER:
+        setCanvasZoomSize(canvasZoomSize + step);
+        break;
+      case ACTION_ZOOM_OUT_ERASER:
+        setCanvasZoomSize(canvasZoomSize - step);
+        break;
+      case ACTION_ZOOM_RESET_ERASER:
+        setCanvasZoomSize(1);
+        break;
+      default: break;
+    }
+
+    ctx.clearRect(0, 0, ctx.width, ctx.height);
+    ctx.drawImage(
+      canvasImage,
+      0,
+      0,
+      ctx.canvas.width * canvasZoomSize,
+      ctx.canvas.height * canvasZoomSize,
+    );
+  };
 
   const eraserBox = () => (
     <div className="image-background-editor">
@@ -202,6 +227,7 @@ const TuiImageEditor = observer(({
             sliderClassName="custom-toolbar-slider"
             inputClassName="custom-toolbar-slider-input"
             labelClassName="custom-toolbar-slider-label"
+            min={1}
             value={eraserWidth}
             onChange={(value) => setEraserWidth(Object.values(value)[0])}
           />
@@ -234,12 +260,12 @@ const TuiImageEditor = observer(({
           />
         </div>
         <div className="canvas-toolbar-zoom">
-          {eraserZoom && eraserZoom.map((action) => (
+          {eraserZoom && eraserZoom.map((item) => (
             <div className="canvas-toolbar-undo-redo-action">
               <SVGInline
-                svg={action.icon}
+                svg={item.icon}
                 component="button"
-                onClick={() => {}}
+                onClick={() => onZoom(item.action)}
               />
             </div>
           ))}
