@@ -30,7 +30,7 @@ const TuiImageEditor = observer(({
 
   const canvasImage = new Image();
 
-  const { uploadMedia } = useMediaStore();
+  const { uploadMedia, removeBackground } = useMediaStore();
   const { source } = useMemo(() => imageData, [imageData]);
 
   const [isRemoveImageBackground, setRemoveImageBackground] = useState();
@@ -140,6 +140,29 @@ const TuiImageEditor = observer(({
     onCanvasMouseUp();
   };
 
+  const remove = async () => {
+    // use localImage
+    debugger
+    setMousePress(false);
+    debugger
+    let media;
+    let image;
+    let hasError;
+    try {
+      media = await removeBackground({ data: localImage });
+    } catch (e) {
+      hasError = true;
+      showError(e.message);
+    } finally {
+      debugger
+      image = media && media.url;
+      // if (!hasError) {
+      //   onImageEdited(image);
+      // }
+      // endUpload();
+    }
+  };
+
   // const onZoom = () => {
   //   const canvas = canvasRef.current;
   //   const ctx = canvas.getContext('2d');
@@ -167,6 +190,7 @@ const TuiImageEditor = observer(({
           height={480}
           className="image-background-canvas"
         />
+        <button onClick={() => {remove}}> Auto-Removing</button>
       </div>
       <div className="canvas-toolbar">
         <div className="canvas-toolbar-undo-redo">

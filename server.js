@@ -16,6 +16,7 @@ const { processForm, isValidMedia, mediaUpload } = require('./lib/express/media-
 // const { join } = require('./lib/express/video-processing');
 const getContentType = require('./lib/express/get-content-type');
 const { getVoice, saveVoice } = require('./lib/express/temporary-voice');
+const { removeBackground } = require('./lib/express/remove-background');
 
 mobxReact.useStaticRendering(true);
 
@@ -39,6 +40,7 @@ app.prepare().then(() => {
   server.get('/api/get-content-type', getContentType);
   server.post('/api/get-temporary-voice', getVoice);
   server.put('/api/save-temporary-voice', processForm, isValidMedia, saveVoice);
+  server.put('/api/remove-background', processForm, isValidMedia, removeBackground);
 
   if (!nakedRun) {
     server.get('/_next/*', (req, res) => {

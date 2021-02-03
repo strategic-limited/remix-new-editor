@@ -454,6 +454,33 @@ export default class Media extends BaseStore {
     return asset;
   };
 
+  removeBackground = async ({ data }) => {
+    debugger
+    let image;
+    try {
+      const headers = {};
+      let body;
+
+      if (typeof data === 'string') {
+        body = { [data.includes('data:') ? 'dataUri' : 'srcUrl']: data };
+      } else {
+        console.error('not found image');
+        return;
+      }
+
+      image = await this.selfRequest('/api/remove-background',
+        {
+          method: 'PUT',
+          headers,
+          body,
+        },
+      );
+    } catch (e) {
+      throw new Error(e.message);
+    }
+    return image;
+  };
+
   addPreset = async (item, kind) => {
     let asset;
     try {
