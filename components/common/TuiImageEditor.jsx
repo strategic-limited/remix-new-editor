@@ -48,6 +48,7 @@ const TuiImageEditor = observer(({
   const [isAlphaBackground, setAlphaBackground] = useState(true);
   const [backgroundColor, setBackgroundColor] = useState('#FFFFFF');
   const [canvasZoomSize, setCanvasZoomSize] = useState(1);
+  const [coordsArray, setCoordsArray] = useState([]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -56,6 +57,12 @@ const TuiImageEditor = observer(({
       canvas.style.background = !isAlphaBackground ? backgroundColor : null;
     }
   }, [backgroundColor, isAlphaBackground]);
+
+  useEffect(() => {
+    if (canvasRef.current) {
+      fillImageCanvas(canvasRef.current.getContext('2d'));
+    }
+  }, [canvasZoomSize]);
 
   const onLoadImage = useCallback(async () => {
     if (!refEditor) {
@@ -92,6 +99,23 @@ const TuiImageEditor = observer(({
     }
   };
 
+  const drawLine = (x, y, old) => {
+    const ctx = canvasRef.current.getContext('2d');
+
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.filter = isSoftRound ? 'blur(2px)' : 'none';
+
+    ctx.beginPath();
+    ctx.arc(x, y, eraserWidth / 2, 0, 2 * Math.PI, false);
+    ctx.fill();
+
+    ctx.lineWidth = eraserWidth;
+    ctx.beginPath();
+    ctx.moveTo(old.x, old.y);
+    ctx.lineTo(x, y);
+    ctx.stroke();
+  };
+
   const fillImageCanvas = (ctx) => {
     ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
 
@@ -110,10 +134,7 @@ const TuiImageEditor = observer(({
   };
 
   const onCanvasMouseMove = (event) => {
-    const canvas = canvasRef.current;
     const circleCanvas = circleCanvasRef.current;
-
-    const ctx = canvas.getContext('2d');
     const circleCtx = circleCanvas.getContext('2d');
 
     const x = event.nativeEvent.offsetX;
@@ -122,20 +143,10 @@ const TuiImageEditor = observer(({
     if (isMousePress) {
       circleCtx.clearRect(0, 0, circleCanvas.width, circleCanvas.height);
 
-      ctx.globalCompositeOperation = 'destination-out';
-      ctx.filter = isSoftRound ? 'blur(2px)' : 'none';
-
-      ctx.beginPath();
-      ctx.arc(x, y, eraserWidth / 2, 0, 2 * Math.PI, false);
-      ctx.fill();
-
-      ctx.lineWidth = eraserWidth;
-      ctx.beginPath();
-      ctx.moveTo(oldCoords.x, oldCoords.y);
-      ctx.lineTo(x, y);
-      ctx.stroke();
-
       setOldCoords({ x, y });
+      setCoordsArray([...coordsArray, oldCoords]);
+
+      drawLine(x, y, oldCoords);
     } else {
       circleCtx.clearRect(0, 0, circleCanvas.width, circleCanvas.height);
       circleCtx.beginPath();
@@ -161,30 +172,35 @@ const TuiImageEditor = observer(({
 
   const onZoom = (action) => {
     const step = 0.2;
-    const canvas = canvasRef.current;
-    const ctx = canvas.getContext('2d');
+    const minSize = 0.4;
+    const maxSize = 1.8;
 
     switch (action) {
       case ACTION_ZOOM_IN_ERASER:
-        setCanvasZoomSize(canvasZoomSize + step);
+        if (canvasZoomSize <= maxSize) {
+          setCanvasZoomSize(canvasZoomSize + step);
+        }
         break;
       case ACTION_ZOOM_OUT_ERASER:
-        setCanvasZoomSize(canvasZoomSize - step);
+        if (canvasZoomSize >= minSize) {
+          setCanvasZoomSize(canvasZoomSize - step);
+        }
         break;
       case ACTION_ZOOM_RESET_ERASER:
-        setCanvasZoomSize(1);
+        if (canvasZoomSize !== 1) {
+          setCanvasZoomSize(1);
+        }
         break;
       default: break;
     }
 
-    ctx.clearRect(0, 0, ctx.width, ctx.height);
-    ctx.drawImage(
-      canvasImage,
-      0,
-      0,
-      ctx.canvas.width * canvasZoomSize,
-      ctx.canvas.height * canvasZoomSize,
-    );
+    if (coordsArray) {
+      for (let i = 0; i < coordsArray.length; i++) {
+        const { x, y } = coordsArray[i];
+        setOldCoords({ x, y });
+        drawLine(x, y, coordsArray[i]);
+      }
+    }
   };
 
   const eraserBox = () => (
@@ -196,14 +212,14 @@ const TuiImageEditor = observer(({
           onMouseUp={onCanvasMouseUp}
           onMouseLeave={onCanvasMouseLeave}
           ref={circleCanvasRef}
-          width={720}
-          height={480}
+          width={720 * canvasZoomSize}
+          height={480 * canvasZoomSize}
           className="circle-canvas"
         />
         <canvas
           ref={canvasRef}
-          width={720}
-          height={480}
+          width={720 * canvasZoomSize}
+          height={480 * canvasZoomSize}
           className="image-background-canvas"
         />
       </div>

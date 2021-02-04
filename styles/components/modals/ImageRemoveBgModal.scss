@@ -21,6 +21,9 @@
 
 .canvas-editor {
   position: relative;
+  overflow: scroll;
+  width: 720px;
+  height: 480px;
 }
 
 .circle-canvas {
