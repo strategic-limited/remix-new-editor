@@ -41,6 +41,7 @@ import { WINDOW_TYPES, SCREEN_RATIO } from '../lib/constants/ui';
 import { ROUTES } from '../lib/constants/routing';
 import AnimatedWindow from './common/AnimatedWindow';
 import { TEMPLATE_GENERATOR_MODAL, SAFARI_WARNING_MODAL } from '../lib/constants/modals';
+import PixoImageEditor from "./common/PixoImageEditor";
 
 const Home = observer(() => {
   const { pathname, query: { project, remix }, push } = useRouter();
@@ -373,6 +374,13 @@ const Home = observer(() => {
           { isLoading ? <div className="hover-loading" /> : null }
           <Loader isLoading={isLoading} />
           <Grid container className="controls">
+            <PixoImageEditor
+              imageData={{ source: "https://cdn.vidcloud.io/resources/img/default_thumbnail.jpg" }}
+              // onImageEdited={onImageEdited}
+              // startUpload={() => setIsDisabledUpload(true)}
+              // endUpload={() => setIsDisabledUpload(false)}
+              noCrop
+            />
             <div className={classnames('controls-block', { 'controls-block-library': !isCanvasPresent })} style={{ width: radioButtonBottom ? '60%' : 'auto' }}>
               <div className="controls-block__sidebar">
                 <div className={classnames('controls-block__toolbar', { 'controls-block__toolbar-produce': radioButtonBottom })}>

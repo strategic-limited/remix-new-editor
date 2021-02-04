@@ -115,47 +115,47 @@ class Layout extends Component {
                   />
                 )}
                 {/* Google Tag Manager */}
-                {whiteLabelManager.domain === DOMAIN_VIDEOREMIX
-                && this.stores.common.scriptStatistic && (
-                  <>
-                    <script dangerouslySetInnerHTML={{
-                      __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-                    new Date().getTime(),event:'gtm.js'});
-                var f=d.getElementsByTagName(s)[0],
-                  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-                  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-                })(window,document,'script','dataLayer','GTM-WMCHG8T')`,
-                    }}
-                    />
-                    {/* End Google Tag Manager */}
-                    {/* Facebook Pixel Code */}
-                    <script dangerouslySetInnerHTML={{
-                      __html: `!function (f, b, e, v, n, t, s) {
-                    if (f.fbq) return;
-                    n = f.fbq = function () {
-                      n.callMethod ?
-                        n.callMethod.apply(n, arguments) : n.queue.push(arguments)
-                    };
-                    if (!f._fbq) f._fbq = n;
-                    n.push = n;
-                    n.loaded = !0;
-                    n.version = '2.0';
-                    n.queue = [];
-                    t = b.createElement(e);
-                    t.async = !0;
-                    t.src = v;
-                    s = b.getElementsByTagName(e)[0];
-                    s.parentNode.insertBefore(t, s);
-                   }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
-                    fbq('init', '205065714219509');
-                    fbq('track', 'PageView');`,
-                    }}
-                    />
-                  </>
-                )}
+                {/*{whiteLabelManager.domain === DOMAIN_VIDEOREMIX*/}
+                {/*&& this.stores.common.scriptStatistic && (*/}
+                {/*  <>*/}
+                {/*    <script dangerouslySetInnerHTML={{*/}
+                {/*      __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':*/}
+                {/*    new Date().getTime(),event:'gtm.js'});*/}
+                {/*var f=d.getElementsByTagName(s)[0],*/}
+                {/*  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=*/}
+                {/*  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);*/}
+                {/*})(window,document,'script','dataLayer','GTM-WMCHG8T')`,*/}
+                {/*    }}*/}
+                {/*    />*/}
+                {/*    /!* End Google Tag Manager *!/*/}
+                {/*    /!* Facebook Pixel Code *!/*/}
+                {/*    <script dangerouslySetInnerHTML={{*/}
+                {/*      __html: `!function (f, b, e, v, n, t, s) {*/}
+                {/*    if (f.fbq) return;*/}
+                {/*    n = f.fbq = function () {*/}
+                {/*      n.callMethod ?*/}
+                {/*        n.callMethod.apply(n, arguments) : n.queue.push(arguments)*/}
+                {/*    };*/}
+                {/*    if (!f._fbq) f._fbq = n;*/}
+                {/*    n.push = n;*/}
+                {/*    n.loaded = !0;*/}
+                {/*    n.version = '2.0';*/}
+                {/*    n.queue = [];*/}
+                {/*    t = b.createElement(e);*/}
+                {/*    t.async = !0;*/}
+                {/*    t.src = v;*/}
+                {/*    s = b.getElementsByTagName(e)[0];*/}
+                {/*    s.parentNode.insertBefore(t, s);*/}
+                {/*   }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');*/}
+                {/*    fbq('init', '205065714219509');*/}
+                {/*    fbq('track', 'PageView');`,*/}
+                {/*    }}*/}
+                {/*    />*/}
+                {/*  </>*/}
+                {/*)}*/}
                 {/* End Facebook Pixel Code */}
-                <script src={this.stores.common.vrviewPath} />
-                <script src={this.imageEditor} />
+                {/*<script src={this.stores.common.vrviewPath} />*/}
+                <script src="https://pixoeditor.com/editor/scripts/bridge.m.js"/>
               </Head>
               {this.hasPermissions ? (
                 <div>
@@ -163,31 +163,31 @@ class Layout extends Component {
                   <div {...this.props} className={`main theme-${whiteLabelManager.key}`}>
                     <ModalContainer classNameWL={`theme-${whiteLabelManager.key}`} />
                     {children}
-                    {this.stores.userStore.currentUser
-                    && whiteLabelManager && whiteLabelManager.domain === DOMAIN_VIDEOREMIX
-                      ? (
-                        <HelpCrunch
-                          userStore={this.stores.userStore}
-                          applicationId={this.stores.common.helpCrunch.applicationId}
-                          applicationSecret={this.stores.common.helpCrunch.applicationSecret}
-                        />
-                      ) : null}
-                    {this.stores.userStore.currentUser
-                    && whiteLabelManager && whiteLabelManager.domain === DOMAIN_VIDEOREMIX
-                      ? (
-                        <Intercom
-                          appID={this.stores.common.intercom.appId}
-                          user={{
-                            email: this.currentUser.email,
-                            fullName: this.currentUser.fullName,
-                            hash: this.currentUser.intercomHash,
-                            createdAt: Math.floor(
-                              Date.parse(this.currentUser.createdAt) / 1000,
-                            ).toString(),
-                          }}
-                          domain={DOMAIN_VIDEOREMIX}
-                        />
-                      ) : null}
+                    {/*{this.stores.userStore.currentUser*/}
+                    {/*&& whiteLabelManager && whiteLabelManager.domain === DOMAIN_VIDEOREMIX*/}
+                    {/*  ? (*/}
+                    {/*    <HelpCrunch*/}
+                    {/*      userStore={this.stores.userStore}*/}
+                    {/*      applicationId={this.stores.common.helpCrunch.applicationId}*/}
+                    {/*      applicationSecret={this.stores.common.helpCrunch.applicationSecret}*/}
+                    {/*    />*/}
+                    {/*  ) : null}*/}
+                    {/*{this.stores.userStore.currentUser*/}
+                    {/*&& whiteLabelManager && whiteLabelManager.domain === DOMAIN_VIDEOREMIX*/}
+                    {/*  ? (*/}
+                    {/*    <Intercom*/}
+                    {/*      appID={this.stores.common.intercom.appId}*/}
+                    {/*      user={{*/}
+                    {/*        email: this.currentUser.email,*/}
+                    {/*        fullName: this.currentUser.fullName,*/}
+                    {/*        hash: this.currentUser.intercomHash,*/}
+                    {/*        createdAt: Math.floor(*/}
+                    {/*          Date.parse(this.currentUser.createdAt) / 1000,*/}
+                    {/*        ).toString(),*/}
+                    {/*      }}*/}
+                    {/*      domain={DOMAIN_VIDEOREMIX}*/}
+                    {/*    />*/}
+                    {/*  ) : null}*/}
                   </div>
                 </div>
               )

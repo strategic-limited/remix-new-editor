@@ -15,6 +15,7 @@ import { rgba2hex } from '../../../lib/lottie/utils';
 import { produceTooltips } from '../../../lib/constants/tooltips';
 import DropAndEditButton from '../../media/DropAndEditButton';
 import HelpIconComponent from '../HelpIcon';
+import PixoImageEditor from '../PixoImageEditor';
 
 const SettingPanel = observer(() => {
   const [isDisabledUpload, setIsDisabledUpload] = useState(false);
@@ -25,6 +26,7 @@ const SettingPanel = observer(() => {
   const { item, updateItem } = useProjectStore();
   let { item: { allowedSocials = [] } } = useProjectStore();
   const { openImageEditor, closeModal } = useModalStore();
+  const [open, setOpen] = React.useState(false);
 
   const updateSocials = (data) => {
     const socialValue = data[Object.keys(data)[0]];
@@ -52,13 +54,14 @@ const SettingPanel = observer(() => {
 
   const openEditor = (image) => {
     closeModal(IMAGE_CROPPER_MODAL);
-    openImageEditor({
-      src: image || item.thumbnail,
-      onImageEdited,
-      startUpload: () => setIsDisabledUpload(true),
-      endUpload: () => setIsDisabledUpload(false),
-      noCrop: true,
-    });
+    setOpen(true);
+    // openImageEditor({
+    //   src: image || item.thumbnail,
+    //   onImageEdited,
+    //   startUpload: () => setIsDisabledUpload(true),
+    //   endUpload: () => setIsDisabledUpload(false),
+    //   noCrop: true,
+    // });
   };
   const handleChangeColor = (rgbColor) => {
     updateItem({ [Object.keys(rgbColor).join()]: rgba2hex(Object.values(rgbColor).join()) });
@@ -66,6 +69,13 @@ const SettingPanel = observer(() => {
 
   return (
     <div className="produce-block settings-panel">
+      <PixoImageEditor
+        imageData={{ source: item.thumbnail }}
+        onImageEdited={onImageEdited}
+        startUpload={() => setIsDisabledUpload(true)}
+        endUpload={() => setIsDisabledUpload(false)}
+        noCrop
+      />
       <div className="settings__inputs">
         <FieldBuilder
           ref={titleRef}
