@@ -6,7 +6,10 @@ import PropTypes from '../../lib/PropTypes';
 import { showError } from '../../lib/services/alertService';
 import useMediaStore from '../hooks/useMediaStore';
 
+import all from '../../config/env/all';
 import { BASE_MENU } from '../../lib/constants/imageEditor/tuiEditor';
+
+const { Pixo } = window;
 
 const BG_COLOR = '#272735';
 
@@ -20,42 +23,42 @@ const PixoImageEditor = observer(({
 }) => {
   const refEditor = useRef();
   const { uploadMedia } = useMediaStore();
-  const [open, setOpen] = React.useState(false);
 
   const { source } = useMemo(() => imageData, [imageData]);
 
   React.useEffect(() => {
-    if (open) {
-      const pixoEditor = new window.Pixo.Bridge({
-        type: 'modal',
+    if (refEditor.current) {
+      const pixoEditor = new Pixo.Bridge({
+        parent: refEditor.current,
+        type: 'child',
         apikey: '1rdt2n6ctajk',
-        // features: noCrop ? _.initial(BASE_MENU) : BASE_MENU,
-        // styles: {
-        //   propertiespanelbgcolor: BG_COLOR,
-        //   actionsmenubgcolor: BG_COLOR,
-        //   editmenubgcolor: BG_COLOR,
-        //   canvasbgcolor: BG_COLOR,
-        //   logosrc: 'none',
-        //   css: `
-        //     .pixo-editmenu button {
-        //       padding: 2vh 0;
-        //     }
-        //     .pixo-propertypanel-handle {
-        //       left: -2rem !important;
-        //     }
-        //     .pixo-mainarea {
-        //       padding-right: 1.5rem;
-        //       background-color: ${BG_COLOR}
-        //     }
-        //   `,
-        // },
+        features: noCrop ? _.initial(BASE_MENU) : BASE_MENU,
+        styles: {
+          propertiespanelbgcolor: BG_COLOR,
+          actionsmenubgcolor: BG_COLOR,
+          editmenubgcolor: BG_COLOR,
+          canvasbgcolor: BG_COLOR,
+          logosrc: 'none',
+          css: `
+            .pixo-editmenu button {
+              padding: 2vh 0;
+            }
+            .pixo-propertypanel-handle {
+              left: -2rem !important;
+            }
+            .pixo-mainarea {
+              padding-right: 1.5rem;
+              background-color: ${BG_COLOR}
+            }
+          `,
+        },
         onSave: (img) => onLoadImage(img.toDataURL()).then(() => handleClose()),
         onClose: () => handleClose(),
       });
 
       pixoEditor.edit(source);
     }
-  }, [open]);
+  }, [refEditor.current]);
 
   const onLoadImage = useCallback(async (image) => {
     if (!refEditor) {
@@ -80,7 +83,7 @@ const PixoImageEditor = observer(({
     }
   }, [refEditor]);
 
-  return <button onClick={() => setOpen(true)}>Open</button>;
+  return <div className="pixo-image-editor" ref={refEditor} />;
 });
 
 PixoImageEditor.propTypes = {
