@@ -1480,7 +1480,6 @@ export default class ProjectStore extends BaseStore {
   updateItem = (value) => {
     this.modified = true;
     this.item = { ...this.item, ...value };
-    console.log(this.item);
   };
 
   @action
