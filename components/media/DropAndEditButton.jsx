@@ -33,10 +33,11 @@ const DropAndEditButton = (
   const { openCropper } = useModalStore();
 
   const uploadButtonRef = useRef();
+  const imageFormatsWithGif = [...IMAGE_FORMATS, GIF_FORMAT];
 
   const props = React.useMemo(() => ({
     multiple: false,
-    accept: isSettingsWindow ? IMAGE_FORMATS : IMAGE_FORMATS.pop(),
+    accept: isSettingsWindow ? imageFormatsWithGif : IMAGE_FORMATS,
   }), []);
 
   const onDrop = React.useCallback(async (acceptedFiles, rejectedFiles) => {
