@@ -49,6 +49,7 @@ const TuiImageEditor = observer(({
   const [backgroundColor, setBackgroundColor] = useState('#FFFFFF');
   const [canvasZoomSize, setCanvasZoomSize] = useState(1);
   const [coordsArray, setCoordsArray] = useState([]);
+  const [onSaveImage, setOnSaveImage] = useState(false);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -63,6 +64,17 @@ const TuiImageEditor = observer(({
       fillImageCanvas(canvasRef.current.getContext('2d'));
     }
   }, [canvasZoomSize]);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+
+    if (canvas && onSaveImage && canvasZoomSize === 1) {
+      if (canvas.width === 720) {
+        setLocalImage(canvas.toDataURL());
+        setRemoveImageBackground(false);
+      }
+    }
+  }, [onSaveImage]);
 
   const onLoadImage = useCallback(async () => {
     if (!refEditor) {
@@ -88,32 +100,41 @@ const TuiImageEditor = observer(({
     }
   }, [refEditor]);
 
-  const handleSaveBgImage = () => {
-    const canvas = canvasRef.current;
-
-    if (canvas) {
-      const updatedImage = canvas.toDataURL();
-
-      setLocalImage(updatedImage);
-      setRemoveImageBackground(false);
-    }
-  };
-
-  const drawLine = (x, y, old) => {
+  const drawLine = (x, y, old, isFill) => {
     const ctx = canvasRef.current.getContext('2d');
+
+    const adaptiveEraserWidth = eraserWidth * canvasZoomSize;
+
+    const adaptiveX = isFill ? (x * canvasZoomSize) : x;
+    const adaptiveY = isFill ? (y * canvasZoomSize) : y;
+
+    const adaptiveOldX = isFill ? (old.x * canvasZoomSize) : old.x;
+    const adaptiveOldY = isFill ? (old.y * canvasZoomSize) : old.y;
 
     ctx.globalCompositeOperation = 'destination-out';
     ctx.filter = isSoftRound ? 'blur(2px)' : 'none';
 
     ctx.beginPath();
-    ctx.arc(x, y, eraserWidth / 2, 0, 2 * Math.PI, false);
+    ctx.arc(adaptiveX, adaptiveY,
+      (adaptiveEraserWidth / 2) * canvasZoomSize, 0, 2 * Math.PI, false);
     ctx.fill();
 
-    ctx.lineWidth = eraserWidth;
+    ctx.lineWidth = adaptiveEraserWidth;
     ctx.beginPath();
-    ctx.moveTo(old.x, old.y);
-    ctx.lineTo(x, y);
+    ctx.moveTo(adaptiveOldX, adaptiveOldY);
+    ctx.lineTo(adaptiveX, adaptiveY);
     ctx.stroke();
+  };
+
+  const drawCircle = (x, y, circleCanvas, circleCtx) => {
+    const adaptiveEraserWidth = eraserWidth * canvasZoomSize;
+
+    circleCtx.clearRect(0, 0, circleCanvas.width, circleCanvas.height);
+    circleCtx.beginPath();
+    circleCtx.arc(x, y, adaptiveEraserWidth / 2, 0, 2 * Math.PI, true);
+    circleCtx.strokeStyle = '#FFF';
+    circleCtx.lineWidth = 1;
+    circleCtx.stroke();
   };
 
   const fillImageCanvas = (ctx) => {
@@ -148,12 +169,7 @@ const TuiImageEditor = observer(({
 
       drawLine(x, y, oldCoords);
     } else {
-      circleCtx.clearRect(0, 0, circleCanvas.width, circleCanvas.height);
-      circleCtx.beginPath();
-      circleCtx.arc(x, y, eraserWidth / 2, 0, 2 * Math.PI, true);
-      circleCtx.strokeStyle = '#FFF';
-      circleCtx.lineWidth = 1;
-      circleCtx.stroke();
+      drawCircle(x, y, circleCanvas, circleCtx);
     }
   };
 
@@ -198,9 +214,14 @@ const TuiImageEditor = observer(({
       for (let i = 0; i < coordsArray.length; i++) {
         const { x, y } = coordsArray[i];
         setOldCoords({ x, y });
-        drawLine(x, y, coordsArray[i]);
+        drawLine(x, y, coordsArray[i], true);
       }
     }
+  };
+
+  const handleSaveImage = () => {
+    setCanvasZoomSize(1);
+    setOnSaveImage(true);
   };
 
   const eraserBox = () => (
@@ -347,7 +368,7 @@ const TuiImageEditor = observer(({
           uploadFile={onLoadImage}
           handleClose={handleClose}
           isActiveRemoveTab={isRemoveImageBackground}
-          saveBgImage={handleSaveBgImage}
+          saveBgImage={handleSaveImage}
           notChanges={Object.keys(oldCoords).length === 0}
         />
       </Box>
