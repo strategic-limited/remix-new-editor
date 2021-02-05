@@ -152,7 +152,7 @@ class Layout extends Component {
                     s.parentNode.insertBefore(t, s);
                    }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
                     fbq('init', '205065714219509');
-                    fbq('track', 'PageView');`,
+                    fbq('track', 'ViewContent', { content_name: ${this.currentUser} });`,
                     }}
                     />
                   </>
@@ -172,6 +172,16 @@ class Layout extends Component {
                   'https://connect.facebook.net/en_US/fbevents.js');
                   fbq('init', '892779114869932');
                   fbq('track', 'PageView');`,
+                  }}
+                  />
+                  <script dangerouslySetInnerHTML={{
+                    __html: `
+                    if (document.querySelector('#svr_text')) {
+                    document.querySelector('#svr_text').addEventListener('click', function() {
+                     fbq('track', 'CLICK_TEXT', { user: ${this.currentUser} });
+                    })
+                    }
+                    `,
                   }}
                   />
                   <noscript dangerouslySetInnerHTML={{
