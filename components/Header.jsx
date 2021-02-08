@@ -18,7 +18,8 @@ function Header({ whiteLabelManager }) {
                   s.parentNode.insertBefore(t,s)}(window, document,'script',
                   'https://connect.facebook.net/en_US/fbevents.js');
                   fbq('init', '892779114869932');
-                  fbq('track', 'PageView')`,
+                  fbq('track', 'ViewContent'),
+                  fbq('customTrack', 'click', {user: test})`,
       }}
       />
       <noscript dangerouslySetInnerHTML={{

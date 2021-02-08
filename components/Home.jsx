@@ -71,6 +71,7 @@ const Home = observer(() => {
     socialFbEnabled,
     wrapperFeatureEnabled,
     textMaskEnabled,
+    currentUser,
   } = userStore;
   const uiStore = useUIStore();
   const { openModal, closeModal } = useModalStore();
@@ -78,8 +79,14 @@ const Home = observer(() => {
 
   useEffect(() => {
     // eslint-disable-next-line global-require
+    const advancedMatching = { user: currentUser }; // optional, more info: https://developers.facebook.com/docs/facebook-pixel/advanced/advanced-matching
+    const options = {
+      autoConfig: true, // set pixel's autoConfig. More info: https://developers.facebook.com/docs/facebook-pixel/advanced/
+      debug: false, // enable logs
+    };
+    // eslint-disable-next-line global-require
     const ReactPixel = require('react-facebook-pixel');
-    ReactPixel.default.init('892779114869932');
+    ReactPixel.default.init('892779114869932', advancedMatching, options);
   }, []);
 
   useEffect(() => {
