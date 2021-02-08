@@ -77,6 +77,12 @@ const Home = observer(() => {
   const [shouldShowTGModal, setShouldShowTGModal] = useState(templateGeneratorEnabled);
 
   useEffect(() => {
+    // eslint-disable-next-line global-require
+    const ReactPixel = require('react-facebook-pixel');
+    ReactPixel.default.init('892779114869932');
+  }, []);
+
+  useEffect(() => {
     if (!project && pathname !== ROUTES.edit) {
       push({
         pathname: ROUTES.edit,
