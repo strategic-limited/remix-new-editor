@@ -11,7 +11,7 @@ import useModalStore from '../../hooks/useModalStore';
 import FieldBuilder from '../../form/FieldBuilder';
 import { CROP_RECOMMENDED_RESOLUTION } from '../../../lib/constants/settings/image';
 import { IMAGE_CROPPER_MODAL } from '../../../lib/constants/modals';
-import { GIF_FORMAT } from '../../../lib/constants/media';
+import { GIF_FORMAT, GIF_WARNING } from '../../../lib/constants/media';
 import { rgba2hex } from '../../../lib/lottie/utils';
 import { produceTooltips } from '../../../lib/constants/tooltips';
 import DropAndEditButton from '../../media/DropAndEditButton';
@@ -204,9 +204,7 @@ const SettingPanel = observer(() => {
                 Image Editor
               </Button>
             ) : (
-              <span className="settings__gif-message">
-                You are using GIF image. Image Editor and Crop Editor are not available to them.
-              </span>
+              <span className="settings__gif-message">{GIF_WARNING}</span>
             )}
           </div>
         </div>
@@ -214,7 +212,7 @@ const SettingPanel = observer(() => {
           <div className="settings__row-block">
             <div className="settings__first-row-block">
               <DropAndEditButton
-                isSettingsWindow
+                allowedGif
                 onUploaded={onUploadedImage}
                 isDisabled={isDisabledUpload}
                 startUpload={() => setIsDisabledUpload(true)}
@@ -234,7 +232,7 @@ const SettingPanel = observer(() => {
           <div className="settings__row-block">
             <DropAndEditButton
               isArea
-              isSettingsWindow
+              allowedGif
               onUploaded={onUploadedImage}
               isDisabled={isDisabledUpload}
               value={item.thumbnail}

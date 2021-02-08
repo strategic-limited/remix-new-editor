@@ -1,16 +1,17 @@
 import React, { useRef } from 'react';
 import classnames from 'classnames';
 
-import { ASSET_TYPES, GIF_FORMAT, IMAGE_FORMATS } from '../../lib/constants/media';
+import { ASSET_TYPES, GIF_FORMAT, GIF_WARNING, IMAGE_FORMATS } from '../../lib/constants/media';
 import { produceTooltips } from '../../lib/constants/tooltips';
 import { showError } from '../../lib/services/alertService';
 import PropTypes from '../../lib/PropTypes';
 
 import useMediaStore from '../hooks/useMediaStore';
+import useModalStore from '../hooks/useModalStore';
+import useProjectStore from '../hooks/useProjectStore';
 
 import { CROP_RECOMMENDED_RESOLUTION } from '../../lib/constants/settings/image';
 import DropZone from './DropZone';
-import useModalStore from '../hooks/useModalStore';
 import DropzoneArea from './DropzoneArea';
 import HelpIconComponent from '../common/HelpIcon';
 
@@ -26,18 +27,19 @@ const DropAndEditButton = (
     tooltipMessage,
     zoomable,
     openImageEditor,
-    isSettingsWindow,
+    allowedGif,
     ...rest
   }) => {
   const { uploadMedia, saveFile } = useMediaStore();
   const { openCropper } = useModalStore();
+  const { showWarning } = useProjectStore();
 
   const uploadButtonRef = useRef();
   const imageFormatsWithGif = [...IMAGE_FORMATS, GIF_FORMAT];
 
   const props = React.useMemo(() => ({
     multiple: false,
-    accept: isSettingsWindow ? imageFormatsWithGif : IMAGE_FORMATS,
+    accept: allowedGif ? imageFormatsWithGif : IMAGE_FORMATS,
   }), []);
 
   const onDrop = React.useCallback(async (acceptedFiles, rejectedFiles) => {
@@ -61,6 +63,7 @@ const DropAndEditButton = (
         const media = await uploadMedia({ data: image });
         await save(media && media.url, image.type);
         endUpload();
+        showWarning(GIF_WARNING);
       } catch (e) {
         showError(e.message);
       }
@@ -129,7 +132,7 @@ DropAndEditButton.propTypes = {
   isArea: PropTypes.bool,
   zoomable: PropTypes.bool,
   tooltipMessage: PropTypes.string,
-  isSettingsWindow: PropTypes.bool,
+  allowedGif: PropTypes.bool,
   recommendedResolution: PropTypes.shape({
     width: PropTypes.number.isRequired,
     height: PropTypes.number.isRequired,
@@ -139,7 +142,7 @@ DropAndEditButton.propTypes = {
 DropAndEditButton.defaultProps = {
   isDisabled: false,
   needSaveAsset: true,
-  isSettingsWindow: false,
+  allowedGif: false,
 };
 
 export default DropAndEditButton;
