@@ -6,7 +6,6 @@ import PropTypes from '../../lib/PropTypes';
 import { showError } from '../../lib/services/alertService';
 import useMediaStore from '../hooks/useMediaStore';
 
-import all from '../../config/env/all';
 import { BASE_MENU } from '../../lib/constants/imageEditor/tuiEditor';
 
 const { Pixo } = window;
@@ -22,7 +21,7 @@ const PixoImageEditor = observer(({
   noCrop,
 }) => {
   const refEditor = useRef();
-  const { uploadMedia } = useMediaStore();
+  const { uploadMedia, common: { pixoEditor: { apiKey } } } = useMediaStore();
 
   const { source } = useMemo(() => imageData, [imageData]);
 
@@ -31,7 +30,8 @@ const PixoImageEditor = observer(({
       const pixoEditor = new Pixo.Bridge({
         parent: refEditor.current,
         type: 'child',
-        apikey: '1rdt2n6ctajk',
+        apikey: apiKey,
+        sessionrestore: false,
         features: noCrop ? _.initial(BASE_MENU) : BASE_MENU,
         styles: {
           propertiespanelbgcolor: BG_COLOR,
@@ -46,13 +46,16 @@ const PixoImageEditor = observer(({
             .pixo-propertypanel-handle {
               left: -2rem !important;
             }
+            .pixo-logo:before {
+              padding-bottom: 0;
+            }
             .pixo-mainarea {
               padding-right: 1.5rem;
               background-color: ${BG_COLOR}
             }
           `,
         },
-        onSave: (img) => onLoadImage(img.toDataURL()).then(() => handleClose()),
+        onSave: (img) => onLoadImage(img.toDataURL()),
         onClose: () => handleClose(),
       });
 
@@ -79,6 +82,7 @@ const PixoImageEditor = observer(({
       if (!hasError) {
         onImageEdited(image);
       }
+      handleClose();
       endUpload();
     }
   }, [refEditor]);

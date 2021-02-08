@@ -16,8 +16,6 @@ import UnauthorizedView from './common/UnauthorizedView';
 import ModalContainer from './common/ModalContainer';
 import { init, initCreateStores } from '../globals/storesCreator';
 
-import all from '../config/env/all';
-
 import PopcornProxy from '../lib/PopcornProxy';
 
 import PropTypes from '../lib/PropTypes';
@@ -49,7 +47,7 @@ class Layout extends Component {
     const { userStore: { hasPermissions, currentUser } } = this.stores;
     this.hasPermissions = hasPermissions;
     this.currentUser = currentUser;
-    this.imageEditor = all.pixoEditor.script;
+    this.imageEditor = this.stores.common.pixoEditor.script;
   }
 
   render() {

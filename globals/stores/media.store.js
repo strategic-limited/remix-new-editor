@@ -469,6 +469,7 @@ export default class Media extends BaseStore {
       const headers = {};
       let body;
 
+      debugger
       if (typeof data === 'string') {
         body = { [data.includes('data:') ? 'dataUri' : 'srcUrl']: data };
       } else {
