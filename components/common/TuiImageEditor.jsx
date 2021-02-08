@@ -50,6 +50,8 @@ const TuiImageEditor = observer(({
   const [canvasZoomSize, setCanvasZoomSize] = useState(1);
   const [coordsArray, setCoordsArray] = useState([]);
   const [onSaveImage, setOnSaveImage] = useState(false);
+  const [coordsStep, setCoordsStep] = useState(0);
+  const [steps, setSteps] = useState([]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -100,7 +102,7 @@ const TuiImageEditor = observer(({
     }
   }, [refEditor]);
 
-  const drawLine = (x, y, old, isFill) => {
+  const drawLine = (x, y, isFill) => {
     const ctx = canvasRef.current.getContext('2d');
 
     const adaptiveEraserWidth = eraserWidth * canvasZoomSize;
@@ -108,22 +110,20 @@ const TuiImageEditor = observer(({
     const adaptiveX = isFill ? (x * canvasZoomSize) : x;
     const adaptiveY = isFill ? (y * canvasZoomSize) : y;
 
-    const adaptiveOldX = isFill ? (old.x * canvasZoomSize) : old.x;
-    const adaptiveOldY = isFill ? (old.y * canvasZoomSize) : old.y;
-
     ctx.globalCompositeOperation = 'destination-out';
     ctx.filter = isSoftRound ? 'blur(2px)' : 'none';
 
     ctx.beginPath();
-    ctx.arc(adaptiveX, adaptiveY,
-      (adaptiveEraserWidth / 2) * canvasZoomSize, 0, 2 * Math.PI, false);
+    ctx.arc(adaptiveX, adaptiveY, adaptiveEraserWidth / 2, 0, 2 * Math.PI, false);
     ctx.fill();
 
     ctx.lineWidth = adaptiveEraserWidth;
     ctx.beginPath();
-    ctx.moveTo(adaptiveOldX, adaptiveOldY);
+    ctx.moveTo(oldCoords.x, oldCoords.y);
     ctx.lineTo(adaptiveX, adaptiveY);
     ctx.stroke();
+
+    setOldCoords({ x: adaptiveX, y: adaptiveY });
   };
 
   const drawCircle = (x, y, circleCanvas, circleCtx) => {
@@ -163,11 +163,8 @@ const TuiImageEditor = observer(({
 
     if (isMousePress) {
       circleCtx.clearRect(0, 0, circleCanvas.width, circleCanvas.height);
-
-      setOldCoords({ x, y });
-      setCoordsArray([...coordsArray, oldCoords]);
-
-      drawLine(x, y, oldCoords);
+      setCoordsArray([...coordsArray, { x, y }]);
+      drawLine(x, y, false);
     } else {
       drawCircle(x, y, circleCanvas, circleCtx);
     }
@@ -175,6 +172,16 @@ const TuiImageEditor = observer(({
 
   const onCanvasMouseUp = () => {
     setMousePress(false);
+    setOldCoords({});
+    if (coordsArray.length >= 1) {
+      setCoordsStep(coordsStep + 1);
+      setSteps([...steps, {
+        id: coordsStep,
+        type: 'coords',
+        coords: coordsArray,
+      }]);
+      setCoordsArray([]);
+    }
   };
 
   const onCanvasMouseLeave = () => {
@@ -211,10 +218,11 @@ const TuiImageEditor = observer(({
     }
 
     if (coordsArray) {
-      for (let i = 0; i < coordsArray.length; i++) {
-        const { x, y } = coordsArray[i];
-        setOldCoords({ x, y });
-        drawLine(x, y, coordsArray[i], true);
+      for (let i = 0; i < steps.length; i++) {
+        for (let j = 0; j < steps[i].coords.length; j++) {
+          const { x, y } = steps[i].coords[j];
+          drawLine(x, y, true);
+        }
       }
     }
   };
