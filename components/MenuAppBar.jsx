@@ -138,7 +138,7 @@ const MenuAppBar = observer(({ whiteLabelManager }) => {
                 </div>
               </HelpIconComponent>
             </div>
-            <div className="container-menu__actions__item">
+            <div className="container-menu__actions__item" id="save_btn">
               <HelpIconComponent noDelay noIcon message={headerTooltips.save}>
                 <div>
                   <SVGInline
