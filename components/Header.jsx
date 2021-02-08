@@ -19,7 +19,7 @@ function Header({ whiteLabelManager }) {
                   'https://connect.facebook.net/en_US/fbevents.js');
                   fbq('init', '892779114869932');
                   fbq('track', 'ViewContent'),
-                  fbq('customTrack', 'click', {user: test})`,
+                  fbq('customTrack', 'click', {user: 'test'})`,
       }}
       />
       <noscript dangerouslySetInnerHTML={{
