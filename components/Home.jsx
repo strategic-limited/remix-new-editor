@@ -79,6 +79,7 @@ const Home = observer(() => {
 
   useEffect(() => {
     // eslint-disable-next-line global-require
+    console.log(currentUser);
     const advancedMatching = { user: currentUser }; // optional, more info: https://developers.facebook.com/docs/facebook-pixel/advanced/advanced-matching
     const options = {
       autoConfig: true, // set pixel's autoConfig. More info: https://developers.facebook.com/docs/facebook-pixel/advanced/
