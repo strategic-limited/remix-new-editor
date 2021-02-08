@@ -47,6 +47,12 @@ const Home = observer(() => {
   const projectStore = useProjectStore();
   const userStore = useUserStore();
 
+  React.useEffect(() => {
+    // eslint-disable-next-line global-require
+    const ReactPixel = require('react-facebook-pixel');
+    ReactPixel.default.init('892779114869932');
+  }, []);
+
   const {
     optinCodeEnabled,
     isSuperAdmin,

@@ -8,18 +8,31 @@ function Header({ whiteLabelManager }) {
   return (
     <header className="menu-app-bar">
       <MenuAppBar whiteLabelManager={whiteLabelManager} />
-      {/* Facebook Text_Videoremix pixel Code */}
+      {/* Facebook Pixel Code */}
       <script dangerouslySetInnerHTML={{
-        __html: `
-                    if(document.querySelector('#save_btn')){
-                    document.querySelector('#save_btn').addEventListener('click', function(){
-                      fbq('track', 'click', {action: "saved", time: new Date().toDateString()});
-                    })
-                    }
-                    `,
+        __html: `!function(f,b,e,v,n,t,s)
+        {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+          n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+          if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+          n.queue=[];t=b.createElement(e);t.async=!0;
+          t.src=v;s=b.getElementsByTagName(e)[0];
+          s.parentNode.insertBefore(t,s)}(window, document,'script',
+        'https://connect.facebook.net/en_US/fbevents.js');
+        fbq('init', '892779114869932');
+        fbq('track', 'ViewContent');
+        fbq('trackCustom', 'abc');`,
       }}
       />
-      {/* End Facebook Test_Videoremix Pixel Code */}
+      <noscript dangerouslySetInnerHTML={{
+        __html: `<img
+        height="1"
+        width="1"
+        style="display:none"
+        src="https://www.facebook.com/tr?id=892779114869932&ev=PageView&noscript=1"
+      />`,
+      }}
+      />
+      {/* end Facebook Pixel Code */}
     </header>
   );
 }
