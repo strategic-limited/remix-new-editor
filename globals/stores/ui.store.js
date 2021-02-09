@@ -11,6 +11,7 @@ export default class UIStore {
     reaction(
       () => this.projectStore.activeElementId,
       () => {
+        debugger
         if (this.projectStore.activeElementId && this.projectStore.element
           && Object.values(POPCORN_ELEMENT_TYPES).includes(this.projectStore.element.type)) {
           this.toggleRightBlock();
@@ -25,7 +26,7 @@ export default class UIStore {
         } else if (this.projectStore.activeElementId
           && this.projectStore.retarget
           && this.projectStore.retarget.id === this.projectStore.activeElementId) {
-          this.secondaryWindowType = WINDOW_TYPES.SETTING;
+          this.setSecondaryWindowType(WINDOW_TYPES.SETTING);
         } else if (!this.isOpenFullWindow) {
           this.toggleRightBlock(false);
           this.secondaryWindowType = null;

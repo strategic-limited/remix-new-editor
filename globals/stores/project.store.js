@@ -489,12 +489,14 @@ export default class ProjectStore extends BaseStore {
       this.showedRetarget = false;
       if (popcornFunctions.end) {
         popcornFunctions.end(this.retarget);
+        this.releaseElement();
       }
     };
     this.retarget.start = (newOptions = retargetOptions) => {
       this.showedRetarget = true;
       if (popcornFunctions.start) {
         popcornFunctions.start(newOptions);
+        this.editElement(this.retarget.id);
       }
     };
   };
@@ -1733,7 +1735,6 @@ export default class ProjectStore extends BaseStore {
     };
     if (await sweetalert(alertProps)) {
       closeAllWindows();
-      debugger
       if (this.retarget) {
         this.toggleViewPersonalizer(true);
       }
@@ -2255,6 +2256,7 @@ export default class ProjectStore extends BaseStore {
       const options = { ...this.retarget.options, ...DEFAULT_OPTIONS };
 
       const retargetOptions = {
+        id: `0.${this.generateUid()}`,
         ...this.retarget,
         options,
       };
@@ -2262,19 +2264,20 @@ export default class ProjectStore extends BaseStore {
         retargetOptions.manifest = window.Popcorn.manifest.retargetForm;
       }
       popcornFunctions._setup(retargetOptions);
-      debugger
       this.retarget = { ...retargetOptions, ...popcornFunctions };
-      debugger
       this.retarget.end = () => {
         this.showedRetarget = false;
         if (popcornFunctions.end) {
           popcornFunctions.end(this.retarget);
+          this.releaseElement();
         }
       };
       this.retarget.start = (newOptions = retargetOptions) => {
         this.showedRetarget = true;
         if (popcornFunctions.start) {
+          debugger
           popcornFunctions.start(newOptions);
+          this.editElement(this.retarget.id);
         }
       };
     }

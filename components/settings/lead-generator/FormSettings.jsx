@@ -18,6 +18,7 @@ const TabMap = {
 
 const FormSettings = observer(({ tab = STYLES, element, update, fields, handleClose }) => {
   const Tab = TabMap[tab];
+  debugger
 
   const handleChange = (value, options) => {
     let newOptions = { ...value };
