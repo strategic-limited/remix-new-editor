@@ -150,8 +150,11 @@ const TuiImageEditor = observer(({
   };
 
   const onCanvasMouseDown = (event) => {
+    const x = event.nativeEvent.offsetX * canvasZoomSize;
+    const y = event.nativeEvent.offsetY * canvasZoomSize;
+
     setMousePress(true);
-    setOldCoords({ x: event.nativeEvent.offsetX, y: event.nativeEvent.offsetY });
+    setOldCoords({ x, y });
   };
 
   const onCanvasMouseMove = (event) => {
@@ -217,11 +220,11 @@ const TuiImageEditor = observer(({
       default: break;
     }
 
-    if (coordsArray) {
+    if (steps) {
       for (let i = 0; i < steps.length; i++) {
         for (let j = 0; j < steps[i].coords.length; j++) {
           const { x, y } = steps[i].coords[j];
-          drawLine(x, y, true);
+          drawLine(x, y, canvasZoomSize !== 1);
         }
       }
     }
