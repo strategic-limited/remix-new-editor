@@ -48,9 +48,9 @@ const TextToSpeechLibrary = observer(({ addedItems, setAddedItems, kind }) => {
   const [uploadedItems, setUploadedItems] = useState([]);
 
   useEffect(() => {
-    const advancedMatching = { user_email: currentUser.email };
+    const pixelOptions = { user_email: currentUser.email };
     if (window.fbq) {
-      window.fbq('trackCustom', 'TextToSpeech', advancedMatching);
+      window.fbq('trackCustom', 'TextToSpeech', pixelOptions);
     }
   }, []);
 
