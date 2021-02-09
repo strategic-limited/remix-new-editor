@@ -4,12 +4,12 @@ import MenuAppBar from './MenuAppBar';
 
 import useUserStore from './hooks/useUserStore';
 import useCommonStore from './hooks/useCommonStore';
+
 import PropTypes from '../lib/PropTypes';
 
 function Header({ whiteLabelManager }) {
   const { currentUser } = useUserStore();
   const { facebookPixelId } = useCommonStore();
-
 
   return (
     <header className="menu-app-bar">
