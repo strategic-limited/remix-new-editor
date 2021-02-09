@@ -3,6 +3,7 @@ import arrayMove from 'array-move';
 import size from 'lodash/size';
 import Bb from 'bluebird';
 import _ from 'lodash';
+import sweetalert from 'sweetalert';
 
 import Router from 'next/router';
 import BaseStore from './base.store';
@@ -44,7 +45,7 @@ import {
   SOCIALS,
   MAX_DURATION,
   ALLOWED_SAVE_AS,
-  DEFAULT_THUMBNAIL,
+  DEFAULT_THUMBNAIL, SOCIAL_FIELDS,
 } from '../../lib/constants/project';
 
 import MediaTypeDetector from '../../lib/utils/mediaTypeDetector';
@@ -61,6 +62,7 @@ import { radioButton } from '../../lib/constants/windowsLogics';
 import { ACTION_MAKE_COPY, ACTION_WATCH_VIDEO, PRODUCE_TABS } from '../../lib/constants/ui';
 import { ROUTES } from '../../lib/constants/routing';
 import { video360prefix, REGEX_MAP } from '../../lib/constants/settings/video';
+import { EMAIL_SKIP_TOKENS } from '../../lib/constants/campaigns/constants';
 
 const caretNames = Object.values(CARET_NAMES);
 
@@ -456,6 +458,9 @@ export default class ProjectStore extends BaseStore {
   createRetargetForm = (noUndo, kind, isPersonalizer) => {
     if (!noUndo) {
       this.setUndo();
+    }
+    if (this.retarget && this.retarget._teardown) {
+      this.retarget._teardown(this.retarget);
     }
     const popcornFunctions = window.Popcorn.compositions.retargetForm();
     const manifest = window.Popcorn.manifest.retargetForm;
@@ -1140,7 +1145,10 @@ export default class ProjectStore extends BaseStore {
   removeLayer = async (id) => {
     const currentLayerByOrder = this.layers.find(layer => layer.id === id);
     const layerName = currentLayerByOrder.name || currentLayerByOrder.defaultName;
-    const confirmDelete = await showConfirmation(`${CONFIRMATION_DELETE_LAYER.text} ${layerName}?`, '');
+    const confirmDelete = await showConfirmation({
+      text: `${CONFIRMATION_DELETE_LAYER.text} ${layerName}?`,
+      title: '',
+    });
     if (this.layers.length <= 1 || !confirmDelete) {
       return;
     }
@@ -1631,6 +1639,59 @@ export default class ProjectStore extends BaseStore {
     return this.item;
   };
 
+
+  getNotDefinedTokens = () => {
+    const personalization = this.getPersonalization();
+    if (!personalization || !personalization.length) {
+      return;
+    }
+    const tokens = personalization.filter(token => !EMAIL_SKIP_TOKENS.includes(token));
+    if (!tokens.length) {
+      return;
+    }
+    const retargetElements = (this.retarget && this.retarget.options.elements) || [];
+    const usedTokens = retargetElements.map((item) => item?.token?.toUpperCase());
+    const allowedSocials = this.item.allowedSocials || [];
+    if (allowedSocials.includes(SOCIALS.FACEBOOK)) {
+      usedTokens.concat(SOCIAL_FIELDS.FACEBOOK);
+    }
+    if (allowedSocials.includes(SOCIALS.LINKEDIN)) {
+      usedTokens.concat(SOCIAL_FIELDS.LINKEDIN);
+    }
+    return tokens.filter(token => !usedTokens.includes(token));
+  };
+
+  saveWithConfirm = async (options) => {
+    const { closeAllWindows, actionType, afterSave, setInitialView } = options;
+    if (await showConfirmation({ text: 'Project will be saved' })) {
+      closeAllWindows();
+      const project = await this.save();
+      if (!this.modified) {
+        if (actionType === ACTION_MAKE_COPY) {
+          afterSave(`/edit?remix=${this.item._id}`);
+        }
+        if (actionType === ACTION_WATCH_VIDEO) {
+          afterSave(this.item.url);
+        }
+      }
+      if (project && project._id) {
+        Router.push(
+          {
+            pathname: ROUTES.edit,
+            query: {
+              project: project._id,
+            },
+          },
+          undefined,
+          {
+            shallow: true,
+          },
+        );
+        setInitialView();
+      }
+    }
+  }
+
   @action
   checkAndSave = async ({
     changeRadioButton,
@@ -1640,48 +1701,45 @@ export default class ProjectStore extends BaseStore {
     actionType,
     afterSave,
   }) => {
-    try {
-      const errors = validateBeforeSave(this.item);
-      if (errors) {
-        switch (true) {
-          case errors.title: {
-            changeRadioButton(radioButton.BOTTOM);
-            return showProducePanel({ tab: PRODUCE_TABS.SETTINGS });
-          }
-          default: {
-            return showError('The project is not valid.');
-          }
+    const errors = validateBeforeSave(this.item);
+    if (errors) {
+      switch (true) {
+        case errors.title: {
+          changeRadioButton(radioButton.BOTTOM);
+          return showProducePanel({ tab: PRODUCE_TABS.SETTINGS });
         }
-      } else if (await showConfirmation('Project will be saved')) {
-        closeAllWindows();
-        const project = await this.save();
-        if (!this.modified) {
-          if (actionType === ACTION_MAKE_COPY) {
-            afterSave(`/edit?remix=${this.item._id}`);
-          }
-          if (actionType === ACTION_WATCH_VIDEO) {
-            afterSave(this.item.url);
-          }
-        }
-        if (project && project._id) {
-          Router.push(
-            {
-              pathname: ROUTES.edit,
-              query: {
-                project: project._id,
-              },
-            },
-            undefined,
-            {
-              shallow: true,
-            },
-          );
-          setInitialView();
+        default: {
+          return showError('The project is not valid.');
         }
       }
-    } catch (e) {
-      showError(e.message);
     }
+    const notDefinedTokens = this.getNotDefinedTokens();
+
+    if (!notDefinedTokens && !notDefinedTokens.length) {
+      return this.saveWithConfirm({ closeAllWindows, actionType, afterSave, setInitialView });
+    }
+    const alertProps = {
+      title: `Not have tokens  ${notDefinedTokens.join('  ')}`,
+      text: 'Please add tokens',
+      icon: 'info',
+      buttons: {
+        confirm: {
+          text: 'Edit Project',
+          value: true,
+          closeModal: true,
+        },
+        cancel: 'Skip',
+      },
+    };
+    if (await sweetalert(alertProps)) {
+      closeAllWindows();
+      debugger
+      if (this.retarget) {
+        this.toggleViewPersonalizer(true);
+      }
+      return;
+    }
+    return this.saveWithConfirm({ closeAllWindows, actionType, afterSave, setInitialView });
   }
 
   @action
@@ -2189,6 +2247,37 @@ export default class ProjectStore extends BaseStore {
 
   @action
   toggleViewPersonalizer = (showed) => {
+    if (!this.retarget) {
+      return;
+    }
+    if (!this.retarget.start || !this.retarget.end) {
+      const popcornFunctions = window.Popcorn.compositions.retargetForm();
+      const options = { ...this.retarget.options, ...DEFAULT_OPTIONS };
+
+      const retargetOptions = {
+        ...this.retarget,
+        options,
+      };
+      if (!retargetOptions.manifest) {
+        retargetOptions.manifest = window.Popcorn.manifest.retargetForm;
+      }
+      popcornFunctions._setup(retargetOptions);
+      debugger
+      this.retarget = { ...retargetOptions, ...popcornFunctions };
+      debugger
+      this.retarget.end = () => {
+        this.showedRetarget = false;
+        if (popcornFunctions.end) {
+          popcornFunctions.end(this.retarget);
+        }
+      };
+      this.retarget.start = (newOptions = retargetOptions) => {
+        this.showedRetarget = true;
+        if (popcornFunctions.start) {
+          popcornFunctions.start(newOptions);
+        }
+      };
+    }
     if (showed) {
       this.retarget.start();
     } else {
