@@ -17,6 +17,8 @@ const IframePlayer = (props) => {
 
   const { containerClassName, videoClassName, item: { url, title }, item } = props;
 
+  console.log(url);
+
   const [isLoading, setIsLoading] = React.useState(true);
 
   const parsedProject = React.useMemo(() => JSON.parse(item.project.data),
