@@ -71,25 +71,10 @@ const Home = observer(() => {
     socialFbEnabled,
     wrapperFeatureEnabled,
     textMaskEnabled,
-    currentUser,
   } = userStore;
   const uiStore = useUIStore();
   const { openModal, closeModal } = useModalStore();
   const [shouldShowTGModal, setShouldShowTGModal] = useState(templateGeneratorEnabled);
-
-  useEffect(() => {
-    // eslint-disable-next-line global-require
-    console.log(currentUser);
-    const advancedMatching = { user: currentUser.id }; // optional, more info: https://developers.facebook.com/docs/facebook-pixel/advanced/advanced-matching
-    const options = {
-      autoConfig: true, // set pixel's autoConfig. More info: https://developers.facebook.com/docs/facebook-pixel/advanced/
-      debug: false, // enable logs
-    };
-    // eslint-disable-next-line global-require
-    const ReactPixel = require('react-facebook-pixel').default;
-    ReactPixel.init('892779114869932', advancedMatching, options);
-    ReactPixel.trackCustom('click', { user: currentUser.email });
-  }, []);
 
   useEffect(() => {
     if (!project && pathname !== ROUTES.edit) {
