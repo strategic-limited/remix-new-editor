@@ -19,6 +19,8 @@ function Header({ whiteLabelManager }) {
                   'https://connect.facebook.net/en_US/fbevents.js');
                   fbq('init', '892779114869932');
                   fbq('track', 'PageView'),
+                  fbq('track', 'ViewContent'),
+                  fbq('customTrack', 'TEST', {test_opt: 1234}),
                   fbq('customTrack', 'click', {user: 'test'})`,
       }}
       />
