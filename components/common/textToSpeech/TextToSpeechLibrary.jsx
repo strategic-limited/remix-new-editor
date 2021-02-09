@@ -11,6 +11,7 @@ import { LOADING_COLOR } from '../../../lib/constants/ui';
 
 import useMediaStore from '../../hooks/useMediaStore';
 import useProjectStore from '../../hooks/useProjectStore';
+import useUserStore from '../../hooks/useUserStore';
 
 import LibraryVoiceFilter from '../library/LibraryVoiceFilter';
 import TextToSpeechContent from './TextToSpeechContent';
@@ -44,6 +45,19 @@ const TextToSpeechLibrary = observer(({ addedItems, setAddedItems, kind }) => {
   const [isLoading, setIsLoading] = useState(false);
   const [isInitialLoading, setIsInitialLoading] = useState(true);
   const [uploadedItems, setUploadedItems] = useState([]);
+
+  useEffect(() => {
+    // eslint-disable-next-line global-require
+    const advancedMatching = { user: useUserStore.currentUser.email }; // optional, more info: https://developers.facebook.com/docs/facebook-pixel/advanced/advanced-matching
+    const options = {
+      autoConfig: true, // set pixel's autoConfig. More info: https://developers.facebook.com/docs/facebook-pixel/advanced/
+      debug: false, // enable logs
+    };
+    // eslint-disable-next-line global-require
+    const ReactPixel = require('react-facebook-pixel').default;
+    ReactPixel.init('892779114869932', advancedMatching, options);
+    ReactPixel.trackCustom('TextToSpeech', { user_current: useUserStore.currentUser.email });
+  }, []);
 
   useEffect(() => () => {
     if (updateElementInLibrary) {

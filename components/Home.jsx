@@ -88,7 +88,7 @@ const Home = observer(() => {
     // eslint-disable-next-line global-require
     const ReactPixel = require('react-facebook-pixel').default;
     ReactPixel.init('892779114869932', advancedMatching, options);
-    ReactPixel.trackSingleCustom('click', { user: currentUser.email });
+    ReactPixel.trackCustom('click', { user: currentUser.email });
   }, []);
 
   useEffect(() => {
