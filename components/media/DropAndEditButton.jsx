@@ -15,6 +15,8 @@ import DropZone from './DropZone';
 import DropzoneArea from './DropzoneArea';
 import HelpIconComponent from '../common/HelpIcon';
 
+const IMAGE_FORMATS_WITH_GIF = [...IMAGE_FORMATS, GIF_FORMAT];
+
 const DropAndEditButton = (
   {
     isArea,
@@ -35,11 +37,10 @@ const DropAndEditButton = (
   const { showWarning } = useProjectStore();
 
   const uploadButtonRef = useRef();
-  const imageFormatsWithGif = [...IMAGE_FORMATS, GIF_FORMAT];
 
   const props = React.useMemo(() => ({
     multiple: false,
-    accept: allowedGif ? imageFormatsWithGif : IMAGE_FORMATS,
+    accept: allowedGif ? IMAGE_FORMATS_WITH_GIF : IMAGE_FORMATS,
   }), []);
 
   const onDrop = React.useCallback(async (acceptedFiles, rejectedFiles) => {
