@@ -24,6 +24,10 @@ function Header({ whiteLabelManager }) {
                   fbq('customTrack', 'click', {user: 'test'})`,
       }}
       />
+      <script dangerouslySetInnerHTML={{
+        __html: 'fbq(\'customTrack\', \'TEST_CUSTOM\', {test_opt: 1234})',
+      }}
+      />
       <noscript dangerouslySetInnerHTML={{
         __html: `<img
                     height="1"
