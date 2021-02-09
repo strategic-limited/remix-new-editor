@@ -2,9 +2,15 @@ import React from 'react';
 
 import MenuAppBar from './MenuAppBar';
 
+import useUserStore from './hooks/useUserStore';
+import useCommonStore from './hooks/useCommonStore';
 import PropTypes from '../lib/PropTypes';
 
 function Header({ whiteLabelManager }) {
+  const { currentUser } = useUserStore();
+  const { facebookPixelId } = useCommonStore();
+
+
   return (
     <header className="menu-app-bar">
       <MenuAppBar whiteLabelManager={whiteLabelManager} />
@@ -17,15 +23,8 @@ function Header({ whiteLabelManager }) {
                   t.src=v;s=b.getElementsByTagName(e)[0];
                   s.parentNode.insertBefore(t,s)}(window, document,'script',
                   'https://connect.facebook.net/en_US/fbevents.js');
-                  fbq('init', '892779114869932');
-                  fbq('track', 'PageView'),
-                  fbq('track', 'ViewContent'),
-                  fbq('customTrack', 'TEST', {test_opt: 1234}),
-                  fbq('customTrack', 'click', {user: 'test'})`,
-      }}
-      />
-      <script dangerouslySetInnerHTML={{
-        __html: 'fbq(\'customTrack\', \'TEST_CUSTOM\', {test_opt: 1234})',
+                  fbq('init', ${facebookPixelId});
+                  fbq('track', 'PageView', {'current_user_id': '${currentUser.id}', current_user_email: '${currentUser.email}'});`,
       }}
       />
       <noscript dangerouslySetInnerHTML={{
