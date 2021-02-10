@@ -40,10 +40,8 @@ const Publisher = ({ children, withIframe }) => {
     setLoading(true);
     const messageId = `${Date.now()}/${Math.random()}`;
 
-    console.log(data);
     const result = new Promise((resolve, reject) => {
       const receiver = ({ data: messageData }) => {
-        console.log(messageData);
         if (messageData.messageId !== messageId) {
           return;
         }
@@ -55,6 +53,7 @@ const Publisher = ({ children, withIframe }) => {
           resolve(messageData);
           setLoading(false);
         }
+        setLoading(false);
       };
       window.addEventListener('message', receiver);
     });
