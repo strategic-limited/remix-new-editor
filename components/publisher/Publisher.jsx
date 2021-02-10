@@ -42,6 +42,7 @@ const Publisher = ({ children, withIframe }) => {
 
     const result = new Promise((resolve, reject) => {
       const receiver = ({ data: messageData }) => {
+        console.log(messageData);
         if (messageData.messageId !== messageId) {
           return;
         }
