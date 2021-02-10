@@ -51,12 +51,13 @@ export default observer(({ options: { type, useAudio }, handleClose }) => {
     isSuperAdmin,
   } = useUserStore();
 
-  const { updateItem, item } = useProjectStore();
+  const { updateItem } = useProjectStore();
 
   const [saveOptionsVisible, setSaveOptionsVisible] = useState(false);
   const [showHiddenButton, setShowHiddenButton] = useState(false);
   const [time, setTime] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
+  const [showPipButton, setShowPipButton] = useState(false);
 
   let { current: player } = playerRef;
 
@@ -79,6 +80,9 @@ export default observer(({ options: { type, useAudio }, handleClose }) => {
 
       player.on('deviceReady', () => {
         setShowHiddenButton(true);
+        if (config.plugins.record.video !== false) {
+          setShowPipButton(true);
+        }
       });
 
       player.recordToggle.on('click', () => {
@@ -180,23 +184,38 @@ export default observer(({ options: { type, useAudio }, handleClose }) => {
       setIsLoading(false);
     }
   }, [player]);
-  const getLink = async () => {
+
+  const getLink = React.useCallback(async () => {
     if (!player.recordedData) {
       return;
     }
     setIsLoading(true);
+    const blob = player.recordedData;
+    const decoder = new Decoder();
+    const reader = new Reader();
+
+    reader.logging = false;
+    reader.drop_default_duration = false;
     try {
-      const data = await uploadMedia({ data: player.recordedData });
-      updateItem({ preview: data.url });
-      showSuccess(`Preview link was created: ${item.preview}`, 'success');
+      const data = await readAsArrayBuffer(blob);
+      const elms = decoder.decode(data);
+      elms.forEach((elm) => { reader.read(elm); });
+      reader.stop();
+      const refinedMetadataBuf = tools.makeMetadataSeekable(
+        reader.metadatas, reader.duration, reader.cues);
+      const body = data.slice(reader.metadataSize);
+      const result = new Blob([refinedMetadataBuf, body],
+        { type: blob.type });
+      const updatedData = await uploadMedia({ data: result });
+      updateItem({ preview: updatedData.url });
+      showSuccess(`Preview link was created:  ${updatedData.url}`, 'Success');
       handleClose();
     } catch (e) {
-      console.error('error', e);
       showError(e.message || e.data || e.toString());
     } finally {
       setIsLoading(false);
     }
-  };
+  }, [player]);
 
   const handleClick = useCallback(() => {
     const recorder = player.record();
@@ -230,8 +249,20 @@ export default observer(({ options: { type, useAudio }, handleClose }) => {
           ) : (
             <div>
               <div data-vjs-player>
-                <video ref={videoRef} className="video-js vjs-default-skin" playsInline />
-                {showHiddenButton && <button className="recorder-button-hidden" onClick={handleClick} />}
+                <video
+                  ref={videoRef}
+                  className="video-js vjs-default-skin pic-to-pic-disable"
+                  playsInline
+                />
+                {showHiddenButton && (
+                  <button className="recorder-button-hidden" onClick={handleClick} />
+                )}
+                {showPipButton && (
+                  <button
+                    onClick={() => videoRef.current.requestPictureInPicture()}
+                    className="pic-to-pic vjs-pip-button vjs-control vjs-button vjs-icon-picture-in-picture-start"
+                  />
+                )}
               </div>
               <div className={`recorder-modal-options ${saveOptionsVisible ? '' : 'recorder-modal-options_hidden'}`}>
                 <button

@@ -43,9 +43,13 @@ const PopcornElements = observer(({
     projectData,
     updateVideoDuration,
     updateElementFromTimeline,
-    addElement,
+    createNewElement,
     releaseElement,
+    setUndo,
+    setIsAddingTransition,
+    removeTransition,
     activeElementId,
+    removedTransition,
   } = useProjectStore();
 
   const {
@@ -56,6 +60,7 @@ const PopcornElements = observer(({
     setTimeOnClick,
     contextMenu,
     setContextMenu,
+    setIsActiveTimeline,
   } = useTimelineStore();
 
   const layersCount = React.useMemo(() => layers.length, [layers.length]);
@@ -65,9 +70,16 @@ const PopcornElements = observer(({
   }
 
   const onDropElement = ({ action }, monitor) => {
-    const data = dropItemOnTimeline(
-      monitor, timelineRowHeight, sortableWidth, startDateWithZoom, endDateWithZoom, layers,
-    );
+    const data = dropItemOnTimeline({
+      monitor,
+      timelineRowHeight,
+      sortableWidth,
+      startDateWithZoom,
+      startDate,
+      endDateWithZoom,
+      layers,
+      projectData,
+    });
     action(data);
   };
 
@@ -103,6 +115,7 @@ const PopcornElements = observer(({
   }, [getExtraDuration]);
 
   const insertTransition = async ({ transition, element }) => {
+    setIsAddingTransition(true);
     const transitionDuration = +((transition.end - transition.start).toFixed(2));
     transition.start = +(transition.start.toFixed(2)) + TRANSITION_TIMELINE_OFFSET;
     transition.end = +(transition.end.toFixed(2)) + TRANSITION_TIMELINE_OFFSET;
@@ -130,7 +143,7 @@ const PopcornElements = observer(({
         return null;
       });
     });
-
+    setUndo();
     if (elementsForUpdate && elementsForUpdate.length) {
       elementsForUpdate.forEach(item => {
         if (item.popcornOptions.start <= itemStartAfterToVideo || !itemStartAfterToVideo) {
@@ -152,7 +165,7 @@ const PopcornElements = observer(({
             elementId: item.id,
             start: item.popcornOptions.start + transitionDuration,
             end: item.popcornOptions.end + transitionDuration,
-          })));
+          }, false)));
       }
     }
 
@@ -161,11 +174,16 @@ const PopcornElements = observer(({
       elementId: element.id,
       start: transition.end + TRANSITION_TIMELINE_OFFSET,
       end: (element.end - element.start) + transition.end,
-    });
-    await addElement({
+    }, false);
+    await createNewElement({
       ...DEFAULT_SETTINGS[POPCORN_ELEMENT_TYPES.VIDEO_TRANSITION],
       ...transition,
     });
+    setIsAddingTransition(false);
+    if (removedTransition) {
+      setUndo();
+    }
+    removeTransition();
   };
 
   const layouts = React.useMemo(() => elements.map(element => {
@@ -303,6 +321,7 @@ const PopcornElements = observer(({
   };
 
   const handleInteraction = (type, changes, newElements) => {
+    setIsActiveTimeline(true);
     switch (type) {
       case Timeline.changeTypes.oneItemSelected: {
         changes.e.stopPropagation();
@@ -310,12 +329,10 @@ const PopcornElements = observer(({
         const idx = timelineSelectedItems.indexOf(changes.item.id);
         if (changes.e.ctrlKey || changes.e.shiftKey || changes.e.metaKey) {
           if (idx >= 0) {
-            if (activeElementId !== changes.item.id) {
-              selectItem(changes.e, changes.item.i);
-            } else {
-              newSelection.splice(idx, 1);
+            if (activeElementId === changes.item.id) {
               releaseElement();
             }
+            newSelection.splice(idx, 1);
           } else {
             newSelection.push(changes.item.key);
             if (Object.values(POPCORN_ELEMENT_TYPES).includes(changes.item.type)) {

@@ -3,12 +3,20 @@ import { Waypoint } from 'react-waypoint';
 import PropTypes from '../../../lib/PropTypes';
 import { LibrarySpinner } from '../../media/Loader';
 
-const Content = ({ items, hasMore, uploadNewItems, isLoading, element: Element }) => (
-  <div className="list-items">
+const Content = ({
+  items,
+  hasMore,
+  uploadNewItems,
+  isLoading,
+  element: Element,
+  className,
+  activeItem,
+}) => (
+  <div className={className}>
     {items && items.length ? (
       <Fragment>
         {items.map((item) => (
-          <Element item={item} key={item._id} />
+          <Element item={item} key={item._id} activeItem={activeItem} />
         ))}
       </Fragment>
     ) : null}
@@ -23,6 +31,10 @@ const Content = ({ items, hasMore, uploadNewItems, isLoading, element: Element }
   </div>
 );
 
+Content.defaultProps = {
+  className: 'list-items',
+};
+
 Content.propTypes = {
   items: PropTypes.arrayOrObservableArrayOf(
     PropTypes.shape(),
@@ -31,5 +43,7 @@ Content.propTypes = {
   uploadNewItems: PropTypes.func.isRequired,
   isLoading: PropTypes.bool.isRequired,
   element: PropTypes.func.isRequired,
+  className: PropTypes.string,
+  activeItem: PropTypes.string,
 };
 export default Content;

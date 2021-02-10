@@ -135,6 +135,11 @@ export default class UserStore {
   }
 
   @computed
+  get editorEnabled() {
+    return this.isfeatureEnabled(FEATURES.EDITOR);
+  }
+
+  @computed
   get stickersEnabled() {
     return this.isfeatureEnabled(FEATURES.STICKERS);
   }
@@ -192,6 +197,16 @@ export default class UserStore {
   @computed
   get socialFbEnabled() {
     return this.isfeatureEnabled(FEATURES.SOCIAL_FB_ELEMENT);
+  }
+
+  @computed
+  get textToSpeechPitchEnabled() {
+    return this.isfeatureEnabled(FEATURES.REVOLUTION_PITCH);
+  }
+
+  @computed
+  get textToSpeechSpeedEnabled() {
+    return this.isfeatureEnabled(FEATURES.REVOLUTION_SPEED);
   }
 
   @computed
@@ -255,5 +270,10 @@ export default class UserStore {
   @computed
   get revolutionAdvancedOptInEnabled() {
     return this.isfeatureEnabled(FEATURES.REVOLUTION_ADVANCED_OPTIN);
+  }
+
+  @computed
+  get downloaderEnabled() {
+    return this.isfeatureEnabled(FEATURES.REVOLUTION_DOWNLOADER);
   }
 }

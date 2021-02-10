@@ -8,11 +8,19 @@ import Router from 'next/router';
 import BaseStore from './base.store';
 import { emitter, emitterActions } from '../../lib/mitt/emitter';
 import blendModeConstants from '../../lib/constants/blendMode';
-import { ASSET_TYPES } from '../../lib/constants/media';
+import { ASSET_TYPES, AUDIO_KINDS } from '../../lib/constants/media';
 import { GOOGLE_MAP_VALUES } from '../../lib/constants/googleMap';
 import preRemixVoice from '../../lib/constants/preRemixVoice';
 import { PRE_REMIX_VOICE_MODAL } from '../../lib/constants/modals';
+import {
+  DEFAULT_WIDTH as jsonDefaultWidth,
+  DEFAULT_HEIGHT as jsonDefaultHeight,
+  DEFAULT_TOP as jsonDefaultTop,
+  DEFAULT_LEFT as jsonDefaultLeft,
+  JSON_ANIMATION_OUT_DURATION,
+} from '../../lib/constants/settings/json-animation';
 
+import { INITIAL_VALUES } from '../../lib/constants/settings/vrtext-element';
 import {
   SEQUENCER,
   POPCORN_ELEMENT_TYPES,
@@ -24,6 +32,7 @@ import { isLayerFulfilled, validateBeforeSave } from '../../lib/utils/project';
 import { NONE_CLASS, ANIMATION_TYPES } from '../../lib/constants/animations';
 import { DEFAULT_OPTIONS, DEFAULT_OPTIONS_OPTIN } from '../../lib/constants/settings/retarget-settings';
 import { FB_PLUGINS } from '../../lib/constants/settings/social';
+import { createItemsInCombinedElement, destroyCombined } from '../../lib/utils/combinedUtils';
 
 import {
   SANTISECOND,
@@ -55,6 +64,13 @@ import { video360prefix, REGEX_MAP } from '../../lib/constants/settings/video';
 
 const caretNames = Object.values(CARET_NAMES);
 
+const {
+  WIDTH: textDefaultWidth,
+  HEIGHT: textDefaultHeight,
+  TOP: textDefaultTop,
+  LEFT: textDefaultLeft,
+} = INITIAL_VALUES;
+
 export default class ProjectStore extends BaseStore {
   constructor(props, runReaction = true) {
     super(props);
@@ -62,6 +78,7 @@ export default class ProjectStore extends BaseStore {
     this.elements = [];
     this.mediaTypeDetector = new MediaTypeDetector();
     this.userStore = props.userStore;
+
     if (runReaction) {
       reaction(
         () => this.popcorn,
@@ -79,8 +96,8 @@ export default class ProjectStore extends BaseStore {
             this.isLoaded = true;
           });
           this.popcorn.on('elementUpdated', (data) => {
-            const { element, options } = data;
-            this.findAndUpdate(element.id, options);
+            const { element, options, setUndo = true } = data;
+            this.findAndUpdate(element.id, options, setUndo);
           });
           this.popcorn.on('timeupdate', () => {
             this.time = this.popcorn.currentTime() * SANTISECOND;
@@ -98,48 +115,67 @@ export default class ProjectStore extends BaseStore {
           this.popcorn.on('play', () => {
             this.isPlayed = true;
           });
-          emitter.on(emitterActions.SELECT, id => {
-            if (id) {
-              this.timelineSelectedItems = [id];
-              const element = this.getElementById(id);
-              if (element) {
-                const { popcornOptions } = element;
-                const currentTime = this.time / SANTISECOND;
-                if (currentTime < popcornOptions.start || currentTime > popcornOptions.end) {
-                  this.updateTime(popcornOptions.start * SANTISECOND);
-                }
-
-                if (this.activeElementId !== id) {
-                  this.editElement(id);
-                }
-              }
-            }
-          });
-          emitter.on(emitterActions.DELETE, id => {
-            this.removeElement(id);
-          });
-          emitter.on(emitterActions.SEQUENCES_LOADING, () => {
-            this.isLoadingSequencer = true;
-          });
-          emitter.on(emitterActions.SEQUENCES_READY, () => {
-            this.isLoadingSequencer = false;
-          });
-          emitter.on(emitterActions.VIDEO_READY, ({ id, width, height }) => {
-            this.elements = this.elements.map(el => {
-              if (el.id === id) {
-                return {
-                  ...el,
-                  dimensions: { width, height },
-                };
-              }
-              return el;
-            });
-          });
-          emitter.on(emitterActions.VIDEO_LOOPED, () => {
-            this.isLooped = true;
-          });
         },
       );
+
+      emitter.on(emitterActions.SELECT, data => {
+        let id = data;
+        let isCtrlKey = false;
+        if (typeof data === 'object') {
+          id = data.id;
+          isCtrlKey = data.isCtrlKey;
+        }
+
+        if (id) {
+          const element = this.getElementById(id);
+          if (element) {
+            const { popcornOptions } = element;
+            const currentTime = this.time / SANTISECOND;
+            if (currentTime < popcornOptions.start || currentTime > popcornOptions.end) {
+              const idleTime = popcornOptions.start
+                + (popcornOptions.end - popcornOptions.start) / 2;
+              this.updateTime(idleTime * SANTISECOND);
+            }
+
+            if (isCtrlKey) {
+              const indexId = this.combinedItems.indexOf(id);
+              if (indexId === -1) {
+                this.combinedItems.push(id);
+              } else {
+                this.combinedItems.splice(indexId, 1);
+              }
+            }
+
+            if (this.activeElementId !== id) {
+              this.editElement(id);
+            }
+          }
+        }
+      });
+
+      emitter.on(emitterActions.DELETE, id => {
+        this.removeElement(id);
+      });
+      emitter.on(emitterActions.SEQUENCES_LOADING, () => {
+        this.isLoadingSequencer = true;
+      });
+      emitter.on(emitterActions.SEQUENCES_READY, () => {
+        this.isLoadingSequencer = false;
+      });
+      emitter.on(emitterActions.VIDEO_READY, ({ id, width, height }) => {
+        this.elements = this.elements.map(el => {
+          if (el.id === id) {
+            return {
+              ...el,
+              dimensions: { width, height },
+            };
+          }
+          return el;
+        });
+      });
+      emitter.on(emitterActions.VIDEO_LOOPED, () => {
+        this.isLooped = true;
+      });
 
       reaction(
         () => this.item.allowedSocials
@@ -154,14 +190,14 @@ export default class ProjectStore extends BaseStore {
     }
   }
 
-  setUndo = () => {
+  setUndo = (activeElementId) => {
     const snapshot = toJS(this.projectData);
     this.redoStore = [];
     this.setUndoRedoAction({
       projectData: snapshot,
       duration: this.duration,
       retarget: { ...this.retarget },
-      activeElementId: this.activeElementId,
+      activeElementId: activeElementId || this.activeElementId,
     });
   };
 
@@ -213,12 +249,22 @@ export default class ProjectStore extends BaseStore {
 
   @observable isFirstTrackFull;
 
+  @observable timelineSelectedItems = [];
+
+  @observable combinedItems = [];
+
+  @observable isTransition;
+
+  @observable isAddingTransition = false;
+
+  @observable removedTransition = null;
+
   @observable pluginDefaults = {
     [POPCORN_ELEMENT_TYPES.TEXT]: {},
     [POPCORN_ELEMENT_TYPES.IMAGE]: {},
   };
 
-  getPersonalization = () => getCustomVarsFromMediaArr(this.projectData.media);
+  getPersonalization = (data) => getCustomVarsFromMediaArr(data || this.projectData.media)
 
   generateUid = () => `${Date.now()}/${Math.random()}/${Date.now() * Math.random()}`;
 
@@ -249,6 +295,9 @@ export default class ProjectStore extends BaseStore {
     }
 
     this.modified = true;
+    const activeElement = this.activeElementId && this.getElementById(this.activeElementId);
+    this.isTransition = activeElement
+      && activeElement.type === POPCORN_ELEMENT_TYPES.VIDEO_TRANSITION;
     const { projectData, duration, retarget, activeElementId } = targetData[targetDataLength - 1];
     const snapshot = toJS(this.projectData);
     targetData.pop();
@@ -256,7 +305,7 @@ export default class ProjectStore extends BaseStore {
     this.setUndoRedoAction({
       projectData: snapshot,
       duration: this.duration,
-      retarget: { ...this.retarget },
+      retarget: _.isEmpty(this.retarget) ? null : { ...this.retarget },
       activeElementId: this.activeElementId,
     }, !undo);
     if (this.activeElementId !== activeElementId) {
@@ -287,16 +336,28 @@ export default class ProjectStore extends BaseStore {
     }
   };
 
+  @action
+  setIsAddingTransition = (value) => {
+    this.isAddingTransition = value;
+  }
+
+  @action
+  setRemovedTransition = (value) => {
+    this.removedTransition = value;
+  }
+
   setElementOptions = async (item) => {
     const { track, type } = item || {};
     const options = this.pluginDefaults && this.pluginDefaults[type]
       ? { ...this.pluginDefaults[type].popcornOptions } || {} : {};
-    options.start = item.start || (Math.ceil(this.time) / SANTISECOND);
+    options.start = item.start ?? (Math.ceil(this.time) / SANTISECOND);
     const duration = item.duration || DEFAULT_DURATION;
     options.end = item.end || (options.start + duration);
     options.id = `0.${this.generateUid()}`;
     options.zindex = track && track.order ? MAX_ZINDEX - track.order : MAX_ZINDEX;
     options.opacity = 100;
+    options.left = item?.left;
+    options.top = item?.top;
 
     switch (type) {
       case SEQUENCER: {
@@ -319,8 +380,9 @@ export default class ProjectStore extends BaseStore {
         let { fileMeta } = item;
         if (!fileMeta) {
           try {
-            fileMeta = await this.mediaTypeDetector.getMetadata(source[0], item.kind === 'audio'
-              ? 'audio' : 'video', fileDuration,
+            const isAudio = AUDIO_KINDS.includes(item.kind);
+            fileMeta = await this.mediaTypeDetector.getMetadata(source[0], isAudio
+              ? ASSET_TYPES.AUDIO : ASSET_TYPES.VIDEO, fileDuration,
             this.userStore.video360Enabled);
           } catch (e) {
             // if there is no error, then loading will hide, after adding the item to the popcorn
@@ -366,7 +428,22 @@ export default class ProjectStore extends BaseStore {
       }
       case POPCORN_ELEMENT_TYPES.IMAGE: {
         options.src = item.src;
-        options.fill = false;
+        options.fill = item.fill || false;
+        break;
+      }
+      case POPCORN_ELEMENT_TYPES.TEXT: {
+        options.width = item.width ?? textDefaultWidth;
+        options.height = item.height ?? textDefaultHeight;
+        options.top = item.top ?? textDefaultTop;
+        options.left = item.left ?? textDefaultLeft;
+        break;
+      }
+      case POPCORN_ELEMENT_TYPES.JSON_ANIMATION: {
+        options.width = item.width ?? jsonDefaultWidth;
+        options.height = item.height ?? jsonDefaultHeight;
+        options.top = item.top ?? jsonDefaultTop;
+        options.left = item.left ?? jsonDefaultLeft;
+        options.outDuration = JSON_ANIMATION_OUT_DURATION;
         break;
       }
       default:
@@ -441,8 +518,8 @@ export default class ProjectStore extends BaseStore {
     if (this.retarget && this.retarget.options && this.retarget.id) {
       const isAdvancedOptin = kind === POPCORN_ELEMENT_TYPES.ADVANCED_OPTIN;
       Object.keys(DEFAULT_OPTIONS_OPTIN).forEach(key => {
-        const defaultValue = this.retarget.manifest.options[key].default
-          ?? this.retarget.options[key];
+        const defaultValue = DEFAULT_OPTIONS[key] || (this.retarget.manifest.options[key].default
+          ?? this.retarget.options[key]);
         let currentValue = this.retarget.options[key];
         // eslint-disable-next-line no-prototype-builtins
         if (this.retarget.options.hasOwnProperty(key)) {
@@ -519,9 +596,10 @@ export default class ProjectStore extends BaseStore {
   }
 
   @action
-  findAndUpdate = (elementId, options = {}) => {
+  findAndUpdate = (elementId, options = {}, setUndo = true) => {
     const newValues = Object.keys(options);
-    if (newValues && newValues.length && !newValues.every(key => caretNames.includes(key))) {
+    if (setUndo && newValues && newValues.length
+      && !newValues.every(key => caretNames.includes(key))) {
       this.setUndo();
     }
     if (this.retarget && elementId === this.retarget.id) {
@@ -541,7 +619,15 @@ export default class ProjectStore extends BaseStore {
         media.tracks.forEach((track) => {
           track.trackEvents = track.trackEvents.map((trackEvent) => {
             if (trackEvent.id === elementId) {
-              trackEvent.popcornOptions = { ...trackEvent.popcornOptions, ...options };
+              if (trackEvent.type === POPCORN_ELEMENT_TYPES.COMBINED && options.combinedItemId) {
+                trackEvent.popcornOptions.items.forEach((combinedItem, i) => {
+                  if (combinedItem.id === options.combinedItemId) {
+                    trackEvent.popcornOptions.items[i] = { ...combinedItem, ...options };
+                  }
+                });
+              } else {
+                trackEvent.popcornOptions = { ...trackEvent.popcornOptions, ...options };
+              }
             }
             return trackEvent;
           });
@@ -559,7 +645,7 @@ export default class ProjectStore extends BaseStore {
     // end or animation, this is necessary to rerender the elements
     const { start, end, animation, title, duration, htmlText, loop, type } = options;
     this.elements = this.elements.map(element => {
-      if (element.id === elementId) {
+      if (element.id === elementId && !options.combinedItemId) {
         const newOptions = {};
         if (start !== undefined && start !== element.popcornOptions.start) {
           newOptions.start = start;
@@ -695,7 +781,7 @@ export default class ProjectStore extends BaseStore {
   };
 
   @action
-  setPopcorn = (target) => {
+  setPopcorn = (target, time) => {
     if (!this.popcornObject) {
       return;
     }
@@ -707,14 +793,21 @@ export default class ProjectStore extends BaseStore {
     if (this.popcorn && this.popcorn.target) {
       window.Popcorn.destroy(this.popcorn);
     }
+
     this.popcorn = window.Popcorn.smart(target,
       this.popcornObject.mediaUrlsString, this.popcornObject.mediaPopcornOptions);
     this.attach(target);
+
+    if (time !== undefined) {
+      this.updateTime(time);
+    }
   };
 
   @action
-  updateElementFromTimeline = (options) => {
-    this.setUndo();
+  updateElementFromTimeline = (options, setUndo = true) => {
+    if (setUndo) {
+      this.setUndo();
+    }
     this.modified = true;
     const { needUpdateLayer, needUpdateStartEnd, elementId, start, end, layerLevel } = options;
     if (needUpdateLayer) {
@@ -756,18 +849,25 @@ export default class ProjectStore extends BaseStore {
   };
 
   @action
-  setProjectData = (data) => {
+  setProjectData = (data, isUpdateId) => {
     let layers = [];
     const elements = [];
     const projectData = data;
     projectData.media.forEach((media) => {
       media.tracks.forEach((track) => {
-        track.id = this.generateUid();
-        track.trackEvents = _.uniqWith(track.trackEvents, _.isEqual);
+        if (isUpdateId) {
+          track.id = this.generateUid();
+          track.trackEvents = _.uniqWith(track.trackEvents, _.isEqual);
+        }
         track.trackEvents.forEach((trackEvent) => {
+          if ((trackEvent.type === POPCORN_ELEMENT_TYPES.JSON_ANIMATION
+            || trackEvent.type === POPCORN_ELEMENT_TYPES.TEXT) && trackEvent.popcornOptions) {
+            const { isSuperAdmin } = this.userStore;
+            trackEvent.popcornOptions.isSuperAdmin = isSuperAdmin;
+          }
+          trackEvent.track = track.id;
           elements.push({
             ...trackEvent,
-            track: track.id,
           });
         });
         const layer = {
@@ -903,7 +1003,7 @@ export default class ProjectStore extends BaseStore {
     this.item.description = result.description;
     this.item.remixedFrom = result.project._id;
     this.remixedFromUrl = `${window.location.protocol}//${this.common.self}/edit?project=${result._id}`;
-    this.setProjectData(JSON.parse(result.project.data));
+    this.setProjectData(JSON.parse(result.project.data), true);
     if (isRemix) {
       this.setPopcorn();
     }
@@ -923,7 +1023,7 @@ export default class ProjectStore extends BaseStore {
     this.modified = true;
     this.item = DEFAULT_ITEM;
     if (!projectId) {
-      this.setProjectData(this.item.project.data);
+      this.setProjectData(this.item.project.data, true);
       return this.item;
     }
     const path = `/api/makes/${projectId}/remix-personalized`;
@@ -938,7 +1038,7 @@ export default class ProjectStore extends BaseStore {
       this.fillMakeData(result, needData);
     } catch (e) {
       this.item = DEFAULT_ITEM;
-      this.setProjectData(this.item.project.data);
+      this.setProjectData(this.item.project.data, true);
       throw e;
     }
     return this.item;
@@ -949,7 +1049,7 @@ export default class ProjectStore extends BaseStore {
     this.modified = true;
     this.item = DEFAULT_ITEM;
     if (!projectId) {
-      this.setProjectData(this.item.project.data);
+      this.setProjectData(this.item.project.data, true);
       return this.item;
     }
     const path = `/api/makes/${projectId}/remix`;
@@ -964,7 +1064,7 @@ export default class ProjectStore extends BaseStore {
       this.fillMakeData(result, isRemix);
     } catch (e) {
       this.item = DEFAULT_ITEM;
-      this.setProjectData(this.item.project.data);
+      this.setProjectData(this.item.project.data, true);
       throw e;
     }
     return this.item;
@@ -979,6 +1079,45 @@ export default class ProjectStore extends BaseStore {
       this.removeTrackEvent(id);
       this.elements = this.elements.filter(element => element.id !== id);
     }
+  };
+
+  @action
+  removeTransition = (transition) => {
+    let isRemoved = false;
+    if (!transition && this.removedTransition) {
+      transition = { ...this.removedTransition };
+      isRemoved = true;
+    }
+    if (this.isTransition || !transition) {
+      return;
+    }
+    if (this.isAddingTransition) {
+      this.setRemovedTransition({ ...transition });
+      return;
+    }
+    const duration = +((transition.end - transition.start).toFixed(2));
+    const layer = transition.track?.id || transition.track;
+
+    if (!isRemoved) {
+      this.setUndo(transition.id);
+      this.releaseElement();
+    }
+    this.elements = this.elements.slice().map(event => this.popcorn.removeTrackEvent(event.id));
+    this.projectData.media[0].tracks.forEach(track => {
+      if (track.id === layer) {
+        track.trackEvents = track.trackEvents.filter(trackEvent => trackEvent.id !== transition.id);
+        track.trackEvents = track.trackEvents.map(trackEvent => {
+          if (trackEvent.popcornOptions.start >= transition.start) {
+            trackEvent.popcornOptions.start -= duration;
+            trackEvent.popcornOptions.end -= duration;
+          }
+          return trackEvent;
+        });
+      }
+    });
+    this.setProjectData(this.projectData);
+    this.attach(this.popcorn.target);
+    this.setRemovedTransition(null);
   };
 
   @observable
@@ -1221,7 +1360,11 @@ export default class ProjectStore extends BaseStore {
         });
       });
     });
-    this.updatePopcorn(elementId, { start, end });
+    this.updatePopcorn(elementId, {
+      start,
+      end,
+      stopAction: this.getElementById(elementId).type === POPCORN_ELEMENT_TYPES.PAUSE,
+    });
   };
 
   isVideo = (element) => !!((element.popcornOptions.type === 'YouTube'
@@ -1250,7 +1393,7 @@ export default class ProjectStore extends BaseStore {
             'on-behalf': this.currentUser.id,
           },
         });
-      this.setProjectData(JSON.parse(this.item.project.data));
+      this.setProjectData(JSON.parse(this.item.project.data), true);
       if (this.item.project && this.item.project.allowedSocials) {
         this.item.allowedSocials = this.item.project.allowedSocials;
       }
@@ -1260,6 +1403,26 @@ export default class ProjectStore extends BaseStore {
       throw e;
     }
     return this.item;
+  };
+
+  @action
+  updateCategories = (category) => {
+    if (!this.item.categories.some(_id => _id === category._id)) {
+      this.item.categories = [...this.item.categories, category];
+    }
+    this.modified = true;
+  }
+
+  @action
+  clearAllCategories = () => {
+    this.item.categories = [];
+    this.modified = true;
+  };
+
+  @action
+  removeCategory = (id) => {
+    this.item.categories = this.item.categories.filter(category => category._id !== id);
+    this.modified = true;
   };
 
   @action
@@ -1335,6 +1498,7 @@ export default class ProjectStore extends BaseStore {
     source: this.item.source,
     tags: this.item.tags,
     disabledPlaybar: this.item.disabledPlaybar,
+    categories: this.item.categories || [],
   });
 
   @action
@@ -1392,32 +1556,20 @@ export default class ProjectStore extends BaseStore {
     // crop video
     if (byEnd && byEnd.length && byEnd.length > 1) {
       const lastEvent = byEnd[byEnd.length - 2];
-      let eventEnd = 0;
+      let lastEnd = lastEvent.end;
 
-      switch (lastEvent.type) {
-        case POPCORN_ELEMENT_TYPES.TEXT:
-        case POPCORN_ELEMENT_TYPES.IMAGE:
-          if (lastEvent.animation && lastEvent.animation.out && lastEvent.animation.out.duration) {
-            eventEnd = lastEvent.end + lastEvent.animation.out.duration;
-          } else {
-            eventEnd = lastEvent.end;
-          }
-          break;
-        case POPCORN_ELEMENT_TYPES.JSON_ANIMATION:
-          if (lastEvent.outDuration) {
-            eventEnd = lastEvent.end + lastEvent.outDuration;
-          } else {
-            eventEnd = lastEvent.end;
-          }
-          break;
-        default:
-          eventEnd = lastEvent.end;
-      }
+      byEnd.forEach(element => {
+        const shift = element.outDuration
+          || (element.animation && element.animation.out && element.animation.out.duration) || 0;
+        if (shift && (element.end + shift) > lastEnd) {
+          lastEnd = element.end + shift;
+        }
+      });
 
-      if (lastEvent.end !== this.popcorn.duration() && byEnd.length !== 2) {
-        this.projectData.media[0].url = `#t=,${eventEnd}`;
-        this.projectData.media[0].duration = eventEnd;
-        this.duration = eventEnd * SANTISECOND;
+      if (lastEnd !== this.popcorn.duration() && byEnd.length !== 2) {
+        this.projectData.media[0].url = `#t=,${lastEnd}`;
+        this.projectData.media[0].duration = lastEnd;
+        this.duration = lastEnd * SANTISECOND;
         this.setPopcorn();
       }
 
@@ -1457,6 +1609,7 @@ export default class ProjectStore extends BaseStore {
             remixedFrom: serializedData.source,
             tags: serializedData.tags,
             disabledPlaybar: serializedData.disabledPlaybar,
+            categories: serializedData.categories,
           },
         });
       const publishedMake = await this.publish(result._id);
@@ -1558,7 +1711,7 @@ export default class ProjectStore extends BaseStore {
     if (isSource) {
       this.item.source = makeTemplate._id;
     }
-    this.setProjectData(JSON.parse(makeTemplate.project.data));
+    this.setProjectData(JSON.parse(makeTemplate.project.data), true);
     this.setPopcorn();
     if (video) {
       await this.updateVideo(video);
@@ -1680,9 +1833,7 @@ export default class ProjectStore extends BaseStore {
     };
   };
 
-  getElementById = id => (
-    this.popcornElements.find(element => element.id === id)
-  );
+  getElementById = id => this.popcornElements.find(element => element.id === id);
 
   @computed
   get canUndo() {
@@ -1705,7 +1856,8 @@ export default class ProjectStore extends BaseStore {
         // we need to recount the fontsize. This is done in the update method.
         this.updatePopcorn(element, { fontDecorations: element.popcornOptions.fontDecorations });
       }
-      if (isCurrentElement && element.type === POPCORN_ELEMENT_TYPES.TEXT_MASK) {
+      if (isCurrentElement && (element.type === POPCORN_ELEMENT_TYPES.TEXT_MASK
+        || element.type === POPCORN_ELEMENT_TYPES.COMBINED)) {
         this.updatePopcorn(element, { newSize: true });
       }
     });
@@ -1815,7 +1967,7 @@ export default class ProjectStore extends BaseStore {
       this.projectData.media[0].url = `#t=,${lastEnd / SANTISECOND}`;
       this.projectData.media[0].duration = lastEnd / SANTISECOND;
       this.duration = lastEnd;
-      this.setPopcorn();
+      this.setPopcorn(null, time);
     }
 
     if (time >= lastEnd) {
@@ -1831,14 +1983,14 @@ export default class ProjectStore extends BaseStore {
       if (this.layers.length > 1 || this.isFirstTrackFull || this.elements.length) {
         this.createNewLayer();
       }
-      const [track] = this.layers;
+      const [track] = [...this.layers];
       this.isFirstTrackFull = true;
       return { track, end: 0 };
     }
     const findElement = this.elements.find(element => element.popcornOptions.kind === kind);
     if (findElement) {
       const currentTrack = (findElement.track && findElement.track.id) || findElement.track;
-      const track = this.layers.find(element => element.id === currentTrack);
+      const track = { ...this.layers.find(element => element.id === currentTrack) };
       let layerElements;
       if (this.elements) {
         layerElements = this.elements.filter((element) => element.track === currentTrack);
@@ -1852,7 +2004,7 @@ export default class ProjectStore extends BaseStore {
     if (this.layers.length > 1 || this.isFirstTrackFull || this.elements.length) {
       this.createNewLayer();
     }
-    const [track] = this.layers;
+    const [track] = [...this.layers];
     this.isFirstTrackFull = true;
     return { track, end: 0 };
   };
@@ -1863,6 +2015,7 @@ export default class ProjectStore extends BaseStore {
   createNewElement = async (item, newOptions) => {
     const position = newOptions?.position;
     const startInDrag = newOptions?.startInDrag;
+    const endInDrag = newOptions?.endInDrag;
     const trackInDrag = newOptions?.trackInDrag;
     const { type } = item;
     this.modified = true;
@@ -1871,25 +2024,43 @@ export default class ProjectStore extends BaseStore {
       this.playPause();
     }
 
+    let combinedItems = null;
+    if (type === POPCORN_ELEMENT_TYPES.COMBINED) {
+      combinedItems = [...item.items];
+      combinedItems.forEach((el, i) => {
+        combinedItems[i] = { ...el };
+        combinedItems[i].id = `0.${this.generateUid()}`;
+      });
+      item.items = null;
+    }
+
     if (type === POPCORN_ELEMENT_TYPES.LEAD_GENERATOR
       && this.elements.some(el => el.type === type)) {
       this.releaseElement();
       return showInfo(FORM_ONE_LG.text, FORM_ONE_LG.title);
     }
 
+    if (type === POPCORN_ELEMENT_TYPES.PAUSE) {
+      item.stopAction = true;
+    }
+
     if (startInDrag) {
       item.start = startInDrag;
+    }
+
+    if (endInDrag) {
+      item.end = endInDrag;
     }
 
     const options = await this.setElementOptions(item);
 
     // get first track
-    let track = item.track || trackInDrag || this.layers[0];
+    let track = item.track || trackInDrag || { ...this.layers[0] };
 
     const layerElements = this.elements.filter(element => element.track === track.id);
     if (isLayerFulfilled(options, layerElements)) {
       this.createNewLayer();
-      [track] = this.layers;
+      [track] = [...this.layers];
     }
     item.track = track;
 
@@ -1908,27 +2079,48 @@ export default class ProjectStore extends BaseStore {
       options.opacity = track.opacity;
     }
 
+    const dropTop = !item.isSocial ? position?.top - (item.height / 2) : position?.top;
+    const dropLeft = !item.isSocial ? position?.left - (item.width / 2) : position?.left;
+
+    const droppedOptions = {
+      top: position ? dropTop : options.top ?? item.top,
+      left: position ? dropLeft : options.left ?? item.left,
+      dropped: position?.dropped,
+    };
+
+    if (type === POPCORN_ELEMENT_TYPES.JSON_ANIMATION || type === POPCORN_ELEMENT_TYPES.TEXT) {
+      const { isSuperAdmin } = this.userStore;
+      options.isSuperAdmin = isSuperAdmin;
+    }
+
     const element = {
       id: options.id,
       type,
       track: track.id,
       name: options.id,
-      popcornOptions: { ...item, ...options, ...position, type: undefined },
+      popcornOptions: { ...item, ...options, ...droppedOptions, type: undefined },
     };
+
+    if (combinedItems) {
+      element.popcornOptions.items = combinedItems;
+    }
 
     this.addElementToProject(element);
 
     // update duration
     if (options.end > this.duration / SANTISECOND) {
       this.recompressProject(options.end, false);
-      this.setPopcorn(this.popcorn.target);
+      this.setPopcorn(this.popcorn.target, Math.ceil(options.start * SANTISECOND));
       this.duration = Math.ceil(options.end * SANTISECOND);
+    } else if (this.time === 0) {
+      this.updateTime(0.01 * SANTISECOND);
     }
 
     // update timeline
     this.elements = [element, ...this.elements];
 
     this.editElement(element.id);
+    emitter.emit(emitterActions.SELECT, element.id);
   };
 
   @observable
@@ -2069,5 +2261,140 @@ export default class ProjectStore extends BaseStore {
     }
 
     return elementsForUpdate;
+  };
+
+  @action
+  createCombinedItem = () => {
+    if (this.combinedItems.length < 2) {
+      return;
+    }
+
+    const items = [];
+
+    let heightAfterMinTop = null;
+    let maxTop = null;
+    let heightAfterMaxTop = null;
+
+    let widthtAfterMinLeft = null;
+    let maxLeft = null;
+    let widthAfterMaxLeft = null;
+
+    let start = null;
+    let end = null;
+    let top = null;
+    let left = null;
+    let width = null;
+    let height = null;
+
+    this.combinedItems.forEach(id => {
+      const elementById = this.getElementById(id);
+
+      const item = {
+        ...elementById.popcornOptions,
+        type: elementById.type,
+        blendMode: blendModeConstants.normal.value,
+        opacity: 100,
+        zindex: 2,
+      };
+
+      if (item.start < start || !start) {
+        start = item.start;
+      }
+
+      let shift = 0;
+      if (item.type === POPCORN_ELEMENT_TYPES.JSON_ANIMATION) {
+        shift = JSON_ANIMATION_OUT_DURATION;
+        item.zindex = 1;
+      } else if (item.animation && item.animation.out && item.animation.out.duration) {
+        shift = item.animation && item.animation.out && item.animation.out.duration;
+      }
+
+      if (item.end + shift > end || !end) {
+        end = item.end + shift;
+      }
+
+      if (item.top !== undefined && (item.top < top || top === null)) {
+        top = item.top;
+        heightAfterMinTop = item.height;
+      }
+
+      if (item.top !== undefined && (item.top > maxTop || maxTop === null)) {
+        maxTop = item.top;
+        heightAfterMaxTop = item.height;
+      }
+
+      if (item.left !== undefined && (item.left < left || left === null)) {
+        left = item.left;
+        widthtAfterMinLeft = item.width;
+      }
+
+      if (item.left !== undefined && (item.left > maxLeft || maxLeft === null)) {
+        maxLeft = item.left;
+        widthAfterMaxLeft = item.width;
+      }
+
+      items.push(item);
+    });
+
+    if (heightAfterMinTop > ((maxTop - top) + heightAfterMaxTop)) {
+      height = heightAfterMinTop;
+    } else {
+      height = (maxTop - top) + heightAfterMaxTop;
+    }
+
+    if (widthtAfterMinLeft > ((maxLeft - left) + widthAfterMaxLeft)) {
+      width = widthtAfterMinLeft;
+    } else {
+      width = (maxLeft - left) + widthAfterMaxLeft;
+    }
+
+    createItemsInCombinedElement({
+      items,
+      videoContainer: this.popcorn.target,
+      blockOptions: {
+        width,
+        height,
+        top,
+        left,
+        start,
+        end,
+      },
+      action: elementId => this.removeElement(elementId),
+    });
+
+    this.combinedItems = [];
+
+    const options = {
+      type: POPCORN_ELEMENT_TYPES.COMBINED,
+      start,
+      end,
+      top,
+      left,
+      width,
+      height,
+      items,
+    };
+
+    this.addElement(options);
+  };
+
+  getLayerByTrackEventId = (id) => this.layers.find(layer => layer.id === id)
+
+  @action
+  destroyCombinedItem = () => {
+    const element = this.getElementById(this.activeElementId);
+    if (element.type !== POPCORN_ELEMENT_TYPES.COMBINED) {
+      return null;
+    }
+
+    this.releaseElement();
+    this.removeElement(element.id);
+
+    destroyCombined({
+      items: element.popcornOptions.items,
+      videoContainer: this.popcorn.target,
+      blockOptions: element.popcornOptions,
+      action: item => this.addElement(item),
+    });
   };
 }

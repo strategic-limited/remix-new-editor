@@ -1,4 +1,4 @@
-import { action, observable } from 'mobx';
+import { action, observable, reaction } from 'mobx';
 
 import { emitter, emitterActions } from '../../lib/mitt/emitter';
 import { SANTISECOND } from '../../lib/constants/project';
@@ -8,12 +8,42 @@ export default class TimelineStore {
     this.projectStore = props.projectStore;
 
     emitter.on(emitterActions.ARRAY_DELETE, () => {
+      if (!this.isActiveTimeline) {
+        return null;
+      }
       this.timelineSelectedItems.forEach(id => {
         this.projectStore.removeElement(id);
       });
       this.timelineSelectedItems = [];
     });
+
+    emitter.on(emitterActions.DELETE, id => {
+      if (this.timelineSelectedItems.includes(id)) {
+        this.timelineSelectedItems = this.timelineSelectedItems.filter(el => el !== id) || [];
+      }
+      if (this.copiedItems.includes(id)) {
+        this.copiedItems = this.copiedItems.filter(el => el !== id) || [];
+      }
+    });
+
+    reaction(
+      () => this.projectStore.elements.length,
+      (elementsLength) => {
+        if (elementsLength >= this.projectElementsLength) {
+          this.projectElementsLength = elementsLength;
+          return;
+        }
+        this.projectElementsLength = elementsLength;
+        this.handleUpdateCopiedItems();
+      },
+    );
   }
+
+  @observable timelineHeight = 35;
+
+  @observable isActiveTimeline = false;
+
+  @observable projectElementsLength = 0;
 
   @observable timelineSelectedItems = [];
 
@@ -29,6 +59,16 @@ export default class TimelineStore {
     isClickOnRow: true,
     isOpen: false,
     buttons: [],
+  };
+
+  @action
+  setTimelineHeight = (value = 35) => {
+    this.timelineHeight = value;
+  };
+
+  @action
+  setIsActiveTimeline = (value = false) => {
+    this.isActiveTimeline = value;
   };
 
   @action
@@ -58,6 +98,16 @@ export default class TimelineStore {
     this.contextMenu = { ...this.contextMenu, ...data };
   };
 
+  handleUpdateCopiedItems = () => {
+    this.copiedItems = this.copiedItems.filter(element => (
+      this.projectStore.elements.some(projectElement => projectElement.id === element)
+    ));
+
+    if (!this.copiedItems.length) {
+      this.setContextMenu({ buttons: [] });
+    }
+  };
+
   @action
   pasteElement = () => {
     if (!this.copiedItems.length) {
@@ -72,6 +122,10 @@ export default class TimelineStore {
       const elementById = this.projectStore.getElementById(id);
       const currentLayer = this.projectStore.layers.find(item => item.id === elementById.track);
 
+      if (!currentLayer) {
+        return null;
+      }
+
       if (!newItems[currentLayer.order]) {
         newItems[currentLayer.order] = [];
       }
@@ -83,14 +137,18 @@ export default class TimelineStore {
       });
     });
 
+    if (!Object.keys(newItems).length) {
+      return null;
+    }
+
     const orders = [...Object.keys(newItems)];
     orders.sort((a, b) => b - a);
 
     orders.forEach(el => {
       newItems[el].sort((a, b) => {
-        const currentLayerA = this.projectStore.layers.find(item => item.id === a.track);
-        const currentLayerB = this.projectStore.layers.find(item => item.id === b.track);
-        return currentLayerB.order - currentLayerA.order;
+        const firstElementStart = a.popcornOptions.start;
+        const secondElementStart = b.popcornOptions.start;
+        return firstElementStart - secondElementStart;
       });
     });
 

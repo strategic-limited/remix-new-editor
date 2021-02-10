@@ -17,11 +17,14 @@ import {
 } from '../../lib/constants/googleTextToSpeech';
 import { addToken, wrapTokens, unwrapTokens } from '../../lib/utils/tokens-helper';
 import { TOKEN_REGEX, tokenModes } from '../../lib/constants/tokens';
+import { POPCORN_ELEMENT_TYPES } from '../../lib/constants/popcorn';
+import { editorStyles } from '../../lib/constants/editorStyles';
 
 import useUIStore from '../hooks/useUIStore';
 import useMediaStore from '../hooks/useMediaStore';
 import useUserStore from '../hooks/useUserStore';
 import useProjectStore from '../hooks/useProjectStore';
+import useTimelineStore from '../hooks/useTimelineStore';
 
 import FormSelect from '../form/FormSelect';
 import { showError } from '../../lib/services/alertService';
@@ -30,6 +33,7 @@ import { LibrarySpinner } from './Loader';
 import PersonalizeButton from '../common/personalization/PersonalizeButton';
 import FormTokensTextArea from '../form/FormTokensTextArea';
 import FormTextArea from '../form/FormTextArea';
+import FieldBuilder from '../form/FieldBuilder';
 import TextToSpeechLibrary from '../common/textToSpeech/TextToSpeechLibrary';
 
 import playIcon from '../../public/static/svgImages/voice/play-voice.svg';
@@ -41,7 +45,7 @@ import { ACTION_TYPES } from '../../lib/constants/reducers/voiceReducer';
 
 const GoogleTextToSpeech = observer(() => {
   const { voiceTextId, setVoiceTextId, findElement } = useProjectStore();
-  const { toggleRightBlock, isTimelineOpen, toggleVisibleCanvas } = useUIStore();
+  const { toggleRightBlock, toggleVisibleCanvas } = useUIStore();
   const {
     getTemporaryGoogleTextToSpeech,
     saveTemporaryTextToSpeech,
@@ -51,7 +55,10 @@ const GoogleTextToSpeech = observer(() => {
     getTextSpeechSymbols,
     textToSpeechNeuralEnabled,
     onlyLimitedTextToSpeech,
+    textToSpeechSpeedEnabled,
+    textToSpeechPitchEnabled,
   } = useUserStore();
+  const { timelineHeight } = useTimelineStore();
 
   const languages = React.useMemo(() => (onlyLimitedTextToSpeech ? LIMITED_LANGUAGES
     : UNLIMITED_LANGUAGES), [onlyLimitedTextToSpeech]);
@@ -75,6 +82,8 @@ const GoogleTextToSpeech = observer(() => {
           language: languages[0].value,
           voices: userVoices,
           allowedPro: textToSpeechNeuralEnabled,
+          pitch: 0,
+          speakingRate: 1,
         },
       });
     }
@@ -85,11 +94,6 @@ const GoogleTextToSpeech = observer(() => {
 
   const [isPlaying, setIsPlaying] = useState(false);
   const [isActivePreview, setIsActivePreview] = useState(false);
-  // todo remove it, after adding preview
-  // eslint-disable-next-line no-unused-vars
-  const [previewUrl, setPreviewUrl] = useState(null);
-  // todo remove it, after adding preview
-  // eslint-disable-next-line no-unused-vars
   const [isDisplayingControls, setIsDisplayingControls] = useState(true);
   const [audioFile, setAudioFile] = useState(null);
   const [audio, setAudio] = useState(null);
@@ -97,23 +101,35 @@ const GoogleTextToSpeech = observer(() => {
 
   useEffect(() => {
     if (voiceTextId && symbols) {
-      const activeTextElement = findElement(voiceTextId);
-      const isPersonalizedVoice = activeTextElement.popcornOptions.text && activeTextElement.popcornOptions.text.indexOf('{{') !== -1;
+      let activeTextElement;
+
+      if (typeof voiceTextId === 'object' && voiceTextId.id && voiceTextId.textId) {
+        const element = findElement(voiceTextId.id);
+        if (element.type === POPCORN_ELEMENT_TYPES.COMBINED) {
+          activeTextElement = element.popcornOptions.items.find(el => (
+            el.id === voiceTextId.textId
+          ));
+        }
+      } else {
+        activeTextElement = findElement(voiceTextId).popcornOptions;
+      }
+
+      const isPersonalizedVoice = activeTextElement.text && activeTextElement.text.indexOf('{{') !== -1;
       const maxVoiceSymbols = maxCount(
         isPersonalizedVoice ? maxSymbols.personalized : maxSymbols.text,
       );
-      const newTextLength = activeTextElement.popcornOptions.text.replace(/{{\w+}}/g, '').length;
-      let newText = activeTextElement.popcornOptions.text;
+      const newTextLength = activeTextElement.text.replace(/{{\w+}}/g, '').length;
+      let newText = activeTextElement.text.toLowerCase();
 
       if (isPersonalizedVoice) {
-        const newString = activeTextElement.popcornOptions.text.replace(TOKEN_REGEX, (match) => {
+        const newString = newText.replace(TOKEN_REGEX, (match) => {
           match = match.replace(/({{|}})/gm, '');
           let result = '';
           if (match.split(' ').length > 1) {
             const [, tokenName] = match.split(' ');
-            result += `{{${tokenName}}}`;
+            result += `{{${tokenName.toUpperCase()}}}`;
           } else {
-            result += `{{${match}}}`;
+            result += `{{${match.toUpperCase()}}}`;
           }
           return result;
         });
@@ -177,6 +193,7 @@ const GoogleTextToSpeech = observer(() => {
         newText = newText.slice(0, maxVoiceSymbols);
       }
 
+
       setValueTextarea(newText);
       setHtmlText(wrapTokens(newText));
       setVoiceTextId(null);
@@ -203,20 +220,17 @@ const GoogleTextToSpeech = observer(() => {
     return null;
   }, [addedItems]);
 
-  // todo update it after record examples
-  // const changeAndPlay = () => {
-  //   const url = 'https://s3.us-east-1.amazonaws.com/videoremix-tts/polly/standard.370c220d-e3c0-4a4d-ad1c-545f8c75300a.mp3';
-  //   setPreviewUrl(url);
-  //   if (url) {
-  //     setIsActivePreview(true);
-  //     setIsPlaying(true);
-  //     if (!isDisplayingControls) {
-  //       setIsDisplayingControls(true);
-  //     }
-  //   } else {
-  //     setIsDisplayingControls(false);
-  //   }
-  // };
+  const changeAndPlay = () => {
+    if (state.preview) {
+      setIsActivePreview(true);
+      setIsPlaying(true);
+      if (!isDisplayingControls) {
+        setIsDisplayingControls(true);
+      }
+    } else {
+      setIsDisplayingControls(false);
+    }
+  };
 
   const quantify = () => {
     getTextSpeechSymbols()
@@ -270,6 +284,8 @@ const GoogleTextToSpeech = observer(() => {
           engine: state.isPro ? ENGINE_TYPE_VALUES.NEURAL : ENGINE_TYPE_VALUES.STANDART,
           language: state.language,
           voice: state.voice.value,
+          pitch: state.pitch,
+          speakingRate: state.speakingRate,
           voiceId: state.isPro ? state.voice.pro : state.voice.standard,
           url: result.url,
           text: valueTextarea,
@@ -289,19 +305,33 @@ const GoogleTextToSpeech = observer(() => {
   };
 
   useEffect(() => quantify(), []);
-  // todo uncomment it after adding preview
-  // useEffect(() => {
-  //   changeAndPlay(state.language, state.voice);
-  // }, [state.voice, state.isPro]);
+
+  useEffect(() => changeAndPlay(), [state.preview]);
 
   const onVoiceSelect = value => {
     dispatch({ type: ACTION_TYPES.SET_VOICE, value });
   };
 
+  const onPitchChange = ({ pitch: value }) => {
+    dispatch({ type: ACTION_TYPES.SET_PITCH, value });
+  };
+
+  const onSpeedChange = ({ speakingRate: value }) => {
+    dispatch({ type: ACTION_TYPES.SET_SPEAKING_RATE, value });
+  };
+
   useEffect(() => {
     setAudioFile(null);
     setAudio(null);
-  }, [state.isPro, state.language, state.voice, valueTextarea, fallbackValue]);
+  }, [
+    state.isPro,
+    state.language,
+    state.voice,
+    valueTextarea,
+    fallbackValue,
+    state.pitch,
+    state.speakingRate,
+  ]);
 
   useEffect(() => playVoice(), [audio]);
 
@@ -410,8 +440,12 @@ const GoogleTextToSpeech = observer(() => {
     return null;
   }, [maxTextSymbols, htmlText, isPersonalizeText, symbols]);
 
+  const libraryHeight = useMemo(() => (
+    editorStyles.calculateHeight(timelineHeight)
+  ), [timelineHeight]);
+
   return (
-    <div className={classnames('text-to-speech', { 'big-window': !isTimelineOpen })}>
+    <div style={{ height: libraryHeight }} className="text-to-speech">
       <div className="text-to-speech__title-wrapper">
         <span className="text-to-speech__title">TEXT TO SPEECH</span>
       </div>
@@ -446,12 +480,44 @@ const GoogleTextToSpeech = observer(() => {
               <FormSelect
                 label="Voice"
                 items={state.selectedVoices}
-                className="text-to-speech__selection"
+                className="text-to-speech__selection-second"
                 selectClassName={classnames('text-to-speech__select-list',
                   { 'text-to-speech__select-voice-list': onlyLimitedTextToSpeech })}
                 value={state.voice.value}
                 onChange={onVoiceSelect}
               />
+              <div className="sliders-box">
+                {textToSpeechPitchEnabled && (
+                  <FieldBuilder
+                    isFloat
+                    inputClassName="slider-input"
+                    value={state.pitch}
+                    label="Pitch"
+                    name="pitch"
+                    type="slider"
+                    onChange={onPitchChange}
+                    minValue={-20}
+                    maxValue={20}
+                    step={0.1}
+                    containerClassName={classnames('current-slider', { 'slider-element': state.isPro })}
+                  />
+                )}
+                {textToSpeechSpeedEnabled && (
+                  <FieldBuilder
+                    isFloat
+                    inputClassName="slider-input"
+                    value={state.speakingRate}
+                    label="Speed"
+                    name="speakingRate"
+                    type="slider"
+                    onChange={onSpeedChange}
+                    minValue={0.25}
+                    maxValue={4}
+                    step={0.01}
+                    containerClassName={classnames('current-slider', { 'slider-element': state.isPro })}
+                  />
+                )}
+              </div>
             </div>
           </div>
 
@@ -578,7 +644,7 @@ const GoogleTextToSpeech = observer(() => {
               />
               {isActivePreview && (
                 <AudioPlayer
-                  src={previewUrl}
+                  src={state.preview}
                   onEnded={() => changePlaying(false)}
                   autoPlay
                 />
@@ -593,7 +659,7 @@ const GoogleTextToSpeech = observer(() => {
           kind={lastKind}
         />
       </div>
-      <CloseButton onClick={closeWindow} />
+      <CloseButton className="close-button-extend" onClick={closeWindow} />
     </div>
   );
 });

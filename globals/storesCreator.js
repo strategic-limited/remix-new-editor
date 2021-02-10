@@ -6,6 +6,7 @@ import config from '../config/config';
 import requestCreator from '../lib/requestCreator';
 import ProjectStore from './stores/project.store';
 import UserStore from './stores/user.store';
+import BaseStore from './stores/base.store';
 import ModalStore from './stores/modal.store';
 import MediaStore from './stores/media.store';
 import UIStore from './stores/ui.store';
@@ -14,6 +15,7 @@ import MakeStore from './stores/make.store';
 import SocketStore from './stores/socket.store';
 import MultiselectStore from './stores/multiselect.store';
 import TimelineStore from './stores/timeline.store';
+import SearchStore from './stores/search.store';
 import WhiteLabelManager from '../lib/white-label/manager';
 // import { initializeSockets } from './socket-io';
 
@@ -188,6 +190,12 @@ export async function initCreateStores(isServer, source, req, preloader) {
       currentUser: creator.currentUser,
       userStore,
     });
+    const baseStore = new BaseStore({
+      request: creator.request,
+      common: creator.common,
+      isServer,
+      currentUser: creator.currentUser,
+    });
 
     stores = {
       common: {
@@ -203,9 +211,15 @@ export async function initCreateStores(isServer, source, req, preloader) {
         userStore,
       }),
       projectStore,
+      baseStore,
       modalStore: ModalStore(),
-      uiStore: new UIStore({ projectStore }),
+      uiStore: new UIStore({
+        projectStore,
+        prefixes: creator.common.prefixes,
+        whiteLabelManager: creator.whiteLabelManager,
+      }),
       timelineStore: new TimelineStore({ projectStore }),
+      searchStore: new SearchStore(),
       userStore,
       socketStore,
       makeStore: new MakeStore({
@@ -219,6 +233,7 @@ export async function initCreateStores(isServer, source, req, preloader) {
         common: creator.common,
         isServer,
         currentUser: creator.currentUser,
+        userStore,
       }),
       multiSelectStore: new MultiselectStore({ projectStore, userStore }),
     };
@@ -246,6 +261,12 @@ export function init(source) {
       currentUser: creator.currentUser,
       userStore,
     });
+    const baseStore = new BaseStore({
+      request: creator.request,
+      common: creator.common,
+      isServer,
+      currentUser: creator.currentUser,
+    });
     stores = {
       common: {
         ...creator.common,
@@ -260,10 +281,16 @@ export function init(source) {
         assetsRequest: creator.assetsRequest,
         userStore,
       }),
+      baseStore,
       socketStore,
       projectStore,
-      uiStore: new UIStore({ projectStore }),
+      uiStore: new UIStore({
+        projectStore,
+        prefixes: creator.common.prefixes,
+        whiteLabelManager: creator.whiteLabelManager,
+      }),
       timelineStore: new TimelineStore({ projectStore }),
+      searchStore: new SearchStore(),
       userStore,
       makeStore: new MakeStore({
         request: creator.request,
@@ -276,6 +303,7 @@ export function init(source) {
         common: creator.common,
         isServer,
         currentUser: creator.currentUser,
+        userStore,
       }),
       multiSelectStore: new MultiselectStore({ projectStore, userStore }),
     };
