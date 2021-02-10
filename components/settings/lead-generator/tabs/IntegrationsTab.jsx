@@ -159,6 +159,11 @@ const IntegrationsTab = observer(({ values, fields, onChange, checkValue, type }
           Download leads
         </button>
       </div>
+      <FieldBuilder
+        value={values.fbPixelId ?? fields.fbPixelId.default}
+        onChange={onChange}
+        {...fields.fbPixelId}
+      />
     </div>
   );
 });
@@ -217,6 +222,9 @@ IntegrationsTab.propTypes = {
     }),
     emailAddress: PropTypes.shape({
       default: PropTypes.string,
+    }),
+    fbPixelId: PropTypes.shape({
+      default: PropTypes.number,
     }),
   }),
 };
