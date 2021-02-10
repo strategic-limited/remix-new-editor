@@ -40,6 +40,7 @@ const Publisher = ({ children, withIframe }) => {
     setLoading(true);
     const messageId = `${Date.now()}/${Math.random()}`;
 
+    console.log(data);
     const result = new Promise((resolve, reject) => {
       const receiver = ({ data: messageData }) => {
         console.log(messageData);
