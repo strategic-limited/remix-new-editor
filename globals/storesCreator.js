@@ -40,6 +40,7 @@ class Creator {
     helpCrunch: {},
     cdnSocialWeb: config.s3.cdnSocialWeb,
     scriptStatistic: config.scriptStatistic,
+    facebookPixelId: config.facebookPixelId,
   };
 
   clientAuthHeader = null;
