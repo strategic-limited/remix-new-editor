@@ -62,6 +62,14 @@ const TuiImageEditor = observer(({
   }, [backgroundColor, isAlphaBackground]);
 
   useEffect(() => {
+    if (canvasRef && canvasRef.current) {
+      const ctx = canvasRef.current.getContext('2d');
+      console.info(canvasZoomSize);
+      ctx.scale(canvasZoomSize, canvasZoomSize);
+    }
+  }, [canvasZoomSize]);
+
+  useEffect(() => {
     if (canvasRef.current) {
       fillImageCanvas(canvasRef.current.getContext('2d'));
     }
@@ -197,7 +205,7 @@ const TuiImageEditor = observer(({
   };
 
   const onZoom = (action) => {
-    const step = 0.2;
+    const step = 0.05;
     const minSize = 0.4;
     const maxSize = 1.8;
 
@@ -220,14 +228,14 @@ const TuiImageEditor = observer(({
       default: break;
     }
 
-    if (steps) {
-      for (let i = 0; i < steps.length; i++) {
-        for (let j = 0; j < steps[i].coords.length; j++) {
-          const { x, y } = steps[i].coords[j];
-          drawLine(x, y, canvasZoomSize !== 1);
-        }
-      }
-    }
+    // if (steps) {
+    //   for (let i = 0; i < steps.length; i++) {
+    //     for (let j = 0; j < steps[i].coords.length; j++) {
+    //       const { x, y } = steps[i].coords[j];
+    //       drawLine(x, y, canvasZoomSize !== 1);
+    //     }
+    //   }
+    // }
   };
 
   const handleSaveImage = () => {
