@@ -39,6 +39,7 @@ class Creator {
     clientSecret: null,
     helpCrunch: {},
     cdnSocialWeb: config.s3.cdnSocialWeb,
+    scriptStatistic: config.scriptStatistic,
   };
 
   clientAuthHeader = null;

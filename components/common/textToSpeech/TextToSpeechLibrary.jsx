@@ -49,7 +49,7 @@ const TextToSpeechLibrary = observer(({ addedItems, setAddedItems, kind }) => {
 
   useEffect(() => {
     const pixelOptions = { user_email: currentUser.email };
-    if (window.fbq) {
+    if (window && window.fbq) {
       window.fbq('trackCustom', 'TextToSpeech', pixelOptions);
     }
   }, []);
