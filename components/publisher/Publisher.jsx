@@ -53,7 +53,6 @@ const Publisher = ({ children, withIframe }) => {
           resolve(messageData);
           setLoading(false);
         }
-        setLoading(false);
       };
       window.addEventListener('message', receiver);
     });
@@ -82,6 +81,8 @@ const Publisher = ({ children, withIframe }) => {
   };
 
   const { cdnSocialWeb } = useCommonStore();
+
+  console.log(conductorRef);
 
   return (
     <div className="social-campaign">
