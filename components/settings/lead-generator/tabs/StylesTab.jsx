@@ -115,7 +115,7 @@ const StylesTab = observer((options) => {
           />
         </div>
       ) }
-      {type === POPCORN_ELEMENT_TYPES.RETARGET && (
+      {type !== POPCORN_ELEMENT_TYPES.LEAD_GENERATOR && (
         <FieldBuilder
           value={!showed}
           type="checkbox"
@@ -187,7 +187,7 @@ const StylesTab = observer((options) => {
       </div>
       <div>
         <div>
-          {type === POPCORN_ELEMENT_TYPES.RETARGET && (
+          {type !== POPCORN_ELEMENT_TYPES.LEAD_GENERATOR && (
             <FieldBuilder
               value={values.enableSkipButton ?? fields.enableSkipButton.default}
               {...fields.enableSkipButton}
@@ -307,7 +307,7 @@ const StylesTab = observer((options) => {
               {...fields.btnBottomBorder}
               onChange={handleChangeColor}
             />
-            {type !== POPCORN_ELEMENT_TYPES.RETARGET && (
+            {type === POPCORN_ELEMENT_TYPES.LEAD_GENERATOR && (
               <div className="container-transition">
                 <span className="form-control-label">Animations</span>
                 <button

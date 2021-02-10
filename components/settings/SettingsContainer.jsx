@@ -7,11 +7,11 @@ import { SETTINGS_COMPONENTS } from '../../lib/constants/settings';
 
 const SettingsContainer = observer(({ tab, handleClose, element }) => {
   const { activeElementId, findAndUpdate, form, findElement } = useProjectStore();
-  const { type } = element;
+  const { type, additionalType } = element;
 
   const SettingsComponent = useMemo(
-    () => SETTINGS_COMPONENTS[type],
-    [type],
+    () => SETTINGS_COMPONENTS[type || additionalType],
+    [type, additionalType],
   );
 
   const updateElement = useCallback((newOptions) => {

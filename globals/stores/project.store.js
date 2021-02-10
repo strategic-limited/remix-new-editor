@@ -486,10 +486,10 @@ export default class ProjectStore extends BaseStore {
     this.retarget = { ...retargetOptions, ...popcornFunctions };
     this.retarget.isPersonalizer = isPersonalizer;
     this.retarget.end = () => {
+      this.releaseElement();
       this.showedRetarget = false;
       if (popcornFunctions.end) {
         popcornFunctions.end(this.retarget);
-        this.releaseElement();
       }
     };
     this.retarget.start = (newOptions = retargetOptions) => {
@@ -2267,15 +2267,14 @@ export default class ProjectStore extends BaseStore {
       this.retarget = { ...retargetOptions, ...popcornFunctions };
       this.retarget.end = () => {
         this.showedRetarget = false;
+        this.releaseElement();
         if (popcornFunctions.end) {
           popcornFunctions.end(this.retarget);
-          this.releaseElement();
         }
       };
       this.retarget.start = (newOptions = retargetOptions) => {
         this.showedRetarget = true;
         if (popcornFunctions.start) {
-          debugger
           popcornFunctions.start(newOptions);
           this.editElement(this.retarget.id);
         }

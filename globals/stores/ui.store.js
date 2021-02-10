@@ -11,7 +11,6 @@ export default class UIStore {
     reaction(
       () => this.projectStore.activeElementId,
       () => {
-        debugger
         if (this.projectStore.activeElementId && this.projectStore.element
           && Object.values(POPCORN_ELEMENT_TYPES).includes(this.projectStore.element.type)) {
           this.toggleRightBlock();

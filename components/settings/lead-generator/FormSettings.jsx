@@ -18,7 +18,6 @@ const TabMap = {
 
 const FormSettings = observer(({ tab = STYLES, element, update, fields, handleClose }) => {
   const Tab = TabMap[tab];
-  debugger
 
   const handleChange = (value, options) => {
     let newOptions = { ...value };
@@ -29,10 +28,10 @@ const FormSettings = observer(({ tab = STYLES, element, update, fields, handleCl
   };
 
   return (
-    <div className={classnames({ 'lead-form': element.type === 'form', 'retarget-form': element.type === 'retargetForm' })}>
+    <div className={classnames({ 'lead-form': element.type === 'form', 'retarget-form': element.additionalType })}>
       {element && (element.popcornOptions || element.options) && (
         <Tab
-          type={element.type}
+          type={element.type || element.additionalType}
           element={element}
           values={element.popcornOptions ?? element.options}
           onChange={(field, options) => handleChange(field, options)}
