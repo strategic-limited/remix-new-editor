@@ -8,6 +8,7 @@ import PropTypes from '../../../../lib/PropTypes';
 import FieldBuilder from '../../../form/FieldBuilder';
 import useMakeStore from '../../../hooks/useMakeStore';
 import useProjectStore from '../../../hooks/useProjectStore';
+import useUserStore from '../../../hooks/useUserStore';
 
 import { BUTTON_DISABLED_HINT as buttonText } from '../../../../lib/constants/text-info';
 import { settingsTooltips } from '../../../../lib/constants/tooltips';
@@ -18,6 +19,7 @@ import { POPCORN_ELEMENT_TYPES } from '../../../../lib/constants/popcorn';
 
 const IntegrationsTab = observer(({ values, fields, onChange, checkValue, type }) => {
   const { item: { project } } = useProjectStore();
+  const { fbPixelEnabled } = useUserStore();
 
   const { downloadOptinStatistic } = useMakeStore();
 
@@ -159,11 +161,13 @@ const IntegrationsTab = observer(({ values, fields, onChange, checkValue, type }
           Download leads
         </button>
       </div>
-      <FieldBuilder
-        value={values.fbPixelId ?? fields.fbPixelId.default}
-        onChange={onChange}
-        {...fields.fbPixelId}
-      />
+      {fbPixelEnabled && (
+        <FieldBuilder
+          value={values.fbPixelId ?? fields.fbPixelId.default}
+          onChange={onChange}
+          {...fields.fbPixelId}
+        />
+      )}
     </div>
   );
 });

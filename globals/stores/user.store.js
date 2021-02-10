@@ -276,4 +276,9 @@ export default class UserStore {
   get downloaderEnabled() {
     return this.isfeatureEnabled(FEATURES.REVOLUTION_DOWNLOADER);
   }
+
+  @computed
+  get fbPixelEnabled() {
+    return this.isfeatureEnabled(FEATURES.FACEBOOK_PIXEL_ID);
+  }
 }
