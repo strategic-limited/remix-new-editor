@@ -1717,7 +1717,7 @@ export default class ProjectStore extends BaseStore {
     }
     const notDefinedTokens = this.getNotDefinedTokens();
 
-    if (!notDefinedTokens && !notDefinedTokens.length) {
+    if (!notDefinedTokens || !notDefinedTokens.length) {
       return this.saveWithConfirm({ closeAllWindows, actionType, afterSave, setInitialView });
     }
     const alertProps = {
