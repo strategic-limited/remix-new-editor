@@ -1,9 +1,13 @@
 .integrations-container {
 
+  .input-fb-pixel {
+    margin-bottom: 1rem;
+  }
+
   .download-optin-container {
     display: flex;
     justify-content: flex-end;
-    margin: 1em 0;
+    margin-top: 1em;
   }
 
   .webhook-container {

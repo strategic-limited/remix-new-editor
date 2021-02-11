@@ -19,7 +19,7 @@ import { POPCORN_ELEMENT_TYPES } from '../../../../lib/constants/popcorn';
 
 const IntegrationsTab = observer(({ values, fields, onChange, checkValue, type }) => {
   const { item: { project } } = useProjectStore();
-  const { fbPixelEnabled } = useUserStore();
+  const { fbLbPixelEnabled, fbLgPixelEnabled } = useUserStore();
 
   const { downloadOptinStatistic } = useMakeStore();
 
@@ -43,6 +43,15 @@ const IntegrationsTab = observer(({ values, fields, onChange, checkValue, type }
 
   return (
     <div className="integrations-container">
+      {((fbLbPixelEnabled && type === POPCORN_ELEMENT_TYPES.RETARGET)
+        || (fbLgPixelEnabled && type === POPCORN_ELEMENT_TYPES.LEAD_GENERATOR)) && (
+        <FieldBuilder
+          className="input-fb-pixel"
+          value={values.fbPixelId ?? fields.fbPixelId.default}
+          onChange={onChange}
+          {...fields.fbPixelId}
+        />
+      )}
       <FieldBuilder
         isTooltip
         tooltipMessage={settingsTooltips.webhookAddress}
@@ -161,13 +170,6 @@ const IntegrationsTab = observer(({ values, fields, onChange, checkValue, type }
           Download leads
         </button>
       </div>
-      {fbPixelEnabled && (
-        <FieldBuilder
-          value={values.fbPixelId ?? fields.fbPixelId.default}
-          onChange={onChange}
-          {...fields.fbPixelId}
-        />
-      )}
     </div>
   );
 });

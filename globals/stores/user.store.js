@@ -278,7 +278,12 @@ export default class UserStore {
   }
 
   @computed
-  get fbPixelEnabled() {
-    return this.isfeatureEnabled(FEATURES.FACEBOOK_PIXEL_ID);
+  get fbLbPixelEnabled() {
+    return this.isfeatureEnabled(FEATURES.LB_FACEBOOK_PIXEL_ID);
+  }
+
+  @computed
+  get fbLgPixelEnabled() {
+    return this.isfeatureEnabled(FEATURES.LG_FACEBOOK_PIXEL_ID);
   }
 }
