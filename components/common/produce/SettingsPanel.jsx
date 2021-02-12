@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import { observer } from 'mobx-react';
 
 import Button from '@material-ui/core/Button';
@@ -11,6 +11,7 @@ import useModalStore from '../../hooks/useModalStore';
 import FieldBuilder from '../../form/FieldBuilder';
 import { CROP_RECOMMENDED_RESOLUTION } from '../../../lib/constants/settings/image';
 import { IMAGE_CROPPER_MODAL } from '../../../lib/constants/modals';
+import { GIF_FORMAT, GIF_WARNING } from '../../../lib/constants/media';
 import { rgba2hex } from '../../../lib/lottie/utils';
 import { produceTooltips } from '../../../lib/constants/tooltips';
 import DropAndEditButton from '../../media/DropAndEditButton';
@@ -21,10 +22,18 @@ const SettingPanel = observer(() => {
 
   const titleRef = React.useRef(null);
 
-  const { linkedinEnabled } = useUserStore();
-  const { item, updateItem } = useProjectStore();
+  const { linkedinEnabled, isSuperAdmin } = useUserStore();
+  const {
+    item,
+    updateItem,
+    updateCategories,
+    clearAllCategories,
+    removeCategory,
+  } = useProjectStore();
   let { item: { allowedSocials = [] } } = useProjectStore();
   const { openImageEditor, closeModal } = useModalStore();
+
+  const categories = useMemo(() => item.categories, [item.categories]);
 
   const updateSocials = (data) => {
     const socialValue = data[Object.keys(data)[0]];
@@ -42,8 +51,8 @@ const SettingPanel = observer(() => {
     updateItem({ allowedSocials });
   };
 
-  const onUploadedImage = (image) => {
-    updateItem({ thumbnail: image.url });
+  const onUploadedImage = (image, type) => {
+    updateItem({ thumbnail: image.url, type });
   };
 
   const onImageEdited = (thumbnail) => {
@@ -57,8 +66,10 @@ const SettingPanel = observer(() => {
       onImageEdited,
       startUpload: () => setIsDisabledUpload(true),
       endUpload: () => setIsDisabledUpload(false),
+      noCrop: true,
     });
   };
+
   const handleChangeColor = (rgbColor) => {
     updateItem({ [Object.keys(rgbColor).join()]: rgba2hex(Object.values(rgbColor).join()) });
   };
@@ -89,6 +100,18 @@ const SettingPanel = observer(() => {
           placeholder="A project about"
           rows={5}
         />
+        {isSuperAdmin && (
+          <FieldBuilder
+            type="input"
+            name="preview"
+            label="Preview"
+            value={item.preview}
+            onChange={updateItem}
+            className="settings-input"
+            textClassName="settings-panel-text"
+            placeholder="Preview link"
+          />
+        )}
         <FieldBuilder
           type="color"
           name="background"
@@ -118,6 +141,18 @@ const SettingPanel = observer(() => {
           tooltipMessage={produceTooltips.tags}
           isTooltip
         />
+        {isSuperAdmin && (
+          <FieldBuilder
+            type="multipleSelect"
+            name="categories"
+            label="Categories"
+            items={categories}
+            path="/api/make-categories"
+            clear={clearAllCategories}
+            addInput={updateCategories}
+            removeInput={removeCategory}
+          />
+        )}
         <div className="settings-allow">
           <div className="settings-allow__label-box">
             <p className="settings-panel-text">Allow</p>
@@ -159,26 +194,26 @@ const SettingPanel = observer(() => {
             </div>
           </div>
           <div className="settings__row-block">
-            {
-              item.thumbnail
-            && (
-            <Button
-              onClick={() => openEditor()}
-              disableRipple
-              disableFocusRipple
-              disableTouchRipple
-              className="settings__edit-file"
-            >
-              Image Editor
-            </Button>
-            )
-            }
+            {item.thumbnail && item.type !== GIF_FORMAT ? (
+              <Button
+                onClick={openEditor}
+                disableRipple
+                disableFocusRipple
+                disableTouchRipple
+                className="settings__edit-file"
+              >
+                Image Editor
+              </Button>
+            ) : (
+              <span className="settings__gif-message">{GIF_WARNING}</span>
+            )}
           </div>
         </div>
         <div className="settings__row">
           <div className="settings__row-block">
             <div className="settings__first-row-block">
               <DropAndEditButton
+                allowedGif
                 onUploaded={onUploadedImage}
                 isDisabled={isDisabledUpload}
                 startUpload={() => setIsDisabledUpload(true)}
@@ -198,6 +233,7 @@ const SettingPanel = observer(() => {
           <div className="settings__row-block">
             <DropAndEditButton
               isArea
+              allowedGif
               onUploaded={onUploadedImage}
               isDisabled={isDisabledUpload}
               value={item.thumbnail}

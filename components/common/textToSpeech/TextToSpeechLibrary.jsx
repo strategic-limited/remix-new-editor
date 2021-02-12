@@ -78,6 +78,7 @@ const TextToSpeechLibrary = observer(({ addedItems, setAddedItems, kind }) => {
     return addedItems;
   }, [addedItems, addedItems?.length]);
 
+  useEffect(() => () => deleteAsset(true), []);
 
   const fetchItems = async ({ source = activeTab, isScrolling = false } = {}) => {
     let currentPage = 0;
@@ -108,9 +109,10 @@ const TextToSpeechLibrary = observer(({ addedItems, setAddedItems, kind }) => {
     }
     if (language) {
       filter['extra.language'] = language;
-      filter['extra.voice'] = voice;
+      filter['extra.voice'] = voice.value;
       filter['extra.engine'] = voiceType;
     }
+    filter.hidden = { $ne: true };
 
     try {
       const data = await getAssets({
@@ -207,7 +209,7 @@ const TextToSpeechLibrary = observer(({ addedItems, setAddedItems, kind }) => {
       <LibraryVoiceFilter
         language={language}
         setLanguage={setLanguage}
-        voice={voice}
+        voice={voice || {}}
         setVoice={setVoice}
         voiceType={voiceType}
         setVoiceType={setVoiceType}

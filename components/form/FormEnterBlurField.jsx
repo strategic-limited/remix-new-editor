@@ -1,10 +1,13 @@
 import React from 'react';
 
 import PropTypes from '../../lib/PropTypes';
+import ValidatorPropType from '../../lib/propTypes/ValidatorPropType';
+
 import FormTextField from './FormTextField';
+
 import { INPUT } from '../../lib/constants/forms';
 
-const FormEnterBlurField = ({ value, onChange, ...rest }) => {
+const FormEnterBlurField = ({ value, onChange, checkValue, validationProps, ...rest }) => {
   const [src, setSrc] = React.useState('');
 
   React.useEffect(() => {
@@ -12,6 +15,10 @@ const FormEnterBlurField = ({ value, onChange, ...rest }) => {
   }, [value]);
 
   const onSave = () => {
+    const error = checkValue ? checkValue(src, validationProps) : null;
+    if (error) {
+      return onChange(src, error);
+    }
     if (src !== value) {
       onChange(src);
     }
@@ -33,6 +40,7 @@ const FormEnterBlurField = ({ value, onChange, ...rest }) => {
 
 FormEnterBlurField.propTypes = {
   onChange: PropTypes.func.isRequired,
+  checkValue: PropTypes.func,
   mask: PropTypes.string,
   label: PropTypes.string,
   name: PropTypes.string,
@@ -43,12 +51,13 @@ FormEnterBlurField.propTypes = {
   inputClassName: PropTypes.string,
   labelClassName: PropTypes.string,
   placeholder: PropTypes.string,
-  type: PropTypes.oneOf(['input', 'text', 'number']),
+  type: PropTypes.oneOf(['blurInputField']),
   value: PropTypes.oneOfType([PropTypes.string, PropTypes.number, PropTypes.shape({})]),
   multiline: PropTypes.bool,
   rowsMin: PropTypes.number,
   rowsMax: PropTypes.number,
   readOnly: PropTypes.bool,
+  validationProps: ValidatorPropType,
 };
 
 FormEnterBlurField.defaultProps = {

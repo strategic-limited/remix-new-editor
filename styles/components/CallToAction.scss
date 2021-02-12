@@ -6,7 +6,7 @@
   display: flex;
   flex-direction: column;
   max-width: 31.75rem;
-  height: $toolbarHeight - 5vh;
+  height: $defaultBlockHeight;
   background: $light-twinlight;
   box-sizing: border-box;
   z-index: 1;
@@ -26,12 +26,13 @@
     color: #EB5054;
     text-transform: uppercase;
     padding: 0 10px;
+    width: 100%;
   }
 
   &__body {
     flex: 1;
     overflow: hidden;
-    padding: 1rem 2.62rem 1.4rem 1.56rem;
+    padding: 1rem 1.56rem 1.4rem 1.56rem;
   }
 
   &-items {
