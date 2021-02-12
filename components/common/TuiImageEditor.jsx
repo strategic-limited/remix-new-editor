@@ -3,6 +3,7 @@ import { observer } from 'mobx-react';
 import ImageEditor from '@toast-ui/react-image-editor';
 import { Box } from '@material-ui/core';
 import SVGInline from 'react-svg-inline';
+import _ from 'lodash';
 
 import ImageButtons from '../imageEditor/ImageButtons';
 import useMediaStore from '../hooks/useMediaStore';
@@ -13,16 +14,19 @@ import PropTypes from '../../lib/PropTypes';
 import { showError } from '../../lib/services/alertService';
 import { DEFAULT_IMAGE_NAME, BAR_POSITION, BASE_MENU, SIZE } from '../../lib/constants/imageEditor/tuiEditor';
 import {
-  ACTION_ZOOM_IN_ERASER,
-  ACTION_ZOOM_OUT_ERASER,
-  ACTION_ZOOM_RESET_ERASER,
+  // ACTION_ZOOM_IN_ERASER,
+  // ACTION_ZOOM_OUT_ERASER,
+  // ACTION_ZOOM_RESET_ERASER,
   IMAGE_ERASER_ACTIONS as eraserActions,
-  IMAGE_ERASER_ZOOM as eraserZoom,
+  ACTION_UNDO_ERASER,
+  ACTION_REDO_ERASER,
+  ACTION_CANCEL_ERASER,
+  // IMAGE_ERASER_ZOOM as eraserZoom,
 } from '../../lib/constants/ui';
 
 import eraserIcon from '../../public/static/images/media/eraser.svg';
 
-const TuiImageEditor = observer(({
+const TuiImageEditor = React.memo(observer(({
   imageData,
   onImageEdited,
   handleClose,
@@ -52,6 +56,7 @@ const TuiImageEditor = observer(({
   const [onSaveImage, setOnSaveImage] = useState(false);
   const [coordsStep, setCoordsStep] = useState(0);
   const [steps, setSteps] = useState([]);
+  const [previousSteps, setPreviousSteps] = useState([]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -62,21 +67,30 @@ const TuiImageEditor = observer(({
   }, [backgroundColor, isAlphaBackground]);
 
   useEffect(() => {
-    if (canvasRef.current) {
-      fillImageCanvas(canvasRef.current.getContext('2d'));
+    const canvas = canvasRef.current;
+
+    if (canvas && onSaveImage) {
+      setLocalImage(canvas.toDataURL());
+      setRemoveImageBackground(false);
     }
-  }, [canvasZoomSize]);
+  }, [onSaveImage]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
 
-    if (canvas && onSaveImage && canvasZoomSize === 1) {
-      if (canvas.width === 720) {
-        setLocalImage(canvas.toDataURL());
-        setRemoveImageBackground(false);
+    if (canvas && previousSteps.length !== 0) {
+      const ctx = canvas.getContext('2d');
+
+      fillImageCanvas(ctx);
+
+      for (let i = 0; i < steps.length; i++) {
+        for (let j = 0; j < steps[i].coords.length; j++) {
+          const { x, y } = steps[i].coords[j];
+          drawLine(x, y);
+        }
       }
     }
-  }, [onSaveImage]);
+  }, [previousSteps]);
 
   const onLoadImage = useCallback(async () => {
     if (!refEditor) {
@@ -102,28 +116,23 @@ const TuiImageEditor = observer(({
     }
   }, [refEditor]);
 
-  const drawLine = (x, y, isFill) => {
+  const drawLine = (x, y) => {
     const ctx = canvasRef.current.getContext('2d');
-
-    const adaptiveEraserWidth = eraserWidth * canvasZoomSize;
-
-    const adaptiveX = isFill ? (x * canvasZoomSize) : x;
-    const adaptiveY = isFill ? (y * canvasZoomSize) : y;
 
     ctx.globalCompositeOperation = 'destination-out';
     ctx.filter = isSoftRound ? 'blur(2px)' : 'none';
 
     ctx.beginPath();
-    ctx.arc(adaptiveX, adaptiveY, adaptiveEraserWidth / 2, 0, 2 * Math.PI, false);
+    ctx.arc(x, y, eraserWidth / 2, 0, 2 * Math.PI, true);
     ctx.fill();
 
-    ctx.lineWidth = adaptiveEraserWidth;
+    ctx.lineWidth = eraserWidth;
     ctx.beginPath();
     ctx.moveTo(oldCoords.x, oldCoords.y);
-    ctx.lineTo(adaptiveX, adaptiveY);
+    ctx.lineTo(x, y);
     ctx.stroke();
 
-    setOldCoords({ x: adaptiveX, y: adaptiveY });
+    setOldCoords({ x, y });
   };
 
   const drawCircle = (x, y, circleCanvas, circleCtx) => {
@@ -146,6 +155,8 @@ const TuiImageEditor = observer(({
       canvasImage.onload = () => {
         ctx.drawImage(canvasImage, 0, 0, ctx.canvas.width, ctx.canvas.height);
       };
+    } else {
+      ctx.drawImage(canvasImage, 0, 0, ctx.canvas.width, ctx.canvas.height);
     }
   };
 
@@ -187,6 +198,46 @@ const TuiImageEditor = observer(({
     }
   };
 
+  const setAction = (type) => {
+    if (steps.length !== 0) {
+      switch (type) {
+        case ACTION_UNDO_ERASER: {
+          if (steps.length >= 1) {
+            if (previousSteps !== 0) {
+              setPreviousSteps([...previousSteps, _.last(steps)]);
+            } else {
+              setPreviousSteps(_.last(steps));
+            }
+            setSteps(steps.pop());
+          }
+          break;
+        }
+        case ACTION_REDO_ERASER: {
+          if (previousSteps.length >= 1) {
+            if (steps.length !== 0) {
+              setSteps([...steps, _.last(previousSteps)]);
+            } else {
+              setSteps(_.last(previousSteps));
+            }
+            setPreviousSteps(previousSteps.pop());
+          }
+          break;
+        }
+        case ACTION_CANCEL_ERASER: {
+          if (previousSteps.length !== 0) {
+            if (steps.length !== 0) {
+              setSteps([...steps, previousSteps]);
+            } else {
+              setSteps(previousSteps);
+            }
+          }
+          break;
+        }
+        default: break;
+      }
+    }
+  };
+
   const onCanvasMouseLeave = () => {
     const circleCanvas = circleCanvasRef.current;
     const circleCtx = circleCanvas.getContext('2d');
@@ -196,39 +247,40 @@ const TuiImageEditor = observer(({
     onCanvasMouseUp();
   };
 
-  const onZoom = (action) => {
-    const step = 0.2;
-    const minSize = 0.4;
-    const maxSize = 1.8;
-
-    switch (action) {
-      case ACTION_ZOOM_IN_ERASER:
-        if (canvasZoomSize <= maxSize) {
-          setCanvasZoomSize(canvasZoomSize + step);
-        }
-        break;
-      case ACTION_ZOOM_OUT_ERASER:
-        if (canvasZoomSize >= minSize) {
-          setCanvasZoomSize(canvasZoomSize - step);
-        }
-        break;
-      case ACTION_ZOOM_RESET_ERASER:
-        if (canvasZoomSize !== 1) {
-          setCanvasZoomSize(1);
-        }
-        break;
-      default: break;
-    }
-
-    if (steps) {
-      for (let i = 0; i < steps.length; i++) {
-        for (let j = 0; j < steps[i].coords.length; j++) {
-          const { x, y } = steps[i].coords[j];
-          drawLine(x, y, canvasZoomSize !== 1);
-        }
-      }
-    }
-  };
+  // TODO: For zoom buttons in feature
+  // const onZoom = (action) => {
+  //   const step = 0.2;
+  //   const minSize = 0.4;
+  //   const maxSize = 1.8;
+  //
+  //   switch (action) {
+  //     case ACTION_ZOOM_IN_ERASER:
+  //       if (canvasZoomSize <= maxSize) {
+  //         setCanvasZoomSize(canvasZoomSize + step);
+  //       }
+  //       break;
+  //     case ACTION_ZOOM_OUT_ERASER:
+  //       if (canvasZoomSize >= minSize) {
+  //         setCanvasZoomSize(canvasZoomSize - step);
+  //       }
+  //       break;
+  //     case ACTION_ZOOM_RESET_ERASER:
+  //       if (canvasZoomSize !== 1) {
+  //         setCanvasZoomSize(1);
+  //       }
+  //       break;
+  //     default: break;
+  //   }
+  //
+  //   if (steps) {
+  //     for (let i = 0; i < steps.length; i++) {
+  //       for (let j = 0; j < steps[i].coords.length; j++) {
+  //         const { x, y } = steps[i].coords[j];
+  //         drawLine(x, y, canvasZoomSize !== 1);
+  //       }
+  //     }
+  //   }
+  // };
 
   const handleSaveImage = () => {
     setCanvasZoomSize(1);
@@ -257,14 +309,14 @@ const TuiImageEditor = observer(({
       </div>
       <div className="canvas-toolbar">
         <div className="canvas-toolbar-undo-redo">
-          {eraserActions && eraserActions.map((action) => (
+          {eraserActions && eraserActions.map((item) => (
             <div className="canvas-toolbar-undo-redo-action">
               <SVGInline
-                svg={action.icon}
+                svg={item.icon}
                 component="button"
-                onClick={() => {}}
+                onClick={() => setAction(item.action)}
               />
-              <p>{action.label}</p>
+              <p>{item.label}</p>
             </div>
           ))}
         </div>
@@ -307,17 +359,19 @@ const TuiImageEditor = observer(({
             floatClassName="canvas-toolbar-box-checkbox"
           />
         </div>
-        <div className="canvas-toolbar-zoom">
-          {eraserZoom && eraserZoom.map((item) => (
-            <div className="canvas-toolbar-undo-redo-action">
-              <SVGInline
-                svg={item.icon}
-                component="button"
-                onClick={() => onZoom(item.action)}
-              />
-            </div>
-          ))}
-        </div>
+        {/* TODO: Remove after fixing logic for zoom */}
+        {/* <div className="canvas-toolbar-zoom"> */}
+        {/*  {eraserZoom && eraserZoom.map((item) => ( */}
+        {/*    <div className="canvas-toolbar-undo-redo-action"> */}
+        {/*      <SVGInline */}
+        {/*        svg={item.icon} */}
+        {/*        component="button" */}
+        {/*        onClick={() => {}} */}
+        {/*        disabled */}
+        {/*      /> */}
+        {/*    </div> */}
+        {/*  ))} */}
+        {/* </div> */}
       </div>
     </div>
   );
@@ -385,7 +439,7 @@ const TuiImageEditor = observer(({
       </Box>
     </div>
   );
-});
+}));
 
 TuiImageEditor.defaultProps = {
   menu: BASE_MENU,

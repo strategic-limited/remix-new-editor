@@ -58,6 +58,16 @@
         @include reset-button;
         width: 35px;
         margin-bottom: 0.5rem;
+
+        svg path {
+          stroke: #9292B5;
+        }
+
+        &:hover {
+          svg path {
+            stroke: $secondary-color;
+          }
+        }
       }
     }
   }
