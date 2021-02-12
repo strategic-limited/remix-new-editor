@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import classnames from 'classnames';
 import { observer } from 'mobx-react';
 
@@ -41,10 +41,13 @@ const IntegrationsTab = observer(({ values, fields, onChange, checkValue, type }
     }
   };
 
+  const idPixelLeadGenerator = useMemo(() => fbLgPixelEnabled, [fbLgPixelEnabled]);
+  const idPixelListBuilder = useMemo(() => fbLbPixelEnabled, [fbLbPixelEnabled]);
+
   return (
     <div className="integrations-container">
-      {((fbLbPixelEnabled && type === POPCORN_ELEMENT_TYPES.RETARGET)
-        || (fbLgPixelEnabled && type === POPCORN_ELEMENT_TYPES.LEAD_GENERATOR)) && (
+      {((idPixelListBuilder && type === POPCORN_ELEMENT_TYPES.RETARGET)
+        || (idPixelLeadGenerator && type === POPCORN_ELEMENT_TYPES.LEAD_GENERATOR)) && (
         <FieldBuilder
           className="input-fb-pixel"
           value={values.fbPixelId ?? fields.fbPixelId.default}
