@@ -13,13 +13,15 @@ const SortableList = observer((props) => {
     className,
     valueDistance,
     component: Component,
+    sortableRef,
+    getContainerElement,
     ...rest
   } = props;
   const Item = React.useMemo(
     () => SortableElement(({ item }) => <Component item={item} {...rest} />), [rest]);
 
   const List = React.useMemo(() => SortableContainer(() => (
-    <ul className={className}>
+    <ul className={className} ref={sortableRef}>
       {items.map((item, index) => (
         <Item
           withRef
@@ -34,7 +36,13 @@ const SortableList = observer((props) => {
   )), [className, idField, items]);
 
   return (
-    <List onSortEnd={onSortEnd} distance={valueDistance} className={className || ''} items={items} />
+    <List
+      helperContainer={getContainerElement}
+      onSortEnd={onSortEnd}
+      distance={valueDistance}
+      className={className || ''}
+      items={items}
+    />
   );
 });
 
@@ -46,6 +54,7 @@ SortableList.propTypes = {
   onSortEnd: PropTypes.func.isRequired,
   component: PropTypes.elementType.isRequired,
   items: PropTypes.arrayOrObservableArrayOf(PropTypes.shape({}).isRequired).isRequired,
+  getContainerElement: PropTypes.func,
 };
 
 SortableList.defaultProps = {

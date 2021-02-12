@@ -7,6 +7,7 @@ import InputLabel from '@material-ui/core/InputLabel';
 import classnames from 'classnames';
 
 import PropTypes from '../../lib/PropTypes';
+import HelpIconComponent from '../common/HelpIcon';
 
 const FormSlider = props => {
   const {
@@ -19,11 +20,15 @@ const FormSlider = props => {
     minValue,
     maxValue,
     step,
+    isFloat,
     containerClassName,
     sliderClassName,
     inputClassName,
     labelClassName,
     disabled,
+    isTooltip,
+    tooltipMessage,
+    tooltipHeight,
   } = props;
 
   const useStyles = makeStyles({
@@ -45,14 +50,14 @@ const FormSlider = props => {
   const handleInputChange = event => {
     const { value: val } = event.target;
     if (val && !Number.isNaN(val)) {
-      onChange(parseInt(val, 10));
+      onChange(isFloat ? parseFloat(val) : parseInt(val, 10));
     } else {
       onChange('');
     }
   };
 
   const handleBlur = () => {
-    if (!value || value < minValue) {
+    if (value === undefined || value < minValue) {
       onChange(minValue);
     } else if (value > maxValue) {
       onChange(maxValue);
@@ -61,11 +66,16 @@ const FormSlider = props => {
 
   return (
     <div className={classnames(classes.root, containerClassName, 'slider-element')}>
-      <InputLabel
-        className={classnames('form-control-label', labelClassName)}
-      >
-        {label}
-      </InputLabel>
+      <div className="tooltip-box">
+        <InputLabel
+          className={classnames('form-control-label', labelClassName)}
+        >
+          {label}
+        </InputLabel>
+        {isTooltip && (
+          <HelpIconComponent message={tooltipMessage} height={tooltipHeight} />
+        )}
+      </div>
       <Grid container spacing={2} alignItems="center">
         <Grid item xs>
           <Slider
@@ -93,6 +103,7 @@ const FormSlider = props => {
                   max: maxValue,
                   type: 'number',
                   'aria-labelledby': 'input-slider',
+                  step,
                 }}
               />
             </Grid>
@@ -106,6 +117,7 @@ const FormSlider = props => {
 FormSlider.propTypes = {
   value: PropTypes.number,
   onChange: PropTypes.func.isRequired,
+  isFloat: PropTypes.bool,
   label: PropTypes.string,
   sliderWidth: PropTypes.number,
   inputWidth: PropTypes.number,
@@ -118,6 +130,9 @@ FormSlider.propTypes = {
   inputClassName: PropTypes.string,
   labelClassName: PropTypes.string,
   disabled: PropTypes.bool,
+  isTooltip: PropTypes.bool,
+  tooltipMessage: PropTypes.bool,
+  tooltipHeight: PropTypes.number,
 };
 
 FormSlider.defaultProps = {
@@ -126,6 +141,10 @@ FormSlider.defaultProps = {
   minValue: 0,
   value: 0,
   disabled: false,
+  isTooltip: false,
+  tooltipMessage: '',
+  isFloat: false,
+  step: 1,
 };
 
 export default FormSlider;

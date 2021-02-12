@@ -1,6 +1,8 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { observer } from 'mobx-react';
 import videojs from 'video.js';
+import { Decoder, tools, Reader } from 'ts-ebml';
+import { saveAs } from 'file-saver';
 import { ClipLoader } from 'react-spinners';
 import WaveSurfer from 'wavesurfer.js';
 import MicrophonePlugin from 'wavesurfer.js/dist/plugin/wavesurfer.microphone';
@@ -14,10 +16,12 @@ import 'videojs-record-dealiased/dist/plugins/videojs.record.lamejs';
 
 import useMediaStore from '../hooks/useMediaStore';
 import useUiStore from '../hooks/useUIStore';
+import useProjectStore from '../hooks/useProjectStore';
+import useUserStore from '../hooks/useUserStore';
 
 import { LIBRARY_TABS } from '../../lib/constants/library';
 import { RECORDER_TYPES, RECORDER_VIDEOJS_CONFIG } from '../../lib/constants/recorder';
-import { showError } from '../../lib/services/alertService';
+import { showError, showSuccess } from '../../lib/services/alertService';
 
 WaveSurfer.microphone = MicrophonePlugin;
 
@@ -31,6 +35,8 @@ const timeOut = 3000;
 
 export default observer(({ options: { type, useAudio }, handleClose }) => {
   const mute = useRef(false);
+  const playerRef = useRef(null);
+  const videoRef = useRef(null);
 
   const {
     uploadMedia,
@@ -41,12 +47,17 @@ export default observer(({ options: { type, useAudio }, handleClose }) => {
     setLibraryType,
   } = useUiStore();
 
+  const {
+    isSuperAdmin,
+  } = useUserStore();
+
+  const { updateItem } = useProjectStore();
+
   const [saveOptionsVisible, setSaveOptionsVisible] = useState(false);
   const [showHiddenButton, setShowHiddenButton] = useState(false);
   const [time, setTime] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
-  const playerRef = React.useRef(null);
-  const videoRef = React.useRef(null);
+  const [showPipButton, setShowPipButton] = useState(false);
 
   let { current: player } = playerRef;
 
@@ -54,12 +65,24 @@ export default observer(({ options: { type, useAudio }, handleClose }) => {
     () => RECORDER_VIDEOJS_CONFIG({ type, useAudio, WaveSurfer }),
     [type, useAudio]);
 
+  const readAsArrayBuffer = (blob) => (
+    new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.readAsArrayBuffer(blob);
+      reader.onloadend = () => { resolve(reader.result); };
+      reader.onerror = (ev) => { reject(ev.error); };
+    })
+  );
+
   useEffect(() => {
     if (videoRef.current && useAudio !== undefined && type) {
       player = videojs(videoRef.current, config);
 
       player.on('deviceReady', () => {
         setShowHiddenButton(true);
+        if (config.plugins.record.video !== false) {
+          setShowPipButton(true);
+        }
       });
 
       player.recordToggle.on('click', () => {
@@ -110,13 +133,31 @@ export default observer(({ options: { type, useAudio }, handleClose }) => {
 
   useEffect(() => () => player.record().stopStream(), []);
 
-  const handleDownload = React.useCallback(() => {
+  const handleDownload = useCallback(() => {
     if (!player) {
       return;
     }
-    player.record().saveAs({
-      [type === RECORDER_TYPES.AUDIO
-        ? RECORDER_TYPES.AUDIO : RECORDER_TYPES.CAMERA]: `${type}.${EXTENSIONS_MAP[type]}`,
+
+    const blob = player.recordedData;
+    const decoder = new Decoder();
+    const reader = new Reader();
+
+    reader.logging = false;
+    reader.drop_default_duration = false;
+
+    // load webm blob and inject metadata
+    readAsArrayBuffer(blob).then((buffer) => {
+      const elms = decoder.decode(buffer);
+      elms.forEach((elm) => { reader.read(elm); });
+      reader.stop();
+
+      const refinedMetadataBuf = tools.makeMetadataSeekable(
+        reader.metadatas, reader.duration, reader.cues);
+      const body = buffer.slice(reader.metadataSize);
+      const result = new Blob([refinedMetadataBuf, body],
+        { type: blob.type });
+
+      saveAs(result, `${type}.${EXTENSIONS_MAP[type]}`);
     });
   }, [player]);
 
@@ -139,6 +180,38 @@ export default observer(({ options: { type, useAudio }, handleClose }) => {
       handleClose();
     } catch (e) {
       showError(e.message);
+    } finally {
+      setIsLoading(false);
+    }
+  }, [player]);
+
+  const getLink = React.useCallback(async () => {
+    if (!player.recordedData) {
+      return;
+    }
+    setIsLoading(true);
+    const blob = player.recordedData;
+    const decoder = new Decoder();
+    const reader = new Reader();
+
+    reader.logging = false;
+    reader.drop_default_duration = false;
+    try {
+      const data = await readAsArrayBuffer(blob);
+      const elms = decoder.decode(data);
+      elms.forEach((elm) => { reader.read(elm); });
+      reader.stop();
+      const refinedMetadataBuf = tools.makeMetadataSeekable(
+        reader.metadatas, reader.duration, reader.cues);
+      const body = data.slice(reader.metadataSize);
+      const result = new Blob([refinedMetadataBuf, body],
+        { type: blob.type });
+      const updatedData = await uploadMedia({ data: result });
+      updateItem({ preview: updatedData.url });
+      showSuccess(`Preview link was created:  ${updatedData.url}`, 'Success');
+      handleClose();
+    } catch (e) {
+      showError(e.message || e.data || e.toString());
     } finally {
       setIsLoading(false);
     }
@@ -176,8 +249,20 @@ export default observer(({ options: { type, useAudio }, handleClose }) => {
           ) : (
             <div>
               <div data-vjs-player>
-                <video ref={videoRef} className="video-js vjs-default-skin" playsInline />
-                {showHiddenButton && <button className="recorder-button-hidden" onClick={handleClick} />}
+                <video
+                  ref={videoRef}
+                  className="video-js vjs-default-skin pic-to-pic-disable"
+                  playsInline
+                />
+                {showHiddenButton && (
+                  <button className="recorder-button-hidden" onClick={handleClick} />
+                )}
+                {showPipButton && (
+                  <button
+                    onClick={() => videoRef.current.requestPictureInPicture()}
+                    className="pic-to-pic vjs-pip-button vjs-control vjs-button vjs-icon-picture-in-picture-start"
+                  />
+                )}
               </div>
               <div className={`recorder-modal-options ${saveOptionsVisible ? '' : 'recorder-modal-options_hidden'}`}>
                 <button
@@ -186,6 +271,15 @@ export default observer(({ options: { type, useAudio }, handleClose }) => {
                 >
                   Download
                 </button>
+                { isSuperAdmin
+                  ? (
+                    <button
+                      className="recorder-modal-options__button recorder-modal-options__button_upload"
+                      onClick={getLink}
+                    >
+                    Get preview link
+                    </button>
+                  ) : null}
                 <button
                   className="recorder-modal-options__button recorder-modal-options__button_upload"
                   onClick={handleUpload}

@@ -1,19 +1,24 @@
-import React, { useRef, useEffect, useMemo } from 'react';
+import React, { useRef, useEffect, useMemo, useState } from 'react';
 import { observer } from 'mobx-react';
+import { useDrop } from 'react-dnd';
 import { useWindowSize } from '@react-hook/window-size';
 import classnames from 'classnames';
 import { CircleLoader } from 'react-spinners';
 
 import useProjectStore from './hooks/useProjectStore';
 import useUIStore from './hooks/useUIStore';
+import useTimelineStore from './hooks/useTimelineStore';
+
 import {
   DEFAULT_RATIO,
   DEFAULT_VIDEO_WIDTH,
   DEFAULT_FONT_SIZE,
   DEFAULT_CONTAINER,
 } from '../lib/constants/project';
+import { editorStyles } from '../lib/constants/editorStyles';
 
 import { LOADING_COLOR } from '../lib/constants/ui';
+import { acceptedDraggableItems } from '../lib/constants/dragNDropConstants';
 
 import PersonalizerActivation from './common/PersonalizerActivation';
 import GuidelinesActivation from './common/GuidelinesActivation';
@@ -39,10 +44,15 @@ const Canvas = observer(() => {
     radioButtonBottom,
     isTimelineOpen,
     isCanvasPresent,
+    toggleRightBlock,
   } = uiStore;
 
-  const [style, setStyle] = React.useState({});
-  const [fontSize, setFontSize] = React.useState(DEFAULT_FONT_SIZE);
+  const { timelineHeight } = useTimelineStore();
+
+  const [style, setStyle] = useState({});
+  const [fontSize, setFontSize] = useState(DEFAULT_FONT_SIZE);
+  const [canvasHeight, setCanvasHeight] = useState(`calc(100vh - ${editorStyles.canvas.canvasDefaultDifferencePX}px)`);
+
   const [windowWidth, windowHeight] = useWindowSize();
 
   const aspectRatio = useMemo(() => {
@@ -75,7 +85,12 @@ const Canvas = observer(() => {
     isExpand,
     radioButtonBottom,
     isTimelineOpen,
+    canvasHeight,
   ]);
+
+  useEffect(() => {
+    setCanvasHeight(`calc(100vh - ${editorStyles.canvas.canvasDifferencePX}px - ${timelineHeight}px)`);
+  }, [timelineHeight]);
 
   useEffect(() => {
     if (wrapper.current) {
@@ -86,7 +101,7 @@ const Canvas = observer(() => {
   useEffect(() => {
     if (wrapper.current) {
       setFontSize(`${DEFAULT_FONT_SIZE * (wrapper.current.offsetWidth / DEFAULT_VIDEO_WIDTH)}px`);
-      runTextfill();
+      setTimeout(() => runTextfill(), 300);
     }
   }, [style]);
 
@@ -95,8 +110,30 @@ const Canvas = observer(() => {
     runMapResize();
   }, [fontSize, runTextfill]);
 
+  const onDropElement = ({ action }, monitor) => {
+    const { left, top, width: w, height: h } = wrapper.current.getBoundingClientRect();
+    const { x, y } = monitor.getClientOffset();
+
+    const position = {
+      top: (((y - top) / h) * 100),
+      left: (((x - left) / w) * 100),
+      dropped: true,
+    };
+
+    toggleRightBlock();
+    action({ position });
+  };
+
+  const [{ isOver }, dropRef] = useDrop({
+    accept: acceptedDraggableItems,
+    drop: onDropElement,
+    collect: (monitor) => ({
+      isOver: !!monitor.isOver(),
+    }),
+  });
+
   return (
-    <div ref={ref} className={classnames('stager-wrapper', { 'stager-wrapper-big': !isTimelineOpen })}>
+    <div ref={ref} style={{ height: canvasHeight }} className="stager-wrapper">
       <GuidelinesActivation marginLeft={style.margin && style.margin.split(' ')[1]} />
       { retarget && retarget.showed ? (
         <PersonalizerActivation
@@ -105,7 +142,7 @@ const Canvas = observer(() => {
           togglePersonalizer={toggleViewPersonalizer}
         />
       ) : null}
-      <div style={{ ...style }} className="embed-wrapper">
+      <div ref={dropRef} style={{ ...style }} className="embed-wrapper">
         {hasGuidLines && <Guidelines />}
 
         { isLoadingSequencer ? <div className="hover-loading" /> : null }
@@ -128,7 +165,7 @@ const Canvas = observer(() => {
         <div id={DEFAULT_CONTAINER} ref={wrapper} className="video-container" style={{ fontSize }}>
           <div
             id="video"
-            className="video"
+            className={classnames('video', { 'video-active': isOver })}
             webkit-playsinline="webkit-playsinline"
           />
         </div>

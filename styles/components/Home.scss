@@ -15,7 +15,7 @@
   }
 
   .controls-block__toolbar {
-    max-width: 34.3em;
+    max-width: 34.3rem;
 
     &-produce {
       max-width: 100%;
@@ -73,10 +73,6 @@
   padding: 1.3rem 0 0.5rem 1rem;
   flex: 1 !important;
   max-width: none !important;
-}
-
-div.big-window {
-  height: $toolbarHeight-big;
 }
 
 @media screen and (max-width: 1365px) {

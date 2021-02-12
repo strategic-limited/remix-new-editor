@@ -1,7 +1,7 @@
 .recorder {
   position: relative;
   max-width: 31.75rem;
-  height: $toolbarHeight - 5vh;
+  height: $defaultBlockHeight;
   background: $light-twinlight;
   transition: 0.3s all;
   padding-bottom: 35px;
@@ -34,7 +34,7 @@
     flex-wrap: wrap;
     max-height: 100%;
     overflow-x: hidden;
-    padding: 1rem 2rem 1rem 1rem;
+    padding: 1rem 1rem 1rem 1rem;
 
     &__icon {
       display: flex;
@@ -98,6 +98,8 @@
 
 .recorder-await {
   padding: 10px;
+  display: flex;
+  justify-content: center;
 }
 
 .recorder-button-hidden {

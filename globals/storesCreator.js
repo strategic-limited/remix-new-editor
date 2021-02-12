@@ -6,6 +6,7 @@ import config from '../config/config';
 import requestCreator from '../lib/requestCreator';
 import ProjectStore from './stores/project.store';
 import UserStore from './stores/user.store';
+import BaseStore from './stores/base.store';
 import ModalStore from './stores/modal.store';
 import MediaStore from './stores/media.store';
 import UIStore from './stores/ui.store';
@@ -13,8 +14,10 @@ import PresetStore from './stores/preset.store';
 import MakeStore from './stores/make.store';
 import SocketStore from './stores/socket.store';
 import MultiselectStore from './stores/multiselect.store';
+import TimelineStore from './stores/timeline.store';
+import SearchStore from './stores/search.store';
 import WhiteLabelManager from '../lib/white-label/manager';
-import { initializeSockets } from './socket-io';
+// import { initializeSockets } from './socket-io';
 
 let creator = null;
 let stores = null;
@@ -36,6 +39,7 @@ class Creator {
     clientSecret: null,
     helpCrunch: {},
     cdnSocialWeb: config.s3.cdnSocialWeb,
+    pixoEditor: config.pixoEditor,
   };
 
   clientAuthHeader = null;
@@ -68,11 +72,14 @@ class Creator {
         this.currentUser.intercomHash = getUserHash(this.currentUser.email, true);
       }
     }
+    this.clientAuthHeader = `Basic ${btoa(`${source.common.clientId}:${source.common.clientSecret}`)}`;
+    if (source && source.common) {
+      delete source.common.clientId;
+      delete source.common.clientSecret;
+    }
     Object.assign(this, source);
-    this.clientAuthHeader = `Basic ${btoa(`${this.common.clientId}:${this.common.clientSecret}`)}`;
     const accessToken = this.getCookies(AUTH_DATA_CONFIG.accessToken);
-    this.setupNetworkServices(accessToken, isServer, this.currentUser,
-      this.req && this.req.whiteLabel);
+    this.setupNetworkServices(accessToken, isServer, this.req && this.req.whiteLabel);
   }
 
   getCookies(key) {
@@ -85,7 +92,7 @@ class Creator {
     }
   }
 
-  setupNetworkServices(accessToken, isServer = false, user = null, wl) {
+  setupNetworkServices(accessToken, isServer = false, wl) {
     const { common } = this;
     if (accessToken) {
       this.authorization = `Bearer ${accessToken}`;
@@ -102,7 +109,7 @@ class Creator {
       () => this.refreshToken(),
     );
     this.assetsRequest = requestCreator(common.assetsPath, this.authorization, isServer, () => {});
-    initializeSockets(this.authorization, user, this.hostname);
+    // initializeSockets(this.authorization, user, this.hostname);
   }
 
   async refreshToken() {
@@ -168,6 +175,7 @@ export async function initCreateStores(isServer, source, req, preloader) {
       scriptStatistic: config.scriptStatistic,
       vrviewPath: config.vrviewPath,
       cdnSocialWeb: config.s3.cdnSocialWeb,
+      pixoEditor: config.pixoEditor,
     };
   }
 
@@ -181,6 +189,12 @@ export async function initCreateStores(isServer, source, req, preloader) {
       isServer,
       currentUser: creator.currentUser,
       userStore,
+    });
+    const baseStore = new BaseStore({
+      request: creator.request,
+      common: creator.common,
+      isServer,
+      currentUser: creator.currentUser,
     });
 
     stores = {
@@ -197,8 +211,15 @@ export async function initCreateStores(isServer, source, req, preloader) {
         userStore,
       }),
       projectStore,
+      baseStore,
       modalStore: ModalStore(),
-      uiStore: new UIStore({ projectStore }),
+      uiStore: new UIStore({
+        projectStore,
+        prefixes: creator.common.prefixes,
+        whiteLabelManager: creator.whiteLabelManager,
+      }),
+      timelineStore: new TimelineStore({ projectStore }),
+      searchStore: new SearchStore(),
       userStore,
       socketStore,
       makeStore: new MakeStore({
@@ -212,6 +233,7 @@ export async function initCreateStores(isServer, source, req, preloader) {
         common: creator.common,
         isServer,
         currentUser: creator.currentUser,
+        userStore,
       }),
       multiSelectStore: new MultiselectStore({ projectStore, userStore }),
     };
@@ -239,6 +261,12 @@ export function init(source) {
       currentUser: creator.currentUser,
       userStore,
     });
+    const baseStore = new BaseStore({
+      request: creator.request,
+      common: creator.common,
+      isServer,
+      currentUser: creator.currentUser,
+    });
     stores = {
       common: {
         ...creator.common,
@@ -253,9 +281,16 @@ export function init(source) {
         assetsRequest: creator.assetsRequest,
         userStore,
       }),
+      baseStore,
       socketStore,
       projectStore,
-      uiStore: new UIStore({ projectStore }),
+      uiStore: new UIStore({
+        projectStore,
+        prefixes: creator.common.prefixes,
+        whiteLabelManager: creator.whiteLabelManager,
+      }),
+      timelineStore: new TimelineStore({ projectStore }),
+      searchStore: new SearchStore(),
       userStore,
       makeStore: new MakeStore({
         request: creator.request,
@@ -268,11 +303,12 @@ export function init(source) {
         common: creator.common,
         isServer,
         currentUser: creator.currentUser,
+        userStore,
       }),
       multiSelectStore: new MultiselectStore({ projectStore, userStore }),
     };
   }
-  initializeSockets(creator.authorization, creator.currentUser, creator.hostname);
+  // initializeSockets(creator.authorization, creator.currentUser, creator.hostname);
 
   return { creator, stores };
 }

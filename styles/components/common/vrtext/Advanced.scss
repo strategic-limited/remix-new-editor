@@ -6,6 +6,17 @@
   }
 }
 
+.checkbox-box {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.font-color-container-input {
+  width: 100% !important;
+}
+
 .container-select {
   display: flex;
   align-items: center;
@@ -63,18 +74,25 @@
 .font-section, .font-style-section {
   display: flex;
   justify-content: space-between;
+  margin-top: 0.5rem;
 
   .select-element {
     min-width: 8rem;
   }
   .slider-container {
-    width: 46%;
+    width: 100%;
   }
 }
 
 .font-section__input {
   width: 46%;
   z-index: 2;
+}
+
+.font-size-container {
+  display: flex;
+  width: 50%;
+  flex-direction: column;
 }
 
 .font-decoration-section {
@@ -94,9 +112,9 @@
 
   .icon-edit-text {
     display: flex;
-    width: 100%;
+    width: 50%;
     justify-content: flex-end;
-    align-items: baseline;
+    align-items: center;
 
     .container-text-radio {
       width: 40%;
@@ -175,7 +193,6 @@
   flex-wrap: wrap;
   justify-content: space-between;
   text-align: left;
-  margin-top: 1rem;
 
   &-input {
     width: 46%;
@@ -199,6 +216,10 @@
 }
 
 @media screen and (max-width: $xxl) {
+  .font-size-container {
+    width: 100%;
+  }
+
   .font-section {
     flex-direction: column;
 
@@ -209,11 +230,12 @@
   }
 
   .font-decoration-section {
-    flex-direction: column;
+    width: 100%;
 
     .icon-edit-text {
-      justify-content: flex-start;
+      justify-content: flex-end;
       margin-bottom: 0.5rem;
+      margin-right: 5px;
     }
   }
 
@@ -271,10 +293,14 @@
 @media screen and (max-width: $lg) {
   .font-decoration-section {
     .font-decoration-container {
-      flex-direction: column;
+      width: 50%;
+      display: flex;
+      justify-content: flex-start;
 
       .checkbox-element {
         justify-content: space-between;
+        margin-right: .5rem;
+        width: 35%;
 
         & + .checkbox-element {
           margin-left: 0;

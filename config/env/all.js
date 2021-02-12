@@ -17,6 +17,7 @@ module.exports = {
   whiteLabel: {
     devDefault: 'videoremix.io',
     learnDefault: 'learn.vidcloud.io',
+    helpUrl: 'dashboard.vidcloud.io/tutorials',
   },
   editor: process.env.EDITOR || 'dev-app.vidcloud.io',
   assetsPath: process.env.ASSETS_PATH || 'https://dev-cdn.vidcloud.io/resources/go',
@@ -74,6 +75,7 @@ module.exports = {
     cdn: process.env.CDN_PREFIX || 'cdn',
     projects: process.env.PROJECTS_PREFIX || 'projects',
     play: process.env.PLAY_PREFIX || 'play',
+    go: process.env.GO_PREFIX || 'go',
   },
   s3: {
     cdn: process.env.CDN_HOSTNAME || '',
@@ -92,6 +94,10 @@ module.exports = {
     maxThreads: process.env.MAX_VIDEO_THREADS || 2,
     maxDuration: process.env.MAX_VIDEO_DURATION || 60, // in seconds
     maxSize: process.env.MAX_VIDEO_SIZE || 100 * 1024 * 1024, // in bytes
+  },
+  pixoEditor: {
+    script: 'https://pixoeditor.com/editor/scripts/bridge.m.js',
+    apiKey: process.env.PIXO_API_KEY || '1rdt2n6ctajk',
   },
   image: {
     maxSize: process.env.MAX_IMAGE_SIZE || 5 * 1024 * 1024, // in bytes
@@ -141,4 +147,5 @@ module.exports = {
     },
   },
   scriptStatistic: process.env.SCRIPT_STATISTIC || '',
+  pathForGoogleCloudAccount: process.env.GOOGLE_APPLICATION_CREDENTIALS || '',
 };

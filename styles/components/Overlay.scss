@@ -6,7 +6,7 @@
   display: flex;
   flex-direction: column;
   max-width: 31.75rem;
-  height: $toolbarHeight - 5vh;
+  height: $defaultBlockHeight;
   background: $light-twinlight;
   box-sizing: border-box;
   font-family: $font-primary;
@@ -36,7 +36,7 @@
     flex: 1;
     display: flex;
     justify-content: space-between;
-    padding: 1.43rem 2.6rem 0.5rem 1.75rem;
+    padding: 1.43rem 1.75rem 0.5rem 1.75rem;
   }
 }
 

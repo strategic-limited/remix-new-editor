@@ -5,6 +5,7 @@ import GoogleFontsLoader from '../../../wizard/editor/GoogleFontsLoader';
 
 import PropTypes from '../../../../lib/PropTypes';
 
+import { settingsTooltips } from '../../../../lib/constants/tooltips';
 import { showInfo } from '../../../../lib/services/alertService';
 import FieldBuilder from '../../../form/FieldBuilder';
 import fonts from '../../../../lib/constants/fonts';
@@ -64,15 +65,26 @@ const Advanced = ({ values, fields, onChange }) => {
             onChange={onChange}
             className="font-section__input"
           />
-          <FieldBuilder
-            value={fontSize || fields.fontSize.default}
-            name={fields.fontSize.name}
-            {...fields.fontSize}
-            onChange={onChange}
-            disabled={fontDecorations.responsive}
-            minValue={1}
-            containerClassName={classnames('slider-container', { 'slider-element': !fontDecorations.responsive })}
-          />
+          <div className="font-size-container">
+            <FieldBuilder
+              isTooltip
+              value={fontSize || fields.fontSize.default}
+              name={fields.fontSize.name}
+              {...fields.fontSize}
+              onChange={onChange}
+              disabled={fontDecorations.responsive}
+              minValue={1}
+              containerClassName={classnames('slider-container', { 'slider-element': !fontDecorations.responsive })}
+              tooltipMessage={settingsTooltips.fontSize}
+              tooltipHeight={35}
+            />
+            <FieldBuilder
+              value={fontDecorations.responsive}
+              name={fields.fontDecorations.responsive.name}
+              {...fields.fontDecorations.responsive}
+              onChange={(v) => handleChange(v, fields.fontDecorations.responsive.name)}
+            />
+          </div>
         </div>
         <div className="font-decoration-section">
           <div className="font-decoration-container">
@@ -109,64 +121,57 @@ const Advanced = ({ values, fields, onChange }) => {
             onChange={handleChangeColor}
             className="font-color-container-input"
           />
-          <div className="font-style-container">
-            <div className="font-style-group">
-              <FieldBuilder
-                value={shadow || fields.shadow.default}
-                name={fields.shadow.name}
-                {...fields.shadow}
-                onChange={checkboxBoxShadow}
-              />
-              <FieldBuilder
-                value={stroke || fields.stroke.default}
-                name={fields.stroke.name}
-                {...fields.stroke}
-                onChange={checkboxStroke}
-              />
-            </div>
-            <div className="font-style-group">
-              <FieldBuilder
-                value={background || fields.background.default}
-                name={fields.background.name}
-                {...fields.background}
-                onChange={checkboxBackground}
-              />
-            </div>
-          </div>
         </div>
-
       </div>
       <div className="font-color-container">
-        <FieldBuilder
-          value={shadowColor || fields.shadowColor.default}
-          disabled={!values.shadow}
-          name={fields.shadowColor.name}
-          {...fields.shadowColor}
-          onChange={handleChangeColor}
-          className="font-color-container-input"
-        />
-        <FieldBuilder
-          value={strokeColor || fields.strokeColor.default}
-          disabled={!values.stroke}
-          name={fields.strokeColor.name}
-          {...fields.strokeColor}
-          onChange={handleChangeColor}
-          className="font-color-container-input"
-        />
-        <FieldBuilder
-          value={backgroundColor || fields.backgroundColor.default}
-          disabled={!values.background}
-          name={fields.backgroundColor.name}
-          {...fields.backgroundColor}
-          onChange={handleChangeColor}
-          className="font-color-container-input"
-        />
-        <FieldBuilder
-          value={fontDecorations.responsive}
-          name={fields.fontDecorations.responsive.name}
-          {...fields.fontDecorations.responsive}
-          onChange={(v) => handleChange(v, fields.fontDecorations.responsive.name)}
-        />
+        <div className="checkbox-box">
+          <FieldBuilder
+            value={shadow || fields.shadow.default}
+            name={fields.shadow.name}
+            {...fields.shadow}
+            onChange={checkboxBoxShadow}
+          />
+          <FieldBuilder
+            value={shadowColor || fields.shadowColor.default}
+            disabled={!values.shadow}
+            name={fields.shadowColor.name}
+            {...fields.shadowColor}
+            onChange={handleChangeColor}
+            className="font-color-container-input"
+          />
+        </div>
+        <div className="checkbox-box">
+          <FieldBuilder
+            value={stroke || fields.stroke.default}
+            name={fields.stroke.name}
+            {...fields.stroke}
+            onChange={checkboxStroke}
+          />
+          <FieldBuilder
+            value={strokeColor || fields.strokeColor.default}
+            disabled={!values.stroke}
+            name={fields.strokeColor.name}
+            {...fields.strokeColor}
+            onChange={handleChangeColor}
+            className="font-color-container-input"
+          />
+        </div>
+        <div className="checkbox-box">
+          <FieldBuilder
+            value={background || fields.background.default}
+            name={fields.background.name}
+            {...fields.background}
+            onChange={checkboxBackground}
+          />
+          <FieldBuilder
+            value={backgroundColor || fields.backgroundColor.default}
+            disabled={!values.background}
+            name={fields.backgroundColor.name}
+            {...fields.backgroundColor}
+            onChange={handleChangeColor}
+            className="font-color-container-input"
+          />
+        </div>
       </div>
     </Fragment>
   );
