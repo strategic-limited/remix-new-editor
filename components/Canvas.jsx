@@ -132,28 +132,6 @@ const Canvas = observer(() => {
     }),
   });
 
-  const onDropElement = ({ action }, monitor) => {
-    const { left, top, width: w, height: h } = wrapper.current.getBoundingClientRect();
-    const { x, y } = monitor.getClientOffset();
-
-    const position = {
-      top: (((y - top) / h) * 100),
-      left: (((x - left) / w) * 100),
-      dropped: true,
-    };
-
-    toggleRightBlock();
-    action({ position });
-  };
-
-  const [{ isOver }, dropRef] = useDrop({
-    accept: acceptedDraggableItems,
-    drop: onDropElement,
-    collect: (monitor) => ({
-      isOver: !!monitor.isOver(),
-    }),
-  });
-
   return (
     <div ref={ref} style={{ height: canvasHeight }} className="stager-wrapper">
       <GuidelinesActivation marginLeft={style.margin && style.margin.split(' ')[1]} />

@@ -48,12 +48,6 @@ class Layout extends Component {
     const { userStore: { hasPermissions, currentUser } } = this.stores;
     this.hasPermissions = hasPermissions;
     this.currentUser = currentUser;
-    this.imageEditor = this.stores.common.pixoEditor.script;
-  }
-
-  componentDidMount() {
-    const { common: { whiteLabelManager } } = this.stores;
-    document.body.classList.add(`theme-${whiteLabelManager.key}`);
   }
 
   componentDidMount() {

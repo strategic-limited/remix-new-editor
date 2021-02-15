@@ -508,7 +508,7 @@ export default class Media extends BaseStore {
         },
       );
     } catch (e) {
-      throw new Error(e.message);
+      throw new Error(e);
     }
     return asset;
   };
