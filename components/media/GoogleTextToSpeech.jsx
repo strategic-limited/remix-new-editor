@@ -261,9 +261,9 @@ const GoogleTextToSpeech = observer(() => {
   const getVoice = () => {
     setLoading(true);
     getTemporaryGoogleTextToSpeech({
-        text: isPersonalizeText ? fallbackValue : valueTextarea,
-        state,
-      },
+      text: isPersonalizeText ? fallbackValue : valueTextarea,
+      state,
+    },
     )
       .then((result) => {
         setAudioFile(result.blob);
