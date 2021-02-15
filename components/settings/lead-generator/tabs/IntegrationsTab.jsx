@@ -41,13 +41,14 @@ const IntegrationsTab = observer(({ values, fields, onChange, checkValue, type }
     }
   };
 
-  const idPixelLeadGenerator = useMemo(() => fbLgPixelEnabled, [fbLgPixelEnabled]);
-  const idPixelListBuilder = useMemo(() => fbLbPixelEnabled, [fbLbPixelEnabled]);
+  const idPixelAvailable = useMemo(() => (
+    (fbLbPixelEnabled && type === POPCORN_ELEMENT_TYPES.RETARGET)
+        || (fbLgPixelEnabled && type === POPCORN_ELEMENT_TYPES.LEAD_GENERATOR)),
+  [fbLbPixelEnabled, fbLgPixelEnabled]);
 
   return (
     <div className="integrations-container">
-      {((idPixelListBuilder && type === POPCORN_ELEMENT_TYPES.RETARGET)
-        || (idPixelLeadGenerator && type === POPCORN_ELEMENT_TYPES.LEAD_GENERATOR)) && (
+      {idPixelAvailable && (
         <FieldBuilder
           className="input-fb-pixel"
           value={values.fbPixelId ?? fields.fbPixelId.default}
