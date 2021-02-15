@@ -101,14 +101,36 @@ const Canvas = observer(() => {
   useEffect(() => {
     if (wrapper.current) {
       setFontSize(`${DEFAULT_FONT_SIZE * (wrapper.current.offsetWidth / DEFAULT_VIDEO_WIDTH)}px`);
-      setTimeout(() => runTextfill(), 300);
+      setTimeout(() => runTextfill(), 0);
     }
   }, [style]);
 
   useEffect(() => {
     runTextfill();
     runMapResize();
-  }, [fontSize, runTextfill]);
+  }, [fontSize]);
+
+  const onDropElement = ({ action }, monitor) => {
+    const { left, top, width: w, height: h } = wrapper.current.getBoundingClientRect();
+    const { x, y } = monitor.getClientOffset();
+
+    const position = {
+      top: (((y - top) / h) * 100),
+      left: (((x - left) / w) * 100),
+      dropped: true,
+    };
+
+    toggleRightBlock();
+    action({ position });
+  };
+
+  const [{ isOver }, dropRef] = useDrop({
+    accept: acceptedDraggableItems,
+    drop: onDropElement,
+    collect: (monitor) => ({
+      isOver: !!monitor.isOver(),
+    }),
+  });
 
   const onDropElement = ({ action }, monitor) => {
     const { left, top, width: w, height: h } = wrapper.current.getBoundingClientRect();

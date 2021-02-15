@@ -56,6 +56,11 @@ class Layout extends Component {
     document.body.classList.add(`theme-${whiteLabelManager.key}`);
   }
 
+  componentDidMount() {
+    const { common: { whiteLabelManager } } = this.stores;
+    document.body.classList.add(`theme-${whiteLabelManager.key}`);
+  }
+
   render() {
     if (process.browser) {
       PopcornProxy.init(window);
@@ -160,7 +165,6 @@ class Layout extends Component {
                 )}
                 {/* End Facebook Pixel Code */}
                 <script src={this.stores.common.vrviewPath} />
-                <script src={this.imageEditor} />
               </Head>
               {this.hasPermissions ? (
                 <div>
