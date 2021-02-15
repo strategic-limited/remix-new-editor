@@ -203,7 +203,7 @@ const TuiImageEditor = React.memo(observer(({
       switch (type) {
         case ACTION_UNDO_ERASER: {
           if (steps.length >= 1) {
-            if (previousSteps !== 0) {
+            if (previousSteps.length !== 0) {
               setPreviousSteps([...previousSteps, _.last(steps)]);
             } else {
               setPreviousSteps(_.last(steps));
