@@ -17,7 +17,7 @@
     min-width: 5rem;
     flex-direction: column;
     line-height: 1;
-    color: $white;
+    color: $produce-title;
     text-transform: uppercase;
     font-size: $smallFontSize;
     margin-bottom: 1rem;
@@ -35,9 +35,9 @@
     align-items: center;
     width: 5.2rem;
     height: 6.2rem;
-    border: 1px solid $secondary-color;
-    border-radius: 3px;
+    border-radius: 5px;
     margin-bottom: 1.125rem;
+    background: #2D2D3B;
 
     svg {
       width: 100%;

@@ -277,6 +277,17 @@ export default class ProjectStore extends BaseStore {
   @observable success = null;
 
   @action
+  copyPlaybackLink = () => {
+    const tmp = document.createElement('input');
+    tmp.value = this.item.url;
+    document.body.appendChild(tmp);
+    tmp.select();
+    document.execCommand('copy');
+    document.body.removeChild(tmp);
+    showInfo('Your project url is copied', 'Copied!');
+  }
+
+  @action
   setVoiceTextId = (id = this.activeElementId) => {
     this.voiceTextId = id;
   };
