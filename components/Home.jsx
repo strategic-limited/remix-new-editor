@@ -155,7 +155,6 @@ const Home = observer(() => {
     createCombinedItem,
     destroyCombinedItem,
     popcorn,
-    copyPlaybackLink,
   } = projectStore;
 
   const { setCopiedItems, pasteElement, isActiveTimeline } = useTimelineStore();
@@ -337,7 +336,6 @@ const Home = observer(() => {
         toggleRightBlock,
         openUploadTransition,
         toggleLeftBlock,
-        copyPlaybackLink,
       },
       project: {
         allowedSocials,
