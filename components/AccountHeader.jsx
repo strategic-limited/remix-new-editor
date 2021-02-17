@@ -9,13 +9,16 @@ import { USER_MENU_ITEMS } from '../lib/constants/ui';
 import useCommonStore from './hooks/useCommonStore';
 
 import logoIcon from '../public/static/svgImages/header/logo-2.svg';
+import backgroundImage from '../public/static/images/background-header.png';
 
 const AccountHeader = () => {
   const common = useCommonStore();
 
-  console.log(common);
   return (
-    <nav className="navigation-panel">
+    <nav
+      className="navigation-panel"
+      style={{ backgroundImage: `url(${backgroundImage});` }}
+    >
       <div className="navigation-first-level">
         <Link href="/">
           <SVGInline
