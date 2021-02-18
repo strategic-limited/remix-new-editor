@@ -2394,4 +2394,37 @@ export default class ProjectStore extends BaseStore {
       action: item => this.addElement(item),
     });
   };
+
+  get accountDataArray() {
+    return ([
+      {
+        label: 'Password',
+        isPassword: true,
+        isInput: true,
+        link: 'Change password',
+      },
+      {
+        label: 'Username',
+        input: this.userStore.firstName,
+        isInput: false,
+      },
+      {
+        label: 'Email',
+        input: this.userStore.currentUser.email,
+        isInput: false,
+      },
+      {
+        label: 'API Key',
+        input: this.userStore.currentUser.youzign.key,
+        isInput: true,
+        link: 'Issue new',
+      },
+      {
+        label: 'External API Key',
+        input: this.userStore.currentUser.youzign.token,
+        isInput: true,
+        link: 'Issue new',
+      },
+    ]);
+  }
 }

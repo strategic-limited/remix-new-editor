@@ -16,7 +16,7 @@ const AccountHeader = () => {
 
   return (
     <nav
-      className="navigation-panel"
+      className="navigation"
       style={{ backgroundImage: `url(${backgroundImage});` }}
     >
       <div className="navigation-first-level">
@@ -27,13 +27,13 @@ const AccountHeader = () => {
           />
         </Link>
         <Menu
-          toggleElement={<UserBox />}
+          toggleElement={<UserBox greeting={false} />}
           items={USER_MENU_ITEMS(common)}
           className="user-bar flex-center"
           needEndIcon
         />
       </div>
-      <div className="navigation-settings-title">My Account Settings</div>
+      <div className="navigation-title">My Account Settings</div>
     </nav>
   );
 };
