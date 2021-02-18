@@ -2402,6 +2402,7 @@ export default class ProjectStore extends BaseStore {
         isPassword: true,
         isInput: true,
         link: 'Change password',
+        type: 'password',
       },
       {
         label: 'Username',
@@ -2415,13 +2416,15 @@ export default class ProjectStore extends BaseStore {
       },
       {
         label: 'API Key',
-        input: this.userStore.currentUser.youzign.key,
+        input: this.userStore.apiKey,
         isInput: true,
         link: 'Issue new',
+        type: 'api-key',
       },
       {
         label: 'External API Key',
-        input: this.userStore.currentUser.youzign.token,
+        // TODO: Add external api route in backend
+        input: 'Not set',
         isInput: true,
         link: 'Issue new',
       },

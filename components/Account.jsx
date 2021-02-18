@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import SVGInline from 'react-svg-inline';
 import useUserStore from './hooks/useUserStore';
 import uploadAvatarIcon from '../public/static/svgImages/common/upload-avatar-icon.svg';
@@ -8,8 +8,39 @@ const Account = () => {
   const userStore = useUserStore();
   const projectStore = useProjectStore();
 
-  const { firstName, photo } = userStore;
+  const { firstName, photo, setApiKey, changeApiKey } = userStore;
   const { accountDataArray } = projectStore;
+
+  const [apiKey, sApiKey] = useState();
+  const [isOpenChangePassword, setOpenChangePassword] = useState(false);
+  const [newPassword, setNewPassword] = useState();
+
+  const inputRef = useRef();
+
+  useEffect(() => {
+    setApiKey().then((result) => {
+      sApiKey(result);
+    });
+  }, []);
+
+  const onClickField = (type) => {
+    switch (type) {
+      case 'api-key':
+        changeApiKey();
+        break;
+      case 'password':
+        setOpenChangePassword(!isOpenChangePassword);
+        break;
+      default: break;
+    }
+  };
+
+  const onPasswordChange = ({ target }) => {
+    const { value } = target;
+    if (value) {
+      setNewPassword(value);
+    }
+  };
 
   return (
     <div className="user-panel">
@@ -30,7 +61,7 @@ const Account = () => {
             <label htmlFor="upload-file" className="user-panel__avatar-upload">
               Upload image
             </label>
-            <input id="upload-file" type="file" />
+            <input ref={inputRef} type="file" />
           </div>
         </div>
       </div>
@@ -42,27 +73,38 @@ const Account = () => {
           {accountDataArray && accountDataArray.map((item) => (
             <div className="user-panel__data-field">
               <span className="user-panel__data-field-label">{item.label}</span>
-              {item.isInput ? (
-                <>
-                  {!item.isPassword && (
-                    <input
-                      type="text"
-                      value={item.input}
-                      readOnly
-                      className="user-panel__data-field-input"
-                      onClick={() => {}}
-                    />
-                  )}
-                  <a href="#" className="user-panel__data-field-link">{item.link}</a>
-                </>
-              ) : (
-                <span className="user-panel__data-field-input">{item.input}</span>
-              )}
+              <>
+                {!item.isPassword ? (
+                  <input
+                    type="text"
+                    value={item.input ? item.input : item.label === 'API Key' && apiKey}
+                    readOnly
+                    className="user-panel__data-field-input"
+                  />
+                ) : (
+                  <>
+                    {isOpenChangePassword && (
+                      <div className="user-panel__data-field-password">
+                        <span>New password</span>
+                        <input
+                          type="password"
+                          value={newPassword}
+                          onChange={onPasswordChange}
+                          className="user-panel__data-field-input"
+                        />
+                      </div>
+                    )}
+                  </>
+                )}
+                <a href="#" className="user-panel__data-field-link" onClick={() => onClickField(item.type)}>
+                  {item.link}
+                </a>
+              </>
             </div>
           ))}
         </div>
-        <div className="user-buttons-box">
-          <button className="user-save-button">Save</button>
+        <div className="user-panel__buttons-box">
+          <button className="user-panel__buttons-box-button">Save</button>
         </div>
       </div>
     </div>

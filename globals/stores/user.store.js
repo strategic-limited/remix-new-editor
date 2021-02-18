@@ -17,6 +17,43 @@ export default class UserStore {
     return this.currentUser && this.currentUser.authorityLevel === 0;
   }
 
+  @action
+  changeApiKey = async () => {
+    let response;
+    try {
+      response = await this.request('/auth/v2/issue-api-key', {
+        method: 'POST',
+        body: {},
+        headers: {
+          'on-behalf': this.currentUser.id,
+        },
+      });
+      console.log(response);
+      this.currentUser.apiKey = response.apiKey;
+    } catch (e) {
+      console.info(e);
+      throw e;
+    }
+  };
+
+  @action
+  setApiKey = async () => {
+    let user;
+    try {
+      user = await this.request('/api/users/me', {
+        method: 'POST',
+        headers: {
+          'on-behalf': this.currentUser.id,
+        },
+      });
+      this.currentUser.apiKey = user.apiKey;
+      return user.apiKey;
+    } catch (e) {
+      console.info(e);
+      throw e;
+    }
+  };
+
   setRoles = async () => {
     let user;
     try {
