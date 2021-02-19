@@ -125,6 +125,7 @@
       }
 
       &-link {
+        @include reset-button;
         color: #EB5054;
         cursor: pointer;
       }

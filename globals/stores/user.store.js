@@ -21,14 +21,13 @@ export default class UserStore {
   changeApiKey = async () => {
     let response;
     try {
-      response = await this.request('/auth/v2/issue-api-key', {
+      response = await this.request('/api/users/generateApiKey', {
         method: 'POST',
         body: {},
         headers: {
           'on-behalf': this.currentUser.id,
         },
       });
-      console.log(response);
       this.currentUser.apiKey = response.apiKey;
     } catch (e) {
       console.info(e);
@@ -41,13 +40,12 @@ export default class UserStore {
     let user;
     try {
       user = await this.request('/api/users/me', {
-        method: 'POST',
+        method: 'GET',
         headers: {
           'on-behalf': this.currentUser.id,
         },
       });
       this.currentUser.apiKey = user.apiKey;
-      return user.apiKey;
     } catch (e) {
       console.info(e);
       throw e;
@@ -150,6 +148,42 @@ export default class UserStore {
   isfeatureEnabled = (feature) => this.isSuperAdmin || (
     this.currentUser.features && this.currentUser.features[feature]
     && this.currentUser.features[feature].state === STATE.ENABLED);
+
+  get accountDataArray() {
+    return ([
+      {
+        label: 'Password',
+        isPassword: true,
+        isInput: true,
+        link: 'Change password',
+        type: 'password',
+      },
+      {
+        label: 'Username',
+        input: this.firstName,
+        isInput: false,
+      },
+      {
+        label: 'Email',
+        input: this.currentUser.email,
+        isInput: false,
+      },
+      {
+        label: 'API Key',
+        input: this.currentUser.apiKey,
+        isInput: true,
+        link: 'Issue new',
+        type: 'api-key',
+      },
+      {
+        label: 'External API Key',
+        // TODO: Add external api route in backend
+        input: 'Not set',
+        isInput: true,
+        link: 'Issue new',
+      },
+    ]);
+  }
 
   @computed
   get leadGeneratorEnabled() {

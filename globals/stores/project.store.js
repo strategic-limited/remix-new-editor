@@ -2394,40 +2394,4 @@ export default class ProjectStore extends BaseStore {
       action: item => this.addElement(item),
     });
   };
-
-  get accountDataArray() {
-    return ([
-      {
-        label: 'Password',
-        isPassword: true,
-        isInput: true,
-        link: 'Change password',
-        type: 'password',
-      },
-      {
-        label: 'Username',
-        input: this.userStore.firstName,
-        isInput: false,
-      },
-      {
-        label: 'Email',
-        input: this.userStore.currentUser.email,
-        isInput: false,
-      },
-      {
-        label: 'API Key',
-        input: this.userStore.apiKey,
-        isInput: true,
-        link: 'Issue new',
-        type: 'api-key',
-      },
-      {
-        label: 'External API Key',
-        // TODO: Add external api route in backend
-        input: 'Not set',
-        isInput: true,
-        link: 'Issue new',
-      },
-    ]);
-  }
 }

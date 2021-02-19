@@ -1,26 +1,24 @@
-import React, { useEffect, useState, useRef } from 'react';
+import React, { useEffect, useState, useRef, useMemo } from 'react';
+import { observer } from 'mobx-react';
 import SVGInline from 'react-svg-inline';
 import useUserStore from './hooks/useUserStore';
-import uploadAvatarIcon from '../public/static/svgImages/common/upload-avatar-icon.svg';
-import useProjectStore from './hooks/useProjectStore';
 
-const Account = () => {
+import uploadAvatarIcon from '../public/static/svgImages/common/upload-avatar-icon.svg';
+
+const Account = observer(() => {
   const userStore = useUserStore();
-  const projectStore = useProjectStore();
 
   const { firstName, photo, setApiKey, changeApiKey } = userStore;
-  const { accountDataArray } = projectStore;
-
-  const [apiKey, sApiKey] = useState();
   const [isOpenChangePassword, setOpenChangePassword] = useState(false);
   const [newPassword, setNewPassword] = useState();
+
+  const userData = useMemo(() => userStore.accountDataArray,
+    [userStore.accountDataArray]);
 
   const inputRef = useRef();
 
   useEffect(() => {
-    setApiKey().then((result) => {
-      sApiKey(result);
-    });
+    setApiKey();
   }, []);
 
   const onClickField = (type) => {
@@ -70,14 +68,14 @@ const Account = () => {
           <span className="custom-username">{`Hi ${firstName}`}</span>
         </div>
         <div className="user-panel__data">
-          {accountDataArray && accountDataArray.map((item) => (
+          {userData && userData.map((item) => (
             <div className="user-panel__data-field">
               <span className="user-panel__data-field-label">{item.label}</span>
               <>
                 {!item.isPassword ? (
                   <input
                     type="text"
-                    value={item.input ? item.input : item.label === 'API Key' && apiKey}
+                    value={item.input}
                     readOnly
                     className="user-panel__data-field-input"
                   />
@@ -96,9 +94,12 @@ const Account = () => {
                     )}
                   </>
                 )}
-                <a href="#" className="user-panel__data-field-link" onClick={() => onClickField(item.type)}>
+                <button
+                  className="user-panel__data-field-link"
+                  onClick={() => onClickField(item.type)}
+                >
                   {item.link}
-                </a>
+                </button>
               </>
             </div>
           ))}
@@ -109,6 +110,6 @@ const Account = () => {
       </div>
     </div>
   );
-};
+});
 
 export default Account;
