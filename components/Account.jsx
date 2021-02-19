@@ -1,6 +1,7 @@
 import React, { useEffect, useState, useMemo } from 'react';
 import { observer } from 'mobx-react';
 import SVGInline from 'react-svg-inline';
+import classnames from 'classnames';
 
 import useUserStore from './hooks/useUserStore';
 
@@ -18,6 +19,7 @@ const Account = observer(() => {
     photo,
     setApiKey,
     changeApiKey,
+    hasPermissions,
   } = userStore;
 
   const [isOpenChangePassword, setOpenChangePassword] = useState(false);
@@ -60,13 +62,16 @@ const Account = observer(() => {
   };
 
   return (
-    <div className="user-panel">
+    <div className={classnames('user-panel', { 'background-dark-theme': hasPermissions })}>
       <div className="user-panel__first-level">
         <div className="user-panel__avatar">
           {photo ? (
             <img src={photo} className="user-panel__avatar-custom" alt="user-avatar" />
           ) : (
-            <label htmlFor="upload-file" className="user-panel__avatar-custom">
+            <label
+              htmlFor="upload-file"
+              className={classnames('user-panel__avatar-custom', { 'avatar-dark-theme': hasPermissions })}
+            >
               <SVGInline
                 className="user-panel__avatar-icon"
                 svg={uploadAvatarIcon}
@@ -88,31 +93,41 @@ const Account = observer(() => {
         </div>
       </div>
       <div className="user-panel__second-level">
-        <div className="info-panel">
-          <span className="custom-username">{`Hi ${firstName}`}</span>
+        <div className="user-panel__info-panel">
+          <span
+            className={classnames('user-panel__info-panel-username', { 'label-dark-theme': hasPermissions })}
+          >
+            {`Hi ${firstName}`}
+          </span>
         </div>
         <div className="user-panel__data">
           {userData && userData.map((item) => (
-            <div className="user-panel__data-field">
-              <span className="user-panel__data-field-label">{item.label}</span>
+            <div key={`field-${item.label}`} className="user-panel__data-field">
+              <span
+                className={classnames('user-panel__data-field-label', { 'label-dark-theme': hasPermissions })}
+              >
+                {item.label}
+              </span>
               <>
                 {!item.isPassword ? (
                   <input
                     type="text"
                     value={item.input}
                     readOnly
-                    className="user-panel__data-field-input"
+                    className={classnames('user-panel__data-field-input', { 'input-dark-theme': hasPermissions })}
                   />
                 ) : (
                   <>
                     {isOpenChangePassword && (
-                      <div className="user-panel__data-field-password">
+                      <div
+                        className={classnames('user-panel__data-field-password', { 'field-password-dark-theme': hasPermissions })}
+                      >
                         <span>New password</span>
                         <input
                           type="password"
                           value={newPassword}
                           onChange={onPasswordChange}
-                          className="user-panel__data-field-input"
+                          className={classnames('user-panel__data-field-input', { 'input-dark-theme': hasPermissions })}
                         />
                       </div>
                     )}

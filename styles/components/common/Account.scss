@@ -1,3 +1,7 @@
+.account-baseheader {
+  height: 100vh;
+}
+
 .navigation {
   width: 100%;
   height: 26.7vh;
@@ -22,14 +26,14 @@
     justify-content: center;
     font-size: 40px;
     line-height: 49px;
-    color: #FFFFFF;
+    color: $white;
     font-weight: lighter;
     padding-bottom: 10px;
   }
 }
 
 .user-bar {
-  background: #3A3A51;
+  background: $panel-dark;
   padding: 0 0.5rem;
   border-radius: 5px;
   cursor: pointer;
@@ -68,6 +72,7 @@
   display: flex;
   justify-content: center;
   flex-direction: column;
+  padding-bottom: 10%;
 
   &__buttons-box {
     width: 100%;
@@ -78,7 +83,7 @@
     &-button {
       width: 8rem;
       height: 2rem;
-      background: #EB5054;
+      background: $secondary-color;
       border-radius: 5px;
       color: #FFFFFF;
       border: none;
@@ -97,7 +102,7 @@
       margin: 13px 0 13px 0;
 
       &-label {
-        color: #565670;
+        color: $backgroundSlider;
         display: inline-block;
         width: 30%;
         padding-right: 5%;
@@ -110,7 +115,7 @@
         padding: 5px;
         width: 21.7rem;
         background: inherit;
-        color: #565670;
+        color: $backgroundSlider;
         margin-right: 2rem;
       }
 
@@ -120,13 +125,13 @@
         align-items: flex-start;
 
         span {
-          color: #565670;
+          color: $backgroundSlider;
         }
       }
 
       &-link {
         @include reset-button;
-        color: #EB5054;
+        color: $secondary-color;
         cursor: pointer;
       }
     }
@@ -143,6 +148,18 @@
     display: flex;
     flex-direction: column;
     margin: 5rem 25%;
+  }
+
+  &__info-panel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &-username {
+      color: $backgroundSlider;
+      line-height: 29px;
+      font-size: 24px;
+    }
   }
 
   &__avatar {
@@ -168,7 +185,7 @@
       align-items: center;
       width: 100px;
       height: 100px;
-      background: #3A3A51;
+      background: $panel-dark;
       border-radius: 100%;
       cursor: pointer;
     }
@@ -181,7 +198,7 @@
       padding: 5px;
       width: 46.6%;
       margin-top: 2.5rem;
-      color: #565670;
+      color: $backgroundSlider;
     }
 
     &-icon {
@@ -235,26 +252,14 @@
   background: rgba(58, 58, 81, 0.1);
 }
 
-.info-panel {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
 .billing-title-box {
   display: flex;
   justify-content: space-between;
   margin-bottom: 2rem;
 }
 
-.custom-username {
-  color: #565670;
-  line-height: 29px;
-  font-size: 24px;
-}
-
 .custom-billing-title {
-  color: #565670;
+  color: $backgroundSlider;
   font-size: 24px;
   font-style: normal;
   font-weight: 500;
@@ -292,6 +297,28 @@
 
 input[type="file"] {
   display: none;
+}
+
+.background-dark-theme {
+  background: $light-twinlight;
+}
+
+.label-dark-theme {
+  color: #9292B5;
+}
+
+.input-dark-theme {
+  color: $white;
+}
+
+.avatar-dark-theme {
+  background: $secondary-color;
+}
+
+.field-password-dark-theme {
+  span {
+    color: #9292B5;
+  }
 }
 
 @media screen and (max-width: 1650px){
