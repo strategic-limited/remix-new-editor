@@ -2,6 +2,7 @@ import { action, computed, observable } from 'mobx';
 
 import { FEATURES, STATE } from '../../lib/constants/features';
 import { LIBRARY_KEYS } from '../../lib/constants/library';
+import { USER_ACCOUNT_FIELDS } from '../../lib/constants/ui';
 
 export default class UserStore {
   @observable currentUser = null;
@@ -156,7 +157,7 @@ export default class UserStore {
         isPassword: true,
         isInput: true,
         link: 'Change password',
-        type: 'password',
+        type: USER_ACCOUNT_FIELDS.PASSWORD,
       },
       {
         label: 'Username',
@@ -173,7 +174,7 @@ export default class UserStore {
         input: this.currentUser.apiKey,
         isInput: true,
         link: 'Issue new',
-        type: 'api-key',
+        type: USER_ACCOUNT_FIELDS.API_KEY,
       },
       {
         label: 'External API Key',

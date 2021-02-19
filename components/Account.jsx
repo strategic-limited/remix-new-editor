@@ -1,21 +1,30 @@
-import React, { useEffect, useState, useRef, useMemo } from 'react';
+import React, { useEffect, useState, useMemo } from 'react';
 import { observer } from 'mobx-react';
 import SVGInline from 'react-svg-inline';
+
 import useUserStore from './hooks/useUserStore';
+
+import { IMAGE_FORMATS } from '../lib/constants/media';
+import { USER_ACCOUNT_FIELDS } from '../lib/constants/ui';
 
 import uploadAvatarIcon from '../public/static/svgImages/common/upload-avatar-icon.svg';
 
+const { PASSWORD, API_KEY } = USER_ACCOUNT_FIELDS;
+
 const Account = observer(() => {
   const userStore = useUserStore();
+  const {
+    firstName,
+    photo,
+    setApiKey,
+    changeApiKey,
+  } = userStore;
 
-  const { firstName, photo, setApiKey, changeApiKey } = userStore;
   const [isOpenChangePassword, setOpenChangePassword] = useState(false);
   const [newPassword, setNewPassword] = useState();
 
   const userData = useMemo(() => userStore.accountDataArray,
     [userStore.accountDataArray]);
-
-  const inputRef = useRef();
 
   useEffect(() => {
     setApiKey();
@@ -23,10 +32,10 @@ const Account = observer(() => {
 
   const onClickField = (type) => {
     switch (type) {
-      case 'api-key':
+      case API_KEY:
         changeApiKey();
         break;
-      case 'password':
+      case PASSWORD:
         setOpenChangePassword(!isOpenChangePassword);
         break;
       default: break;
@@ -38,6 +47,16 @@ const Account = observer(() => {
     if (value) {
       setNewPassword(value);
     }
+  };
+
+  const onUploadImage = ({ target }) => {
+    if (target) {
+      // TODO: Create upload user image in backend
+    }
+  };
+
+  const onSavePassword = () => {
+    // TODO: Create change password method in backend
   };
 
   return (
@@ -59,7 +78,12 @@ const Account = observer(() => {
             <label htmlFor="upload-file" className="user-panel__avatar-upload">
               Upload image
             </label>
-            <input ref={inputRef} type="file" />
+            <input
+              id="upload-file"
+              onChange={onUploadImage}
+              type="file"
+              accept={IMAGE_FORMATS}
+            />
           </div>
         </div>
       </div>
@@ -105,7 +129,9 @@ const Account = observer(() => {
           ))}
         </div>
         <div className="user-panel__buttons-box">
-          <button className="user-panel__buttons-box-button">Save</button>
+          {isOpenChangePassword && (
+            <button onClick={onSavePassword} className="user-panel__buttons-box-button">Save password</button>
+          )}
         </div>
       </div>
     </div>
