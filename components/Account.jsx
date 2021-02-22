@@ -31,6 +31,10 @@ const Account = observer(() => {
     }
   };
 
+  const onChangePassword = () => {
+    // TODO: Create change password method in backend
+  };
+
   return (
     <div className={classnames('user-panel', { 'background-dark-theme': hasPermissions })}>
       <div className="user-panel__first-level">
@@ -49,7 +53,7 @@ const Account = observer(() => {
           </span>
         </div>
         <div className="user-panel__data">
-          <AccountPasswordField />
+          <AccountPasswordField newPasswordValue={onChangePassword} />
           {userData && userData.map((item) => (
             <AccountField
               item={item}

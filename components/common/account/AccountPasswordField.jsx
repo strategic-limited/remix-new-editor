@@ -1,11 +1,11 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import PropTypes from '../../../lib/PropTypes';
 
 const AccountPasswordField = ({ newPasswordValue }) => {
   const passwordDummy = '*'.repeat(16);
 
   const [password, setPassword] = useState(passwordDummy);
-  const [repeatPassword, setRepeatPassword] = useState();
+  const [repeatPassword, setRepeatPassword] = useState('');
   const [isRepeatPassword, openRepeatPassword] = useState(false);
   const [isPasswordConfirmed, setPasswordConfirmed] = useState(false);
 
@@ -15,15 +15,23 @@ const AccountPasswordField = ({ newPasswordValue }) => {
     }
   }, [password, repeatPassword]);
 
-  const getLinkLabel = () => (isRepeatPassword ? 'Cancel' : 'Change password');
+  useEffect(() => {
+
+  }, [password]);
+
+  const getLinkLabel = useMemo(() => (
+    isRepeatPassword ? 'Cancel' : 'Change password'
+  ), [isRepeatPassword]);
 
   const onClickLink = () => {
     if (isPasswordConfirmed) {
       newPasswordValue(password);
       openRepeatPassword(false);
+      setPasswordConfirmed(false);
     } else {
       openRepeatPassword(!isRepeatPassword);
       setPassword('');
+      setRepeatPassword('');
     }
   };
 
@@ -44,6 +52,7 @@ const AccountPasswordField = ({ newPasswordValue }) => {
   const onResetPasswordField = () => {
     if (!openRepeatPassword) {
       setPassword('');
+      setRepeatPassword('');
       openRepeatPassword(password.length === 0);
     }
   };
@@ -65,7 +74,7 @@ const AccountPasswordField = ({ newPasswordValue }) => {
           className="user-panel__data-field-link"
           onClick={onClickLink}
         >
-          {isPasswordConfirmed ? 'Confirm' : getLinkLabel()}
+          {isPasswordConfirmed ? 'Confirm' : getLinkLabel}
         </button>
       </div>
       {isRepeatPassword && (
@@ -86,7 +95,7 @@ const AccountPasswordField = ({ newPasswordValue }) => {
 };
 
 AccountPasswordField.propTypes = {
-  newPasswordValue: PropTypes.string,
+  newPasswordValue: PropTypes.func,
 };
 
 export default AccountPasswordField;
