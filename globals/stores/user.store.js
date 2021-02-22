@@ -2,7 +2,6 @@ import { action, computed, observable } from 'mobx';
 
 import { FEATURES, STATE } from '../../lib/constants/features';
 import { LIBRARY_KEYS } from '../../lib/constants/library';
-import { USER_ACCOUNT_FIELDS } from '../../lib/constants/ui';
 
 export default class UserStore {
   @observable currentUser = null;
@@ -24,7 +23,6 @@ export default class UserStore {
     try {
       response = await this.request('/api/users/generateApiKey', {
         method: 'POST',
-        body: {},
         headers: {
           'on-behalf': this.currentUser.id,
         },
@@ -153,34 +151,23 @@ export default class UserStore {
   get accountDataArray() {
     return ([
       {
-        label: 'Password',
-        isPassword: true,
-        isInput: true,
-        link: 'Change password',
-        type: USER_ACCOUNT_FIELDS.PASSWORD,
-      },
-      {
         label: 'Username',
         input: this.firstName,
-        isInput: false,
       },
       {
         label: 'Email',
         input: this.currentUser.email,
-        isInput: false,
       },
       {
         label: 'API Key',
         input: this.currentUser.apiKey,
-        isInput: true,
         link: 'Issue new',
-        type: USER_ACCOUNT_FIELDS.API_KEY,
+        onClick: () => this.changeApiKey(),
       },
       {
         label: 'External API Key',
         // TODO: Add external api route in backend
         input: 'Not set',
-        isInput: true,
         link: 'Issue new',
       },
     ]);

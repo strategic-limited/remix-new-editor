@@ -12,6 +12,12 @@
   background-blend-mode: soft-light;
   background-size: cover;
 
+  &-logo {
+    width: 45px;
+    height: 36px;
+    cursor: pointer;
+  }
+
   &-first-level {
     width: 100%;
     display: flex;
@@ -21,10 +27,9 @@
   }
 
   &-title {
-    width: 100%;
     display: flex;
     justify-content: center;
-    font-size: 40px;
+    font-size: 3.7vh;
     line-height: 49px;
     color: $white;
     font-weight: lighter;
@@ -78,7 +83,7 @@
     width: 100%;
     display: flex;
     justify-content: center;
-    margin-top: 3rem;
+    margin-top: 1.5rem;
 
     &-button {
       width: 8rem;
@@ -113,7 +118,7 @@
         box-sizing: border-box;
         border-radius: 5px;
         padding: 5px;
-        width: 21.7rem;
+        width: 22rem;
         background: inherit;
         color: $backgroundSlider;
         margin-right: 2rem;
@@ -138,16 +143,13 @@
   }
 
   &__first-level {
-    width: 100%;
-    height: 3vh;
-    display: flex;
-    justify-content: center;
+    height: 2vh;
   }
 
   &__second-level {
     display: flex;
     flex-direction: column;
-    margin: 5rem 25%;
+    margin: 5rem 20%;
   }
 
   &__info-panel {
@@ -158,14 +160,14 @@
     &-username {
       color: $backgroundSlider;
       line-height: 29px;
-      font-size: 24px;
+      font-size: 2.22vh;
     }
   }
 
   &__avatar {
     position: absolute;
-    left: 25%;
-    top: 21.5%;
+    left: 20vw;
+    top: 21.5vh;
 
     &-hint {
       margin-top: 10px;
@@ -175,7 +177,7 @@
     }
 
     &-span-hint {
-      font-size: 12px;
+      font-size: 85%;
       color: #9999B4;
     }
 
@@ -183,8 +185,7 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      width: 100px;
-      height: 100px;
+      width: 5.21vw;
       background: $panel-dark;
       border-radius: 100%;
       cursor: pointer;
@@ -197,7 +198,7 @@
       cursor: pointer;
       padding: 5px;
       width: 46.6%;
-      margin-top: 2.5rem;
+      margin-top: 1.5rem;
       color: $backgroundSlider;
     }
 
@@ -208,91 +209,6 @@
       }
     }
   }
-}
-
-.plans-panel {
-  @extend .user-panel;
-}
-
-// UNDER CODE FOR BILLING PAGE IN FEATURE
-.billing-box {
-  width: 50%;
-  margin: 5rem 25% 0 25%;
-}
-
-.plan-box {
-  display: flex;
-  flex-direction: column;
-  margin: 5rem 25% 0 25%;
-  border: 1px solid rgba(76, 81, 93, 0.5);
-  box-sizing: border-box;
-  border-radius: 5px;
-  padding: 2rem;
-}
-
-.plan-box-title {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.plan-box-title > p {
-  font-size: 24px;
-}
-
-.switcher-element {
-  padding-top: 15px;
-  border-radius: 5px;
-  text-transform: uppercase;
-  padding: 0.75rem 1.9rem;
-  cursor: pointer;
-}
-
-.switcher-element-active {
-  background: rgba(58, 58, 81, 0.1);
-}
-
-.billing-title-box {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 2rem;
-}
-
-.custom-billing-title {
-  color: $backgroundSlider;
-  font-size: 24px;
-  font-style: normal;
-  font-weight: 500;
-  line-height: 29px;
-  margin: 0 !important;
-  text-align: unset;
-}
-
-.billing-title-search {
-  background: inherit;
-  border: none;
-  border-bottom: 1px solid rgba(76, 81, 93, 0.5);
-  outline: none;
-}
-
-.account-navigation-logo {
-  width: 45px;
-  height: 36px;
-  cursor: pointer;
-}
-
-.plan-field {
-  display: flex;
-  align-items: center;
-  margin: 26px 0;
-}
-
-.hide {
-  display: none;
-}
-
-.show {
-  display: flex;
 }
 
 input[type="file"] {
@@ -322,114 +238,65 @@ input[type="file"] {
 }
 
 @media screen and (max-width: 1650px){
-  .user-panel__avatar {
-    left: 20%;
-  }
-
   .panel-second-level {
     margin: 5rem 20%;
   }
 
-  .plan-box {
-    margin: 5rem 20%;
-  }
-
-  .billing-box {
-    width: 60%;
-    margin: 5rem 20%;
+  .user-panel__info-panel-username {
+    font-size: calc(2.22vh + 0.5rem);
   }
 }
 
-@media screen and (max-width: 1360px){
-  .user-panel__avatar {
-    left: 15%;
-    top: 19.5%;
+@media screen and (max-width: $xxl){
+  .user-panel__second-level {
+    font-size: 12px;
   }
 
-  .user-panel__data-field-input {
-    width: 13rem;
+  .user-panel__avatar {
+    top: calc(21.5vh - 2rem);
+  }
+
+  .navigation {
+    height: calc(26.5vh - 1.5rem);
   }
 
   .user-panel__data {
     margin-top: 1.5rem;
     display: flex;
-    width: 100%;
-    flex-wrap: wrap;
-    flex-direction: column;
-    justify-content: flex-end;
-    height: 25vh;
+    justify-content: center;
   }
 
   .user-panel__data-field {
     margin: 5px 0 5px 0;
-    width: 50%;
   }
 
-  .user-panel__first-level {
-    height: 6vh;
-  }
-
-  .user-panel__second-level {
-    margin: 5rem 15%;
-  }
-
-  .plan-box {
-    margin: 5rem 15%;
-  }
-
-  .billing-box {
-    width: 60%;
-    margin: 5rem 15%;
-  }
-
-  .user-bar-avatar {
-    width: 34px;
-  }
-
-  .user-bar-label {
-    font-size: 14px;
-  }
-}
-
-@media screen and (max-width: 1280px){
-  .user-panel__avatar {
-    left: 10%;
-    top: 17.5%;
-  }
-
-  .user-panel__second-level {
-    margin: 5rem 10%;
-  }
-
-  .plan-box {
-    margin: 5rem 10%;
-  }
-
-  .billing-box {
-    width: 80%;
-    margin: 5rem 10%;
+  .navigation-title {
+    font-size: calc(3.7vh + 0.5rem);
   }
 }
 
 @media screen and (max-width: 860px){
   .user-panel__avatar {
-    left: 5%;
-    top: 17.5%;
+    left: 20vw;
+    top: calc(21.5vh - 1rem);
+  }
+
+  .user-panel__data-field-input {
+    width: 13rem;
+  }
+}
+
+@media screen and (max-width: $md){
+  .user-panel__second-level {
+    margin: 4rem 15%;
+  }
+
+  .user-panel__avatar {
+    left: 15vw;
   }
 
   .user-panel__data-field-input {
     width: 8rem;
   }
-
-  .user-panel__second-level {
-    margin: 5rem 5%;
-  }
-
-  .plan-box {
-    margin: 5rem 5%;
-  }
-
-  .billing-box {
-    margin: 5rem 5%;
-  }
 }
+

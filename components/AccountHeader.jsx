@@ -22,7 +22,7 @@ const AccountHeader = () => {
       <div className="navigation-first-level">
         <Link href="/">
           <SVGInline
-            className="account-navigation-logo"
+            className="navigation-logo"
             svg={logoIcon}
           />
         </Link>
