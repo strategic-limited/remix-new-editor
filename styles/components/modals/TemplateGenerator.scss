@@ -8,9 +8,13 @@
   overflow: hidden;
 
   &.max-size {
-    max-width: 80vW;
-    min-width: 65vw;
-    height: 85vH;
+    max-width: 90vW;
+    min-width: 85vW;
+    width: 88.5vW;
+    height: 79.1vH;
+  }
+  &.content {
+    background-color: $light-twinlight;
   }
 }
 
@@ -113,10 +117,15 @@
 }
 
 .generator-body {
-  @include tiny-scrollbar();
   width: 100%;
   height: 100%;
   padding: 1em;
+
+  .niche-scripts-list {
+    @include tiny-scrollbar();
+    width: 100%;
+    height: 100%;
+  }
 }
 
 .generator-search {
