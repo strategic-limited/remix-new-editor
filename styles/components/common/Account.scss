@@ -234,26 +234,22 @@ input[type="file"] {
   display: none;
 }
 
+.fields-dark-theme {
+  span {
+    color: #9292B5;
+  }
+
+  input {
+    color: $white;
+  }
+}
+
 .background-dark-theme {
   background: $light-twinlight;
 }
 
-.label-dark-theme {
-  color: #9292B5;
-}
-
-.input-dark-theme {
-  color: $white;
-}
-
 .avatar-dark-theme {
   background: $secondary-color;
-}
-
-.field-password-dark-theme {
-  span {
-    color: #9292B5;
-  }
 }
 
 @media screen and (max-width: 1650px){

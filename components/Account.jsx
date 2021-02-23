@@ -46,13 +46,11 @@ const Account = observer(() => {
       </div>
       <div className="user-panel__second-level">
         <div className="user-panel__info-panel">
-          <span
-            className={classnames('user-panel__info-panel-username', { 'label-dark-theme': hasPermissions })}
-          >
+          <span className={classnames('user-panel__info-panel-username', { 'label-dark-theme': hasPermissions })}>
             {`Hi ${firstName}`}
           </span>
         </div>
-        <div className="user-panel__data">
+        <div className={classnames('user-panel__data', { 'fields-dark-theme': hasPermissions })}>
           <AccountPasswordField newPasswordValue={onChangePassword} />
           {userData && userData.map((item) => (
             <AccountField

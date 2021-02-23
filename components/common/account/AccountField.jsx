@@ -1,13 +1,9 @@
 import React from 'react';
-import classnames from 'classnames';
-
 import PropTypes from '../../../lib/PropTypes';
 
-const AccountField = ({ item, hasPermissions }) => (
+const AccountField = ({ item }) => (
   <div key={`field-${item.label}`} className="user-panel__data-field">
-    <span
-      className={classnames('user-panel__data-field-label', { 'label-dark-theme': hasPermissions })}
-    >
+    <span className="user-panel__data-field-label">
       {item.label}
     </span>
     <>
@@ -15,7 +11,7 @@ const AccountField = ({ item, hasPermissions }) => (
         type="text"
         value={item.input}
         readOnly
-        className={classnames('user-panel__data-field-input', { 'input-dark-theme': hasPermissions })}
+        className="user-panel__data-field-input"
       />
       <button
         className="user-panel__data-field-link"
@@ -34,7 +30,6 @@ AccountField.propTypes = {
     link: PropTypes.string,
     onClick: PropTypes.func,
   }),
-  hasPermissions: PropTypes.bool,
 };
 
 export default AccountField;
