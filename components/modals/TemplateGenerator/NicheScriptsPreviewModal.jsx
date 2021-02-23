@@ -36,7 +36,7 @@ const NicheScriptsPreviewModal = ({ options }) => {
         />
       </div>
       <div className="niche-scripts-preview-modal__content">
-        {textInfo && textInfo.map((text) => <span>{text}</span>)}
+        {textInfo && textInfo.map((text) => <span key={`${text}-data`}>{text}</span>)}
       </div>
       <button className="niche-scripts-preview-modal__button" onClick={onHandleSelect}>
         Select
