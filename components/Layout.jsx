@@ -1,6 +1,5 @@
 import React, { Component } from 'react';
 import Head from 'next/head';
-import moment from 'moment';
 import { Provider, observer } from 'mobx-react';
 import ThemeProvider from '@material-ui/styles/ThemeProvider';
 import { CssBaseline } from '@material-ui/core';
@@ -52,22 +51,8 @@ class Layout extends Component {
   }
 
   async componentDidMount() {
-    const { common: { whiteLabelManager }, userStore } = this.stores;
+    const { common: { whiteLabelManager } } = this.stores;
     document.body.classList.add(`theme-${whiteLabelManager.key}`);
-    try {
-      await userStore.setRoles();
-      const { roles } = userStore;
-      if (window && window.userpilot) {
-        window.userpilot.identify(this.currentUser.id, {
-          name: this.currentUser.fullName,
-          email: this.currentUser.email,
-          created_at: moment(this.currentUser.createdAt).format('X'),
-          roles: roles.map(({ name }) => name).join(', '),
-        });
-      }
-    } catch (e) {
-      console.error(e);
-    }
   }
 
   render() {
