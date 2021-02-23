@@ -34,8 +34,4 @@ ModalContent.propTypes = {
   setHeaderProps: PropTypes.func.isRequired,
 };
 
-ModalContent.defaultProps = {
-  inWindow: false,
-};
-
 export default ModalContent;
