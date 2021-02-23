@@ -1,0 +1,21 @@
+.overlay-steps {
+  &__header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    &-title {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+  }
+
+  &__content {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.white-text-input {
+  color: $white;
+}
