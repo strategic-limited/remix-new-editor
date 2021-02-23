@@ -22,7 +22,7 @@ const SettingsHeader = ({
       return setTab(newValue);
     }
     return null;
-  }, [activeTab]);
+  }, [activeTab, setTab]);
 
   return (
     <div className={classnames(className, 'header-tabs')}>
