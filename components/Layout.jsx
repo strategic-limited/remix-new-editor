@@ -50,7 +50,7 @@ class Layout extends Component {
     this.currentUser = currentUser;
   }
 
-  async componentDidMount() {
+  componentDidMount() {
     const { common: { whiteLabelManager } } = this.stores;
     document.body.classList.add(`theme-${whiteLabelManager.key}`);
   }
