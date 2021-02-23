@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useMemo } from 'react';
 import PropTypes from 'prop-types';
 import { observer } from 'mobx-react';
 
@@ -13,7 +13,7 @@ const steps = [
 const ModalContent = observer(({ setHeaderProps }) => {
   const [activeTab, setTab] = useState(0);
 
-  const Content = React.useMemo(() => steps[activeTab], [activeTab]);
+  const Content = useMemo(() => steps[activeTab], [activeTab]);
 
   useEffect(() => {
     setHeaderProps({ setTab });
