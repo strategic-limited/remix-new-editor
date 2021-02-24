@@ -12,6 +12,8 @@ import { ACTION_LOGOUT } from '../../lib/constants/ui';
 
 import HelpIconComponent from './HelpIcon';
 
+import useUserStore from '../hooks/useUserStore';
+
 const Menu = observer((
   {
     toggleElement,
@@ -26,7 +28,21 @@ const Menu = observer((
   }) => {
   const anchorRef = React.useRef(null);
   const [open, setOpen] = React.useState(false);
+  const [filteredItems, setFilteredItems] = React.useState();
+
   const { push } = useRouter();
+  const { oneOfFeatureEnabled } = useUserStore();
+
+  React.useEffect(() => {
+    if (items) {
+      if (!oneOfFeatureEnabled) {
+        const newItems = items.filter((item) => !item.isFeatureDependence);
+        setFilteredItems(newItems);
+      } else {
+        setFilteredItems(items);
+      }
+    }
+  }, []);
 
   const handleAction = (arg) => {
     if (arg === ACTION_LOGOUT) {
@@ -137,15 +153,13 @@ const Menu = observer((
                   className="menu__list"
                   id="menu-list-grow"
                 >
-                  {items.map((item) => (
-                    item.url
-                      ? (
-                        // eslint-disable-next-line react/jsx-no-target-blank
-                        <a key={item.url} href={`//${item.url}`} target="_blank">
-                          {menuButton(item)}
-                        </a>
-                      )
-                      : (menuButton(item))
+                  {filteredItems.map((item) => (
+                    item.url ? (
+                      // eslint-disable-next-line react/jsx-no-target-blank
+                      <a key={item.url} href={`//${item.url}`} target="_blank">
+                        {menuButton(item)}
+                      </a>
+                    ) : (menuButton(item))
                   ))}
                 </div>
               </ClickAwayListener>
