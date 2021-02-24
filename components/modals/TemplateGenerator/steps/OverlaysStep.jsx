@@ -1,12 +1,68 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import SearchIcon from '@material-ui/icons/Search';
-import classnames from 'classnames';
-import { Waypoint } from 'react-waypoint';
-import PropTypes from '../../../../lib/PropTypes';
 
-const OverlaysStep = ({ items }) => {
+import { observer } from 'mobx-react';
+import { Waypoint } from 'react-waypoint';
+
+import Preview from '../../../common/projectDataList/Preview';
+
+import useMakeStore from '../../../hooks/useMakeStore';
+import usePresetStore from '../../../hooks/usePresetStore';
+
+import { LoaderCircle } from '../../../media/Loader';
+
+import { JSON_TRANSITION_TABS } from '../../../../lib/constants/jsonTransition';
+import { showError } from '../../../../lib/services/alertService';
+
+const PER_PAGE = 15;
+
+const OverlaysStep = observer(() => {
+  const { getJsonTransitions } = useMakeStore();
+  const { setPreviewData } = usePresetStore();
+
+  const [activeItem, setActiveItem] = useState();
+  const [preview, setPreview] = useState('');
+  const [overlays, setOverlays] = useState([]);
   const [hasMore, setHasMore] = useState(false);
-  setHasMore(true);
+  const [isLoading, setIsLoading] = useState(false);
+  const [page, setPage] = useState(1);
+
+  const getItems = async () => {
+    const filter = JSON_TRANSITION_TABS['16:9'].data;
+    setIsLoading(true);
+    try {
+      const results = await getJsonTransitions({
+        query: '',
+        page,
+        PER_PAGE,
+        filter,
+      });
+
+      if (page === 1) {
+        setOverlays(results);
+        await setPreviewData(results[0].project.data);
+        setPreview(results[0].thumbnail);
+        setActiveItem(results[0]);
+      } else {
+        setOverlays(elements => [...elements, ...results]);
+      }
+
+      const hasNextPage = results.length === PER_PAGE;
+      setHasMore(hasNextPage);
+
+      if (hasNextPage) {
+        setPage(page + 1);
+      }
+      setIsLoading(false);
+    } catch (e) {
+      setIsLoading(false);
+      await showError(e.message);
+    }
+  };
+
+  useEffect(() => {
+    getItems();
+  }, []);
 
   return (
     <>
@@ -28,32 +84,21 @@ const OverlaysStep = ({ items }) => {
         </div>
       </div>
       <div className="overlay-steps__content">
-        {items.length ? items.map(item => (
-          // eslint-disable-next-line max-len
-          // eslint-disable-next-line jsx-a11y/click-events-have-key-events,jsx-a11y/no-static-element-interactions
-          <div
-            key={item._id || item.url}
-            className={classnames('library__item', { 'library__item-selected': item.selected })}
-            onClick={e => console.log(e, item)}
-          >
-            <video src={item.preview || item.url}><track /></video>
-            <div className="library__item-actions">
-              Action
-            </div>
-          </div>
-        )) : null }
+        {!isLoading && overlays ? overlays.map((overlay) => (
+          <Preview
+            isTemplateGenerator
+            preview={preview}
+            activeItem={activeItem}
+            importantClassName="library__item"
+            overlay={overlay}
+          />
+        )) : (
+          <LoaderCircle />
+        )}
         { hasMore && <Waypoint bottomOffset="3%" onEnter={() => {}} /> }
       </div>
     </>
   );
-};
-
-OverlaysStep.propTypes = {
-  items: PropTypes.arrayOf(
-    PropTypes.shape({
-      url: PropTypes.string,
-    }),
-  ),
-};
+});
 
 export default OverlaysStep;
