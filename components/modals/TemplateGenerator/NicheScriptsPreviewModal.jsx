@@ -14,7 +14,7 @@ const NicheScriptsPreviewModal = ({ options }) => {
       item.media.forEach((media) => {
         media.tracks.forEach((track) => {
           track.trackEvents.forEach((trackEvent) => {
-            if (trackEvent.type === 'text') {
+            if (trackEvent.type === 'text' || trackEvent.type === 'combined') {
               setTextInfo([...textInfo, trackEvent.popcornOptions.text]);
             }
           });
@@ -46,9 +46,7 @@ const NicheScriptsPreviewModal = ({ options }) => {
 };
 
 NicheScriptsPreviewModal.propTypes = {
-  options: PropTypes.shape({
-    item: PropTypes.object,
-  }).isRequired,
+  options: PropTypes.shape().isRequired,
 };
 
 export default NicheScriptsPreviewModal;
