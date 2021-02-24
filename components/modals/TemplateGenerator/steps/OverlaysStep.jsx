@@ -23,10 +23,15 @@ const OverlaysStep = observer(() => {
   const [activeItem, setActiveItem] = useState();
   const [preview, setPreview] = useState('');
   const [overlays, setOverlays] = useState([]);
+  const [searchedOverlays, setSearchedOverlays] = useState([]);
   const [hasMore, setHasMore] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [page, setPage] = useState(1);
-  const [search, setSearch] = useState('');
+  const [query, setQuery] = useState('');
+
+  useEffect(() => {
+    getItems();
+  }, []);
 
   const getItems = async () => {
     const filter = JSON_TRANSITION_TABS['16:9'].data;
@@ -41,6 +46,7 @@ const OverlaysStep = observer(() => {
 
       if (page === 1) {
         setOverlays(results);
+        setSearchedOverlays(results);
         await setPreviewData(results[0].project.data);
         setPreview(results[0].thumbnail);
         setActiveItem(results[0]);
@@ -61,13 +67,26 @@ const OverlaysStep = observer(() => {
     }
   };
 
-  useEffect(() => {
-    getItems();
-  }, []);
-
   const onSearchElement = ({ target }) => {
     const { value } = target;
-    console.log(value);
+    setQuery(value);
+  };
+
+  const handleSearchKeyDown = (e) => {
+    if (e.key === 'Enter') {
+      searchElement();
+    }
+  };
+
+  const searchElement = () => {
+    if (query !== '') {
+      const filteredOverlays = overlays.filter((overlay) => (
+        overlay.project.name.toLowerCase().search(query.toLowerCase()) !== -1
+      ));
+      setSearchedOverlays(filteredOverlays);
+    } else {
+      setSearchedOverlays(overlays);
+    }
   };
 
   return (
@@ -78,18 +97,18 @@ const OverlaysStep = observer(() => {
           <input
             className="library__search white-text-input"
             type="text"
-            value={search}
+            value={query}
             onChange={onSearchElement}
-            onKeyDown={(e) => setSearch(e.target.value)}
+            onKeyDown={handleSearchKeyDown}
             placeholder="search ..."
           />
           <div className="library__search-icon-box">
-            <SearchIcon />
+            <SearchIcon onClick={searchElement} />
           </div>
         </div>
       </div>
       <div className="overlay-steps__content">
-        {!isLoading && overlays ? overlays.map((overlay) => (
+        {!isLoading && searchedOverlays ? searchedOverlays.map((overlay) => (
           <Preview
             isTemplateGenerator
             preview={preview}
