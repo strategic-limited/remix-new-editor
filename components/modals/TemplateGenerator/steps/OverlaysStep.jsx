@@ -26,6 +26,7 @@ const OverlaysStep = observer(() => {
   const [hasMore, setHasMore] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [page, setPage] = useState(1);
+  const [search, setSearch] = useState('');
 
   const getItems = async () => {
     const filter = JSON_TRANSITION_TABS['16:9'].data;
@@ -64,6 +65,11 @@ const OverlaysStep = observer(() => {
     getItems();
   }, []);
 
+  const onSearchElement = ({ target }) => {
+    const { value } = target;
+    console.log(value);
+  };
+
   return (
     <>
       <div className="overlay-steps__header">
@@ -72,10 +78,9 @@ const OverlaysStep = observer(() => {
           <input
             className="library__search white-text-input"
             type="text"
-            value="Search test query"
-            ref={() => {}}
-            onChange={e => console.log(e.target.value)}
-            onKeyDown={() => {}}
+            value={search}
+            onChange={onSearchElement}
+            onKeyDown={(e) => setSearch(e.target.value)}
             placeholder="search ..."
           />
           <div className="library__search-icon-box">
