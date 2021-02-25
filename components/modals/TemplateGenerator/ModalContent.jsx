@@ -8,7 +8,9 @@ import { observer } from 'mobx-react';
 const steps = [
   <div>Media</div>,
   <div>Niche Scripts</div>,
-  <div>Overlays</div>];
+  <div>Overlays</div>,
+  <div>Preview</div>,
+];
 
 const ModalContent = observer(({ setHeaderProps }) => {
   const [activeTab, setTab] = useState(0);
