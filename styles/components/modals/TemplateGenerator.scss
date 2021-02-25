@@ -272,7 +272,7 @@ div.generator-scripts {
 }
 
 .template-generator-header {
-  background: #1C1C26;
+  background: $light-twinlight;
 
   button.header-tabs__item {
     @include reset-button;
@@ -295,8 +295,8 @@ div.generator-scripts {
     }
 
     svg {
-      width: 19px !important;
-      height: 19px !important;
+      width: 19px;
+      height: 19px;
     }
   }
 }
