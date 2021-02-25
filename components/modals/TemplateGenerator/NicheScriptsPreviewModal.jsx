@@ -1,10 +1,10 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, memo } from 'react';
 import SVGInline from 'react-svg-inline';
 import PropTypes from '../../../lib/PropTypes';
 
 import addIcon from '../../../public/static/svgImages/modals/niche-preview-icon.svg';
 
-const NicheScriptsPreviewModal = ({ options }) => {
+const NicheScriptsPreviewModal = memo(({ options }) => {
   const { item } = options;
 
   const [textInfo, setTextInfo] = useState([]);
@@ -24,7 +24,7 @@ const NicheScriptsPreviewModal = ({ options }) => {
   }, [item]);
 
   const onHandleSelect = () => {
-    console.log('selected');
+    // TODO: Add select logic for TG
   };
 
   return (
@@ -43,10 +43,12 @@ const NicheScriptsPreviewModal = ({ options }) => {
       </button>
     </div>
   );
-};
+});
 
 NicheScriptsPreviewModal.propTypes = {
-  options: PropTypes.shape().isRequired,
+  options: PropTypes.shape({
+    item: PropTypes.shape().isRequired,
+  }).isRequired,
 };
 
 export default NicheScriptsPreviewModal;
