@@ -16,7 +16,7 @@ import { showError } from '../../../../lib/services/alertService';
 
 const PER_PAGE = 15;
 
-const OverlaysStep = observer(() => {
+const Overlays = observer(() => {
   const { getJsonTransitions } = useMakeStore();
   const { setPreviewData } = usePresetStore();
 
@@ -125,4 +125,4 @@ const OverlaysStep = observer(() => {
   );
 });
 
-export default OverlaysStep;
+export default Overlays;

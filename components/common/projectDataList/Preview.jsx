@@ -47,6 +47,10 @@ const Preview = observer((
     setPopcorn(wrapper.current);
   }, [activeItem]);
 
+  const onSelectItem = () => {
+    // TODO: Create logic for select overlay in TG
+  };
+
   return (
     <div className={classnames(importantClassName || 'project-data-preview', className)} ref={wrapper} style={{ fontSize }}>
       {preview && !isPlayed && !instantStart && <img src={preview} className="project-data-preview__img" alt="preview" />}
@@ -55,8 +59,8 @@ const Preview = observer((
       ) : (
         // eslint-disable-next-line jsx-a11y/mouse-events-have-key-events
         <div
-          onMouseEnter={activeItem && isTemplateGenerator && !isPlayed && play}
-          onMouseOut={activeItem && isTemplateGenerator && isPlayed && stop}
+          onMouseEnter={isTemplateGenerator && !isPlayed && play}
+          onMouseOut={isTemplateGenerator && isPlayed && stop}
           style={{ background: isTemplateGenerator ? 'inherit' : null }}
           className={classnames(
             'project-data-preview__button-block',
@@ -71,13 +75,13 @@ const Preview = observer((
           )}
           {isTemplateGenerator && !isPlayed ? (
             <>
-              <span className="project-data-preview__span">{`${overlay.project.name} (16:9)`}</span>
+              <span className="project-data-preview__span">{overlay.project.name}</span>
             </>
           ) : (
             <>
               {isTemplateGenerator && (
                 <SVGInline
-                  onClick={() => {}}
+                  onClick={onSelectItem}
                   component="button"
                   className="project-data-preview__select"
                   svg={selectIcon}
