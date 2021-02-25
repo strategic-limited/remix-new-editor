@@ -1188,7 +1188,6 @@ export default class ProjectStore extends BaseStore {
 
   @action
   setLayer = (elementId, newLayerLevel) => {
-    console.log('set');
     const element = this.getElementById(elementId);
     let newElement;
     this.modified = true;
