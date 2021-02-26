@@ -1,13 +1,16 @@
+/* eslint-disable react/prop-types */
 import React, { useState, useEffect, useReducer } from 'react';
+import { observer } from 'mobx-react';
 import SearchIcon from '@material-ui/icons/Search';
 
-import { observer } from 'mobx-react';
+import usePresetStore from '../../../hooks/usePresetStore';
 
 import Preview from '../../../common/projectDataList/Preview';
 import List from '../../../common/gallery/List';
 
-import { JSON_TRANSITION_TABS } from '../../../../lib/constants/jsonTransition';
 import { initialState as listInitialState, reducer as listReducer } from '../../../../lib/utils/reducers/listReducer';
+
+import { JSON_TRANSITION_TABS } from '../../../../lib/constants/jsonTransition';
 import { ACTION_TYPES } from '../../../../lib/constants/reducers/listReducer';
 import { makeTypes } from '../../../../lib/constants/makes';
 
@@ -15,26 +18,33 @@ const PER_PAGE = 15;
 
 const Overlays = observer(() => {
   const [overlaysList, dispatchOverlaysList] = useReducer(listReducer, listInitialState);
+
   const [query, setQuery] = useState('');
   const [searchedOverlays, setSearchedOverlays] = useState(overlaysList);
+
+  const { setPreviewData } = usePresetStore();
 
   useEffect(() => {
     dispatchOverlaysList({
       type: ACTION_TYPES.SET_INITIAL,
       value: {
         path: '/api/makes/revolution',
-        // eslint-disable-next-line react/prop-types
-        content: ({ item, activeItem }) => (
-          <Preview
-            needHover
-            className="overlays__item"
-            overlay={item}
-            onClick={() => {
-              // TODO: Added logic for select preview
-            }}
-            activeItem={activeItem}
-          />
-        ),
+        content: ({ item }) => {
+          const { project, thumbnail } = item;
+          setPreviewData(project.data);
+          return (
+            <Preview
+              needHover
+              className="overlays__item"
+              overlay={item}
+              activeItem={item}
+              preview={thumbnail}
+              onClick={() => {
+                // TODO: Add logic for select preview
+              }}
+            />
+          );
+        },
         filter: JSON_TRANSITION_TABS['16:9'].data,
         perPage: PER_PAGE,
         params: { segment: makeTypes.TRANSITIONS },
@@ -62,10 +72,9 @@ const Overlays = observer(() => {
   const searchElement = () => {
     if (query !== '') {
       const copyOfOverlayList = { ...overlaysList };
-      const filteredOverlays = overlaysList.items.filter((overlay) => (
+      copyOfOverlayList.items = copyOfOverlayList.items.filter((overlay) => (
         overlay.project.name.toLowerCase().search(query.toLowerCase()) !== -1
       ));
-      copyOfOverlayList.items = filteredOverlays;
       setSearchedOverlays(copyOfOverlayList);
     } else {
       setSearchedOverlays(overlaysList);
