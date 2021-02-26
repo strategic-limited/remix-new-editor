@@ -15,7 +15,7 @@ const SettingsHeader = ({
   closeButton,
   handleClose,
   isExtendCloseButton,
-  multiTabs,
+  allowedMultiButton,
 }) => {
   const handleChange = React.useCallback((newValue) => {
     if (newValue === activeTab) {
@@ -56,7 +56,7 @@ const SettingsHeader = ({
       }
       {tabs && (
         <CloseButton
-          multiTabs={multiTabs}
+          allowedMultiButton={allowedMultiButton}
           className={isExtendCloseButton ? 'close-button-extend' : null}
           isTabs={tabs.length > 1}
           onClick={closeButton ? handleClose : onCloseWindow}
@@ -81,7 +81,7 @@ SettingsHeader.propTypes = {
   closeButton: PropTypes.bool,
   handleClose: PropTypes.func,
   isExtendCloseButton: PropTypes.bool,
-  multiTabs: PropTypes.bool,
+  allowedMultiButton: PropTypes.bool,
 };
 
 SettingsHeader.defaultProps = {
