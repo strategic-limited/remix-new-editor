@@ -43,7 +43,7 @@ const NicheScriptsPreviewModal = memo(({ options }) => {
 
 NicheScriptsPreviewModal.propTypes = {
   options: PropTypes.shape({
-    item: PropTypes.shape().isRequired,
+    item: PropTypes.shape({}).isRequired,
   }).isRequired,
 };
 
