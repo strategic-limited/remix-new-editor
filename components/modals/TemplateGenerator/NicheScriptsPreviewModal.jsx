@@ -3,6 +3,7 @@ import SVGInline from 'react-svg-inline';
 import PropTypes from '../../../lib/PropTypes';
 
 import addIcon from '../../../public/static/svgImages/modals/niche-preview-icon.svg';
+import { getNicheTextData } from '../../../lib/utils/popcorn-helper';
 
 const NicheScriptsPreviewModal = memo(({ options }) => {
   const { item } = options;
@@ -11,15 +12,10 @@ const NicheScriptsPreviewModal = memo(({ options }) => {
 
   useEffect(() => {
     if (item) {
-      item.media.forEach((media) => {
-        media.tracks.forEach((track) => {
-          track.trackEvents.forEach((trackEvent) => {
-            if (trackEvent.type === 'text' || trackEvent.type === 'combined') {
-              setTextInfo([...textInfo, trackEvent.popcornOptions.text]);
-            }
-          });
-        });
-      });
+      const itemsTextData = getNicheTextData(item);
+      if (itemsTextData) {
+        setTextInfo(itemsTextData);
+      }
     }
   }, [item]);
 
@@ -36,7 +32,7 @@ const NicheScriptsPreviewModal = memo(({ options }) => {
         />
       </div>
       <div className="niche-scripts-preview-modal__content">
-        {textInfo && textInfo.map((text) => <span key={`${text}-data`}>{text}</span>)}
+        {textInfo && textInfo.map((text) => <span key={`${text}-data`}>{`${text} `}</span>)}
       </div>
       <button className="niche-scripts-preview-modal__button" onClick={onHandleSelect}>
         Select
