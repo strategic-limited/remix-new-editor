@@ -5,9 +5,9 @@ import PropTypes from '../../lib/PropTypes';
 
 import arrowIcon from '../../public/static/svgImages/common/arrow-back.svg';
 
-const CloseButton = ({ onClick, className, isTabs, notMulti }) => (
+const CloseButton = ({ onClick, className, isTabs, multiTabs }) => (
   <SVGInline
-    className={`${className || 'close-button'} ${isTabs && !notMulti ? 'multi-close-button' : ''}`}
+    className={`${className || 'close-button'} ${isTabs && multiTabs ? 'multi-close-button' : ''}`}
     svg={arrowIcon}
     component="button"
     onClick={onClick}
@@ -18,12 +18,12 @@ CloseButton.propTypes = {
   onClick: PropTypes.func.isRequired,
   className: PropTypes.string,
   isTabs: PropTypes.bool,
-  notMulti: PropTypes.bool,
+  multiTabs: PropTypes.bool,
 };
 
 CloseButton.defaultProps = {
   isTabs: false,
-  notMulti: false,
+  multiTabs: true,
 };
 
 export default CloseButton;
