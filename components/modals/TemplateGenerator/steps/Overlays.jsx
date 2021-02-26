@@ -1,71 +1,52 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useReducer } from 'react';
 import SearchIcon from '@material-ui/icons/Search';
 
 import { observer } from 'mobx-react';
-import { Waypoint } from 'react-waypoint';
 
 import Preview from '../../../common/projectDataList/Preview';
-
-import useMakeStore from '../../../hooks/useMakeStore';
-import usePresetStore from '../../../hooks/usePresetStore';
-
-import { LoaderCircle } from '../../../media/Loader';
+import List from '../../../common/gallery/List';
 
 import { JSON_TRANSITION_TABS } from '../../../../lib/constants/jsonTransition';
-import { showError } from '../../../../lib/services/alertService';
+import { initialState as listInitialState, reducer as listReducer } from '../../../../lib/utils/reducers/listReducer';
+import { ACTION_TYPES } from '../../../../lib/constants/reducers/listReducer';
+import { makeTypes } from '../../../../lib/constants/makes';
 
 const PER_PAGE = 15;
 
 const Overlays = observer(() => {
-  const { getJsonTransitions } = useMakeStore();
-  const { setPreviewData } = usePresetStore();
-
-  const [activeItem, setActiveItem] = useState();
-  const [preview, setPreview] = useState('');
-  const [overlays, setOverlays] = useState([]);
-  const [searchedOverlays, setSearchedOverlays] = useState([]);
-  const [hasMore, setHasMore] = useState(false);
-  const [isLoading, setIsLoading] = useState(false);
-  const [page, setPage] = useState(1);
+  const [overlaysList, dispatchOverlaysList] = useReducer(listReducer, listInitialState);
   const [query, setQuery] = useState('');
+  const [searchedOverlays, setSearchedOverlays] = useState(overlaysList);
 
   useEffect(() => {
-    getItems();
+    dispatchOverlaysList({
+      type: ACTION_TYPES.SET_INITIAL,
+      value: {
+        path: '/api/makes/revolution',
+        // eslint-disable-next-line react/prop-types
+        content: ({ item, activeItem }) => (
+          <Preview
+            needHover
+            className="overlays__item"
+            overlay={item}
+            onClick={() => {
+              // TODO: Added logic for select preview
+            }}
+            activeItem={activeItem}
+          />
+        ),
+        filter: JSON_TRANSITION_TABS['16:9'].data,
+        perPage: PER_PAGE,
+        params: { segment: makeTypes.TRANSITIONS },
+      },
+    });
   }, []);
 
-  const getItems = async () => {
-    const filter = JSON_TRANSITION_TABS['16:9'].data;
-    setIsLoading(true);
-    try {
-      const results = await getJsonTransitions({
-        query: '',
-        page,
-        PER_PAGE,
-        filter,
-      });
-
-      if (page === 1) {
-        setOverlays(results);
-        setSearchedOverlays(results);
-        await setPreviewData(results[0].project.data);
-        setPreview(results[0].thumbnail);
-        setActiveItem(results[0]);
-      } else {
-        setOverlays(elements => [...elements, ...results]);
-      }
-
-      const hasNextPage = results.length === PER_PAGE;
-      setHasMore(hasNextPage);
-
-      if (hasNextPage) {
-        setPage(page + 1);
-      }
-      setIsLoading(false);
-    } catch (e) {
-      setIsLoading(false);
-      await showError(e.message);
+  useEffect(() => {
+    if (overlaysList) {
+      setSearchedOverlays(overlaysList);
     }
-  };
+  }, [overlaysList]);
 
   const onSearchElement = ({ target }) => {
     const { value } = target;
@@ -80,12 +61,14 @@ const Overlays = observer(() => {
 
   const searchElement = () => {
     if (query !== '') {
-      const filteredOverlays = overlays.filter((overlay) => (
+      const copyOfOverlayList = { ...overlaysList };
+      const filteredOverlays = overlaysList.items.filter((overlay) => (
         overlay.project.name.toLowerCase().search(query.toLowerCase()) !== -1
       ));
-      setSearchedOverlays(filteredOverlays);
+      copyOfOverlayList.items = filteredOverlays;
+      setSearchedOverlays(copyOfOverlayList);
     } else {
-      setSearchedOverlays(overlays);
+      setSearchedOverlays(overlaysList);
     }
   };
 
@@ -107,21 +90,11 @@ const Overlays = observer(() => {
           </div>
         </div>
       </div>
-      <div className="overlays__content">
-        {!isLoading && searchedOverlays ? searchedOverlays.map((overlay) => (
-          <Preview
-            key={`${overlay.project.name}-overlay`}
-            needHover
-            preview={preview}
-            activeItem={activeItem}
-            className="overlays__item"
-            overlay={overlay}
-          />
-        )) : (
-          <LoaderCircle />
-        )}
-        { hasMore && <Waypoint bottomOffset="3%" onEnter={() => {}} /> }
-      </div>
+      <List
+        list={searchedOverlays}
+        dispatchList={dispatchOverlaysList}
+        className="overlays__content"
+      />
     </>
   );
 });
