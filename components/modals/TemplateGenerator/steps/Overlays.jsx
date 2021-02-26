@@ -70,15 +70,10 @@ const Overlays = observer(() => {
   };
 
   const searchElement = () => {
-    if (query !== '') {
-      const copyOfOverlayList = { ...overlaysList };
-      copyOfOverlayList.items = copyOfOverlayList.items.filter((overlay) => (
-        overlay.project.name.toLowerCase().search(query.toLowerCase()) !== -1
-      ));
-      setSearchedOverlays(copyOfOverlayList);
-    } else {
-      setSearchedOverlays(overlaysList);
-    }
+    dispatchOverlaysList({
+      type: ACTION_TYPES.SET_QUERY,
+      value: query,
+    });
   };
 
   return (
