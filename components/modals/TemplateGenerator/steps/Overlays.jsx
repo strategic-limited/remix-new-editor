@@ -91,8 +91,8 @@ const Overlays = observer(() => {
 
   return (
     <>
-      <div className="overlay-steps__header">
-        <h4 className="overlay-steps__header-title">Choose your overlay</h4>
+      <div className="overlays__header">
+        <h4 className="overlays__header-title">Choose your overlay</h4>
         <div className="library__search-box">
           <input
             className="library__search white-text-input"
@@ -107,13 +107,14 @@ const Overlays = observer(() => {
           </div>
         </div>
       </div>
-      <div className="overlay-steps__content">
+      <div className="overlays__content">
         {!isLoading && searchedOverlays ? searchedOverlays.map((overlay) => (
           <Preview
-            isTemplateGenerator
+            key={`${overlay.project.name}-overlay`}
+            needHover
             preview={preview}
             activeItem={activeItem}
-            importantClassName="library__item"
+            className="overlays__item"
             overlay={overlay}
           />
         )) : (

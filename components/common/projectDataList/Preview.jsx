@@ -16,8 +16,7 @@ const Preview = observer((
     activeItem,
     className,
     instantStart,
-    importantClassName,
-    isTemplateGenerator,
+    needHover,
     overlay,
   }) => {
   const [fontSize, setFontSize] = React.useState(DEFAULT_FONT_SIZE);
@@ -52,34 +51,34 @@ const Preview = observer((
   };
 
   return (
-    <div className={classnames(importantClassName || 'project-data-preview', className)} ref={wrapper} style={{ fontSize }}>
+    <div className={classnames('project-data-preview', className)} ref={wrapper} style={{ fontSize }}>
       {preview && !isPlayed && !instantStart && <img src={preview} className="project-data-preview__img" alt="preview" />}
       {instantStart ? (
         <div className="project-data-preview__unselect" />
       ) : (
         // eslint-disable-next-line jsx-a11y/mouse-events-have-key-events
         <div
-          onMouseEnter={isTemplateGenerator && !isPlayed && play}
-          onMouseOut={isTemplateGenerator && isPlayed && stop}
-          style={{ background: isTemplateGenerator ? 'inherit' : null }}
+          onMouseEnter={needHover && !isPlayed ? play : undefined}
+          onMouseOut={needHover && isPlayed ? stop : undefined}
+          style={{ background: needHover ? 'inherit' : null }}
           className={classnames(
             'project-data-preview__button-block',
             { 'project-data-preview__button-bg': !preview && !isPlayed, 'project-data-preview__button-active': isPlayed },
           )}
         >
-          { activeItem && !isPlayed && !isTemplateGenerator && (
+          { activeItem && !isPlayed && !needHover && (
             <button
               className="project-data-preview__play"
               onClick={play}
             />
           )}
-          {isTemplateGenerator && !isPlayed ? (
+          {needHover && !isPlayed ? (
             <>
               <span className="project-data-preview__span">{overlay.project.name}</span>
             </>
           ) : (
             <>
-              {isTemplateGenerator && (
+              {needHover && (
                 <SVGInline
                   onClick={onSelectItem}
                   component="button"
@@ -99,8 +98,7 @@ Preview.propTypes = {
   preview: PropTypes.string,
   activeItem: PropTypes.shape(),
   className: PropTypes.string,
-  importantClassName: PropTypes.string,
-  isHover: PropTypes.bool,
+  needHover: PropTypes.bool,
   overlay: PropTypes.shape(),
   instantStart: PropTypes.bool,
 };
