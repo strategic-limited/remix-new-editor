@@ -8,12 +8,12 @@ import { getNicheTextData } from '../../../lib/utils/popcorn-helper';
 const NicheScriptsPreviewModal = memo(({ options }) => {
   const { item } = options;
 
-  const [textInfo, setTextInfo] = useState([]);
+  const [textInfo, setTextInfo] = useState('');
 
   useEffect(() => {
     if (item) {
       const itemsTextData = getNicheTextData(item);
-      if (itemsTextData) {
+      if (itemsTextData && itemsTextData !== '') {
         setTextInfo(itemsTextData);
       }
     }
@@ -32,7 +32,7 @@ const NicheScriptsPreviewModal = memo(({ options }) => {
         />
       </div>
       <div className="niche-scripts-preview-modal__content">
-        {textInfo && textInfo.map((text) => <span key={`${text}-data`}>{`${text} `}</span>)}
+        <span>{textInfo}</span>
       </div>
       <button className="niche-scripts-preview-modal__button" onClick={onHandleSelect}>
         Select
