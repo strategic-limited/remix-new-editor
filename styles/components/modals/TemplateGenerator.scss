@@ -12,7 +12,6 @@
     min-width: 85vW;
     width: 88.5vW;
     height: 79.1vH;
-    padding: 0;
   }
   &.content {
     background-color: $light-twinlight;
@@ -317,6 +316,36 @@ div.generator-scripts {
 
   &-item {
     padding: 1rem;
+  }
+}
+
+.template-generator-header {
+  background: $light-twinlight;
+
+  button.header-tabs__item {
+    @include reset-button;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 0 1rem;
+    flex: 1;
+    font-size: 12px;
+    color: $media-library-color;
+    border-bottom: 5px solid $block-dark;
+    transition: all ease-out 250ms;
+    height: 3.75rem;
+
+    &--active {
+      color: $white;
+      border-bottom: 5px solid $secondary-color;
+      transition: all ease-out 250ms;
+    }
+
+    svg {
+      width: 19px;
+      height: 19px;
+    }
   }
 }
 

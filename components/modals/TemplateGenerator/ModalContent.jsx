@@ -8,7 +8,9 @@ import NicheScriptsModalContent from './NicheScriptsModalContent';
 const steps = [
   <div>Media</div>,
   <NicheScriptsModalContent />,
-  <div>Overlays</div>];
+  <div>Overlays</div>,
+  <div>Preview</div>,
+];
 
 const ModalContent = observer(({ setHeaderProps }) => {
   const [activeTab, setTab] = useState(0);
