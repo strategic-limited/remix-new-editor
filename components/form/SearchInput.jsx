@@ -7,11 +7,9 @@ const SearchInput = ({ onSearch }) => {
 
   const onSearchElement = (event) => {
     const { key, target } = event;
-
     if (key === 'Enter') {
       onSearch(query);
     }
-
     setQuery(target.value);
   };
 
