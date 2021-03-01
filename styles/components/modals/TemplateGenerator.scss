@@ -270,3 +270,29 @@ div.generator-scripts {
     padding: 1rem;
   }
 }
+
+.preview {
+  &__select {
+    @include reset-button;
+    position: absolute;
+    top: -5;
+    left: -5;
+    background: $btn-color;
+    width: 28px;
+    height: 28px;
+    border-radius: 5px;
+
+    svg {
+      width: 10px;
+    }
+  }
+
+  &__span {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1002;
+    font-size: 14px;
+  }
+}
