@@ -3,17 +3,16 @@ import SearchIcon from '@material-ui/icons/Search';
 import PropTypes from '../../lib/PropTypes';
 
 const SearchInput = ({ onSearch }) => {
-  const [q, setQ] = useState('');
+  const [query, setQuery] = useState('');
 
-  const onSearchElement = ({ target }) => {
-    const { value } = target;
-    setQ(value);
-  };
+  const onSearchElement = (event) => {
+    const { key, target } = event;
 
-  const handleSearchKeyDown = (e) => {
-    if (e.key === 'Enter') {
-      onSearch(q);
+    if (key === 'Enter') {
+      onSearch(query);
     }
+
+    setQuery(target.value);
   };
 
   return (
@@ -21,13 +20,13 @@ const SearchInput = ({ onSearch }) => {
       <input
         className="library__search white-text-input"
         type="text"
-        value={q}
+        value={query}
         onChange={onSearchElement}
-        onKeyDown={handleSearchKeyDown}
+        onKeyDown={onSearchElement}
         placeholder="search ..."
       />
       <div className="library__search-icon-box">
-        <SearchIcon onClick={() => onSearch(q)} />
+        <SearchIcon onClick={() => onSearch(query)} />
       </div>
     </>
   );
