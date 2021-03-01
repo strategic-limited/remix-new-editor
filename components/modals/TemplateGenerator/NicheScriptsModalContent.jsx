@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect } from 'react';
 import { observer } from 'mobx-react';
 import {
   initialState as listInitialState,
@@ -23,7 +23,7 @@ const NicheScriptsModalContent = observer(() => {
       content: (props) => (
         <NicheScript
           onClick={(item) => {
-            alert('select');
+            console.log(item);
           }}
           {...props}
         />
@@ -38,21 +38,32 @@ const NicheScriptsModalContent = observer(() => {
     },
   }), []);
 
+  useEffect(() => {
+    if (!list.init) {
+      dispatchList({
+        type: ACTION_TYPES.SET_LOADING,
+        value: true,
+      });
+    }
+  }, [list.init]);
 
-  // todo if !list.init show loading
-  // todo add search
+  // TODO: Uncomment after deployed implement overlay list
+  // const searchElement = (query) => {
+  //   dispatchList({
+  //     type: ACTION_TYPES.SET_QUERY,
+  //     value: query,
+  //   });
+  // };
 
   return (
     <>
-      {/* <p className="template-generator-offer__text">Select a niche script</p> */}
-      {/* <input */}
-      {/*  className="generator-search" */}
-      {/*  type="text" */}
-      {/*  value={query} */}
-      {/*  onChange={e => setQuery(e.target.value)} */}
-      {/*  onKeyDown={() => getScripts(true)} */}
-      {/*  placeholder="Search through your content..." */}
-      {/* /> */}
+      {/* TODO: Uncomment after deployed implement overlay list */}
+      {/* <div className="overlays__header"> */}
+      {/*  <h4 className="overlays__header-title">Choose your overlay</h4> */}
+      {/*  <div className="library__search-box"> */}
+      {/*    <SearchInput onSearch={searchElement} /> */}
+      {/*  </div> */}
+      {/* </div> */}
       <List
         list={list}
         dispatchList={dispatchList}

@@ -134,6 +134,8 @@
     }
 
     .niche-script {
+      @include reset-button;
+      color: $white;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -154,6 +156,7 @@
         text-transform: uppercase;
         color: $white;
         padding: 0 10%;
+        word-break: break-word;
       }
 
       &__title {
@@ -353,5 +356,15 @@ div.generator-scripts {
   .niche-script {
     width: 15% !important;
     height: 25vh !important;
+  }
+}
+
+@media screen and (max-width: $lg) {
+  .niche-script {
+    width: 19% !important;
+  }
+
+  .niche-script__button {
+    font-size: 12px;
   }
 }
