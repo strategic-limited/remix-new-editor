@@ -135,17 +135,44 @@
     }
 
     .niche-script {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
       background-color: #3E3E51;
-      border: 2px solid #575773 ;
+      padding: 1.5%;
+      border: 2px solid $media-library-color;
       border-radius: 14px;
-      width: 13.5%;
-      padding-bottom: 11.5%;
+      width: 12.5%;
+      height: 18.4vh;
       margin-bottom: 1.5rem;
-    }
 
-    .niche-script-icon-svg{
-      width: 1rem;
-      margin: auto;
+      &__button {
+        @include reset-button;
+        border: 1px solid $media-library-color;
+        box-sizing: border-box;
+        border-radius: 3px;
+        text-transform: uppercase;
+        color: $white;
+        padding: 0 10%;
+      }
+
+      &__title {
+        display: flex;
+        justify-content: center;
+        flex-direction: column;
+        align-items: center;
+
+        &-icon {
+          width: 1.5rem;
+          margin-bottom: 1rem;
+        }
+
+        span {
+          word-break: break-word;
+          text-align: center;
+        }
+      }
     }
   }
 }
@@ -290,5 +317,12 @@ div.generator-scripts {
 
   &-item {
     padding: 1rem;
+  }
+}
+
+@media screen and (max-width: $xxl) {
+  .niche-script {
+    width: 15% !important;
+    height: 25vh !important;
   }
 }
