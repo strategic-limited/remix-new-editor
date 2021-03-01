@@ -1,12 +1,12 @@
 /* eslint-disable react/prop-types */
 import React, { useState, useEffect, useReducer } from 'react';
 import { observer } from 'mobx-react';
-import SearchIcon from '@material-ui/icons/Search';
 
 import usePresetStore from '../../../hooks/usePresetStore';
 
 import Preview from '../../../common/projectDataList/Preview';
 import List from '../../../common/gallery/List';
+import SearchInput from '../../../form/SearchInput';
 
 import { initialState as listInitialState, reducer as listReducer } from '../../../../lib/utils/reducers/listReducer';
 
@@ -81,17 +81,12 @@ const Overlays = observer(() => {
       <div className="overlays__header">
         <h4 className="overlays__header-title">Choose your overlay</h4>
         <div className="library__search-box">
-          <input
-            className="library__search white-text-input"
-            type="text"
-            value={query}
+          <SearchInput
+            query={query}
+            onSearch={searchElement}
             onChange={onSearchElement}
             onKeyDown={handleSearchKeyDown}
-            placeholder="search ..."
           />
-          <div className="library__search-icon-box">
-            <SearchIcon onClick={searchElement} />
-          </div>
         </div>
       </div>
       <List

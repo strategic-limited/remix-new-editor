@@ -99,7 +99,7 @@ Preview.propTypes = {
   activeItem: PropTypes.shape(),
   className: PropTypes.string,
   needHover: PropTypes.bool,
-  overlay: PropTypes.shape(),
+  overlay: PropTypes.shape({}),
   instantStart: PropTypes.bool,
 };
 
