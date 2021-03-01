@@ -15,10 +15,6 @@ const AccountPasswordField = ({ newPasswordValue }) => {
     }
   }, [password, repeatPassword]);
 
-  useEffect(() => {
-
-  }, [password]);
-
   const getLinkLabel = useMemo(() => (
     isRepeatPassword ? 'Cancel' : 'Change password'
   ), [isRepeatPassword]);
@@ -95,7 +91,7 @@ const AccountPasswordField = ({ newPasswordValue }) => {
 };
 
 AccountPasswordField.propTypes = {
-  newPasswordValue: PropTypes.func,
+  newPasswordValue: PropTypes.func.isRequired,
 };
 
 export default AccountPasswordField;

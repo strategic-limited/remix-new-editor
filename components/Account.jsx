@@ -19,7 +19,7 @@ const Account = observer(() => {
   } = userStore;
 
   const userData = useMemo(() => userStore.accountDataArray,
-    [userStore.accountDataArray]);
+    [userStore?.accountDataArray]);
 
   useEffect(() => {
     setApiKey();

@@ -25,10 +25,10 @@ const AccountField = ({ item }) => (
 
 AccountField.propTypes = {
   item: PropTypes.shape({
-    label: PropTypes.string,
-    input: PropTypes.string,
-    link: PropTypes.string,
-    onClick: PropTypes.func,
+    label: PropTypes.string.isRequired,
+    input: PropTypes.string.isRequired,
+    link: PropTypes.string.isRequired,
+    onClick: PropTypes.func.isRequired,
   }),
 };
 
