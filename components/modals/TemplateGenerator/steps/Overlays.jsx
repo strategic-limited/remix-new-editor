@@ -18,8 +18,6 @@ const PER_PAGE = 15;
 
 const Overlays = observer(() => {
   const [overlaysList, dispatchOverlaysList] = useReducer(listReducer, listInitialState);
-
-  const [query, setQuery] = useState('');
   const [searchedOverlays, setSearchedOverlays] = useState(overlaysList);
 
   const { setPreviewData } = usePresetStore();
@@ -58,18 +56,7 @@ const Overlays = observer(() => {
     }
   }, [overlaysList]);
 
-  const onSearchElement = ({ target }) => {
-    const { value } = target;
-    setQuery(value);
-  };
-
-  const handleSearchKeyDown = (e) => {
-    if (e.key === 'Enter') {
-      searchElement();
-    }
-  };
-
-  const searchElement = () => {
+  const searchElement = (query) => {
     dispatchOverlaysList({
       type: ACTION_TYPES.SET_QUERY,
       value: query,
@@ -81,12 +68,7 @@ const Overlays = observer(() => {
       <div className="overlays__header">
         <h4 className="overlays__header-title">Choose your overlay</h4>
         <div className="library__search-box">
-          <SearchInput
-            query={query}
-            onSearch={searchElement}
-            onChange={onSearchElement}
-            onKeyDown={handleSearchKeyDown}
-          />
+          <SearchInput onSearch={searchElement} />
         </div>
       </div>
       <List
