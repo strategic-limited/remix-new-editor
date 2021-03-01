@@ -11,6 +11,7 @@ const steps = [
   <div>Media</div>,
   <div>Niche Scripts</div>,
   <Overlays />,
+  <div>Preview</div>,
 ];
 
 const ModalContent = observer(({ setHeaderProps }) => {
