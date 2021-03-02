@@ -31,7 +31,7 @@ app.prepare().then(() => {
       callback();
     }
   });
-  require('./lib/express/webmaker')(server);
+  require('./lib/express/webmaker')(server, checkAccess);
   server.use(express.json({ limit: '10mb' }));
   server.use(express.urlencoded({ extended: true }));
   // server.post('/api/media/join', join);

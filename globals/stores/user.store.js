@@ -1,15 +1,19 @@
 import { action, computed, observable } from 'mobx';
 
+import Cookies from 'js-cookie';
+
 import { FEATURES, STATE } from '../../lib/constants/features';
 import { LIBRARY_KEYS } from '../../lib/constants/library';
+import requestCreator from '../../lib/requestCreator';
 
 export default class UserStore {
   @observable currentUser = null;
 
-  constructor(currentUser = {}, request) {
+  constructor(currentUser = {}, request, hostname, isServer) {
     this.currentUser = currentUser;
     this.roles = null;
     this.request = request;
+    this.selfRequest = requestCreator(hostname, null, isServer, () => {});
   }
 
   @computed
@@ -28,6 +32,23 @@ export default class UserStore {
         },
       });
       this.currentUser.apiKey = response.apiKey;
+    } catch (e) {
+      console.info(e);
+      throw e;
+    }
+  };
+
+  @action
+  changePassword = async (password) => {
+    // todo check current password
+    try {
+      await this.selfRequest('/auth/v2/enable-passwords', {
+        method: 'POST',
+        body: { password },
+        headers: {
+          'on-behalf': this.currentUser.id,
+        },
+      });
     } catch (e) {
       console.info(e);
       throw e;

@@ -31,8 +31,12 @@ const Account = observer(() => {
     }
   };
 
-  const onChangePassword = () => {
-    // TODO: Create change password method in backend
+  const onChangePassword = (password) => {
+    // try {
+    //   userStore.changePassword(password);
+    // } catch (e) {
+    //   console.error(e);
+    // }
   };
 
   return (

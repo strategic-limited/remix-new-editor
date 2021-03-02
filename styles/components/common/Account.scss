@@ -16,12 +16,13 @@
     width: 45px;
     height: 36px;
     cursor: pointer;
+    margin-left: 13.3%;
   }
 
   &-first-level {
     width: 100%;
     display: flex;
-    justify-content: space-around;
+    justify-content: space-between;
     padding-top: 4vh;
     align-items: center;
   }
@@ -39,12 +40,43 @@
 
 .user-bar {
   background: $panel-dark;
-  padding: 0 0.5rem;
+  padding: 0 0.1rem;
   border-radius: 5px;
   cursor: pointer;
+  min-width: 13.5%;
+  max-width: 15%;
+  margin-right: 13.3%;
 
   .MuiButton-iconSizeMedium > *:first-child {
     width: 8px;
+  }
+
+  .menu__open {
+    width: 100%;
+    padding: 6px 2px;
+
+    .MuiButton-label {
+      display: flex;
+
+      .user-image-photo {
+        flex-grow: 1;
+        .userpic {
+          width: 30px;
+          height: 30px;
+        }
+      }
+
+      .user-name {
+        flex-grow: 9;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .MuiButton-iconSizeMedium {
+        flex-grow: 1;
+      }
+    }
   }
 
   .user-name {
@@ -104,7 +136,7 @@
   }
 
   &__data {
-    margin-top: 4rem;
+    margin-top: 2.5rem;
     display: flex;
     width: 100%;
     flex-direction: column;
@@ -112,7 +144,7 @@
     &-field {
       display: flex;
       align-items: center;
-      margin: 13px 0 13px 0;
+      margin: 9px 0 9px 0;
 
       &-label {
         color: $backgroundSlider;
@@ -157,7 +189,7 @@
   &__second-level {
     display: flex;
     flex-direction: column;
-    margin: 5rem 20%;
+    margin: 4rem 20%;
   }
 
   &__info-panel {
@@ -178,7 +210,7 @@
     top: 21.5vh;
 
     &-hint {
-      margin-top: 10px;
+      margin-top: 0.5rem;
       display: flex;
       flex-direction: column;
       justify-content: flex-start;
@@ -197,6 +229,7 @@
       background: $panel-dark;
       border-radius: 100%;
       cursor: pointer;
+      min-width: 70px;
     }
 
     &-upload {
@@ -206,7 +239,7 @@
       cursor: pointer;
       padding: 5px;
       width: 46.6%;
-      margin-top: 1.5rem;
+      margin-top: 1rem;
       color: $backgroundSlider;
     }
 
@@ -253,10 +286,6 @@ input[type="file"] {
 }
 
 @media screen and (max-width: 1650px){
-  .panel-second-level {
-    margin: 5rem 20%;
-  }
-
   .user-panel__info-panel-username {
     font-size: calc(2.22vh + 0.5rem);
   }
@@ -302,10 +331,6 @@ input[type="file"] {
 }
 
 @media screen and (max-width: $md){
-  .user-panel__second-level {
-    margin: 4rem 15%;
-  }
-
   .user-panel__avatar {
     left: 15vw;
   }

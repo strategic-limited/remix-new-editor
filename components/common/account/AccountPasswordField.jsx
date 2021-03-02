@@ -6,6 +6,7 @@ const AccountPasswordField = ({ newPasswordValue }) => {
 
   const [password, setPassword] = useState(passwordDummy);
   const [repeatPassword, setRepeatPassword] = useState('');
+  const [currentPassword, setCurrentPassword] = useState('');
   const [isRepeatPassword, openRepeatPassword] = useState(false);
   const [isPasswordConfirmed, setPasswordConfirmed] = useState(false);
 
@@ -45,10 +46,18 @@ const AccountPasswordField = ({ newPasswordValue }) => {
     }
   };
 
+  const onChangeCurrentPassword = ({ target }) => {
+    const { value } = target;
+    if (value || value === '') {
+      setCurrentPassword(value);
+    }
+  };
+
   const onResetPasswordField = () => {
     if (!openRepeatPassword) {
       setPassword('');
       setRepeatPassword('');
+      setCurrentPassword('');
       openRepeatPassword(password.length === 0);
     }
   };
@@ -82,6 +91,19 @@ const AccountPasswordField = ({ newPasswordValue }) => {
             type="password"
             value={repeatPassword}
             onChange={onChangeRepeatPassword}
+            className="user-panel__data-field-input"
+          />
+        </div>
+      )}
+      {isRepeatPassword && (
+        <div className="user-panel__data-field">
+          <span className="user-panel__data-field-label">
+            Current password
+          </span>
+          <input
+            type="password"
+            value={currentPassword}
+            onChange={onChangeCurrentPassword}
             className="user-panel__data-field-input"
           />
         </div>
