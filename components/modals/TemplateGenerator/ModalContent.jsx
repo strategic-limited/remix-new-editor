@@ -6,7 +6,7 @@ import { observer } from 'mobx-react';
 
 import SearchIcon from '@material-ui/icons/Search';
 import MediaTemplate from './template-generator-contents/MediaTemplate';
-import {LIBRARY_KEYS, LIBRARY_TABS, perPage, tabItems} from '../../../lib/constants/library';
+import { LIBRARY_KEYS, LIBRARY_TABS, perPage, tabItems } from '../../../lib/constants/library';
 import useMediaStore from '../../hooks/useMediaStore';
 import useMultiSelectStore from '../../hooks/useMultiSelectStore';
 import { showError } from '../../../lib/services/alertService';
