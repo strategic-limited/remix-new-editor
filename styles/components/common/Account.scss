@@ -40,12 +40,17 @@
 
 .user-bar {
   background: $panel-dark;
-  padding: 0 0.1rem;
+  padding: 0 1rem;
   border-radius: 5px;
   cursor: pointer;
   min-width: 13.5%;
   max-width: 15%;
   margin-right: 13.3%;
+
+  .popover {
+    transform: translate3d(73.2vw, 8.3vh, 0px) !important;
+    width: 13.6%;
+  }
 
   .MuiButton-iconSizeMedium > *:first-child {
     width: 8px;
@@ -109,7 +114,7 @@
   display: flex;
   justify-content: center;
   flex-direction: column;
-  padding-bottom: 10%;
+  padding-bottom: 15%;
 
   &__buttons-box {
     width: 100%;
@@ -292,6 +297,11 @@ input[type="file"] {
 }
 
 @media screen and (max-width: $xxl){
+  .user-bar .popover {
+    transform: translate3d(71.7vw, 12vh, 0px) !important;
+    width: 15%;
+  }
+
   .user-panel__second-level {
     font-size: 12px;
   }
