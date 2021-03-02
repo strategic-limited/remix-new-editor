@@ -580,6 +580,14 @@ export default class Media extends BaseStore {
   }
 
   @computed
+  get defaultTemplateProvidersInfo() {
+    if (this.providersConfiguration) {
+      return { [LIBRARY_KEYS.USER]: this.providersConfiguration[LIBRARY_KEYS.UPLOAD] };
+    }
+    return {};
+  }
+
+  @computed
   get videoProvidersInfo() {
     const providersInfo = { ...this.defaultProvidersInfo };
     if (this.userStore.isfeatureEnabled(FEATURES.FUSION_INTEGRATION)) {
@@ -595,6 +603,18 @@ export default class Media extends BaseStore {
       providersInfo[LIBRARY_KEYS.TXTVIDEO] = this.providersConfiguration[LIBRARY_KEYS.TXTVIDEO];
     }
 
+    return providersInfo;
+  }
+
+  @computed
+  get videoTemplateProvidersInfo() {
+    const providersInfo = { ...this.defaultTemplateProvidersInfo };
+    if (this.userStore.isfeatureEnabled(FEATURES.PIXABAY_VIDEO_INTEGRATION)) {
+      providersInfo[LIBRARY_KEYS.PIXABAY] = this.providersConfiguration[LIBRARY_KEYS.PIXABAY];
+    }
+    if (this.userStore.isfeatureEnabled(FEATURES.PEXELS_VIDEO_INTEGRATION)) {
+      providersInfo[LIBRARY_KEYS.PEXELS] = this.providersConfiguration[LIBRARY_KEYS.PEXELS];
+    }
     return providersInfo;
   }
 

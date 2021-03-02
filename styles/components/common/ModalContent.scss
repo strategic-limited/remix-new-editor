@@ -1,0 +1,112 @@
+.template__block {
+  margin-bottom: 2rem;
+
+  .library__block-sidebar {
+    width: 100%;
+  }
+  .library__btn-item {
+    margin-right: 1rem;
+
+    .library__icon-btn {
+      margin-right: 0.3rem;
+    }
+  }
+
+
+  .library__search-box__container {
+    display: flex;
+    width: 50%;
+
+    .library__search-box {
+      width: 100%;
+    }
+    .template__search-box {
+      width: 70%;
+
+      .library__search {
+        color: $white;
+      }
+    }
+    .btn-add {
+      color: $white;
+    }
+  }
+
+  .steps {
+    display: flex;
+
+    &__container {
+      display: flex;
+    }
+  }
+
+  .stepper-container {
+    .MuiStepLabel-root {
+      flex-direction: column;
+
+      .MuiStepLabel-iconContainer {
+        padding-right: 0;
+      }
+
+      .MuiStepLabel-labelContainer {
+        .MuiStepLabel-label {
+          color: $media-library-color;
+        }
+        .MuiStepLabel-active {
+          color: $white;
+        }
+      }
+      .MuiSvgIcon-root {
+        color: transparent;
+        border: 1px solid $media-library-color;
+        border-radius: 50%;
+        .MuiStepIcon-text {
+          fill: $media-library-color;
+        }
+      }
+      .MuiStepIcon-active {
+        .MuiStepIcon-text {
+          fill: $white;
+        }
+      }
+    }
+    .MuiStepConnector-root {
+      width: 2rem;
+      .MuiStepConnector-line {
+        border-color: $media-library-color
+      }
+    }
+    .MuiStep-root {
+      button:focus {
+        outline: none;
+      }
+    }
+    .MuiStepIcon-root.MuiStepIcon-active {
+      border-color: $secondary-color;
+    }
+  }
+}
+
+@media screen and (max-width: 1920px) {
+  .template__row {
+    flex-direction: column;
+
+    &>div:first-child,
+    &>div:last-child {
+      width: 100%;
+    }
+  }
+
+  .template__items {
+    max-height: 38rem;
+  }
+}
+@media screen and (max-width: 1010px) {
+  .template__block {
+    flex-direction: column;
+
+    .library__search-box__container {
+      width: 80%;
+    }
+  }
+}
