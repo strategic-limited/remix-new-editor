@@ -2,6 +2,7 @@ import React, { useEffect, useState, useMemo } from 'react';
 import PropTypes from 'prop-types';
 import { observer } from 'mobx-react';
 
+import Preview from './steps/Preview';
 // todo add after implementing
 // import NicheScriptsModalContent from './NicheScriptsModalContent';
 
@@ -9,7 +10,7 @@ const steps = [
   <div>Media</div>,
   <div>Niche Scripts</div>,
   <div>Overlays</div>,
-  <div>Preview</div>,
+  <Preview />,
 ];
 
 const ModalContent = observer(({ setHeaderProps }) => {
