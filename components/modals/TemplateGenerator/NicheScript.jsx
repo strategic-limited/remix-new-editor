@@ -33,8 +33,8 @@ NicheScript.propTypes = {
     title: PropTypes.string.isRequired,
     _id: PropTypes.string.isRequired,
     project: PropTypes.shape({
-      data: PropTypes.shape({}),
-    }),
+      data: PropTypes.shape({}).isRequired,
+    }).isRequired,
   }).isRequired,
   onClick: PropTypes.func.isRequired,
   activeItem: PropTypes.shape({
