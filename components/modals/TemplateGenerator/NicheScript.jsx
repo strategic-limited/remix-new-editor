@@ -8,7 +8,7 @@ import icon from '../../../public/static/svgImages/template-generator/niche-scri
 import { NICHE_SCRIPTS_PREVIEW_MODAL } from '../../../lib/constants/modals';
 
 const NicheScript = React.memo((props) => {
-  const { item, onClick, activeItem } = props;
+  const { item, onClick } = props;
   const { openModal } = useModalStore();
 
   const openPreview = (e) => {
