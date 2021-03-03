@@ -118,8 +118,7 @@ const MediaTemplate = observer((props) => {
       )
         : (
           <div className={classnames('library__items', 'template__items', `library__items--${type.toLowerCase()}`)}>
-            <>
-              {
+            {
                 items.length ? items.map(item => (
                   <div
                     key={item._id || item.url}
@@ -158,8 +157,7 @@ const MediaTemplate = observer((props) => {
                   </div>
                 )) : null
               }
-              {hasMore && <Waypoint bottomOffset="3%" onEnter={uploadNewItems} />}
-            </>
+            { hasMore && <Waypoint bottomOffset="3%" onEnter={uploadNewItems} />}
           </div>
         )}
     </>
