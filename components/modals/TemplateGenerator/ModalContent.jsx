@@ -5,11 +5,11 @@ import { observer } from 'mobx-react';
 import Overlays from './steps/Overlays';
 
 // todo add after implementing
-// import NicheScriptsModalContent from './NicheScriptsModalContent';
+import NicheScriptsModalContent from './NicheScriptsModalContent';
 
 const steps = [
   <div>Media</div>,
-  <div>Niche Scripts</div>,
+  <NicheScriptsModalContent />,
   <Overlays />,
   <div>Preview</div>,
 ];
