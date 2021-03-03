@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { observer } from 'mobx-react';
+import SearchInput from '../../form/SearchInput';
 import {
   initialState as listInitialState,
   reducer as listReducer,
@@ -47,23 +48,21 @@ const NicheScriptsModalContent = observer(() => {
     }
   }, [list.init]);
 
-  // TODO: Uncomment after deployed implement overlay list
-  // const searchElement = (query) => {
-  //   dispatchList({
-  //     type: ACTION_TYPES.SET_QUERY,
-  //     value: query,
-  //   });
-  // };
+  const searchElement = (query) => {
+    dispatchList({
+      type: ACTION_TYPES.SET_QUERY,
+      value: query,
+    });
+  };
 
   return (
     <>
-      {/* TODO: Uncomment after deployed implement overlay list */}
-      {/* <div className="overlays__header"> */}
-      {/*  <h4 className="overlays__header-title">Choose your overlay</h4> */}
-      {/*  <div className="library__search-box"> */}
-      {/*    <SearchInput onSearch={searchElement} /> */}
-      {/*  </div> */}
-      {/* </div> */}
+      <div className="overlays__header">
+        <h4 className="overlays__header-title">Choose your script</h4>
+        <div className="library__search-box">
+          <SearchInput onSearch={searchElement} />
+        </div>
+      </div>
       <List
         list={list}
         dispatchList={dispatchList}
