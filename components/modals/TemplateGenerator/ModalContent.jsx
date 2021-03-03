@@ -8,7 +8,6 @@ import SearchIcon from '@material-ui/icons/Search';
 import MediaTemplate from './template-generator-contents/MediaTemplate';
 import { LIBRARY_KEYS, LIBRARY_TABS, perPage, tabItems } from '../../../lib/constants/library';
 import useMediaStore from '../../hooks/useMediaStore';
-import useMultiSelectStore from '../../hooks/useMultiSelectStore';
 import { showError } from '../../../lib/services/alertService';
 import ProviderList from '../../common/library/ProviderList';
 import HorizontalStepper from '../../form/HorizontalStepper';
@@ -30,27 +29,21 @@ const ModalContent = observer(({ setHeaderProps }) => {
   const keyRef = useRef();
   const inputRef = useRef();
 
+  const [isInitialLoading, setIsInitialLoading] = useState(true);
   const [query, setQuery] = useState('');
   const [pageNumber, setPageNumber] = useState(1);
-  const [isInitialLoading, setIsInitialLoading] = useState(true);
   const [activeBtn, setActiveBtn] = useState(LIBRARY_KEYS.PEXELS);
   const [items, setItems] = useState([]);
   const [hasMore, setHasMore] = useState(true);
   const [uploadedItems, setUploadedItems] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
-  const [isViewedValidationBlock, setIsViewedValidationBlock] = useState(true);
 
-  const multiSelectStore = useMultiSelectStore();
   const {
     videoTemplateProvidersInfo,
     getAssets,
     libraryItemsForDelete,
     deleteAsset,
   } = useMediaStore();
-
-  const {
-    emptyCollections,
-  } = multiSelectStore;
 
   const Content = useMemo(() => steps[activeTab], [activeTab]);
 
@@ -153,12 +146,6 @@ const ModalContent = observer(({ setHeaderProps }) => {
         setItems([]);
       }
 
-      if (videoTemplateProvidersInfo[activeBtn]?.apiKey) {
-        setIsViewedValidationBlock(false);
-      } else {
-        setIsViewedValidationBlock(true);
-      }
-
       setHasMore(data && data.length === perPage);
     } catch (e) {
       showError('An error occurred while loading items');
@@ -174,7 +161,7 @@ const ModalContent = observer(({ setHeaderProps }) => {
   };
 
   // const itemsWithSelect = React.useMemo(() => {
-  //   // todo
+  //   // todo: need to filter items when we will have a collection for select
   // }, [items]);
 
   return (
@@ -185,6 +172,7 @@ const ModalContent = observer(({ setHeaderProps }) => {
             <span>Find Free videos</span>
             {renderSidebar()}
           </div>
+          {/* TODO: change into another Search (<SearchInput />) component */}
           <>
             <div className="library__search-box__container">
               <div className="library__search-box template__search-box">
@@ -208,7 +196,7 @@ const ModalContent = observer(({ setHeaderProps }) => {
                 Add to timeline
               </button>
             </div>
-            <HorizontalStepper />
+            <HorizontalStepper steps={['Video', 'Script', 'Overlay']} />
           </>
         </div>
         {isInitialLoading ? (
@@ -227,13 +215,11 @@ const ModalContent = observer(({ setHeaderProps }) => {
               items={items}
               // items={itemsWithSelect}
               onToggleSelect={() => {}}
-              hasData={emptyCollections}
               onSelect={() => {}}
               activeBtn={activeBtn}
               fetchItems={fetchItems}
               hasMore={hasMore}
               type={LIBRARY_TABS.VIDEO}
-              isViewedValidationBlock={isViewedValidationBlock}
               onDelete={() => {}}
               isDisableUpload
             />

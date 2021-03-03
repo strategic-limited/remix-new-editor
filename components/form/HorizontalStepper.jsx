@@ -5,25 +5,17 @@ import Stepper from '@material-ui/core/Stepper';
 import Step from '@material-ui/core/Step';
 import StepButton from '@material-ui/core/StepButton';
 
-// need to improve
-function getSteps() {
-  return ['Video', 'Script', 'Overlay'];
-}
-
-// function getStepContent(step) {
-// todo
-// }
-
 const HorizontalStepper = (props) => {
   const {
     classNameContainer,
+    steps,
   } = props;
 
   const [activeStep, setActiveStep] = React.useState(0);
-  const steps = getSteps();
 
   const handleStep = (step) => () => {
     setActiveStep(step);
+    // todo: need implement update content after switched
   };
 
   return (
@@ -46,6 +38,7 @@ const HorizontalStepper = (props) => {
 
 HorizontalStepper.propTypes = {
   classNameContainer: PropTypes.string,
+  steps: PropTypes.arrayOf(PropTypes.string).isRequired,
 };
 
 export default HorizontalStepper;
