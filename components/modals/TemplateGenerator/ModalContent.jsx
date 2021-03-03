@@ -3,11 +3,11 @@ import PropTypes from 'prop-types';
 import { observer } from 'mobx-react';
 
 // todo add after implementing
-// import NicheScriptsModalContent from './NicheScriptsModalContent';
+import NicheScriptsModalContent from './NicheScriptsModalContent';
 
 const steps = [
   <div>Media</div>,
-  <div>Niche Scripts</div>,
+  <NicheScriptsModalContent />,
   <div>Overlays</div>,
   <div>Preview</div>,
 ];

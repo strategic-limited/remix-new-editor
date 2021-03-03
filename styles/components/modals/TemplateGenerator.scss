@@ -125,6 +125,57 @@
     @include tiny-scrollbar();
     width: 100%;
     height: 100%;
+    // todo remove it after implement search
+    padding-top: 10%;
+
+    .list-items {
+      padding: 0 10%;
+      column-gap: 2.5rem;
+    }
+
+    .niche-script {
+      @include reset-button;
+      color: $white;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #3E3E51;
+      padding: 1.5%;
+      border: 2px solid $media-library-color;
+      border-radius: 14px;
+      width: 12.5%;
+      height: 18.4vh;
+      margin-bottom: 1.5rem;
+
+      &__button {
+        @include reset-button;
+        border: 1px solid $media-library-color;
+        box-sizing: border-box;
+        border-radius: 3px;
+        text-transform: uppercase;
+        color: $white;
+        padding: 0 10%;
+        word-break: break-word;
+      }
+
+      &__title {
+        display: flex;
+        justify-content: center;
+        flex-direction: column;
+        align-items: center;
+
+        &-icon {
+          width: 1.5rem;
+          margin-bottom: 1rem;
+        }
+
+        span {
+          word-break: break-word;
+          text-align: center;
+        }
+      }
+    }
   }
 }
 
@@ -298,5 +349,22 @@ div.generator-scripts {
       width: 19px;
       height: 19px;
     }
+  }
+}
+
+@media screen and (max-width: $xxl) {
+  .niche-script {
+    width: 15% !important;
+    height: 25vh !important;
+  }
+}
+
+@media screen and (max-width: $lg) {
+  .niche-script {
+    width: 19% !important;
+  }
+
+  .niche-script__button {
+    font-size: 12px;
   }
 }
