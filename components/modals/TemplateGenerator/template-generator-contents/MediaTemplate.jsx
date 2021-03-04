@@ -145,7 +145,6 @@ const MediaTemplate = observer((props) => {
           {/* TODO: UNCOMENT AFTER MERGE */}
           {/* <SearchInput onSearch={searchElement} /> */}
         </div>
-        <HorizontalStepper steps={['Video', 'Script', 'Overlay']} />
       </div>
       {isInitialLoading ? (
         <div>
