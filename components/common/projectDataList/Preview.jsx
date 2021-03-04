@@ -75,16 +75,14 @@ const Preview = observer((
           {needHover && !isPlayed ? (
             <span className="preview__span">{overlay.project.name}</span>
           ) : (
-            <>
-              {needHover && (
-                <SVGInline
-                  onClick={onSelectItem}
-                  component="button"
-                  className="preview__select"
-                  svg={selectIcon}
-                />
-              )}
-            </>
+            needHover && (
+              <SVGInline
+                onClick={onSelectItem}
+                component="button"
+                className="preview__select"
+                svg={selectIcon}
+              />
+            )
           )}
         </div>
       )}
