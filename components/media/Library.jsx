@@ -522,7 +522,18 @@ const Library = observer((props) => {
       setIsLoading(true);
       setIsInitialLoading(true);
       try {
+        if (activeTab === LIBRARY_TABS.IMAGE
+          && (activeBtn === LIBRARY_KEYS.PEXELS || activeBtn === LIBRARY_KEYS.PIXABAY)) {
+          const uploadedItem = await uploadMedia({ data: item.url, isCrop: true });
+          const { url } = uploadedItem;
+
+          item.src = url;
+          item.url = url;
+          item.preview = url;
+          item.title = `Photo by ${item.photographer || item.user}`;
+        }
         await projectStore.addElement(item);
+        console.log(item);
       } catch (e) {
         setError(e.message);
       } finally {
