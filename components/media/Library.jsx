@@ -533,7 +533,6 @@ const Library = observer((props) => {
           item.title = `Photo by ${item.photographer || item.user}`;
         }
         await projectStore.addElement(item);
-        console.log(item);
       } catch (e) {
         setError(e.message);
       } finally {
