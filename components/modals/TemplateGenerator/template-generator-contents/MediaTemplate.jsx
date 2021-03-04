@@ -12,7 +12,6 @@ import { showError } from '../../../../lib/services/alertService';
 import useMediaStore from '../../../hooks/useMediaStore';
 import { LOADING_COLOR } from '../../../../lib/constants/ui';
 // import { initialState, reducer } from '../../../../lib/utils/reducers/listReducer';
-import HorizontalStepper from '../../../form/HorizontalStepper';
 import ProviderList from '../../../common/library/ProviderList';
 // import { ACTION_TYPES } from '../../../../lib/constants/reducers/listReducer';
 
