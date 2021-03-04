@@ -73,9 +73,7 @@ const Preview = observer((
             />
           )}
           {needHover && !isPlayed ? (
-            <>
-              <span className="preview__span">{overlay.project.name}</span>
-            </>
+            <span className="preview__span">{overlay.project.name}</span>
           ) : (
             <>
               {needHover && (
