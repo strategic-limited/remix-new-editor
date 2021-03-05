@@ -2,13 +2,15 @@ import React, { useEffect, useState, useMemo } from 'react';
 import PropTypes from 'prop-types';
 import { observer } from 'mobx-react';
 
+import Overlays from './steps/Overlays';
+
 // todo add after implementing
 import NicheScriptsModalContent from './NicheScriptsModalContent';
 
 const steps = [
   <div>Media</div>,
   <NicheScriptsModalContent />,
-  <div>Overlays</div>,
+  <Overlays />,
   <div>Preview</div>,
 ];
 
