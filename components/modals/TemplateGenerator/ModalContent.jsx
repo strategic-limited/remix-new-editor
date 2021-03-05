@@ -2,16 +2,18 @@ import React, { useEffect, useState, useMemo, useRef } from 'react';
 import PropTypes from 'prop-types';
 import { observer } from 'mobx-react';
 
+import Overlays from './steps/Overlays';
+
 import MediaTemplate from './template-generator-contents/MediaTemplate';
 import { LIBRARY_KEYS, LIBRARY_TABS } from '../../../lib/constants/library';
 
 // todo add after implementing
-// import NicheScriptsModalContent from './NicheScriptsModalContent';
+import NicheScriptsModalContent from './NicheScriptsModalContent';
 
 const steps = [
   MediaTemplate,
-  <div>Niche Scripts</div>,
-  <div>Overlays</div>,
+  <NicheScriptsModalContent />,
+  <Overlays />,
   <div>Preview</div>,
 ];
 
