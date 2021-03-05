@@ -177,11 +177,10 @@ export default class MultiselectStore {
     if (this.selectedImages.size) {
       promises = promises.concat(Bb
         .map(this.selectedImages.values(), async (item) => {
-          if (item.preview !== null) {
+          if (item.user || item.photographer) {
             const uploadedImageUrl = await this.mediaStore.uploadImageUrl(item);
             item = { ...item, uploadedImageUrl };
           }
-          return this.setOptions(item, POPCORN_ELEMENT_TYPES.IMAGE);
         }));
     }
     try {

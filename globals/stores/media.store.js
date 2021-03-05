@@ -409,7 +409,6 @@ export default class Media extends BaseStore {
     item.src = url;
     item.url = url;
     item.preview = url;
-    item.title = `Photo by ${item.photographer || item.user}`;
 
     return item;
   };
