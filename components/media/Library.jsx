@@ -91,6 +91,7 @@ const Library = observer((props) => {
     voiceProvidersInfo,
     defaultProvidersInfo,
     checkToken,
+    uploadImageUrl,
   } = useMediaStore();
 
   const { downloaderEnabled, video360Enabled, getUserKey, updateUserKeys } = userStore;
@@ -522,15 +523,10 @@ const Library = observer((props) => {
       setIsLoading(true);
       setIsInitialLoading(true);
       try {
-        if (activeTab === LIBRARY_TABS.IMAGE
-          && (activeBtn === LIBRARY_KEYS.PEXELS || activeBtn === LIBRARY_KEYS.PIXABAY)) {
-          const uploadedItem = await uploadMedia({ data: item.url, isCrop: true });
-          const { url } = uploadedItem;
-
-          item.src = url;
-          item.url = url;
-          item.preview = url;
-          item.title = `Photo by ${item.photographer || item.user}`;
+        const imageKeys = [LIBRARY_KEYS.PEXELS, LIBRARY_KEYS.PIXABAY];
+        if (activeTab === LIBRARY_TABS.IMAGE && imageKeys.includes(activeBtn)) {
+          const uploadedImageUrl = await uploadImageUrl(item);
+          item = { ...item, uploadedImageUrl };
         }
         await projectStore.addElement(item);
       } catch (e) {
