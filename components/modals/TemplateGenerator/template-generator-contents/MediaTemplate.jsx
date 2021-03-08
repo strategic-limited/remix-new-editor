@@ -20,7 +20,7 @@ const MediaTemplate = observer(() => {
 
   const [state, dispatch] = useReducer(reducer, initialState);
   const [listTemplates, setListTemplates] = useState(state);
-  const [activeBtn, setActiveBtn] = useState(LIBRARY_KEYS.PEXELS);
+  const [activeBtn, setActiveBtn] = useState(LIBRARY_KEYS.PIXABAY);
 
   useEffect(() => {
     if (state) {

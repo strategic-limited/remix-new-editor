@@ -3,10 +3,8 @@ import classnames from 'classnames';
 import SVGInline from 'react-svg-inline';
 import PropTypes from 'prop-types';
 
-import { getTitle } from '../../../lib/constants/library';
 import deselectIcon from '../../../public/static/images/media/deselect-icon.svg';
 import selectIcon from '../../../public/static/images/media/icon-select.svg';
-import { ASSET_TYPES } from '../../../lib/constants/media';
 
 export const VideoTemplate = ({ item }) => (
   <div
@@ -23,7 +21,7 @@ export const VideoTemplate = ({ item }) => (
       <track />
     </video>
     <div className="library__item-actions">
-      <span>{item.name || getTitle(item, ASSET_TYPES.VIDEO)}</span>
+      <span>{item.name || item.title || 'Untitled video'}</span>
       <div className="library__item-top template__item-top">
         <button
           className="library__item-select"
@@ -60,5 +58,5 @@ VideoTemplate.propTypes = {
     name: PropTypes.string,
     selected: PropTypes.bool,
     preview: PropTypes.string,
-  }),
+  }).isRequired,
 };
