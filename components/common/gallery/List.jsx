@@ -5,6 +5,7 @@ import { observer } from 'mobx-react';
 import Content from '../list/Content';
 
 import useBaseStore from '../../hooks/useBaseStore';
+import useMediaStore from '../../hooks/useMediaStore';
 
 import { showError } from '../../../lib/services/alertService';
 
@@ -22,14 +23,20 @@ const List = observer((
     contentClassName,
   }) => {
   const { getList } = useBaseStore();
+  const { getAssets } = useMediaStore();
 
   const getItems = async () => {
     if ((list.hasMoreData && !list.isLoading) || (list.isLoading && list.page === 1)) {
       dispatchList({ type: ACTION_TYPES.SET_LOADING, value: true });
+      let results;
       try {
-        const results = await getList({
-          ...list,
-        });
+        if (!list.providerName) {
+          results = await getList({
+            ...list,
+          });
+        } else {
+          results = await getAssets({ ...list });
+        }
         dispatchList({ type: ACTION_TYPES.ADD_ITEMS, value: results });
       } catch (e) {
         showError(e.message);
