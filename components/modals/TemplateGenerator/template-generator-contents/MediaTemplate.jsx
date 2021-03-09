@@ -16,30 +16,26 @@ const PER_PAGE = 15;
 const MediaTemplate = observer(() => {
   const {
     videoTemplateProvidersInfo,
+    getAssets,
   } = useMediaStore();
 
   const [state, dispatch] = useReducer(reducer, initialState);
-  const [listTemplates, setListTemplates] = useState(state);
   const [activeBtn, setActiveBtn] = useState(LIBRARY_KEYS.PIXABAY);
-
-  useEffect(() => {
-    if (state) {
-      setListTemplates(state);
-    }
-  }, [state]);
 
   useEffect(() => {
     dispatch({
       type: ACTION_TYPES.SET_INITIAL,
       value: {
         path: 'api/users/me/media-assets',
-        providerName: activeBtn,
-        assetType: ASSET_TYPES.VIDEO,
+        provider: {
+          providerName: activeBtn,
+          assetType: ASSET_TYPES.VIDEO,
+          getList: getAssets,
+        },
         content: ({ item }) => (
           <VideoTemplate item={item} />
         ),
         perPage: PER_PAGE,
-        filter: { _id: { $nin: [] } },
         orderBy: {
           createdAt: -1,
         },
@@ -85,7 +81,7 @@ const MediaTemplate = observer(() => {
         </div>
       </div>
       <List
-        list={listTemplates}
+        list={state}
         dispatchList={dispatch}
         activeBtn={activeBtn}
         contentClassName="library__items template__items"
