@@ -178,8 +178,8 @@ export default class MultiselectStore {
       promises = promises.concat(Bb
         .map(this.selectedImages.values(), async (item) => {
           if (item.user || item.photographer) {
-            const uploadedImageUrl = await this.mediaStore.uploadImageUrl(item);
-            item = { ...item, uploadedImageUrl };
+            item = await this.mediaStore.uploadImageUrl(item);
+            return item;
           }
         }));
     }

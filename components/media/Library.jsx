@@ -525,8 +525,7 @@ const Library = observer((props) => {
       try {
         const imageKeys = [LIBRARY_KEYS.PEXELS, LIBRARY_KEYS.PIXABAY];
         if (activeTab === LIBRARY_TABS.IMAGE && imageKeys.includes(activeBtn)) {
-          const uploadedImageUrl = await uploadImageUrl(item);
-          item = { ...item, uploadedImageUrl };
+          item = await uploadImageUrl(item);
         }
         await projectStore.addElement(item);
       } catch (e) {
