@@ -83,8 +83,6 @@ const FieldsTab = ({ kind, values, fields, onChange, type }) => {
     moveFormFields(oldIndex, newIndex, type);
   };
 
-  console.log(kind);
-
   return (
     <div className="retarget-fields-tab">
       <div>
