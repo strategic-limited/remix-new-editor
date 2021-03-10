@@ -140,6 +140,10 @@ $fontSize: 0.9em;
       width: 28%;
       padding: 8.5px 10px;
       font-size: $fontSize;
+
+      input::placeholder {
+        color: white;
+      }
     }
   }
 
@@ -361,6 +365,10 @@ div.generator-scripts {
 
 .template-generator-header {
   background: $light-twinlight;
+
+  .header-tabs__item {
+    text-transform: none;
+  }
 
   button.header-tabs__item {
     @include reset-button;
