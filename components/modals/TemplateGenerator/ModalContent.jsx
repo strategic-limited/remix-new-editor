@@ -30,6 +30,7 @@ const ModalContent = observer(({ setHeaderProps }) => {
   return (
     <div className="generator-body">
       {Content}
+      <div className="gradient" />
     </div>
   );
 });

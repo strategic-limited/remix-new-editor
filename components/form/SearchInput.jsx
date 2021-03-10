@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import SearchIcon from '@material-ui/icons/Search';
 import PropTypes from '../../lib/PropTypes';
+import CloseButton from "../common/CloseButton";
 
-const SearchInput = ({ onSearch }) => {
+const SearchInput = ({ onSearch, placeholder }) => {
   const [query, setQuery] = useState('');
 
   const onSearchElement = (event) => {
@@ -21,7 +22,7 @@ const SearchInput = ({ onSearch }) => {
         value={query}
         onChange={onSearchElement}
         onKeyDown={onSearchElement}
-        placeholder="search ..."
+        placeholder={placeholder}
       />
       <div className="library__search-icon-box">
         <SearchIcon onClick={() => onSearch(query)} />
@@ -30,8 +31,13 @@ const SearchInput = ({ onSearch }) => {
   );
 };
 
+SearchInput.defaultProps = {
+  placeholder: 'Search through your content...',
+};
+
 SearchInput.propTypes = {
   onSearch: PropTypes.func.isRequired,
+  placeholder: PropTypes.string,
 };
 
 export default SearchInput;

@@ -10,8 +10,6 @@ import { TEMPLATES_SEGMENTS } from '../../../lib/constants/templateSegments';
 import List from '../../common/gallery/List';
 import NicheScript from './NicheScript';
 
-// todo update it, Pagination does not work here.
-
 const NicheScriptsModalContent = observer(() => {
   const [list, dispatchList] = React.useReducer(listReducer, listInitialState);
   // todo add search
@@ -29,7 +27,7 @@ const NicheScriptsModalContent = observer(() => {
           {...props}
         />
       ),
-      perPage: 15,
+      perPage: 18,
       filter: {
         archived: { $in: [null, false] },
       },
@@ -57,16 +55,16 @@ const NicheScriptsModalContent = observer(() => {
 
   return (
     <>
-      <div className="overlays__header">
-        <h4 className="overlays__header-title">Choose your script</h4>
-        <div className="library__search-box">
+      <div className="search">
+        <h4 className="search-title">Choose your script</h4>
+        <div className="library__search-box search-box">
           <SearchInput onSearch={searchElement} />
         </div>
       </div>
       <List
         list={list}
         dispatchList={dispatchList}
-        className="niche-scripts-list"
+        className="generator-list niche-scripts-list"
       />
     </>
   );

@@ -21,7 +21,7 @@ const NicheScript = React.memo((props) => {
     <button className="niche-script" onClick={onClick}>
       <div className="niche-script__title">
         <SVGInline svg={icon} cleanup={['arrow']} className="niche-script__title-icon" />
-        <span>{item.title}</span>
+        <span className="niche-script__title">{item.title}</span>
       </div>
       <button className="niche-script__button" onClick={openPreview}>Preview</button>
     </button>
