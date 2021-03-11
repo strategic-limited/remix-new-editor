@@ -176,8 +176,8 @@ export default class MultiselectStore {
     }
     if (this.selectedImages.size) {
       promises = promises.concat(Bb
-        .map(this.selectedImages.values(), async (item) => (
-          item.isAmazonUpload && this.mediaStore.uploadImageUrl(item)
+        .map(this.selectedImages.values(), (item) => (
+          item.needUpload && this.mediaStore.uploadImageUrl(item)
         )),
       );
     }
