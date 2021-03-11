@@ -29,7 +29,7 @@ AccountField.propTypes = {
     input: PropTypes.string.isRequired,
     link: PropTypes.string.isRequired,
     onClick: PropTypes.func.isRequired,
-  }),
+  }).isRequired,
 };
 
 export default AccountField;
