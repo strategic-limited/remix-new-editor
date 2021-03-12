@@ -3,32 +3,23 @@ import classnames from 'classnames';
 import PropTypes from 'prop-types';
 import Stepper from '@material-ui/core/Stepper';
 import Step from '@material-ui/core/Step';
-import StepButton from '@material-ui/core/StepButton';
+import StepLabel from '@material-ui/core/StepLabel';
 
 const HorizontalStepper = (props) => {
   const {
     classNameContainer,
     steps,
+    activeStep,
   } = props;
-
-  const [activeStep, setActiveStep] = React.useState(0);
-
-  const handleStep = (step) => () => {
-    setActiveStep(step);
-    // todo: need implement update content after switched
-  };
 
   return (
     <div className={classnames('stepper-container', classNameContainer)}>
-      <Stepper
-        nonLinear
-        activeStep={activeStep}
-      >
-        {steps.map((label, index) => (
-          <Step key={label}>
-            <StepButton onClick={handleStep(index)}>
-              {label}
-            </StepButton>
+      <Stepper activeStep={activeStep} alternativeLabel>
+        {steps.map((item, index) => (
+          <Step key={item.label}>
+            <StepLabel className={classnames('stepper-button', { active: activeStep === index })}>
+              {item.label}
+            </StepLabel>
           </Step>
         ))}
       </Stepper>
@@ -38,7 +29,10 @@ const HorizontalStepper = (props) => {
 
 HorizontalStepper.propTypes = {
   classNameContainer: PropTypes.string,
-  steps: PropTypes.arrayOf(PropTypes.string).isRequired,
+  steps: PropTypes.arrayOf(PropTypes.shape({
+    label: PropTypes.string.isRequired,
+  })).isRequired,
+  activeStep: PropTypes.number.isRequired,
 };
 
 export default HorizontalStepper;
