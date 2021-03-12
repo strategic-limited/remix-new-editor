@@ -6,18 +6,19 @@ import Overlays from './steps/Overlays';
 
 // todo add after implementing
 import NicheScriptsModalContent from './NicheScriptsModalContent';
+import HorizontalStepper from '../../form/HorizontalStepper';
 
 const steps = [
-  <div>Media</div>,
-  <NicheScriptsModalContent />,
-  <Overlays />,
-  <div>Preview</div>,
+  { label: 'Video', content: <div>Media</div> },
+  { label: 'Script', content: <NicheScriptsModalContent /> },
+  { label: 'Overlay', content: <Overlays /> },
+  { label: 'Preview', content: <div>Preview</div> },
 ];
 
 const ModalContent = observer(({ setHeaderProps }) => {
   const [activeTab, setTab] = useState(0);
 
-  const Content = useMemo(() => steps[activeTab], [activeTab]);
+  const Content = useMemo(() => steps[activeTab].content, [activeTab]);
 
   useEffect(() => {
     setHeaderProps({ setTab });
@@ -28,10 +29,13 @@ const ModalContent = observer(({ setHeaderProps }) => {
   }, [activeTab]);
 
   return (
-    <div className="generator-body">
-      {Content}
-      <div className="gradient" />
-    </div>
+    <>
+      <HorizontalStepper steps={steps} activeStep={activeTab} />
+      <div className="generator-body">
+        {Content}
+        <div className="gradient" />
+      </div>
+    </>
   );
 });
 
