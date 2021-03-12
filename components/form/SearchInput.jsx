@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import SearchIcon from '@material-ui/icons/Search';
 import PropTypes from '../../lib/PropTypes';
-import CloseButton from "../common/CloseButton";
 
 const SearchInput = ({ onSearch, placeholder }) => {
   const [query, setQuery] = useState('');

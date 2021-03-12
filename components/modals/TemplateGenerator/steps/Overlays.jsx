@@ -1,8 +1,5 @@
-/* eslint-disable react/prop-types */
 import React, { useState, useEffect, useReducer, useCallback } from 'react';
 import { observer } from 'mobx-react';
-
-import usePresetStore from '../../../hooks/usePresetStore';
 
 import List from '../../../common/gallery/List';
 import SearchInput from '../../../form/SearchInput';

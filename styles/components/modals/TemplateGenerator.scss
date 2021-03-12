@@ -258,10 +258,6 @@ $fontSize: 0.9em;
       overflow: hidden;
       width: 100%;
 
-      &.active {
-        //border: none;
-      }
-
       &:hover {
         border: 2px solid $secondary-color;
         background-color: #222228;

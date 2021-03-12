@@ -7,7 +7,7 @@ import useModalStore from '../../hooks/useModalStore';
 import PropTypes from '../../../lib/PropTypes';
 import icon from '../../../public/static/svgImages/template-generator/niche-script.svg';
 import { NICHE_SCRIPTS_PREVIEW_MODAL } from '../../../lib/constants/modals';
-import selectIcon from "../../../public/static/images/media/icon-select.svg";
+import selectIcon from '../../../public/static/images/media/icon-select.svg';
 
 const NicheScript = React.memo((props) => {
   const { item, onClick, activeItem } = props;
@@ -24,7 +24,6 @@ const NicheScript = React.memo((props) => {
     onClick(!isActive && item);
   };
 
-  // todo add active
   return (
     <button
       className={classnames('niche-script', { active: isActive })}
@@ -55,7 +54,6 @@ NicheScript.propTypes = {
   }).isRequired,
   onClick: PropTypes.func.isRequired,
   activeItem: PropTypes.shape({
-    name: PropTypes.string.isRequired,
     _id: PropTypes.string.isRequired,
   }),
 };

@@ -93,16 +93,15 @@ const PopcornPreview = observer((
 });
 
 PopcornPreview.propTypes = {
-  preview: PropTypes.string,
-  activeItem: PropTypes.shape(),
+  onClick: PropTypes.func.isRequired,
+  activeItem: PropTypes.shape({
+    _id: PropTypes.string.isRequired,
+  }),
   className: PropTypes.string,
-  needHover: PropTypes.bool,
-  item: PropTypes.shape({}),
-  instantStart: PropTypes.bool,
-};
-
-PopcornPreview.defaultProps = {
-  instantStart: false,
+  item: PropTypes.shape({
+    _id: PropTypes.string.isRequired,
+    item: PropTypes.string,
+  }).isRequired,
 };
 
 export default PopcornPreview;
