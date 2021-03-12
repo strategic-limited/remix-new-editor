@@ -29,7 +29,7 @@ const HorizontalStepper = (props) => {
 
 HorizontalStepper.propTypes = {
   classNameContainer: PropTypes.string,
-  steps: PropTypes.arrayOf(PropTypes.string).isRequired,
+  steps: PropTypes.arrayOf(PropTypes.object).isRequired,
   activeStep: PropTypes.number.isRequired,
 };
 

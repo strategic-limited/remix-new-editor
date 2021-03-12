@@ -16,8 +16,7 @@ import { makeTypes } from '../../../../lib/constants/makes';
 
 const PER_PAGE = 15;
 
-const Overlays = observer((props) => {
-  console.log(props);
+const Overlays = observer(() => {
   const [overlaysList, dispatchOverlaysList] = useReducer(listReducer, listInitialState);
   const [searchedOverlays, setSearchedOverlays] = useState(overlaysList);
 
