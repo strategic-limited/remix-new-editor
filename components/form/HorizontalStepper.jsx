@@ -29,7 +29,9 @@ const HorizontalStepper = (props) => {
 
 HorizontalStepper.propTypes = {
   classNameContainer: PropTypes.string,
-  steps: PropTypes.arrayOf(PropTypes.object).isRequired,
+  steps: PropTypes.arrayOf(PropTypes.shape({
+    label: PropTypes.string.isRequired,
+  })).isRequired,
   activeStep: PropTypes.number.isRequired,
 };
 
