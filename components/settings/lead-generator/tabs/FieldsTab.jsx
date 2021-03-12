@@ -138,7 +138,7 @@ const FieldsTab = ({ kind, values, fields, onChange, type }) => {
       />
       {(kind === POPCORN_ELEMENT_TYPES.ADVANCED_OPTIN
         || kind === POPCORN_ELEMENT_TYPES.RETARGET) && (
-        <div>
+        <div className="popup-fields-box">
           <FieldBuilder
             value={values.popupHeaderText ?? fields.popupHeaderText.default}
             onChange={onChange}
