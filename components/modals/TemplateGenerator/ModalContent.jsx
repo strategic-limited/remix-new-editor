@@ -33,6 +33,7 @@ const ModalContent = observer(({ setHeaderProps }) => {
       <HorizontalStepper steps={steps} activeStep={activeTab} />
       <div className="generator-body">
         {Content}
+        <div className="gradient" />
       </div>
     </>
   );
