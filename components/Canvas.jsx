@@ -145,22 +145,22 @@ const Canvas = observer(() => {
       <div ref={dropRef} style={{ ...style }} className="embed-wrapper">
         {hasGuidLines && <Guidelines />}
 
-        { isLoadingSequencer ? <div className="hover-loading" /> : null }
-        <CircleLoader
-          size={100}
-          class="loading"
-          css={{
-            margin: 'auto',
-            position: 'absolute',
-            top: 0,
-            bottom: '0',
-            left: '0',
-            right: '0',
-            zIndex: 10000,
-          }}
-          loading={isLoadingSequencer}
-          color={LOADING_COLOR}
-        />
+        {/*{ isLoadingSequencer ? <div className="hover-loading" /> : null }*/}
+        {/*<CircleLoader*/}
+        {/*  size={100}*/}
+        {/*  class="loading"*/}
+        {/*  css={{*/}
+        {/*    margin: 'auto',*/}
+        {/*    position: 'absolute',*/}
+        {/*    top: 0,*/}
+        {/*    bottom: '0',*/}
+        {/*    left: '0',*/}
+        {/*    right: '0',*/}
+        {/*    zIndex: 10000,*/}
+        {/*  }}*/}
+        {/*  loading={isLoadingSequencer}*/}
+        {/*  color={LOADING_COLOR}*/}
+        {/*/>*/}
 
         <div id={DEFAULT_CONTAINER} ref={wrapper} className="video-container" style={{ fontSize }}>
           <div

@@ -1,10 +1,9 @@
 /* eslint-disable react/prop-types */
-import React, { useState, useEffect, useReducer } from 'react';
+import React, { useState, useEffect, useReducer, useCallback } from 'react';
 import { observer } from 'mobx-react';
 
 import usePresetStore from '../../../hooks/usePresetStore';
 
-import Preview from '../../../common/projectDataList/Preview';
 import List from '../../../common/gallery/List';
 import SearchInput from '../../../form/SearchInput';
 
@@ -13,6 +12,7 @@ import { initialState as listInitialState, reducer as listReducer } from '../../
 import { JSON_TRANSITION_TABS } from '../../../../lib/constants/jsonTransition';
 import { ACTION_TYPES } from '../../../../lib/constants/reducers/listReducer';
 import { makeTypes } from '../../../../lib/constants/makes';
+import PopcornPreview from '../../../common/libraryElements/PopcornPreview';
 
 const PER_PAGE = 15;
 
@@ -20,29 +20,25 @@ const Overlays = observer(() => {
   const [overlaysList, dispatchOverlaysList] = useReducer(listReducer, listInitialState);
   const [searchedOverlays, setSearchedOverlays] = useState(overlaysList);
 
-  const { setPreviewData } = usePresetStore();
+  const selectOverlay = useCallback((item) => {
+    dispatchOverlaysList({
+      type: ACTION_TYPES.SET_ACTIVE_ITEM,
+      value: item || null,
+    });
+  }, []);
 
   useEffect(() => {
     dispatchOverlaysList({
       type: ACTION_TYPES.SET_INITIAL,
       value: {
         path: '/api/makes/revolution',
-        content: ({ item }) => {
-          const { project, thumbnail } = item;
-          setPreviewData(project.data);
-          return (
-            <Preview
-              needHover
-              className="overlays__item"
-              overlay={item}
-              activeItem={item}
-              preview={thumbnail}
-              onClick={() => {
-                // TODO: Add logic for select preview
-              }}
-            />
-          );
-        },
+        content: (props) => (
+          <PopcornPreview
+            className="overlays__item"
+            onClick={(overlay) => selectOverlay(overlay)}
+            {...props}
+          />
+        ),
         filter: JSON_TRANSITION_TABS['16:9'].data,
         perPage: PER_PAGE,
         params: { segment: makeTypes.TRANSITIONS },
@@ -65,16 +61,16 @@ const Overlays = observer(() => {
 
   return (
     <>
-      <div className="overlays__header">
-        <h4 className="overlays__header-title">Choose your overlay</h4>
-        <div className="library__search-box">
+      <div className="search">
+        <h4 className="search-title">Choose your overlay</h4>
+        <div className="library__search-box search-box">
           <SearchInput onSearch={searchElement} />
         </div>
       </div>
       <List
         list={searchedOverlays}
         dispatchList={dispatchOverlaysList}
-        className="overlays__content"
+        className="generator-list overlays"
       />
     </>
   );

@@ -128,7 +128,7 @@ $fontSize: 0.9em;
     display: flex;
     flex-direction: column;
     align-items: center;
-    height: 24%;
+    height: 23.5%;
 
     &-title {
       text-align: center;
@@ -163,6 +163,7 @@ $fontSize: 0.9em;
     padding: 0 30px;
   }
 
+  .overlays,
   .niche-scripts-list {
     @include tiny-scrollbar();
     width: 100%;
@@ -173,6 +174,7 @@ $fontSize: 0.9em;
       justify-content: center;
     }
 
+    .overlays__item,
     .niche-script {
       @include reset-button;
       color: $white;
@@ -187,6 +189,7 @@ $fontSize: 0.9em;
       width: 11%;
       height: 19.4vh;
       margin-bottom: 2em;
+      position: relative;
 
       &__button {
         @include reset-button;
@@ -217,6 +220,72 @@ $fontSize: 0.9em;
         }
       }
     }
+
+    .niche-script {
+      &.active {
+        background: #2A2A38;
+        border: 2px solid #2D2D3B;
+      }
+    }
+  }
+
+  .overlays {
+    .list-items {
+      padding: 0 2%;
+      column-gap: 3.5em;
+    }
+
+    .overlays__item-container {
+      width: 16%;
+      margin-bottom: 2em;
+      position: relative;
+    }
+
+    .overlays__item > * {
+      pointer-events: none;
+    }
+
+    .overlays__item {
+      height: inherit;
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-position: center center;
+      padding: 0;
+      margin-bottom: 0;
+      background-color: #222228;
+      border-radius: 15px;
+      border: 2px solid $media-library-color;
+      overflow: hidden;
+      width: 100%;
+
+      &.active {
+        //border: none;
+      }
+
+      &:hover {
+        border: 2px solid $secondary-color;
+        background-color: #222228;
+      }
+
+      &:before {
+        content:'';
+        display: block;
+        padding-bottom: 57%;
+      }
+    }
+
+    .overlays__item-cover {
+      pointer-events: none;
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      right: 0;
+      background: rgba(23, 27, 32, 0.8);
+      border: 2px solid $produce-title;
+      border-radius: 15px;
+    }
+
   }
 }
 
@@ -401,12 +470,13 @@ div.generator-scripts {
   &__select {
     @include reset-button;
     position: absolute;
-    top: -5;
-    left: -5;
+    top: 3px;
+    left: 3px;
     background: $btn-color;
-    width: 28px;
-    height: 28px;
-    border-radius: 5px;
+    width: 25px;
+    height: 25px;
+    border-radius: 50px;
+    z-index: 1;
 
     svg {
       width: 10px;
@@ -422,23 +492,6 @@ div.generator-scripts {
     font-size: 14px;
   }
 }
-
-//@media screen and (max-width: $xxl) {
-//  .niche-script {
-//    width: 15% !important;
-//    height: 25vh !important;
-//  }
-//}
-
-//@media screen and (max-width: $lg) {
-//  .niche-script {
-//    width: 19% !important;
-//  }
-//
-//  .niche-script__button {
-//    font-size: 12px;
-//  }
-//}
 
 @media screen and (max-width: $xxl - 1) {
   .generator-body {

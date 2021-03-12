@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useCallback, useEffect } from 'react';
 import { observer } from 'mobx-react';
 import SearchInput from '../../form/SearchInput';
 import {
@@ -12,7 +12,14 @@ import NicheScript from './NicheScript';
 
 const NicheScriptsModalContent = observer(() => {
   const [list, dispatchList] = React.useReducer(listReducer, listInitialState);
-  // todo add search
+
+  const select = useCallback((item) => {
+    dispatchList({
+      type: ACTION_TYPES.SET_ACTIVE_ITEM,
+      value: item || null,
+    });
+  }, []);
+
   useEffect(() => dispatchList({
     type: ACTION_TYPES.SET_INITIAL,
     value: {
@@ -22,7 +29,7 @@ const NicheScriptsModalContent = observer(() => {
       content: (props) => (
         <NicheScript
           onClick={(item) => {
-            console.log(item);
+            select(item);
           }}
           {...props}
         />

@@ -11,6 +11,7 @@ import ModalStore from './stores/modal.store';
 import MediaStore from './stores/media.store';
 import UIStore from './stores/ui.store';
 import PresetStore from './stores/preset.store';
+import PopcornStore from './stores/popcorn.store';
 import MakeStore from './stores/make.store';
 import SocketStore from './stores/socket.store';
 import MultiselectStore from './stores/multiselect.store';
@@ -234,6 +235,7 @@ export async function initCreateStores(isServer, source, req, preloader) {
         currentUser: creator.currentUser,
         userStore,
       }),
+      popcornStore: new PopcornStore({}),
       multiSelectStore: new MultiselectStore({ projectStore, userStore }),
     };
   }
@@ -304,6 +306,7 @@ export function init(source) {
         currentUser: creator.currentUser,
         userStore,
       }),
+      popcornStore: new PopcornStore({}),
       multiSelectStore: new MultiselectStore({ projectStore, userStore }),
     };
   }

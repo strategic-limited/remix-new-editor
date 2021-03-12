@@ -401,8 +401,8 @@ const Home = observer(() => {
       )}
       {(!asyncHero.loading || isLoaded) && (
         <div className={classnames('home', { disabled: isLoading })}>
-          { isLoading ? <div className="hover-loading" /> : null }
-          <Loader isLoading={isLoading} />
+          {/*{ isLoading ? <div className="hover-loading" /> : null }*/}
+          {/*<Loader isLoading={isLoading} />*/}
           <Grid container className="controls">
             <div className={classnames('controls-block', { 'controls-block-library': !isCanvasPresent })} style={{ width: radioButtonBottom ? '60%' : 'auto' }}>
               <div className="controls-block__sidebar">
