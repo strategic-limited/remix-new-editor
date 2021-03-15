@@ -1,19 +1,46 @@
 import React from 'react';
 import classnames from 'classnames';
+import SVGInline from 'react-svg-inline';
 
 import List from './gallery/List';
 
 import PropTypes from '../../lib/PropTypes';
 import ListPropType from '../../lib/prop-types/ListPropType';
+import { ADD_FOLDER_MODAL } from '../../lib/constants/modals';
+
+import useModalStore from '../hooks/useModalStore';
+
+import addFolderIcon from '../../public/static/svgImages/projects/add-project-icon.svg';
 
 const Folders = React.memo(({ list, dispatchList, select, className }) => {
+  const { openModal } = useModalStore();
+
+  console.log(list);
+
   if (!list.init) {
     return null;
   }
 
+  const openCreatingFolderModal = () => {
+    openModal(ADD_FOLDER_MODAL);
+  };
+
   return (
     <div className={className}>
       <div className="categories-header first-title">My folders</div>
+      <div className="create-folder-box">
+        <button
+          className={classnames('categories-subheader', 'second-title')}
+          onClick={openCreatingFolderModal}
+        >
+          Create New Folder
+        </button>
+        <SVGInline
+          className="create-folder-icon"
+          svg={addFolderIcon}
+          onClick={openCreatingFolderModal}
+        />
+      </div>
       <button
         className={classnames('categories-subheader', 'second-title',
           { 'active-category': !list.activeItem })}
