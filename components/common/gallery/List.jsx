@@ -28,12 +28,12 @@ const List = observer((
       dispatchList({ type: ACTION_TYPES.SET_LOADING, value: true });
       let results;
       try {
-        if (!Object.keys(list.provider).length) {
+        if (list.provider) {
+          results = await list.provider.getList({ ...list.provider, ...list });
+        } else {
           results = await getList({
             ...list,
           });
-        } else {
-          results = await list.provider.getList({ ...list.provider, ...list });
         }
         dispatchList({ type: ACTION_TYPES.ADD_ITEMS, value: results });
       } catch (e) {

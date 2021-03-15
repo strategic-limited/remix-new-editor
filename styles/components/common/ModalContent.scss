@@ -1,52 +1,25 @@
-.template__row {
-  .template__header-title {
-    font-weight: bold;
-    font-size: 24px;
-    line-height: 29px;
-    text-align: center;
-  }
-}
 .template__block {
   justify-content: unset;
-  margin-bottom: 2rem;
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  margin: 1.7em 0 0 4em;
+  align-items: baseline;
 
   .library__block-sidebar {
-    width: 100%;
+    width: 90%;
+    margin-top: 1em;
   }
   .library__btn-item {
-    margin-right: 1rem;
+    margin-right: 1em;
+    margin-bottom: 0;
 
     .library__icon-btn {
-      margin-right: 0.3rem;
+      margin-right: 0.3em;
     }
   }
-
-
-  .template__search-box {
-    display: flex;
-    width: 50%;
-    height: 2.5rem;
-    color: $white;
-    margin: 0 3%;
-
-    &-input {
-      display: flex;
-      align-items: center;
-      padding: 8.5px 0.8rem;
-      border: 1px solid $border-color;
-      border-radius: 5px;
-      height: inherit;
-      margin-right: 2rem;
-      flex: 1;
-    }
-    &-btn {
-      height: inherit;
-      .btn-add {
-        display: flex;
-        align-items: center;
-        color: $white;
-      }
-    }
+  .library__btn-user {
+    font-size: inherit;
   }
 
   .steps {
@@ -100,30 +73,6 @@
     }
     .MuiStepIcon-root.MuiStepIcon-active {
       border-color: $secondary-color;
-    }
-  }
-}
-
-@media screen and (max-width: $mock) {
-  .template__row {
-    flex-direction: column;
-
-    &>div:first-child,
-    &>div:last-child {
-      width: 100%;
-    }
-  }
-
-  .template__items {
-    max-height: 38rem;
-  }
-}
-@media screen and (max-width: 1010px) {
-  .template__block {
-    flex-direction: column;
-
-    .library__search-box__container {
-      width: 80%;
     }
   }
 }
