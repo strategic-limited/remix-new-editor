@@ -14,7 +14,7 @@ const AddFolderModal = memo(({ handleClose, options }) => {
   const [disabledButton, setDisabledButton] = useState(true);
 
   useEffect(() => {
-    if (item.title) {
+    if (item !== undefined) {
       setFolderName(item.title);
     }
   }, [item]);
