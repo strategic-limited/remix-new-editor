@@ -1695,9 +1695,9 @@ export default class ProjectStore extends BaseStore {
     });
 
   @action
-  updateFolder = (folderName) => this.request(
-    '/api/users/me/folders', {
-      method: 'POST',
+  updateFolder = (id, folderName) => this.request(
+    `/api/users/me/folders/${id}`, {
+      method: 'PATCH',
       headers: {
         'on-behalf': this.currentUser.id,
       },
@@ -1705,13 +1705,12 @@ export default class ProjectStore extends BaseStore {
     });
 
   @action
-  deleteFolder = (folderName) => this.request(
-    '/api/users/me/folders', {
+  deleteFolder = (id) => this.request(
+    `/api/users/me/folders/${id}`, {
       method: 'DELETE',
       headers: {
         'on-behalf': this.currentUser.id,
       },
-      body: { title: folderName },
     });
 
   @action

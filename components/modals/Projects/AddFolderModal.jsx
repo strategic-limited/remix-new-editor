@@ -33,8 +33,12 @@ const AddFolderModal = memo(({ handleClose, options }) => {
   const onCreateFolder = async () => {
     if (folderName) {
       if (item) {
-        const response = await updateFolder(folderName);
-        console.log(response);
+        const response = await updateFolder(item._id, folderName);
+        if (response._id) {
+          showSuccess(`Folder "${item.title}" is successfully renamed to "${response.title}"!`);
+        } else {
+          showError(`Error: ${response}`);
+        }
       } else {
         const response = await createFolder(folderName);
         if (response._id) {
@@ -44,8 +48,8 @@ const AddFolderModal = memo(({ handleClose, options }) => {
         }
       }
       handleClose();
+      isFolderCreated(true);
     }
-    isFolderCreated(true);
   };
 
   return (
@@ -79,6 +83,7 @@ AddFolderModal.propTypes = {
   options: PropTypes.shape({
     isFolderCreated: PropTypes.func,
     item: PropTypes.shape({
+      _id: PropTypes.string.isRequired,
       title: PropTypes.string.isRequired,
     }),
   }).isRequired,
