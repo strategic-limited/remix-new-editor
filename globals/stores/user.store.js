@@ -39,12 +39,12 @@ export default class UserStore {
   };
 
   @action
-  changePassword = async (password) => {
+  changePassword = async (password, currentPassword) => {
     // todo check current password
     try {
       await this.selfRequest('/auth/v2/enable-passwords', {
         method: 'POST',
-        body: { password },
+        body: { password, currentPassword },
         headers: {
           'on-behalf': this.currentUser.id,
         },

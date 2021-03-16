@@ -31,12 +31,12 @@ const Account = observer(() => {
     }
   };
 
-  const onChangePassword = (password) => {
-    // try {
-    //   userStore.changePassword(password);
-    // } catch (e) {
-    //   console.error(e);
-    // }
+  const onChangePassword = (password, currentPassword) => {
+    try {
+      userStore.changePassword(password, currentPassword);
+    } catch (e) {
+      console.error(e);
+    }
   };
 
   return (
