@@ -14,4 +14,27 @@
       height: 16px;
     }
   }
+
+  &__hover-icon {
+    cursor: pointer;
+    margin-left: 0.25rem;
+
+    &:hover {
+      svg path {
+        stroke: $secondary-color;
+      }
+    }
+
+    svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  &__icons-box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-left: 1rem;
+  }
 }

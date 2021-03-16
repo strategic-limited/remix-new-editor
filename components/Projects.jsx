@@ -3,8 +3,14 @@ import { observer } from 'mobx-react';
 import classnames from 'classnames';
 
 import { initialState as listInitialState, reducer as listReducer } from '../lib/utils/reducers/listReducer';
+
 import { ACTION_TYPES } from '../lib/constants/reducers/listReducer';
+import { ADD_FOLDER_MODAL } from '../lib/constants/modals';
+import { showConfirmation } from '../lib/services/alertService';
+
 import useUserStore from './hooks/useUserStore';
+import useModalStore from './hooks/useModalStore';
+import useProjectStore from './hooks/useProjectStore';
 
 import ProjectsPreview from './common/libraryElements/ProjectsPreview';
 import List from './common/gallery/List';
@@ -13,6 +19,8 @@ import Folder from './common/libraryElements/Folder';
 
 const Projects = observer(() => {
   const { hasPermissions } = useUserStore();
+  const { openModal } = useModalStore();
+  const { deleteFolder } = useProjectStore();
 
   const [list, dispatchList] = React.useReducer(listReducer, listInitialState);
   const [foldersList, dispatchFoldersList] = React.useReducer(listReducer, listInitialState);
@@ -24,6 +32,10 @@ const Projects = observer(() => {
     });
   }, []);
 
+  useEffect(() => {
+    updateFolders();
+  }, []);
+
   const selectFolder = useCallback((item) => {
     dispatchFoldersList({
       type: ACTION_TYPES.SET_ACTIVE_ITEM,
@@ -31,11 +43,28 @@ const Projects = observer(() => {
     });
     dispatchList({
       type: ACTION_TYPES.UPDATE_FILTER,
-      value: { key: 'folders', v: item && item._id },
+      value: { key: 'folder', v: item && item.title },
     });
   }, [list.filter]);
 
-  useEffect(() => {
+  const onEditFolder = (item) => {
+    openModal(ADD_FOLDER_MODAL, { item });
+  };
+
+  const onDeleteFolder = async (item) => {
+    const response = await showConfirmation(
+      'Are you sure you want to delete the folder? All projects herein will be deleted as well.',
+      `Delete "${item.title}" folder`,
+    );
+
+    if (response) {
+      const deleteResponse = await deleteFolder(item.title);
+      console.log(deleteResponse);
+      updateFolders();
+    }
+  };
+
+  const updateFolders = () => {
     dispatchFoldersList({
       type: ACTION_TYPES.SET_INITIAL,
       value: {
@@ -45,13 +74,25 @@ const Projects = observer(() => {
             onClick={(item) => {
               selectFolder(item);
             }}
+            onDelete={(item) => {
+              onDeleteFolder(item);
+            }}
+            onEdit={(item) => {
+              onEditFolder(item);
+            }}
             {...props}
           />
         ),
         perPage: 25,
       },
     });
-  }, []);
+  };
+
+  const onFolderCreated = (isCreated) => {
+    if (isCreated) {
+      updateFolders();
+    }
+  };
 
   return (
     <div className={classnames('projects', { 'dark-theme': hasPermissions })}>
@@ -60,6 +101,7 @@ const Projects = observer(() => {
         dispatchList={dispatchFoldersList}
         select={selectFolder}
         className="categories"
+        isFolderCreated={onFolderCreated}
       />
       <div className="list">
         <List

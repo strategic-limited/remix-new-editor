@@ -6,11 +6,18 @@ import { showError, showSuccess } from '../../../lib/services/alertService';
 
 import folderIcon from '../../../public/static/svgImages/projects/modal-folder-icon.svg';
 
-const AddFolderModal = memo(({ handleClose }) => {
-  const { createFolder } = useProjectStore();
+const AddFolderModal = memo(({ handleClose, options }) => {
+  const { createFolder, updateFolder } = useProjectStore();
+  const { isFolderCreated, item } = options;
 
-  const [folderName, setFolderName] = useState();
+  const [folderName, setFolderName] = useState('');
   const [disabledButton, setDisabledButton] = useState(true);
+
+  useEffect(() => {
+    if (item.title) {
+      setFolderName(item.title);
+    }
+  }, [item]);
 
   useEffect(() => {
     if (folderName !== undefined) {
@@ -25,14 +32,20 @@ const AddFolderModal = memo(({ handleClose }) => {
 
   const onCreateFolder = async () => {
     if (folderName) {
-      const response = await createFolder(folderName);
-      if (response._id) {
-        showSuccess(`Folder "${response.title}" is successfully created!`);
+      if (item) {
+        const response = await updateFolder(folderName);
+        console.log(response);
       } else {
-        showError(`Error: ${response}`);
+        const response = await createFolder(folderName);
+        if (response._id) {
+          showSuccess(`Folder "${response.title}" is successfully created!`);
+        } else {
+          showError(`Error: ${response}`);
+        }
       }
       handleClose();
     }
+    isFolderCreated(true);
   };
 
   return (
@@ -63,6 +76,12 @@ const AddFolderModal = memo(({ handleClose }) => {
 
 AddFolderModal.propTypes = {
   handleClose: PropTypes.func.isRequired,
+  options: PropTypes.shape({
+    isFolderCreated: PropTypes.func,
+    item: PropTypes.shape({
+      title: PropTypes.string.isRequired,
+    }),
+  }).isRequired,
 };
 
 export default AddFolderModal;

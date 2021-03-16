@@ -35,6 +35,10 @@ $titleHeight: 9vh;
           color: $secondary-color;
         }
       }
+
+      .width-auto {
+        width: auto !important;
+      }
     }
     &-header {
       @extend .flex-center;

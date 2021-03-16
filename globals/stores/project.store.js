@@ -1695,6 +1695,26 @@ export default class ProjectStore extends BaseStore {
     });
 
   @action
+  updateFolder = (folderName) => this.request(
+    '/api/users/me/folders', {
+      method: 'POST',
+      headers: {
+        'on-behalf': this.currentUser.id,
+      },
+      body: { title: folderName },
+    });
+
+  @action
+  deleteFolder = (folderName) => this.request(
+    '/api/users/me/folders', {
+      method: 'DELETE',
+      headers: {
+        'on-behalf': this.currentUser.id,
+      },
+      body: { title: folderName },
+    });
+
+  @action
   invalidateFbCache = (url) => this.request(
     '/api/makes/update-fb-cache', {
       method: 'POST',
