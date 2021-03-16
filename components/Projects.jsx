@@ -71,15 +71,9 @@ const Projects = observer(() => {
         path: '/api/users/me/folders',
         content: (props) => (
           <Folder
-            onClick={(item) => {
-              selectFolder(item);
-            }}
-            onDelete={(item) => {
-              onDeleteFolder(item);
-            }}
-            onEdit={(item) => {
-              onEditFolder(item);
-            }}
+            onClick={selectFolder}
+            onDelete={onDeleteFolder}
+            onEdit={onEditFolder}
             {...props}
           />
         ),
