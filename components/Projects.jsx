@@ -48,7 +48,7 @@ const Projects = observer(() => {
   }, [list.filter]);
 
   const onEditFolder = (item) => {
-    openModal(ADD_FOLDER_MODAL, { item, isFolderCreated: onFolderCreated });
+    openModal(ADD_FOLDER_MODAL, { item, onFolderCreated });
   };
 
   const onDeleteFolder = async (item) => {
@@ -95,7 +95,7 @@ const Projects = observer(() => {
         dispatchList={dispatchFoldersList}
         select={selectFolder}
         className="categories"
-        isFolderCreated={onFolderCreated}
+        onFolderCreated={onFolderCreated}
       />
       <div className="list">
         <List

@@ -8,7 +8,7 @@ import folderIcon from '../../../public/static/svgImages/projects/modal-folder-i
 
 const AddFolderModal = memo(({ handleClose, options }) => {
   const { createFolder, updateFolder } = useProjectStore();
-  const { isFolderCreated, item } = options;
+  const { onFolderCreated, item } = options;
 
   const [folderName, setFolderName] = useState('');
   const [disabledButton, setDisabledButton] = useState(true);
@@ -48,7 +48,7 @@ const AddFolderModal = memo(({ handleClose, options }) => {
         }
       }
       handleClose();
-      isFolderCreated(true);
+      onFolderCreated(true);
     }
   };
 
@@ -67,6 +67,7 @@ const AddFolderModal = memo(({ handleClose, options }) => {
             type="text"
             value={folderName}
             onChange={onChangeFolderName}
+            maxLength={22}
           />
           <div className="add-folder-modal__content-data__buttons-box">
             <button disabled={disabledButton} onClick={onCreateFolder}>OK</button>
@@ -81,7 +82,7 @@ const AddFolderModal = memo(({ handleClose, options }) => {
 AddFolderModal.propTypes = {
   handleClose: PropTypes.func.isRequired,
   options: PropTypes.shape({
-    isFolderCreated: PropTypes.func,
+    onFolderCreated: PropTypes.func,
     item: PropTypes.shape({
       _id: PropTypes.string.isRequired,
       title: PropTypes.string.isRequired,
