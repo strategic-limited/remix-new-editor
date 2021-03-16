@@ -13,6 +13,7 @@ import { initialState as listInitialState, reducer as listReducer } from '../../
 import { JSON_TRANSITION_TABS } from '../../../../lib/constants/jsonTransition';
 import { ACTION_TYPES } from '../../../../lib/constants/reducers/listReducer';
 import { makeTypes } from '../../../../lib/constants/makes';
+import useMultiselectTemplateStore from '../../../hooks/useMultiselectTemplateStore';
 
 const PER_PAGE = 15;
 
@@ -21,6 +22,10 @@ const Overlays = observer(() => {
   const [searchedOverlays, setSearchedOverlays] = useState(overlaysList);
 
   const { setPreviewData } = usePresetStore();
+
+  const {
+    addOverlay,
+  } = useMultiselectTemplateStore();
 
   useEffect(() => {
     dispatchOverlaysList({
@@ -37,9 +42,7 @@ const Overlays = observer(() => {
               overlay={item}
               activeItem={item}
               preview={thumbnail}
-              onClick={() => {
-                // TODO: Add logic for select preview
-              }}
+              onClick={addOverlay}
             />
           );
         },

@@ -9,12 +9,18 @@ import { ACTION_TYPES } from '../../../lib/constants/reducers/listReducer';
 import { TEMPLATES_SEGMENTS } from '../../../lib/constants/templateSegments';
 import List from '../../common/gallery/List';
 import NicheScript from './NicheScript';
+import useMultiselectTemplateStore from '../../hooks/useMultiselectTemplateStore';
 
 // todo update it, Pagination does not work here.
 
 const NicheScriptsModalContent = observer(() => {
   const [list, dispatchList] = React.useReducer(listReducer, listInitialState);
   // todo add search
+
+  const {
+    addNicheScript,
+  } = useMultiselectTemplateStore();
+
   useEffect(() => dispatchList({
     type: ACTION_TYPES.SET_INITIAL,
     value: {
@@ -23,9 +29,7 @@ const NicheScriptsModalContent = observer(() => {
       // todo update preview
       content: (props) => (
         <NicheScript
-          onClick={(item) => {
-            console.log(item);
-          }}
+          onClick={addNicheScript}
           {...props}
         />
       ),

@@ -9,6 +9,7 @@ import { DEFAULT_FONT_SIZE, DEFAULT_VIDEO_WIDTH } from '../../../lib/constants/p
 import PropTypes from '../../../lib/PropTypes';
 
 import selectIcon from '../../../public/static/images/media/icon-select.svg';
+import useMultiselectTemplateStore from '../../hooks/useMultiselectTemplateStore';
 
 const Preview = observer((
   {
@@ -18,10 +19,17 @@ const Preview = observer((
     instantStart,
     needHover,
     overlay,
+    onClick,
   }) => {
   const [fontSize, setFontSize] = React.useState(DEFAULT_FONT_SIZE);
   const wrapper = useRef(null);
   const { isPlayed, setPopcorn, playPreset, destroyPopcorn } = usePresetStore();
+
+  const {
+    selectedOverlay,
+  } = useMultiselectTemplateStore();
+
+  const selectedItem = React.useMemo(() => selectedOverlay === overlay._id, [selectedOverlay]);
 
   useEffect(() => {
     if (wrapper && activeItem) {
@@ -51,13 +59,17 @@ const Preview = observer((
   };
 
   return (
-    <div className={classnames('project-data-preview', className)} ref={wrapper} style={{ fontSize }}>
+    <div className={classnames('project-data-preview', className, { 'library__item-selected': selectedItem })} ref={wrapper} style={{ fontSize }}>
       {preview && !isPlayed && !instantStart && <img src={preview} className="project-data-preview__img" alt="preview" />}
       {instantStart ? (
         <div className="project-data-preview__unselect" />
       ) : (
         // eslint-disable-next-line jsx-a11y/mouse-events-have-key-events
         <div
+          aria-hidden="true"
+          role="button"
+          tabIndex="0"
+          onClick={() => onClick(overlay._id)}
           onMouseEnter={needHover && !isPlayed ? play : undefined}
           onMouseOut={needHover && isPlayed ? stop : undefined}
           style={{ background: needHover ? 'inherit' : null }}
