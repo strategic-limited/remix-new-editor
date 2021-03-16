@@ -1,3 +1,5 @@
+$fontSize: 0.9em;
+
 .template-generator-modal {
   width: 552px;
   height: 400px;
@@ -12,6 +14,7 @@
     min-width: 85vW;
     width: 88.5vW;
     height: 79.1vH;
+    padding: 0;
   }
   &.content {
     background-color: $light-twinlight;
@@ -119,18 +122,72 @@
 .generator-body {
   width: 100%;
   height: 100%;
-  padding: 1em;
+  position: relative;
 
+  .video-settings {
+    display: flex;
+    width: 75%;
+    justify-content: space-between;
+
+    .search {
+      width: 100%;
+    }
+  }
+
+  .search {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 23.5%;
+
+    &-title {
+      text-align: center;
+      margin: 1em auto;
+      font-size: 1.5em;
+      font-family: $font-primary;
+    }
+    &-box {
+      width: 28%;
+      padding: 8.5px 10px;
+      font-size: $fontSize;
+
+      input,
+      input::placeholder {
+        color: white;
+      }
+    }
+  }
+
+  .gradient {
+    position: fixed;
+    background: linear-gradient(180deg, rgba(35, 35, 56, 0) 0%, rgba(28,28,38, 0.8) 60.94%);
+    width: 100%;
+    height: 35%;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    pointer-events: none;
+  }
+
+  .generator-list {
+    height: 76%;
+    padding: 0 30px;
+  }
+
+  .video-list,
+  .overlays,
   .niche-scripts-list {
     @include tiny-scrollbar();
     width: 100%;
-    height: 100%;
 
     .list-items {
       padding: 0 10%;
-      column-gap: 2.5rem;
+      column-gap: 3em;
+      justify-content: center;
     }
 
+    .video__item,
+    .overlays__item,
     .niche-script {
       @include reset-button;
       color: $white;
@@ -142,9 +199,10 @@
       padding: 1.5%;
       border: 2px solid $media-library-color;
       border-radius: 14px;
-      width: 12.5%;
-      height: 18.4vh;
-      margin-bottom: 1.5rem;
+      width: 11%;
+      height: 19.4vh;
+      margin-bottom: 2em;
+      position: relative;
 
       &__button {
         @include reset-button;
@@ -154,7 +212,7 @@
         text-transform: uppercase;
         color: $white;
         padding: 0 10%;
-        word-break: break-word;
+        font-size: $fontSize;
       }
 
       &__title {
@@ -162,10 +220,11 @@
         justify-content: center;
         flex-direction: column;
         align-items: center;
+        font-size: $fontSize;
 
         &-icon {
-          width: 1.5rem;
-          margin-bottom: 1rem;
+          width: 1.5em;
+          margin-bottom: 1em;
         }
 
         span {
@@ -174,6 +233,112 @@
         }
       }
     }
+
+    .niche-script {
+      &.active {
+        background: #2A2A38;
+        border: 2px solid #2D2D3B;
+      }
+
+      &:hover {
+        border: 2px solid $secondary-color;
+        .niche-script__button {
+          border: 1px solid $secondary-color;
+        }
+      }
+    }
+  }
+
+  .video-list,
+  .overlays {
+    .list-items {
+      padding: 0 2%;
+      column-gap: 2.5em;
+    }
+
+    .video__item,
+    .overlays__item-container {
+      width: 17%;
+      margin-bottom: 2em;
+      position: relative;
+    }
+
+    .video__item {
+      padding: 0;
+      overflow: hidden;
+      box-sizing: content-box;
+      background-size: cover;
+      background-repeat: no-repeat;
+      height: auto;
+      width: 16.9% !important;
+      margin-bottom: 2em !important;
+
+      video,
+      .overlay {
+        position: absolute;
+      }
+      .overlay {
+        padding: 0;
+      }
+      .buttons-container {
+        padding: 10% 0 7% 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: center;
+
+        p {
+          text-align: center;
+        }
+
+        .video__item__button {
+          padding: 5px 10px;
+          border: 1px solid $secondary_color;
+        }
+      }
+    }
+    .overlays__item > * {
+      pointer-events: none;
+    }
+
+    .video__item,
+    .overlays__item {
+      height: inherit;
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-position: center center;
+      padding: 0;
+      margin-bottom: 0;
+      background-color: #222228;
+      border-radius: 15px;
+      border: 2px solid $media-library-color;
+      overflow: hidden;
+      width: 100%;
+
+      &:hover {
+        border: 2px solid $secondary-color;
+        background-color: #222228;
+      }
+
+      &:before {
+        content:'';
+        display: block;
+        padding-bottom: 57%;
+      }
+    }
+
+    .overlays__item-cover {
+      pointer-events: none;
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      right: 0;
+      background: rgba(23, 27, 32, 0.8);
+      border: 2px solid $produce-title;
+      border-radius: 15px;
+    }
+
   }
 }
 
@@ -184,12 +349,13 @@
   border: none;
   border-bottom: 1px solid $third-color;
   width: 100%;
-  max-width: 23rem;
-  margin: 0 auto 2rem;
+  max-width: 23em;
+  margin: 0 auto 2em;
   color: $third-color;
   font-size: $defaultFontSize;
 }
 
+.video-list,
 .generator-gallery {
   display: flex;
   flex-wrap: wrap;
@@ -284,9 +450,9 @@ button.generator-use {
   overflow: hidden;
   background: $secondary-color;
   border-radius: 15px;
-  font-size: $smallFontSize;
+  font-size: $fontSize;
   color: $white;
-  padding: 0;
+  padding: 0 30px;
 }
 
 .btn-preview {
@@ -323,6 +489,10 @@ div.generator-scripts {
 .template-generator-header {
   background: $light-twinlight;
 
+  .header-tabs__item {
+    text-transform: none;
+  }
+
   button.header-tabs__item {
     @include reset-button;
     display: flex;
@@ -354,12 +524,13 @@ div.generator-scripts {
   &__select {
     @include reset-button;
     position: absolute;
-    top: -5;
-    left: -5;
+    top: 3px;
+    left: 3px;
     background: $btn-color;
-    width: 28px;
-    height: 28px;
-    border-radius: 5px;
+    width: 25px;
+    height: 25px;
+    border-radius: 50px;
+    z-index: 1;
 
     svg {
       width: 10px;
@@ -376,19 +547,30 @@ div.generator-scripts {
   }
 }
 
-@media screen and (max-width: $xxl) {
-  .niche-script {
-    width: 15% !important;
-    height: 25vh !important;
+@media screen and (max-width: $xxl - 1) {
+  .generator-body {
+    font-size: 12px;
+  }
+}
+@media screen and (min-width: $xxl) and (max-width: $xxxs - 1) {
+  .generator-body {
+    font-size: 13px;
+  }
+}
+@media screen and (min-width: $xxxs) and (max-width: $mock - 1) {
+  .generator-body {
+    font-size: 15px;
   }
 }
 
-@media screen and (max-width: $lg) {
-  .niche-script {
-    width: 19% !important;
+@media screen and (min-width: $mock) and (max-width: $xxxl - 1)  {
+  .generator-body {
+    font-size: 21px;
   }
+}
 
-  .niche-script__button {
-    font-size: 12px;
+@media screen and (min-width: $xxxl)  {
+  .generator-body {
+    font-size: 27px;
   }
 }

@@ -1,89 +1,65 @@
-import React, { useEffect, useMemo } from 'react';
-import classnames from 'classnames';
-import SVGInline from 'react-svg-inline';
+import React, { useRef } from 'react';
 import PropTypes from 'prop-types';
-import { observer } from 'mobx-react';
 
-import deselectIcon from '../../../public/static/images/media/deselect-icon.svg';
-import selectIcon from '../../../public/static/images/media/icon-select.svg';
-import useMultiselectTemplateStore from '../../hooks/useMultiselectTemplateStore';
+const VideoTemplate = (props) => {
+  const { onSelect, item: { url, preview, title, poster }, item, className, onPreview } = props;
+  const previewContainer = useRef(null);
 
-export const VideoTemplate = observer(({ item, onToggleSelect }) => {
-  const videoProps = {};
-  if (item?.poster) {
-    videoProps.poster = item.poster;
-  }
-
-  const {
-    selectedIds,
-  } = useMultiselectTemplateStore();
-  console.log('render VideoTemplate');
-
-  useEffect(() => {
-    console.log(selectedIds);
-  }, []);
-
-  const itemWithSelect = useMemo(() => {
-    if (selectedIds.length > 0 && selectedIds.includes(item._id)) {
-      item.selected = true;
-    } else {
-      item.selected = false;
+  const togglePreview = (state) => {
+    if (previewContainer && previewContainer.current) {
+      previewContainer.current[state ? 'play' : 'pause']();
     }
-    return item;
-  }, [selectedIds.length]);
+  };
+  const isWebm = React.useMemo(() => {
+    const link = preview || url;
+    return link.includes('webm');
+  }, [preview, url]);
 
   return (
     <div
-      key={itemWithSelect._id || itemWithSelect.url}
-      className={classnames('library__item', { 'library__item-selected': itemWithSelect.selected })}
-      onClick={() => {
-      // todo function to select item
-      }}
-      aria-hidden="true"
+      className={`video-tile ${className}`}
+      style={{ backgroundImage: `url(${poster || 'https://cdn.vidcloud.io/revolution/resources/poster.png'})` }}
+      onClick={() => onSelect(item)}
+      onKeyDown={() => onSelect(item)}
       role="button"
       tabIndex="0"
     >
-      <video src={itemWithSelect.preview || itemWithSelect.url} {...videoProps}>
-        <track />
+      <video
+        className="video"
+        ref={previewContainer}
+        muted
+        preload="metadata"
+      >
+        <source src={preview || url} type={isWebm ? 'video/webm' : 'video/mp4'} />
       </video>
-      <div className="library__item-actions">
-        <span>{itemWithSelect.name || itemWithSelect.title || 'Untitled video'}</span>
-        <div className="library__item-top template__item-top">
-          <button
-            className="library__item-select"
-            onClick={(e) => onToggleSelect(e, itemWithSelect)}
-          >
-            <SVGInline
-              className="library__item-top-icon"
-              svg={itemWithSelect.selected ? deselectIcon : selectIcon}
-            />
-          </button>
-        </div>
-        <button
-          className={classnames('template__item-preview')}
-          onClick={() => {
-          // todo: add logic for preview
-          }}
+      {/* eslint-disable-next-line jsx-a11y/mouse-events-have-key-events */}
+      <div
+        className="overlay"
+        onMouseOver={() => togglePreview(true)}
+        onMouseOut={() => togglePreview(false)}
+      >
+        <div
+          className="buttons-container"
         >
-                  Preview
-        </button>
+          <p>{title}</p>
+          <button className="video__item__button" onClick={onPreview}>Preview</button>
+        </div>
       </div>
     </div>
   );
-});
+};
 
 VideoTemplate.propTypes = {
   item: PropTypes.shape({
-    _id: PropTypes.oneOfType([
-      PropTypes.string,
-      PropTypes.number,
-    ]).isRequired,
-    title: PropTypes.string,
-    url: PropTypes.string,
-    name: PropTypes.string,
-    selected: PropTypes.bool,
+    url: PropTypes.string.isRequired,
+    title: PropTypes.string.isRequired,
     preview: PropTypes.string,
     poster: PropTypes.string,
   }).isRequired,
+  onSelect: PropTypes.func.isRequired,
+  onPreview: PropTypes.func.isRequired,
+  className: PropTypes.string,
   onToggleSelect: PropTypes.func.isRequired,
 };
+
+export default React.memo(VideoTemplate);

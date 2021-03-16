@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useCallback, useEffect } from 'react';
 import { observer } from 'mobx-react';
 import SearchInput from '../../form/SearchInput';
 import {
@@ -9,17 +9,16 @@ import { ACTION_TYPES } from '../../../lib/constants/reducers/listReducer';
 import { TEMPLATES_SEGMENTS } from '../../../lib/constants/templateSegments';
 import List from '../../common/gallery/List';
 import NicheScript from './NicheScript';
-import useMultiselectTemplateStore from '../../hooks/useMultiselectTemplateStore';
-
-// todo update it, Pagination does not work here.
 
 const NicheScriptsModalContent = observer(() => {
   const [list, dispatchList] = React.useReducer(listReducer, listInitialState);
-  // todo add search
 
-  const {
-    addNicheScript,
-  } = useMultiselectTemplateStore();
+  const select = useCallback((item) => {
+    dispatchList({
+      type: ACTION_TYPES.SET_ACTIVE_ITEM,
+      value: item || null,
+    });
+  }, []);
 
   useEffect(() => dispatchList({
     type: ACTION_TYPES.SET_INITIAL,
@@ -29,11 +28,13 @@ const NicheScriptsModalContent = observer(() => {
       // todo update preview
       content: (props) => (
         <NicheScript
-          onClick={addNicheScript}
+          onClick={(item) => {
+            select(item);
+          }}
           {...props}
         />
       ),
-      perPage: 15,
+      perPage: 18,
       filter: {
         archived: { $in: [null, false] },
       },
@@ -61,16 +62,16 @@ const NicheScriptsModalContent = observer(() => {
 
   return (
     <>
-      <div className="overlays__header">
-        <h4 className="overlays__header-title">Choose your script</h4>
-        <div className="library__search-box">
+      <div className="search">
+        <h4 className="search-title">Choose your script</h4>
+        <div className="library__search-box search-box">
           <SearchInput onSearch={searchElement} />
         </div>
       </div>
       <List
         list={list}
         dispatchList={dispatchList}
-        className="niche-scripts-list"
+        className="generator-list niche-scripts-list"
       />
     </>
   );
