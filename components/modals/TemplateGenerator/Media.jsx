@@ -27,6 +27,13 @@ const Media = observer(() => {
   const [activeBtn, setActiveBtn] = useState(firstProvider);
   const { openModal } = useModalStore();
 
+  const onPreview = React.useCallback((options) => (e) => {
+    openModal(PREVIEW_MEDIA_MODAL, {
+      item: options.item, activeTab: 'VIDEO', volume: 100, mute: false, hasUse: false,
+    });
+    e.stopPropagation();
+  }, []);
+
   useEffect(() => {
     dispatch({
       type: ACTION_TYPES.SET_INITIAL,
@@ -41,14 +48,7 @@ const Media = observer(() => {
         content: (options) => (
           <VideoTemplate
             className="video__item"
-            onPreview={
-                (e) => {
-                  openModal(PREVIEW_MEDIA_MODAL, {
-                    item: options.item, activeTab: 'VIDEO', volume: 100, mute: false, hasUse: false,
-                  });
-                  e.stopPropagation();
-                }
-              }
+            onPreview={onPreview(options)}
             onSelect={() => {
               // todo implement it
             }}
