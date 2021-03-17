@@ -25,9 +25,12 @@ const NicheScript = React.memo((props) => {
   };
 
   return (
-    <button
+    <div
       className={classnames('niche-script', { active: isActive })}
       onClick={onSelectItem}
+      onKeyDown={onSelectItem}
+      role="button"
+      tabIndex={0}
     >
       { isActive && (
         <SVGInline
@@ -40,7 +43,7 @@ const NicheScript = React.memo((props) => {
         <span className="niche-script__title">{item.title}</span>
       </div>
       <button className="niche-script__button" onClick={openPreview}>Preview</button>
-    </button>
+    </div>
   );
 });
 
@@ -49,7 +52,7 @@ NicheScript.propTypes = {
     title: PropTypes.string.isRequired,
     _id: PropTypes.string.isRequired,
     project: PropTypes.shape({
-      data: PropTypes.shape({}).isRequired,
+      data: PropTypes.string.isRequired,
     }).isRequired,
   }).isRequired,
   onClick: PropTypes.func.isRequired,

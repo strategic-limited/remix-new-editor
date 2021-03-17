@@ -47,7 +47,6 @@ const SettingsHeader = ({
                 classSuffix=""
                 svg={tabs[i].icon}
                 cleanup={['title']}
-                component="button"
               />
             )}
             {tab.label}

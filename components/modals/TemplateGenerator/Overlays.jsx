@@ -1,15 +1,15 @@
 import React, { useState, useEffect, useReducer, useCallback } from 'react';
 import { observer } from 'mobx-react';
 
-import List from '../../../common/gallery/List';
-import SearchInput from '../../../form/SearchInput';
+import List from '../../common/gallery/List';
+import SearchInput from '../../form/SearchInput';
 
-import { initialState as listInitialState, reducer as listReducer } from '../../../../lib/utils/reducers/listReducer';
+import { initialState as listInitialState, reducer as listReducer } from '../../../lib/utils/reducers/listReducer';
 
-import { JSON_TRANSITION_TABS } from '../../../../lib/constants/jsonTransition';
-import { ACTION_TYPES } from '../../../../lib/constants/reducers/listReducer';
-import { makeTypes } from '../../../../lib/constants/makes';
-import PopcornPreview from '../../../common/libraryElements/PopcornPreview';
+import { JSON_TRANSITION_TABS } from '../../../lib/constants/jsonTransition';
+import { ACTION_TYPES } from '../../../lib/constants/reducers/listReducer';
+import { makeTypes } from '../../../lib/constants/makes';
+import PopcornPreview from '../../common/libraryElements/PopcornPreview';
 
 const PER_PAGE = 15;
 

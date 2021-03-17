@@ -224,17 +224,17 @@ class Layout extends Component {
                   <script src="https://js.userpilot.io/sdk/latest.js" />
                   <script dangerouslySetInnerHTML={{
                     __html: `window.userpilotSettings = {
-                  token: ${userPilotToken}
+                  token: '${userPilotToken}'
                 };`,
                   }}
                   />
                   <script dangerouslySetInnerHTML={{
                     __html: `userpilot.identify(
-                           ${this.currentUser.id},
+                           '${this.currentUser.id}',
                             {
-                              email: ${this.currentUser.email},
-                              fullName: ${this.currentUser.fullName},
-                              date: ${new Date().toLocaleString()},
+                              email: '${this.currentUser.email}',
+                              fullName: '${this.currentUser.fullName}',
+                              date: '${new Date().toLocaleString()}',
                               company:
                                {
                                  id: 'Revolution_Editor',
@@ -245,9 +245,9 @@ class Layout extends Component {
                   />
                   <script dangerouslySetInnerHTML={{
                     __html: `userpilot.track("Layout Revolution Editor", {
-                            email: ${this.currentUser.email},
-                            fullName: ${this.currentUser.fullName},
-                            date: ${new Date().toLocaleString()},
+                            email: '${this.currentUser.email}',
+                            fullName: '${this.currentUser.fullName}',
+                            date: '${new Date().toLocaleString()}',
                     });`,
                   }}
                   />

@@ -124,6 +124,16 @@ $fontSize: 0.9em;
   height: 100%;
   position: relative;
 
+  .video-settings {
+    display: flex;
+    width: 75%;
+    justify-content: space-between;
+
+    .search {
+      width: 100%;
+    }
+  }
+
   .search {
     display: flex;
     flex-direction: column;
@@ -142,6 +152,7 @@ $fontSize: 0.9em;
       padding: 8.5px 10px;
       font-size: $fontSize;
 
+      input,
       input::placeholder {
         color: white;
       }
@@ -164,6 +175,7 @@ $fontSize: 0.9em;
     padding: 0 30px;
   }
 
+  .video-list,
   .overlays,
   .niche-scripts-list {
     @include tiny-scrollbar();
@@ -175,6 +187,7 @@ $fontSize: 0.9em;
       justify-content: center;
     }
 
+    .video__item,
     .overlays__item,
     .niche-script {
       @include reset-button;
@@ -227,25 +240,69 @@ $fontSize: 0.9em;
         background: #2A2A38;
         border: 2px solid #2D2D3B;
       }
+
+      &:hover {
+        border: 2px solid $secondary-color;
+        .niche-script__button {
+          border: 1px solid $secondary-color;
+        }
+      }
     }
   }
 
+  .video-list,
   .overlays {
     .list-items {
       padding: 0 2%;
-      column-gap: 3.5em;
+      column-gap: 2.5em;
     }
 
+    .video__item,
     .overlays__item-container {
-      width: 16%;
+      width: 17%;
       margin-bottom: 2em;
       position: relative;
     }
 
+    .video__item {
+      padding: 0;
+      overflow: hidden;
+      box-sizing: content-box;
+      background-size: cover;
+      background-repeat: no-repeat;
+      height: auto;
+      width: 16.9% !important;
+      margin-bottom: 2em !important;
+
+      video,
+      .overlay {
+        position: absolute;
+      }
+      .overlay {
+        padding: 0;
+      }
+      .buttons-container {
+        padding: 10% 0 7% 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: center;
+
+        p {
+          text-align: center;
+        }
+
+        .video__item__button {
+          padding: 5px 10px;
+          border: 1px solid $secondary_color;
+        }
+      }
+    }
     .overlays__item > * {
       pointer-events: none;
     }
 
+    .video__item,
     .overlays__item {
       height: inherit;
       background-repeat: no-repeat;
@@ -299,6 +356,7 @@ $fontSize: 0.9em;
   font-size: $defaultFontSize;
 }
 
+.video-list,
 .generator-gallery {
   display: flex;
   flex-wrap: wrap;

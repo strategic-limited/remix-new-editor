@@ -16,7 +16,7 @@ const Content = ({
     {items && items.length ? (
       <Fragment>
         {items.map((item) => (
-          <Element item={item} key={item._id} activeItem={activeItem} />
+          <Element item={item} key={item._id + new Date()} activeItem={activeItem} />
         ))}
       </Fragment>
     ) : null}
