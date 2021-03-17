@@ -5,7 +5,7 @@ import classnames from 'classnames';
 import { initialState as listInitialState, reducer as listReducer } from '../lib/utils/reducers/listReducer';
 
 import { ACTION_TYPES } from '../lib/constants/reducers/listReducer';
-import { ADD_FOLDER_MODAL } from '../lib/constants/modals';
+import { FOLDER_MODAL } from '../lib/constants/modals';
 import { showSuccess, showConfirmation } from '../lib/services/alertService';
 
 import useUserStore from './hooks/useUserStore';
@@ -43,12 +43,12 @@ const Projects = observer(() => {
     });
     dispatchList({
       type: ACTION_TYPES.UPDATE_FILTER,
-      value: { key: 'folder', v: item && item.title },
+      value: { key: 'folder', v: item && item._id },
     });
   }, [list.filter]);
 
   const onEditFolder = (item) => {
-    openModal(ADD_FOLDER_MODAL, { item, onFolderCreated });
+    openModal(FOLDER_MODAL, { item, onFolderCreated });
   };
 
   const onDeleteFolder = async (item) => {
@@ -58,7 +58,7 @@ const Projects = observer(() => {
     );
 
     if (response) {
-      deleteFolder(item._id);
+      await deleteFolder(item._id);
       updateFolders();
       showSuccess(`Folder "${item.title}" is successfully deleted!`);
     }

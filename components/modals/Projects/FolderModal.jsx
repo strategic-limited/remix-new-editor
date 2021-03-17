@@ -6,23 +6,15 @@ import { showError, showSuccess } from '../../../lib/services/alertService';
 
 import folderIcon from '../../../public/static/svgImages/projects/modal-folder-icon.svg';
 
-const AddFolderModal = memo(({ handleClose, options }) => {
+const FolderModal = memo(({ handleClose, options }) => {
   const { createFolder, updateFolder } = useProjectStore();
   const { onFolderCreated, item } = options;
 
-  const [folderName, setFolderName] = useState('');
+  const [folderName, setFolderName] = useState(item?.title || '');
   const [disabledButton, setDisabledButton] = useState(true);
 
   useEffect(() => {
-    if (item !== undefined) {
-      setFolderName(item.title);
-    }
-  }, [item]);
-
-  useEffect(() => {
-    if (folderName !== undefined) {
-      setDisabledButton(folderName === '');
-    }
+    setDisabledButton(folderName === '');
   }, [folderName]);
 
   const onChangeFolderName = ({ target }) => {
@@ -33,22 +25,23 @@ const AddFolderModal = memo(({ handleClose, options }) => {
   const onCreateFolder = async () => {
     if (folderName) {
       if (item) {
-        const response = await updateFolder(item._id, folderName);
-        if (response._id) {
+        try {
+          const response = await updateFolder(item._id, folderName);
           showSuccess(`Folder "${item.title}" is successfully renamed to "${response.title}"!`);
-        } else {
-          showError(`Error: ${response}`);
+        } catch (e) {
+          showError(`Error: ${e.toString()}`);
         }
       } else {
-        const response = await createFolder(folderName);
-        if (response._id) {
+        try {
+          const response = await createFolder(folderName);
           showSuccess(`Folder "${response.title}" is successfully created!`);
-        } else {
-          showError(`Error: ${response}`);
+        } catch (e) {
+          showError(`Error: ${e.toString}`);
         }
       }
-      handleClose();
+
       onFolderCreated(true);
+      handleClose();
     }
   };
 
@@ -79,7 +72,7 @@ const AddFolderModal = memo(({ handleClose, options }) => {
   );
 });
 
-AddFolderModal.propTypes = {
+FolderModal.propTypes = {
   handleClose: PropTypes.func.isRequired,
   options: PropTypes.shape({
     onFolderCreated: PropTypes.func,
@@ -90,4 +83,4 @@ AddFolderModal.propTypes = {
   }).isRequired,
 };
 
-export default AddFolderModal;
+export default FolderModal;

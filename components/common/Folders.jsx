@@ -6,7 +6,7 @@ import List from './gallery/List';
 
 import PropTypes from '../../lib/PropTypes';
 import ListPropType from '../../lib/prop-types/ListPropType';
-import { ADD_FOLDER_MODAL } from '../../lib/constants/modals';
+import { FOLDER_MODAL } from '../../lib/constants/modals';
 
 import useModalStore from '../hooks/useModalStore';
 
@@ -20,7 +20,7 @@ const Folders = React.memo(({ list, dispatchList, select, className, onFolderCre
   }
 
   const openCreatingFolderModal = () => {
-    openModal(ADD_FOLDER_MODAL, { onFolderCreated });
+    openModal(FOLDER_MODAL, { onFolderCreated });
   };
 
   return (
@@ -57,7 +57,7 @@ const Folders = React.memo(({ list, dispatchList, select, className, onFolderCre
 });
 
 Folders.propTypes = {
-  list: ListPropType,
+  list: ListPropType.isRequired,
   className: PropTypes.string,
   select: PropTypes.func.isRequired,
   dispatchList: PropTypes.func.isRequired,
