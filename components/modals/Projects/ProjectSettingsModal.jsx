@@ -63,8 +63,6 @@ const ProjectSettingsModal = memo(({ handleClose, options }) => {
         <div className="project-settings-modal__content-data">
           <span>Add To Folder</span>
           <select onChange={onSelectFolder}>
-            <option value="IDASDASD">Test</option>
-            <option value="flzosid">Hi</option>
             {foldersList.items && foldersList.items.map((folder) => (
               <option key={folder._id} value={folder._id}>{folder.title}</option>
             ))}
