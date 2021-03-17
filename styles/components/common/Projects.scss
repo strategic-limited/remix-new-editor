@@ -37,6 +37,20 @@ $leftSideWidth: 162px;
     opacity: 0;
     transition: 0.3s opacity;
 
+    &__edit-icon {
+      position: absolute;
+      width: 12px;
+      top: 0;
+      right: 4%;
+      cursor: pointer;
+
+      &:hover {
+        svg path {
+          fill: $secondary-color;
+        }
+      }
+    }
+
     button {
       @include reset-button;
       height: 1.5rem;

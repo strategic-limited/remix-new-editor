@@ -1887,6 +1887,29 @@ export default class ProjectStore extends BaseStore {
   };
 
   @action
+  setProjectFolder = (id, folderId) => this.request(
+    `/api/makes/${id}`, {
+      method: 'PATCH',
+      headers: {
+        'on-behalf': this.currentUser.id,
+      },
+      body: {
+        folder: folderId,
+      },
+    },
+  );
+
+  @action
+  deleteProject = (id) => this.request(
+    `/api/makes/${id}`, {
+      method: 'DELETE',
+      headers: {
+        'on-behalf': this.currentUser.id,
+      },
+    },
+  );
+
+  @action
   setLayerStyle = (layerId, style) => {
     const { name, value } = style;
 
