@@ -279,6 +279,21 @@ $fontSize: 0.9em;
       }
       .overlay {
         padding: 0;
+        &.active {
+          opacity: 1 !important;
+          .buttons-container {
+            button {
+              opacity: 0;
+            }
+          }
+          &:hover {
+            .buttons-container {
+              button {
+                opacity: 1;
+              }
+            }
+          }
+        }
       }
       .buttons-container {
         padding: 10% 0 7% 0;
@@ -295,6 +310,9 @@ $fontSize: 0.9em;
           padding: 5px 10px;
           border: 1px solid $secondary_color;
         }
+      }
+      &.active {
+        border: 2px solid $produce-title;
       }
     }
     .overlays__item > * {
@@ -530,7 +548,7 @@ div.generator-scripts {
     width: 25px;
     height: 25px;
     border-radius: 50px;
-    z-index: 1;
+    z-index: 2;
 
     svg {
       width: 10px;

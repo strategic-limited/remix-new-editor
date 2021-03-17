@@ -58,7 +58,9 @@ const PopcornPreview = observer((
   };
 
   const onPlay = () => {
-    play();
+    if (hovered) {
+      play();
+    }
   };
 
   return (
