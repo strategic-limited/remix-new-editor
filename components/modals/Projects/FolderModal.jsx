@@ -40,7 +40,7 @@ const FolderModal = memo(({ handleClose, options }) => {
         }
       }
 
-      onFolderCreated(true);
+      onFolderCreated();
       handleClose();
     }
   };

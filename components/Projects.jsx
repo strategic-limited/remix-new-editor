@@ -36,6 +36,12 @@ const Projects = observer(() => {
     updateFolders();
   }, []);
 
+  useEffect(() => {
+    if (!foldersList.activeItem) {
+      selectFolder();
+    }
+  }, [foldersList.activeItem]);
+
   const selectFolder = useCallback((item) => {
     dispatchFoldersList({
       type: ACTION_TYPES.SET_ACTIVE_ITEM,
@@ -48,7 +54,7 @@ const Projects = observer(() => {
   }, [list.filter]);
 
   const onEditFolder = (item) => {
-    openModal(FOLDER_MODAL, { item, onFolderCreated });
+    openModal(FOLDER_MODAL, { item, onFolderCreated: updateFolders });
   };
 
   const onDeleteFolder = async (item) => {
@@ -82,12 +88,6 @@ const Projects = observer(() => {
     });
   };
 
-  const onFolderCreated = (isCreated) => {
-    if (isCreated) {
-      updateFolders();
-    }
-  };
-
   return (
     <div className={classnames('projects', { 'dark-theme': hasPermissions })}>
       <Folders
@@ -95,7 +95,7 @@ const Projects = observer(() => {
         dispatchList={dispatchFoldersList}
         select={selectFolder}
         className="categories"
-        onFolderCreated={onFolderCreated}
+        onFolderCreated={updateFolders}
       />
       <div className="list">
         <List
