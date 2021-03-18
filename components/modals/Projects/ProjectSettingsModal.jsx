@@ -1,8 +1,10 @@
-import React, { Fragment, memo, useReducer, useEffect } from 'react';
+import React, { memo, useReducer, useEffect } from 'react';
 import SVGInline from 'react-svg-inline';
 import PropTypes from '../../../lib/PropTypes';
 
-import useProjectStore from '../../hooks/useProjectStore';
+import useBaseStore from '../../hooks/useBaseStore';
+
+import List from '../../common/gallery/List';
 
 import { initialState as listInitialState, reducer as listReducer } from '../../../lib/utils/reducers/listReducer';
 import { ACTION_TYPES } from '../../../lib/constants/reducers/listReducer';
@@ -12,9 +14,9 @@ import projectSettingsIcon from '../../../public/static/svgImages/projects/proje
 import deleteProjectIcon from '../../../public/static/svgImages/projects/delete-project-icon.svg';
 
 const ProjectSettingsModal = memo(({ handleClose, options }) => {
-  const { item } = options;
+  const { item, updateItem, updateList } = options;
 
-  const { deleteProject, setProjectFolder } = useProjectStore();
+  const { sendRequest } = useBaseStore();
 
   const [foldersList, dispatchFoldersList] = useReducer(listReducer, listInitialState);
 
@@ -22,6 +24,15 @@ const ProjectSettingsModal = memo(({ handleClose, options }) => {
     dispatchFoldersList({
       type: ACTION_TYPES.SET_INITIAL,
       value: {
+        // eslint-disable-next-line react/prop-types
+        content: ({ item: folderItem }) => (
+          <option
+            selected={item.folder === folderItem._id}
+            value={folderItem._id}
+          >
+            {folderItem.title}
+          </option>
+        ),
         path: '/api/users/me/folders',
         perPage: 25,
       },
@@ -31,7 +42,14 @@ const ProjectSettingsModal = memo(({ handleClose, options }) => {
   const onSelectFolder = async ({ target }) => {
     const { value } = target;
     try {
-      await setProjectFolder(item._id, value);
+      await sendRequest(
+        'PATCH',
+        `/api/makes/${item._id}`,
+        true,
+        { folder: value },
+      );
+      item.folder = value;
+      updateItem(item);
       showSuccess('Folder is successfully set!');
     } catch (e) {
       showError(e.message);
@@ -40,11 +58,15 @@ const ProjectSettingsModal = memo(({ handleClose, options }) => {
 
   const onDeleteProject = async () => {
     try {
-      const response = await showConfirmation('Are you sure you want to delete the project?');
+      const response = await showConfirmation('Are you sure you want to archive the project?');
       if (response) {
-        await deleteProject(item._id);
-        showSuccess('Project is successfully deleted!');
+        await sendRequest(
+          'PATCH',
+          `/api/makes/${item._id}/archive`,
+        );
+        updateList();
         handleClose();
+        showSuccess('Project is successfully archived!');
       }
     } catch (e) {
       showError(e.message);
@@ -52,39 +74,39 @@ const ProjectSettingsModal = memo(({ handleClose, options }) => {
   };
 
   return (
-    <Fragment>
-      <div className="project-settings-modal__content">
-        <div className="project-settings-modal__content-icon">
-          <SVGInline
-            className="project-settings-modal-icon"
-            svg={projectSettingsIcon}
-          />
-        </div>
-        <div className="project-settings-modal__content-data">
-          <span>Add To Folder</span>
-          <select onChange={onSelectFolder}>
-            {foldersList.items && foldersList.items.map((folder) => (
-              <option key={folder._id} value={folder._id}>{folder.title}</option>
-            ))}
-          </select>
-          <div className="project-settings-modal__content-data__buttons-box">
-            <button onClick={onDeleteProject}>
-              <SVGInline svg={deleteProjectIcon} />
-              Delete
-            </button>
-          </div>
+    <div className="project-settings-modal__content">
+      <div className="project-settings-modal__content-icon">
+        <SVGInline
+          className="project-settings-modal-icon"
+          svg={projectSettingsIcon}
+        />
+      </div>
+      <div className="project-settings-modal__content-data">
+        <span>Add To Folder</span>
+        <select onChange={onSelectFolder}>
+          <option selected disabled>Select your folder...</option>
+          <List withoutParent list={foldersList} dispatchList={dispatchFoldersList} />
+        </select>
+        <div className="project-settings-modal__content-data__buttons-box">
+          <button onClick={onDeleteProject}>
+            <SVGInline svg={deleteProjectIcon} />
+            Archive
+          </button>
         </div>
       </div>
-    </Fragment>
+    </div>
   );
 });
 
 ProjectSettingsModal.propTypes = {
   handleClose: PropTypes.func,
   options: PropTypes.shape({
+    updateItem: PropTypes.func,
+    updateList: PropTypes.func,
     item: PropTypes.arrayOf(PropTypes.shape({
       _id: PropTypes.string.isRequired,
       title: PropTypes.string.isRequired,
+      folder: PropTypes.string.isRequired,
     })).isRequired,
   }),
 };

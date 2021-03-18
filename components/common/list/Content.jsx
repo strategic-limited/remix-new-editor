@@ -11,24 +11,45 @@ const Content = ({
   element: Element,
   className,
   activeItem,
+  withoutParent,
 }) => (
-  <div className={className}>
-    {items && items.length ? (
-      <Fragment>
-        {items.map((item) => (
-          <Element item={item} key={item._id} activeItem={activeItem} />
-        ))}
-      </Fragment>
-    ) : null}
-    {isLoading && hasMore && <LibrarySpinner />}
-    {
-      !isLoading && hasMore && (
-        <Waypoint bottomOffset="3%" onEnter={uploadNewItems}>
-          <span className="list-waypoint" />
-        </Waypoint>
-      )
-    }
-  </div>
+  withoutParent ? (
+    <>
+      {items && items.length ? (
+        <Fragment>
+          {items.map((item) => (
+            <Element item={item} key={item._id} activeItem={activeItem} />
+          ))}
+        </Fragment>
+      ) : null}
+      {isLoading && hasMore && <LibrarySpinner />}
+      {
+        !isLoading && hasMore && (
+          <Waypoint bottomOffset="3%" onEnter={uploadNewItems}>
+            <span className="list-waypoint" />
+          </Waypoint>
+        )
+      }
+    </>
+  ) : (
+    <div className={className}>
+      {items && items.length ? (
+        <Fragment>
+          {items.map((item) => (
+            <Element item={item} key={item._id} activeItem={activeItem} />
+          ))}
+        </Fragment>
+      ) : null}
+      {isLoading && hasMore && <LibrarySpinner />}
+      {
+        !isLoading && hasMore && (
+          <Waypoint bottomOffset="3%" onEnter={uploadNewItems}>
+            <span className="list-waypoint" />
+          </Waypoint>
+        )
+      }
+    </div>
+  )
 );
 
 Content.defaultProps = {
@@ -45,5 +66,6 @@ Content.propTypes = {
   element: PropTypes.func.isRequired,
   className: PropTypes.string,
   activeItem: PropTypes.string,
+  withoutParent: PropTypes.bool,
 };
 export default Content;

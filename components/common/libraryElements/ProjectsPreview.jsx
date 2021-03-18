@@ -12,7 +12,7 @@ import { TEMPLATE_PREVIEW_MODAL, PROJECT_SETTINGS_MODAL } from '../../../lib/con
 import editProjectIcon from '../../../public/static/svgImages/common/edit-project-icon.svg';
 
 const TemplatesPreview = observer((props) => {
-  const { item } = props;
+  const { item, updateItem, updateList } = props;
 
   const date = useMemo(() => (
     moment(item.createdAt).format('MM-DD-YYYY')
@@ -27,7 +27,7 @@ const TemplatesPreview = observer((props) => {
         <SVGInline
           className="projects-item-buttons__edit-icon"
           svg={editProjectIcon}
-          onClick={() => openModal(PROJECT_SETTINGS_MODAL, { item })}
+          onClick={() => openModal(PROJECT_SETTINGS_MODAL, { item, updateItem, updateList })}
         />
         <button
           className="projects-item-preview"
@@ -46,6 +46,8 @@ const TemplatesPreview = observer((props) => {
 });
 
 TemplatesPreview.propTypes = {
+  updateItem: PropTypes.func,
+  updateList: PropTypes.func,
   item: PropTypes.shape({
     thumbnail: PropTypes.string,
   }).isRequired,

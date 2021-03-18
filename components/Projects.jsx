@@ -13,12 +13,34 @@ const Projects = observer(() => {
   const { hasPermissions } = useUserStore();
 
   const [list, dispatchList] = React.useReducer(listReducer, listInitialState);
+
   useEffect(() => {
+    updateList();
+  }, []);
+
+  const updateList = () => {
     dispatchList({
       type: ACTION_TYPES.SET_INITIAL,
-      value: { path: '/api/makes', content: ProjectsPreview, perPage: 20 },
+      value: {
+        path: '/api/makes',
+        content: (props) => (
+          <ProjectsPreview
+            updateItem={updateCurrentProject}
+            updateList={updateList}
+            {...props}
+          />
+        ),
+        perPage: 20,
+      },
     });
-  }, []);
+  };
+
+  const updateCurrentProject = (item) => {
+    dispatchList({
+      type: ACTION_TYPES.UPDATE_ITEM,
+      value: item || null,
+    });
+  };
 
   return (
     <div className={classnames('projects', { 'dark-theme': hasPermissions })}>

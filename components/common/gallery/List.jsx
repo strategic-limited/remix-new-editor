@@ -20,6 +20,7 @@ const List = observer((
     dispatchList,
     className,
     contentClassName,
+    withoutParent,
   }) => {
   const { getList } = useBaseStore();
 
@@ -50,7 +51,7 @@ const List = observer((
     [list.content]);
 
   return (
-    <div className={className}>
+    withoutParent ? (
       <Content
         items={list.items}
         element={itemElement}
@@ -59,8 +60,21 @@ const List = observer((
         hasMore={list.hasMoreData}
         className={contentClassName}
         activeItem={list.activeItem}
+        withoutParent
       />
-    </div>
+    ) : (
+      <div className={className}>
+        <Content
+          items={list.items}
+          element={itemElement}
+          uploadNewItems={getItems}
+          isLoading={list.isLoading}
+          hasMore={list.hasMoreData}
+          className={contentClassName}
+          activeItem={list.activeItem}
+        />
+      </div>
+    )
   );
 });
 
@@ -69,6 +83,11 @@ List.propTypes = {
   className: PropTypes.string,
   contentClassName: PropTypes.string,
   list: ListPropType,
+  withoutParent: PropTypes.bool,
+};
+
+List.defaultProps = {
+  withoutParent: false,
 };
 
 export default List;
