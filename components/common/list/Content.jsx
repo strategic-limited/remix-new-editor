@@ -1,4 +1,5 @@
 import React, { Fragment } from 'react';
+import classnames from 'classnames';
 import { Waypoint } from 'react-waypoint';
 import PropTypes from '../../../lib/PropTypes';
 import { LibrarySpinner } from '../../media/Loader';
@@ -19,7 +20,7 @@ const Content = ({
           <Element item={item} key={item._id + new Date()} activeItem={activeItem} />
         ))}
       </Fragment>
-    ) : null}
+    ) : <span className={classnames('nothing-found', { hidden: isLoading })}>Nothing found</span>}
     {isLoading && hasMore && <LibrarySpinner />}
     {
       !isLoading && hasMore && (
