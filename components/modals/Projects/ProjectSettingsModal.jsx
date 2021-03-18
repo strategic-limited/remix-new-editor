@@ -103,11 +103,11 @@ ProjectSettingsModal.propTypes = {
   options: PropTypes.shape({
     updateItem: PropTypes.func,
     updateList: PropTypes.func,
-    item: PropTypes.arrayOf(PropTypes.shape({
+    item: PropTypes.shape({
       _id: PropTypes.string.isRequired,
       title: PropTypes.string.isRequired,
       folder: PropTypes.string.isRequired,
-    })).isRequired,
+    }).isRequired,
   }),
 };
 
