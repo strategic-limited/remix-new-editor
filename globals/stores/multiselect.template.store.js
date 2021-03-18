@@ -49,5 +49,11 @@ export default class MultiselectTemplateStore {
     }
     let sequencerElement = null;
 // update item
+    //add duration
+    // update video
+    // add overlays
+    // Pexels.duration
+    // Pixabay: duration
+    // https://github.com/caffco/get-video-duration
   };
 }
