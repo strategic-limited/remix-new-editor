@@ -1,14 +1,16 @@
 import React, { Fragment, memo, useState, useEffect } from 'react';
 import SVGInline from 'react-svg-inline';
 import PropTypes from '../../../lib/PropTypes';
-import useProjectStore from '../../hooks/useProjectStore';
+
+import useBaseStore from '../../hooks/useBaseStore';
+
 import { showError, showSuccess } from '../../../lib/services/alertService';
 
 import folderIcon from '../../../public/static/svgImages/projects/modal-folder-icon.svg';
 
 const FolderModal = memo(({ handleClose, options }) => {
-  const { createFolder, updateFolder } = useProjectStore();
-  const { onFolderCreated, item } = options;
+  const { sendRequest } = useBaseStore();
+  const { updateFolder, createFolder, item } = options;
 
   const [folderName, setFolderName] = useState(item?.title || '');
   const [disabledButton, setDisabledButton] = useState(true);
@@ -26,21 +28,31 @@ const FolderModal = memo(({ handleClose, options }) => {
     if (folderName) {
       if (item) {
         try {
-          const response = await updateFolder(item._id, folderName);
+          const response = await sendRequest(
+            'PATCH',
+            `/api/users/me/folders/${item._id}`,
+            true,
+            { title: folderName },
+          );
+          await updateFolder(response);
           showSuccess(`Folder "${item.title}" is successfully renamed to "${response.title}"!`);
         } catch (e) {
           showError(`Error: ${e.toString()}`);
         }
       } else {
         try {
-          const response = await createFolder(folderName);
+          const response = await sendRequest(
+            'POST',
+            '/api/users/me/folders',
+            true,
+            { title: folderName },
+          );
+          createFolder(response);
           showSuccess(`Folder "${response.title}" is successfully created!`);
         } catch (e) {
           showError(`Error: ${e.toString}`);
         }
       }
-
-      onFolderCreated();
       handleClose();
     }
   };
@@ -75,7 +87,8 @@ const FolderModal = memo(({ handleClose, options }) => {
 FolderModal.propTypes = {
   handleClose: PropTypes.func.isRequired,
   options: PropTypes.shape({
-    onFolderCreated: PropTypes.func,
+    updateFolder: PropTypes.func,
+    createFolder: PropTypes.func,
     item: PropTypes.shape({
       _id: PropTypes.string.isRequired,
       title: PropTypes.string.isRequired,

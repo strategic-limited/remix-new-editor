@@ -12,7 +12,8 @@ import useModalStore from '../hooks/useModalStore';
 
 import addFolderIcon from '../../public/static/svgImages/projects/add-project-icon.svg';
 
-const Folders = React.memo(({ list, dispatchList, select, className, onFolderCreated }) => {
+const Folders = React.memo((
+  { list, dispatchList, select, className, createFolder }) => {
   const { openModal } = useModalStore();
 
   if (!list.init) {
@@ -20,7 +21,7 @@ const Folders = React.memo(({ list, dispatchList, select, className, onFolderCre
   }
 
   const openCreatingFolderModal = () => {
-    openModal(FOLDER_MODAL, { onFolderCreated });
+    openModal(FOLDER_MODAL, { createFolder });
   };
 
   return (
@@ -61,7 +62,7 @@ Folders.propTypes = {
   className: PropTypes.string,
   select: PropTypes.func.isRequired,
   dispatchList: PropTypes.func.isRequired,
-  onFolderCreated: PropTypes.func.isRequired,
+  createFolder: PropTypes.func.isRequired,
 };
 
 export default Folders;

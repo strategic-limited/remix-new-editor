@@ -10,7 +10,7 @@ import { showSuccess, showConfirmation } from '../lib/services/alertService';
 
 import useUserStore from './hooks/useUserStore';
 import useModalStore from './hooks/useModalStore';
-import useProjectStore from './hooks/useProjectStore';
+import useBaseStore from './hooks/useBaseStore';
 
 import ProjectsPreview from './common/libraryElements/ProjectsPreview';
 import List from './common/gallery/List';
@@ -20,7 +20,7 @@ import Folder from './common/libraryElements/Folder';
 const Projects = observer(() => {
   const { hasPermissions } = useUserStore();
   const { openModal } = useModalStore();
-  const { deleteFolder } = useProjectStore();
+  const { sendRequest } = useBaseStore();
 
   const [list, dispatchList] = React.useReducer(listReducer, listInitialState);
   const [foldersList, dispatchFoldersList] = React.useReducer(listReducer, listInitialState);
@@ -53,10 +53,6 @@ const Projects = observer(() => {
     });
   }, [list.filter]);
 
-  const onEditFolder = (item) => {
-    openModal(FOLDER_MODAL, { item, onFolderCreated: updateFolders });
-  };
-
   const onDeleteFolder = async (item) => {
     const response = await showConfirmation(
       'Are you sure you want to delete the folder? All projects herein will be deleted as well.',
@@ -64,7 +60,10 @@ const Projects = observer(() => {
     );
 
     if (response) {
-      await deleteFolder(item._id);
+      await sendRequest(
+        'DELETE',
+        `/api/users/me/folders/${item._id}`,
+      );
       updateFolders();
       showSuccess(`Folder "${item.title}" is successfully deleted!`);
     }
@@ -88,6 +87,24 @@ const Projects = observer(() => {
     });
   };
 
+  const updateFolder = (folder) => {
+    dispatchFoldersList({
+      type: ACTION_TYPES.UPDATE_ITEM,
+      value: folder,
+    });
+  };
+
+  const createFolder = async (folder) => {
+    dispatchFoldersList({
+      type: ACTION_TYPES.ADD_ITEM,
+      value: folder,
+    });
+  };
+
+  const onEditFolder = async (item) => {
+    openModal(FOLDER_MODAL, { item, updateFolder });
+  };
+
   return (
     <div className={classnames('projects', { 'dark-theme': hasPermissions })}>
       <Folders
@@ -95,7 +112,7 @@ const Projects = observer(() => {
         dispatchList={dispatchFoldersList}
         select={selectFolder}
         className="categories"
-        onFolderCreated={updateFolders}
+        createFolder={createFolder}
       />
       <div className="list">
         <List
