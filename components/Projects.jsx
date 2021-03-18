@@ -31,6 +31,9 @@ const Projects = observer(() => {
           />
         ),
         perPage: 20,
+        filter: {
+          archived: { $in: [null, false] },
+        },
       },
     });
   };
