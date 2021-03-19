@@ -63,7 +63,7 @@ const Folders = React.memo((
         list={list}
         dispatchList={dispatchList}
         className="categories-list"
-        contentClassName="library__items"
+        contentClassName="folders-height library__items"
       />
     </div>
   );

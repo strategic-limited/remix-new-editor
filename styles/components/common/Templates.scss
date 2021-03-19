@@ -15,12 +15,17 @@ $titleHeight: 9vh;
   display: flex;
   height: calc(100vh - 6.725rem);
 
+  .folders-height {
+    max-height: 100% !important;
+  }
+
   .categories {
     width: $leftSideWidth;
     min-width: $leftSideWidth;
     color: $baseColor;
 
     &-span {
+      cursor: default !important;
       justify-content: flex-start !important;
       margin-top: 1.5rem !important;
       margin-bottom: 0.5rem !important;
@@ -32,6 +37,8 @@ $titleHeight: 9vh;
       @include tiny-scrollbar($scrollbarColor: #FFFFFF, $thumbHover:$backgroundBaseColor, $thumbColor: $backgroundBaseColor);
       max-height: $pageHeight - $titleHeight;
       margin-left: 3rem;
+      height: 75%;
+
       .category {
         line-height: 1.5rem;
         @include reset-button;
@@ -47,6 +54,9 @@ $titleHeight: 9vh;
       .width-auto {
         width: auto !important;
         white-space: nowrap;
+        max-width: 100%;
+        overflow-x: hidden;
+        text-overflow: ellipsis;
       }
     }
     &-header {
