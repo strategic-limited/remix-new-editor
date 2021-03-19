@@ -31,7 +31,6 @@ const FolderModal = memo(({ handleClose, options }) => {
           const response = await sendRequest(
             'PATCH',
             `/api/users/me/folders/${item._id}`,
-            true,
             { title: folderName },
           );
           await updateFolder(response);
@@ -44,7 +43,6 @@ const FolderModal = memo(({ handleClose, options }) => {
           const response = await sendRequest(
             'POST',
             '/api/users/me/folders',
-            true,
             { title: folderName },
           );
           createFolder(response);

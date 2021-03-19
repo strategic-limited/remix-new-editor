@@ -94,14 +94,14 @@ const Projects = observer(() => {
     });
   };
 
-  const createFolder = async (folder) => {
+  const createFolder = (folder) => {
     dispatchFoldersList({
       type: ACTION_TYPES.ADD_ITEM,
       value: folder,
     });
   };
 
-  const onEditFolder = async (item) => {
+  const onEditFolder = (item) => {
     openModal(FOLDER_MODAL, { item, updateFolder });
   };
 
