@@ -41,6 +41,8 @@ destroy = () => {
 };
 
 play = () => {
-  this.popcorn.play();
+  if (this.popcorn) {
+    this.popcorn.play();
+  }
 }
 }
