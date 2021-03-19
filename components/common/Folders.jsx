@@ -12,6 +12,8 @@ import useModalStore from '../hooks/useModalStore';
 
 import addFolderIcon from '../../public/static/svgImages/projects/add-project-icon.svg';
 
+const ARCHIVED = 'archived';
+
 const Folders = React.memo((
   { list, dispatchList, select, className, createFolder }) => {
   const { openModal } = useModalStore();
@@ -41,12 +43,22 @@ const Folders = React.memo((
         />
       </div>
       <button
-        className={classnames('categories-subheader', 'second-title',
+        className={classnames('categories-subheader', 'categories__all-projects', 'second-title',
           { 'active-category': !list.activeItem })}
         onClick={() => select()}
       >
         All projects
       </button>
+      <button
+        className={classnames('categories-subheader', 'second-title',
+          { 'active-category': list.activeItem === ARCHIVED })}
+        onClick={() => select(ARCHIVED)}
+      >
+        Archived projects
+      </button>
+      <span className="categories-span categories-subheader first-title">
+        Your folders:
+      </span>
       <List
         list={list}
         dispatchList={dispatchList}

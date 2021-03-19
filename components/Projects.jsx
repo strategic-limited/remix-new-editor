@@ -17,6 +17,8 @@ import List from './common/gallery/List';
 import Folders from './common/Folders';
 import Folder from './common/libraryElements/Folder';
 
+const ARCHIVED = 'archived';
+
 const Projects = observer(() => {
   const { hasPermissions } = useUserStore();
   const { openModal } = useModalStore();
@@ -47,10 +49,22 @@ const Projects = observer(() => {
       type: ACTION_TYPES.SET_ACTIVE_ITEM,
       value: item || null,
     });
-    dispatchList({
-      type: ACTION_TYPES.UPDATE_FILTER,
-      value: { key: 'folder', v: item && item._id },
-    });
+
+    if (item === ARCHIVED) {
+      dispatchList({
+        type: ACTION_TYPES.UPDATE_FILTER,
+        value: { key: ARCHIVED, v: { $in: true } },
+      });
+    } else {
+      dispatchList({
+        type: ACTION_TYPES.UPDATE_FILTER,
+        value: { key: ARCHIVED, v: { $in: [null, false] } },
+      });
+      dispatchList({
+        type: ACTION_TYPES.UPDATE_FILTER,
+        value: { key: 'folder', v: item && item._id },
+      });
+    }
   }, [list.filter]);
 
   const onDeleteFolder = async (item) => {
