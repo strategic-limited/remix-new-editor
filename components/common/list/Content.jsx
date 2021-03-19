@@ -1,4 +1,4 @@
-import React, { Fragment } from 'react';
+import React, { useMemo } from 'react';
 import { Waypoint } from 'react-waypoint';
 import PropTypes from '../../../lib/PropTypes';
 import { LibrarySpinner } from '../../media/Loader';
@@ -12,15 +12,15 @@ const Content = ({
   className,
   activeItem,
   withoutParent,
-}) => (
-  withoutParent ? (
+}) => {
+  const content = useMemo(() => (
     <>
       {items && items.length ? (
-        <Fragment>
+        <>
           {items.map((item) => (
             <Element item={item} key={item._id} activeItem={activeItem} />
           ))}
-        </Fragment>
+        </>
       ) : null}
       {isLoading && hasMore && <LibrarySpinner />}
       {
@@ -31,26 +31,16 @@ const Content = ({
         )
       }
     </>
-  ) : (
-    <div className={className}>
-      {items && items.length ? (
-        <Fragment>
-          {items.map((item) => (
-            <Element item={item} key={item._id} activeItem={activeItem} />
-          ))}
-        </Fragment>
-      ) : null}
-      {isLoading && hasMore && <LibrarySpinner />}
-      {
-        !isLoading && hasMore && (
-          <Waypoint bottomOffset="3%" onEnter={uploadNewItems}>
-            <span className="list-waypoint" />
-          </Waypoint>
-        )
-      }
-    </div>
-  )
-);
+  ), [items]);
+
+  return (
+    withoutParent ? content : (
+      <div className={className}>
+        {content}
+      </div>
+    )
+  );
+};
 
 Content.defaultProps = {
   className: 'list-items',

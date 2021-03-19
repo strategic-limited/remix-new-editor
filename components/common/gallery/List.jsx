@@ -50,29 +50,23 @@ const List = observer((
   const itemElement = useMemo(() => (props) => <list.content {...props} />,
     [list.content]);
 
+  const content = useMemo(() => (
+    <Content
+      items={list.items}
+      element={itemElement}
+      uploadNewItems={getItems}
+      isLoading={list.isLoading}
+      hasMore={list.hasMoreData}
+      className={contentClassName}
+      activeItem={list.activeItem}
+      withoutParent={withoutParent}
+    />
+  ), [list]);
+
   return (
-    withoutParent ? (
-      <Content
-        items={list.items}
-        element={itemElement}
-        uploadNewItems={getItems}
-        isLoading={list.isLoading}
-        hasMore={list.hasMoreData}
-        className={contentClassName}
-        activeItem={list.activeItem}
-        withoutParent
-      />
-    ) : (
+    withoutParent ? content : (
       <div className={className}>
-        <Content
-          items={list.items}
-          element={itemElement}
-          uploadNewItems={getItems}
-          isLoading={list.isLoading}
-          hasMore={list.hasMoreData}
-          className={contentClassName}
-          activeItem={list.activeItem}
-        />
+        {content}
       </div>
     )
   );

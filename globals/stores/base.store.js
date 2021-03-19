@@ -17,8 +17,8 @@ export default class BaseStore {
     this.currentUser = currentUser;
   }
 
-  sendRequest = (method, path, isBody = false, body) => {
-    if (isBody) {
+  sendRequest = (method, path, body) => {
+    if (body) {
       this.request(path, {
         method,
         headers: {

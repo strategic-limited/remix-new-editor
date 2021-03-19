@@ -45,7 +45,6 @@ const ProjectSettingsModal = memo(({ handleClose, options }) => {
       await sendRequest(
         'PATCH',
         `/api/makes/${item._id}`,
-        true,
         { folder: value },
       );
       item.folder = value;
