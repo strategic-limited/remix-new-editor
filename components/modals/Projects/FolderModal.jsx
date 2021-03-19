@@ -25,34 +25,32 @@ const FolderModal = memo(({ handleClose, options }) => {
   };
 
   const onCreateFolder = async () => {
-    if (folderName) {
-      if (item) {
-        try {
-          const response = await sendRequest(
-            'PATCH',
-            `/api/users/me/folders/${item._id}`,
-            { title: folderName },
-          );
-          await updateFolder(response);
-          showSuccess(`Folder "${item.title}" is successfully renamed to "${response.title}"!`);
-        } catch (e) {
-          showError(`Error: ${e.toString()}`);
-        }
-      } else {
-        try {
-          const response = await sendRequest(
-            'POST',
-            '/api/users/me/folders',
-            { title: folderName },
-          );
-          createFolder(response);
-          showSuccess(`Folder "${response.title}" is successfully created!`);
-        } catch (e) {
-          showError(`Error: ${e.toString}`);
-        }
+    if (item) {
+      try {
+        const response = await sendRequest(
+          'PATCH',
+          `/api/users/me/folders/${item._id}`,
+          { title: folderName },
+        );
+        await updateFolder(response);
+        showSuccess(`Folder "${item.title}" is successfully renamed to "${response.title}"!`);
+      } catch (e) {
+        showError(`Error: ${e.toString()}`);
       }
-      handleClose();
+    } else {
+      try {
+        const response = await sendRequest(
+          'POST',
+          '/api/users/me/folders',
+          { title: folderName },
+        );
+        createFolder(response);
+        showSuccess(`Folder "${response.title}" is successfully created!`);
+      } catch (e) {
+        showError(`Error: ${e.toString}`);
+      }
     }
+    handleClose();
   };
 
   return (
