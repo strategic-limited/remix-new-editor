@@ -64,6 +64,7 @@ const List = observer((
         hasMore={list.hasMoreData}
         className={contentClassName}
         activeItem={list.activeItem}
+        query={list.query}
       />
     </div>
   );
