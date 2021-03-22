@@ -68,7 +68,7 @@ const FolderModal = memo(({ handleClose, options }) => {
             type="text"
             value={folderName}
             onChange={onChangeFolderName}
-            maxLength={22}
+            maxLength={20}
           />
           <div className="add-folder-modal__content-data__buttons-box">
             <button disabled={disabledButton} onClick={onCreateFolder}>OK</button>
