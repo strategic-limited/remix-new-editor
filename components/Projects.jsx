@@ -137,7 +137,7 @@ const Projects = observer(() => {
           contentClassName="library__items"
         />
       </div>
-      <div className="library__gradient" />
+      <div className="library__gradient only-content" />
     </div>
   );
 });
