@@ -61,7 +61,7 @@ const ProjectSettingsModal = memo(({ handleClose, options }) => {
       if (response) {
         await sendRequest(
           'PATCH',
-          `/api/makes/${item._id}/archive`,
+          `/api/users/me/makes/${item._id}/archive`,
         );
         updateList();
         handleClose();

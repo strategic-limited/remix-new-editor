@@ -22,7 +22,7 @@ const Projects = observer(() => {
     dispatchList({
       type: ACTION_TYPES.SET_INITIAL,
       value: {
-        path: '/api/makes',
+        path: '/api/users/me/makes',
         content: (props) => (
           <ProjectsPreview
             updateItem={updateCurrentProject}
