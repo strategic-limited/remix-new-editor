@@ -19,7 +19,7 @@ export default class BaseStore {
 
   sendRequest = (method, path, body) => {
     if (body) {
-      this.request(path, {
+      return this.request(path, {
         method,
         headers: {
           'on-behalf': this.currentUser.id,
@@ -27,7 +27,7 @@ export default class BaseStore {
         body,
       });
     } else {
-      this.request(path, {
+      return this.request(path, {
         method,
         headers: {
           'on-behalf': this.currentUser.id,

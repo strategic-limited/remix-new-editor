@@ -57,8 +57,8 @@ const ProjectSettingsModal = memo(({ handleClose, options }) => {
 
   const onDeleteProject = async () => {
     try {
-      const response = await showConfirmation('Are you sure you want to archive the project?');
-      if (response) {
+      const confirm = await showConfirmation('Are you sure you want to archive the project?');
+      if (confirm) {
         await sendRequest(
           'PATCH',
           `/api/users/me/makes/${item._id}/archive`,
