@@ -146,3 +146,9 @@ body {
 .swal-overlay {
   z-index: 10002;
 }
+
+.nothing-found {
+  color: $media-library-color;
+  font-size: 1rem;
+  margin: 0 auto;
+}
