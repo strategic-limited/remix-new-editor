@@ -69,7 +69,7 @@ const Projects = observer(() => {
 
   const onDeleteFolder = async (item) => {
     const response = await showConfirmation(
-      'Are you sure you want to delete the folder? All projects herein will be deleted as well.',
+      'Are you sure you want to delete the folder? All projects here in will be deleted as well.',
       `Delete "${item.title}" folder`,
     );
 
