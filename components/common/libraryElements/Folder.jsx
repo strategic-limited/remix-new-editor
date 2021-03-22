@@ -13,7 +13,7 @@ const Folder = React.memo((props) => {
 
   return (
     <div
-      className="small-text category"
+      className="small-text category folder"
       onMouseEnter={() => setIsHover(true)}
       onMouseLeave={() => setIsHover(false)}
     >

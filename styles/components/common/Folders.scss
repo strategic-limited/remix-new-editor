@@ -32,9 +32,9 @@
   }
 
   &__icons-box {
+    position: relative;
     display: flex;
     justify-content: center;
     align-items: center;
-    margin-left: 1rem;
   }
 }

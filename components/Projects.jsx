@@ -97,6 +97,7 @@ const Projects = observer(() => {
           />
         ),
         perPage: 25,
+        orderBy: { createdAt: -1 },
       },
     });
   };

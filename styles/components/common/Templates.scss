@@ -58,6 +58,11 @@ $titleHeight: 9vh;
         overflow-x: hidden;
         text-overflow: ellipsis;
       }
+
+      .folder {
+        display: flex;
+        justify-content: space-between;
+      }
     }
     &-header {
       @extend .flex-center;
