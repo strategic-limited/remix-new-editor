@@ -35,7 +35,9 @@ setData = (item, target) => {
 destroy = () => {
   if (this.popcorn && this.popcorn.target) {
     this.popcorn.off('ended', this.start);
-    window.Popcorn.destroy(this.popcorn);
+    if (window.Popcorn.destroy) {
+      window.Popcorn.destroy(this.popcorn);
+    }
     this.popcorn = null;
   }
 };

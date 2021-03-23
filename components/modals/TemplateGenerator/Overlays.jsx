@@ -10,9 +10,8 @@ import { JSON_TRANSITION_TABS } from '../../../lib/constants/jsonTransition';
 import { ACTION_TYPES } from '../../../lib/constants/reducers/listReducer';
 import { makeTypes } from '../../../lib/constants/makes';
 import PopcornPreview from '../../common/libraryElements/PopcornPreview';
-import {entities} from "../../../lib/constants/templateGenerator";
-import PropTypes from "../../../lib/PropTypes";
-import NicheScriptsModalContent from "./NicheScriptsModalContent";
+import { entities } from '../../../lib/constants/templateGenerator';
+import PropTypes from '../../../lib/PropTypes';
 
 const PER_PAGE = 15;
 

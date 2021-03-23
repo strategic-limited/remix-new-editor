@@ -12,7 +12,6 @@ import VideoTemplate from '../../common/projectDataList/VideoTemplate';
 import { PREVIEW_MEDIA_MODAL } from '../../../lib/constants/modals';
 import useModalStore from '../../hooks/useModalStore';
 import PropTypes from '../../../lib/PropTypes';
-import Overlays from './Overlays';
 import { entities } from '../../../lib/constants/templateGenerator';
 
 const PER_PAGE = 15;
@@ -37,9 +36,7 @@ const Media = observer(({ onSelect }) => {
     e.stopPropagation();
   }, []);
 
-  const selectMedia = useCallback((item) => {
-    return onSelect(entities.VIDEO, item);
-  }, []);
+  const selectMedia = useCallback((item) => onSelect(entities.VIDEO, item), []);
 
   useEffect(() => {
     dispatch({

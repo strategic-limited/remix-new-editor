@@ -11,7 +11,6 @@ const Content = ({
   element: Element,
   className,
   activeItem,
-  activeElements,
 }) => (
   <div className={className}>
     {items && items.length ? (
@@ -21,7 +20,6 @@ const Content = ({
             item={item}
             key={item._id + new Date()}
             activeItem={activeItem}
-            active={activeElements && activeElements.has(item._id)}
           />
         ))}
       </Fragment>
@@ -50,7 +48,9 @@ Content.propTypes = {
   isLoading: PropTypes.bool.isRequired,
   element: PropTypes.func.isRequired,
   className: PropTypes.string,
-  activeItem: PropTypes.string,
-  activeElements: PropTypes.observableMap,
+  activeItem: PropTypes.oneOfType([
+    PropTypes.shape({}),
+    PropTypes.string,
+  ]),
 };
 export default Content;

@@ -86,6 +86,7 @@ const PopcornPreview = observer((
           svg={selectIcon}
         />
         ) }
+        <p className="preview__title">{item.title}</p>
       </div>
       { needCover && (
         <div className={`${className}-cover`} />
@@ -102,6 +103,7 @@ PopcornPreview.propTypes = {
   className: PropTypes.string,
   item: PropTypes.shape({
     _id: PropTypes.string.isRequired,
+    title: PropTypes.string.isRequired,
     item: PropTypes.string,
   }).isRequired,
 };
