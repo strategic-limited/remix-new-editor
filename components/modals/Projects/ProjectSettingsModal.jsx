@@ -35,7 +35,8 @@ const ProjectSettingsModal = memo(({ handleClose, options }) => {
           </option>
         ),
         path: '/api/users/me/folders',
-        perPage: 25,
+        perPage: 100,
+        orderBy: { createdAt: -1 },
       },
     });
   }, []);
@@ -56,17 +57,21 @@ const ProjectSettingsModal = memo(({ handleClose, options }) => {
     }
   };
 
-  const onDeleteProject = async () => {
+  const onDeleteProject = async (isUnarchive) => {
     try {
-      const confirm = await showConfirmation('Are you sure you want to archive the project?');
+      const confirm = await showConfirmation(
+        `Are you sure you want to ${item.archived && !isUnarchive ? 'delete' : `${isUnarchive ? 'un' : ''}archive`} the project?`,
+      );
       if (confirm) {
         await sendRequest(
-          'PATCH',
+          item.archived && !isUnarchive ? 'DELETE' : 'PATCH',
           `/api/users/me/makes/${item._id}/archive`,
         );
-        updateList();
+        updateList(isUnarchive, item);
         handleClose();
-        showSuccess('Project is successfully archived!');
+        showSuccess(
+          `Project is successfully ${item.archived && !isUnarchive ? 'deleted' : `${isUnarchive ? 'un' : ''}archived`}!`,
+        );
       }
     } catch (e) {
       showError(e.message);
@@ -83,14 +88,19 @@ const ProjectSettingsModal = memo(({ handleClose, options }) => {
       </div>
       <div className="project-settings-modal__content-data">
         <span>Add To Folder</span>
-        <select onChange={onSelectFolder}>
+        <select disabled={item.archived} onChange={onSelectFolder}>
           <option selected disabled>Select your folder...</option>
           <List withoutParent list={foldersList} dispatchList={dispatchFoldersList} />
         </select>
         <div className="project-settings-modal__content-data__buttons-box">
-          <button onClick={onDeleteProject}>
+          {item.archived && (
+            <button className="unarchive-button" onClick={() => onDeleteProject(true)}>
+              Unarchive
+            </button>
+          )}
+          <button onClick={() => onDeleteProject(false)}>
             <SVGInline svg={deleteProjectIcon} />
-            Archive
+            {item.archived ? 'Delete' : 'Archive'}
           </button>
         </div>
       </div>
@@ -107,6 +117,7 @@ ProjectSettingsModal.propTypes = {
       _id: PropTypes.string.isRequired,
       title: PropTypes.string.isRequired,
       folder: PropTypes.string.isRequired,
+      archived: PropTypes.bool.isRequired,
     }).isRequired,
   }),
 };

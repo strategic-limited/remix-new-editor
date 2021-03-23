@@ -31,7 +31,7 @@ const Content = ({
         )
       }
     </>
-  ), [items, activeItem]);
+  ), [isLoading, items, activeItem, hasMore]);
 
   return (
     withoutParent ? content : (

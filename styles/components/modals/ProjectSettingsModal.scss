@@ -31,6 +31,7 @@
           border: 1px solid $media-library-color;
           color: $produce-title;
           text-transform: uppercase;
+          margin-left: 0.5rem;
 
           svg {
             width: 12px;
@@ -61,6 +62,12 @@
         height: 100%;
       }
     }
+  }
+
+  .unarchive-button {
+    background: $secondary-color;
+    border: none;
+    color: $white;
   }
 
   .white {

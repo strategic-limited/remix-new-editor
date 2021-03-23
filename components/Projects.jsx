@@ -32,7 +32,7 @@ const Projects = observer(() => {
     updateFolders();
   }, []);
 
-  const updateList = () => {
+  const updateList = (isUnarchive = false, item) => {
     dispatchList({
       type: ACTION_TYPES.SET_INITIAL,
       value: {
@@ -46,7 +46,8 @@ const Projects = observer(() => {
         ),
         perPage: 20,
         filter: {
-          archived: { $in: [null, false] },
+          archived: { $in: isUnarchive ? true : [null, false] },
+          folder: item && item.folder,
         },
       },
     });
@@ -73,7 +74,7 @@ const Projects = observer(() => {
     dispatchList({
       type: ACTION_TYPES.SET_FILTER,
       value: {
-        folder: item === ARCHIVED ? [null, undefined] : item && item._id,
+        folder: item && item._id,
         archived: item === ARCHIVED ? { $in: true } : { $in: [null, false] },
       },
     });
