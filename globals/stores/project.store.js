@@ -61,6 +61,7 @@ import { radioButton } from '../../lib/constants/windowsLogics';
 import { ACTION_MAKE_COPY, ACTION_WATCH_VIDEO, PRODUCE_TABS } from '../../lib/constants/ui';
 import { ROUTES } from '../../lib/constants/routing';
 import { video360prefix, REGEX_MAP } from '../../lib/constants/settings/video';
+import { recompressProject } from '../../lib/utils/popcorn-helper';
 
 const caretNames = Object.values(CARET_NAMES);
 

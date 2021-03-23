@@ -10,12 +10,6 @@ import NicheScriptsModalContent from './NicheScriptsModalContent';
 import HorizontalStepper from '../../form/HorizontalStepper';
 import useMultiselectTemplateStore from '../../hooks/useMultiselectTemplateStore';
 import { showError } from '../../../lib/services/alertService';
-import nicheTemplatesIcon
-  from '../../../public/static/svgImages/template-generator/niche-templates-icon.svg';
-import nicheScriptsIcon
-  from '../../../public/static/svgImages/template-generator/niche-scripts-icon.svg';
-import overlaysIcon from '../../../public/static/svgImages/template-generator/overlays-icon.svg';
-import previewIcon from '../../../public/static/svgImages/template-generator/preview-icon.svg';
 import useProjectStore from '../../hooks/useProjectStore';
 
 const ModalContent = observer(({ setHeaderProps, handleClose }) => {
