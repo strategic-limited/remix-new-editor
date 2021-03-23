@@ -29,6 +29,7 @@ const Projects = observer(() => {
 
   useEffect(() => {
     updateList();
+    updateFolders();
   }, []);
 
   const updateList = () => {
@@ -59,10 +60,6 @@ const Projects = observer(() => {
   };
 
   useEffect(() => {
-    updateFolders();
-  }, []);
-
-  useEffect(() => {
     if (!foldersList.activeItem) {
       selectFolder();
     }
@@ -73,22 +70,13 @@ const Projects = observer(() => {
       type: ACTION_TYPES.SET_ACTIVE_ITEM,
       value: item || null,
     });
-
-    if (item === ARCHIVED) {
-      dispatchList({
-        type: ACTION_TYPES.UPDATE_FILTER,
-        value: { key: ARCHIVED, v: { $in: true } },
-      });
-    } else {
-      dispatchList({
-        type: ACTION_TYPES.UPDATE_FILTER,
-        value: { key: ARCHIVED, v: { $in: [null, false] } },
-      });
-      dispatchList({
-        type: ACTION_TYPES.UPDATE_FILTER,
-        value: { key: 'folder', v: item && item._id },
-      });
-    }
+    dispatchList({
+      type: ACTION_TYPES.SET_FILTER,
+      value: {
+        folder: item === ARCHIVED ? [null, undefined] : item && item._id,
+        archived: item === ARCHIVED ? { $in: true } : { $in: [null, false] },
+      },
+    });
   }, [list.filter]);
 
   const onDeleteFolder = async (item) => {
