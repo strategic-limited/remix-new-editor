@@ -10,11 +10,19 @@ import NicheScriptsModalContent from './NicheScriptsModalContent';
 import HorizontalStepper from '../../form/HorizontalStepper';
 import useMultiselectTemplateStore from '../../hooks/useMultiselectTemplateStore';
 import { showError } from '../../../lib/services/alertService';
+import nicheTemplatesIcon
+  from '../../../public/static/svgImages/template-generator/niche-templates-icon.svg';
+import nicheScriptsIcon
+  from '../../../public/static/svgImages/template-generator/niche-scripts-icon.svg';
+import overlaysIcon from '../../../public/static/svgImages/template-generator/overlays-icon.svg';
+import previewIcon from '../../../public/static/svgImages/template-generator/preview-icon.svg';
+import useProjectStore from '../../hooks/useProjectStore';
 
 const ModalContent = observer(({ setHeaderProps, handleClose }) => {
   const [activeTab, setTab] = useState(0);
   const [isLoading, setLoading] = useState(false);
   const templateStore = useMultiselectTemplateStore();
+  const { showWarning } = useProjectStore();
   const {
     toggleElement,
     selectedNiche,
@@ -23,6 +31,39 @@ const ModalContent = observer(({ setHeaderProps, handleClose }) => {
     selectedVideo,
     clearData,
   } = templateStore;
+
+  const setActiveTab = React.useCallback((tab) => {
+    let message;
+    switch (tab) {
+      case 1:
+        if (!selectedVideo.size) {
+          message = 'Please select at least one video';
+        }
+        break;
+      case 2:
+        if (selectedVideo.size < 2) {
+          message = 'To use overlays, you need to select two or more videos';
+        } else if (!selectedNiche) {
+          message = 'Please select a niche script';
+        }
+        break;
+      case 3:
+        if (!selectedVideo.size) {
+          message = 'Please select at least one video';
+        } else if (!selectedNiche) {
+          message = 'Please select a niche script';
+        }
+        break;
+      default: {
+        break;
+      }
+    }
+    if (message) {
+      showWarning(message);
+    } else {
+      setTab(tab);
+    }
+  }, [selectedVideo.size, selectedNiche]);
 
   const onSelect = React.useCallback((entity, item) => toggleElement(entity, item), []);
 
@@ -36,15 +77,14 @@ const ModalContent = observer(({ setHeaderProps, handleClose }) => {
   const Content = useMemo(() => steps[activeTab].content, [activeTab]);
 
   useEffect(() => {
-    setHeaderProps({ setTab });
-  }, []);
+    setHeaderProps({ setTab: setActiveTab });
+  }, [setActiveTab]);
 
   useEffect(() => {
     setHeaderProps({ activeTab });
   }, [activeTab]);
 
-  // todo update it
-  const allowedAdd = React.useMemo(() => activeTab >= 2, [activeTab]);
+  const allowedAdd = React.useMemo(() => activeTab > 2, [activeTab]);
 
   const nextButton = React.useMemo(() => (allowedAdd ? 'Add to Timeline' : 'Next'), [allowedAdd]);
 
@@ -67,7 +107,11 @@ const ModalContent = observer(({ setHeaderProps, handleClose }) => {
         }
       }
     } else {
-      setTab(activeTab + 1);
+      let step = 1;
+      if (activeTab === 1 && !selectedVideo.size < 2) {
+        step = 2;
+      }
+      setTab(activeTab + step);
     }
   }, [allowedAdd, activeTab]);
 
@@ -86,14 +130,16 @@ const ModalContent = observer(({ setHeaderProps, handleClose }) => {
     }
   }, [activeTab, selectedVideo.size, selectedNiche]);
 
+  const isPreview = React.useMemo(() => activeTab === 3, [activeTab]);
+
   return (
     <>
       <HorizontalStepper
-        steps={[{ label: 'Video' },
-          { label: 'Script' },
-          { label: 'Overlay' },
+        steps={[{ label: 'Video', passed: isPreview && selectedVideo.size },
+          { label: 'Script', passed: isPreview && selectedNiche },
+          { label: 'Overlay', passed: isPreview && selectedOverlay },
         ]}
-        activeStep={activeTab}
+        activeStep={isPreview && !selectedOverlay ? 2 : activeTab}
       />
       <div className="generator-body">
         <button

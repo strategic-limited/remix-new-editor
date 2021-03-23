@@ -73,9 +73,12 @@ export default class MultiselectTemplateStore {
   }
 
   getOverlayData = () => {
-    const overlayProject = this.selectedOverlay && JSON.parse(this.selectedOverlay.project.data);
-    const overlay = overlayProject && overlayProject.media[0].tracks[0].trackEvents[0];
-    const overlayDuration = overlayProject && overlayProject.media[0].duration;
+    if (this.selectedVideo.size < 2 || !this.selectedOverlay) {
+      return {};
+    }
+    const overlayProject = JSON.parse(this.selectedOverlay.project.data);
+    const overlay = overlayProject.media[0].tracks[0].trackEvents[0];
+    const overlayDuration = overlayProject.media[0].duration;
     const halfLength = overlayDuration / 2;
     const overlayLayerId = `${generateUid()}`;
     return { overlay, overlayDuration, halfLength, overlayLayerId };

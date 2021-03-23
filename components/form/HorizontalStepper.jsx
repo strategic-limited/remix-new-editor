@@ -17,7 +17,11 @@ const HorizontalStepper = (props) => {
       <Stepper activeStep={activeStep} alternativeLabel>
         {steps.map((item, index) => (
           <Step key={item.label}>
-            <StepLabel className={classnames('stepper-button', { active: activeStep === index })}>
+            <StepLabel
+              className={classnames('stepper-button',
+                { active: activeStep === index },
+                { passed: item.passed })}
+            >
               {item.label}
             </StepLabel>
           </Step>
@@ -31,6 +35,7 @@ HorizontalStepper.propTypes = {
   classNameContainer: PropTypes.string,
   steps: PropTypes.arrayOf(PropTypes.shape({
     label: PropTypes.string.isRequired,
+    passed: PropTypes.bool,
   })).isRequired,
   activeStep: PropTypes.number.isRequired,
 };
