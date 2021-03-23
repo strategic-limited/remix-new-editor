@@ -27,6 +27,7 @@ const ProjectSettingsModal = memo(({ handleClose, options }) => {
         // eslint-disable-next-line react/prop-types
         content: ({ item: folderItem }) => (
           <option
+            // eslint-disable-next-line react/prop-types
             selected={item.folder === folderItem._id}
             value={folderItem._id}
           >
