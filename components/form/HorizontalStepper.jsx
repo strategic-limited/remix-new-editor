@@ -15,7 +15,7 @@ const HorizontalStepper = (props) => {
   return (
     <div className={classnames('stepper-container', classNameContainer)}>
       <Stepper activeStep={activeStep} alternativeLabel>
-        {steps && steps.slice(0, -1).map((item, index) => (
+        {steps.map((item, index) => (
           <Step key={item.label}>
             <StepLabel
               className={classnames('stepper-button',
