@@ -136,21 +136,23 @@ const ModalContent = observer(({ setHeaderProps, handleClose }) => {
 
   return (
     <>
-      <HorizontalStepper
-        steps={[{ label: 'Video', passed: isPreview && selectedVideo.size },
-          { label: 'Script', passed: isPreview && selectedNiche },
-          { label: 'Overlay', passed: isPreview && selectedOverlay },
-        ]}
-        activeStep={isPreview && !selectedOverlay ? STEPS.OVERLAY : activeTab}
-      />
       <div className="generator-body">
-        <button
-          className={classnames('btn-add', 'next-button', { disabled: disabledButton })}
-          disabled={disabledButton}
-          onClick={onNext}
-        >
-          {nextButton}
-        </button>
+        <div className="extra-container">
+          <button
+            className={classnames('btn-add', 'next-button', { disabled: disabledButton })}
+            disabled={disabledButton}
+            onClick={onNext}
+          >
+            {nextButton}
+          </button>
+          <HorizontalStepper
+            steps={[{ label: 'Video', passed: isPreview && selectedVideo.size },
+              { label: 'Script', passed: isPreview && selectedNiche },
+              { label: 'Overlay', passed: isPreview && selectedOverlay },
+            ]}
+            activeStep={isPreview && !selectedOverlay ? STEPS.OVERLAY : activeTab}
+          />
+        </div>
         {isLoading ? <LibrarySpinner /> : Content}
         <div className="gradient" />
       </div>
