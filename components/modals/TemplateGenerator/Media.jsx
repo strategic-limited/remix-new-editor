@@ -109,7 +109,6 @@ const Media = observer(({ onSelect }) => {
 
 Media.propTypes = {
   onSelect: PropTypes.func.isRequired,
-  activeElements: PropTypes.observableMap,
 };
 
 export default Media;

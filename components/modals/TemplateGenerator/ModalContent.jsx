@@ -11,9 +11,17 @@ import HorizontalStepper from '../../form/HorizontalStepper';
 import useMultiselectTemplateStore from '../../hooks/useMultiselectTemplateStore';
 import { showError } from '../../../lib/services/alertService';
 import useProjectStore from '../../hooks/useProjectStore';
+import { LibrarySpinner } from '../../media/Loader';
+
+const STEPS = {
+  MEDIA: 0,
+  SCRIPT: 1,
+  OVERLAY: 2,
+  PREVIEW: 3,
+};
 
 const ModalContent = observer(({ setHeaderProps, handleClose }) => {
-  const [activeTab, setTab] = useState(0);
+  const [activeTab, setTab] = useState(STEPS.MEDIA);
   const [isLoading, setLoading] = useState(false);
   const templateStore = useMultiselectTemplateStore();
   const { showWarning } = useProjectStore();
@@ -29,19 +37,19 @@ const ModalContent = observer(({ setHeaderProps, handleClose }) => {
   const setActiveTab = React.useCallback((tab) => {
     let message;
     switch (tab) {
-      case 1:
+      case STEPS.SCRIPT:
         if (!selectedVideo.size) {
           message = 'Please select at least one video';
         }
         break;
-      case 2:
+      case STEPS.OVERLAY:
         if (selectedVideo.size < 2) {
           message = 'To use overlays, you need to select two or more videos';
         } else if (!selectedNiche) {
           message = 'Please select a niche script';
         }
         break;
-      case 3:
+      case STEPS.PREVIEW:
         if (!selectedVideo.size) {
           message = 'Please select at least one video';
         } else if (!selectedNiche) {
@@ -78,7 +86,7 @@ const ModalContent = observer(({ setHeaderProps, handleClose }) => {
     setHeaderProps({ activeTab });
   }, [activeTab]);
 
-  const allowedAdd = React.useMemo(() => activeTab > 2, [activeTab]);
+  const allowedAdd = React.useMemo(() => activeTab > STEPS.OVERLAY, [activeTab]);
 
   const nextButton = React.useMemo(() => (allowedAdd ? 'Add to Timeline' : 'Next'), [allowedAdd]);
 
@@ -97,7 +105,7 @@ const ModalContent = observer(({ setHeaderProps, handleClose }) => {
         if (!hasError) {
           handleClose();
         } else {
-          setTab(0);
+          setTab(STEPS.MEDIA);
         }
       }
     } else {
@@ -114,9 +122,9 @@ const ModalContent = observer(({ setHeaderProps, handleClose }) => {
       return true;
     }
     switch (activeTab) {
-      case 0:
+      case STEPS.MEDIA:
         return !selectedVideo.size;
-      case 1:
+      case STEPS.SCRIPT:
         return !selectedNiche;
       default: {
         return !selectedVideo.size || !selectedNiche;
@@ -124,7 +132,7 @@ const ModalContent = observer(({ setHeaderProps, handleClose }) => {
     }
   }, [activeTab, selectedVideo.size, selectedNiche]);
 
-  const isPreview = React.useMemo(() => activeTab === 3, [activeTab]);
+  const isPreview = React.useMemo(() => activeTab === STEPS.PREVIEW, [activeTab]);
 
   return (
     <>
@@ -133,7 +141,7 @@ const ModalContent = observer(({ setHeaderProps, handleClose }) => {
           { label: 'Script', passed: isPreview && selectedNiche },
           { label: 'Overlay', passed: isPreview && selectedOverlay },
         ]}
-        activeStep={isPreview && !selectedOverlay ? 2 : activeTab}
+        activeStep={isPreview && !selectedOverlay ? STEPS.OVERLAY : activeTab}
       />
       <div className="generator-body">
         <button
@@ -143,7 +151,7 @@ const ModalContent = observer(({ setHeaderProps, handleClose }) => {
         >
           {nextButton}
         </button>
-        {isLoading ? <div>Loading</div> : Content}
+        {isLoading ? <LibrarySpinner /> : Content}
         <div className="gradient" />
       </div>
     </>

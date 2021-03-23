@@ -68,7 +68,6 @@
     "form-data": "3.0.0",
     "formik": "2.1.4",
     "get-blob-duration": "1.1.0",
-    "get-video-duration": "^3.0.2",
     "gl-texture2d": "2.1.0",
     "gl-transition": "1.13.0",
     "gl-transitions": "1.43.0",
