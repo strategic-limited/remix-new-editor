@@ -32,7 +32,17 @@ const Projects = observer(() => {
     updateFolders();
   }, []);
 
-  const updateList = (isUnarchive = false, folder) => {
+  const testFunc = useCallback(() => {
+    console.log(foldersList.activeItem);
+    dispatchList({
+      type: ACTION_TYPES.RESET_ITEMS,
+      value: {
+        filter: {},
+      },
+    });
+  }, [foldersList.activeItem]);
+
+  const updateList = useCallback((isArchived = false, folder) => {
     dispatchList({
       type: ACTION_TYPES.SET_INITIAL,
       value: {
@@ -40,18 +50,18 @@ const Projects = observer(() => {
         content: (props) => (
           <ProjectsPreview
             updateItem={updateCurrentProject}
-            updateList={updateList}
+            updateList={testFunc}
             {...props}
           />
         ),
         perPage: 20,
         filter: {
-          archived: { $in: isUnarchive ? true : [null, false] },
+          archived: { $in: isArchived ? true : [null, false] },
           folder,
         },
       },
     });
-  };
+  }, [testFunc]);
 
   const updateCurrentProject = (item) => {
     dispatchList({

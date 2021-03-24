@@ -57,20 +57,20 @@ const ProjectSettingsModal = memo(({ handleClose, options }) => {
     }
   };
 
-  const onDeleteProject = async (isUnarchive) => {
+  const onDeleteProject = async (isArchived) => {
     try {
       const confirm = await showConfirmation(
-        `Are you sure you want to ${item.archived && !isUnarchive ? 'delete' : `${isUnarchive ? 'un' : ''}archive`} the project?`,
+        `Are you sure you want to ${item.archived && !isArchived ? 'delete' : `${isArchived ? 'un' : ''}archive`} the project?`,
       );
       if (confirm) {
         await sendRequest(
-          item.archived && !isUnarchive ? 'DELETE' : 'PATCH',
-          `/api/users/me/makes/${item._id}${item.archived && !isUnarchive ? '' : '/archive'}`,
+          item.archived && !isArchived ? 'DELETE' : 'PATCH',
+          `/api/users/me/makes/${item._id}${item.archived && !isArchived ? '' : '/archive'}`,
         );
-        updateList(isUnarchive, item.folder);
+        updateList(isArchived, item.folder);
         handleClose();
         showSuccess(
-          `Project is successfully ${item.archived && !isUnarchive ? 'deleted' : `${isUnarchive ? 'un' : ''}archived`}!`,
+          `Project is successfully ${item.archived && !isArchived ? 'deleted' : `${isArchived ? 'un' : ''}archived`}!`,
         );
       }
     } catch (e) {
