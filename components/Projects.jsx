@@ -28,9 +28,18 @@ const Projects = observer(() => {
   const [foldersList, dispatchFoldersList] = React.useReducer(listReducer, listInitialState);
 
   useEffect(() => {
-    updateList();
     updateFolders();
   }, []);
+
+  useEffect(() => {
+    if (foldersList.init) {
+      updateList();
+    }
+  }, [foldersList.init]);
+
+  useEffect(() => {
+    updateList();
+  }, [foldersList.activeItem]);
 
   const testFunc = useCallback(() => {
     console.log(foldersList.activeItem);
@@ -42,26 +51,28 @@ const Projects = observer(() => {
     });
   }, [foldersList.activeItem]);
 
-  const updateList = useCallback((isArchived = false, folder) => {
+  const updateList = (isArchived = false, folder) => {
+    console.log(foldersList.activeItem);
     dispatchList({
       type: ACTION_TYPES.SET_INITIAL,
       value: {
         path: '/api/users/me/makes',
-        content: (props) => (
-          <ProjectsPreview
-            updateItem={updateCurrentProject}
-            updateList={testFunc}
-            {...props}
-          />
-        ),
+        content: (props) => {
+          return (<ProjectsPreview
+              updateItem={updateCurrentProject}
+              updateList={updateList}
+              {...props}
+            />
+          )
+        },
         perPage: 20,
         filter: {
-          archived: { $in: isArchived ? true : [null, false] },
-          folder,
+          folder: foldersList.activeItem && foldersList.activeItem._id,
+          archived: foldersList.activeItem === ARCHIVED ? { $in: true } : { $in: [null, false] },
         },
       },
     });
-  }, [testFunc]);
+  };
 
   const updateCurrentProject = (item) => {
     dispatchList({
@@ -81,14 +92,7 @@ const Projects = observer(() => {
       type: ACTION_TYPES.SET_ACTIVE_ITEM,
       value: item || null,
     });
-    dispatchList({
-      type: ACTION_TYPES.SET_FILTER,
-      value: {
-        folder: item && item._id,
-        archived: item === ARCHIVED ? { $in: true } : { $in: [null, false] },
-      },
-    });
-  }, [list.filter]);
+  }, []);
 
   const onDeleteFolder = async (item) => {
     const response = await showConfirmation(
