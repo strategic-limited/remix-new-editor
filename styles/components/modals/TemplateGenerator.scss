@@ -174,6 +174,10 @@ $fontSize: 0.9em;
     }
   }
 
+  .preview-box {
+    border: none;
+  }
+
   .extra-container {
     position: absolute;
     width: 33%;
@@ -193,37 +197,6 @@ $fontSize: 0.9em;
     left: 0;
     right: 0;
     pointer-events: none;
-  }
-
-  .preview {
-    &__header {
-      width: 100%;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      flex-direction: column;
-
-      span {
-        color: $produce-title;
-      }
-    }
-
-    &__content {
-      display: flex;
-      justify-content: space-between;
-      height: 100%;
-
-      &-overlays {
-        display: flex;
-        flex-wrap: wrap;
-      }
-
-      &-scripts {
-        display: flex;
-        justify-content: center;
-        align-items: flex-start;
-      }
-    }
   }
 
   .generator-list {
@@ -314,6 +287,32 @@ $fontSize: 0.9em;
     }
 
     .video__item,
+    .overlays__item {
+      height: inherit;
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-position: center center;
+      padding: 0;
+      margin-bottom: 0;
+      background-color: #222228;
+      border-radius: 15px;
+      border: 2px solid $media-library-color;
+      overflow: hidden;
+      width: 100%;
+
+      &:hover {
+        border: 2px solid $secondary-color;
+        background-color: #222228;
+      }
+
+      &:before {
+        content:'';
+        display: block;
+        padding-bottom: 57%;
+      }
+    }
+
+    .video__item,
     .overlays__item-container {
       width: 17%;
       margin-bottom: 2em;
@@ -327,7 +326,7 @@ $fontSize: 0.9em;
       background-size: cover;
       background-repeat: no-repeat;
       height: auto;
-      width: 16.9% !important;
+      width: 16.9%;
       margin-bottom: 2em !important;
 
       video,
@@ -374,32 +373,6 @@ $fontSize: 0.9em;
     }
     .overlays__item > * {
       pointer-events: none;
-    }
-
-    .video__item,
-    .overlays__item {
-      height: inherit;
-      background-repeat: no-repeat;
-      background-size: cover;
-      background-position: center center;
-      padding: 0;
-      margin-bottom: 0;
-      background-color: #222228;
-      border-radius: 15px;
-      border: 2px solid $media-library-color;
-      overflow: hidden;
-      width: 100%;
-
-      &:hover {
-        border: 2px solid $secondary-color;
-        background-color: #222228;
-      }
-
-      &:before {
-        content:'';
-        display: block;
-        padding-bottom: 57%;
-      }
     }
 
     .overlays__item-cover {
@@ -625,6 +598,103 @@ div.generator-scripts {
     transform: translate(-50%, -50%);
     z-index: 1002;
     font-size: 14px;
+  }
+}
+
+.preview-tab {
+  &-settings {
+    flex-grow: 5;
+    display: flex;
+  }
+
+  &__content-watch {
+    flex-grow: 6;
+  }
+
+  &__content {
+    display: flex;
+    justify-content: space-between;
+    height: 100%;
+
+    &-overlays {
+      height: 100%;
+      width: 70% !important;
+
+      .overlays__item-container,
+      .video-element {
+        width: 35% !important;
+      }
+
+      .elements-list {
+        column-gap: 4em !important;
+        justify-content: inherit !important;
+      }
+    }
+
+    &-scripts {
+      display: flex;
+      width: 30%;
+
+      .niche-script {
+        @include reset-button;
+        color: $white;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: center;
+        background-color: #3E3E51;
+        padding: 8%;
+        border: 2px solid $media-library-color;
+        border-radius: 14px;
+        width: 52%;
+        height: 22vh;
+        margin-bottom: 2em;
+        position: relative;
+
+        &__button {
+          @include reset-button;
+          border: 1px solid $media-library-color;
+          box-sizing: border-box;
+          border-radius: 3px;
+          text-transform: uppercase;
+          color: $white;
+          padding: 0 10%;
+          font-size: $fontSize;
+        }
+
+        &__title {
+          display: flex;
+          justify-content: center;
+          flex-direction: column;
+          align-items: center;
+          font-size: $fontSize;
+
+          &-icon {
+            width: 1.5em;
+            margin-bottom: 1em;
+          }
+
+          span {
+            word-break: break-word;
+            text-align: center;
+          }
+        }
+      }
+
+      .niche-script {
+        &.active {
+          background: #2A2A38;
+          border: 2px solid #2D2D3B;
+        }
+
+        &:hover {
+          border: 2px solid $secondary-color;
+          .niche-script__button {
+            border: 1px solid $secondary-color;
+          }
+        }
+      }
+    }
   }
 }
 
