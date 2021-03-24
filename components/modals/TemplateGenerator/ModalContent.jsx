@@ -12,6 +12,7 @@ import useMultiselectTemplateStore from '../../hooks/useMultiselectTemplateStore
 import { showError } from '../../../lib/services/alertService';
 import useProjectStore from '../../hooks/useProjectStore';
 import { LibrarySpinner } from '../../media/Loader';
+import Preview from './Preview';
 
 const STEPS = {
   MEDIA: 0,
@@ -73,7 +74,7 @@ const ModalContent = observer(({ setHeaderProps, handleClose }) => {
     { label: 'Video', content: <Media onSelect={onSelect} /> },
     { label: 'Script', content: <NicheScriptsModalContent onSelect={onSelect} activeElement={selectedNiche} /> },
     { label: 'Overlay', content: <Overlays onSelect={onSelect} activeElement={selectedOverlay} /> },
-    { label: 'Preview', content: <div>Preview</div> },
+    { label: 'Preview', content: <Preview /> },
   ], [selectedNiche, selectedOverlay]);
 
   const Content = useMemo(() => steps[activeTab].content, [activeTab]);
