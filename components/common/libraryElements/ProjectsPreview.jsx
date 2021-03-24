@@ -26,14 +26,14 @@ const TemplatesPreview = observer((props) => {
   const { openModal } = useModalStore();
 
   const editorLink = useMemo(() => {
-    const project = `edit?project=${item.project._id}`;
+    const project = `edit?project=${item.project?._id}`;
     switch (item.editor) {
       case EDITOR_TYPES.REVOLUTION:
         return project;
       case EDITOR_TYPES.GO:
         return `http://${prefixes.go}.${whiteLabel.domain}/${project}`;
       case EDITOR_TYPES.DEFAULT:
-        return `http://${prefixes.editor}.${whiteLabel.domain}/en-US/editor/${item.project._id}/edit`;
+        return `http://${prefixes.editor}.${whiteLabel.domain}/en-US/editor/${item.project?._id}/edit`;
       default: break;
     }
   }, [item, item.editor]);
@@ -63,7 +63,7 @@ const TemplatesPreview = observer((props) => {
           </HelpIconComponent>
           <HelpIconComponent noIcon message={templatesTooltips.remixProjectButton}>
             <div className="projects-item-edit">
-              <Link href={`edit?remix=${item.project._id}`}>
+              <Link href={`edit?remix=${item.project?._id}`}>
                 Remix
               </Link>
             </div>
