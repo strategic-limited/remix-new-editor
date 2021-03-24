@@ -4,6 +4,7 @@ import classnames from 'classnames';
 
 import useUserStore from './hooks/useUserStore';
 import useSearchStore from './hooks/useSearchStore';
+import useCommonStore from './hooks/useCommonStore';
 
 import List from './common/gallery/List';
 import {
@@ -24,6 +25,7 @@ const MAKE_TYPES = {
 
 const Templates = observer(() => {
   const { hasPermissions } = useUserStore();
+  const { prefixes, whiteLabelManager } = useCommonStore();
 
   const [list, dispatchList] = React.useReducer(listReducer, listInitialState);
   const [categoriesList, dispatchCategoriesList] = React.useReducer(listReducer, listInitialState);
@@ -34,7 +36,13 @@ const Templates = observer(() => {
     type: ACTION_TYPES.SET_INITIAL,
     value: {
       path: '/api/makes/templates',
-      content: TemplatesPreview,
+      content: (props) => (
+        <TemplatesPreview
+          prefixes={prefixes}
+          whiteLabel={whiteLabelManager}
+          {...props}
+        />
+      ),
       perPage: 20,
       filter: {
         archived: { $in: [null, false] },

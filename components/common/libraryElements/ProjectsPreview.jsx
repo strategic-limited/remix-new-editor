@@ -49,7 +49,7 @@ const TemplatesPreview = observer((props) => {
         />
         <button
           className="projects-item-preview"
-          onClick={() => openModal(TEMPLATE_PREVIEW_MODAL, { item })}
+          onClick={() => openModal(TEMPLATE_PREVIEW_MODAL, { item, editorLink })}
         >
           Preview
         </button>
