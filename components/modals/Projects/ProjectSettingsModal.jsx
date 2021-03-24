@@ -67,7 +67,7 @@ const ProjectSettingsModal = memo(({ handleClose, options }) => {
           item.archived && !isArchived ? 'DELETE' : 'PATCH',
           `/api/users/me/makes/${item._id}${item.archived && !isArchived ? '' : '/archive'}`,
         );
-        updateList(isArchived, item.folder);
+        updateList();
         handleClose();
         showSuccess(
           `Project is successfully ${item.archived && !isArchived ? 'deleted' : `${isArchived ? 'un' : ''}archived`}!`,

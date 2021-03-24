@@ -41,30 +41,18 @@ const Projects = observer(() => {
     updateList();
   }, [foldersList.activeItem]);
 
-  const testFunc = useCallback(() => {
-    console.log(foldersList.activeItem);
-    dispatchList({
-      type: ACTION_TYPES.RESET_ITEMS,
-      value: {
-        filter: {},
-      },
-    });
-  }, [foldersList.activeItem]);
-
-  const updateList = (isArchived = false, folder) => {
-    console.log(foldersList.activeItem);
+  const updateList = () => {
     dispatchList({
       type: ACTION_TYPES.SET_INITIAL,
       value: {
         path: '/api/users/me/makes',
-        content: (props) => {
-          return (<ProjectsPreview
-              updateItem={updateCurrentProject}
-              updateList={updateList}
-              {...props}
-            />
-          )
-        },
+        content: (props) => (
+          <ProjectsPreview
+            updateItem={updateCurrentProject}
+            updateList={updateList}
+            {...props}
+          />
+        ),
         perPage: 20,
         filter: {
           folder: foldersList.activeItem && foldersList.activeItem._id,
