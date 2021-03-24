@@ -11,6 +11,8 @@ import { showSuccess, showConfirmation } from '../lib/services/alertService';
 import useUserStore from './hooks/useUserStore';
 import useModalStore from './hooks/useModalStore';
 import useBaseStore from './hooks/useBaseStore';
+import useSearchStore from './hooks/useSearchStore';
+import useCommonStore from './hooks/useCommonStore';
 
 import ProjectsPreview from './common/libraryElements/ProjectsPreview';
 import List from './common/gallery/List';
@@ -23,9 +25,11 @@ const Projects = observer(() => {
   const { hasPermissions } = useUserStore();
   const { openModal } = useModalStore();
   const { sendRequest } = useBaseStore();
+  const { prefixes, whiteLabelManager } = useCommonStore();
 
   const [list, dispatchList] = React.useReducer(listReducer, listInitialState);
   const [foldersList, dispatchFoldersList] = React.useReducer(listReducer, listInitialState);
+  const { q, reset: resetSearch } = useSearchStore();
 
   useEffect(() => {
     updateFolders();
@@ -41,6 +45,13 @@ const Projects = observer(() => {
     updateList();
   }, [foldersList.activeItem]);
 
+  useEffect(() => dispatchList({
+    type: ACTION_TYPES.SET_QUERY,
+    value: q,
+  }), [q]);
+
+  useEffect(() => resetSearch(), []);
+
   const updateList = () => {
     dispatchList({
       type: ACTION_TYPES.SET_INITIAL,
@@ -48,6 +59,8 @@ const Projects = observer(() => {
         path: '/api/users/me/makes',
         content: (props) => (
           <ProjectsPreview
+            prefixes={prefixes}
+            whiteLabel={whiteLabelManager}
             updateItem={updateCurrentProject}
             updateList={updateList}
             {...props}
@@ -58,6 +71,7 @@ const Projects = observer(() => {
           folder: foldersList.activeItem && foldersList.activeItem._id,
           archived: foldersList.activeItem === ARCHIVED ? { $in: true } : { $in: [null, false] },
         },
+        orderBy: { createdAt: -1 },
       },
     });
   };

@@ -2,23 +2,41 @@ import React, { useMemo } from 'react';
 import { observer } from 'mobx-react';
 import moment from 'moment';
 import SVGInline from 'react-svg-inline';
+import Link from 'next/link';
+
+import HelpIconComponent from '../HelpIcon';
 
 import PropTypes from '../../../lib/PropTypes';
 import useModalStore from '../../hooks/useModalStore';
 
 import { DEFAULT_THUMBNAIL } from '../../../lib/constants/project';
 import { TEMPLATE_PREVIEW_MODAL, PROJECT_SETTINGS_MODAL } from '../../../lib/constants/modals';
+import { templatesTooltips } from '../../../lib/constants/tooltips';
+import { EDITOR_TYPES } from '../../../lib/constants/routing';
 
 import editProjectIcon from '../../../public/static/svgImages/common/edit-project-icon.svg';
 
 const TemplatesPreview = observer((props) => {
-  const { item, updateItem, updateList } = props;
+  const { item, updateItem, updateList, prefixes, whiteLabel } = props;
 
   const date = useMemo(() => (
     moment(item.createdAt).format('MM-DD-YYYY')
   ), [item.updatedAt]);
 
   const { openModal } = useModalStore();
+
+  const editorLink = useMemo(() => {
+    const project = `edit?project=${item.project._id}`;
+    switch (item.editor) {
+      case EDITOR_TYPES.REVOLUTION:
+        return project;
+      case EDITOR_TYPES.GO:
+        return `http://${prefixes.go}.${whiteLabel.domain}/${project}`;
+      case EDITOR_TYPES.DEFAULT:
+        return `http://${prefixes.editor}.${whiteLabel.domain}/en-US/editor/${item.project._id}/edit`;
+      default: break;
+    }
+  }, [item, item.editor]);
 
   return (
     <div className="projects-library__item library__item">
@@ -35,7 +53,22 @@ const TemplatesPreview = observer((props) => {
         >
           Preview
         </button>
-        <button className="projects-item-edit">Edit</button>
+        <div className="projects-item-buttons__second">
+          <HelpIconComponent noIcon message={templatesTooltips.editProjectButton}>
+            <div className="projects-item-edit">
+              <Link href={editorLink || ''}>
+                Edit
+              </Link>
+            </div>
+          </HelpIconComponent>
+          <HelpIconComponent noIcon message={templatesTooltips.remixProjectButton}>
+            <div className="projects-item-edit">
+              <Link href={`edit?remix=${item.project._id}`}>
+                Remix
+              </Link>
+            </div>
+          </HelpIconComponent>
+        </div>
       </div>
       <div className="library__item-information">
         <span>{item.title}</span>
