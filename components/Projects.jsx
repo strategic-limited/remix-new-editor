@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect } from 'react';
 import { observer } from 'mobx-react';
 import classnames from 'classnames';
+import { useRouter } from 'next/router';
 
 import { initialState as listInitialState, reducer as listReducer } from '../lib/utils/reducers/listReducer';
 
@@ -27,6 +28,8 @@ const Projects = observer(() => {
   const { sendRequest } = useBaseStore();
   const { prefixes, whiteLabelManager } = useCommonStore();
 
+  const router = useRouter();
+
   const [list, dispatchList] = React.useReducer(listReducer, listInitialState);
   const [foldersList, dispatchFoldersList] = React.useReducer(listReducer, listInitialState);
   const { q, reset: resetSearch } = useSearchStore();
@@ -37,9 +40,15 @@ const Projects = observer(() => {
 
   useEffect(() => {
     if (foldersList.init) {
-      updateList();
+      updateList(true);
     }
   }, [foldersList.init]);
+
+  useEffect(() => {
+    if (foldersList.items.length > 0 && router.query.folder) {
+      selectFolder(router.query.folder);
+    }
+  }, [foldersList.items]);
 
   useEffect(() => {
     updateList();
@@ -52,7 +61,11 @@ const Projects = observer(() => {
 
   useEffect(() => resetSearch(), []);
 
-  const updateList = () => {
+  const updateList = (isInit = false) => {
+    if (router.query.folder && isInit) {
+      return;
+    }
+
     dispatchList({
       type: ACTION_TYPES.SET_INITIAL,
       value: {
@@ -83,13 +96,14 @@ const Projects = observer(() => {
     });
   };
 
-  useEffect(() => {
-    if (!foldersList.activeItem) {
-      selectFolder();
-    }
-  }, [foldersList.activeItem]);
-
   const selectFolder = useCallback((item) => {
+    if (item?.title || item === ARCHIVED) {
+      router.push({
+        query: { folder: item === ARCHIVED ? ARCHIVED : item?.title },
+      });
+    } else {
+      router.push('/projects');
+    }
     dispatchFoldersList({
       type: ACTION_TYPES.SET_ACTIVE_ITEM,
       value: item || null,
