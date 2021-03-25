@@ -51,6 +51,9 @@ const Projects = observer(() => {
   }, [foldersList.items]);
 
   useEffect(() => {
+    if (!foldersList.activeItem) {
+      selectFolder();
+    }
     updateList();
   }, [foldersList.activeItem]);
 
@@ -97,9 +100,9 @@ const Projects = observer(() => {
   };
 
   const selectFolder = useCallback((item) => {
-    if (item?.title || item === ARCHIVED) {
+    if (item || item === ARCHIVED) {
       router.push({
-        query: { folder: item === ARCHIVED ? ARCHIVED : item?.title },
+        query: { folder: item === ARCHIVED ? ARCHIVED : item.title || item },
       });
     } else {
       router.push('/projects');
@@ -121,10 +124,7 @@ const Projects = observer(() => {
         'DELETE',
         `/api/users/me/folders/${item._id}`,
       );
-      await updateFolders();
-      if (!foldersList.activeItem) {
-        selectFolder();
-      }
+      updateFolders();
       showSuccess(`Folder "${item.title}" is successfully deleted!`);
     }
   };
