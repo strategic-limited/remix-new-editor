@@ -121,7 +121,10 @@ const Projects = observer(() => {
         'DELETE',
         `/api/users/me/folders/${item._id}`,
       );
-      updateFolders();
+      await updateFolders();
+      if (!foldersList.activeItem) {
+        selectFolder();
+      }
       showSuccess(`Folder "${item.title}" is successfully deleted!`);
     }
   };
