@@ -9,16 +9,25 @@ import { ACTION_TYPES } from '../../../lib/constants/reducers/listReducer';
 import { TEMPLATES_SEGMENTS } from '../../../lib/constants/templateSegments';
 import List from '../../common/gallery/List';
 import NicheScript from './NicheScript';
+import PropTypes from '../../../lib/PropTypes';
 
-const NicheScriptsModalContent = observer(() => {
+import { entities } from '../../../lib/constants/templateGenerator';
+
+const NicheScriptsModalContent = observer(({ onSelect, activeElement }) => {
   const [list, dispatchList] = React.useReducer(listReducer, listInitialState);
 
   const select = useCallback((item) => {
     dispatchList({
-      type: ACTION_TYPES.SET_ACTIVE_ITEM,
+      type: ACTION_TYPES.TOGGLE_ACTIVE_ITEM,
       value: item || null,
     });
   }, []);
+
+  useEffect(() => {
+    if (list.init) {
+      return onSelect(entities.NICHE_SCRIPT, list.activeItem);
+    }
+  }, [list.activeItem]);
 
   useEffect(() => dispatchList({
     type: ACTION_TYPES.SET_INITIAL,
@@ -38,6 +47,7 @@ const NicheScriptsModalContent = observer(() => {
       filter: {
         archived: { $in: [null, false] },
       },
+      activeItem: activeElement,
       orderBy: {
         createdAt: -1,
       },
@@ -76,5 +86,10 @@ const NicheScriptsModalContent = observer(() => {
     </>
   );
 });
+
+NicheScriptsModalContent.propTypes = {
+  onSelect: PropTypes.func.isRequired,
+  activeElement: PropTypes.shape({}),
+};
 
 export default NicheScriptsModalContent;

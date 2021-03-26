@@ -15,6 +15,7 @@ import PopcornStore from './stores/popcorn.store';
 import MakeStore from './stores/make.store';
 import SocketStore from './stores/socket.store';
 import MultiselectStore from './stores/multiselect.store';
+import MultiselectTemplateStore from './stores/multiselect.template.store';
 import TimelineStore from './stores/timeline.store';
 import SearchStore from './stores/search.store';
 import WhiteLabelManager from '../lib/white-label/manager';
@@ -237,6 +238,7 @@ export async function initCreateStores(isServer, source, req, preloader) {
       }),
       popcornStore: new PopcornStore({}),
       multiSelectStore: new MultiselectStore({ projectStore, userStore }),
+      multiSelectTemplateStore: new MultiselectTemplateStore({ projectStore, userStore }),
     };
   }
   if (preloader) {
@@ -308,6 +310,7 @@ export function init(source) {
       }),
       popcornStore: new PopcornStore({}),
       multiSelectStore: new MultiselectStore({ projectStore, userStore }),
+      multiSelectTemplateStore: new MultiselectTemplateStore({ projectStore, userStore }),
     };
   }
   // initializeSockets(creator.authorization, creator.currentUser, creator.hostname);

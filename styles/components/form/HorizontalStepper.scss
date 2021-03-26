@@ -1,8 +1,18 @@
+$passed-color: #37B223;
+
 .stepper-container {
-  margin-left: 65%;
-  position: relative;
-  top: 2rem;
   height: 0;
+  display: flex;
+  align-self: flex-end;
+  width: 60%;
+  justify-content: center;
+  flex-direction: column;
+  padding-bottom: 0.2em;
+
+  &:after {
+    content:'';
+    padding-bottom: 1.5em;
+  }
 
   .active {
     .MuiStepLabel-label {
@@ -28,6 +38,15 @@
         border-radius: 100%;
       }
     }
+
+    .passed {
+      .MuiStepLabel-iconContainer.MuiStepLabel-alternativeLabel {
+        background: $passed-color;
+      }
+      .MuiStepIcon-completed {
+        border: 1px solid $passed-color;
+      }
+  }
 
     .MuiStepLabel-label {
       color: $white !important;

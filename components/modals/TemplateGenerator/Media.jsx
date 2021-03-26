@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useReducer } from 'react';
+import React, { useEffect, useState, useReducer, useCallback } from 'react';
 import { observer } from 'mobx-react';
 import { tabItems } from '../../../lib/constants/library';
 import useMediaStore from '../../hooks/useMediaStore';
@@ -11,10 +11,12 @@ import { ASSET_TYPES } from '../../../lib/constants/media';
 import VideoTemplate from '../../common/projectDataList/VideoTemplate';
 import { PREVIEW_MEDIA_MODAL } from '../../../lib/constants/modals';
 import useModalStore from '../../hooks/useModalStore';
+import PropTypes from '../../../lib/PropTypes';
+import { entities } from '../../../lib/constants/templateGenerator';
 
 const PER_PAGE = 15;
 
-const Media = observer(() => {
+const Media = observer(({ onSelect }) => {
   const {
     videoTemplateProvidersInfo,
     getAssets,
@@ -34,6 +36,8 @@ const Media = observer(() => {
     e.stopPropagation();
   }, []);
 
+  const selectMedia = useCallback((item) => onSelect(entities.VIDEO, item), []);
+
   useEffect(() => {
     dispatch({
       type: ACTION_TYPES.SET_INITIAL,
@@ -49,9 +53,7 @@ const Media = observer(() => {
           <VideoTemplate
             className="video__item"
             onPreview={onPreview(options)}
-            onSelect={() => {
-              // todo implement it
-            }}
+            onSelect={selectMedia}
             {...options}
           />
         ),
@@ -104,5 +106,9 @@ const Media = observer(() => {
     </>
   );
 });
+
+Media.propTypes = {
+  onSelect: PropTypes.func.isRequired,
+};
 
 export default Media;

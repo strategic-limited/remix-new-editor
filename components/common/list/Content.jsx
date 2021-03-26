@@ -55,7 +55,10 @@ Content.propTypes = {
   isLoading: PropTypes.bool.isRequired,
   element: PropTypes.func.isRequired,
   className: PropTypes.string,
-  activeItem: PropTypes.string,
+  activeItem: PropTypes.oneOfType([
+    PropTypes.shape({}),
+    PropTypes.string,
+  ]),
   query: PropTypes.string,
 };
 export default Content;

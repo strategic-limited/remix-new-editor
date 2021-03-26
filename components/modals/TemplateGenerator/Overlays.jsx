@@ -10,19 +10,27 @@ import { JSON_TRANSITION_TABS } from '../../../lib/constants/jsonTransition';
 import { ACTION_TYPES } from '../../../lib/constants/reducers/listReducer';
 import { makeTypes } from '../../../lib/constants/makes';
 import PopcornPreview from '../../common/libraryElements/PopcornPreview';
+import { entities } from '../../../lib/constants/templateGenerator';
+import PropTypes from '../../../lib/PropTypes';
 
 const PER_PAGE = 15;
 
-const Overlays = observer(() => {
+const Overlays = observer(({ onSelect, activeElement }) => {
   const [overlaysList, dispatchOverlaysList] = useReducer(listReducer, listInitialState);
   const [searchedOverlays, setSearchedOverlays] = useState(overlaysList);
 
   const selectOverlay = useCallback((item) => {
     dispatchOverlaysList({
-      type: ACTION_TYPES.SET_ACTIVE_ITEM,
+      type: ACTION_TYPES.TOGGLE_ACTIVE_ITEM,
       value: item || null,
     });
   }, []);
+
+  useEffect(() => {
+    if (overlaysList.init) {
+      return onSelect(entities.OVERLAY, overlaysList.activeItem);
+    }
+  }, [overlaysList.activeItem]);
 
   useEffect(() => {
     dispatchOverlaysList({
@@ -39,6 +47,7 @@ const Overlays = observer(() => {
         filter: JSON_TRANSITION_TABS['16:9'].data,
         perPage: PER_PAGE,
         params: { segment: makeTypes.TRANSITIONS },
+        activeItem: activeElement,
       },
     });
   }, []);
@@ -72,5 +81,10 @@ const Overlays = observer(() => {
     </>
   );
 });
+
+Overlays.propTypes = {
+  onSelect: PropTypes.func.isRequired,
+  activeElement: PropTypes.shape({}),
+};
 
 export default Overlays;
