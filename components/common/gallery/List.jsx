@@ -45,8 +45,6 @@ const List = observer((
     }
   };
 
-  const items = React.useMemo(() => list.items, [list.items]);
-
   useEffect(() => {
     if (list.init) {
       getItems();
@@ -59,14 +57,14 @@ const List = observer((
   return (
     <div className={className}>
       <Content
-        items={items}
+        items={list.items}
         element={itemElement}
         uploadNewItems={getItems}
         isLoading={list.isLoading}
         hasMore={list.hasMoreData}
         className={contentClassName}
         activeItem={list.activeItem}
-        activeElements={list.activeElements}
+        query={list.query}
       />
     </div>
   );
