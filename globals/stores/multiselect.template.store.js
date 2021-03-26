@@ -192,8 +192,7 @@ export default class MultiselectTemplateStore {
 
     recompressProject(projectData, newDuration, true);
     const stringifyData = JSON.stringify(projectData);
-    this.item = { project: { data: stringifyData }, url: 'https://dev-cdn.vidcloud.io/v/115euac2im0tt1ojw9li' };
-    // this.item = { project: { data: stringifyData }, url: this.selectedNiche.url };
+    this.item = { project: { data: stringifyData }, url: this.selectedNiche.url };
     return stringifyData;
   }
 

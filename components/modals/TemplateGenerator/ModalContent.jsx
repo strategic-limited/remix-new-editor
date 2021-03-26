@@ -142,9 +142,9 @@ const ModalContent = observer(({ setHeaderProps, handleClose }) => {
             {nextButton}
           </button>
           <HorizontalStepper
-            steps={[{ label: 'Video', passed: isPreview && selectedVideo.size },
-              { label: 'Script', passed: isPreview && selectedNiche },
-              { label: 'Overlay', passed: isPreview && selectedOverlay },
+            steps={[{ label: 'Video', passed: isPreview && !!selectedVideo.size },
+              { label: 'Script', passed: isPreview && !!selectedNiche },
+              { label: 'Overlay', passed: isPreview && !!selectedOverlay },
             ]}
             activeStep={isPreview && !selectedOverlay ? STEPS.OVERLAY : activeTab}
           />

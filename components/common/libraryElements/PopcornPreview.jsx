@@ -86,6 +86,7 @@ const PopcornPreview = observer((
             className={action.className}
             svg={action.icon}
             onClick={action.onClick(item)}
+            key={action.name}
           />
         ))}
         { isActive && (
@@ -109,6 +110,12 @@ PopcornPreview.propTypes = {
     _id: PropTypes.string.isRequired,
   }),
   className: PropTypes.string,
+  actions: PropTypes.arrayOrObservableArrayOf(PropTypes.shape({
+    onClick: PropTypes.func.isRequired,
+    className: PropTypes.string,
+    name: PropTypes.string.isRequired,
+    icon: PropTypes.string.isRequired,
+  }).isRequired),
   item: PropTypes.shape({
     _id: PropTypes.string.isRequired,
     title: PropTypes.string.isRequired,

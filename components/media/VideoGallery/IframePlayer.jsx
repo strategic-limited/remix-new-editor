@@ -18,6 +18,8 @@ const IframePlayer = (props) => {
 
   const { containerClassName, videoClassName, item: { url, title }, item } = props;
 
+  const frameRef = React.useRef(`${Date.now()}/${Math.random()}`);
+
   const [isLoading, setIsLoading] = React.useState(true);
 
   const parsedProject = React.useMemo(() => JSON.parse(item.project.data),
@@ -35,15 +37,12 @@ const IframePlayer = (props) => {
     .join('&')}&IMAGE${DEFAULT_USER_IMAGE}`, [queryParams]);
 
   const preplayHandler = (event) => {
-    const { source: frameConductor, data: { topic } } = event;
-    if (topic !== 'preplay') {
+    const { source: frameConductor, data: { topic, preplayId }, data } = event;
+    if (topic !== 'preplay' || preplayId !== frameRef.current || !frameConductor) {
       return;
     }
 
-    if (!frameConductor) {
-      return;
-    }
-
+    window.removeEventListener('message', preplayHandler);
     frameConductor.postMessage({
       topic: 'preplay',
       config: {
@@ -64,13 +63,14 @@ const IframePlayer = (props) => {
         title: item.title,
       },
     }, url);
-    window.removeEventListener('message', preplayHandler);
     setIsLoading(false);
   };
 
   React.useEffect(() => {
-    window.addEventListener('message', preplayHandler);
-  }, []);
+    if (frameRef?.current) {
+      window.addEventListener('message', preplayHandler);
+    }
+  }, [frameRef?.current]);
 
   return (
     <div className={containerClassName}>
@@ -78,7 +78,7 @@ const IframePlayer = (props) => {
       <iframe
         className={videoClassName}
         title={title}
-        src={`${url}?preplay=postMessage&${queryString}`}
+        src={`${url}?preplay=postMessage&preplayId=${frameRef.current}&${queryString}`}
         frameBorder="0"
         allow="autoplay; fullscreen"
         mozallowfullscreen="true"

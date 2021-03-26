@@ -62,6 +62,7 @@ const Preview = observer(({ setActiveTab }) => {
     icon: minusIcon,
     onClick: removeVideo,
     className: 'preview__delete',
+    name: 'video-delete',
   },
   ]), [hasOneVideo]);
 
@@ -69,6 +70,7 @@ const Preview = observer(({ setActiveTab }) => {
     icon: minusIcon,
     onClick: removeOverlay,
     className: 'preview__delete',
+    name: 'overlay-delete',
   },
   ]), [hasOneVideo]);
 

@@ -1,11 +1,11 @@
 import React, { useRef } from 'react';
-import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import { observer } from 'mobx-react';
 
 import SVGInline from 'react-svg-inline';
 import useMultiselectTemplateStore from '../../hooks/useMultiselectTemplateStore';
 import selectIcon from '../../../public/static/images/media/icon-select.svg';
+import PropTypes from '../../../lib/PropTypes';
 
 const VideoTemplate = (props) => {
   const {
@@ -59,6 +59,7 @@ const VideoTemplate = (props) => {
           className={action.className}
           svg={action.icon}
           onClick={() => action.onClick(item)}
+          key={action.name}
         />
       ))}
       <video
@@ -98,7 +99,12 @@ VideoTemplate.propTypes = {
   onPreview: PropTypes.func,
   className: PropTypes.string,
   needSelect: PropTypes.bool,
-  // todo add actions
+  actions: PropTypes.arrayOrObservableArrayOf(PropTypes.shape({
+    onClick: PropTypes.func.isRequired,
+    className: PropTypes.string,
+    name: PropTypes.string.isRequired,
+    icon: PropTypes.string.isRequired,
+  }).isRequired),
 };
 
 export default observer(VideoTemplate);
