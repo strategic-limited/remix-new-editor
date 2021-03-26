@@ -106,7 +106,7 @@ const ModalContent = observer(({ setHeaderProps, handleClose }) => {
       }
     } else {
       let step = 1;
-      if (activeTab === 1 && !selectedVideo.size < 2) {
+      if (activeTab === 1 && selectedVideo.size < 2) {
         step = 2;
       }
       setTab(activeTab + step);
