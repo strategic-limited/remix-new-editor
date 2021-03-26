@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useMemo } from 'react';
+import React, { useEffect, useState, useMemo, useCallback } from 'react';
 import PropTypes from 'prop-types';
 import { observer } from 'mobx-react';
 
@@ -30,7 +30,7 @@ const ModalContent = observer(({ setHeaderProps, handleClose }) => {
     clearData,
   } = templateStore;
 
-  const setActiveTab = React.useCallback((tab) => {
+  const setActiveTab = useCallback((tab) => {
     let message;
     switch (tab) {
       case STEPS.SCRIPT:
@@ -63,9 +63,9 @@ const ModalContent = observer(({ setHeaderProps, handleClose }) => {
     }
   }, [selectedVideo.size, selectedNiche]);
 
-  const onSelect = React.useCallback((entity, item) => toggleElement(entity, item), []);
+  const onSelect = useCallback((entity, item) => toggleElement(entity, item), []);
 
-  const steps = React.useMemo(() => [
+  const steps = useMemo(() => [
     { label: 'Video', content: <Media onSelect={onSelect} /> },
     { label: 'Script', content: <NicheScriptsModalContent onSelect={onSelect} activeElement={selectedNiche} /> },
     { label: 'Overlay', content: <Overlays onSelect={onSelect} activeElement={selectedOverlay} /> },
@@ -82,11 +82,11 @@ const ModalContent = observer(({ setHeaderProps, handleClose }) => {
     setHeaderProps({ activeTab });
   }, [activeTab]);
 
-  const allowedAdd = React.useMemo(() => activeTab > STEPS.OVERLAY, [activeTab]);
+  const allowedAdd = useMemo(() => activeTab > STEPS.OVERLAY, [activeTab]);
 
-  const nextButton = React.useMemo(() => (allowedAdd ? 'Add to Timeline' : 'Next'), [allowedAdd]);
+  const nextButton = useMemo(() => (allowedAdd ? 'Add to Timeline' : 'Next'), [allowedAdd]);
 
-  const onNext = React.useCallback(async () => {
+  const onNext = useCallback(async () => {
     if (allowedAdd) {
       let hasError = false;
       try {
@@ -113,7 +113,7 @@ const ModalContent = observer(({ setHeaderProps, handleClose }) => {
     }
   }, [allowedAdd, activeTab]);
 
-  const disabledButton = React.useMemo(() => {
+  const disabledButton = useMemo(() => {
     if (isLoading) {
       return true;
     }
@@ -128,7 +128,7 @@ const ModalContent = observer(({ setHeaderProps, handleClose }) => {
     }
   }, [activeTab, selectedVideo.size, selectedNiche]);
 
-  const isPreview = React.useMemo(() => activeTab === STEPS.PREVIEW, [activeTab]);
+  const isPreview = useMemo(() => activeTab === STEPS.PREVIEW, [activeTab]);
 
   return (
     <>
