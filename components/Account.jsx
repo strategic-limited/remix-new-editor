@@ -1,13 +1,24 @@
-import React, { useEffect, useMemo } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { observer } from 'mobx-react';
 import classnames from 'classnames';
 import Link from 'next/link';
+import SVGInline from 'react-svg-inline';
 
 import useUserStore from './hooks/useUserStore';
 
 import AccountAvatar from './common/account/AccountAvatar';
 import AccountField from './common/account/AccountField';
 import AccountPasswordField from './common/account/AccountPasswordField';
+
+import generalIcon from '../public/static/svgImages/account/general-icon.svg';
+import passwordIcon from '../public/static/svgImages/account/password-icon.svg';
+import apiKeyIcon from '../public/static/svgImages/account/api-key-icon.svg';
+
+const TABS = [
+  { label: 'General', icon: generalIcon },
+  { label: 'Password', icon: passwordIcon },
+  { label: 'Api key', icon: apiKeyIcon },
+];
 
 const Account = observer(() => {
   const userStore = useUserStore();
@@ -17,6 +28,8 @@ const Account = observer(() => {
     setApiKey,
     hasPermissions,
   } = userStore;
+
+  const [activeTab, setActiveTab] = useState(TABS[0].label);
 
   const userData = useMemo(() => userStore.accountDataArray,
     [userStore?.accountDataArray]);
@@ -47,6 +60,20 @@ const Account = observer(() => {
           onUploadImage={onUploadImage}
           hasPermissions={hasPermissions}
         />
+        <div className="user-panel__first-level__buttons">
+          {TABS.map((tab) => (
+            <button
+              className={classnames({ active: activeTab === tab.label })}
+              onClick={() => setActiveTab(tab.label)}
+            >
+              {tab.label}
+              <SVGInline
+                className="user-panel__first-level__buttons__tab-icon"
+                svg={tab.icon}
+              />
+            </button>
+          ))}
+        </div>
       </div>
       <div className="user-panel__second-level">
         <div className="user-panel__info-panel">
@@ -55,13 +82,25 @@ const Account = observer(() => {
           </span>
         </div>
         <div className={classnames('user-panel__data', { 'fields-dark-theme': hasPermissions })}>
-          <AccountPasswordField newPasswordValue={onChangePassword} />
-          {userData && userData.map((item) => (
-            <AccountField
-              item={item}
-              hasPermissions={hasPermissions}
-            />
-          ))}
+          {activeTab === TABS[0].label && (
+            userData && userData.slice(0, 2).map((item) => (
+              <AccountField
+                item={item}
+                hasPermissions={hasPermissions}
+              />
+            ))
+          )}
+          {activeTab === TABS[1].label && (
+            <AccountPasswordField newPasswordValue={onChangePassword} />
+          )}
+          {activeTab === TABS[2].label && (
+            userData && userData.slice(2, 4).map((item) => (
+              <AccountField
+                item={item}
+                hasPermissions={hasPermissions}
+              />
+            ))
+          )}
         </div>
         <div className="user-panel__buttons-box">
           <button className="user-panel__buttons-box-button">

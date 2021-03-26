@@ -193,6 +193,44 @@
 
   &__first-level {
     height: 2vh;
+    display: flex;
+    justify-content: center;
+
+    &__buttons {
+      margin-top: 1rem;
+      width: calc(10% + 10rem);
+      display: flex;
+      justify-content: space-between;
+      height: calc(1vh + 1.52rem);
+
+      &__tab-icon {
+        margin-left: 0.25rem;
+
+        svg {
+          width: calc(0.5vw + 0.3em);
+          height: calc(0.5vw + 0.3em);
+
+          path {
+            stroke: #9292B5;
+          }
+        }
+      }
+
+      .active {
+        background: #505070;
+      }
+
+      button {
+        @include reset-button;
+        font-size: calc(0.5vw + 0.3em);
+        height: 100%;
+        color: #9292B5;
+        background: rgba(58, 58, 81, 0.5);
+        border-radius: 5px;
+        text-transform: uppercase;
+        padding: 5px 10px !important;
+      }
+    }
   }
 
   &__second-level {
