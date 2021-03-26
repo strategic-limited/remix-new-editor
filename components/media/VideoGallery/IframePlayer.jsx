@@ -37,7 +37,7 @@ const IframePlayer = (props) => {
     .join('&')}&IMAGE${DEFAULT_USER_IMAGE}`, [queryParams]);
 
   const preplayHandler = (event) => {
-    const { source: frameConductor, data: { topic, preplayId }, data } = event;
+    const { source: frameConductor, data: { topic, preplayId } } = event;
     if (topic !== 'preplay' || preplayId !== frameRef.current || !frameConductor) {
       return;
     }
