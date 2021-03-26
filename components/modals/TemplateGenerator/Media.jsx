@@ -53,7 +53,7 @@ const Media = observer(({ onSelect }) => {
           <VideoTemplate
             className="video__item"
             onPreview={onPreview(options)}
-            onSelect={(item) => selectMedia(item)}
+            onSelect={selectMedia}
             {...options}
           />
         ),
@@ -109,7 +109,6 @@ const Media = observer(({ onSelect }) => {
 
 Media.propTypes = {
   onSelect: PropTypes.func.isRequired,
-  activeElements: PropTypes.observableMap,
 };
 
 export default Media;

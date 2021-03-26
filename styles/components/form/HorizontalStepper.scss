@@ -1,10 +1,18 @@
 $passed-color: #37B223;
 
 .stepper-container {
-  margin-left: 75%;
-  position: relative;
-  top: 3rem;
   height: 0;
+  display: flex;
+  align-self: flex-end;
+  width: 60%;
+  justify-content: center;
+  flex-direction: column;
+  padding-bottom: 0.2em;
+
+  &:after {
+    content:'';
+    padding-bottom: 1.5em;
+  }
 
   .active {
     .MuiStepLabel-label {

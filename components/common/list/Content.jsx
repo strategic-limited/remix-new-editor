@@ -1,4 +1,5 @@
-import React, { Fragment } from 'react';
+import React, { Fragment, useMemo } from 'react';
+import classnames from 'classnames';
 import { Waypoint } from 'react-waypoint';
 import PropTypes from '../../../lib/PropTypes';
 import { LibrarySpinner } from '../../media/Loader';
@@ -11,29 +12,35 @@ const Content = ({
   element: Element,
   className,
   activeItem,
-}) => (
-  <div className={className}>
-    {items && items.length ? (
-      <Fragment>
-        {items.map((item) => (
-          <Element
-            item={item}
-            key={item._id + new Date()}
-            activeItem={activeItem}
-          />
-        ))}
-      </Fragment>
-    ) : null}
-    {isLoading && hasMore && <LibrarySpinner />}
-    {
+  query,
+}) => {
+  const notFound = useMemo(() => {
+    if (isLoading || !query) {
+      return null;
+    }
+    return (<span className={classnames('nothing-found')}>Nothing found</span>);
+  }, [isLoading, query]);
+
+  return (
+    <div className={className}>
+      {items && items.length ? (
+        <Fragment>
+          {items.map((item) => (
+            <Element item={item} key={item._id + new Date()} activeItem={activeItem} />
+          ))}
+        </Fragment>
+      ) : notFound}
+      {isLoading && hasMore && <LibrarySpinner />}
+      {
       !isLoading && hasMore && (
         <Waypoint bottomOffset="3%" onEnter={uploadNewItems}>
           <span className="list-waypoint" />
         </Waypoint>
       )
     }
-  </div>
-);
+    </div>
+  );
+};
 
 Content.defaultProps = {
   className: 'list-items',
@@ -52,5 +59,6 @@ Content.propTypes = {
     PropTypes.shape({}),
     PropTypes.string,
   ]),
+  query: PropTypes.string,
 };
 export default Content;
