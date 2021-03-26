@@ -68,7 +68,20 @@ const ModalContent = observer(({ setHeaderProps, handleClose }) => {
     }
   }, [selectedVideo.size, selectedNiche]);
 
-  const onSelect = useCallback((entity, item) => toggleElement(entity, item), []);
+  const onSelect = React.useCallback((entity, item) => {
+    switch (entity) {
+      case 'video':
+        if (selectedVideo.size < 5 || selectedVideo.has(item._id)) {
+          toggleElement(entity, item);
+        } else {
+          showWarning('Select only 5 videos at a maximum. '
+            + 'If you want to add more, you can do so later in the timeline.');
+        }
+        break;
+      default:
+        toggleElement(entity, item);
+    }
+  }, []);
 
   const steps = useMemo(() => [
     { label: 'Video', content: <Media onSelect={onSelect} /> },
