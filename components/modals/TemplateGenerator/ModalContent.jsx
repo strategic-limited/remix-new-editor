@@ -13,7 +13,7 @@ import { showError } from '../../../lib/services/alertService';
 import useProjectStore from '../../hooks/useProjectStore';
 import { LibrarySpinner } from '../../media/Loader';
 import Preview from './Preview';
-import {STEPS} from "../../../lib/constants/templateGenerator";
+import { STEPS } from '../../../lib/constants/templateGenerator';
 
 
 const ModalContent = observer(({ setHeaderProps, handleClose }) => {
