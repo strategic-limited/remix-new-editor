@@ -54,6 +54,7 @@ const Media = observer(({ onSelect }) => {
             className="video__item"
             onPreview={onPreview(options)}
             onSelect={(item) => selectMedia(item)}
+            needSelect
             {...options}
           />
         ),

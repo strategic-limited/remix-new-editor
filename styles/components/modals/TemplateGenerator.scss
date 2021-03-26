@@ -300,6 +300,22 @@ $fontSize: 0.9em;
       overflow: hidden;
       width: 100%;
 
+      .select-overlay-container {
+        position: absolute;
+        width: 90%;
+        margin: auto;
+        height: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+      }
+
+      &.select {
+        border: 2px dashed #575773;
+        background: repeating-linear-gradient(-60deg, #575773 0, #575773 1px, transparent 1px, transparent 5px);
+      }
+
       &:hover {
         border: 2px solid $secondary-color;
         background-color: #222228;
@@ -569,6 +585,7 @@ div.generator-scripts {
 }
 
 .preview {
+  &__delete,
   &__select {
     @include reset-button;
     position: absolute;
@@ -582,6 +599,18 @@ div.generator-scripts {
 
     svg {
       width: 10px;
+    }
+  }
+  &__delete {
+    background: none;
+    right: 3px;
+    left: inherit;
+    width: 20px;
+    height: 20px;
+    pointer-events: auto !important;
+    z-index: 3;
+    svg {
+      width: 100%;
     }
   }
   &__title {
@@ -603,12 +632,30 @@ div.generator-scripts {
 
 .preview-tab {
   &-settings {
-    flex-grow: 5;
+    width: 50%;
     display: flex;
   }
 
   &__content-watch {
-    flex-grow: 6;
+    width: 50%;
+    position: relative;
+
+    .iframe-container {
+      width: 16vW * 2;
+      height: 9vW * 2;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .video-player {
+      width: 100%;
+      height: 100%;
+
+      frame {
+        width: 100%;
+        height: 100%;
+      }
+    }
   }
 
   &__content {
@@ -622,7 +669,14 @@ div.generator-scripts {
 
       .overlays__item-container,
       .video-element {
-        width: 35% !important;
+        width: 40% !important;
+      }
+
+      .overlays__item {
+        &.disabled {
+          pointer-events: none;
+          opacity: 0.5;
+        }
       }
 
       .elements-list {
@@ -634,6 +688,7 @@ div.generator-scripts {
     &-scripts {
       display: flex;
       width: 30%;
+      justify-content: center;
 
       .niche-script {
         @include reset-button;
@@ -646,7 +701,7 @@ div.generator-scripts {
         padding: 8%;
         border: 2px solid $media-library-color;
         border-radius: 14px;
-        width: 52%;
+        width: 62%;
         height: 22vh;
         margin-bottom: 2em;
         position: relative;

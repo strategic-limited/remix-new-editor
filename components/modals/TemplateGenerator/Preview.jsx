@@ -1,60 +1,142 @@
-import React, { memo, useState, useMemo } from 'react';
+import React, { useState, useMemo, useCallback, useEffect } from 'react';
+import { observer } from 'mobx-react';
+import classnames from 'classnames';
 import IframePlayer from '../../media/VideoGallery/IframePlayer';
 import useMultiselectTemplateStore from '../../hooks/useMultiselectTemplateStore';
 import VideoTemplate from '../../common/projectDataList/VideoTemplate';
 import PopcornPreview from '../../common/libraryElements/PopcornPreview';
-import NicheScript from "./NicheScript";
+import NicheScript from './NicheScript';
+import { entities, STEPS } from '../../../lib/constants/templateGenerator';
+import useProjectStore from '../../hooks/useProjectStore';
+
+import minusIcon from '../../../public/static/svgImages/minus.svg';
+import ProjectLoader from '../../common/ProjectLoader';
+import { showError } from '../../../lib/services/alertService';
 
 
-const Preview = memo(() => {
-  const [state, setState] = useState('Hey');
+const Preview = observer(({ setActiveTab }) => {
   const templateStore = useMultiselectTemplateStore();
+  const { showWarning } = useProjectStore();
 
-  const { selectedVideo, selectedOverlay, selectedNiche } = templateStore;
+  const {
+    selectedVideo,
+    selectedOverlay,
+    selectedNiche,
+    toggleElement,
+    getPreviewData,
+    item: previewData,
+  } = templateStore;
+
+  const [isLoading, setIsLoading] = useState(!previewData);
+
+  useEffect(() => {
+    if (!previewData) {
+      const fetchData = async () => {
+        await getItem();
+      };
+      fetchData();
+    }
+  }, [previewData]);
+
+  useEffect(() => {
+    setIsLoading(!previewData);
+  }, [previewData]);
+
+  const removeVideo = useCallback((item) => {
+    if (selectedVideo.size <= 2) {
+      showWarning('To use overlays, you need to select two or more videos');
+    }
+    setIsLoading(true);
+    toggleElement(entities.VIDEO, item);
+  }, [selectedVideo.size]);
+
+  const removeOverlay = useCallback(() => (e) => {
+    e.stopPropagation();
+    setIsLoading(true);
+    toggleElement(entities.OVERLAY);
+  }, []);
+
+  const hasOneVideo = useMemo(() => selectedVideo.size < 2, [selectedVideo.size]);
+
+  const videoActions = useMemo(() => (hasOneVideo ? null : [{
+    icon: minusIcon,
+    onClick: removeVideo,
+    className: 'preview__delete',
+  },
+  ]), [hasOneVideo]);
+
+  const overlayActions = useMemo(() => (hasOneVideo ? null : [{
+    icon: minusIcon,
+    onClick: removeOverlay,
+    className: 'preview__delete',
+  },
+  ]), [hasOneVideo]);
 
   const videoElements = useMemo(() => {
     if (!selectedVideo.size) {
-      return <span>Not Find</span>;
+      return null;
     }
     const result = [];
     selectedVideo.forEach(item => {
       result.push(<VideoTemplate
         className="video__item video-element"
-        onPreview={() => {}}
-        onSelect={() => {}}
         item={item}
+        actions={videoActions}
+        key={item._id}
       />);
     });
     return result;
-  }, [selectedVideo]);
+  }, [selectedVideo.size]);
 
   const overlayElement = useMemo(() => {
     if (!selectedOverlay) {
-      return <span>Not Find</span>;
+      return (
+        <div
+          className={classnames('overlays__item-container', 'overlays__item',
+            'select', { disabled: hasOneVideo })}
+          onClick={() => setActiveTab(STEPS.OVERLAY)}
+          onKeyPress={() => {}}
+          role="button"
+          tabIndex="-1"
+        >
+          <div className="select-overlay-container">
+            <span>
+              {hasOneVideo ? 'Please select more than one video and Select overlay'
+                : 'Please select overlay'}
+            </span>
+          </div>
+        </div>
+      );
     }
-    // todo disabled if !selectedvideo size
     return (
       <PopcornPreview
-        className="overlays__item"
-        onClick={(overlay) => {}}
+        className={classnames({ disabled: hasOneVideo }, 'overlays__item')}
+        onClick={() => setActiveTab(STEPS.OVERLAY)}
+        actions={overlayActions}
         item={selectedOverlay}
       />
     );
-  }, [selectedVideo.size, selectedOverlay]);
+  }, [hasOneVideo, selectedOverlay]);
 
   const scriptElement = useMemo(() => {
     if (!selectedNiche) {
-      return <span>Not Find</span>;
+      return null;
     }
-    // todo disabled if !selectedvideo size
     return (
       <NicheScript
-        onClick={(item) => {
-        }}
+        onClick={() => { setActiveTab(STEPS.SCRIPT); }}
         item={selectedNiche}
       />
     );
   }, [selectedNiche]);
+
+  const getItem = async () => {
+    try {
+      await getPreviewData();
+    } catch (e) {
+      showError(e.message);
+    }
+  };
 
 
   return (
@@ -80,7 +162,8 @@ const Preview = memo(() => {
           </div>
         </div>
         <div className="preview-tab__content-watch">
-          <div style={{ background: '#000000', width: '100%', height: 'auto' }}>HI</div>
+          { isLoading ? <div className="iframe-container"><ProjectLoader /></div>
+            : <IframePlayer item={previewData} /> }
         </div>
       </div>
     </>

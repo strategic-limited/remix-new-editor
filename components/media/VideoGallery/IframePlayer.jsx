@@ -1,5 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import { observer } from 'mobx-react';
 
 import ProjectLoader from '../../common/ProjectLoader';
 
@@ -38,6 +39,11 @@ const IframePlayer = (props) => {
     if (topic !== 'preplay') {
       return;
     }
+
+    if (!frameConductor) {
+      return;
+    }
+
     frameConductor.postMessage({
       topic: 'preplay',
       config: {
@@ -58,11 +64,12 @@ const IframePlayer = (props) => {
         title: item.title,
       },
     }, url);
+    window.removeEventListener('message', preplayHandler);
     setIsLoading(false);
   };
 
   React.useEffect(() => {
-    window.addEventListener('message', event => preplayHandler(event));
+    window.addEventListener('message', preplayHandler);
   }, []);
 
   return (
@@ -87,7 +94,7 @@ IframePlayer.propTypes = {
   videoClassName: PropTypes.string,
   containerClassName: PropTypes.string,
   item: PropTypes.shape({
-    title: PropTypes.string.isRequired,
+    title: PropTypes.string,
     url: PropTypes.string.isRequired,
     thumbnail: PropTypes.string,
     project: PropTypes.shape({ data: PropTypes.string.isRequired }).isRequired,
@@ -99,4 +106,4 @@ IframePlayer.defaultProps = {
   containerClassName: 'iframe-container',
 };
 
-export default React.memo(IframePlayer);
+export default observer(IframePlayer);

@@ -8,7 +8,15 @@ import useMultiselectTemplateStore from '../../hooks/useMultiselectTemplateStore
 import selectIcon from '../../../public/static/images/media/icon-select.svg';
 
 const VideoTemplate = (props) => {
-  const { onSelect, item: { url, preview, title, poster }, item, className, onPreview } = props;
+  const {
+    onSelect,
+    item: { url, preview, title, poster },
+    item,
+    className,
+    onPreview,
+    needSelect,
+    actions,
+  } = props;
   const previewContainer = useRef(null);
   const templateStore = useMultiselectTemplateStore();
 
@@ -25,22 +33,34 @@ const VideoTemplate = (props) => {
   }, [preview, url]);
 
   const active = selectedVideo && selectedVideo.has(item._id);
+  const extraProps = {};
+  if (onSelect) {
+    extraProps.onClick = () => onSelect(item);
+  }
 
   return (
     <div
       className={classNames('video-tile', className, { active })}
       style={{ backgroundImage: `url(${poster || 'https://cdn.vidcloud.io/revolution/resources/poster.png'})` }}
-      onClick={() => onSelect(item)}
       onKeyDown={() => {}}
       role="button"
       tabIndex="0"
+      key={`${item._id}-video`}
+      {...extraProps}
     >
-      { active && (
+      { active && needSelect && (
         <SVGInline
           className="preview__select"
           svg={selectIcon}
         />
       ) }
+      { actions && actions.map((action) => (
+        <SVGInline
+          className={action.className}
+          svg={action.icon}
+          onClick={() => action.onClick(item)}
+        />
+      ))}
       <video
         className="video"
         ref={previewContainer}
@@ -59,7 +79,7 @@ const VideoTemplate = (props) => {
           className="buttons-container"
         >
           <p>{title}</p>
-          <button className="video__item__button" onClick={onPreview}>Preview</button>
+          { onPreview && <button className="video__item__button" onClick={onPreview}>Preview</button>}
         </div>
       </div>
     </div>
@@ -74,9 +94,11 @@ VideoTemplate.propTypes = {
     poster: PropTypes.string,
     _id: PropTypes.string.isRequired,
   }).isRequired,
-  onSelect: PropTypes.func.isRequired,
-  onPreview: PropTypes.func.isRequired,
+  onSelect: PropTypes.func,
+  onPreview: PropTypes.func,
   className: PropTypes.string,
+  needSelect: PropTypes.bool,
+  // todo add actions
 };
 
 export default observer(VideoTemplate);
