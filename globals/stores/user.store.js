@@ -2,20 +2,73 @@ import { action, computed, observable } from 'mobx';
 
 import { FEATURES, STATE, INTEGRATION_FEATURES } from '../../lib/constants/features';
 import { LIBRARY_KEYS } from '../../lib/constants/library';
+import requestCreator from '../../lib/requestCreator';
 
 export default class UserStore {
   @observable currentUser = null;
 
-  constructor(currentUser = {}, request) {
+  constructor(currentUser = {}, request, hostname, isServer) {
     this.currentUser = currentUser;
     this.roles = null;
     this.request = request;
+    this.selfRequest = requestCreator(hostname, null, isServer, () => {});
   }
 
   @computed
   get isSuperAdmin() {
     return this.currentUser && this.currentUser.authorityLevel === 0;
   }
+
+  @action
+  changeApiKey = async () => {
+    let response;
+    try {
+      response = await this.request('/api/users/generateApiKey', {
+        method: 'POST',
+        headers: {
+          'on-behalf': this.currentUser.id,
+        },
+      });
+      this.currentUser.apiKey = response.apiKey;
+    } catch (e) {
+      console.info(e);
+      throw e;
+    }
+  };
+
+  @action
+  changePassword = async (password, currentPassword) => {
+    // todo check current password
+    try {
+      await this.selfRequest('/auth/v2/enable-passwords', {
+        method: 'POST',
+        body: { password, currentPassword },
+        headers: {
+          'on-behalf': this.currentUser.id,
+        },
+      });
+    } catch (e) {
+      console.info(e);
+      throw e;
+    }
+  };
+
+  @action
+  setApiKey = async () => {
+    let user;
+    try {
+      user = await this.request('/api/users/me', {
+        method: 'GET',
+        headers: {
+          'on-behalf': this.currentUser.id,
+        },
+      });
+      this.currentUser.apiKey = user.apiKey;
+    } catch (e) {
+      console.info(e);
+      throw e;
+    }
+  };
 
   setRoles = async () => {
     let user;
@@ -113,6 +166,31 @@ export default class UserStore {
   isfeatureEnabled = (feature) => this.isSuperAdmin || (
     this.currentUser.features && this.currentUser.features[feature]
     && this.currentUser.features[feature].state === STATE.ENABLED);
+
+  get accountDataArray() {
+    return ([
+      {
+        label: 'Username',
+        input: this.firstName,
+      },
+      {
+        label: 'Email',
+        input: this.currentUser.email,
+      },
+      {
+        label: 'API Key',
+        input: this.currentUser.apiKey,
+        link: 'Issue new',
+        onClick: () => this.changeApiKey(),
+      },
+      {
+        label: 'External API Key',
+        // TODO: Add external api route in backend
+        input: 'Not set',
+        link: 'Issue new',
+      },
+    ]);
+  }
 
   @computed
   get oneOfFeatureEnabled() {
