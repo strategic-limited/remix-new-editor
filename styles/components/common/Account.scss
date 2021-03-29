@@ -282,6 +282,7 @@
       border-radius: 100%;
       cursor: pointer;
       min-width: 70px;
+      pointer-events: none !important;
     }
 
     &-upload {

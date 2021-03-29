@@ -15,7 +15,7 @@ const AccountField = ({ item }) => (
       />
       <button
         className="user-panel__data-field-link"
-        onClick={item.onClick}
+        onClick={item?.onClick}
       >
         {item?.link}
       </button>
@@ -27,8 +27,8 @@ AccountField.propTypes = {
   item: PropTypes.shape({
     label: PropTypes.string.isRequired,
     input: PropTypes.string.isRequired,
-    link: PropTypes.string.isRequired,
-    onClick: PropTypes.func.isRequired,
+    link: PropTypes.string,
+    onClick: PropTypes.func,
   }).isRequired,
 };
 
