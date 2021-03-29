@@ -1,7 +1,5 @@
 import { action, computed, observable } from 'mobx';
 
-import Cookies from 'js-cookie';
-
 import { FEATURES, STATE } from '../../lib/constants/features';
 import { LIBRARY_KEYS } from '../../lib/constants/library';
 import requestCreator from '../../lib/requestCreator';
