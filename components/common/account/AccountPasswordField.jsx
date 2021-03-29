@@ -61,14 +61,6 @@ const AccountPasswordField = ({ newPasswordValue }) => {
           error={Boolean(formik.errors.password)}
           helperText={formik.errors.password}
         />
-        <Button
-          className="user-panel__data-field-link"
-          // onClick={onClickLink}
-          type="submit"
-          disabled={hasErrors}
-        >
-          Confirm
-        </Button>
       </div>
       <div className="user-panel__data-field">
         <span className="user-panel__data-field-label">
@@ -99,6 +91,15 @@ const AccountPasswordField = ({ newPasswordValue }) => {
           error={Boolean(formik.errors.currentPassword)}
           helperText={formik.errors.currentPassword}
         />
+      </div>
+      <div className="user-panel__buttons-box">
+        <Button
+          className="user-panel__buttons-box-button"
+          type="submit"
+          disabled={hasErrors}
+        >
+          Confirm
+        </Button>
       </div>
     </form>
   );

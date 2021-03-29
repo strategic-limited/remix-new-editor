@@ -102,11 +102,13 @@ const Account = observer(() => {
             ))
           )}
         </div>
-        <div className="user-panel__buttons-box">
-          <button className="user-panel__buttons-box-button">
-            <Link href="/">Save</Link>
-          </button>
-        </div>
+        {activeTab !== TABS[1].label && (
+          <div className="user-panel__buttons-box">
+            <button className="user-panel__buttons-box-button">
+              <Link href="/">Save</Link>
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );
