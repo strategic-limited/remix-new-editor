@@ -39,7 +39,8 @@ const Account = observer(() => {
   useEffect(() => {
     setApiKey();
     if (router.query.tab) {
-      setActiveTab(router.query.tab);
+      const isFind = TABS.find((item) => item.label === router.query.tab);
+      setActiveTab(isFind ? router.query.tab : TABS[0].label);
     }
   }, []);
 
