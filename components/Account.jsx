@@ -63,7 +63,7 @@ const Account = observer(() => {
         <div className="user-panel__first-level__buttons">
           {TABS.map((tab) => (
             <button
-              className={classnames({ active: activeTab === tab.label })}
+              className={classnames({ 'tabs-white-theme': !hasPermissions, active: activeTab === tab.label })}
               onClick={() => setActiveTab(tab.label)}
             >
               {tab.label}

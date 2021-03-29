@@ -330,6 +330,19 @@ input[type="file"] {
   }
 }
 
+.tabs-white-theme {
+  background: rgba(58, 58, 81, 0.1) !important;
+  color: $backgroundSlider !important;
+
+  svg path {
+    stroke: $backgroundSlider !important;
+  }
+
+  &.active {
+    background: rgba(58, 58, 81, 0.3) !important;
+  }
+}
+
 .background-dark-theme {
   background: $light-twinlight;
 }
