@@ -14,6 +14,8 @@ import { showError } from '../../../lib/services/alertService';
 import useProjectStore from '../../hooks/useProjectStore';
 import useMultiselectTemplateStore from '../../hooks/useMultiselectTemplateStore';
 
+const VIDEO = 'video';
+
 const STEPS = {
   MEDIA: 0,
   SCRIPT: 1,
@@ -70,7 +72,7 @@ const ModalContent = observer(({ setHeaderProps, handleClose }) => {
 
   const onSelect = React.useCallback((entity, item) => {
     switch (entity) {
-      case 'video':
+      case VIDEO:
         if (selectedVideo.size < 5 || selectedVideo.has(item._id)) {
           toggleElement(entity, item);
         } else {
