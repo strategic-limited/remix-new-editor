@@ -3,6 +3,7 @@ import { observer } from 'mobx-react';
 import classnames from 'classnames';
 import Link from 'next/link';
 import SVGInline from 'react-svg-inline';
+import { useRouter } from 'next/router';
 
 import useUserStore from './hooks/useUserStore';
 
@@ -21,6 +22,7 @@ const TABS = [
 ];
 
 const Account = observer(() => {
+  const router = useRouter();
   const userStore = useUserStore();
   const {
     firstName,
@@ -36,7 +38,16 @@ const Account = observer(() => {
 
   useEffect(() => {
     setApiKey();
+    if (router.query.tab) {
+      setActiveTab(router.query.tab);
+    }
   }, []);
+
+  useEffect(() => {
+    router.push({
+      query: { tab: activeTab },
+    });
+  }, [activeTab]);
 
   const onUploadImage = ({ target }) => {
     if (target) {
