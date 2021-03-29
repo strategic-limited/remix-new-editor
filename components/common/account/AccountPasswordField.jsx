@@ -36,8 +36,8 @@ const AccountPasswordField = ({ newPasswordValue }) => {
     },
     validationSchema,
     onSubmit: (values) => {
-      alert(JSON.stringify(values, null, 2));
-      // newPasswordValue(....)
+      const { password, currentPassword } = values;
+      newPasswordValue(password, currentPassword);
     },
   });
 
@@ -56,7 +56,6 @@ const AccountPasswordField = ({ newPasswordValue }) => {
           value={formik.values.password}
           onEdit={formik.handleChange}
           placeholder="********"
-          // onFocus={onResetPasswordField}
           inputClass="user-panel__data-field-input"
           error={Boolean(formik.errors.password)}
           helperText={formik.errors.password}
@@ -64,7 +63,7 @@ const AccountPasswordField = ({ newPasswordValue }) => {
       </div>
       <div className="user-panel__data-field">
         <span className="user-panel__data-field-label">
-            Repeat password
+          Repeat password
         </span>
         <FormTextField
           id="repeatPassword"
@@ -79,7 +78,7 @@ const AccountPasswordField = ({ newPasswordValue }) => {
       </div>
       <div className="user-panel__data-field">
         <span className="user-panel__data-field-label">
-            Current password
+          Current password
         </span>
         <FormTextField
           id="currentPassword"

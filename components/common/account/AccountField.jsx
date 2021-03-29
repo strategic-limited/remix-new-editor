@@ -17,7 +17,7 @@ const AccountField = ({ item }) => (
         className="user-panel__data-field-link"
         onClick={item.onClick}
       >
-        {item.link}
+        {item?.link}
       </button>
     </>
   </div>
