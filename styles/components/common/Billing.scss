@@ -1,0 +1,116 @@
+.billing-plan-box {
+  width: calc(25% + 20rem);
+  border: 1px solid rgba(76, 81, 93, 0.5);
+  box-sizing: border-box;
+  border-radius: 5px;
+  padding: 1rem 2rem;
+
+  &__header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+
+    button {
+      @include reset-button;
+      color: $secondary-color;
+    }
+  }
+
+  &__data {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    margin-top: 2rem;
+    height: 69%;
+
+    &-field {
+      display: flex;
+
+      &-taxes {
+        display: flex;
+        justify-content: flex-end;
+        align-items: flex-end;
+        width: calc(26vw + 2rem);
+        font-size: 12px;
+        color: #9999B4 !important;
+      }
+
+      span {
+        color: $produce-title;
+        width: 10rem;
+      }
+
+      p {
+        color: $white;
+      }
+    }
+  }
+}
+
+.billing-history-box {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: calc(25% + 20rem);
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+
+    &-search {
+      display: flex;
+      justify-content: center;
+
+      input {
+        @include reset-button;
+        cursor: default;
+        color: $white;
+        border-bottom: 1px solid rgba(76, 81, 93, 0.5);
+      }
+
+      svg {
+        width: 15px;
+      }
+    }
+  }
+
+  &__table {
+    width: 100%;
+    margin-top: 1rem;
+
+    table {
+      width: 100%;
+      color: $white;
+    }
+
+    th {
+      text-align: center;
+      width: 16.6%;
+      border-bottom: 1px solid rgba(76, 81, 93, 0.5);
+      padding-bottom: 0.5rem;
+      color: $produce-title;
+    }
+
+    td {
+      padding-top: 0.5rem;
+      text-align: center;
+
+      button {
+        @include reset-button;
+        border: 1px solid rgba(76, 81, 93, 0.5);
+        box-sizing: border-box;
+        border-radius: 5px;
+        color: $secondary-color;
+        padding: 5px;
+        margin: 0 auto;
+      }
+    }
+  }
+}
+
+h3 {
+  color: $white;
+}

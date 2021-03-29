@@ -1,6 +1,7 @@
 import React from 'react';
 import SVGInline from 'react-svg-inline';
 import Link from 'next/link';
+import PropTypes from '../lib/PropTypes';
 
 import Menu from './common/Menu';
 import UserBox from './common/user/UserBox';
@@ -11,7 +12,7 @@ import useCommonStore from './hooks/useCommonStore';
 import logoIcon from '../public/static/svgImages/header/logo-2.svg';
 import backgroundImage from '../public/static/images/background-header.png';
 
-const AccountHeader = () => {
+const AccountHeader = ({ isAccount }) => {
   const common = useCommonStore();
 
   return (
@@ -33,9 +34,17 @@ const AccountHeader = () => {
           needEndIcon
         />
       </div>
-      <div className="navigation-title">My Account Settings</div>
+      <div className="navigation-title">{isAccount ? 'My Account Settings' : 'Billing'}</div>
     </nav>
   );
+};
+
+AccountHeader.propTypes = {
+  isAccount: PropTypes.bool,
+};
+
+AccountHeader.defaultProps = {
+  isAccount: false,
 };
 
 export default AccountHeader;

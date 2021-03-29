@@ -120,6 +120,13 @@
   flex-direction: column;
   padding-bottom: 15%;
 
+  &.auto-height {
+    height: calc(70vh + 3rem);
+    align-items: center;
+    padding-bottom: 0;
+    justify-content: space-around;
+  }
+
   &__buttons-box {
     width: 100%;
     display: flex;

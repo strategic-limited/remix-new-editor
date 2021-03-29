@@ -1,9 +1,9 @@
 import pageFactory from '../components/hoc/pageFactory';
-import Account from '../components/Account';
+import Billing from '../components/Billing';
 import AccountHeader from '../components/AccountHeader';
 
 export default pageFactory({
-  RootComponent: Account,
+  RootComponent: Billing,
   Header: AccountHeader,
-  className: 'account',
+  className: 'billing',
 });
