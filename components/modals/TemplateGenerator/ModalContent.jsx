@@ -1,20 +1,20 @@
 import React, { useEffect, useState, useMemo, useCallback } from 'react';
 import PropTypes from 'prop-types';
+import classnames from 'classnames';
 import { observer } from 'mobx-react';
 
-import classnames from 'classnames';
-import Overlays from './Overlays';
 import Media from './Media';
-
-import NicheScriptsModalContent from './NicheScriptsModalContent';
+import Overlays from './Overlays';
+import { LibrarySpinner } from '../../media/Loader';
 import HorizontalStepper from '../../form/HorizontalStepper';
+import NicheScriptsModalContent from './NicheScriptsModalContent';
 import useMultiselectTemplateStore from '../../hooks/useMultiselectTemplateStore';
 import { showError } from '../../../lib/services/alertService';
 import useProjectStore from '../../hooks/useProjectStore';
-import { LibrarySpinner } from '../../media/Loader';
 import Preview from './Preview';
 import { STEPS } from '../../../lib/constants/templateGenerator';
 
+const VIDEO = 'video';
 
 const ModalContent = observer(({ setHeaderProps, handleClose }) => {
   const [activeTab, setTab] = useState(STEPS.MEDIA);
@@ -63,7 +63,20 @@ const ModalContent = observer(({ setHeaderProps, handleClose }) => {
     }
   }, [selectedVideo.size, selectedNiche]);
 
-  const onSelect = useCallback((entity, item) => toggleElement(entity, item), []);
+  const onSelect = React.useCallback((entity, item) => {
+    switch (entity) {
+      case VIDEO:
+        if (selectedVideo.size < 5 || selectedVideo.has(item._id)) {
+          toggleElement(entity, item);
+        } else {
+          showWarning('Select only 5 videos at a maximum. '
+            + 'If you want to add more, you can do so later in the timeline.');
+        }
+        break;
+      default:
+        toggleElement(entity, item);
+    }
+  }, []);
 
   const steps = useMemo(() => [
     { label: 'Video', content: <Media onSelect={onSelect} /> },
