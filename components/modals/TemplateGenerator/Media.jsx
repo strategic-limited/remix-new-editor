@@ -53,7 +53,8 @@ const Media = observer(({ onSelect }) => {
           <VideoTemplate
             className="video__item"
             onPreview={onPreview(options)}
-            onSelect={selectMedia}
+            onSelect={(item) => selectMedia(item)}
+            needSelect
             {...options}
           />
         ),

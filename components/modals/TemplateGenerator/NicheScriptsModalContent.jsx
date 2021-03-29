@@ -40,6 +40,7 @@ const NicheScriptsModalContent = observer(({ onSelect, activeElement }) => {
           onClick={(item) => {
             select(item);
           }}
+          allowedPreview
           {...props}
         />
       ),

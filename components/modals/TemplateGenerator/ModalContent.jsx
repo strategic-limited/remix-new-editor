@@ -8,20 +8,13 @@ import Overlays from './Overlays';
 import { LibrarySpinner } from '../../media/Loader';
 import HorizontalStepper from '../../form/HorizontalStepper';
 import NicheScriptsModalContent from './NicheScriptsModalContent';
-
-import { showError } from '../../../lib/services/alertService';
-
-import useProjectStore from '../../hooks/useProjectStore';
 import useMultiselectTemplateStore from '../../hooks/useMultiselectTemplateStore';
+import { showError } from '../../../lib/services/alertService';
+import useProjectStore from '../../hooks/useProjectStore';
+import Preview from './Preview';
+import { STEPS } from '../../../lib/constants/templateGenerator';
 
 const VIDEO = 'video';
-
-const STEPS = {
-  MEDIA: 0,
-  SCRIPT: 1,
-  OVERLAY: 2,
-  PREVIEW: 3,
-};
 
 const ModalContent = observer(({ setHeaderProps, handleClose }) => {
   const [activeTab, setTab] = useState(STEPS.MEDIA);
@@ -89,7 +82,7 @@ const ModalContent = observer(({ setHeaderProps, handleClose }) => {
     { label: 'Video', content: <Media onSelect={onSelect} /> },
     { label: 'Script', content: <NicheScriptsModalContent onSelect={onSelect} activeElement={selectedNiche} /> },
     { label: 'Overlay', content: <Overlays onSelect={onSelect} activeElement={selectedOverlay} /> },
-    { label: 'Preview', content: <div>Preview</div> },
+    { label: 'Preview', content: <Preview setActiveTab={setActiveTab} /> },
   ], [selectedNiche, selectedOverlay]);
 
   const Content = useMemo(() => steps[activeTab].content, [activeTab]);
@@ -162,9 +155,9 @@ const ModalContent = observer(({ setHeaderProps, handleClose }) => {
             {nextButton}
           </button>
           <HorizontalStepper
-            steps={[{ label: 'Video', passed: isPreview && selectedVideo.size },
-              { label: 'Script', passed: isPreview && selectedNiche },
-              { label: 'Overlay', passed: isPreview && selectedOverlay },
+            steps={[{ label: 'Video', passed: isPreview && !!selectedVideo.size },
+              { label: 'Script', passed: isPreview && !!selectedNiche },
+              { label: 'Overlay', passed: isPreview && !!selectedOverlay },
             ]}
             activeStep={isPreview && !selectedOverlay ? STEPS.OVERLAY : activeTab}
           />

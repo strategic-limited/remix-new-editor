@@ -21,6 +21,7 @@ const PopcornPreview = observer((
     className,
     item,
     onClick,
+    actions,
   }) => {
   const [fontSize, setFontSize] = React.useState(DEFAULT_FONT_SIZE);
   const [hovered, setHovered] = React.useState(false);
@@ -76,10 +77,18 @@ const PopcornPreview = observer((
         ref={wrapper}
         style={{ fontSize, backgroundImage }}
         onClick={onSelectItem}
-        onKeyDown={onSelectItem}
+        onKeyDown={() => {}}
         role="button"
         tabIndex={0}
       >
+        { actions && actions.map((action) => (
+          <SVGInline
+            className={action.className}
+            svg={action.icon}
+            onClick={action.onClick(item)}
+            key={action.name}
+          />
+        ))}
         { isActive && (
         <SVGInline
           className="preview__select"
@@ -101,6 +110,12 @@ PopcornPreview.propTypes = {
     _id: PropTypes.string.isRequired,
   }),
   className: PropTypes.string,
+  actions: PropTypes.arrayOrObservableArrayOf(PropTypes.shape({
+    onClick: PropTypes.func.isRequired,
+    className: PropTypes.string,
+    name: PropTypes.string.isRequired,
+    icon: PropTypes.string.isRequired,
+  }).isRequired),
   item: PropTypes.shape({
     _id: PropTypes.string.isRequired,
     title: PropTypes.string.isRequired,

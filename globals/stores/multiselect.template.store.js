@@ -50,11 +50,11 @@ export default class MultiselectTemplateStore {
 
   @observable selectedOverlay = null;
 
-  @observable isModify = false;
+  @observable item;
 
   @action
   toggleElement = (entity, value) => {
-    this.isModify = true;
+    this.item = null;
     switch (entity) {
       case entities.VIDEO:
         if (this.selectedVideo.has(value._id)) {
@@ -107,7 +107,7 @@ export default class MultiselectTemplateStore {
     this.selectedOverlay = null;
   }
 
-  addElements = async () => {
+  getProjectData = async () => {
     const selectedVideoSize = this.selectedVideo.size;
     if (!selectedVideoSize || !this.selectedNiche) {
       return;
@@ -190,8 +190,27 @@ export default class MultiselectTemplateStore {
       });
     }
 
-    this.isModify = false;
     recompressProject(projectData, newDuration, true);
-    return this.projectStore.fillItem(JSON.stringify(projectData));
+    const stringifyData = JSON.stringify(projectData);
+    this.item = { project: { data: stringifyData }, url: this.selectedNiche.url };
+    return stringifyData;
+  }
+
+  getPreviewData = async () => {
+    if (this.item) {
+      return this.item;
+    }
+    await this.getProjectData();
+    return this.item;
+  };
+
+  addElements = async () => {
+    let projectData;
+    if (this.item) {
+      projectData = this.item.project.data;
+    } else {
+      projectData = await this.getProjectData();
+    }
+    return this.projectStore.fillItem(projectData);
   };
 }

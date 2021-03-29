@@ -1,14 +1,22 @@
 import React, { useRef } from 'react';
-import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import { observer } from 'mobx-react';
 
 import SVGInline from 'react-svg-inline';
 import useMultiselectTemplateStore from '../../hooks/useMultiselectTemplateStore';
 import selectIcon from '../../../public/static/images/media/icon-select.svg';
+import PropTypes from '../../../lib/PropTypes';
 
 const VideoTemplate = (props) => {
-  const { onSelect, item: { url, preview, title, poster }, item, className, onPreview } = props;
+  const {
+    onSelect,
+    item: { url, preview, title, poster },
+    item,
+    className,
+    onPreview,
+    needSelect,
+    actions,
+  } = props;
   const previewContainer = useRef(null);
   const templateStore = useMultiselectTemplateStore();
 
@@ -25,22 +33,35 @@ const VideoTemplate = (props) => {
   }, [preview, url]);
 
   const active = selectedVideo && selectedVideo.has(item._id);
+  const extraProps = {};
+  if (onSelect) {
+    extraProps.onClick = () => onSelect(item);
+  }
 
   return (
     <div
       className={classNames('video-tile', className, { active })}
       style={{ backgroundImage: `url(${poster || 'https://cdn.vidcloud.io/revolution/resources/poster.png'})` }}
-      onClick={() => onSelect(item)}
       onKeyDown={() => {}}
       role="button"
       tabIndex="0"
+      key={`${item._id}-video`}
+      {...extraProps}
     >
-      { active && (
+      { active && needSelect && (
         <SVGInline
           className="preview__select"
           svg={selectIcon}
         />
       ) }
+      { actions && actions.map((action) => (
+        <SVGInline
+          className={action.className}
+          svg={action.icon}
+          onClick={() => action.onClick(item)}
+          key={action.name}
+        />
+      ))}
       <video
         className="video"
         ref={previewContainer}
@@ -59,7 +80,7 @@ const VideoTemplate = (props) => {
           className="buttons-container"
         >
           <p>{title}</p>
-          <button className="video__item__button" onClick={onPreview}>Preview</button>
+          { onPreview && <button className="video__item__button" onClick={onPreview}>Preview</button>}
         </div>
       </div>
     </div>
@@ -74,9 +95,16 @@ VideoTemplate.propTypes = {
     poster: PropTypes.string,
     _id: PropTypes.string.isRequired,
   }).isRequired,
-  onSelect: PropTypes.func.isRequired,
-  onPreview: PropTypes.func.isRequired,
+  onSelect: PropTypes.func,
+  onPreview: PropTypes.func,
   className: PropTypes.string,
+  needSelect: PropTypes.bool,
+  actions: PropTypes.arrayOrObservableArrayOf(PropTypes.shape({
+    onClick: PropTypes.func.isRequired,
+    className: PropTypes.string,
+    name: PropTypes.string.isRequired,
+    icon: PropTypes.string.isRequired,
+  }).isRequired),
 };
 
 export default observer(VideoTemplate);
