@@ -1,4 +1,4 @@
-import React, { Fragment, useMemo } from 'react';
+import React, { useMemo } from 'react';
 import classnames from 'classnames';
 import { Waypoint } from 'react-waypoint';
 import PropTypes from '../../../lib/PropTypes';
@@ -13,6 +13,7 @@ const Content = ({
   className,
   activeItem,
   query,
+  withoutParent,
 }) => {
   const notFound = useMemo(() => {
     if (isLoading || !query) {
@@ -21,24 +22,32 @@ const Content = ({
     return (<span className={classnames('nothing-found')}>Nothing found</span>);
   }, [isLoading, query]);
 
-  return (
-    <div className={className}>
+  const content = useMemo(() => (
+    <>
       {items && items.length ? (
-        <Fragment>
+        <>
           {items.map((item) => (
-            <Element item={item} key={item._id + new Date()} activeItem={activeItem} />
+            <Element item={item} key={item._id} activeItem={activeItem} />
           ))}
-        </Fragment>
+        </>
       ) : notFound}
       {isLoading && hasMore && <LibrarySpinner />}
       {
-      !isLoading && hasMore && (
-        <Waypoint bottomOffset="3%" onEnter={uploadNewItems}>
-          <span className="list-waypoint" />
-        </Waypoint>
-      )
-    }
-    </div>
+        !isLoading && hasMore && (
+          <Waypoint bottomOffset="3%" onEnter={uploadNewItems}>
+            <span className="list-waypoint" />
+          </Waypoint>
+        )
+      }
+    </>
+  ), [notFound, activeItem, hasMore, isLoading]);
+
+  return (
+    withoutParent ? content : (
+      <div className={className}>
+        {content}
+      </div>
+    )
   );
 };
 
@@ -60,5 +69,6 @@ Content.propTypes = {
     PropTypes.string,
   ]),
   query: PropTypes.string,
+  withoutParent: PropTypes.bool,
 };
 export default Content;
