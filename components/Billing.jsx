@@ -101,6 +101,10 @@ const Billing = observer(() => {
               </td>
             </tr>
           </table>
+          <div className="billing-history-box__table-buttons">
+            <button disabled>Prev</button>
+            <button>Next</button>
+          </div>
         </div>
       </div>
     </div>
