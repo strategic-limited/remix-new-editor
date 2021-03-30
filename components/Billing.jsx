@@ -34,7 +34,7 @@ const Billing = observer(() => {
 
   const onSearchBilling = () => {
     if (search) {
-      console.log(search);
+      // TODO: Create search method for items
     }
   };
 
