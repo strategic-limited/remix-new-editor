@@ -12,7 +12,35 @@ import searchIcon from '../public/static/svgImages/billing/search-icon.svg';
 const Billing = observer(() => {
   const userStore = useUserStore();
 
+  const testItems = [
+    {
+      id: 0,
+      date: 'May 12, 2021',
+      product: 'Smart Evolution',
+      amount: 144.00,
+      payment: 'MasterCard 5516 expiring 11/2021',
+      status: true,
+    },
+    {
+      id: 1,
+      date: 'Jan 10, 2021',
+      product: 'Smart Evolution',
+      amount: 76.00,
+      payment: 'Visa 7656 expiring 03/2023',
+      status: true,
+    },
+    {
+      id: 2,
+      date: 'June 28, 2021',
+      product: 'Smart Evolution',
+      amount: 32.22,
+      payment: 'MasterCard 8171 expiring 05/2022',
+      status: false,
+    },
+  ];
+
   const [search, setSearch] = useState();
+  const [page, setPage] = useState(1);
 
   const {
     hasPermissions,
@@ -36,6 +64,11 @@ const Billing = observer(() => {
     if (search) {
       // TODO: Create search method for items
     }
+  };
+
+  const getDetails = (id) => {
+    console.log(id);
+    // TODO: Create method for get details of billing
   };
 
   return (
@@ -90,20 +123,32 @@ const Billing = observer(() => {
               <th>Status</th>
               <th>Receipt</th>
             </tr>
-            <tr>
-              <td>May 12, 2021</td>
-              <td>Smart Evolution</td>
-              <td>144,00 $</td>
-              <td>MasterCard 5516 expiring 11/2021</td>
-              <td>Active</td>
-              <td>
-                <button>Details</button>
-              </td>
-            </tr>
+            {testItems.slice(page - 1, page).map((item) => (
+              <tr key={item.id}>
+                <td>{item.date}</td>
+                <td>{item.product}</td>
+                <td>{`${item.amount}$`}</td>
+                <td>{item.payment}</td>
+                <td>{item.status ? 'Active' : 'Not active'}</td>
+                <td>
+                  <button onClick={() => getDetails(item.id)}>Details</button>
+                </td>
+              </tr>
+            ))}
           </table>
           <div className="billing-history-box__table-buttons">
-            <button disabled>Prev</button>
-            <button>Next</button>
+            <button
+              disabled={testItems.length > 0 && page <= 1}
+              onClick={() => setPage(page - 1)}
+            >
+              Prev
+            </button>
+            <button
+              disabled={testItems.length === page}
+              onClick={() => setPage(page + 1)}
+            >
+              Next
+            </button>
           </div>
         </div>
       </div>
