@@ -103,8 +103,7 @@ class Layout extends Component {
                   as="font"
                   crossOrigin=""
                 />
-                {console.log(whiteLabelManager)}
-                <title>{DEFAULT_TITLE}</title>
+                <title>{`${whiteLabelManager.serviceName} Revolution`}</title>
                 <link
                   rel="shortcut icon"
                   href={
