@@ -104,6 +104,22 @@ export default class UserStore {
   };
 
   @action
+  getActiveSubscription = async () => {
+    try {
+      const response = await this.request('/api/users/me/active-subscriptions', {
+        method: 'GET',
+        headers: {
+          'on-behalf': this.currentUser.id,
+        },
+      });
+      console.log(response);
+    } catch (e) {
+      console.log(e);
+      throw e;
+    }
+  };
+
+  @action
   getUserKey = (activeBtn) => {
     const { txtVideoKey, dropMockKey } = this.currentUser;
     return (activeBtn === LIBRARY_KEYS.DROPMOCK)

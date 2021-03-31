@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { observer } from 'mobx-react';
 import classnames from 'classnames';
 import SVGInline from 'react-svg-inline';
@@ -11,6 +11,14 @@ import searchIcon from '../public/static/svgImages/billing/search-icon.svg';
 
 const Billing = observer(() => {
   const userStore = useUserStore();
+  const {
+    hasPermissions,
+    getActiveSubscription,
+  } = userStore;
+
+  useEffect(() => {
+    getActiveSubscription();
+  }, []);
 
   const testItems = [
     {
@@ -41,10 +49,7 @@ const Billing = observer(() => {
 
   const [search, setSearch] = useState();
   const [page, setPage] = useState(1);
-
-  const {
-    hasPermissions,
-  } = userStore;
+  const [searchedItems, setSearchedItems] = useState(testItems);
 
   const onCancelPlan = () => {
     // TODO: Create method for cancel current plan in backend
@@ -61,8 +66,13 @@ const Billing = observer(() => {
   };
 
   const onSearchBilling = () => {
-    if (search) {
-      // TODO: Create search method for items
+    if (search !== '') {
+      const filteredItems = testItems.filter((item) => (
+        item.date.toLowerCase().includes(search.toLowerCase())
+      ));
+      setSearchedItems(filteredItems);
+    } else {
+      setSearchedItems(testItems);
     }
   };
 
@@ -75,7 +85,7 @@ const Billing = observer(() => {
     <div className={classnames('user-panel auto-height', { 'background-dark-theme': hasPermissions })}>
       <div className="billing-plan-box">
         <div className="billing-plan-box__header">
-          <h3>Plan</h3>
+          <span>Plan</span>
           <button onClick={onCancelPlan}>
             Cancel
           </button>
@@ -98,7 +108,7 @@ const Billing = observer(() => {
       </div>
       <div className="billing-history-box">
         <div className="billing-history-box__header">
-          <h3>Billing history</h3>
+          <span>Billing history</span>
           <div className="billing-history-box__header-search">
             <input
               value={search}
@@ -123,7 +133,7 @@ const Billing = observer(() => {
               <th>Status</th>
               <th>Receipt</th>
             </tr>
-            {testItems.slice(page - 1, page).map((item) => (
+            {searchedItems.slice(page - 1, page).map((item) => (
               <tr key={item.id}>
                 <td>{item.date}</td>
                 <td>{item.product}</td>
