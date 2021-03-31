@@ -48,7 +48,6 @@ const Billing = observer(() => {
   ];
 
   const [search, setSearch] = useState();
-  const [page, setPage] = useState(1);
   const [searchedItems, setSearchedItems] = useState(testItems);
 
   const onCancelPlan = () => {
@@ -133,7 +132,7 @@ const Billing = observer(() => {
               <th>Status</th>
               <th>Receipt</th>
             </tr>
-            {searchedItems.slice(page - 1, page).map((item) => (
+            {searchedItems.map((item) => (
               <tr key={item.id}>
                 <td>{item.date}</td>
                 <td>{item.product}</td>
@@ -146,22 +145,9 @@ const Billing = observer(() => {
               </tr>
             ))}
           </table>
-          <div className="billing-history-box__table-buttons">
-            <button
-              disabled={testItems.length > 0 && page <= 1}
-              onClick={() => setPage(page - 1)}
-            >
-              Prev
-            </button>
-            <button
-              disabled={testItems.length === page}
-              onClick={() => setPage(page + 1)}
-            >
-              Next
-            </button>
-          </div>
         </div>
       </div>
+      <div className="library__gradient" />
     </div>
   );
 });
