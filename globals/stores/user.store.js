@@ -37,6 +37,23 @@ export default class UserStore {
   };
 
   @action
+  changeExternalApiKey = async () => {
+    let response;
+    try {
+      response = await this.request('/api/users/generateApiAccessKey', {
+        method: 'POST',
+        headers: {
+          'on-behalf': this.currentUser.id,
+        },
+      });
+      this.currentUser.externalApiKey = response.token;
+    } catch (e) {
+      console.error(e);
+      throw e;
+    }
+  };
+
+  @action
   setExternalApiKey = async () => {
     let response;
     try {
@@ -208,6 +225,7 @@ export default class UserStore {
         label: 'External API Key',
         input: this.externalApiKey,
         link: 'Issue new',
+        onClick: () => this.changeExternalApiKey(),
       },
     });
   }
