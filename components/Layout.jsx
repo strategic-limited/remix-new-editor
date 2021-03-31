@@ -103,6 +103,7 @@ class Layout extends Component {
                   as="font"
                   crossOrigin=""
                 />
+                {console.log(whiteLabelManager)}
                 <title>{DEFAULT_TITLE}</title>
                 <link
                   rel="shortcut icon"
