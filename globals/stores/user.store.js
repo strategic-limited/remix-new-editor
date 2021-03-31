@@ -31,7 +31,24 @@ export default class UserStore {
       });
       this.currentUser.apiKey = response.apiKey;
     } catch (e) {
-      console.info(e);
+      console.error(e);
+      throw e;
+    }
+  };
+
+  @action
+  setExternalApiKey = async () => {
+    let response;
+    try {
+      response = await this.request('/api/users/getApiAccessKey', {
+        method: 'GET',
+        headers: {
+          'on-behalf': this.currentUser.id,
+        },
+      });
+      this.currentUser.externalApiKey = response.token;
+    } catch (e) {
+      console.error(e);
       throw e;
     }
   };
@@ -40,7 +57,7 @@ export default class UserStore {
   changePassword = async (password, currentPassword) => {
     // todo check current password
     try {
-      await this.selfRequest('/auth/v2/enable-passwords', {
+      return await this.selfRequest('/auth/v2/enable-passwords', {
         method: 'POST',
         body: { password, currentPassword },
         headers: {
@@ -48,7 +65,7 @@ export default class UserStore {
         },
       });
     } catch (e) {
-      console.info(e);
+      console.error(e);
       throw e;
     }
   };
@@ -65,7 +82,7 @@ export default class UserStore {
       });
       this.currentUser.apiKey = user.apiKey;
     } catch (e) {
-      console.info(e);
+      console.error(e);
       throw e;
     }
   };
@@ -158,6 +175,16 @@ export default class UserStore {
   }
 
   @computed
+  get apiKey() {
+    return this.currentUser.apiKey;
+  }
+
+  @computed
+  get externalApiKey() {
+    return this.currentUser.externalApiKey;
+  }
+
+  @computed
   get photo() {
     return this.currentUser.photoUrl || this.currentUser.avatar
       || 'https://stuff.webmaker.org/avatars/webmaker-avatar-200x200.png';
@@ -168,28 +195,21 @@ export default class UserStore {
     && this.currentUser.features[feature].state === STATE.ENABLED);
 
   get accountDataArray() {
-    return ([
-      {
-        label: 'Username',
-        input: this.firstName,
-      },
-      {
-        label: 'Email',
-        input: this.currentUser.email,
-      },
-      {
+    return ({
+      USERNAME: { label: 'Username', input: this.firstName },
+      EMAIL: { label: 'Email', input: this.currentUser.email },
+      API_KEY: {
         label: 'API Key',
-        input: this.currentUser.apiKey,
+        input: this.apiKey,
         link: 'Issue new',
         onClick: () => this.changeApiKey(),
       },
-      {
+      EXTERNAL_API_KEY: {
         label: 'External API Key',
-        // TODO: Add external api route in backend
-        input: 'Not set',
+        input: this.externalApiKey,
         link: 'Issue new',
       },
-    ]);
+    });
   }
 
   @computed

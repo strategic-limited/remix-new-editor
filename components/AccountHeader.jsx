@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { memo } from 'react';
 import SVGInline from 'react-svg-inline';
 import Link from 'next/link';
 
@@ -11,7 +11,7 @@ import useCommonStore from './hooks/useCommonStore';
 import logoIcon from '../public/static/svgImages/header/logo-2.svg';
 import backgroundImage from '../public/static/images/background-header.png';
 
-const AccountHeader = () => {
+const AccountHeader = memo(() => {
   const common = useCommonStore();
 
   return (
@@ -36,6 +36,6 @@ const AccountHeader = () => {
       <div className="navigation-title">My Account Settings</div>
     </nav>
   );
-};
+});
 
 export default AccountHeader;

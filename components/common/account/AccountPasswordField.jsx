@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { memo } from 'react';
 import { useFormik } from 'formik';
 import * as yup from 'yup';
 import { Button } from '@material-ui/core';
@@ -27,7 +27,7 @@ const validationSchema = yup.object({
 });
 
 
-const AccountPasswordField = ({ newPasswordValue }) => {
+const AccountPasswordField = memo(({ newPasswordValue }) => {
   const formik = useFormik({
     initialValues: {
       password: '',
@@ -102,7 +102,7 @@ const AccountPasswordField = ({ newPasswordValue }) => {
       </div>
     </form>
   );
-};
+});
 
 AccountPasswordField.propTypes = {
   newPasswordValue: PropTypes.func.isRequired,

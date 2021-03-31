@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { memo } from 'react';
 import classnames from 'classnames';
 import SVGInline from 'react-svg-inline';
 import PropTypes from '../../../lib/PropTypes';
@@ -7,7 +7,7 @@ import { IMAGE_FORMATS } from '../../../lib/constants/media';
 
 import uploadAvatarIcon from '../../../public/static/svgImages/common/upload-avatar-icon.svg';
 
-const AccountAvatar = ({ photo, hasPermissions, onUploadImage }) => (
+const AccountAvatar = memo(({ photo, hasPermissions, onUploadImage }) => (
   <div className="user-panel__avatar">
     {photo ? (
       <img src={photo} className="user-panel__avatar-custom" alt="user-avatar" />
@@ -35,7 +35,7 @@ const AccountAvatar = ({ photo, hasPermissions, onUploadImage }) => (
       />
     </div>
   </div>
-);
+));
 
 AccountAvatar.propTypes = {
   photo: PropTypes.string.isRequired,

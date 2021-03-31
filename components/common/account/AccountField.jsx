@@ -1,7 +1,7 @@
-import React from 'react';
+import React, { memo } from 'react';
 import PropTypes from '../../../lib/PropTypes';
 
-const AccountField = ({ item }) => (
+const AccountField = memo(({ item }) => (
   <div key={`field-${item.label}`} className="user-panel__data-field">
     <span className="user-panel__data-field-label">
       {item.label}
@@ -21,7 +21,7 @@ const AccountField = ({ item }) => (
       </button>
     </>
   </div>
-);
+));
 
 AccountField.propTypes = {
   item: PropTypes.shape({
