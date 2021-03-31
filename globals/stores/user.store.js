@@ -1,6 +1,6 @@
 import { action, computed, observable } from 'mobx';
 
-import { FEATURES, STATE } from '../../lib/constants/features';
+import { FEATURES, STATE, INTEGRATION_FEATURES } from '../../lib/constants/features';
 import { LIBRARY_KEYS } from '../../lib/constants/library';
 import requestCreator from '../../lib/requestCreator';
 
@@ -231,6 +231,12 @@ export default class UserStore {
   }
 
   @computed
+  get oneOfFeatureEnabled() {
+    const features = Object.values(INTEGRATION_FEATURES);
+    return features.some((feature) => this.isfeatureEnabled(feature));
+  }
+
+  @computed
   get leadGeneratorEnabled() {
     return this.isfeatureEnabled(FEATURES.REVOLUTION_LEAD_GENERATOR);
   }
@@ -391,5 +397,15 @@ export default class UserStore {
   @computed
   get downloaderEnabled() {
     return this.isfeatureEnabled(FEATURES.REVOLUTION_DOWNLOADER);
+  }
+
+  @computed
+  get fbLbPixelEnabled() {
+    return this.isfeatureEnabled(FEATURES.LB_FACEBOOK_PIXEL_ID);
+  }
+
+  @computed
+  get fbLgPixelEnabled() {
+    return this.isfeatureEnabled(FEATURES.LG_FACEBOOK_PIXEL_ID);
   }
 }

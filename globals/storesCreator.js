@@ -11,9 +11,11 @@ import ModalStore from './stores/modal.store';
 import MediaStore from './stores/media.store';
 import UIStore from './stores/ui.store';
 import PresetStore from './stores/preset.store';
+import PopcornStore from './stores/popcorn.store';
 import MakeStore from './stores/make.store';
 import SocketStore from './stores/socket.store';
 import MultiselectStore from './stores/multiselect.store';
+import MultiselectTemplateStore from './stores/multiselect.template.store';
 import TimelineStore from './stores/timeline.store';
 import SearchStore from './stores/search.store';
 import WhiteLabelManager from '../lib/white-label/manager';
@@ -41,6 +43,7 @@ class Creator {
     cdnSocialWeb: config.s3.cdnSocialWeb,
     scriptStatistic: config.scriptStatistic,
     facebookPixelId: config.facebookPixelId,
+    userPilotToken: config.userPilotToken,
     pixoEditor: config.pixoEditor,
   };
 
@@ -171,6 +174,7 @@ export async function initCreateStores(isServer, source, req, preloader) {
       cdnHostname: config.s3.cdn,
       facebookAppId: config.facebookAppId,
       facebookPixelId: config.facebookPixelId,
+      userPilotToken: config.userPilotToken,
       linkedinAppId: config.linkedinAppId,
       whiteLabel: config.whiteLabel,
       mediaProviders: config.mediaProviders,
@@ -200,20 +204,21 @@ export async function initCreateStores(isServer, source, req, preloader) {
       isServer,
       currentUser: creator.currentUser,
     });
+    const mediaStore = new MediaStore({
+      request: creator.request,
+      common: creator.common,
+      isServer,
+      currentUser: creator.currentUser,
+      assetsRequest: creator.assetsRequest,
+      userStore,
+    });
 
     stores = {
       common: {
         ...creator.common,
         whiteLabelManager: creator.whiteLabelManager,
       },
-      mediaStore: new MediaStore({
-        request: creator.request,
-        common: creator.common,
-        isServer,
-        currentUser: creator.currentUser,
-        assetsRequest: creator.assetsRequest,
-        userStore,
-      }),
+      mediaStore,
       projectStore,
       baseStore,
       modalStore: ModalStore(),
@@ -239,7 +244,9 @@ export async function initCreateStores(isServer, source, req, preloader) {
         currentUser: creator.currentUser,
         userStore,
       }),
-      multiSelectStore: new MultiselectStore({ projectStore, userStore }),
+      popcornStore: new PopcornStore({}),
+      multiSelectStore: new MultiselectStore({ projectStore, userStore, mediaStore }),
+      multiSelectTemplateStore: new MultiselectTemplateStore({ projectStore, userStore }),
     };
   }
   if (preloader) {
@@ -272,20 +279,21 @@ export function init(source) {
       isServer,
       currentUser: creator.currentUser,
     });
+    const mediaStore = new MediaStore({
+      request: creator.request,
+      common: creator.common,
+      isServer,
+      currentUser: creator.currentUser,
+      assetsRequest: creator.assetsRequest,
+      userStore,
+    });
     stores = {
       common: {
         ...creator.common,
         whiteLabelManager: creator.whiteLabelManager,
       },
       modalStore: ModalStore(),
-      mediaStore: new MediaStore({
-        request: creator.request,
-        common: creator.common,
-        isServer,
-        currentUser: creator.currentUser,
-        assetsRequest: creator.assetsRequest,
-        userStore,
-      }),
+      mediaStore,
       baseStore,
       socketStore,
       projectStore,
@@ -310,7 +318,9 @@ export function init(source) {
         currentUser: creator.currentUser,
         userStore,
       }),
-      multiSelectStore: new MultiselectStore({ projectStore, userStore }),
+      popcornStore: new PopcornStore({}),
+      multiSelectStore: new MultiselectStore({ projectStore, userStore, mediaStore }),
+      multiSelectTemplateStore: new MultiselectTemplateStore({ projectStore, userStore }),
     };
   }
   // initializeSockets(creator.authorization, creator.currentUser, creator.hostname);

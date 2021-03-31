@@ -20,16 +20,22 @@ const List = observer((
     dispatchList,
     className,
     contentClassName,
+    withoutParent,
   }) => {
   const { getList } = useBaseStore();
 
   const getItems = async () => {
     if ((list.hasMoreData && !list.isLoading) || (list.isLoading && list.page === 1)) {
       dispatchList({ type: ACTION_TYPES.SET_LOADING, value: true });
+      let results;
       try {
-        const results = await getList({
-          ...list,
-        });
+        if (list.provider) {
+          results = await list.provider.getList({ ...list.provider, ...list });
+        } else {
+          results = await getList({
+            ...list,
+          });
+        }
         dispatchList({ type: ACTION_TYPES.ADD_ITEMS, value: results });
       } catch (e) {
         showError(e.message);
@@ -49,18 +55,26 @@ const List = observer((
   const itemElement = useMemo(() => (props) => <list.content {...props} />,
     [list.content]);
 
+  const content = useMemo(() => (
+    <Content
+      items={list.items}
+      element={itemElement}
+      uploadNewItems={getItems}
+      isLoading={list.isLoading}
+      hasMore={list.hasMoreData}
+      className={contentClassName}
+      activeItem={list.activeItem}
+      withoutParent={withoutParent}
+      query={list.query}
+    />
+  ), [list]);
+
   return (
-    <div className={className}>
-      <Content
-        items={list.items}
-        element={itemElement}
-        uploadNewItems={getItems}
-        isLoading={list.isLoading}
-        hasMore={list.hasMoreData}
-        className={contentClassName}
-        activeItem={list.activeItem}
-      />
-    </div>
+    withoutParent ? content : (
+      <div className={className}>
+        {content}
+      </div>
+    )
   );
 });
 
@@ -69,6 +83,11 @@ List.propTypes = {
   className: PropTypes.string,
   contentClassName: PropTypes.string,
   list: ListPropType,
+  withoutParent: PropTypes.bool,
+};
+
+List.defaultProps = {
+  withoutParent: false,
 };
 
 export default List;
