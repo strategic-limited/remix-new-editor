@@ -47,7 +47,7 @@ const Billing = observer(() => {
     },
   ];
 
-  const [search, setSearch] = useState();
+  const [search, setSearch] = useState('');
   const [searchedItems, setSearchedItems] = useState(testItems);
 
   const onCancelPlan = () => {
