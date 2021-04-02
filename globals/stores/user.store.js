@@ -72,7 +72,6 @@ export default class UserStore {
 
   @action
   changePassword = async (password, currentPassword) => {
-    // todo check current password
     try {
       return await this.selfRequest('/auth/v2/enable-passwords', {
         method: 'POST',
@@ -193,12 +192,12 @@ export default class UserStore {
 
   @computed
   get apiKey() {
-    return this.currentUser.apiKey;
+    return this.currentUser.apiKey || 'Not set';
   }
 
   @computed
   get externalApiKey() {
-    return this.currentUser.externalApiKey;
+    return this.currentUser.externalApiKey || 'Not set';
   }
 
   @computed

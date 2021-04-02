@@ -11,7 +11,7 @@ import AccountAvatar from './common/account/AccountAvatar';
 import AccountField from './common/account/AccountField';
 import AccountPasswordField from './common/account/AccountPasswordField';
 
-import { showInfo } from '../lib/services/alertService';
+import { showError, showSuccess } from '../lib/services/alertService';
 
 import generalIcon from '../public/static/svgImages/account/general-icon.svg';
 import passwordIcon from '../public/static/svgImages/account/password-icon.svg';
@@ -42,9 +42,6 @@ const Account = observer(() => {
     [userStore?.accountDataArray]);
 
   useEffect(() => {
-    setApiKey();
-    setExternalApiKey();
-
     if (router.query.tab) {
       const isTabExist = Object.keys(TABS).find((key) => TABS[key].url === router.query.tab);
       setActiveTab(isTabExist ? router.query.tab : TABS.GENERAL.url);
@@ -55,6 +52,11 @@ const Account = observer(() => {
     router.push({
       query: { tab: activeTab },
     });
+
+    if (activeTab === TABS.KEYS.url) {
+      setApiKey();
+      setExternalApiKey();
+    }
   }, [activeTab]);
 
   const onUploadImage = ({ target }) => {
@@ -67,10 +69,11 @@ const Account = observer(() => {
     try {
       const response = await userStore.changePassword(password, currentPassword);
       if (response) {
-        showInfo('Password is successfully changed!');
+        showSuccess('Password is successfully changed!');
       }
     } catch (e) {
       console.error(e);
+      showError(e);
     }
   };
 
@@ -91,7 +94,7 @@ const Account = observer(() => {
         );
       }
       case TABS.PASSWORD.url: {
-        return <AccountPasswordField newPasswordValue={onChangePassword} />;
+        return <AccountPasswordField updatePassword={onChangePassword} />;
       }
       case TABS.KEYS.url: {
         return (
@@ -122,6 +125,7 @@ const Account = observer(() => {
         <div className="user-panel__first-level__buttons">
           {Object.keys(TABS).map((key) => (
             <button
+              key={`tab-${key}`}
               className={classnames({ 'tabs-white-theme': !hasPermissions, active: activeTab === TABS[key].url })}
               onClick={() => setActiveTab(TABS[key].url)}
             >
