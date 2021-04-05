@@ -1,7 +1,7 @@
 import React, { memo } from 'react';
 import PropTypes from '../../../lib/PropTypes';
 
-const AccountField = memo(({ item }) => {
+const AccountField = memo(({ item, value, variableField, onChange, maxSymbols }) => {
   const extraProps = {};
 
   if (item.onClick) {
@@ -16,9 +16,11 @@ const AccountField = memo(({ item }) => {
       <>
         <input
           type="text"
-          value={item?.input}
-          readOnly
+          value={value !== undefined ? value : item?.input}
+          onChange={onChange}
+          readOnly={!variableField}
           className="user-panel__data-field-input"
+          max={maxSymbols || null}
         />
         <button
           className="user-panel__data-field-link"
@@ -38,6 +40,14 @@ AccountField.propTypes = {
     link: PropTypes.string,
     onClick: PropTypes.func,
   }).isRequired,
+  variableField: PropTypes.bool,
+  onChange: PropTypes.func,
+  value: PropTypes.string,
+  maxSymbols: PropTypes.number,
+};
+
+AccountField.defaultProps = {
+  variableField: false,
 };
 
 export default AccountField;

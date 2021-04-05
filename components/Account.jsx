@@ -1,7 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { observer } from 'mobx-react';
 import classnames from 'classnames';
-import Link from 'next/link';
 import SVGInline from 'react-svg-inline';
 import { useRouter } from 'next/router';
 
@@ -33,13 +32,14 @@ const Account = observer(() => {
     photo,
     setApiKey,
     setExternalApiKey,
+    changeFullName,
     hasPermissions,
   } = userStore;
 
   const [activeTab, setActiveTab] = useState(TABS.GENERAL.url);
-
   const userData = useMemo(() => userStore.accountDataArray,
     [userStore?.accountDataArray]);
+  const [userName, setUserName] = useState('');
 
   useEffect(() => {
     if (router.query.tab) {
@@ -56,6 +56,10 @@ const Account = observer(() => {
     if (activeTab === TABS.KEYS.url) {
       setApiKey();
       setExternalApiKey();
+    }
+
+    if (activeTab === TABS.GENERAL.url) {
+      setUserName(userData.USERNAME.input);
     }
   }, [activeTab]);
 
@@ -77,6 +81,26 @@ const Account = observer(() => {
     }
   };
 
+  const onUsernameChange = ({ target }) => {
+    setUserName(target.value);
+  };
+
+  const onUsernameSave = async () => {
+    if (userName && userName !== '') {
+      try {
+        const response = await changeFullName(userName);
+        if (response.statusCode === 200) {
+          showSuccess('Username is successfully changed!');
+        } else {
+          showError(`Error: ${response.statusCode}`);
+        }
+      } catch (e) {
+        console.error(e);
+        showError(e);
+      }
+    }
+  };
+
   const currentPage = useMemo(() => {
     switch (activeTab) {
       case TABS.GENERAL.url: {
@@ -84,7 +108,11 @@ const Account = observer(() => {
           <>
             <AccountField
               item={userData.USERNAME}
+              value={userName}
               hasPermissions={hasPermissions}
+              onChange={onUsernameChange}
+              maxSymbols={24}
+              variableField
             />
             <AccountField
               item={userData.EMAIL}
@@ -112,7 +140,7 @@ const Account = observer(() => {
       }
       default: break;
     }
-  }, [activeTab, apiKey, externalApiKey]);
+  }, [userData.USERNAME, activeTab, apiKey, externalApiKey]);
 
   return (
     <div className={classnames('user-panel', { 'background-dark-theme': hasPermissions })}>
@@ -147,10 +175,14 @@ const Account = observer(() => {
         <div className={classnames('user-panel__data', { 'fields-dark-theme': hasPermissions })}>
           {currentPage}
         </div>
-        {activeTab !== TABS.PASSWORD.url && (
+        {(activeTab !== TABS.PASSWORD.url && activeTab !== TABS.KEYS.url) && (
           <div className="user-panel__buttons-box">
-            <button className="user-panel__buttons-box-button">
-              <Link href="/">Save</Link>
+            <button
+              disabled={!userName && userName === ''}
+              className="user-panel__buttons-box-button"
+              onClick={onUsernameSave}
+            >
+              Save
             </button>
           </div>
         )}

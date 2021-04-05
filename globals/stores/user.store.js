@@ -87,6 +87,23 @@ export default class UserStore {
   };
 
   @action
+  changeFullName = async (fullName) => {
+    try {
+      const response = await this.selfRequest('/users/me', {
+        method: 'PATCH',
+        body: { fullName },
+        headers: {
+          'on-behalf': this.currentUser.id,
+        },
+      });
+      return response;
+    } catch (e) {
+      console.error(e);
+      throw e;
+    }
+  };
+
+  @action
   setApiKey = async () => {
     let user;
     try {
@@ -212,7 +229,7 @@ export default class UserStore {
 
   get accountDataArray() {
     return ({
-      USERNAME: { label: 'Username', input: this.firstName },
+      USERNAME: { label: 'Username', input: this.currentUser.fullName },
       EMAIL: { label: 'Email', input: this.currentUser.email },
       API_KEY: {
         label: 'API Key',

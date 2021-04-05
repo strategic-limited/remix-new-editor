@@ -127,6 +127,8 @@
     margin-top: 1.5rem;
 
     &-button {
+      @include reset-button;
+      color: $white !important;
       width: 8rem;
       height: 2rem;
       background: $secondary-color !important;
@@ -137,13 +139,9 @@
         color: $white !important;
       }
 
-      a {
-        text-decoration: none;
-        color: $white;
-
-        &:hover {
-          color: $white;
-        }
+      &:disabled {
+        cursor: not-allowed;
+        opacity: 0.3;
       }
     }
   }
