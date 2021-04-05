@@ -9,7 +9,7 @@ import { USER_MENU_ITEMS } from '../lib/constants/ui';
 import useCommonStore from './hooks/useCommonStore';
 
 import logoIcon from '../public/static/svgImages/header/logo-2.svg';
-import backgroundImage from '../public/static/images/background-header.png';
+import backgroundImage from '../public/static/images/background-header.jpg';
 
 const AccountHeader = memo(() => {
   const common = useCommonStore();
