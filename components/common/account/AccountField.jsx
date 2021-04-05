@@ -1,12 +1,14 @@
-import React, { memo } from 'react';
+import React, { memo, useMemo } from 'react';
 import PropTypes from '../../../lib/PropTypes';
 
 const AccountField = memo(({ item, value, variableField, onChange, maxSymbols }) => {
-  const extraProps = {};
-
-  if (item.onClick) {
-    extraProps.onClick = () => item.onClick();
-  }
+  const extraProps = useMemo(() => {
+    const prop = {};
+    if (item.onClick) {
+      prop.onClick = () => item.onClick();
+    }
+    return prop;
+  }, [item.onClick]);
 
   return (
     <div key={`field-${item.label}`} className="user-panel__data-field">
