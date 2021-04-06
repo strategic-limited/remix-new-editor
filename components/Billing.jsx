@@ -8,6 +8,8 @@ import useUserStore from './hooks/useUserStore';
 import { ENTER_KEY } from '../lib/constants/keyCodes';
 
 import searchIcon from '../public/static/svgImages/billing/search-icon.svg';
+import backChevronIcon from '../public/static/svgImages/billing/back-chevron.svg';
+import nextChevronIcon from '../public/static/svgImages/billing/next-chevron.svg';
 
 const Billing = observer(() => {
   const userStore = useUserStore();
@@ -17,8 +19,20 @@ const Billing = observer(() => {
   } = userStore;
 
   useEffect(() => {
-    getActiveSubscription();
+    fetchActiveSubscriptions();
   }, []);
+
+  const fetchActiveSubscriptions = async () => {
+    try {
+      const data = await getActiveSubscription();
+      if (data) {
+        setSubscriptions(data);
+      }
+    } catch (e) {
+      console.error(e);
+      throw e;
+    }
+  };
 
   const testItems = [
     {
@@ -49,6 +63,8 @@ const Billing = observer(() => {
 
   const [search, setSearch] = useState('');
   const [searchedItems, setSearchedItems] = useState(testItems);
+  const [planPage, setPlanPage] = useState(1);
+  const [subscriptions, setSubscriptions] = useState([]);
 
   const onCancelPlan = () => {
     // TODO: Create method for cancel current plan in backend
@@ -83,27 +99,42 @@ const Billing = observer(() => {
   return (
     <div className={classnames('user-panel auto-height', { 'background-dark-theme': hasPermissions })}>
       <div className="billing-plan-box">
+        <div className="billing-plan-box__chevrons">
+          <SVGInline
+            svg={backChevronIcon}
+            className={classnames('billing-plan-box__chevrons-icon', { active: planPage > 1 })}
+            onClick={() => planPage > 1 && setPlanPage(planPage - 1)}
+          />
+          <span>{`${planPage} of ${subscriptions?.length}`}</span>
+          <SVGInline
+            svg={nextChevronIcon}
+            className={classnames('billing-plan-box__chevrons-icon', { active: planPage !== subscriptions?.length })}
+            onClick={() => planPage !== subscriptions?.length && setPlanPage(planPage + 1)}
+          />
+        </div>
         <div className="billing-plan-box__header">
           <span>Plan</span>
           <button onClick={onCancelPlan}>
             Cancel
           </button>
         </div>
-        <div className="billing-plan-box__data">
-          <div className="billing-plan-box__data-field">
-            <span>Subscription</span>
-            <p>VR Socializer Main</p>
+        {subscriptions && subscriptions.slice(planPage - 1, planPage).map((subscription) => (
+          <div className="billing-plan-box__data">
+            <div className="billing-plan-box__data-field">
+              <span>Subscription</span>
+              <p>{subscription.name}</p>
+            </div>
+            <div className="billing-plan-box__data-field">
+              <span>Next Billing Date</span>
+              <p>{subscription.createdAt.split('T')[0]}</p>
+            </div>
+            <div className="billing-plan-box__data-field">
+              <span>Amount</span>
+              <p>{`$${subscription.amount}`}</p>
+              <p className="billing-plan-box__data-field-taxes">* taxes may apply</p>
+            </div>
           </div>
-          <div className="billing-plan-box__data-field">
-            <span>Next Billing Date</span>
-            <p>2021-02-16</p>
-          </div>
-          <div className="billing-plan-box__data-field">
-            <span>Amount</span>
-            <p>$37.00*</p>
-            <p className="billing-plan-box__data-field-taxes">* taxes may apply</p>
-          </div>
-        </div>
+        ))}
       </div>
       <div className="billing-history-box">
         <div className="billing-history-box__header">

@@ -6,6 +6,39 @@
   padding: 1rem 2rem;
   height: calc(15% + 8rem);
 
+  &__chevrons {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    padding-bottom: 1rem;
+    width: 100%;
+
+    span {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #575773;
+      margin: 0 0.25rem;
+    }
+
+    &-icon {
+      width: 9px;
+      height: 13px;
+      cursor: pointer;
+
+      svg path {
+        fill: #575773;
+        fill-opacity: 0.3;
+      }
+
+      &.active {
+        svg path {
+          fill-opacity: 1;
+        }
+      }
+    }
+  }
+
   &__header {
     width: 100%;
     display: flex;
@@ -25,9 +58,7 @@
   &__data {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    margin-top: 2rem;
-    height: 66%;
+    margin-top: 1.25rem;
 
     &-field {
       display: flex;
@@ -36,7 +67,7 @@
         display: flex;
         justify-content: flex-end;
         align-items: flex-end;
-        width: calc(26vw + 2rem);
+        width: calc(26vw + 3rem);
         font-size: 12px;
         color: #9999B4 !important;
       }

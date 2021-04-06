@@ -1,6 +1,6 @@
 import { action, computed, observable } from 'mobx';
 
-import { FEATURES, STATE, INTEGRATION_FEATURES } from '../../lib/constants/features';
+import { FEATURES, INTEGRATION_FEATURES, STATE } from '../../lib/constants/features';
 import { LIBRARY_KEYS } from '../../lib/constants/library';
 import requestCreator from '../../lib/requestCreator';
 
@@ -106,13 +106,12 @@ export default class UserStore {
   @action
   getActiveSubscription = async () => {
     try {
-      const response = await this.request('/api/users/me/active-subscriptions', {
+      return await this.request('/api/users/me/active-subscriptions', {
         method: 'GET',
         headers: {
           'on-behalf': this.currentUser.id,
         },
       });
-      console.log(response);
     } catch (e) {
       console.log(e);
       throw e;
