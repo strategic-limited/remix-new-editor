@@ -63,10 +63,17 @@ const Account = observer(() => {
     }
   }, [activeTab]);
 
-  const onUploadImage = ({ target }) => {
+  const onUploadImage = async ({ target }) => {
     if (target) {
-      console.log(target);
-      // TODO: Create upload user image in backend
+      try {
+        const response = await updateUser({ photoUrl: target });
+        if (response) {
+          showSuccess('User avatar is successfully uploaded!');
+        }
+      } catch (e) {
+        showError(e);
+        throw e;
+      }
     }
   };
 
@@ -139,7 +146,7 @@ const Account = observer(() => {
           </>
         );
       }
-      default: break;
+      default: return <></>;
     }
   }, [userData.USERNAME, activeTab, apiKey, externalApiKey]);
 
@@ -179,7 +186,7 @@ const Account = observer(() => {
         {(activeTab !== TABS.PASSWORD.url && activeTab !== TABS.KEYS.url) && (
           <div className="user-panel__buttons-box">
             <button
-              disabled={!userName && userName === ''}
+              disabled={!userName || userName === ''}
               className="user-panel__buttons-box-button"
               onClick={onUsernameSave}
             >
