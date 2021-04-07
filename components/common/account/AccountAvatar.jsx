@@ -3,11 +3,9 @@ import classnames from 'classnames';
 import SVGInline from 'react-svg-inline';
 import PropTypes from '../../../lib/PropTypes';
 
-import { IMAGE_FORMATS } from '../../../lib/constants/media';
+import DropAndEditButton from '../../media/DropAndEditButton';
 
 import uploadAvatarIcon from '../../../public/static/svgImages/common/upload-avatar-icon.svg';
-import DropAndEditButton from '../../media/DropAndEditButton';
-import { produceTooltips } from '../../../lib/constants/tooltips';
 
 const AccountAvatar = memo(({ photo, hasPermissions, onUploadImage }) => {
   const [isDisabledUpload, setIsDisabledUpload] = useState(false);
@@ -29,22 +27,13 @@ const AccountAvatar = memo(({ photo, hasPermissions, onUploadImage }) => {
       )}
       <div className="text-center user-panel__avatar-hint">
         <span className="user-panel__avatar-span-hint">The recommended image is 300 by 300 pixels</span>
-        <label htmlFor="upload-file" className="user-panel__avatar-upload">
-          Upload image
-        </label>
         <DropAndEditButton
+          className="user-panel__avatar-upload"
           recommendedResolution={{ width: 300, height: 300 }}
           onUploaded={onUploadImage}
           isDisabled={isDisabledUpload}
           startUpload={() => setIsDisabledUpload(true)}
           endUpload={() => setIsDisabledUpload(false)}
-          tooltipMessage={produceTooltips.avatarUpload}
-        />
-        <input
-          id="upload-file"
-          onChange={onUploadImage}
-          type="file"
-          accept={IMAGE_FORMATS}
         />
       </div>
     </div>

@@ -2,7 +2,6 @@ import React, { useRef } from 'react';
 import classnames from 'classnames';
 
 import { ASSET_TYPES, GIF_FORMAT, GIF_WARNING, IMAGE_FORMATS } from '../../lib/constants/media';
-import { produceTooltips } from '../../lib/constants/tooltips';
 import { showError } from '../../lib/services/alertService';
 import PropTypes from '../../lib/PropTypes';
 
@@ -111,10 +110,12 @@ const DropAndEditButton = (
             {...props}
             {...rest}
           />
-          <HelpIconComponent
-            isText
-            message={produceTooltips.thumbnailUpload}
-          />
+          {tooltipMessage && (
+            <HelpIconComponent
+              isText
+              message={tooltipMessage}
+            />
+          )}
         </>
       )
     }

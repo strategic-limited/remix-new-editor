@@ -137,6 +137,7 @@
 
       span {
         color: $white !important;
+        text-transform: none;
       }
 
       &:disabled {
@@ -258,12 +259,18 @@
     position: absolute;
     left: 20vw;
     top: 21.5vh;
+    pointer-events: none;
 
     &-hint {
       margin-top: 0.5rem;
       display: flex;
       flex-direction: column;
       justify-content: flex-start;
+
+      .drop-area {
+        justify-content: flex-start;
+        pointer-events: all;
+      }
     }
 
     &-span-hint {
@@ -291,7 +298,12 @@
       padding: 5px;
       width: 46.6%;
       margin-top: 1rem;
-      color: $backgroundSlider;
+
+      .button-add-file__label {
+        height: auto;
+        border: none;
+        color: $backgroundSlider;
+      }
     }
 
     &-icon {
@@ -312,10 +324,6 @@
     display: flex;
     align-items: center;
   }
-}
-
-input[type="file"] {
-  display: none;
 }
 
 .fields-dark-theme {
