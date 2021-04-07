@@ -87,16 +87,15 @@ export default class UserStore {
   };
 
   @action
-  changeFullName = async (fullName) => {
+  updateUser = async (body) => {
     try {
-      const response = await this.selfRequest('/users/me', {
+      return await this.selfRequest('/users/me', {
         method: 'PATCH',
-        body: { fullName },
+        body,
         headers: {
           'on-behalf': this.currentUser.id,
         },
       });
-      return response;
     } catch (e) {
       console.error(e);
       throw e;

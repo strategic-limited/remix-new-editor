@@ -32,7 +32,7 @@ const Account = observer(() => {
     photo,
     setApiKey,
     setExternalApiKey,
-    changeFullName,
+    updateUser,
     hasPermissions,
   } = userStore;
 
@@ -65,6 +65,7 @@ const Account = observer(() => {
 
   const onUploadImage = ({ target }) => {
     if (target) {
+      console.log(target);
       // TODO: Create upload user image in backend
     }
   };
@@ -88,7 +89,7 @@ const Account = observer(() => {
   const onUsernameSave = async () => {
     if (userName && userName !== '') {
       try {
-        const response = await changeFullName(userName);
+        const response = await updateUser({ fullName: userName });
         if (response.statusCode === 200) {
           showSuccess('Username is successfully changed!');
         } else {
