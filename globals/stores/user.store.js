@@ -127,6 +127,22 @@ export default class UserStore {
   };
 
   @action
+  cancelPlan = async (body) => {
+    try {
+      return await this.selfRequest('/users/me/request-cancel', {
+        method: 'POST',
+        body,
+        headers: {
+          'on-behalf': this.currentUser.id,
+        },
+      });
+    } catch (e) {
+      console.error(e);
+      throw e;
+    }
+  };
+
+  @action
   updateUserKeys = async (activeBtn, key) => {
     if (!key) {
       if (activeBtn === LIBRARY_KEYS.DROPMOCK) {

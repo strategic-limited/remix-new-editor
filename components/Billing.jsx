@@ -66,7 +66,11 @@ const Billing = observer(() => {
   const [subscriptions, setSubscriptions] = useState([]);
 
   const onCancelPlan = (id) => {
-    openModal(CANCELLATION_MODAL, { id });
+    openModal(CANCELLATION_MODAL, { id, onUpdatePlans });
+  };
+
+  const onUpdatePlans = (id) => {
+    setSubscriptions(subscriptions.filter((sub) => sub._id !== id));
   };
 
   const onInputChange = ({ target }) => {

@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import PropTypes from '../../../lib/PropTypes';
 import FormSelect from '../../form/FormSelect';
 import useUserStore from '../../hooks/useUserStore';
+import { showError, showSuccess } from '../../../lib/services/alertService';
 
 const reasons = [
   { value: 'Select a reason..' },
@@ -15,27 +16,37 @@ const reasons = [
 ];
 
 const CancellationModal = ({ handleClose, options }) => {
-  // const { id } = options;
+  const { id, onUpdatePlans } = options;
 
-  // const userStore = useUserStore();
+  const { cancelPlan } = useUserStore();
 
   const [reason, setReason] = useState(reasons[0].value);
-  const [feedback, setFeedback] = useState('');
+  const [description, setDescription] = useState('');
   const [isButtonDisabled, setDisabled] = useState(false);
 
   useEffect(() => {
     setDisabled(reason === reasons[0].value);
     if (reason === reasons[reasons.length - 1].value) {
-      setDisabled(feedback === '');
+      setDisabled(description === '');
     }
-  }, [reason, feedback]);
+  }, [reason, description]);
 
   const onSendCancelRequest = async () => {
-    // try {
-    //
-    // } catch (e) {
-    //
-    // }
+    try {
+      const response = await cancelPlan({
+        reason,
+        description,
+        payment: id,
+      });
+      if (response) {
+        showSuccess('Request sent successfully!');
+        onUpdatePlans(id);
+        handleClose();
+      }
+    } catch (e) {
+      console.error(e);
+      showError(e);
+    }
   };
 
   return (
@@ -68,7 +79,7 @@ const CancellationModal = ({ handleClose, options }) => {
         />
         <div className="cancellation-modal-content__reasons-text">
           <span>Please provide some additional feedback regard your decision...</span>
-          <textarea onChange={({ target }) => setFeedback(target.value)} />
+          <textarea onChange={({ target }) => setDescription(target.value)} />
         </div>
         <div className="cancellation-modal-content__buttons">
           <button onClick={() => handleClose()}>Nevermind, I don’t want to cancel</button>
@@ -87,6 +98,7 @@ const CancellationModal = ({ handleClose, options }) => {
 CancellationModal.propTypes = {
   options: PropTypes.shape({
     id: PropTypes.number.isRequired,
+    onUpdatePlans: PropTypes.func.isRequired,
   }).isRequired,
   handleClose: PropTypes.func.isRequired,
 };
