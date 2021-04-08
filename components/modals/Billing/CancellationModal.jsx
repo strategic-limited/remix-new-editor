@@ -1,32 +1,24 @@
 import React, { useState, useEffect } from 'react';
 import PropTypes from '../../../lib/PropTypes';
 import FormSelect from '../../form/FormSelect';
-import useUserStore from '../../hooks/useUserStore';
-import { showError, showSuccess } from '../../../lib/services/alertService';
 
-const reasons = [
-  { value: 'Select a reason..' },
-  { value: 'Difficulty of use' },
-  { value: 'Too expensive' },
-  { value: 'Never used it' },
-  { value: 'Missing functionality' },
-  { value: 'Using other product' },
-  { value: 'Need more assistance' },
-  { value: 'Something else' },
-];
+import useUserStore from '../../hooks/useUserStore';
+
+import { showError, showSuccess } from '../../../lib/services/alertService';
+import { CANCELLATION_REASONS } from '../../../lib/constants/text-info';
 
 const CancellationModal = ({ handleClose, options }) => {
   const { id, onUpdatePlans } = options;
 
   const { cancelPlan } = useUserStore();
 
-  const [reason, setReason] = useState(reasons[0].value);
+  const [reason, setReason] = useState(CANCELLATION_REASONS[0].value);
   const [description, setDescription] = useState('');
   const [isButtonDisabled, setDisabled] = useState(false);
 
   useEffect(() => {
-    setDisabled(reason === reasons[0].value);
-    if (reason === reasons[reasons.length - 1].value) {
+    setDisabled(reason === CANCELLATION_REASONS[0].value);
+    if (reason === CANCELLATION_REASONS[CANCELLATION_REASONS.length - 1].value) {
       setDisabled(description === '');
     }
   }, [reason, description]);
@@ -72,7 +64,7 @@ const CancellationModal = ({ handleClose, options }) => {
           labelClassName="cancellation-modal-content__reasons-label"
           value={reason}
           onChange={(value) => setReason(value)}
-          items={reasons.map((item) => {
+          items={CANCELLATION_REASONS.map((item) => {
             item.label = item.value;
             return item;
           })}
