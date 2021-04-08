@@ -4,19 +4,18 @@ import classnames from 'classnames';
 import SVGInline from 'react-svg-inline';
 
 import useUserStore from './hooks/useUserStore';
+import useModalStore from './hooks/useModalStore';
 
 import { ENTER_KEY } from '../lib/constants/keyCodes';
+import { CANCELLATION_MODAL } from '../lib/constants/modals';
 
 import searchIcon from '../public/static/svgImages/billing/search-icon.svg';
 import backChevronIcon from '../public/static/svgImages/billing/back-chevron.svg';
 import nextChevronIcon from '../public/static/svgImages/billing/next-chevron.svg';
 
 const Billing = observer(() => {
-  const userStore = useUserStore();
-  const {
-    hasPermissions,
-    getActiveSubscription,
-  } = userStore;
+  const { hasPermissions, getActiveSubscription } = useUserStore();
+  const { openModal } = useModalStore();
 
   useEffect(() => {
     fetchActiveSubscriptions();
@@ -66,8 +65,8 @@ const Billing = observer(() => {
   const [planPage, setPlanPage] = useState(1);
   const [subscriptions, setSubscriptions] = useState([]);
 
-  const onCancelPlan = () => {
-    // TODO: Create method for cancel current plan in backend
+  const onCancelPlan = (id) => {
+    openModal(CANCELLATION_MODAL, { id });
   };
 
   const onInputChange = ({ target }) => {
@@ -112,28 +111,30 @@ const Billing = observer(() => {
             onClick={() => planPage !== subscriptions?.length && setPlanPage(planPage + 1)}
           />
         </div>
-        <div className="billing-plan-box__header">
-          <span>Plan</span>
-          <button onClick={onCancelPlan}>
-            Cancel
-          </button>
-        </div>
         {subscriptions && subscriptions.slice(planPage - 1, planPage).map((subscription) => (
-          <div className="billing-plan-box__data">
-            <div className="billing-plan-box__data-field">
-              <span>Subscription</span>
-              <p>{subscription.name}</p>
+          <>
+            <div className="billing-plan-box__header">
+              <span>Plan</span>
+              <button onClick={() => onCancelPlan(subscription._id)}>
+                Cancel
+              </button>
             </div>
-            <div className="billing-plan-box__data-field">
-              <span>Next Billing Date</span>
-              <p>{subscription.createdAt.split('T')[0]}</p>
+            <div className="billing-plan-box__data">
+              <div className="billing-plan-box__data-field">
+                <span>Subscription</span>
+                <p>{subscription.name}</p>
+              </div>
+              <div className="billing-plan-box__data-field">
+                <span>Next Billing Date</span>
+                <p>{subscription.createdAt.split('T')[0]}</p>
+              </div>
+              <div className="billing-plan-box__data-field">
+                <span>Amount</span>
+                <p>{`$${subscription.amount}`}</p>
+                <p className="billing-plan-box__data-field-taxes">* taxes may apply</p>
+              </div>
             </div>
-            <div className="billing-plan-box__data-field">
-              <span>Amount</span>
-              <p>{`$${subscription.amount}`}</p>
-              <p className="billing-plan-box__data-field-taxes">* taxes may apply</p>
-            </div>
-          </div>
+          </>
         ))}
       </div>
       <div className="billing-history-box">

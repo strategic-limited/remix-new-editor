@@ -183,3 +183,11 @@
 h3 {
   color: $white;
 }
+
+@media screen and (max-width: $xxl) {
+  .billing-plan-box__data-field {
+    p {
+      margin-bottom: 0.5rem;
+    }
+  }
+}
