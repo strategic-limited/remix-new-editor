@@ -2,24 +2,43 @@ import React, { useState, useEffect } from 'react';
 import { observer } from 'mobx-react';
 import classnames from 'classnames';
 import SVGInline from 'react-svg-inline';
+import moment from 'moment';
 
 import useUserStore from './hooks/useUserStore';
 import useModalStore from './hooks/useModalStore';
 
 import { ENTER_KEY } from '../lib/constants/keyCodes';
-import { CANCELLATION_MODAL } from '../lib/constants/modals';
+import { CANCELLATION_MODAL, DETAILS_MODAL } from '../lib/constants/modals';
 
 import searchIcon from '../public/static/svgImages/billing/search-icon.svg';
 import backChevronIcon from '../public/static/svgImages/billing/back-chevron.svg';
 import nextChevronIcon from '../public/static/svgImages/billing/next-chevron.svg';
 
 const Billing = observer(() => {
-  const { hasPermissions, getActiveSubscription } = useUserStore();
+  const {
+    hasPermissions,
+    getActiveSubscription,
+    getPayments,
+  } = useUserStore();
+
   const { openModal } = useModalStore();
+
+  const [search, setSearch] = useState('');
+  const [payments, setPayments] = useState([]);
+  const [searchedItems, setSearchedItems] = useState([]);
+  const [planPage, setPlanPage] = useState(1);
+  const [subscriptions, setSubscriptions] = useState([]);
 
   useEffect(() => {
     fetchActiveSubscriptions();
+    fetchPayments();
   }, []);
+
+  useEffect(() => {
+    if (payments.length >= 1) {
+      setSearchedItems(payments);
+    }
+  }, [payments]);
 
   const fetchActiveSubscriptions = async () => {
     try {
@@ -33,37 +52,17 @@ const Billing = observer(() => {
     }
   };
 
-  const testItems = [
-    {
-      id: 0,
-      date: 'May 12, 2021',
-      product: 'Smart Evolution',
-      amount: 144.00,
-      payment: 'MasterCard 5516 expiring 11/2021',
-      status: true,
-    },
-    {
-      id: 1,
-      date: 'Jan 10, 2021',
-      product: 'Smart Evolution',
-      amount: 76.00,
-      payment: 'Visa 7656 expiring 03/2023',
-      status: true,
-    },
-    {
-      id: 2,
-      date: 'June 28, 2021',
-      product: 'Smart Evolution',
-      amount: 32.22,
-      payment: 'MasterCard 8171 expiring 05/2022',
-      status: false,
-    },
-  ];
-
-  const [search, setSearch] = useState('');
-  const [searchedItems, setSearchedItems] = useState(testItems);
-  const [planPage, setPlanPage] = useState(1);
-  const [subscriptions, setSubscriptions] = useState([]);
+  const fetchPayments = async () => {
+    try {
+      const paymentsData = await getPayments();
+      if (paymentsData) {
+        setPayments(paymentsData);
+      }
+    } catch (e) {
+      console.error(e);
+      throw e;
+    }
+  };
 
   const onCancelPlan = (id) => {
     openModal(CANCELLATION_MODAL, { id, onUpdatePlans });
@@ -85,18 +84,17 @@ const Billing = observer(() => {
 
   const onSearchBilling = () => {
     if (search !== '') {
-      const filteredItems = testItems.filter((item) => (
-        item.date.toLowerCase().includes(search.toLowerCase())
+      const filteredItems = payments.filter((item) => (
+        item.productName.toLowerCase().includes(search.toLowerCase())
       ));
       setSearchedItems(filteredItems);
     } else {
-      setSearchedItems(testItems);
+      setSearchedItems(payments);
     }
   };
 
-  const getDetails = (id) => {
-    console.log(id);
-    // TODO: Create method for get details of billing
+  const onGetDetails = (details) => {
+    openModal(DETAILS_MODAL, { details });
   };
 
   return (
@@ -130,7 +128,7 @@ const Billing = observer(() => {
               </div>
               <div className="billing-plan-box__data-field">
                 <span>Next Billing Date</span>
-                <p>{subscription.createdAt.split('T')[0]}</p>
+                <p>{moment(subscription.createdAt).format('MMMM Do YYYY, h:mm:ss a')}</p>
               </div>
               <div className="billing-plan-box__data-field">
                 <span>Amount</span>
@@ -169,14 +167,14 @@ const Billing = observer(() => {
               <th>Receipt</th>
             </tr>
             {searchedItems.map((item) => (
-              <tr key={item.id}>
-                <td>{item.date}</td>
-                <td>{item.product}</td>
+              <tr key={item._id}>
+                <td>{moment(item.createdAt).format('MMMM Do YYYY, h:mm:ss a')}</td>
+                <td>{item.productName}</td>
                 <td>{`${item.amount}$`}</td>
-                <td>{item.payment}</td>
+                <td>{item.paymentPlatform}</td>
                 <td>{item.status ? 'Active' : 'Not active'}</td>
                 <td>
-                  <button onClick={() => getDetails(item.id)}>Details</button>
+                  <button onClick={() => onGetDetails(item)}>Details</button>
                 </td>
               </tr>
             ))}

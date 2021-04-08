@@ -119,6 +119,21 @@ export default class UserStore {
   };
 
   @action
+  getPayments = async () => {
+    try {
+      return await this.request('/api/payments/me', {
+        method: 'GET',
+        headers: {
+          'on-behalf': this.currentUser.id,
+        },
+      });
+    } catch (e) {
+      console.error(e);
+      throw e;
+    }
+  }
+
+  @action
   getUserKey = (activeBtn) => {
     const { txtVideoKey, dropMockKey } = this.currentUser;
     return (activeBtn === LIBRARY_KEYS.DROPMOCK)

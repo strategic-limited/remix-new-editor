@@ -1,6 +1,7 @@
 .cancellation-modal {
   height: calc(35vh + 19rem);
   width: calc(20vw + 15.5rem);
+  background: $light-twinlight !important;
 
   &-content {
     width: 100%;
@@ -61,6 +62,11 @@
         .select-element {
           width: 50%;
 
+          .select__control {
+            background: inherit;
+            border: 0.055rem solid rgba(76, 81, 93, 0.5);
+          }
+
           .select__value-container .select__single-value {
             color: $produce-title;
           }
@@ -86,6 +92,7 @@
           border-radius: 5px;
           color: $white;
           height: 15vh;
+          margin-top: 0.25rem;
         }
       }
     }
