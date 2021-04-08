@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import PropTypes from '../../../lib/PropTypes';
 import FormSelect from '../../form/FormSelect';
+import useUserStore from '../../hooks/useUserStore';
 
 const reasons = [
   { value: 'Select a reason..' },
@@ -13,11 +14,29 @@ const reasons = [
   { value: 'Something else' },
 ];
 
-const CancellationModal = ({ options }) => {
-  const { id } = options;
+const CancellationModal = ({ handleClose, options }) => {
+  // const { id } = options;
+
+  // const userStore = useUserStore();
 
   const [reason, setReason] = useState(reasons[0].value);
   const [feedback, setFeedback] = useState('');
+  const [isButtonDisabled, setDisabled] = useState(false);
+
+  useEffect(() => {
+    setDisabled(reason === reasons[0].value);
+    if (reason === reasons[reasons.length - 1].value) {
+      setDisabled(feedback === '');
+    }
+  }, [reason, feedback]);
+
+  const onSendCancelRequest = async () => {
+    // try {
+    //
+    // } catch (e) {
+    //
+    // }
+  };
 
   return (
     <div className="cancellation-modal-content">
@@ -52,8 +71,13 @@ const CancellationModal = ({ options }) => {
           <textarea onChange={({ target }) => setFeedback(target.value)} />
         </div>
         <div className="cancellation-modal-content__buttons">
-          <button>Nevermind, I don’t want to cancel</button>
-          <button>Submit Cancellation Request</button>
+          <button onClick={() => handleClose()}>Nevermind, I don’t want to cancel</button>
+          <button
+            disabled={isButtonDisabled}
+            onClick={onSendCancelRequest}
+          >
+            Submit Cancellation Request
+          </button>
         </div>
       </div>
     </div>
@@ -64,6 +88,7 @@ CancellationModal.propTypes = {
   options: PropTypes.shape({
     id: PropTypes.number.isRequired,
   }).isRequired,
+  handleClose: PropTypes.func.isRequired,
 };
 
 export default CancellationModal;
