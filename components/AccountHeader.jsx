@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { memo } from 'react';
 import SVGInline from 'react-svg-inline';
 import Link from 'next/link';
 import PropTypes from '../lib/PropTypes';
@@ -10,9 +10,9 @@ import { USER_MENU_ITEMS } from '../lib/constants/ui';
 import useCommonStore from './hooks/useCommonStore';
 
 import logoIcon from '../public/static/svgImages/header/logo-2.svg';
-import backgroundImage from '../public/static/images/background-header.png';
+import backgroundImage from '../public/static/images/background-header.jpg';
 
-const AccountHeader = ({ isAccount }) => {
+const AccountHeader = memo(({ isAccount }) => {
   const common = useCommonStore();
 
   return (
@@ -37,7 +37,7 @@ const AccountHeader = ({ isAccount }) => {
       <div className="navigation-title">{isAccount ? 'My Account Settings' : 'Billing'}</div>
     </nav>
   );
-};
+});
 
 AccountHeader.propTypes = {
   isAccount: PropTypes.bool,

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { memo, useMemo } from 'react';
 import { useFormik } from 'formik';
 import * as yup from 'yup';
 import { Button } from '@material-ui/core';
@@ -27,7 +27,7 @@ const validationSchema = yup.object({
 });
 
 
-const AccountPasswordField = ({ newPasswordValue }) => {
+const AccountPasswordField = memo(({ updatePassword }) => {
   const formik = useFormik({
     initialValues: {
       password: '',
@@ -37,11 +37,11 @@ const AccountPasswordField = ({ newPasswordValue }) => {
     validationSchema,
     onSubmit: (values) => {
       const { password, currentPassword } = values;
-      newPasswordValue(password, currentPassword);
+      updatePassword(password, currentPassword);
     },
   });
 
-  const hasErrors = React.useMemo(() => _.size(formik.errors), [formik.errors]);
+  const hasErrors = useMemo(() => _.size(formik.errors), [formik.errors]);
 
   return (
     <form onSubmit={formik.handleSubmit}>
@@ -57,7 +57,7 @@ const AccountPasswordField = ({ newPasswordValue }) => {
           onEdit={formik.handleChange}
           placeholder="********"
           inputClass="user-panel__data-field-input"
-          error={Boolean(formik.errors.password)}
+          error={formik.errors.password}
           helperText={formik.errors.password}
         />
       </div>
@@ -95,17 +95,17 @@ const AccountPasswordField = ({ newPasswordValue }) => {
         <Button
           className="user-panel__buttons-box-button"
           type="submit"
-          disabled={hasErrors}
+          disabled={Boolean(hasErrors)}
         >
           Confirm
         </Button>
       </div>
     </form>
   );
-};
+});
 
 AccountPasswordField.propTypes = {
-  newPasswordValue: PropTypes.func.isRequired,
+  updatePassword: PropTypes.func.isRequired,
 };
 
 export default AccountPasswordField;

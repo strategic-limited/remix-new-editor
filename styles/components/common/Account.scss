@@ -118,7 +118,7 @@
   display: flex;
   justify-content: center;
   flex-direction: column;
-  padding-bottom: 15%;
+  padding-bottom: 50%;
 
   &.auto-height {
     height: calc(70vh + 3rem);
@@ -134,6 +134,8 @@
     margin-top: 1.5rem;
 
     &-button {
+      @include reset-button;
+      color: $white !important;
       width: 8rem;
       height: 2rem;
       background: $secondary-color !important;
@@ -142,15 +144,12 @@
 
       span {
         color: $white !important;
+        text-transform: none;
       }
 
-      a {
-        text-decoration: none;
-        color: $white;
-
-        &:hover {
-          color: $white;
-        }
+      &:disabled {
+        cursor: not-allowed;
+        opacity: 0.3;
       }
     }
   }
@@ -267,12 +266,18 @@
     position: absolute;
     left: 20vw;
     top: 21.5vh;
+    pointer-events: none;
 
     &-hint {
       margin-top: 0.5rem;
       display: flex;
       flex-direction: column;
       justify-content: flex-start;
+
+      .drop-area {
+        justify-content: flex-start;
+        pointer-events: all;
+      }
     }
 
     &-span-hint {
@@ -300,7 +305,12 @@
       padding: 5px;
       width: 46.6%;
       margin-top: 1rem;
-      color: $backgroundSlider;
+
+      .button-add-file__label {
+        height: auto;
+        border: none;
+        color: $backgroundSlider;
+      }
     }
 
     &-icon {
@@ -321,10 +331,6 @@
     display: flex;
     align-items: center;
   }
-}
-
-input[type="file"] {
-  display: none;
 }
 
 .fields-dark-theme {

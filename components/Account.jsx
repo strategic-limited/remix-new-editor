@@ -1,7 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { observer } from 'mobx-react';
 import classnames from 'classnames';
-import Link from 'next/link';
 import SVGInline from 'react-svg-inline';
 import { useRouter } from 'next/router';
 
@@ -11,36 +10,41 @@ import AccountAvatar from './common/account/AccountAvatar';
 import AccountField from './common/account/AccountField';
 import AccountPasswordField from './common/account/AccountPasswordField';
 
+import { showError, showSuccess } from '../lib/services/alertService';
+
 import generalIcon from '../public/static/svgImages/account/general-icon.svg';
 import passwordIcon from '../public/static/svgImages/account/password-icon.svg';
 import apiKeyIcon from '../public/static/svgImages/account/api-key-icon.svg';
 
-const TABS = [
-  { label: 'General', icon: generalIcon },
-  { label: 'Password', icon: passwordIcon },
-  { label: 'Api key', icon: apiKeyIcon },
-];
+const TABS = {
+  GENERAL: { label: 'General', icon: generalIcon, url: 'general' },
+  PASSWORD: { label: 'Password', icon: passwordIcon, url: 'password' },
+  KEYS: { label: 'Api key', icon: apiKeyIcon, url: 'api-keys' },
+};
 
 const Account = observer(() => {
   const router = useRouter();
   const userStore = useUserStore();
   const {
     firstName,
+    apiKey,
+    externalApiKey,
     photo,
     setApiKey,
+    setExternalApiKey,
+    updateUser,
     hasPermissions,
   } = userStore;
 
-  const [activeTab, setActiveTab] = useState(TABS[0].label);
-
+  const [activeTab, setActiveTab] = useState(TABS.GENERAL.url);
   const userData = useMemo(() => userStore.accountDataArray,
     [userStore?.accountDataArray]);
+  const [userName, setUserName] = useState('');
 
   useEffect(() => {
-    setApiKey();
     if (router.query.tab) {
-      const isFind = TABS.find((item) => item.label === router.query.tab);
-      setActiveTab(isFind ? router.query.tab : TABS[0].label);
+      const isTabExist = Object.keys(TABS).find((key) => TABS[key].url === router.query.tab);
+      setActiveTab(isTabExist ? router.query.tab : TABS.GENERAL.url);
     }
   }, []);
 
@@ -48,21 +52,103 @@ const Account = observer(() => {
     router.push({
       query: { tab: activeTab },
     });
+
+    if (activeTab === TABS.KEYS.url) {
+      setApiKey();
+      setExternalApiKey();
+    }
+
+    if (activeTab === TABS.GENERAL.url) {
+      setUserName(userData.USERNAME.input);
+    }
   }, [activeTab]);
 
-  const onUploadImage = ({ target }) => {
+  const onUploadImage = async ({ target }) => {
     if (target) {
-      // TODO: Create upload user image in backend
+      try {
+        const response = await updateUser({ photoUrl: target });
+        if (response) {
+          showSuccess('User avatar is successfully uploaded!');
+        }
+      } catch (e) {
+        showError(e);
+        throw e;
+      }
     }
   };
 
-  const onChangePassword = (password, currentPassword) => {
+  const onChangePassword = async (password, currentPassword) => {
     try {
-      userStore.changePassword(password, currentPassword);
+      const response = await userStore.changePassword(password, currentPassword);
+      if (response) {
+        showSuccess('Password is successfully changed!');
+      }
     } catch (e) {
       console.error(e);
+      showError(e);
     }
   };
+
+  const onUsernameChange = ({ target }) => {
+    setUserName(target.value);
+  };
+
+  const onUsernameSave = async () => {
+    if (userName && userName !== '') {
+      try {
+        const response = await updateUser({ fullName: userName });
+        if (response.statusCode === 200) {
+          showSuccess('Username is successfully changed!');
+        } else {
+          showError(`Error: ${response.statusCode}`);
+        }
+      } catch (e) {
+        console.error(e);
+        showError(e);
+      }
+    }
+  };
+
+  const currentPage = useMemo(() => {
+    switch (activeTab) {
+      case TABS.GENERAL.url: {
+        return (
+          <>
+            <AccountField
+              item={userData.USERNAME}
+              value={userName}
+              hasPermissions={hasPermissions}
+              onChange={onUsernameChange}
+              maxSymbols={24}
+              variableField
+            />
+            <AccountField
+              item={userData.EMAIL}
+              hasPermissions={hasPermissions}
+            />
+          </>
+        );
+      }
+      case TABS.PASSWORD.url: {
+        return <AccountPasswordField updatePassword={onChangePassword} />;
+      }
+      case TABS.KEYS.url: {
+        return (
+          <>
+            <AccountField
+              item={userData.API_KEY}
+              hasPermissions={hasPermissions}
+            />
+            <AccountField
+              item={userData.EXTERNAL_API_KEY}
+              hasPermissions={hasPermissions}
+            />
+          </>
+        );
+      }
+      default: return <></>;
+    }
+  }, [userData.USERNAME, activeTab, apiKey, externalApiKey]);
 
   return (
     <div className={classnames('user-panel', { 'background-dark-theme': hasPermissions })}>
@@ -73,15 +159,16 @@ const Account = observer(() => {
           hasPermissions={hasPermissions}
         />
         <div className="user-panel__first-level__buttons">
-          {TABS.map((tab) => (
+          {Object.keys(TABS).map((key) => (
             <button
-              className={classnames({ 'tabs-white-theme': !hasPermissions, active: activeTab === tab.label })}
-              onClick={() => setActiveTab(tab.label)}
+              key={`tab-${key}`}
+              className={classnames({ 'tabs-white-theme': !hasPermissions, active: activeTab === TABS[key].url })}
+              onClick={() => setActiveTab(TABS[key].url)}
             >
-              {tab.label}
+              {TABS[key].label}
               <SVGInline
                 className="user-panel__first-level__buttons__tab-icon"
-                svg={tab.icon}
+                svg={TABS[key].icon}
               />
             </button>
           ))}
@@ -94,30 +181,16 @@ const Account = observer(() => {
           </span>
         </div>
         <div className={classnames('user-panel__data', { 'fields-dark-theme': hasPermissions })}>
-          {activeTab === TABS[0].label && (
-            userData && userData.slice(0, 2).map((item) => (
-              <AccountField
-                item={item}
-                hasPermissions={hasPermissions}
-              />
-            ))
-          )}
-          {activeTab === TABS[1].label && (
-            <AccountPasswordField newPasswordValue={onChangePassword} />
-          )}
-          {activeTab === TABS[2].label && (
-            userData && userData.slice(2, 4).map((item) => (
-              <AccountField
-                item={item}
-                hasPermissions={hasPermissions}
-              />
-            ))
-          )}
+          {currentPage}
         </div>
-        {activeTab !== TABS[1].label && (
+        {(activeTab !== TABS.PASSWORD.url && activeTab !== TABS.KEYS.url) && (
           <div className="user-panel__buttons-box">
-            <button className="user-panel__buttons-box-button">
-              <Link href="/">Save</Link>
+            <button
+              disabled={!userName || userName === ''}
+              className="user-panel__buttons-box-button"
+              onClick={onUsernameSave}
+            >
+              Save
             </button>
           </div>
         )}

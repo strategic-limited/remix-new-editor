@@ -31,16 +31,49 @@ export default class UserStore {
       });
       this.currentUser.apiKey = response.apiKey;
     } catch (e) {
-      console.info(e);
+      console.error(e);
+      throw e;
+    }
+  };
+
+  @action
+  changeExternalApiKey = async () => {
+    let response;
+    try {
+      response = await this.request('/api/users/generateApiAccessKey', {
+        method: 'POST',
+        headers: {
+          'on-behalf': this.currentUser.id,
+        },
+      });
+      this.currentUser.externalApiKey = response.token;
+    } catch (e) {
+      console.error(e);
+      throw e;
+    }
+  };
+
+  @action
+  setExternalApiKey = async () => {
+    let response;
+    try {
+      response = await this.request('/api/users/getApiAccessKey', {
+        method: 'GET',
+        headers: {
+          'on-behalf': this.currentUser.id,
+        },
+      });
+      this.currentUser.externalApiKey = response.token;
+    } catch (e) {
+      console.error(e);
       throw e;
     }
   };
 
   @action
   changePassword = async (password, currentPassword) => {
-    // todo check current password
     try {
-      await this.selfRequest('/auth/v2/enable-passwords', {
+      return await this.selfRequest('/auth/v2/enable-passwords', {
         method: 'POST',
         body: { password, currentPassword },
         headers: {
@@ -48,7 +81,23 @@ export default class UserStore {
         },
       });
     } catch (e) {
-      console.info(e);
+      console.error(e);
+      throw e;
+    }
+  };
+
+  @action
+  updateUser = async (body) => {
+    try {
+      return await this.selfRequest('/users/me', {
+        method: 'PATCH',
+        body,
+        headers: {
+          'on-behalf': this.currentUser.id,
+        },
+      });
+    } catch (e) {
+      console.error(e);
       throw e;
     }
   };
@@ -65,7 +114,7 @@ export default class UserStore {
       });
       this.currentUser.apiKey = user.apiKey;
     } catch (e) {
-      console.info(e);
+      console.error(e);
       throw e;
     }
   };
@@ -204,6 +253,16 @@ export default class UserStore {
   }
 
   @computed
+  get apiKey() {
+    return this.currentUser.apiKey || 'Not set';
+  }
+
+  @computed
+  get externalApiKey() {
+    return this.currentUser.externalApiKey || 'Not set';
+  }
+
+  @computed
   get photo() {
     return this.currentUser.photoUrl || this.currentUser.avatar
       || 'https://stuff.webmaker.org/avatars/webmaker-avatar-200x200.png';
@@ -214,28 +273,22 @@ export default class UserStore {
     && this.currentUser.features[feature].state === STATE.ENABLED);
 
   get accountDataArray() {
-    return ([
-      {
-        label: 'Username',
-        input: this.firstName,
-      },
-      {
-        label: 'Email',
-        input: this.currentUser.email,
-      },
-      {
+    return ({
+      USERNAME: { label: 'Username', input: this.currentUser.fullName },
+      EMAIL: { label: 'Email', input: this.currentUser.email },
+      API_KEY: {
         label: 'API Key',
-        input: this.currentUser.apiKey,
+        input: this.apiKey,
         link: 'Issue new',
         onClick: () => this.changeApiKey(),
       },
-      {
+      EXTERNAL_API_KEY: {
         label: 'External API Key',
-        // TODO: Add external api route in backend
-        input: 'Not set',
+        input: this.externalApiKey,
         link: 'Issue new',
+        onClick: () => this.changeExternalApiKey(),
       },
-    ]);
+    });
   }
 
   @computed
