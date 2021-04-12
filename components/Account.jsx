@@ -146,7 +146,22 @@ const Account = observer(() => {
           </>
         );
       }
-      default: return <></>;
+      default: return (
+        <>
+          <AccountField
+            item={userData.USERNAME}
+            value={userName}
+            hasPermissions={hasPermissions}
+            onChange={onUsernameChange}
+            maxSymbols={24}
+            variableField
+          />
+          <AccountField
+            item={userData.EMAIL}
+            hasPermissions={hasPermissions}
+          />
+        </>
+      );
     }
   }, [userData.USERNAME, activeTab, apiKey, externalApiKey]);
 
