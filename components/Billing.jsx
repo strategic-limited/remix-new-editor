@@ -145,6 +145,7 @@ const Billing = observer(() => {
               className="billing-history-box__header-search__input"
               svgClassName="billing-history-box__header-search__svg"
               onSearch={(query) => setQ(query)}
+              placeholder=""
             />
           </div>
         </div>

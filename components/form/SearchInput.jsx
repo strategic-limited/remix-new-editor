@@ -21,7 +21,7 @@ const SearchInput = ({ onSearch, placeholder, className, svgClassName }) => {
         value={query}
         onChange={onSearchElement}
         onKeyDown={onSearchElement}
-        // placeholder={placeholder}
+        placeholder={placeholder}
       />
       <div className={svgClassName || 'library__search-icon-box'}>
         <SearchIcon onClick={() => onSearch(query)} />
