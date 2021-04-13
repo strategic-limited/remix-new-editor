@@ -28,6 +28,7 @@ const AccountAvatar = memo(({ photo, hasPermissions, onUploadImage }) => {
       <div className="text-center user-panel__avatar-hint">
         <span className="user-panel__avatar-span-hint">The recommended image is 300 by 300 pixels</span>
         <DropAndEditButton
+          needSaveAsset={false}
           className="user-panel__avatar-upload"
           recommendedResolution={{ width: 300, height: 300 }}
           onUploaded={onUploadImage}

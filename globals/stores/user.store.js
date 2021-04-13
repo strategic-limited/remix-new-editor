@@ -89,13 +89,15 @@ export default class UserStore {
   @action
   updateUser = async (body) => {
     try {
-      return await this.selfRequest('/users/me', {
+      const response = await this.selfRequest('/users/me', {
         method: 'PATCH',
         body,
         headers: {
           'on-behalf': this.currentUser.id,
         },
       });
+      this.currentUser = response.body.user;
+      return response;
     } catch (e) {
       console.error(e);
       throw e;
@@ -159,6 +161,11 @@ export default class UserStore {
       ? dropMockKey
       : txtVideoKey;
   };
+
+  @action
+  setUserPhoto = (url) => {
+    this.currentUser.photoUrl = url;
+  }
 
   @action
   updateUserKeys = async (activeBtn, key) => {
