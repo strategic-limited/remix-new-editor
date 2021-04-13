@@ -34,6 +34,7 @@ const Account = observer(() => {
     setExternalApiKey,
     updateUser,
     hasPermissions,
+    setUserPhoto,
   } = userStore;
 
   const [activeTab, setActiveTab] = useState(TABS.GENERAL.url);
@@ -42,10 +43,12 @@ const Account = observer(() => {
   const [userName, setUserName] = useState('');
 
   useEffect(() => {
-    if (router.query.tab) {
-      const isTabExist = Object.keys(TABS).find((key) => TABS[key].url === router.query.tab);
-      setActiveTab(isTabExist ? router.query.tab : TABS.GENERAL.url);
-    }
+    setActiveTab(router.query.tab
+      && Object.keys(TABS).some((key) => TABS[key].url === router.query.tab)
+      ? router.query.tab : TABS.GENERAL.url);
+
+    setApiKey();
+    setExternalApiKey();
   }, []);
 
   useEffect(() => {
@@ -53,26 +56,21 @@ const Account = observer(() => {
       query: { tab: activeTab },
     });
 
-    if (activeTab === TABS.KEYS.url) {
-      setApiKey();
-      setExternalApiKey();
-    }
-
     if (activeTab === TABS.GENERAL.url) {
       setUserName(userData.USERNAME.input);
     }
   }, [activeTab]);
 
-  const onUploadImage = async ({ target }) => {
-    if (target) {
+  const onUploadImage = async ({ url }) => {
+    if (url) {
       try {
-        const response = await updateUser({ photoUrl: target });
-        if (response) {
+        const response = await updateUser({ photoUrl: url });
+        if (response.statusCode === 200) {
+          setUserPhoto(url);
           showSuccess('User avatar is successfully uploaded!');
         }
       } catch (e) {
-        showError(e);
-        throw e;
+        showError(e.message);
       }
     }
   };
@@ -84,8 +82,7 @@ const Account = observer(() => {
         showSuccess('Password is successfully changed!');
       }
     } catch (e) {
-      console.error(e);
-      showError(e);
+      showError(e.message);
     }
   };
 
@@ -94,7 +91,7 @@ const Account = observer(() => {
   };
 
   const onUsernameSave = async () => {
-    if (userName && userName !== '') {
+    if (userName) {
       try {
         const response = await updateUser({ fullName: userName });
         if (response.statusCode === 200) {
@@ -103,32 +100,13 @@ const Account = observer(() => {
           showError(`Error: ${response.statusCode}`);
         }
       } catch (e) {
-        console.error(e);
-        showError(e);
+        showError(e.message);
       }
     }
   };
 
   const currentPage = useMemo(() => {
     switch (activeTab) {
-      case TABS.GENERAL.url: {
-        return (
-          <>
-            <AccountField
-              item={userData.USERNAME}
-              value={userName}
-              hasPermissions={hasPermissions}
-              onChange={onUsernameChange}
-              maxSymbols={24}
-              variableField
-            />
-            <AccountField
-              item={userData.EMAIL}
-              hasPermissions={hasPermissions}
-            />
-          </>
-        );
-      }
       case TABS.PASSWORD.url: {
         return <AccountPasswordField updatePassword={onChangePassword} />;
       }
@@ -146,7 +124,22 @@ const Account = observer(() => {
           </>
         );
       }
-      default: return <></>;
+      default: return (
+        <>
+          <AccountField
+            item={userData.USERNAME}
+            value={userName}
+            hasPermissions={hasPermissions}
+            onChange={onUsernameChange}
+            maxSymbols={24}
+            variableField
+          />
+          <AccountField
+            item={userData.EMAIL}
+            hasPermissions={hasPermissions}
+          />
+        </>
+      );
     }
   }, [userData.USERNAME, activeTab, apiKey, externalApiKey]);
 
@@ -186,7 +179,7 @@ const Account = observer(() => {
         {(activeTab !== TABS.PASSWORD.url && activeTab !== TABS.KEYS.url) && (
           <div className="user-panel__buttons-box">
             <button
-              disabled={!userName || userName === ''}
+              disabled={!userName}
               className="user-panel__buttons-box-button"
               onClick={onUsernameSave}
             >
