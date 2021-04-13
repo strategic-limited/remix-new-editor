@@ -1,10 +1,10 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, memo } from 'react';
 import classnames from 'classnames';
 import { Waypoint } from 'react-waypoint';
 import PropTypes from '../../../lib/PropTypes';
 import { LibrarySpinner } from '../../media/Loader';
 
-const Content = ({
+const Content = memo(({
   items,
   hasMore,
   uploadNewItems,
@@ -14,6 +14,7 @@ const Content = ({
   activeItem,
   query,
   withoutParent,
+  perPage,
 }) => {
   const notFound = useMemo(() => {
     if (isLoading || !query) {
@@ -26,9 +27,19 @@ const Content = ({
     <>
       {items && items.length ? (
         <>
-          {items.map((item) => (
-            <Element item={item} key={item._id} activeItem={activeItem} />
-          ))}
+          {perPage ? (
+            <Element
+              item={items[perPage - 1]}
+              key={items[perPage - 1]._id}
+              activeItem={activeItem}
+            />
+          ) : (
+            <>
+              {items.map((item) => (
+                <Element item={item} key={item._id} activeItem={activeItem} />
+              ))}
+            </>
+          )}
         </>
       ) : notFound}
       {isLoading && hasMore && <LibrarySpinner />}
@@ -40,7 +51,7 @@ const Content = ({
         )
       }
     </>
-  ), [notFound, activeItem, hasMore, isLoading]);
+  ), [notFound, activeItem, hasMore, isLoading, perPage]);
 
   return (
     withoutParent ? content : (
@@ -49,7 +60,7 @@ const Content = ({
       </div>
     )
   );
-};
+});
 
 Content.defaultProps = {
   className: 'list-items',
@@ -70,5 +81,7 @@ Content.propTypes = {
   ]),
   query: PropTypes.string,
   withoutParent: PropTypes.bool,
+  perPage: PropTypes.number,
 };
+
 export default Content;

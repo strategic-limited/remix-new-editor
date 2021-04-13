@@ -1,4 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useMemo } from 'react';
+import { observer } from 'mobx-react';
+import classnames from 'classnames';
+
 import PropTypes from '../../../lib/PropTypes';
 import FormSelect from '../../form/FormSelect';
 
@@ -6,38 +9,39 @@ import useUserStore from '../../hooks/useUserStore';
 
 import { showError, showSuccess } from '../../../lib/services/alertService';
 import { CANCELLATION_REASONS } from '../../../lib/constants/text-info';
+import { LibrarySpinner } from '../../media/Loader';
 
-const CancellationModal = ({ handleClose, options }) => {
+const CancellationModal = observer(({ handleClose, options }) => {
   const { id, onUpdatePlans } = options;
 
   const { cancelPlan } = useUserStore();
 
   const [reason, setReason] = useState(CANCELLATION_REASONS[0].value);
   const [description, setDescription] = useState('');
-  const [isButtonDisabled, setDisabled] = useState(false);
+  const [loading, setLoading] = useState(false);
 
-  useEffect(() => {
-    setDisabled(reason === CANCELLATION_REASONS[0].value);
+  const disabledButton = useMemo(() => {
     if (reason === CANCELLATION_REASONS[CANCELLATION_REASONS.length - 1].value) {
-      setDisabled(description === '');
+      return description === '';
     }
+    return reason === CANCELLATION_REASONS[0].value;
   }, [reason, description]);
 
   const onSendCancelRequest = async () => {
     try {
-      const response = await cancelPlan({
+      setLoading(true);
+      await cancelPlan({
         reason,
         description,
         payment: id,
       });
-      if (response) {
-        showSuccess('Request sent successfully!');
-        onUpdatePlans(id);
-        handleClose();
-      }
+      showSuccess('Request sent successfully!');
+      onUpdatePlans(id);
+      setLoading(false);
+      handleClose();
     } catch (e) {
-      console.error(e);
-      showError(e);
+      showError(e.message);
+      setLoading(false);
     }
   };
 
@@ -76,16 +80,17 @@ const CancellationModal = ({ handleClose, options }) => {
         <div className="cancellation-modal-content__buttons">
           <button onClick={() => handleClose()}>Nevermind, I don’t want to cancel</button>
           <button
-            disabled={isButtonDisabled}
+            disabled={disabledButton || loading}
             onClick={onSendCancelRequest}
+            className={classnames({ 'cancellation-modal-content__buttons-loading': loading })}
           >
-            Submit Cancellation Request
+            {loading ? <LibrarySpinner /> : 'Submit Cancellation Request'}
           </button>
         </div>
       </div>
     </div>
   );
-};
+});
 
 CancellationModal.propTypes = {
   options: PropTypes.shape({

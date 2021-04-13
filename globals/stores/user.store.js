@@ -155,36 +155,6 @@ export default class UserStore {
   };
 
   @action
-  getActiveSubscription = async () => {
-    try {
-      return await this.request('/api/users/me/active-subscriptions', {
-        method: 'GET',
-        headers: {
-          'on-behalf': this.currentUser.id,
-        },
-      });
-    } catch (e) {
-      console.log(e);
-      throw e;
-    }
-  };
-
-  @action
-  getPayments = async () => {
-    try {
-      return await this.request('/api/payments/me', {
-        method: 'GET',
-        headers: {
-          'on-behalf': this.currentUser.id,
-        },
-      });
-    } catch (e) {
-      console.error(e);
-      throw e;
-    }
-  }
-
-  @action
   getUserKey = (activeBtn) => {
     const { txtVideoKey, dropMockKey } = this.currentUser;
     return (activeBtn === LIBRARY_KEYS.DROPMOCK)
@@ -200,7 +170,7 @@ export default class UserStore {
   @action
   cancelPlan = async (body) => {
     try {
-      return await this.selfRequest('/users/me/request-cancel', {
+      await this.selfRequest('/users/me/request-cancel', {
         method: 'POST',
         body,
         headers: {

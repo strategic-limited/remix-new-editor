@@ -16,6 +16,11 @@
       justify-content: space-between;
       margin-top: 1rem;
 
+      &-loading {
+        width: 45%;
+        height: 2rem;
+      }
+
       button {
         @include reset-button;
         color: $produce-title;

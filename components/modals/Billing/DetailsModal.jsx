@@ -1,8 +1,8 @@
-import React from 'react';
+import React, { memo } from 'react';
 import moment from 'moment';
 import PropTypes from '../../../lib/PropTypes';
 
-const DetailsModal = ({ options }) => {
+const DetailsModal = memo(({ options }) => {
   const { details } = options;
   const {
     amount,
@@ -34,7 +34,7 @@ const DetailsModal = ({ options }) => {
       </div>
     </div>
   );
-};
+});
 
 DetailsModal.propTypes = {
   options: PropTypes.shape({

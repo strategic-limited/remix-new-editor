@@ -21,6 +21,7 @@ const List = observer((
     className,
     contentClassName,
     withoutParent,
+    perPage,
   }) => {
   const { getList } = useBaseStore();
 
@@ -66,8 +67,9 @@ const List = observer((
       activeItem={list.activeItem}
       withoutParent={withoutParent}
       query={list.query}
+      perPage={perPage}
     />
-  ), [list]);
+  ), [list, perPage]);
 
   return (
     withoutParent ? content : (
@@ -84,10 +86,12 @@ List.propTypes = {
   contentClassName: PropTypes.string,
   list: ListPropType,
   withoutParent: PropTypes.bool,
+  perPage: PropTypes.number,
 };
 
 List.defaultProps = {
   withoutParent: false,
+  perPage: false,
 };
 
 export default List;

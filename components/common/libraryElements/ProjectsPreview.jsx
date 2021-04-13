@@ -16,7 +16,7 @@ import { EDITOR_TYPES } from '../../../lib/constants/routing';
 
 import editProjectIcon from '../../../public/static/svgImages/common/edit-project-icon.svg';
 
-const TemplatesPreview = observer((props) => {
+const ProjectsPreview = observer((props) => {
   const { item, updateItem, updateList, prefixes, whiteLabel } = props;
 
   const date = useMemo(() => (
@@ -78,7 +78,7 @@ const TemplatesPreview = observer((props) => {
   );
 });
 
-TemplatesPreview.propTypes = {
+ProjectsPreview.propTypes = {
   updateItem: PropTypes.func,
   updateList: PropTypes.func,
   item: PropTypes.shape({
@@ -86,4 +86,4 @@ TemplatesPreview.propTypes = {
   }).isRequired,
 };
 
-export default TemplatesPreview;
+export default ProjectsPreview;

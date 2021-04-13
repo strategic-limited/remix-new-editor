@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import SearchIcon from '@material-ui/icons/Search';
 import PropTypes from '../../lib/PropTypes';
 
-const SearchInput = ({ onSearch, placeholder }) => {
+const SearchInput = ({ onSearch, placeholder, className, svgClassName }) => {
   const [query, setQuery] = useState('');
 
   const onSearchElement = (event) => {
@@ -16,14 +16,14 @@ const SearchInput = ({ onSearch, placeholder }) => {
   return (
     <>
       <input
-        className="library__search white-text-input"
+        className={className || 'library__search white-text-input'}
         type="text"
         value={query}
         onChange={onSearchElement}
         onKeyDown={onSearchElement}
-        placeholder={placeholder}
+        // placeholder={placeholder}
       />
-      <div className="library__search-icon-box">
+      <div className={svgClassName || 'library__search-icon-box'}>
         <SearchIcon onClick={() => onSearch(query)} />
       </div>
     </>
@@ -37,6 +37,8 @@ SearchInput.defaultProps = {
 SearchInput.propTypes = {
   onSearch: PropTypes.func.isRequired,
   placeholder: PropTypes.string,
+  className: PropTypes.string,
+  svgClassName: PropTypes.string,
 };
 
 export default SearchInput;
