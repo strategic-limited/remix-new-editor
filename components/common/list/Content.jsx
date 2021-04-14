@@ -14,7 +14,6 @@ const Content = memo(({
   activeItem,
   query,
   withoutParent,
-  perPage,
 }) => {
   const notFound = useMemo(() => {
     if (isLoading || !query) {
@@ -27,19 +26,11 @@ const Content = memo(({
     <>
       {items && items.length ? (
         <>
-          {perPage ? (
-            <Element
-              item={items[perPage - 1]}
-              key={items[perPage - 1]._id}
-              activeItem={activeItem}
-            />
-          ) : (
-            <>
-              {items.map((item) => (
-                <Element item={item} key={item._id} activeItem={activeItem} />
-              ))}
-            </>
-          )}
+          <>
+            {items.map((item) => (
+              <Element item={item} key={item._id} activeItem={activeItem} />
+            ))}
+          </>
         </>
       ) : notFound}
       {isLoading && hasMore && <LibrarySpinner />}
@@ -51,7 +42,7 @@ const Content = memo(({
         )
       }
     </>
-  ), [notFound, activeItem, hasMore, isLoading, perPage]);
+  ), [notFound, activeItem, hasMore, isLoading, items]);
 
   return (
     withoutParent ? content : (
@@ -81,7 +72,6 @@ Content.propTypes = {
   ]),
   query: PropTypes.string,
   withoutParent: PropTypes.bool,
-  perPage: PropTypes.number,
 };
 
 export default Content;

@@ -23,17 +23,17 @@ import backChevronIcon from '../public/static/svgImages/billing/back-chevron.svg
 import nextChevronIcon from '../public/static/svgImages/billing/next-chevron.svg';
 
 const Billing = observer(() => {
-  const { hasPermissions } = useUserStore();
+  const { hasPermissions, getActiveSubscription } = useUserStore();
   const { openModal } = useModalStore();
 
-  const [subsList, dispatchSubs] = useReducer(listReducer, listInitialState);
   const [paymentsList, dispatchPayments] = useReducer(listReducer, listInitialState);
 
   const { q, reset: resetSearch, setQ } = useSearchStore();
 
   const [planPage, setPlanPage] = useState(1);
+  const [subscriptions, setSubscriptions] = useState([]);
 
-  const allowedNextStep = useMemo(() => planPage !== subsList.items?.length, [planPage]);
+  const allowedNextStep = useMemo(() => planPage !== subscriptions.length, [planPage]);
   const allowedPrevStep = useMemo(() => planPage > 1, [planPage]);
 
   useEffect(() => {
@@ -47,15 +47,16 @@ const Billing = observer(() => {
     value: q,
   }), [q]);
 
-  const fetchActiveSubscriptions = () => dispatchSubs({
-    type: ACTION_TYPES.SET_INITIAL,
-    value: {
-      path: '/api/users/me/active-subscriptions',
-      content: ({ item }) => activeSubscription(item),
-      perPage: 1,
-      orderBy: { createdAt: -1 },
-    },
-  });
+  const fetchActiveSubscriptions = async () => {
+    try {
+      const data = await getActiveSubscription();
+      if (data) {
+        setSubscriptions(data);
+      }
+    } catch (e) {
+      console.error(e);
+    }
+  };
 
   const fetchPayments = () => dispatchPayments({
     type: ACTION_TYPES.SET_INITIAL,
@@ -81,7 +82,7 @@ const Billing = observer(() => {
       <td>{item.productName}</td>
       <td>{`${item.amount}$`}</td>
       <td>{item.paymentPlatform}</td>
-      <td>{item.status ? 'Active' : 'Not active'}</td>
+      <td>{item.transactionType}</td>
       <td>
         <button onClick={() => onGetDetails(item)}>Details</button>
       </td>
@@ -123,14 +124,14 @@ const Billing = observer(() => {
             className={classnames('billing-plan-box__chevrons-icon', { disabled: !allowedPrevStep })}
             onClick={() => allowedPrevStep && setPlanPage(planPage - 1)}
           />
-          <span>{`${planPage} of ${subsList.items?.length}`}</span>
+          <span>{`${planPage} of ${subscriptions.length}`}</span>
           <SVGInline
             svg={nextChevronIcon}
             className={classnames('billing-plan-box__chevrons-icon', { disabled: !allowedNextStep })}
             onClick={() => allowedNextStep && setPlanPage(planPage + 1)}
           />
         </div>
-        <List perPage={planPage} withoutParent list={subsList} dispatchList={dispatchSubs} />
+        {subscriptions && subscriptions.length && activeSubscription(subscriptions[planPage - 1])}
       </div>
       <div className="billing-history-box">
         <div className="billing-history-box__header">

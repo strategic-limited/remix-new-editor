@@ -1,18 +1,15 @@
 import React, { useEffect, useMemo } from 'react';
 import { observer } from 'mobx-react';
 
-
 import Content from '../list/Content';
 
 import useBaseStore from '../../hooks/useBaseStore';
 
 import { showError } from '../../../lib/services/alertService';
+import { ACTION_TYPES } from '../../../lib/constants/reducers/listReducer';
 
 import PropTypes from '../../../lib/PropTypes';
 import ListPropType from '../../../lib/prop-types/ListPropType';
-
-import { ACTION_TYPES } from '../../../lib/constants/reducers/listReducer';
-
 
 const List = observer((
   {
@@ -21,7 +18,6 @@ const List = observer((
     className,
     contentClassName,
     withoutParent,
-    perPage,
   }) => {
   const { getList } = useBaseStore();
 
@@ -67,9 +63,8 @@ const List = observer((
       activeItem={list.activeItem}
       withoutParent={withoutParent}
       query={list.query}
-      perPage={perPage}
     />
-  ), [list, perPage]);
+  ), [list]);
 
   return (
     withoutParent ? content : (
@@ -86,12 +81,10 @@ List.propTypes = {
   contentClassName: PropTypes.string,
   list: ListPropType,
   withoutParent: PropTypes.bool,
-  perPage: PropTypes.number,
 };
 
 List.defaultProps = {
   withoutParent: false,
-  perPage: false,
 };
 
 export default List;

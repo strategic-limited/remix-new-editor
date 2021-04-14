@@ -138,6 +138,21 @@ export default class UserStore {
   };
 
   @action
+  getActiveSubscription = async () => {
+    try {
+      return await this.request('/api/users/me/active-subscriptions', {
+        method: 'GET',
+        headers: {
+          'on-behalf': this.currentUser.id,
+        },
+      });
+    } catch (e) {
+      console.log(e);
+      throw e;
+    }
+  };
+
+  @action
   getTextSpeechSymbols = async () => {
     let user;
     try {
