@@ -12,7 +12,7 @@ import { CANCELLATION_REASONS } from '../../../lib/constants/text-info';
 import { LibrarySpinner } from '../../media/Loader';
 
 const CancellationModal = observer(({ handleClose, options }) => {
-  const { id, onUpdatePlans } = options;
+  const { id } = options;
 
   const { cancelPlan } = useUserStore();
 
@@ -36,7 +36,6 @@ const CancellationModal = observer(({ handleClose, options }) => {
         payment: id,
       });
       showSuccess('Request sent successfully!');
-      onUpdatePlans(id);
       setLoading(false);
       handleClose();
     } catch (e) {
@@ -95,7 +94,6 @@ const CancellationModal = observer(({ handleClose, options }) => {
 CancellationModal.propTypes = {
   options: PropTypes.shape({
     id: PropTypes.number.isRequired,
-    onUpdatePlans: PropTypes.func.isRequired,
   }).isRequired,
   handleClose: PropTypes.func.isRequired,
 };

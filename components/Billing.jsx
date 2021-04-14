@@ -32,7 +32,6 @@ const Billing = observer(() => {
   const { q, reset: resetSearch, setQ } = useSearchStore();
 
   const [planPage, setPlanPage] = useState(1);
-  const [subscriptions, setSubscriptions] = useState([]);
 
   const allowedNextStep = useMemo(() => planPage !== subsList.items?.length, [planPage]);
   const allowedPrevStep = useMemo(() => planPage > 1, [planPage]);
@@ -53,7 +52,7 @@ const Billing = observer(() => {
     value: {
       path: '/api/users/me/active-subscriptions',
       content: ({ item }) => activeSubscription(item),
-      perPage: 20,
+      perPage: 1,
       orderBy: { createdAt: -1 },
     },
   });
@@ -69,11 +68,7 @@ const Billing = observer(() => {
   });
 
   const onCancelPlan = (id) => {
-    openModal(CANCELLATION_MODAL, { id, onUpdatePlans });
-  };
-
-  const onUpdatePlans = (id) => {
-    setSubscriptions(subscriptions.filter((sub) => sub._id !== id));
+    openModal(CANCELLATION_MODAL, { id });
   };
 
   const onGetDetails = (details) => {
