@@ -59,12 +59,16 @@ const Account = observer(() => {
     }
 
     if (activeTab === TABS.KEYS.url && apiKey === 'Not set') {
-      Bb.all([
-        setApiKey(),
-        setExternalApiKey(),
-      ]);
+      fillKeysFields();
     }
   }, [activeTab]);
+
+  const fillKeysFields = async () => {
+    await Bb.all([
+      setApiKey(),
+      setExternalApiKey(),
+    ]);
+  };
 
   const onUploadImage = async ({ url }) => {
     if (url) {
