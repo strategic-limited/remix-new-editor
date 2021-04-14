@@ -97,7 +97,6 @@ export default class UserStore {
         },
       });
       this.currentUser = response.body.user;
-      return response;
     } catch (e) {
       console.error(e);
       throw e;

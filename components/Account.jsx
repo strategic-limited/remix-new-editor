@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { observer } from 'mobx-react';
 import classnames from 'classnames';
 import SVGInline from 'react-svg-inline';
+import Bb from 'bluebird';
 import { useRouter } from 'next/router';
 
 import useUserStore from './hooks/useUserStore';
@@ -46,9 +47,6 @@ const Account = observer(() => {
     setActiveTab(router.query.tab
       && Object.keys(TABS).some((key) => TABS[key].url === router.query.tab)
       ? router.query.tab : TABS.GENERAL.url);
-
-    setApiKey();
-    setExternalApiKey();
   }, []);
 
   useEffect(() => {
@@ -59,16 +57,21 @@ const Account = observer(() => {
     if (activeTab === TABS.GENERAL.url) {
       setUserName(userData.USERNAME.input);
     }
+
+    if (activeTab === TABS.KEYS.url && apiKey === 'Not set') {
+      Bb.all([
+        setApiKey(),
+        setExternalApiKey(),
+      ]);
+    }
   }, [activeTab]);
 
   const onUploadImage = async ({ url }) => {
     if (url) {
       try {
-        const response = await updateUser({ photoUrl: url });
-        if (response.statusCode === 200) {
-          setUserPhoto(url);
-          showSuccess('User avatar is successfully uploaded!');
-        }
+        await updateUser({ photoUrl: url });
+        setUserPhoto(url);
+        showSuccess('User avatar is successfully uploaded!');
       } catch (e) {
         showError(e.message);
       }
