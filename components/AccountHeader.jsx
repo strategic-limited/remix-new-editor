@@ -18,7 +18,7 @@ const AccountHeader = memo(({ isAccount }) => {
   return (
     <nav
       className="navigation"
-      style={{ backgroundImage: `url(${backgroundImage});` }}
+      style={{ backgroundImage: `url(${backgroundImage})` }}
     >
       <div className="navigation-first-level">
         <Link href="/">

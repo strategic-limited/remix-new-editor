@@ -6,10 +6,10 @@ import moment from 'moment';
 
 import List from './common/gallery/List';
 import SearchInput from './form/SearchInput';
+import { LibrarySpinner } from './media/Loader';
 
 import useUserStore from './hooks/useUserStore';
 import useModalStore from './hooks/useModalStore';
-import useSearchStore from './hooks/useSearchStore';
 
 import { ACTION_TYPES } from '../lib/constants/reducers/listReducer';
 import { CANCELLATION_MODAL, DETAILS_MODAL } from '../lib/constants/modals';
@@ -28,10 +28,10 @@ const Billing = observer(() => {
 
   const [paymentsList, dispatchPayments] = useReducer(listReducer, listInitialState);
 
-  const { q, reset: resetSearch, setQ } = useSearchStore();
-
   const [planPage, setPlanPage] = useState(1);
   const [subscriptions, setSubscriptions] = useState([]);
+  const [query, setQuery] = useState('');
+  const [loading, setLoading] = useState(false);
 
   const allowedNextStep = useMemo(() => planPage !== subscriptions.length, [planPage]);
   const allowedPrevStep = useMemo(() => planPage > 1, [planPage]);
@@ -39,21 +39,23 @@ const Billing = observer(() => {
   useEffect(() => {
     fetchActiveSubscriptions();
     fetchPayments();
-    resetSearch();
   }, []);
 
   useEffect(() => dispatchPayments({
     type: ACTION_TYPES.SET_QUERY,
-    value: q,
-  }), [q]);
+    value: query,
+  }), [query]);
 
   const fetchActiveSubscriptions = async () => {
     try {
+      setLoading(true);
       const data = await getActiveSubscription();
       if (data) {
         setSubscriptions(data);
+        setLoading(false);
       }
     } catch (e) {
+      setLoading(false);
       console.error(e);
     }
   };
@@ -68,8 +70,11 @@ const Billing = observer(() => {
     },
   });
 
-  const onCancelPlan = (id) => {
-    openModal(CANCELLATION_MODAL, { id });
+  const onCancelPlan = (subscription) => {
+    openModal(CANCELLATION_MODAL, {
+      subscription,
+      requestHasBeenSend: () => fetchActiveSubscriptions(),
+    });
   };
 
   const onGetDetails = (details) => {
@@ -89,22 +94,27 @@ const Billing = observer(() => {
     </tr>
   );
 
-  const activeSubscription = (subscription) => (
+  const activeSubscription = useMemo(() => (subscription) => (
     <>
       <div className="billing-plan-box__header">
         <span>Plan</span>
-        <button onClick={() => onCancelPlan(subscription._id)}>
-          Cancel
+        <button
+          disabled={subscription.hasCancelRequest}
+          onClick={() => onCancelPlan(subscription._id)}
+        >
+          {subscription.hasCancelRequest ? 'Your request has been sent' : 'Cancel'}
         </button>
       </div>
       <div className="billing-plan-box__data">
         <div className="billing-plan-box__data-field">
           <span>Subscription</span>
           <p>{subscription.name}</p>
+          <div className="billing-plan-box__data-field-taxes" />
         </div>
         <div className="billing-plan-box__data-field">
           <span>Next Billing Date</span>
           <p>{moment(subscription.createdAt).format('MMMM Do YYYY, h:mm:ss a')}</p>
+          <div className="billing-plan-box__data-field-taxes" />
         </div>
         <div className="billing-plan-box__data-field">
           <span>Amount</span>
@@ -113,25 +123,30 @@ const Billing = observer(() => {
         </div>
       </div>
     </>
-  );
+  ), [subscriptions]);
 
   return (
     <div className={classnames('user-panel auto-height', { 'background-dark-theme': hasPermissions })}>
       <div className="billing-plan-box">
-        <div className="billing-plan-box__chevrons">
-          <SVGInline
-            svg={backChevronIcon}
-            className={classnames('billing-plan-box__chevrons-icon', { disabled: !allowedPrevStep })}
-            onClick={() => allowedPrevStep && setPlanPage(planPage - 1)}
-          />
-          <span>{`${planPage} of ${subscriptions.length}`}</span>
-          <SVGInline
-            svg={nextChevronIcon}
-            className={classnames('billing-plan-box__chevrons-icon', { disabled: !allowedNextStep })}
-            onClick={() => allowedNextStep && setPlanPage(planPage + 1)}
-          />
-        </div>
-        {subscriptions && subscriptions.length && activeSubscription(subscriptions[planPage - 1])}
+        {subscriptions && subscriptions.length ? (
+          <>
+            <div className="billing-plan-box__chevrons">
+              <SVGInline
+                svg={backChevronIcon}
+                className={classnames('billing-plan-box__chevrons-icon', { disabled: !allowedPrevStep })}
+                onClick={() => allowedPrevStep && setPlanPage(planPage - 1)}
+              />
+              <span>{`${planPage} of ${subscriptions.length}`}</span>
+              <SVGInline
+                svg={nextChevronIcon}
+                className={classnames('billing-plan-box__chevrons-icon', { disabled: !allowedNextStep })}
+                onClick={() => allowedNextStep && setPlanPage(planPage + 1)}
+              />
+            </div>
+            {loading && <LibrarySpinner />}
+            {activeSubscription(subscriptions[planPage - 1])}
+          </>
+        ) : <p className="billing-plan-box__nothing-text">You have no active subscriptions</p>}
       </div>
       <div className="billing-history-box">
         <div className="billing-history-box__header">
@@ -140,22 +155,26 @@ const Billing = observer(() => {
             <SearchInput
               className="billing-history-box__header-search__input"
               svgClassName="billing-history-box__header-search__svg"
-              onSearch={(query) => setQ(query)}
+              onSearch={(q) => setQuery(q)}
               placeholder=""
             />
           </div>
         </div>
         <div className="billing-history-box__table">
           <table>
-            <tr>
-              <th>Date & Time (EST)</th>
-              <th>Product Name</th>
-              <th>Amount</th>
-              <th>Payment Via</th>
-              <th>Status</th>
-              <th>Receipt</th>
-            </tr>
-            <List withoutParent list={paymentsList} dispatchList={dispatchPayments} />
+            <thead>
+              <tr>
+                <th>Date & Time (EST)</th>
+                <th>Product Name</th>
+                <th>Amount</th>
+                <th>Payment Via</th>
+                <th>Status</th>
+                <th>Receipt</th>
+              </tr>
+            </thead>
+            <tbody>
+              <List isTable withoutParent list={paymentsList} dispatchList={dispatchPayments} />
+            </tbody>
           </table>
         </div>
       </div>

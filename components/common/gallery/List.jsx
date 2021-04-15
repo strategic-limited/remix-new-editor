@@ -18,6 +18,7 @@ const List = observer((
     className,
     contentClassName,
     withoutParent,
+    isTable,
   }) => {
   const { getList } = useBaseStore();
 
@@ -63,6 +64,7 @@ const List = observer((
       activeItem={list.activeItem}
       withoutParent={withoutParent}
       query={list.query}
+      isTable={isTable}
     />
   ), [list]);
 
@@ -81,10 +83,12 @@ List.propTypes = {
   contentClassName: PropTypes.string,
   list: ListPropType,
   withoutParent: PropTypes.bool,
+  isTable: PropTypes.bool,
 };
 
 List.defaultProps = {
   withoutParent: false,
+  isTable: false,
 };
 
 export default List;

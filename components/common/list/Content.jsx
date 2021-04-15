@@ -14,35 +14,59 @@ const Content = memo(({
   activeItem,
   query,
   withoutParent,
+  isTable,
 }) => {
   const notFound = useMemo(() => {
     if (isLoading || !query) {
       return null;
     }
-    return (<span className={classnames('nothing-found')}>Nothing found</span>);
-  }, [isLoading, query]);
+
+    return (
+      isTable ? (
+        <tr>
+          <td className="billing-history-box__table-custom-td">
+            <p className={classnames('nothing-found')}>Nothing found</p>
+          </td>
+        </tr>
+      ) : <span className={classnames('nothing-found')}>Nothing found</span>
+    );
+  }, [isLoading, query, isTable]);
 
   const content = useMemo(() => (
     <>
       {items && items.length ? (
-        <>
-          <>
-            {items.map((item) => (
-              <Element item={item} key={item._id} activeItem={activeItem} />
-            ))}
-          </>
-        </>
+        items.map((item) => (
+          <Element item={item} key={item._id} activeItem={activeItem} />
+        ))
       ) : notFound}
-      {isLoading && hasMore && <LibrarySpinner />}
+      {isLoading && hasMore && (
+        isTable ? (
+          <tr>
+            <td className="billing-history-box__table-custom-td">
+              <LibrarySpinner />
+            </td>
+          </tr>
+        ) : <LibrarySpinner />
+      )}
       {
         !isLoading && hasMore && (
-          <Waypoint bottomOffset="3%" onEnter={uploadNewItems}>
-            <span className="list-waypoint" />
-          </Waypoint>
+          isTable ? (
+            <tr>
+              <td>
+                <Waypoint bottomOffset="3%" onEnter={uploadNewItems}>
+                  <span className="list-waypoint" />
+                </Waypoint>
+              </td>
+            </tr>
+          ) : (
+            <Waypoint bottomOffset="3%" onEnter={uploadNewItems}>
+              <span className="list-waypoint" />
+            </Waypoint>
+          )
         )
       }
     </>
-  ), [notFound, activeItem, hasMore, isLoading, items]);
+  ), [notFound, activeItem, hasMore, isLoading, items, isTable]);
 
   return (
     withoutParent ? content : (
@@ -72,6 +96,7 @@ Content.propTypes = {
   ]),
   query: PropTypes.string,
   withoutParent: PropTypes.bool,
+  isTable: PropTypes.bool,
 };
 
 export default Content;
