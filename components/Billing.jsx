@@ -33,13 +33,18 @@ const Billing = observer(() => {
   const [query, setQuery] = useState('');
   const [loading, setLoading] = useState(false);
 
-  const allowedNextStep = useMemo(() => planPage !== subscriptions.length, [planPage]);
-  const allowedPrevStep = useMemo(() => planPage > 1, [planPage]);
-
   useEffect(() => {
     fetchActiveSubscriptions();
     fetchPayments();
   }, []);
+
+  useEffect(() => {
+    if (planPage < 1) {
+      setPlanPage(subscriptions.length);
+    } else if (planPage > subscriptions.length) {
+      setPlanPage(1);
+    }
+  }, [planPage]);
 
   useEffect(() => dispatchPayments({
     type: ACTION_TYPES.SET_QUERY,
@@ -70,11 +75,8 @@ const Billing = observer(() => {
     },
   });
 
-  const onCancelPlan = (subscription) => {
-    openModal(CANCELLATION_MODAL, {
-      subscription,
-      requestHasBeenSend: () => fetchActiveSubscriptions(),
-    });
+  const onCancelPlan = (id) => {
+    openModal(CANCELLATION_MODAL, { id, requestHasBeenSend: () => fetchActiveSubscriptions() });
   };
 
   const onGetDetails = (details) => {
@@ -95,35 +97,37 @@ const Billing = observer(() => {
   );
 
   const activeSubscription = useMemo(() => (subscription) => (
-    <>
-      <div className="billing-plan-box__header">
-        <span>Plan</span>
-        <button
-          disabled={subscription.hasCancelRequest}
-          onClick={() => onCancelPlan(subscription._id)}
-        >
-          {subscription.hasCancelRequest ? 'Your request has been sent' : 'Cancel'}
-        </button>
-      </div>
-      <div className="billing-plan-box__data">
-        <div className="billing-plan-box__data-field">
-          <span>Subscription</span>
-          <p>{subscription.name}</p>
-          <div className="billing-plan-box__data-field-taxes" />
+    planPage >= 1 && planPage <= subscriptions.length && (
+      <>
+        <div className="billing-plan-box__header">
+          <span>Plan</span>
+          <button
+            disabled={subscription.hasCancelRequest}
+            onClick={() => onCancelPlan(subscription._id)}
+          >
+            {subscription.hasCancelRequest ? 'Your request has been sent' : 'Cancel'}
+          </button>
         </div>
-        <div className="billing-plan-box__data-field">
-          <span>Next Billing Date</span>
-          <p>{moment(subscription.createdAt).format('MMMM Do YYYY, h:mm:ss a')}</p>
-          <div className="billing-plan-box__data-field-taxes" />
+        <div className="billing-plan-box__data">
+          <div className="billing-plan-box__data-field">
+            <span>Subscription</span>
+            <p>{subscription.name}</p>
+            <div className="billing-plan-box__data-field-taxes" />
+          </div>
+          <div className="billing-plan-box__data-field">
+            <span>Next Billing Date</span>
+            <p>{moment(subscription.createdAt).format('MMMM Do YYYY, h:mm:ss a')}</p>
+            <div className="billing-plan-box__data-field-taxes" />
+          </div>
+          <div className="billing-plan-box__data-field">
+            <span>Amount</span>
+            <p>{`$${subscription.amount}`}</p>
+            <p className="billing-plan-box__data-field-taxes">* taxes may apply</p>
+          </div>
         </div>
-        <div className="billing-plan-box__data-field">
-          <span>Amount</span>
-          <p>{`$${subscription.amount}`}</p>
-          <p className="billing-plan-box__data-field-taxes">* taxes may apply</p>
-        </div>
-      </div>
-    </>
-  ), [subscriptions]);
+      </>
+    )
+  ), [subscriptions, planPage]);
 
   return (
     <div className={classnames('user-panel auto-height', { 'background-dark-theme': hasPermissions })}>
@@ -133,14 +137,14 @@ const Billing = observer(() => {
             <div className="billing-plan-box__chevrons">
               <SVGInline
                 svg={backChevronIcon}
-                className={classnames('billing-plan-box__chevrons-icon', { disabled: !allowedPrevStep })}
-                onClick={() => allowedPrevStep && setPlanPage(planPage - 1)}
+                className={classnames('billing-plan-box__chevrons-icon')}
+                onClick={() => setPlanPage(planPage - 1)}
               />
               <span>{`${planPage} of ${subscriptions.length}`}</span>
               <SVGInline
                 svg={nextChevronIcon}
-                className={classnames('billing-plan-box__chevrons-icon', { disabled: !allowedNextStep })}
-                onClick={() => allowedNextStep && setPlanPage(planPage + 1)}
+                className={classnames('billing-plan-box__chevrons-icon')}
+                onClick={() => setPlanPage(planPage + 1)}
               />
             </div>
             {loading && <LibrarySpinner />}

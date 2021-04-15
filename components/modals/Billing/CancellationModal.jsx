@@ -94,7 +94,7 @@ const CancellationModal = observer(({ handleClose, options }) => {
 
 CancellationModal.propTypes = {
   options: PropTypes.shape({
-    id: PropTypes.number.isRequired,
+    id: PropTypes.string.isRequired,
     requestHasBeenSend: PropTypes.func.isRequired,
   }).isRequired,
   handleClose: PropTypes.func.isRequired,
