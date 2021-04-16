@@ -18,6 +18,7 @@ import {
   initialState as listInitialState,
   reducer as listReducer,
 } from '../lib/utils/reducers/listReducer';
+import { showError } from '../lib/services/alertService';
 
 import backChevronIcon from '../public/static/svgImages/billing/back-chevron.svg';
 import nextChevronIcon from '../public/static/svgImages/billing/next-chevron.svg';
@@ -61,7 +62,7 @@ const Billing = observer(() => {
       }
     } catch (e) {
       setLoading(false);
-      console.error(e);
+      showError(e);
     }
   };
 
@@ -85,7 +86,7 @@ const Billing = observer(() => {
 
   const billingTable = (item) => (
     <tr key={item._id}>
-      <td>{moment(item.createdAt).format('MMMM Do YYYY, h:mm:ss a')}</td>
+      <td>{moment(item.createdAt).format('MMMM Do YYYY, h:mm a')}</td>
       <td>{item.productName}</td>
       <td>{`${item.amount}$`}</td>
       <td>{item.paymentPlatform}</td>
@@ -101,12 +102,14 @@ const Billing = observer(() => {
       <>
         <div className="billing-plan-box__header">
           <span>Plan</span>
-          <button
-            disabled={subscription.hasCancelRequest}
-            onClick={() => onCancelPlan(subscription._id)}
-          >
-            {subscription.hasCancelRequest ? 'Your request has been sent' : 'Cancel'}
-          </button>
+          {subscription.nextBillingDate && (
+            <button
+              disabled={subscription.hasCancelRequest}
+              onClick={() => onCancelPlan(subscription._id)}
+            >
+              {subscription.hasCancelRequest ? 'Your request has been sent' : 'Cancel'}
+            </button>
+          )}
         </div>
         <div className="billing-plan-box__data">
           <div className="billing-plan-box__data-field">
@@ -116,7 +119,11 @@ const Billing = observer(() => {
           </div>
           <div className="billing-plan-box__data-field">
             <span>Next Billing Date</span>
-            <p>{moment(subscription.createdAt).format('MMMM Do YYYY, h:mm:ss a')}</p>
+            <p>
+              {subscription.nextBillingDate
+                ? moment(subscription.nextBillingDate).format('MMMM Do YYYY, h:mm a')
+                : 'One Time Subscription'}
+            </p>
             <div className="billing-plan-box__data-field-taxes" />
           </div>
           <div className="billing-plan-box__data-field">

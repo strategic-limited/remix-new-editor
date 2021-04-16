@@ -22,7 +22,7 @@ const CancellationModal = observer(({ handleClose, options }) => {
 
   const disabledButton = useMemo(() => {
     if (reason === CANCELLATION_REASONS[CANCELLATION_REASONS.length - 1].value) {
-      return description === '';
+      return !description;
     }
     return reason === CANCELLATION_REASONS[0].value;
   }, [reason, description]);
@@ -68,10 +68,7 @@ const CancellationModal = observer(({ handleClose, options }) => {
           labelClassName="cancellation-modal-content__reasons-label"
           value={reason}
           onChange={(value) => setReason(value)}
-          items={CANCELLATION_REASONS.map((item) => {
-            item.label = item.value;
-            return item;
-          })}
+          items={CANCELLATION_REASONS}
         />
         <div className="cancellation-modal-content__reasons-text">
           <span>Please provide some additional feedback regard your decision...</span>
