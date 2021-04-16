@@ -34,7 +34,6 @@ app.prepare().then(() => {
   server.use(express.json({ limit: '10mb' }));
   server.use(express.urlencoded({ extended: true }));
   require('./lib/express/webmaker')(server, checkAccess);
-  server.use(express.urlencoded({ limit: '10mb', extended: true }));
   // server.post('/api/media/join', join);
   server.put('/api/media', processForm, isValidMedia, mediaUpload);
   server.get('/api/get-content-type', getContentType);
