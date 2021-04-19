@@ -31,7 +31,6 @@ const Billing = observer(() => {
 
   const [planPage, setPlanPage] = useState(1);
   const [subscriptions, setSubscriptions] = useState([]);
-  const [query, setQuery] = useState('');
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
@@ -47,10 +46,12 @@ const Billing = observer(() => {
     }
   }, [planPage]);
 
-  useEffect(() => dispatchPayments({
-    type: ACTION_TYPES.SET_QUERY,
-    value: query,
-  }), [query]);
+  const onSearchSubscription = (query) => {
+    dispatchPayments({
+      type: ACTION_TYPES.SET_QUERY,
+      value: query,
+    });
+  };
 
   const fetchActiveSubscriptions = async () => {
     try {
@@ -86,7 +87,7 @@ const Billing = observer(() => {
 
   const billingTable = (item) => (
     <tr key={item._id}>
-      <td>{moment(item.createdAt).format('MMMM Do YYYY, h:mm a')}</td>
+      <td>{moment(item.createdAt).format('MMMM Do YYYY')}</td>
       <td>{item.productName}</td>
       <td>{`${item.amount}$`}</td>
       <td>{item.paymentPlatform}</td>
@@ -121,7 +122,7 @@ const Billing = observer(() => {
             <span>Next Billing Date</span>
             <p>
               {subscription.nextBillingDate
-                ? moment(subscription.nextBillingDate).format('MMMM Do YYYY, h:mm a')
+                ? moment(subscription.nextBillingDate).format('MMMM Do YYYY')
                 : 'One Time Subscription'}
             </p>
             <div className="billing-plan-box__data-field-taxes" />
@@ -166,7 +167,7 @@ const Billing = observer(() => {
             <SearchInput
               className="billing-history-box__header-search__input"
               svgClassName="billing-history-box__header-search__svg"
-              onSearch={(q) => setQuery(q)}
+              onSearch={onSearchSubscription}
               placeholder=""
             />
           </div>
