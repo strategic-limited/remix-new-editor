@@ -2,9 +2,11 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { observer } from 'mobx-react';
 import classnames from 'classnames';
 import SVGInline from 'react-svg-inline';
+import Bb from 'bluebird';
 import { useRouter } from 'next/router';
 
 import useUserStore from './hooks/useUserStore';
+import { LibrarySpinner } from './media/Loader';
 
 import AccountAvatar from './common/account/AccountAvatar';
 import AccountField from './common/account/AccountField';
@@ -26,7 +28,6 @@ const Account = observer(() => {
   const router = useRouter();
   const userStore = useUserStore();
   const {
-    firstName,
     apiKey,
     externalApiKey,
     photo,
@@ -35,20 +36,19 @@ const Account = observer(() => {
     updateUser,
     hasPermissions,
     setUserPhoto,
+    setFullName,
   } = userStore;
 
   const [activeTab, setActiveTab] = useState(TABS.GENERAL.url);
   const userData = useMemo(() => userStore.accountDataArray,
     [userStore?.accountDataArray]);
-  const [userName, setUserName] = useState('');
+  const [userName, setUserName] = useState(userData.USERNAME.input || '');
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     setActiveTab(router.query.tab
       && Object.keys(TABS).some((key) => TABS[key].url === router.query.tab)
       ? router.query.tab : TABS.GENERAL.url);
-
-    setApiKey();
-    setExternalApiKey();
   }, []);
 
   useEffect(() => {
@@ -56,19 +56,26 @@ const Account = observer(() => {
       query: { tab: activeTab },
     });
 
-    if (activeTab === TABS.GENERAL.url) {
-      setUserName(userData.USERNAME.input);
+    if (activeTab === TABS.KEYS.url && apiKey === 'Not set') {
+      fillKeysFields();
     }
   }, [activeTab]);
+
+  const fillKeysFields = async () => {
+    setLoading(true);
+    await Bb.all([
+      setApiKey(),
+      setExternalApiKey(),
+    ]).then(() => setLoading(false))
+      .catch(() => setLoading(false));
+  };
 
   const onUploadImage = async ({ url }) => {
     if (url) {
       try {
-        const response = await updateUser({ photoUrl: url });
-        if (response.statusCode === 200) {
-          setUserPhoto(url);
-          showSuccess('User avatar is successfully uploaded!');
-        }
+        await updateUser({ photoUrl: url });
+        setUserPhoto(url);
+        showSuccess('User avatar is successfully uploaded!');
       } catch (e) {
         showError(e.message);
       }
@@ -77,12 +84,10 @@ const Account = observer(() => {
 
   const onChangePassword = async (password, currentPassword) => {
     try {
-      const response = await userStore.changePassword(password, currentPassword);
-      if (response) {
-        showSuccess('Password is successfully changed!');
-      }
+      await userStore.changePassword(password, currentPassword);
+      showSuccess('Password is successfully changed!');
     } catch (e) {
-      showError(e.message);
+      showError(e.error);
     }
   };
 
@@ -93,12 +98,9 @@ const Account = observer(() => {
   const onUsernameSave = async () => {
     if (userName) {
       try {
-        const response = await updateUser({ fullName: userName });
-        if (response.statusCode === 200) {
-          showSuccess('Username is successfully changed!');
-        } else {
-          showError(`Error: ${response.statusCode}`);
-        }
+        await updateUser({ fullName: userName });
+        setFullName(userName);
+        showSuccess('Username is successfully changed!');
       } catch (e) {
         showError(e.message);
       }
@@ -113,14 +115,20 @@ const Account = observer(() => {
       case TABS.KEYS.url: {
         return (
           <>
-            <AccountField
-              item={userData.API_KEY}
-              hasPermissions={hasPermissions}
-            />
-            <AccountField
-              item={userData.EXTERNAL_API_KEY}
-              hasPermissions={hasPermissions}
-            />
+            {loading ? (
+              <LibrarySpinner />
+            ) : (
+              <>
+                <AccountField
+                  item={userData.API_KEY}
+                  hasPermissions={hasPermissions}
+                />
+                <AccountField
+                  item={userData.EXTERNAL_API_KEY}
+                  hasPermissions={hasPermissions}
+                />
+              </>
+            )}
           </>
         );
       }
@@ -141,7 +149,7 @@ const Account = observer(() => {
         </>
       );
     }
-  }, [userData.USERNAME, activeTab, apiKey, externalApiKey]);
+  }, [userName, activeTab, apiKey, externalApiKey, loading]);
 
   return (
     <div className={classnames('user-panel', { 'background-dark-theme': hasPermissions })}>
@@ -170,7 +178,7 @@ const Account = observer(() => {
       <div className="user-panel__second-level">
         <div className="user-panel__info-panel">
           <span className={classnames('user-panel__info-panel-username', { 'label-dark-theme': hasPermissions })}>
-            {`Hi ${firstName}`}
+            {`Hi ${userData.USERNAME.input}`}
           </span>
         </div>
         <div className={classnames('user-panel__data', { 'fields-dark-theme': hasPermissions })}>
@@ -179,7 +187,7 @@ const Account = observer(() => {
         {(activeTab !== TABS.PASSWORD.url && activeTab !== TABS.KEYS.url) && (
           <div className="user-panel__buttons-box">
             <button
-              disabled={!userName}
+              disabled={!userName || userName === userData.USERNAME.input}
               className="user-panel__buttons-box-button"
               onClick={onUsernameSave}
             >

@@ -5,8 +5,6 @@ import AccountHeader from '../components/AccountHeader';
 
 export default pageFactory({
   RootComponent: Account,
-  Header: () => (
-    <AccountHeader isAccount />
-  ),
+  Header: () => <AccountHeader isAccount />,
   className: 'account',
 });

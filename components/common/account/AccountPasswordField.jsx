@@ -95,7 +95,7 @@ const AccountPasswordField = memo(({ updatePassword }) => {
         <Button
           className="user-panel__buttons-box-button"
           type="submit"
-          disabled={Boolean(hasErrors)}
+          disabled={Boolean(hasErrors) || !formik.values.password}
         >
           Confirm
         </Button>

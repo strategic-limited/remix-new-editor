@@ -73,7 +73,7 @@ export default class UserStore {
   @action
   changePassword = async (password, currentPassword) => {
     try {
-      return await this.selfRequest('/auth/v2/enable-passwords', {
+      await this.selfRequest('/auth/v2/enable-passwords', {
         method: 'POST',
         body: { password, currentPassword },
         headers: {
@@ -81,7 +81,7 @@ export default class UserStore {
         },
       });
     } catch (e) {
-      console.error(e);
+      console.error(e.error);
       throw e;
     }
   };
@@ -96,8 +96,7 @@ export default class UserStore {
           'on-behalf': this.currentUser.id,
         },
       });
-      this.currentUser = response.body.user;
-      return response;
+      this.currentUser[Object.keys(body)[0]] = response.body.user[Object.keys(body)[0]];
     } catch (e) {
       console.error(e);
       throw e;
@@ -180,6 +179,11 @@ export default class UserStore {
   @action
   setUserPhoto = (url) => {
     this.currentUser.photoUrl = url;
+  }
+
+  @action
+  setFullName = (name) => {
+    this.currentUser.fullName = name;
   }
 
   @action
