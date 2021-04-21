@@ -168,6 +168,12 @@ a {
    margin: 9px 0 9px 0;
   justify-content: space-between;
 
+  &-button {
+    display: flex;
+    justify-content: flex-end;
+    width: calc(9% + 15rem) !important;
+  }
+
 &-label {
    color: $backgroundSlider;
    display: inline-block;
@@ -421,10 +427,6 @@ svg path {
 }
 
 @media screen and (max-width: 1300px) {
-  .user-panel__buttons-box {
-    padding-right: 29%;
-  }
-
   .MuiFormGroup-root {
     width: 44% !important;
   }
@@ -433,16 +435,12 @@ svg path {
     width: 25%;
   }
 
-  .user-panel__data-field-input {
+  .user-panel__data-field-input, .user-panel__data-field-button {
     width: 44% !important;
   }
 }
 
 @media screen and (max-width: $lg) {
-  .user-panel__buttons-box {
-    padding-right: 24.5%;
-  }
-
   .MuiFormGroup-root {
     width: 60% !important;
   }
@@ -451,7 +449,7 @@ svg path {
     width: 30%;
   }
 
-  .user-panel__data-field-input {
+  .user-panel__data-field-input, .user-panel__data-field-button {
     width: 60% !important;
   }
 }

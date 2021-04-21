@@ -95,13 +95,17 @@ const AccountPasswordField = memo(({ updatePassword }) => {
         <div className="user-panel__data-field-dummy" />
       </div>
       <div className="user-panel__buttons-box">
-        <Button
-          className="user-panel__buttons-box-button"
-          type="submit"
-          disabled={Boolean(hasErrors) || !formik.values.password}
-        >
-          Confirm
-        </Button>
+        <div className="user-panel__data-field-label" />
+        <div className="user-panel__data-field-button">
+          <Button
+            className="user-panel__buttons-box-button"
+            type="submit"
+            disabled={Boolean(hasErrors) || !formik.values.password}
+          >
+            Confirm
+          </Button>
+        </div>
+        <div className="user-panel__data-field-link" />
       </div>
     </form>
   );
