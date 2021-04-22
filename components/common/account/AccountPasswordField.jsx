@@ -65,6 +65,7 @@ const AccountPasswordField = memo(({ updatePassword }) => {
       <div className="user-panel__data-field">
         <span className="user-panel__data-field-label">
           Confirm new password
+          <p>*</p>
         </span>
         <FormTextField
           id="repeatPassword"
@@ -81,6 +82,7 @@ const AccountPasswordField = memo(({ updatePassword }) => {
       <div className="user-panel__data-field">
         <span className="user-panel__data-field-label">
           Current password
+          <p>*</p>
         </span>
         <FormTextField
           id="currentPassword"
