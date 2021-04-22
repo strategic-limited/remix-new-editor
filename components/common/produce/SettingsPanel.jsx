@@ -233,7 +233,8 @@ const SettingPanel = observer(() => {
           <div className="settings__row-block">
             <DropAndEditButton
               isArea
-              allowedGif
+              isRemovable
+              isThumbnail
               onUploaded={onUploadedImage}
               isDisabled={isDisabledUpload}
               value={item.thumbnail}
@@ -241,6 +242,7 @@ const SettingPanel = observer(() => {
               endUpload={() => setIsDisabledUpload(false)}
               needSaveAsset={false}
               openImageEditor={(image) => openEditor(image)}
+              allowedGif
             />
           </div>
         </div>
