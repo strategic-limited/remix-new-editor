@@ -98,13 +98,12 @@ const Billing = observer(() => {
     </tr>
   );
 
-  const test = true;
   const activeSubscription = useMemo(() => (subscription) => (
     planPage >= 1 && planPage <= subscriptions.length && (
       <>
         <div className="billing-plan-box__header">
           <span>Plan</span>
-          {test && (
+          {subscription.nextBillingDate && (
             <button
               disabled={subscription.hasCancelRequest}
               onClick={() => onCancelPlan(subscription._id)}
