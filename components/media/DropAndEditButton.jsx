@@ -10,7 +10,6 @@ import useModalStore from '../hooks/useModalStore';
 import useProjectStore from '../hooks/useProjectStore';
 
 import { CROP_RECOMMENDED_RESOLUTION } from '../../lib/constants/settings/image';
-import { DEFAULT_THUMBNAIL } from '../../lib/constants/project';
 import { ASSET_TYPES, GIF_FORMAT, GIF_WARNING, IMAGE_FORMATS } from '../../lib/constants/media';
 import { produceTooltips } from '../../lib/constants/tooltips';
 
@@ -26,7 +25,6 @@ const DropAndEditButton = (
   {
     isArea,
     isRemovable,
-    isThumbnail,
     onUploaded,
     startUpload,
     endUpload,
@@ -37,6 +35,7 @@ const DropAndEditButton = (
     zoomable,
     openImageEditor,
     allowedGif,
+    fallbackValue,
     ...rest
   }) => {
   const { uploadMedia, saveFile } = useMediaStore();
@@ -49,10 +48,6 @@ const DropAndEditButton = (
     multiple: false,
     accept: allowedGif ? IMAGE_FORMATS_WITH_GIF : IMAGE_FORMATS,
   }), []);
-
-  const isImageUploaded = useMemo(() => (
-    rest.value && rest.value !== DEFAULT_THUMBNAIL
-  ), [rest.value]);
 
   const onDrop = useCallback(async (acceptedFiles, rejectedFiles) => {
     if (!acceptedFiles.length) {
@@ -108,7 +103,7 @@ const DropAndEditButton = (
     try {
       const response = await showConfirmation('Are you sure you want to remove the image?', 'Remove image');
       if (response) {
-        await onUploaded(isThumbnail && { url: DEFAULT_THUMBNAIL });
+        await onUploaded(fallbackValue !== undefined && { url: fallbackValue });
         showSuccess('Image is successfully removed');
       }
     } catch (e) {
@@ -125,7 +120,7 @@ const DropAndEditButton = (
             {...props}
             {...rest}
           />
-          {(isRemovable && isImageUploaded) && (
+          {isRemovable && (
             <SVGInline
               svg={removeIcon}
               className="drop-area__icon"
@@ -166,6 +161,7 @@ DropAndEditButton.propTypes = {
   zoomable: PropTypes.bool,
   tooltipMessage: PropTypes.string,
   allowedGif: PropTypes.bool,
+  fallbackValue: PropTypes.string,
   recommendedResolution: PropTypes.shape({
     width: PropTypes.number.isRequired,
     height: PropTypes.number.isRequired,
@@ -177,7 +173,6 @@ DropAndEditButton.defaultProps = {
   needSaveAsset: true,
   allowedGif: false,
   isRemovable: false,
-  isThumbnail: false,
 };
 
 export default DropAndEditButton;
