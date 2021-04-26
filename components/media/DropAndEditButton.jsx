@@ -153,7 +153,6 @@ DropAndEditButton.propTypes = {
   needSaveAsset: PropTypes.bool,
   isArea: PropTypes.bool,
   isRemovable: PropTypes.bool,
-  isThumbnail: PropTypes.bool,
   zoomable: PropTypes.bool,
   tooltipMessage: PropTypes.string,
   allowedGif: PropTypes.bool,
