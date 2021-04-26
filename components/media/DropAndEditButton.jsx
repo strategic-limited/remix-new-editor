@@ -100,14 +100,10 @@ const DropAndEditButton = (
   }, [onUploaded]);
 
   const onRemoveImage = useCallback(async () => {
-    try {
-      const response = await showConfirmation('Are you sure you want to remove the image?', 'Remove image');
-      if (response) {
-        await onUploaded(fallbackValue !== undefined && { url: fallbackValue });
-        showSuccess('Image is successfully removed');
-      }
-    } catch (e) {
-      showError(e.message);
+    const response = await showConfirmation('Are you sure you want to remove the image?', 'Remove image');
+    if (response) {
+      onUploaded(fallbackValue !== undefined && { url: fallbackValue });
+      showSuccess('Image is successfully removed');
     }
   }, [uploadMedia]);
 
