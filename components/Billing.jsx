@@ -87,7 +87,7 @@ const Billing = observer(() => {
 
   const billingTable = (item) => (
     <tr key={item._id}>
-      <td>{moment(item.createdAt).format('MMMM Do YYYY')}</td>
+      <td>{moment(item.createdAt).format('MMM Do YY')}</td>
       <td>{item.productName}</td>
       <td>{`${item.amount}$`}</td>
       <td>{item.paymentPlatform}</td>
