@@ -316,9 +316,7 @@ const Home = observer(() => {
       case WINDOW_TYPES.VOICE: {
         return <Library />;
       }
-      case WINDOW_TYPES.STICKERS.value:
       case WINDOW_TYPES.ANIMATED_EMOJI.value:
-      case WINDOW_TYPES.STATIC_EMOJI.value:
       case WINDOW_TYPES.FLAGS.value:
         return <Stickers />;
       case WINDOW_TYPES.LOWER_THIRDS.value:
