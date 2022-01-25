@@ -12,3 +12,4 @@ out
 .sass-cache/*
 .vscode/
 .history
+package-lock.json
