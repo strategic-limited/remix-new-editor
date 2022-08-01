@@ -24,7 +24,6 @@ import CallToAction from './media/CallToAction';
 import Giphy from './media/Giphy';
 import { twoKeys } from '../lib/constants/keyCodes';
 import GoogleTextToSpeech from './media/GoogleTextToSpeech';
-import { showProjectLimitError } from "../lib/services/alertService";
 
 import useProjectStore from './hooks/useProjectStore';
 import useModalStore from './hooks/useModalStore';
@@ -78,12 +77,12 @@ const Home = observer(() => {
     textToSpeechLimitedEnabled,
     leadGeneratorEnabled,
     googleMapsEnabled,
+    collborateEnabled,
     socialFbEnabled,
     wrapperFeatureEnabled,
     textMaskEnabled,
     roles,
     currentUser,
-    setProjectLimit,
 
     evolutionOverlayEnabled,
     evolutionPresetEnabled,
@@ -98,7 +97,7 @@ const Home = observer(() => {
   const [shouldShowTGModal, setShouldShowTGModal] = useState(
     videoAutomationCreatorEnabled,
   );
-  const [error,setError] = useState();
+
   const {
     changeRadioButton,
     secondaryWindowType,
@@ -116,6 +115,8 @@ const Home = observer(() => {
     setInitialView,
     isCanvasPresent,
     toggleLeftBlock,
+    addTogetherJS,
+    isEnabled
   } = uiStore;
   const {
     item: {
@@ -163,6 +164,7 @@ const Home = observer(() => {
         toggleRightBlock,
         openUploadTransition,
         toggleLeftBlock,
+        addTogetherJS,
       },
       project: {
         allowedSocials,
@@ -191,6 +193,7 @@ const Home = observer(() => {
         textToSpeechNeuralEnabled,
         textToSpeechLimitedEnabled,
         googleMapsEnabled,
+        collborateEnabled,
         socialFbEnabled,
         wrapperFeatureEnabled,
         textMaskEnabled,
@@ -218,6 +221,20 @@ const Home = observer(() => {
     width,
     height,
   ]);
+
+  useEffect(() => {
+    const script = document.createElement("script");
+    script.src = './static/js/togetherjs/togetherjs-min.js';
+    script.async = true;
+    document.body.appendChild(script)
+  },[])
+
+  useEffect(() => {
+    if(isEnabled == true) {
+      TogetherJS();
+    }
+  },[isEnabled])
+ 
 
   useEffect(() => {
     if (getSvrTerms === false) {
@@ -257,25 +274,6 @@ const Home = observer(() => {
     }
   }, [shouldShowTGModal, pathname, project, remix, push]);
 
-  const getProjectLimit = async () => {
-  const projects = await  setProjectLimit();
-    if(projects > 0) {
-      checkAndSave({
-        changeRadioButton,
-        showProducePanel,
-        closeAllWindows,
-        setInitialView,
-      });
-    } 
-    else {
-      setError(true);
-      return false;
-    }
-  }
-  if(error) {
-    showProjectLimitError();
-  }
-
   const asyncHero = useAsync(
     project ? projectStore.getOne : projectStore.preRemix,
     [project || remix, openModal],
@@ -310,7 +308,12 @@ const Home = observer(() => {
         case twoKeys.ctrlS:
         case twoKeys.commandS:
           event.preventDefault();
-          getProjectLimit();
+          checkAndSave({
+            changeRadioButton,
+            showProducePanel,
+            closeAllWindows,
+            setInitialView,
+          });
           break;
         case twoKeys.ctrlZ:
         case twoKeys.commandZ:
