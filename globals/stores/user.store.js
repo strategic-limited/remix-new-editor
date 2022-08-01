@@ -190,6 +190,22 @@ export default class UserStore {
   };
 
   @action
+  setProjectLimit = async () => {
+    let user;
+    try {
+      user = await this.request('/api/users/me?getProjectLimit=true', {
+        method: 'GET',
+        headers: {
+          'on-behalf': this.currentUser.id,
+        },
+      });
+      return user.ttAmountOfAvailbleProjects;
+    } catch (e) {
+      throw e;
+    }
+  }
+
+  @action
   updateUserCreditUseAndGetUserCreditBalance = async (body) => {
     try {
       const response = await this.selfRequest('/users/me', {
