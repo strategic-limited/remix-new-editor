@@ -24,6 +24,7 @@ import useProjectStore from './hooks/useProjectStore';
 import useCommonStore from './hooks/useCommonStore';
 import useUserStore from './hooks/useUserStore';
 import useUIStore from './hooks/useUIStore';
+import { showProjectLimitError } from "../lib/services/alertService";
 
 import Sidebar from './Sidebar';
 
@@ -37,6 +38,10 @@ const {
 
 const MenuAppBar = observer(({ whiteLabelManager }) => {
   const anchorRef = useRef(null);
+  const userStore = useUserStore();
+  const {
+    setProjectLimit
+  } = userStore;
 
   const [isProjectTitle, setProjectTitle] = useState(false);
   const [userItems, setUserItems] = useState([]);
@@ -70,6 +75,7 @@ const MenuAppBar = observer(({ whiteLabelManager }) => {
   }, []);
 
   const saveProject = useCallback(async () => {
+    const projects = await setProjectLimit();
     let value = '';
 
     await getItemTitle({}).then((data) => {
@@ -85,10 +91,16 @@ const MenuAppBar = observer(({ whiteLabelManager }) => {
         }
       }
     });
-    if (verify_duplicate === 0) {
-      checkAndSave({ changeRadioButton, showProducePanel, closeAllWindows, setInitialView });
-    } else {
-      swal('Error', 'Project name already exists!', 'error');
+    if (projects > 0) {
+      if (verify_duplicate === 0) {
+        checkAndSave({ changeRadioButton, showProducePanel, closeAllWindows, setInitialView });
+      } else {
+        swal('Error', 'Project name already exists!', 'error');
+      }
+    }
+    else {
+      showProjectLimitError()
+      return false;
     }
   }, [setInitialView, showProducePanel]);
 
