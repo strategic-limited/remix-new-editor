@@ -33,11 +33,13 @@ export default class Intercom extends Component {
       (function () {
         var w = window;
         var ic = w.Intercom;
+        console.log(ic,"ic===")
         if (typeof ic === "function") {
           ic('reattach_activator');
           ic('update', intercomSettings);
         } else {
           var d = document;
+          console.log(d,"d==")
           var i = function () {
             i.c(arguments)
           };
@@ -46,12 +48,16 @@ export default class Intercom extends Component {
             i.q.push(args)
           };
           w.Intercom = i;
+          console.log( w.Intercom ," w.Intercom ")
           function l() {
             var s = d.createElement('script');
+            console.log(s,"s------")
             s.type = 'text/javascript';
             s.async = true;
             s.src = `https://widget.intercom.io/widget/${appID}`;
+            console.log(s.src,"s.src")
             var x = d.getElementsByTagName('script')[0];
+            console.log(x,"x==========")
             x.parentNode.insertBefore(s, x);
           }
 
