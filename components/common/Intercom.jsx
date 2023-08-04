@@ -62,8 +62,10 @@ export default class Intercom extends Component {
           }
 
           if (w.attachEvent) {
+            console.log(w.attachEvent,"w.attachEvent")
             w.attachEvent('onload', l);
           } else {
+            console.log("call second func")
             w.addEventListener('load', l, false);
           }
         }
